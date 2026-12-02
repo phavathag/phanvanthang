@@ -10,21 +10,34 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref || github.ref }}
-          persist-credentials: false
-      - name: Verify checked-out revision
+      - name: Checkout exact revision with matching Git object format
         env:
           EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha || github.sha }}
+          SOURCE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && format('refs/heads/{0}', github.event.pull_request.head.ref) || github.ref }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
         shell: bash
         run: |
-          actual="$(git rev-parse HEAD)"
-          if [ "$actual" != "$EXPECTED_SHA" ]; then
-            echo "::error::Expected revision $EXPECTED_SHA, got $actual. Ref changed or is not mirrored."
-            exit 1
-          fi
-          echo "Verified revision $actual"
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          case "$EXPECTED_SHA" in
+            *[!0-9a-f]*) exit 1 ;;
+          esac
+          case "${#EXPECTED_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) exit 1 ;;
+          esac
+          git init --quiet --object-format="$format" .
+          git config --local core.autocrlf false
+          git remote add origin "$REPOSITORY_URL"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$EXPECTED_SHA" ||
+            git -c protocol.version=2 fetch --no-tags --depth=1 origin "$SOURCE_REF"
+          actual="$(git rev-parse --verify FETCH_HEAD)"
+          test "$actual" = "$EXPECTED_SHA"
+          git checkout --quiet --detach "$actual"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse --show-object-format)" = "$format"
+          echo "Verified revision $actual ($format)"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -36,21 +49,34 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref || github.ref }}
-          persist-credentials: false
-      - name: Verify checked-out revision
+      - name: Checkout exact revision with matching Git object format
         env:
           EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha || github.sha }}
+          SOURCE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && format('refs/heads/{0}', github.event.pull_request.head.ref) || github.ref }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
         shell: bash
         run: |
-          actual="$(git rev-parse HEAD)"
-          if [ "$actual" != "$EXPECTED_SHA" ]; then
-            echo "::error::Expected revision $EXPECTED_SHA, got $actual. Ref changed or is not mirrored."
-            exit 1
-          fi
-          echo "Verified revision $actual"
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          case "$EXPECTED_SHA" in
+            *[!0-9a-f]*) exit 1 ;;
+          esac
+          case "${#EXPECTED_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) exit 1 ;;
+          esac
+          git init --quiet --object-format="$format" .
+          git config --local core.autocrlf false
+          git remote add origin "$REPOSITORY_URL"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$EXPECTED_SHA" ||
+            git -c protocol.version=2 fetch --no-tags --depth=1 origin "$SOURCE_REF"
+          actual="$(git rev-parse --verify FETCH_HEAD)"
+          test "$actual" = "$EXPECTED_SHA"
+          git checkout --quiet --detach "$actual"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse --show-object-format)" = "$format"
+          echo "Verified revision $actual ($format)"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
