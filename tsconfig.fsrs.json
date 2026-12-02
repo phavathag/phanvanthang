@@ -13,7 +13,8 @@
     "rootDir": ".",
     "noEmitOnError": true,
     "skipLibCheck": true,
-    "rewriteRelativeImportExtensions": true
+    "rewriteRelativeImportExtensions": true,
+    "types": []
   },
   "include": [
     "src/review/**/*.ts",

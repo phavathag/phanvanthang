@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.9 (FSRS runtime, chưa phát hành)
+- Sửa lỗi TS2339 Error.captureStackTrace bằng khai báo kiểu ngoài vendor; giữ nguyên 21 tệp gốc. Thêm build runtime JavaScript xác định và hai test bundle.
+- 8/8 test thuật toán thực và runtime đạt cục bộ. Run 46948031186 xác nhận checkout SHA-256, browser job (gồm PWA và 6/6 IndexedDB V3) đạt; lỗi biên dịch ở commit cũ. CI commit mới, UI và tích hợp V3 còn chờ. Không merge/deploy.
+
+
 ## 0.2.0-dev.8 (storage foundation, chưa phát hành)
 - Thêm V3 IndexedDB backend riêng, giao dịch nguyên tử, kiểm tra revision chống ghi đè giữa tab, validation và phục hồi có kiểm soát.
 - TypeScript strict/ESM build và 28/28 model/state/store tests cục bộ đạt, 10 bài mới. Thêm 6 trường hợp IndexedDB thật vào CI, chưa chạy. UI/FSRS runtime chưa tích hợp, main không đổi.
