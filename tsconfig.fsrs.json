@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "rootDir": ".",
+    "noEmitOnError": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/review/**/*.ts",
+    "vendor/ts-fsrs/src/**/*.ts"
+  ]
+}

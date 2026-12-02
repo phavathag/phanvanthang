@@ -43,3 +43,8 @@
 - Chấm luyện tập trong phiên, không sửa tiến độ, lịch ôn, lịch sử kiểm tra hoặc sổ tay lỗi sai; schema V2 giữ nguyên. Mở luyện khi đã xem đủ từ trong bài mở khóa. Luyện nghe cần voice localService tiếng Quan thoại, không có thì bỏ qua; không dùng TTS từ xa, không chấm nói. Loại mục tiêu có cùng Pinyin với từ khác trong bài. Nội dung AI thử nghiệm.
 - Kiểm tra trên tệp cuối: TypeScript 5.8.3 strict, sync-core --check, Node.js 34/34 (13 Alpha +14 Core +7 Exercise) và Chromium memory-only 18/18 đạt, không lỗi JS chưa xử lý. Voice TTS được mô phỏng trong test, không chứng minh âm thanh thật. So sánh catalog với dev.3: nguồn và bài 01 không đổi, bài 02 chỉ thêm practiceSentences. CI bổ sung test Exercise. HTTP localhost ERR_BLOCKED_BY_ADMINISTRATOR; chưa kiểm tra IndexedDB/backup/offline thực tế, Safari/iPhone hoặc CI.
 - PR #1 vẫn mở và chưa có lượt CI mới, main vẫn 0.1.0. Không merge/deploy. React/Vite/FSRS chưa tích hợp. Tiếp theo: chốt nghiệm thu phát hành bản Alpha/PWA, kiểm tra stack mục tiêu, tích hợp FSRS và giáo trình phát âm có nguồn khi đủ điều kiện.
+
+## 2026-12-03 – FSRS foundation Dev.5
+- Added official ts-fsrs 5.4.2 FSRS-6 source from pinned commit, MIT license, provenance, migration model, adapter and upstream test harness. Existing UI/storage remain Dev.4; not yet an FSRS release.
+- Reran core strict/sync, 34/34 regression tests and 6/6 migration tests locally, all passed. Direct terminal download of GitHub raw and npm still fails DNS; official compile and five adapter tests not executed. CI configured but no new run observed. Main unchanged, PR #1 pending.
+- Next: verify real FSRS test execution, then integrate UI/persistence/backup without overwriting V2, test offline/Safari. No merge/deploy.

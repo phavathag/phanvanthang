@@ -37,3 +37,7 @@ Xem [trạng thái](docs/PROJECT_STATE.md), [kế hoạch](docs/ROADMAP.md), [qu
 - Ghép từ/nghĩa, nhận diện Pinyin, nhập chữ Hán, nghe chọn nghĩa bằng giọng Quan thoại cục bộ. Bài 02 có thêm sắp xếp câu đã dạy trong phần intro; không thêm từ vựng mới. Không yêu cầu phân biệt từ đồng âm chỉ qua âm thanh. Câu gõ chấm khớp chữ giản thể, ghép/sắp xếp tính đúng khi tất cả đúng; có thể bỏ qua.
 - Điểm luyện tập chỉ tồn tại trong phiên, không sửa điểm kiểm tra, mở khóa bài, sổ tay lỗi sai, lịch ôn hoặc schema V2. Không tuyên bố đánh giá phát âm/HSK. Bài tập AI thử nghiệm chưa chuyên gia duyệt.
 - Kiểm thử: TypeScript strict, đồng bộ HTML đạt; 34/34 kiểm thử Node (13 Alpha + 14 Core + 7 Exercise), 18/18 luồng Chromium memory-only, TTS có/không có giọng được mô phỏng, chưa xác minh âm thanh thật. Chạy `node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs` cùng bộ Alpha. HTTP localhost vẫn bị chặn, CI/Safari/IndexedDB/offline thực tế chưa nghiệm thu.
+
+## V0.2.0-dev.5 – FSRS foundation
+- Official vendored ts-fsrs 5.4.2, MIT; migration model and adapter. Existing HTML and storage stay Dev.4.
+- Local regression 34/34 and model 6/6 passed. Official compile/adapter tests pending. Run `node scripts/test-fsrs.mjs` with TypeScript 5.8.3 on PATH. See [FSRS integration](docs/FSRS_INTEGRATION.md).

@@ -22,3 +22,6 @@ V0.2 giai đoạn 3: Multi-Lesson Engine, tiến độ và mở khóa từng bà
 
 
 V0.2 giai đoạn 4: Exercise Engine 5 dạng bài trên hai bài nhập môn hiện có, giữ nguyên lịch sử đánh giá và schema V2; 34/34 logic, 18/18 luồng Chromium memory-only (TTS mô phỏng). Chưa xác nhận CI, âm thanh thật, HTTP/offline/Safari; chưa merge/deploy. Ưu tiên hoàn thành cổng nghiệm thu trước khi tăng giáo trình.
+
+
+Dev.5: official FSRS source, migration model and adapter added; 40/40 local regression/model checks pass. Actual upstream build/tests, UI and persistence integration, CI and release remain pending.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.5 (FSRS foundation, chưa phát hành)
+- Thêm mã nguồn chính thức ts-fsrs 5.4.2, giấy phép MIT và SHA nguồn, model chuyển đổi, adapter và bộ kiểm thử đối chiếu.
+- 34/34 kiểm thử cũ và 6/6 model đạt cục bộ; chưa chạy biên dịch/kiểm thử upstream. HTML và lưu trữ vẫn Dev.4.
+
+
 ## 0.2.0-dev.4 (đề xuất, chưa phát hành)
 - Thêm 5 dạng luyện tập hướng dữ liệu: ghép nghĩa, Pinyin, gõ chữ Hán, sắp xếp câu đã học, nghe TTS cục bộ.
 - Kiểm tra đáp án, bỏ qua không trừ điểm, tránh câu nghe phân biệt đồng âm, phản hồi và tổng kết trong phiên; không đổi schema hay lịch sử kiểm tra.
