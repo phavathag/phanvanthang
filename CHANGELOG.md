@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.10 (Smart Review, chưa phát hành)
+- Thêm bộ điều phối phiên ôn và DOM panel FSRS thật: mở đáp án, bốn mức, lưu trước khi chuyển thẻ, chống bấm lặp, xử lý lỗi và xung đột.
+- 15/15 kiểm thử FSRS/bundle/session và 5/5 kiểm tra panel Chromium offline với backend mô phỏng đạt cục bộ. Chưa mount vào index.html, chưa nghiệm thu kết hợp IndexedDB/UI hoặc CI mới. Không merge/deploy.
+
+
 ## 0.2.0-dev.9 (FSRS runtime, chưa phát hành)
 - Sửa lỗi TS2339 Error.captureStackTrace bằng khai báo kiểu ngoài vendor; giữ nguyên 21 tệp gốc. Thêm build runtime JavaScript xác định và hai test bundle.
 - 8/8 test thuật toán thực và runtime đạt cục bộ. Run 46948031186 xác nhận checkout SHA-256, browser job (gồm PWA và 6/6 IndexedDB V3) đạt; lỗi biên dịch ở commit cũ. CI commit mới, UI và tích hợp V3 còn chờ. Không merge/deploy.

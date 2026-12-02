@@ -23,6 +23,6 @@ try{
   writeFileSync(join(dir,'vendor/ts-fsrs/package.json'),JSON.stringify({version:manifest.version,type:'commonjs'}));
   const bundle=browserBundle(dir,readFileSync(join(root,'vendor/ts-fsrs/LICENSE'),'utf8'));
   writeFileSync(join(dir,'review-runtime.js'),bundle);
-  execFileSync(process.execPath,['--test','tests/fsrs-upstream.test.cjs','tests/fsrs-bundle.test.cjs'],{cwd:root,stdio:'inherit',env:{...process.env,PVT_FSRS_BUILD:dir}});
+  execFileSync(process.execPath,['--test','tests/fsrs-upstream.test.cjs','tests/fsrs-bundle.test.cjs','tests/review-session.test.cjs'],{cwd:root,stdio:'inherit',env:{...process.env,PVT_FSRS_BUILD:dir}});
   if(args.length===2){const output=resolve(args[1]);writeFileSync(output,bundle,{flag:'wx'});console.log('Verified browser bundle: '+output+' ('+Buffer.byteLength(bundle)+' bytes)');}
 }finally{rmSync(dir,{recursive:true,force:true});}
