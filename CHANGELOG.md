@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.11 (V3 preview, chưa phát hành)
+- Build bản xem trước độc lập, nối năm màn hình với FSRS và V3 snapshot, đọc V1/V2 không ghi đè. Thêm build/runtime cache, cổng kiểm tra browser và CI artifact.
+- 77/77 test Node và 6/6 luồng Chromium với kho mô phỏng đạt cục bộ. HTTP/IndexedDB/PWA tích hợp chưa nghiệm thu; root index.html và main giữ nguyên.
+
+
 ## 0.2.0-dev.10 (Smart Review, chưa phát hành)
 - Thêm bộ điều phối phiên ôn và DOM panel FSRS thật: mở đáp án, bốn mức, lưu trước khi chuyển thẻ, chống bấm lặp, xử lý lỗi và xung đột.
 - 15/15 kiểm thử FSRS/bundle/session và 5/5 kiểm tra panel Chromium offline với backend mô phỏng đạt cục bộ. Chưa mount vào index.html, chưa nghiệm thu kết hợp IndexedDB/UI hoặc CI mới. Không merge/deploy.

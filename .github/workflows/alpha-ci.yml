@@ -97,3 +97,11 @@ jobs:
       - run: python tests/browser_smoke.py
       - run: npx --yes --package typescript@5.8.3 -c "python tests/review-storage-browser.py"
       - run: npx --yes --package typescript@5.8.3 -c "python tests/review-panel-browser.py"
+      - run: npx --yes --package typescript@5.8.3 -c "python tests/v3-preview-browser.py"
+      - run: npx --yes --package typescript@5.8.3 -c "node scripts/build-v3-preview.mjs preview-v3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pvt-v3-preview
+          path: preview-v3/
+          retention-days: 14
+          if-no-files-found: error
