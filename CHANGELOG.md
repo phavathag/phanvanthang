@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.1 (đề xuất, chưa phát hành)
+- Tách giáo trình Alpha thành catalog JSON có kiểm tra chống lệch nội dung.
+- Thêm learning core TypeScript strict, planner ưu tiên ôn, chấm bài và chuyển đổi backup v1 không ghi đè dữ liệu.
+- 10/10 core test và 9/9 Alpha test đạt cục bộ; CI mới chưa chạy. UI, React/Vite, FSRS chưa tích hợp.
+
 ## 0.1.1-alpha (đề xuất)
 - Bổ sung manifest và Service Worker còn thiếu trong bản GitHub Pages.
 - Giữ nguyên nội dung giáo trình, schema v1 và nhận diện pastel.

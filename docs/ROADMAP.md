@@ -10,3 +10,6 @@
 | 1.0 | Bản ổn định kỹ thuật HSK 1 | Không lỗi nghiêm trọng đã biết; minh bạch AI và giới hạn |
 
 Mốc 0.1: GitHub Pages deploy đã thành công; 8/8 luồng giao diện Chromium (chế độ lưu trong phiên) đã đạt; còn CI HTTP và Safari/iPhone. Bản 0.1.1 bổ sung PWA cơ bản và kiểm thử hồi quy, đang chờ duyệt PR. Không mở rộng cấp độ nếu nền tảng chưa ổn định.
+
+
+V0.2 giai đoạn 1: đã xây module TypeScript độc lập, catalog JSON, bộ chuyển đổi backup trong bộ nhớ và planner/chấm bài, typecheck và 10/10 test core cục bộ đạt. Chưa tích hợp UI/FSRS, chưa phát hành. Nhánh phụ thuộc PR #1.

@@ -14,3 +14,11 @@
 1. Nghiệm thu PWA và sao lưu/phục hồi trên thiết bị.
 2. Xây core theo kiến trúc mục tiêu trên nhánh riêng; bảo đảm tương thích dữ liệu.
 3. Bổ sung bài nhập môn Pinyin và thanh điệu có nguồn đối chiếu. Chưa mở rộng HSK 1 trước khi nền tảng ổn định.
+
+## 2026-12-03 – Core Learning V0.2 (giai đoạn 1)
+- PR #1 vẫn mở, head 52e558789c63beed4f201d5885b46ac0d85c2dcc45c64c876ba550f331966fb0; chưa có CI mới. Không ép merge, main vẫn Alpha 0.1.0 theo lần kiểm tra.
+- Nhánh feature/core-learning-020 dựa trên PR #1, không thay đổi main hoặc giao diện Alpha.
+- Đã trích dữ liệu giáo trình gốc sang JSON có schema; xây pure TypeScript core: kiểm tra ID, nguồn, trạng thái, câu hỏi và đáp án; chấm bài, lập kế hoạch ưu tiên ôn đến hạn, chuyển đổi backup v1 sang mô hình v2 trong bộ nhớ. Chưa thực hiện migration trực tiếp IndexedDB, chưa kết nối core với UI.
+- Kiểm tra cục bộ thực tế: TypeScript 5.8.3 strict đạt, Node 22.16.0 core 10/10 đạt và Alpha 9/9 đạt. Chưa có CI của nhánh mới; chưa xác nhận trên Safari.
+- npm registry lỗi DNS EAI_AGAIN, nên chưa cài React/Vite/FSRS. Không giả lập đã tích hợp. CI bổ sung typecheck và test core; không dùng API trả phí.
+- Việc tiếp theo: nghiệm thu PR #1; kiểm tra CI core; tích hợp core vào UI React/Vite và migration có rollback, sau đó FSRS, rồi mở rộng nội dung.
