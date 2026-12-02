@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/alpha.test.mjs
-      - run: npx --yes --package typescript@5.8.3 tsc -p tsconfig.core.json
+      - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
       - run: node --experimental-strip-types --test tests/core.test.mjs
   browser:
     runs-on: ubuntu-latest

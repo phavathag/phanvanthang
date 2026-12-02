@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-dev.2 (đề xuất, chưa phát hành)
+- Tích hợp Core TypeScript và catalog JSON đã biên dịch vào giao diện Alpha; gợi ý ôn/từ mới, chấm bài theo core.
+- Thêm trình sinh HTML có chế độ --check, kiểm thử chống lệch trong CI, cập nhật phiên cache.
+- Giữ nguyên dữ liệu schema v1; không migration trực tiếp IndexedDB.
+- TypeScript strict/build/check đạt, 21/21 Node và 8/8 luồng Chromium memory-only đạt; HTTP bị chặn, CI/Safari/offline thật chưa xác nhận.
+
+
 ## 0.2.0-dev.1 (đề xuất, chưa phát hành)
 - Tách giáo trình Alpha thành catalog JSON có kiểm tra chống lệch nội dung.
 - Thêm learning core TypeScript strict, planner ưu tiên ôn, chấm bài và chuyển đổi backup v1 không ghi đè dữ liệu.

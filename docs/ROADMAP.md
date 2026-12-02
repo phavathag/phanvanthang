@@ -13,3 +13,6 @@ Mốc 0.1: GitHub Pages deploy đã thành công; 8/8 luồng giao diện Chromi
 
 
 V0.2 giai đoạn 1: đã xây module TypeScript độc lập, catalog JSON, bộ chuyển đổi backup trong bộ nhớ và planner/chấm bài, typecheck và 10/10 test core cục bộ đạt. Chưa tích hợp UI/FSRS, chưa phát hành. Nhánh phụ thuộc PR #1.
+
+
+V0.2 giai đoạn 2: tích hợp planner/chấm bài/catalog vào giao diện Alpha, đồng bộ HTML từ TS/JSON, giữ schema v1; 21/21 test logic, 8/8 luồng Chromium trong bộ nhớ. Chưa có CI hoặc nghiệm thu HTTP/offline/Safari. Chưa merge, chưa phát hành.

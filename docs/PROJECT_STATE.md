@@ -22,3 +22,11 @@
 - Kiểm tra cục bộ thực tế: TypeScript 5.8.3 strict đạt, Node 22.16.0 core 10/10 đạt và Alpha 9/9 đạt. Chưa có CI của nhánh mới; chưa xác nhận trên Safari.
 - npm registry lỗi DNS EAI_AGAIN, nên chưa cài React/Vite/FSRS. Không giả lập đã tích hợp. CI bổ sung typecheck và test core; không dùng API trả phí.
 - Việc tiếp theo: nghiệm thu PR #1; kiểm tra CI core; tích hợp core vào UI React/Vite và migration có rollback, sau đó FSRS, rồi mở rộng nội dung.
+
+## 2026-12-03 – Core Learning V0.2 (giai đoạn 2, dev.2)
+- Tích hợp catalog và Core TypeScript vào giao diện Alpha bằng scripts/sync-core.mjs; biên dịch TypeScript, kiểm tra catalog và nhúng nội dung vào HTML, không có dependency runtime. CI kiểm tra bản HTML sinh ra khớp dữ liệu/core.
+- Trang Hôm nay tính gợi ý ôn/từ mới theo tiến độ, thời gian; ôn đến hạn theo danh sách planner, chấm bài bằng core. Chưa điều phối toàn bộ phiên tự động và chưa có sổ tay lỗi sai lưu bền vững.
+- Giữ nguyên ID, dữ liệu bài học, schema v1 và khóa lưu trữ. Chỉ chuyển sang mô hình v2 trong bộ nhớ; nếu không chuyển được thì giữ tiến độ và hiển thị thông báo thay vì ghi đè.
+- Kiểm thử trên bản tệp này: TypeScript 5.8.3 strict, build/check đều đạt; Node.js 21/21 đạt; Chromium 375x812 memory-only 8/8 đạt, không lỗi JS chưa xử lý. HTTP localhost bị ERR_BLOCKED_BY_ADMINISTRATOR. Chưa xác nhận CI, IndexedDB qua reload, backup/restore thực tế, PWA offline hay Safari.
+- PR #1 vẫn mở, chưa có CI mới; main vẫn 0.1.0. Nhánh Core dựa trên PR #1; không merge/deploy. React/Vite/FSRS chưa tích hợp; UI chỉ hỗ trợ một bài, chưa có giáo trình HSK mới.
+- Tiếp theo: nghiệm thu PR #1, review core dev.2; xây giao diện nhiều bài và migration bền vững có rollback; tích hợp stack mục tiêu và FSRS khi có thể cài/kiểm thử.

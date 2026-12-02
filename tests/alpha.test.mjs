@@ -7,8 +7,8 @@ const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const html = read('index.html');
 const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
 const core = script.split('\nconst $=s=>')[0];
-const ctx = vm.createContext({});
-vm.runInContext(core + '\nObject.assign(globalThis,{lesson,questions,fresh,validateState,validateContent,schedule,dueWords});',ctx);
+const ctx = vm.createContext({structuredClone});
+vm.runInContext(core + '\nObject.assign(globalThis,{lesson,questions,fresh,validateState,validateContent,schedule,dueWords,learningCore,catalogData});',ctx);
 const plain = value => JSON.parse(JSON.stringify(value));
 const day = 86400000;
 
@@ -50,7 +50,7 @@ function worker() {
   const events = {}; const calls = {added:[],removed:[],claimed:0,fetched:[]};
   const origin='https://example.test/phanvanthang/'; let online=true;
   const cache = {addAll:async requests=>{calls.added=requests.map(r=>r.url);},match:async key=>key===origin+'index.html'?new Response('cached html'):key===origin+'manifest.webmanifest'?new Response('cached manifest'):undefined};
-  const mock={URL,Request,Response,caches:{open:async()=>cache,keys:async()=>['pvt-alpha:/phanvanthang/:old','pvt-alpha:/phanvanthang/:v0.1.1','unrelated','pvt-alpha:/another/:old'],delete:async key=>{calls.removed.push(key);return true;}},self:{registration:{scope:origin},clients:{claim:async()=>{calls.claimed++;}},addEventListener:(name,handler)=>{events[name]=handler;}},fetch:async request=>{calls.fetched.push(request.url);if(!online)throw Error('offline');return new Response('online html');}};
+  const mock={URL,Request,Response,caches:{open:async()=>cache,keys:async()=>['pvt-alpha:/phanvanthang/:old','pvt-alpha:/phanvanthang/:v0.2.0-dev.2','unrelated','pvt-alpha:/another/:old'],delete:async key=>{calls.removed.push(key);return true;}},self:{registration:{scope:origin},clients:{claim:async()=>{calls.claimed++;}},addEventListener:(name,handler)=>{events[name]=handler;}},fetch:async request=>{calls.fetched.push(request.url);if(!online)throw Error('offline');return new Response('online html');}};
   vm.runInNewContext(read('sw.js'),mock);
   return {origin,calls,offline:()=>{online=false;},event:async name=>{let work;events[name]({waitUntil:p=>{work=p;}});await work;},request:(url,mode='navigate',method='GET')=>{let response;events.fetch({request:{url,mode,method},respondWith:p=>{response=p;}});return response;}};
 }
@@ -67,4 +67,15 @@ test('online navigation and offline fallback',async()=>{
 test('cached manifest; other websites, unknown paths and writes untouched',async()=>{
   const w=worker();w.offline();assert.equal(await (await w.request(w.origin+'manifest.webmanifest','cors')).text(),'cached manifest');assert.equal(w.calls.fetched.length,0);
   assert.equal(w.request('https://elsewhere.test/'),undefined);assert.equal(w.request(w.origin+'missing.html'),undefined);assert.equal(w.request(w.origin,'navigate','POST'),undefined);
+});
+
+test('embedded core plans actual v1 progress without mutating it',()=>{
+  const s=ctx.fresh(); s.seen=['f01-nihao']; s.cards['f01-nihao']={stage:0,due:100};
+  const before=plain(s);const core=ctx.learningCore;const migrated=core.migrateV1Backup({app:'phanvanthang',state:s},ctx.catalogData);
+  assert.deepEqual(plain(core.planSession(ctx.catalogData,migrated,100)).reviewIds,['f01-nihao']);
+  assert.equal(core.planSession(ctx.catalogData,migrated,100).newIds.length,5);assert.deepEqual(plain(s),before);
+});
+test('embedded grading reports correct score and mistakes',()=>{
+  const g=ctx.learningCore.gradeLesson(ctx.catalogData.lessons[0],[0,0,2,0,1,2]);
+  assert.deepEqual(plain(g),{score:5,total:6,passed:true,mistakes:['q1']});
 });

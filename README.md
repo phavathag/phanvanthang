@@ -18,3 +18,9 @@ Xem [trạng thái](docs/PROJECT_STATE.md), [kế hoạch](docs/ROADMAP.md), [qu
 - `src/core/learning.ts`: kiểm tra catalog, kế hoạch học theo thời gian, chấm trắc nghiệm, chuyển đổi backup v1 sang mô hình v2 trong bộ nhớ. Chưa ghi đè dữ liệu hay kết nối UI.
 - Kiểm tra: `tsc -p tsconfig.core.json` (TypeScript 5.8.3), `node --experimental-strip-types --test tests/core.test.mjs` (Node.js 22). CI cài TypeScript phiên bản cố định, chỉ dùng khi phát triển.
 - PR V0.2 phụ thuộc nhánh PR #1. Không phát hành trước khi PR #1 được nghiệm thu. React/Vite/Zod/Dexie/FSRS chưa tích hợp; npm bị lỗi DNS trong môi trường cục bộ.
+
+## V0.2.0-dev.2 – tích hợp Alpha UI
+- Website phát triển dùng catalog JSON và Core TypeScript đã biên dịch, nhúng vào index.html để giữ khả năng chạy độc lập; không cần thư viện runtime hoặc API.
+- Sau khi sửa giáo trình/core: dùng TypeScript 5.8.3, chạy `node scripts/sync-core.mjs` rồi `node scripts/sync-core.mjs --check`. CI kiểm tra tệp HTML sinh ra không bị lệch. UI Alpha hiện chỉ hỗ trợ đúng foundation-01.
+- Kế hoạch hôm nay dùng tiến độ thực, gợi ý từ mới/ôn đến hạn; chấm bài dùng gradeLesson. Chưa tự động điều phối toàn bộ buổi học. Lưu trữ vẫn dùng schema v1; migration v2 chỉ dùng trong bộ nhớ để tính kế hoạch. Không đổi kho IndexedDB.
+- Kiểm thử cục bộ: 21/21 Node, TypeScript strict và kiểm tra build đạt; 8/8 Chromium chế độ memory-only đạt. HTTP localhost bị chặn; chưa kiểm thử IndexedDB, offline thật, backup/restore qua HTTP và Safari/iPhone. Không phát hành trước khi nghiệm thu.
