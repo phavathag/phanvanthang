@@ -41,6 +41,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check checkout script consistency
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          script = Path('scripts/checkout-revision.sh').read_text().rstrip('\n')
+          inline = '\n'.join('          ' + line for line in script.split('\n'))
+          assert Path('.github/workflows/alpha-ci.yml').read_text().count(inline) == 2
+          PY
+      - run: python3 tests/checkout-regression.py
       - run: node --test tests/alpha.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
       - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs

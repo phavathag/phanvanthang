@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.7 (CI repair, chưa phát hành)
+- Sửa checkout SHA-256, xác minh commit trước kiểm thử.
+- Thêm kiểm thử checkout 7/7 đạt trên Git SHA-1/SHA-256, kiểm tra đồng bộ workflow; chạy lại 52/52 test logic cũ/model/state đạt. Chưa xác nhận CI/FSRS thật. Không đổi UI/storage hoặc main.
+
+
 ## 0.2.0-dev.6 (chưa phát hành)
 - V3 review state, migration, history, statistics and 12 new tests; 18/18 model/state tests pass with mocked scheduler.
 - Verify pinned upstream files (21/21), add actual FSRS integration test, pin CI runner and verify checked-out SHA. CI checkout repair not yet confirmed; no UI/storage integration or release.
