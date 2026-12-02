@@ -12,6 +12,18 @@
     {
       "title": "Chiny – Greetings, ghi chú biến điệu 你好",
       "url": "https://www.chiny.org/words/greetings"
+    },
+    {
+      "title": "Chinese Tools – Introductions (từ vựng và Pinyin)",
+      "url": "https://chine.in/method/index.php?lesson=5"
+    },
+    {
+      "title": "MDBG / CC-CEDICT – 名字",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=mingzi&wdrst=0"
+    },
+    {
+      "title": "Cambridge Dictionary – name (ngữ cảnh giới thiệu tên)",
+      "url": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/name"
     }
   ],
   "lessons": [
@@ -162,6 +174,156 @@
         }
       ],
       "passCount": 5
+    },
+    {
+      "id": "foundation-02",
+      "title": "Xưng hô và giới thiệu tên",
+      "objective": "Phân biệt bốn đại từ và sử dụng mẫu 我叫 + tên.",
+      "status": "source-checked",
+      "version": "0.2.0-dev.3",
+      "words": [
+        {
+          "id": "f02-wo",
+          "hanzi": "我",
+          "pinyin": "wǒ",
+          "meaning": "Tôi",
+          "note": "Đại từ ngôi thứ nhất số ít. Ví dụ tự biên soạn: 我叫小安。",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-ni",
+          "hanzi": "你",
+          "pinyin": "nǐ",
+          "meaning": "Bạn",
+          "note": "Dùng để nói trực tiếp với một người. Cách xưng hô lịch sự hơn sẽ học sau.",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-ta-m",
+          "hanzi": "他",
+          "pinyin": "tā",
+          "meaning": "Anh ấy / ông ấy",
+          "note": "Đại từ ngôi thứ ba; trong bài này chỉ người nam.",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-ta-f",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "meaning": "Cô ấy / bà ấy",
+          "note": "Đại từ ngôi thứ ba chỉ người nữ; phát âm giống 他, phân biệt bằng chữ viết hoặc ngữ cảnh.",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-jiao",
+          "hanzi": "叫",
+          "pinyin": "jiào",
+          "meaning": "Tên là (trong giới thiệu)",
+          "note": "Mẫu: 我叫 + tên. 叫 còn có nghĩa khác, bài này chỉ luyện giới thiệu tên.",
+          "source": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "f02-mingzi",
+          "hanzi": "名字",
+          "pinyin": "míngzi",
+          "meaning": "Tên",
+          "note": "Chỉ tên người hoặc vật. Âm zi thường là thanh nhẹ.",
+          "source": [
+            3,
+            4
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "f02-q1",
+          "word": "f02-wo",
+          "prompt": "Chữ nào chỉ người đang nói?",
+          "options": [
+            "你",
+            "我",
+            "她"
+          ],
+          "answer": 1,
+          "explanation": "我 là tôi."
+        },
+        {
+          "id": "f02-q2",
+          "word": "f02-ni",
+          "prompt": "Khi nói trực tiếp với một người, từ nào nghĩa là bạn?",
+          "options": [
+            "你",
+            "他",
+            "我"
+          ],
+          "answer": 0,
+          "explanation": "你 là bạn (ngôi thứ hai)."
+        },
+        {
+          "id": "f02-q3",
+          "word": "f02-ta-m",
+          "prompt": "Chữ viết nào thường chỉ một người nam đang được nhắc tới?",
+          "options": [
+            "她",
+            "我",
+            "他"
+          ],
+          "answer": 2,
+          "explanation": "他 chỉ anh ấy/ông ấy trong ngữ cảnh này."
+        },
+        {
+          "id": "f02-q4",
+          "word": "f02-ta-f",
+          "prompt": "Chữ viết nào chỉ một người nữ đang được nhắc tới?",
+          "options": [
+            "她",
+            "你",
+            "他"
+          ],
+          "answer": 0,
+          "explanation": "她 chỉ cô ấy/bà ấy; cùng phát âm tā với 他."
+        },
+        {
+          "id": "f02-q5",
+          "word": "f02-jiao",
+          "prompt": "Điền từ để giới thiệu tên: 我___小安。",
+          "options": [
+            "你",
+            "叫",
+            "名字"
+          ],
+          "answer": 1,
+          "explanation": "我叫小安。 nghĩa là Tôi tên là Tiểu An."
+        },
+        {
+          "id": "f02-q6",
+          "word": "f02-mingzi",
+          "prompt": "Từ nào có nghĩa là tên?",
+          "options": [
+            "叫",
+            "他",
+            "名字"
+          ],
+          "answer": 2,
+          "explanation": "名字 nghĩa là tên."
+        }
+      ],
+      "passCount": 5,
+      "intro": [
+        "Dùng 我叫 + tên để nói tên mình. Ví dụ: 我叫小安。 (Wǒ jiào Xiǎo Ān.) – Tôi tên là Tiểu An.",
+        "他 và 她 đều đọc là tā; dùng chữ viết và ngữ cảnh để phân biệt."
+      ]
     }
   ]
 }

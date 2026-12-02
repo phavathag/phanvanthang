@@ -16,3 +16,6 @@ V0.2 giai đoạn 1: đã xây module TypeScript độc lập, catalog JSON, b�
 
 
 V0.2 giai đoạn 2: tích hợp planner/chấm bài/catalog vào giao diện Alpha, đồng bộ HTML từ TS/JSON, giữ schema v1; 21/21 test logic, 8/8 luồng Chromium trong bộ nhớ. Chưa có CI hoặc nghiệm thu HTTP/offline/Safari. Chưa merge, chưa phát hành.
+
+
+V0.2 giai đoạn 3: Multi-Lesson Engine, tiến độ và mở khóa từng bài, sổ tay lỗi sai, schema v2 kho riêng giữ V1, 2 bài nhập môn thử nghiệm. 27/27 logic và 11/11 luồng Chromium memory-only đạt. Còn nghiệm thu lưu trữ, HTTP/PWA/Safari, CI, React/Vite/FSRS và phát hành.

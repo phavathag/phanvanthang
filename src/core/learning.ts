@@ -2,10 +2,10 @@
 export type Source = { title: string; url: string };
 export type Word = { id: string; hanzi: string; pinyin: string; meaning: string; note: string; source: number[] };
 export type Question = { id: string; word: string; prompt: string; options: string[]; answer: number; explanation: string };
-export type Lesson = { id: string; title: string; objective: string; status: string; version: string; words: Word[]; questions: Question[]; passCount: number };
+export type Lesson = { id: string; title: string; objective: string; status: string; version: string; words: Word[]; questions: Question[]; passCount: number; intro?: string[] };
 export type Catalog = { schema: 1; sources: Source[]; lessons: Lesson[] };
 export type Card = { stage: number; due: number };
-export type Attempt = { lessonId: string; time: number; score: number; total: number };
+export type Attempt = { lessonId: string; time: number; score: number; total: number; mistakes?: string[] };
 export type State = { schema: 2; seen: string[]; cards: Record<string, Card>; completed: string[]; attempts: Attempt[]; pinyin: boolean; minutes: number };
 const record = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
 const str = (x: unknown): x is string => typeof x === 'string' && x.trim().length > 0;
@@ -21,6 +21,7 @@ export function readCatalog(input: unknown): Catalog {
   for (const l of lessons) {
     requireThat(record(l) && id(l.id) && !lessonIds.has(l.id) && str(l.title) && str(l.objective) && str(l.version) && str(l.status) && ['ai-reviewed-draft','source-checked','published-alpha'].includes(l.status), 'Invalid lesson');
     lessonIds.add(l.id);
+    requireThat(l.intro === undefined || (Array.isArray(l.intro) && l.intro.every(str)), 'Invalid lesson intro');
     requireThat(Array.isArray(l.words) && l.words.length > 0 && Array.isArray(l.questions) && l.questions.length > 0 && num(l.passCount, 1, l.questions.length), 'Invalid lesson size');
     const local = new Set<string>();
     for (const w of l.words) {
@@ -64,13 +65,69 @@ export function planSession(catalog: Catalog, state: State, now: number) {
   const remainingMinutes = state.minutes - reviewIds.length * 0.5;
   const newLimit = remainingDue ? 0 : Math.min(10, Math.floor(remainingMinutes / 1.5));
   const seen = new Set(state.seen);
-  const lesson = catalog.lessons.find(l => l.words.some(w => !seen.has(w.id)));
+  const lesson = catalog.lessons.find((l,i) => isUnlocked(catalog,state,l.id) && l.words.some(w => !seen.has(w.id)));
   const newIds = (lesson?.words.filter(w => !seen.has(w.id)) ?? []).slice(0, newLimit).map(w => w.id);
   return { reviewIds, remainingDue, newIds, lessonId: newIds.length ? lesson!.id : null };
 }
 export function gradeLesson(lesson: Lesson, answers: readonly number[]) {
-  requireThat(answers.length === lesson.questions.length && answers.every((a,i) => num(a, 0, lesson.questions[i].options.length - 1)), 'Invalid answers');
+  requireThat(answers.length === lesson.questions.length && Array.from(answers).every((a,i) => num(a, 0, lesson.questions[i].options.length - 1)), 'Invalid answers');
   const mistakes = lesson.questions.filter((q,i) => q.answer !== answers[i]).map(q => q.id);
   const score = answers.length - mistakes.length;
   return { score, total: answers.length, passed: score >= lesson.passCount, mistakes };
+}
+
+/** Sequential unlock; prior lessons remain available. */
+export function isUnlocked(catalog: Catalog, state: State, lessonId: string): boolean {
+  const index = catalog.lessons.findIndex(l => l.id === lessonId);
+  return index >= 0 && catalog.lessons.slice(0,index).every(l => state.completed.includes(l.id));
+}
+/** Accept legacy exports, validate V2 before use, and copy only documented fields. */
+export function readBackup(input: unknown, catalog: Catalog): State {
+  requireThat(record(input) && input.app === 'phanvanthang' && record(input.state), 'Invalid backup envelope');
+  const s = input.state;
+  if (s.schema === 1) return migrateV1Backup(input,catalog);
+  requireThat(s.schema === 2 && Array.isArray(s.seen) && unique(s.seen) && record(s.cards) && Array.isArray(s.completed) && unique(s.completed) && Array.isArray(s.attempts) && typeof s.pinyin === 'boolean' && num(s.minutes) && [10,15,20,25,30].includes(s.minutes), 'Invalid v2 state');
+  const allIds = new Set(catalog.lessons.flatMap(l => l.words.map(w => w.id)));
+  requireThat(s.seen.every(x => typeof x === 'string' && allIds.has(x)), 'Unknown word');
+  const seen = new Set<string>(s.seen), cards: Record<string, Card> = {};
+  for (const [key,c] of Object.entries(s.cards)) {
+    requireThat(allIds.has(key) && record(c) && num(c.stage,0,4) && num(c.due), 'Invalid review card');
+    cards[key] = {stage:c.stage,due:c.due};
+  }
+  const attempts: Attempt[] = s.attempts.map(a => {
+    requireThat(record(a) && str(a.lessonId) && num(a.time) && num(a.score) && num(a.total), 'Invalid attempt');
+    const l = catalog.lessons.find(l => l.id === a.lessonId);
+    requireThat(l && a.total === l.questions.length && a.score <= a.total, 'Invalid attempt score');
+    const result: Attempt = {lessonId:l.id,time:a.time,score:a.score,total:a.total};
+    if (a.mistakes !== undefined) {
+      const qs = new Set(l.questions.map(q => q.id));
+      requireThat(Array.isArray(a.mistakes) && unique(a.mistakes) && a.mistakes.length === a.total-a.score && a.mistakes.every(x => typeof x === 'string' && qs.has(x)), 'Invalid mistake IDs');
+      result.mistakes = [...a.mistakes];
+    }
+    return result;
+  });
+  const completed: string[] = [];
+  for (const l of catalog.lessons) {
+    if (!s.completed.includes(l.id)) continue;
+    requireThat(catalog.lessons.slice(0,catalog.lessons.indexOf(l)).every(x => completed.includes(x.id)) && l.words.every(w => seen.has(w.id)) && attempts.some(a => a.lessonId === l.id && a.score >= l.passCount), 'Invalid completion');
+    completed.push(l.id);
+  }
+  requireThat(completed.length === s.completed.length, 'Unknown completed lesson');
+  return {schema:2,seen:[...seen],cards,completed,attempts,pinyin:s.pinyin,minutes:s.minutes};
+}
+/** Complete a full quiz, preserve detailed error history. No fake mistakes for migrated V1 attempts. */
+export function recordAttempt(catalog: Catalog, state: State, lessonId: string, answers: readonly number[], now: number, learning: boolean) {
+  const lesson = catalog.lessons.find(l => l.id === lessonId);
+  requireThat(lesson && isUnlocked(catalog,state,lessonId) && num(now), 'Unavailable lesson');
+  const grade = gradeLesson(lesson,answers);
+  const attempt: Attempt = {lessonId,time:now,score:grade.score,total:grade.total,mistakes:grade.mistakes};
+  const completed = learning && grade.passed && lesson.words.every(w => state.seen.includes(w.id)) && !state.completed.includes(lessonId) ? [...state.completed,lessonId] : [...state.completed];
+  return {grade,state:{...state,completed,attempts:[...state.attempts,attempt]}};
+}
+/** Latest detailed attempt for each lesson; correct answers remove earlier mistakes. */
+export function mistakeNotebook(catalog: Catalog, state: State) {
+  return catalog.lessons.flatMap(lesson => {
+    const latest = [...state.attempts].reverse().find(a => a.lessonId === lesson.id && a.mistakes !== undefined);
+    return lesson.questions.filter(q => latest?.mistakes?.includes(q.id)).map(q => ({lessonId:lesson.id,lessonTitle:lesson.title,question:q}));
+  });
 }

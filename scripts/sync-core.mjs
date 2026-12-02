@@ -14,10 +14,10 @@ try {
   const compiled = readFileSync(join(tmp,'learning.js'),'utf8');
   const module = await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
   const catalog = module.readCatalog(JSON.parse(read('content/foundation.json')));
-  if (catalog.lessons.length !== 1 || catalog.lessons[0].id !== 'foundation-01') throw Error('Alpha UI currently supports exactly foundation-01');
+  if (catalog.lessons[0].id !== 'foundation-01') throw Error('Missing legacy foundation-01');
   const json = JSON.stringify(catalog).replaceAll('<','\\u003c');
   const core = compiled.replace(/^export /gm,'').trimEnd();
-  const block = start+'\nconst catalogData = '+json+';\nconst sources = catalogData.sources;\nconst { questions, passCount, ...lesson } = catalogData.lessons[0];\nconst learningCore = (()=>{\n'+core+'\nreturn {readCatalog,migrateV1Backup,planSession,gradeLesson};\n})();\n'+end;
+  const block = start+'\nconst catalogData = '+json+';\nconst sources = catalogData.sources;\nlet lesson = catalogData.lessons[0];\nlet questions = lesson.questions; let passCount = lesson.passCount;\nconst learningCore = (()=>{\n'+core+'\nreturn {readCatalog,migrateV1Backup,planSession,gradeLesson,emptyState,readBackup,isUnlocked,recordAttempt,mistakeNotebook};\n})();\n'+end;
   const html = read('index.html');
   const a = html.indexOf(start), b = html.indexOf(end);
   if(a<0 || b<a || html.indexOf(start,a+start.length)>=0 || html.indexOf(end,b+end.length)>=0) throw Error('Missing/duplicate generated block markers');

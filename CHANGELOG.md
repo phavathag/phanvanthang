@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0-dev.3 (đề xuất, chưa phát hành)
+- Hỗ trợ nhiều bài từ catalog, mở khóa tuần tự và tiến độ riêng từng bài.
+- Bài 02 thử nghiệm xưng hô/giới thiệu tên: 6 mẫu từ, 6 câu hỏi; giữ nguyên bài 01.
+- Thêm schema v2 kho riêng, nhập backup v1/v2, bảo toàn kho v1, cảnh báo dữ liệu lỗi và lưu thất bại.
+- Sổ tay lỗi sai từ lịch sử lần làm bài có chi tiết gần nhất.
+- TypeScript strict/build/check, 27/27 logic, 11/11 Chromium memory-only đạt. HTTP/IndexedDB/PWA/Safari/CI chưa nghiệm thu.
+
+
 ## 0.2.0-dev.2 (đề xuất, chưa phát hành)
 - Tích hợp Core TypeScript và catalog JSON đã biên dịch vào giao diện Alpha; gợi ý ôn/từ mới, chấm bài theo core.
 - Thêm trình sinh HTML có chế độ --check, kiểm thử chống lệch trong CI, cập nhật phiên cache.

@@ -30,3 +30,10 @@
 - Kiểm thử trên bản tệp này: TypeScript 5.8.3 strict, build/check đều đạt; Node.js 21/21 đạt; Chromium 375x812 memory-only 8/8 đạt, không lỗi JS chưa xử lý. HTTP localhost bị ERR_BLOCKED_BY_ADMINISTRATOR. Chưa xác nhận CI, IndexedDB qua reload, backup/restore thực tế, PWA offline hay Safari.
 - PR #1 vẫn mở, chưa có CI mới; main vẫn 0.1.0. Nhánh Core dựa trên PR #1; không merge/deploy. React/Vite/FSRS chưa tích hợp; UI chỉ hỗ trợ một bài, chưa có giáo trình HSK mới.
 - Tiếp theo: nghiệm thu PR #1, review core dev.2; xây giao diện nhiều bài và migration bền vững có rollback; tích hợp stack mục tiêu và FSRS khi có thể cài/kiểm thử.
+
+## 2026-12-03 – Core Learning V0.2 (dev.3)
+- Multi-Lesson Engine: 2 bài nhập môn, tổng 12 mục từ và 12 câu trắc nghiệm, bài 01 nguyên vẹn. Bài 02 thêm 6 từ 我、你、他、她、叫、名字, nguồn nghĩa/Pinyin/ngữ cảnh ghi trong catalog. Nội dung thử nghiệm AI, không gắn nhãn HSK hoặc expert-reviewed.
+- Tiến độ từng bài, mở khóa tuần tự, bảo vệ URL trực tiếp, lập kế hoạch từ mới/ôn và thống kê chung; lỗi sai được lưu theo câu hỏi ở lần làm bài mới. Dữ liệu V1 không có lỗi chi tiết.
+- Schema v2: chuyển dữ liệu khi đọc, ghi kho riêng (pvt-learning-v2), giữ nguyên kho v1; kiểm tra backup v1/v2; không đồng bộ ngược. Reset V2 không xóa V1. Nếu dữ liệu không hợp lệ, bảo toàn bản gốc, dùng bộ nhớ phiên và cảnh báo.
+- TypeScript strict và build/check đồng bộ đạt; Node 27/27 và Chromium 11/11 memory-only đạt; không lỗi JS chưa xử lý trong các luồng kiểm tra. Mock localStorage chứng minh giữ V1, ghi V2 riêng và không ghi đè bản V2 lỗi. HTTP bị chặn, chưa xác nhận IndexedDB thật, offline PWA, Safari, backup/restore qua HTTP hay CI. Thêm kiểm thử migration IndexedDB vào job browser.
+- PR #1 vẫn mở, chưa có CI mới; main vẫn V0.1.0 ở lần kiểm tra. Không merge/deploy. React/Vite/FSRS chưa tích hợp. Tiếp theo: nghiệm thu CI và lưu trữ thiết bị, tích hợp stack mục tiêu, mở rộng dạng bài, giáo trình Pinyin/thanh điệu sau khi có nguồn.

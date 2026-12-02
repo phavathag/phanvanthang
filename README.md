@@ -24,3 +24,10 @@ Xem [trạng thái](docs/PROJECT_STATE.md), [kế hoạch](docs/ROADMAP.md), [qu
 - Sau khi sửa giáo trình/core: dùng TypeScript 5.8.3, chạy `node scripts/sync-core.mjs` rồi `node scripts/sync-core.mjs --check`. CI kiểm tra tệp HTML sinh ra không bị lệch. UI Alpha hiện chỉ hỗ trợ đúng foundation-01.
 - Kế hoạch hôm nay dùng tiến độ thực, gợi ý từ mới/ôn đến hạn; chấm bài dùng gradeLesson. Chưa tự động điều phối toàn bộ buổi học. Lưu trữ vẫn dùng schema v1; migration v2 chỉ dùng trong bộ nhớ để tính kế hoạch. Không đổi kho IndexedDB.
 - Kiểm thử cục bộ: 21/21 Node, TypeScript strict và kiểm tra build đạt; 8/8 Chromium chế độ memory-only đạt. HTTP localhost bị chặn; chưa kiểm thử IndexedDB, offline thật, backup/restore qua HTTP và Safari/iPhone. Không phát hành trước khi nghiệm thu.
+
+## V0.2.0-dev.3 – Multi-Lesson Engine
+- Giao diện chung cho catalog nhiều bài; mở khóa tuần tự sau khi xem đủ từ và đạt bài kiểm tra trong luồng học; truy cập URL trực tiếp cũng kiểm tra mở khóa.
+- Bài 02 thử nghiệm: Xưng hô và giới thiệu tên (6 từ, 6 câu hỏi). Bài 01 giữ nguyên. Chữ Hán, Pinyin và nghĩa bài 02 được đối chiếu Chinese Tools, MDBG/CC-CEDICT và Cambridge; ví dụ/câu hỏi tự biên soạn, chưa chuyên gia duyệt, chưa đối chiếu đề cương HSK.
+- V2 đọc và chuyển dữ liệu v1 vào bộ nhớ, ghi vào kho riêng pvt-learning-v2 khi có thay đổi; giữ nguyên kho v1. V2 đọc backup v1/v2. Không đồng bộ ngược V2 sang v1. Reset V2 không xóa V1. Nếu dữ liệu lưu không hợp lệ, không ghi đè và cảnh báo chỉ lưu trong phiên.
+- Sổ tay lỗi sai hiển thị câu sai trong lần làm bài có dữ liệu chi tiết gần nhất của từng bài; không suy đoán lỗi từ lịch sử V1.
+- Kiểm thử 27/27 logic (gồm mock localStorage), 11/11 luồng giao diện Chromium memory-only, TypeScript strict và đồng bộ HTML đạt. Thử HTTP bị ERR_BLOCKED_BY_ADMINISTRATOR; kiểm thử IndexedDB thực, reload, offline, backup/restore và Safari chưa nghiệm thu. CI đã có bài kiểm tra migration IndexedDB; chưa chạy trên GitHub.
