@@ -41,3 +41,9 @@ Xem [trạng thái](docs/PROJECT_STATE.md), [kế hoạch](docs/ROADMAP.md), [qu
 ## V0.2.0-dev.5 – FSRS foundation
 - Official vendored ts-fsrs 5.4.2, MIT; migration model and adapter. Existing HTML and storage stay Dev.4.
 - Local regression 34/34 and model 6/6 passed. Official compile/adapter tests pending. Run `node scripts/test-fsrs.mjs` with TypeScript 5.8.3 on PATH. See [FSRS integration](docs/FSRS_INTEGRATION.md).
+
+## Dev.6 – Review state and CI repair
+- Verified all 21 vendored upstream files byte-for-byte using Git SHA-1 blob hashes against UPSTREAM.json. Terminal DNS still blocks npm/raw GitHub. Run 46939141422 failed at checkout (remote commit ref not found); rerun accepted, still queued at inspection.
+- Added pure V3 review transactions, legacy backup migration, full review history and actual due-card counts. No browser storage writes or UI changes yet. Correctly distinguish upstream log.due (previous review timestamp after first review) from previousDue and nextDue.
+- TypeScript strict and 18/18 model/state tests passed locally (6 prior + 12 new), using a deliberately mocked scheduler for state tests, not FSRS math. Added actual-upstream V3 comparison test to CI; not run yet.
+- CI now pins Ubuntu 24.04, checks out named ref and verifies exact expected SHA before tests, so it cannot report success on the wrong revision. This is an attempted checkout repair, not confirmed. Main remains unchanged; no release.

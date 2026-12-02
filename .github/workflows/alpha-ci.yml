@@ -8,21 +8,49 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref || github.ref }}
+          persist-credentials: false
+      - name: Verify checked-out revision
+        env:
+          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          actual="$(git rev-parse HEAD)"
+          if [ "$actual" != "$EXPECTED_SHA" ]; then
+            echo "::error::Expected revision $EXPECTED_SHA, got $actual. Ref changed or is not mirrored."
+            exit 1
+          fi
+          echo "Verified revision $actual"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test tests/alpha.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
-      - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs
+      - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "node scripts/test-fsrs.mjs"
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref || github.ref }}
+          persist-credentials: false
+      - name: Verify checked-out revision
+        env:
+          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          actual="$(git rev-parse HEAD)"
+          if [ "$actual" != "$EXPECTED_SHA" ]; then
+            echo "::error::Expected revision $EXPECTED_SHA, got $actual. Ref changed or is not mirrored."
+            exit 1
+          fi
+          echo "Verified revision $actual"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

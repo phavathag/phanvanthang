@@ -48,3 +48,20 @@ test('reject early review, invalid rating and invalid time',()=>{
   assert.throws(()=>reviewDue(old,0,old.due));assert.throws(()=>reviewDue(old,5,old.due));assert.throws(()=>reviewDue(old,3,NaN));
   const valid=reviewDue(old,3,old.due).card;assert.throws(()=>reviewDue(valid,3,valid.last_review-1));
 });
+
+test('V3 review transactions and JSON restore match actual upstream for repeated reviews',()=>{
+  const {readV3Backup,applyDueReview}=require(path.join(root,'src/review/state.js'));
+  const {readCatalog}=require(path.join(root,'src/core/learning.js'));
+  const catalog=readCatalog(require('../content/foundation.json'));
+  const id=catalog.lessons[0].words[0].id;
+  let s=readV3Backup({app:'phanvanthang',state:{schema:2,seen:[id],cards:{[id]:{stage:4,due:now}},completed:[],attempts:[],pinyin:true,minutes:15}},catalog);
+  let at=now;
+  for(const grade of [1,2,3,3,4,1,3]){
+    const expected=reviewDue(s.cards[id],grade,at);
+    s=applyDueReview(catalog,s,id,grade,at,reviewDue);
+    assert.deepEqual(s.cards[id],expected.card);
+    assert.deepEqual(readV3Backup(JSON.parse(JSON.stringify({app:'phanvanthang',state:s})),catalog),s);
+    at=s.cards[id].due;
+  }
+  assert.equal(s.reviewLog.length,7);
+});

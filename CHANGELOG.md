@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.6 (chưa phát hành)
+- V3 review state, migration, history, statistics and 12 new tests; 18/18 model/state tests pass with mocked scheduler.
+- Verify pinned upstream files (21/21), add actual FSRS integration test, pin CI runner and verify checked-out SHA. CI checkout repair not yet confirmed; no UI/storage integration or release.
+
+
 ## 0.2.0-dev.5 (FSRS foundation, chưa phát hành)
 - Thêm mã nguồn chính thức ts-fsrs 5.4.2, giấy phép MIT và SHA nguồn, model chuyển đổi, adapter và bộ kiểm thử đối chiếu.
 - 34/34 kiểm thử cũ và 6/6 model đạt cục bộ; chưa chạy biên dịch/kiểm thử upstream. HTML và lưu trữ vẫn Dev.4.

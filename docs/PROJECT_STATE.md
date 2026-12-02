@@ -48,3 +48,9 @@
 - Added official ts-fsrs 5.4.2 FSRS-6 source from pinned commit, MIT license, provenance, migration model, adapter and upstream test harness. Existing UI/storage remain Dev.4; not yet an FSRS release.
 - Reran core strict/sync, 34/34 regression tests and 6/6 migration tests locally, all passed. Direct terminal download of GitHub raw and npm still fails DNS; official compile and five adapter tests not executed. CI configured but no new run observed. Main unchanged, PR #1 pending.
 - Next: verify real FSRS test execution, then integrate UI/persistence/backup without overwriting V2, test offline/Safari. No merge/deploy.
+
+## Dev.6 – Review state and CI repair
+- Verified all 21 vendored upstream files byte-for-byte using Git SHA-1 blob hashes against UPSTREAM.json. Terminal DNS still blocks npm/raw GitHub. Run 46939141422 failed at checkout (remote commit ref not found); rerun accepted, still queued at inspection.
+- Added pure V3 review transactions, legacy backup migration, full review history and actual due-card counts. No browser storage writes or UI changes yet. Correctly distinguish upstream log.due (previous review timestamp after first review) from previousDue and nextDue.
+- TypeScript strict and 18/18 model/state tests passed locally (6 prior + 12 new), using a deliberately mocked scheduler for state tests, not FSRS math. Added actual-upstream V3 comparison test to CI; not run yet.
+- CI now pins Ubuntu 24.04, checks out named ref and verifies exact expected SHA before tests, so it cannot report success on the wrong revision. This is an attempted checkout repair, not confirmed. Main remains unchanged; no release.

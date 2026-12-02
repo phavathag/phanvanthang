@@ -12,7 +12,8 @@
     "esModuleInterop": true,
     "rootDir": ".",
     "noEmitOnError": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "rewriteRelativeImportExtensions": true
   },
   "include": [
     "src/review/**/*.ts",
