@@ -52,7 +52,7 @@ jobs:
       - run: python3 tests/checkout-regression.py
       - run: node --test tests/alpha.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
-      - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs
+      - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "node scripts/test-fsrs.mjs"
   browser:
     runs-on: ubuntu-24.04
@@ -86,9 +86,13 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
           test "$(git rev-parse --show-object-format)" = "$format"
           echo "Verified revision $actual ($format)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser_smoke.py
+      - run: npx --yes --package typescript@5.8.3 -c "python tests/review-storage-browser.py"

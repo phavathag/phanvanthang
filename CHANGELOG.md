@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.8 (storage foundation, chưa phát hành)
+- Thêm V3 IndexedDB backend riêng, giao dịch nguyên tử, kiểm tra revision chống ghi đè giữa tab, validation và phục hồi có kiểm soát.
+- TypeScript strict/ESM build và 28/28 model/state/store tests cục bộ đạt, 10 bài mới. Thêm 6 trường hợp IndexedDB thật vào CI, chưa chạy. UI/FSRS runtime chưa tích hợp, main không đổi.
+
+
 ## 0.2.0-dev.7 (CI repair, chưa phát hành)
 - Sửa checkout SHA-256, xác minh commit trước kiểm thử.
 - Thêm kiểm thử checkout 7/7 đạt trên Git SHA-1/SHA-256, kiểm tra đồng bộ workflow; chạy lại 52/52 test logic cũ/model/state đạt. Chưa xác nhận CI/FSRS thật. Không đổi UI/storage hoặc main.
