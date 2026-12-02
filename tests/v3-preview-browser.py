@@ -1,5 +1,7 @@
 """Full generated V3 app QA. Default: real HTTP/IndexedDB/PWA; --memory: isolated fixture."""
 import argparse
+import hashlib
+import re
 import json
 import os
 import subprocess
@@ -23,7 +25,10 @@ def run(page,context,out,url):
     else:
         # Keep the actual FSRS runtime and DOM. Substitute only persistence and legacy reader.
         bundle=(out/'review-runtime.js').read_text()
-        html=(out/'index.html').read_text().replace('<script src="./review-runtime.js"></script>','<script>'+bundle.replace('</script','<\\/script')+'''\nlet fixtureRaw,fixtureQueue=Promise.resolve();const api=globalThis.PVTReviewRuntime;
+        page_html=(out/'index.html').read_text()
+        runtime_tag=re.search(r'<script src="\./review-runtime\.js" integrity="sha256-[A-Za-z0-9+/=]+"></script>',page_html)
+        assert runtime_tag, 'Missing runtime integrity attribute'
+        html=page_html.replace(runtime_tag.group(0),'<script>'+bundle.replace('</script','<\\/script')+'''\nlet fixtureRaw,fixtureQueue=Promise.resolve();const api=globalThis.PVTReviewRuntime;
         globalThis.PVTReviewRuntime={...api,openReviewBackend:async()=>({read:async()=>structuredClone(fixtureRaw),change(fn){const p=fixtureQueue.then(()=>{fixtureRaw=structuredClone(fn(structuredClone(fixtureRaw)));return structuredClone(fixtureRaw)});fixtureQueue=p.catch(()=>{});return p},close(){}})};
         globalThis.qaStored=()=>structuredClone(fixtureRaw);</script>''')
         html=html.replace('async function readLegacy(){','async function readLegacy(){return {app:"phanvanthang",state:'+json.dumps(LEGACY)+'}}\nasync function unusedLegacy(){',1)
@@ -66,17 +71,20 @@ def run(page,context,out,url):
     assert not errors,errors
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--memory',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--memory',action='store_true');parser.add_argument('--engine',choices=['chromium','webkit'],default='chromium');args=parser.parse_args()
     with TemporaryDirectory() as tmp:
         out=Path(tmp)/'preview'
         subprocess.run(['node','scripts/build-v3-preview.mjs',str(out)],cwd=ROOT,check=True)
+        release=json.loads((out/'release.json').read_text())
+        for item in [*release['assets'],release['serviceWorker']]:
+            data=(out/item['path']).read_bytes();assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256']
         (out/'seed.html').write_text('<!doctype html><title>Legacy fixture</title>')
         server=None;url=None
         if not args.memory:
             server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=out));Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
         try:
             with sync_playwright() as p:
-                browser=p.chromium.launch(headless=True,executable_path=os.environ.get('PVT_CHROMIUM'));context=browser.new_context(offline=args.memory,accept_downloads=True);run(context.new_page(),context,out,url);browser.close()
+                browser=getattr(p,args.engine).launch(headless=True,executable_path=os.environ.get('PVT_CHROMIUM') if args.engine=='chromium' else None);context=browser.new_context(offline=args.memory,accept_downloads=True);run(context.new_page(),context,out,url);browser.close()
         finally:
             if server:server.shutdown();server.server_close()
     print('V3 preview passed ('+('memory fixture' if args.memory else 'real HTTP/IndexedDB/PWA')+')')

@@ -50,13 +50,13 @@ jobs:
           assert Path('.github/workflows/alpha-ci.yml').read_text().count(inline) == 2
           PY
       - run: python3 tests/checkout-regression.py
-      - run: node --test tests/alpha.test.mjs
+      - run: node --test tests/alpha.test.mjs tests/preview-release.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
       - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "node scripts/test-fsrs.mjs"
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout exact revision with matching Git object format
         env:
@@ -98,6 +98,8 @@ jobs:
       - run: npx --yes --package typescript@5.8.3 -c "python tests/review-storage-browser.py"
       - run: npx --yes --package typescript@5.8.3 -c "python tests/review-panel-browser.py"
       - run: npx --yes --package typescript@5.8.3 -c "python tests/v3-preview-browser.py"
+      - run: python -m playwright install --with-deps webkit
+      - run: npx --yes --package typescript@5.8.3 -c "python tests/v3-preview-browser.py --engine webkit"
       - run: npx --yes --package typescript@5.8.3 -c "node scripts/build-v3-preview.mjs preview-v3"
       - uses: actions/upload-artifact@v4
         with:

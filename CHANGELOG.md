@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.12 (release integrity, chưa phát hành)
+- Sửa locator Playwright chọn đáp án chính xác, thêm metadata SHA-256, cache theo bản dựng và kiểm tra toàn vẹn runtime. 7/7 test release/worker mô phỏng đạt cục bộ.
+- Dev.11 CI push đạt toàn bộ, gồm HTTP/IndexedDB/PWA V3; PR CI lỗi locator. Thêm kiểm thử WebKit và kiểm tra hash gói phát hành; CI Dev.12 chưa nghiệm thu. Main không đổi.
+
+
 ## 0.2.0-dev.11 (V3 preview, chưa phát hành)
 - Build bản xem trước độc lập, nối năm màn hình với FSRS và V3 snapshot, đọc V1/V2 không ghi đè. Thêm build/runtime cache, cổng kiểm tra browser và CI artifact.
 - 77/77 test Node và 6/6 luồng Chromium với kho mô phỏng đạt cục bộ. HTTP/IndexedDB/PWA tích hợp chưa nghiệm thu; root index.html và main giữ nguyên.
