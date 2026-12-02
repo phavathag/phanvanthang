@@ -1,0 +1,12 @@
+# Kế hoạch triển khai theo mốc
+
+| Mốc | Sản phẩm | Điều kiện hoàn thành |
+|---|---|---|
+| 0.1 Alpha | Bài chào hỏi, logo, lưu tiến độ, quiz | Deploy thật và nghiệm thu trình duyệt |
+| 0.2 | Core React/TS/Vite, dữ liệu ổn định, FSRS | Test logic + regression backup |
+| 0.3 | Nhập môn Pinyin, thanh điệu, chữ Hán, giao tiếp | Nguồn và audio phù hợp; từng bài được rà soát |
+| 0.5 | HSK 1 theo đề cương đã xác minh | Ma trận độ bao phủ, nội dung theo lô, nhiều dạng bài |
+| 0.9 | PWA ổn định, mock exam và backup | Kiểm thử iPhone/Android/desktop, đề thi đúng phiên bản |
+| 1.0 | Bản ổn định kỹ thuật HSK 1 | Không lỗi nghiêm trọng đã biết; minh bạch AI và giới hạn |
+
+Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. Không mở rộng cấp độ nếu nền tảng chưa ổn định.
