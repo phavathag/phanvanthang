@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.13 (QA gate, chưa phát hành)
+- Dev.12 CI Node 84/84, Chromium và IndexedDB/PWA đạt; WebKit sáu luồng đạt, offline reload lỗi nội bộ. Artifact chưa tạo.
+- Nghiệm thu cache thực bằng SHA-256, HTTP no-store và origin ngừng thật trên hai engine; giữ Chromium offline emulation. Helper HTTP đã kiểm tra cục bộ, toàn bộ Dev.13 CI chưa nghiệm thu. Preview version dev.13, không thay đổi dữ liệu hoặc production.
+- Thêm cổng nghiệm thu RC và checklist thiết bị thật. Không tự động merge/deploy.
+
 ## 0.2.0-dev.12 (release integrity, chưa phát hành)
 - Sửa locator Playwright chọn đáp án chính xác, thêm metadata SHA-256, cache theo bản dựng và kiểm tra toàn vẹn runtime. 7/7 test release/worker mô phỏng đạt cục bộ.
 - Dev.11 CI push đạt toàn bộ, gồm HTTP/IndexedDB/PWA V3; PR CI lỗi locator. Thêm kiểm thử WebKit và kiểm tra hash gói phát hành; CI Dev.12 chưa nghiệm thu. Main không đổi.

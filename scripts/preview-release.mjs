@@ -1,7 +1,7 @@
 /** Immutable V3 preview cache. Generated assets are a single verified release. */
 import { createHash } from 'node:crypto';
 
-export const PREVIEW_VERSION = 'v0.2.0-dev.12-preview';
+export const PREVIEW_VERSION = 'v0.2.0-dev.13-preview';
 const paths = ['index.html','review-runtime.js','manifest.webmanifest','assets/app-icon.svg'];
 const digest = (bytes,encoding='hex') => createHash('sha256').update(bytes).digest(encoding);
 

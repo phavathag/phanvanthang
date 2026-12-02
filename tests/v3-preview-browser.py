@@ -6,18 +6,19 @@ import json
 import os
 import subprocess
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
+from preview_http import PreviewHandler, stop_origin
 
 ROOT=Path(__file__).resolve().parents[1]
 LEGACY={'schema':2,'seen':['f01-nihao'],'cards':{'f01-nihao':{'stage':3,'due':123}},'completed':[],'attempts':[],'pinyin':True,'minutes':15}
 READ_DB='''async key=>{return await new Promise((resolve,reject)=>{const r=indexedDB.open(key);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('data','readonly'),g=tx.objectStore('data').get('state');tx.oncomplete=()=>{db.close();resolve(g.result)};tx.onabort=()=>{db.close();reject(tx.error)}}})}'''
 SEED='''async fixture=>{await new Promise((resolve,reject)=>{const r=indexedDB.open('pvt-learning-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('data','readwrite');tx.objectStore('data').put(fixture,'state');tx.oncomplete=()=>{db.close();resolve()};tx.onabort=()=>{db.close();reject(tx.error)}}})}'''
 
-def run(page,context,out,url):
+def run(page,context,out,url,server=None,engine='chromium'):
     errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     if url:
         page.goto(url+'seed.html');page.evaluate(SEED,LEGACY);page.goto(url)
@@ -66,8 +67,49 @@ def run(page,context,out,url):
         assert page.evaluate(READ_DB,'pvt-learning-v2')==LEGACY
         page.reload();expect(page.locator('#minutes')).to_have_value('30');assert saved()['state']==exported['state']
         page.wait_for_function('!!navigator.serviceWorker.controller',timeout=20000)
-        context.set_offline(True);page.reload();expect(page.locator('#minutes')).to_have_value('30');page.locator('#nav a[href="#/review"]').click();expect(page.locator('main')).to_contain_text('FSRS');assert saved()['state']==exported['state']
-        print('PASS V2 untouched; V3 reload and offline PWA')
+        # Verify the actual browser cache, not only the generated files on disk.
+        release=json.loads((out/'release.json').read_text())
+        assert page.evaluate("""async release=>{
+            const scope=new URL((await navigator.serviceWorker.ready).scope);
+            const name='pvt-v3-preview:'+scope.pathname+':'+release.revision;
+            if(!await caches.has(name))return false;
+            const cache=await caches.open(name);
+            for(const asset of release.assets){
+                const response=await cache.match(new URL(asset.path,scope).href);
+                if(!response)return false;
+                const bytes=await response.arrayBuffer();
+                const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
+                    b=>b.toString(16).padStart(2,'0')).join('');
+                if(bytes.byteLength!==asset.bytes||digest!==asset.sha256)return false;
+            }
+            return true;
+        }""",release), 'Browser precache does not match release.json'
+        print('PASS real browser precache hashes',flush=True)
+        # WebKit raised an internal navigation error under Playwright offline
+        # emulation. Test actual origin unavailability on both engines instead
+        # of suppressing a failed navigation. HTTP caching is disabled.
+        stop_origin(server)
+        print('PASS origin stopped; connection refused',flush=True)
+        page.reload()
+        expect(page.locator('#minutes')).to_have_value('30')
+        assert saved()['state']==exported['state']
+        # A fresh query URL cannot be satisfied by a cached navigation URL.
+        page.goto(url+'?offline-qa=1#/profile')
+        expect(page.locator('#minutes')).to_have_value('30')
+        assert page.evaluate('!!navigator.serviceWorker.controller')
+        assert saved()['state']==exported['state']
+        print('PASS reload and fresh navigation with origin unavailable',flush=True)
+        if engine=='chromium':
+            # Retain the existing simulated offline regression as well.
+            context.set_offline(True)
+            page.reload()
+            expect(page.locator('#minutes')).to_have_value('30')
+            print('PASS Chromium offline emulation',flush=True)
+        page.locator('#nav a[href="#/review"]').click()
+        expect(page.locator('main')).to_contain_text('FSRS')
+        assert saved()['state']==exported['state']
+        assert page.evaluate(READ_DB,'pvt-learning-v2')==LEGACY
+        print('PASS V2 untouched; V3 state and FSRS available without origin')
     assert not errors,errors
 
 def main():
@@ -81,10 +123,10 @@ def main():
         (out/'seed.html').write_text('<!doctype html><title>Legacy fixture</title>')
         server=None;url=None
         if not args.memory:
-            server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=out));Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
+            server=ThreadingHTTPServer(('127.0.0.1',0),partial(PreviewHandler,directory=out));Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/'
         try:
             with sync_playwright() as p:
-                browser=getattr(p,args.engine).launch(headless=True,executable_path=os.environ.get('PVT_CHROMIUM') if args.engine=='chromium' else None);context=browser.new_context(offline=args.memory,accept_downloads=True);run(context.new_page(),context,out,url);browser.close()
+                browser=getattr(p,args.engine).launch(headless=True,executable_path=os.environ.get('PVT_CHROMIUM') if args.engine=='chromium' else None);context=browser.new_context(offline=args.memory,accept_downloads=True);run(context.new_page(),context,out,url,server,args.engine);browser.close()
         finally:
             if server:server.shutdown();server.server_close()
     print('V3 preview passed ('+('memory fixture' if args.memory else 'real HTTP/IndexedDB/PWA')+')')

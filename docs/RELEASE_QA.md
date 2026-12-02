@@ -1,0 +1,38 @@
+# V0.2 Release Candidate – QA gate
+
+Status: Dev.13 preview, not a release candidate approved for publication.
+Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
+
+## Verified baseline (Dev.12)
+- Commit: a69c5ddecfb956d083226533a0a4c67f82857f575a4c5543b4b96b7aea5e30f7.
+- [Push CI](https://github.com/phavathag/phanvanthang/actions/runs/46989699843) and [PR CI](https://github.com/phavathag/phanvanthang/actions/runs/46989708960): both failed WebKit offline reload.
+- Node: 84/84 passed. SHA-256 checkout, TypeScript strict, FSRS actual upstream, Chromium HTTP, V3 IndexedDB, migration, backup/restore, PWA: passed on baseline.
+- WebKit: six V3 flows passed; Playwright offline emulation then failed at reload. Root cause not established. No Dev.12 artifact.
+
+## Required on exact candidate SHA
+- [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.
+- [ ] Push and PR jobs test the same recorded candidate head SHA and complete successfully.
+- [ ] Node regression, pinned FSRS upstream integrity and TypeScript build pass.
+- [ ] Chromium and WebKit exercise actual HTTP, legacy V2 read-only migration, FSRS review, free practice, lesson/quiz, V3 backup/reset/restore, reload.
+- [ ] Browser CacheStorage bytes match release.json SHA-256. Origin stopped and socket refuses connections. Both engines reload and navigate to a fresh query URL without origin; saved state and FSRS remain accessible. Chromium additionally passes offline emulation.
+- [ ] Artifact produced only after browser gate; verify all four assets and sw.js hashes and file lengths against release.json; reproduce build twice from same inputs.
+- [ ] Run physical device checks below; do not treat Linux WebKit as iPhone Safari.
+- [ ] Record unresolved architecture gaps (React/Vite/Dexie/Zod/Hanzi Writer and target PWA stack); preview is interim, not evidence of Blueprint completion.
+- [ ] Owner explicitly approves merge order and release. No publish from this checklist.
+
+## Device checklist (isolated preview, synthetic learner data only)
+Use an owner-approved HTTPS preview or a local HTTPS test host with a separate origin. Do not replace the public website or clear real learner data. Export existing learner data separately before any version switch. Record build revision, OS, browser version, date, result and error text. Do not upload actual learner backups.
+
+| Case | iPhone Safari | Android Chrome | Desktop |
+|---|---|---|---|
+| Open all five screens and check mobile layout | Pending | Pending | Pending |
+| Learn, quiz, FSRS four ratings, reload | Pending | Pending | Pending |
+| Export synthetic JSON, reset test data, restore | Pending | Pending | Pending |
+| Install/add to home screen where supported | Pending | Pending | Pending |
+| Wait for SW control, airplane mode, reload and reopen | Pending | Pending | Pending |
+| Offline review, reload, reconnect and verify history | Pending | Pending | Pending |
+| Two tabs: conflicting writes fail closed | Pending | Pending | Pending |
+| Existing legacy data retained; malformed import rejected | Pending | Pending | Pending |
+| Update with previous preview cached; no mixed runtime | Pending | Pending | Pending |
+
+Stop release if any data loss, broken navigation, stale mixed release or critical offline failure occurs. Content expansion follows technical gates and CONTENT_RULES.md; no expert approval or HSK coverage claims without evidence.
