@@ -7,6 +7,7 @@ Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thi�
 - Website tĩnh, HTML/CSS/JavaScript, không cần npm install, backend hay API trả phí.
 - GitHub Pages: Deploy from a branch, main, /(root). Giữ nguyên .nojekyll.
 - Kiểm tra logic: Node.js 22, chạy `node --test tests/alpha.test.mjs`.
+- Kiểm thử trình duyệt (chỉ công cụ phát triển, không phụ thuộc runtime): `python -m pip install playwright==1.57.0`, `python -m playwright install chromium`, `python tests/browser_smoke.py`. Dùng `--memory-only` nếu localhost bị chặn; chế độ này không kiểm tra lưu bền vững/offline thật.
 - Để thử PWA, mở website qua HTTPS, chờ Service Worker hoạt động, tải lại rồi thử chế độ máy bay. Tính năng chỉ được nghiệm thu sau khi thử trên thiết bị thật.
 - Lưu tiến độ cục bộ, xuất JSON trong Cá nhân trước khi xóa dữ liệu trình duyệt. Không tải tệp sao lưu lên GitHub.
 

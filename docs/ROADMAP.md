@@ -9,4 +9,4 @@
 | 0.9 | PWA ổn định, mock exam và backup | Kiểm thử iPhone/Android/desktop, đề thi đúng phiên bản |
 | 1.0 | Bản ổn định kỹ thuật HSK 1 | Không lỗi nghiêm trọng đã biết; minh bạch AI và giới hạn |
 
-Mốc 0.1: GitHub Pages deploy đã thành công; chưa nghiệm thu trình duyệt. Bản 0.1.1 bổ sung PWA cơ bản và kiểm thử hồi quy, đang chờ duyệt PR. Không mở rộng cấp độ nếu nền tảng chưa ổn định.
+Mốc 0.1: GitHub Pages deploy đã thành công; 8/8 luồng giao diện Chromium (chế độ lưu trong phiên) đã đạt; còn CI HTTP và Safari/iPhone. Bản 0.1.1 bổ sung PWA cơ bản và kiểm thử hồi quy, đang chờ duyệt PR. Không mở rộng cấp độ nếu nền tảng chưa ổn định.
