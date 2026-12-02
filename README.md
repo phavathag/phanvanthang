@@ -31,3 +31,9 @@ Xem [trạng thái](docs/PROJECT_STATE.md), [kế hoạch](docs/ROADMAP.md), [qu
 - V2 đọc và chuyển dữ liệu v1 vào bộ nhớ, ghi vào kho riêng pvt-learning-v2 khi có thay đổi; giữ nguyên kho v1. V2 đọc backup v1/v2. Không đồng bộ ngược V2 sang v1. Reset V2 không xóa V1. Nếu dữ liệu lưu không hợp lệ, không ghi đè và cảnh báo chỉ lưu trong phiên.
 - Sổ tay lỗi sai hiển thị câu sai trong lần làm bài có dữ liệu chi tiết gần nhất của từng bài; không suy đoán lỗi từ lịch sử V1.
 - Kiểm thử 27/27 logic (gồm mock localStorage), 11/11 luồng giao diện Chromium memory-only, TypeScript strict và đồng bộ HTML đạt. Thử HTTP bị ERR_BLOCKED_BY_ADMINISTRATOR; kiểm thử IndexedDB thực, reload, offline, backup/restore và Safari chưa nghiệm thu. CI đã có bài kiểm tra migration IndexedDB; chưa chạy trên GitHub.
+
+## V0.2.0-dev.4 – Exercise Engine
+- Mục Kiểm tra → Luyện tập đa dạng; chỉ luyện bài đã mở khóa và xem đủ từ. Bộ sinh bài và chấm đáp án TypeScript dùng catalog hiện có, xáo trộn xác định theo seed.
+- Ghép từ/nghĩa, nhận diện Pinyin, nhập chữ Hán, nghe chọn nghĩa bằng giọng Quan thoại cục bộ. Bài 02 có thêm sắp xếp câu đã dạy trong phần intro; không thêm từ vựng mới. Không yêu cầu phân biệt từ đồng âm chỉ qua âm thanh. Câu gõ chấm khớp chữ giản thể, ghép/sắp xếp tính đúng khi tất cả đúng; có thể bỏ qua.
+- Điểm luyện tập chỉ tồn tại trong phiên, không sửa điểm kiểm tra, mở khóa bài, sổ tay lỗi sai, lịch ôn hoặc schema V2. Không tuyên bố đánh giá phát âm/HSK. Bài tập AI thử nghiệm chưa chuyên gia duyệt.
+- Kiểm thử: TypeScript strict, đồng bộ HTML đạt; 34/34 kiểm thử Node (13 Alpha + 14 Core + 7 Exercise), 18/18 luồng Chromium memory-only, TTS có/không có giọng được mô phỏng, chưa xác minh âm thanh thật. Chạy `node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs` cùng bộ Alpha. HTTP localhost vẫn bị chặn, CI/Safari/IndexedDB/offline thực tế chưa nghiệm thu.

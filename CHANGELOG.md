@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-dev.4 (đề xuất, chưa phát hành)
+- Thêm 5 dạng luyện tập hướng dữ liệu: ghép nghĩa, Pinyin, gõ chữ Hán, sắp xếp câu đã học, nghe TTS cục bộ.
+- Kiểm tra đáp án, bỏ qua không trừ điểm, tránh câu nghe phân biệt đồng âm, phản hồi và tổng kết trong phiên; không đổi schema hay lịch sử kiểm tra.
+- Giữ nguyên 12 từ/12 câu kiểm tra, thêm mẫu câu bài 02; cập nhật cache và CI.
+- TypeScript strict/sync check đạt; 34/34 Node, 18/18 Chromium memory-only đạt; TTS mô phỏng, HTTP/IndexedDB/offline/Safari/CI chưa nghiệm thu.
+
+
 ## 0.2.0-dev.3 (đề xuất, chưa phát hành)
 - Hỗ trợ nhiều bài từ catalog, mở khóa tuần tự và tiến độ riêng từng bài.
 - Bài 02 thử nghiệm xưng hô/giới thiệu tên: 6 mẫu từ, 6 câu hỏi; giữ nguyên bài 01.

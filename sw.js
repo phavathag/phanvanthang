@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = 'pvt-alpha:' + scope.pathname + ':';
-const cacheName = prefix + 'v0.2.0-dev.3';
+const cacheName = prefix + 'v0.2.0-dev.4';
 const app = new URL('index.html', scope).href;
 const files = ['', 'index.html', 'manifest.webmanifest', 'assets/app-icon.svg'].map(p => new URL(p, scope).href);
 self.addEventListener('install', event => {

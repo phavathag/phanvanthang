@@ -16,7 +16,7 @@ jobs:
           node-version: '22'
       - run: node --test tests/alpha.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
-      - run: node --experimental-strip-types --test tests/core.test.mjs
+      - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10

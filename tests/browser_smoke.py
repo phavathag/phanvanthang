@@ -81,6 +81,85 @@ def run(page, context, url):
     expect(page.locator('main')).to_contain_text('我 là tôi.')
     print('PASS mistake notebook')
 
+    # The formative practice flow must not alter completed lessons or assessment history.
+    catalog = json.loads((ROOT / 'content/foundation.json').read_text(encoding='utf-8'))
+    words = catalog['lessons'][1]['words']
+    page.locator('#nav a[href="#/exam"]').click()
+    history = page.locator('main .card').filter(has=page.get_by_role('heading',name='L\u1ecbch s\u1eed ki\u1ec3m tra',exact=True))
+    expect(history).to_be_visible()
+    original_history = history.inner_text()
+    page.locator('main a[href="#/practice"]').click()
+    page.locator('[data-action=practice-start][data-lesson=foundation-02]').click()
+    expect(page.locator('main h1')).to_have_text('Gh\u00e9p t\u1eeb v\u1edbi ngh\u0129a')
+    page.locator('[data-action=practice-check]').click()
+    expect(page.locator('#notice')).to_be_visible()
+    for i in range(page.locator('.practice-match').count()):
+        hanzi = page.locator(f'label[for=practice-match-{i}]').inner_text().strip()
+        meaning = next(w['meaning'] for w in words if w['hanzi'] == hanzi)
+        page.locator(f'#practice-match-{i}').select_option(label=meaning)
+    page.locator('[data-action=practice-check]').click()
+    expect(page.locator('.feedback')).to_contain_text('Ch\u00ednh x\u00e1c')
+    page.locator('[data-action=practice-next]').click()
+    print('PASS matching and invalid answer guard')
+    expect(page.locator('main h1')).to_have_text('Nh\u1eadn di\u1ec7n Pinyin')
+    hanzi = page.locator('main h2[lang=zh-CN]').inner_text()
+    pinyin = next(w['pinyin'] for w in words if w['hanzi'] == hanzi)
+    page.locator('[data-action=practice-choice]').filter(has_text=pinyin).click()
+    expect(page.locator('.feedback')).to_contain_text('Ch\u00ednh x\u00e1c')
+    page.locator('[data-action=practice-next]').click()
+    print('PASS pinyin choice')
+    expect(page.locator('main h1')).to_have_text('Nh\u1eadp ch\u1eef H\u00e1n')
+    page.locator('#practice-type').fill('not-hanzi')
+    page.locator('[data-action=practice-check]').click()
+    expect(page.locator('.feedback')).to_contain_text('Ch\u01b0a \u0111\u00fang')
+    page.locator('[data-action=practice-next]').click()
+    print('PASS typed wrong answer feedback')
+    expect(page.locator('main h1')).to_have_text('S\u1eafp x\u1ebfp c\u00e2u')
+    tokens = catalog['lessons'][1]['practiceSentences'][0]['tokens']
+    page.locator('[data-action=practice-token]').filter(has_text=tokens[0]).click()
+    page.locator('[data-action=practice-undo]').click()
+    for token in tokens: page.locator('[data-action=practice-token]').filter(has_text=token).click()
+    page.locator('[data-action=practice-check]').click()
+    expect(page.locator('.feedback')).to_contain_text('Ch\u00ednh x\u00e1c')
+    page.locator('[data-action=practice-next]').click()
+    print('PASS sentence ordering and undo')
+    expect(page.locator('main h1')).to_contain_text('(TTS)')
+    expect(page.locator('[data-action=practice-choice]').first).to_be_disabled()
+    # Mock missing local voice; no claim of actual audio validation.
+    page.evaluate("Object.defineProperty(speechSynthesis,'getVoices',{configurable:true,value:()=>[]})")
+    page.locator('[data-action=practice-audio]').click()
+    expect(page.locator('main .alert')).to_contain_text('Kh\u00f4ng ph\u00e1t')
+    page.locator('[data-action=practice-skip]').click()
+    expect(page.locator('#practice-score')).to_have_text('3/4')
+    expect(page.locator('main')).to_contain_text('1 b\u1ecf qua')
+    print('PASS missing TTS skipped without score penalty')
+    page.locator('[data-action=practice-restart]').click()
+    page.locator('[data-action=practice-start][data-lesson=foundation-02]').click()
+    for _ in range(4): page.locator('[data-action=practice-skip]').click()
+    # Mock onend and verify actual target is not the ambiguous homophone pair.
+    page.evaluate("""() => {
+      Object.defineProperty(speechSynthesis,'getVoices',{configurable:true,value:()=>[{localService:true,lang:'zh-CN'}]});
+      window.SpeechSynthesisUtterance=function(text){this.text=text;};
+      Object.defineProperty(speechSynthesis,'speak',{configurable:true,value:u=>{window.__spoken=u.text;u.onend();}});
+      Object.defineProperty(speechSynthesis,'cancel',{configurable:true,value:()=>{}});
+    }""")
+    page.locator('[data-action=practice-audio]').click()
+    spoken = page.evaluate('window.__spoken')
+    target = next(w for w in words if w['hanzi']==spoken)
+    assert len([w for w in words if w['pinyin']==target['pinyin']]) == 1
+    page.locator('[data-action=practice-choice]').filter(has_text=target['meaning']).click()
+    expect(page.locator('.feedback')).to_contain_text('Ch\u00ednh x\u00e1c')
+    page.locator('[data-action=practice-next]').click()
+    expect(page.locator('#practice-score')).to_have_text('1/1')
+    print('PASS mocked TTS playback gate and correct answer')
+    page.locator('main a[href="#/exam"]').click()
+    expect(history).to_have_text(original_history, use_inner_text=True)
+    page.locator('main a[href="#/mistakes"]').click()
+    expect(page.locator('main')).to_contain_text('Ch\u1eef n\u00e0o ch\u1ec9 ng\u01b0\u1eddi \u0111ang n\u00f3i?')
+    page.locator('#nav a[href="#/home"]').click()
+    expect(page.locator('.stats')).to_contain_text('2/2')
+    print('PASS formative exercises leave existing progress and mistake notebook unchanged')
+
     if url:
         # Wait for the serialized save to finish, rather than using a sleep.
         page.wait_for_function("""async () => {

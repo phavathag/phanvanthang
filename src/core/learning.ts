@@ -2,7 +2,8 @@
 export type Source = { title: string; url: string };
 export type Word = { id: string; hanzi: string; pinyin: string; meaning: string; note: string; source: number[] };
 export type Question = { id: string; word: string; prompt: string; options: string[]; answer: number; explanation: string };
-export type Lesson = { id: string; title: string; objective: string; status: string; version: string; words: Word[]; questions: Question[]; passCount: number; intro?: string[] };
+export type PracticeSentence = { id: string; tokens: string[]; meaning: string; explanation: string };
+export type Lesson = { id: string; title: string; objective: string; status: string; version: string; words: Word[]; questions: Question[]; passCount: number; intro?: string[]; practiceSentences?: PracticeSentence[] };
 export type Catalog = { schema: 1; sources: Source[]; lessons: Lesson[] };
 export type Card = { stage: number; due: number };
 export type Attempt = { lessonId: string; time: number; score: number; total: number; mistakes?: string[] };
@@ -22,6 +23,7 @@ export function readCatalog(input: unknown): Catalog {
     requireThat(record(l) && id(l.id) && !lessonIds.has(l.id) && str(l.title) && str(l.objective) && str(l.version) && str(l.status) && ['ai-reviewed-draft','source-checked','published-alpha'].includes(l.status), 'Invalid lesson');
     lessonIds.add(l.id);
     requireThat(l.intro === undefined || (Array.isArray(l.intro) && l.intro.every(str)), 'Invalid lesson intro');
+    requireThat(l.practiceSentences === undefined || (Array.isArray(l.practiceSentences) && l.practiceSentences.every(s => record(s) && id(s.id) && str(s.meaning) && str(s.explanation) && Array.isArray(s.tokens) && s.tokens.length >= 2 && s.tokens.length <= 8 && s.tokens.every(str) && unique(s.tokens)) && unique(l.practiceSentences.map(s => s.id))), 'Invalid practice sentence');
     requireThat(Array.isArray(l.words) && l.words.length > 0 && Array.isArray(l.questions) && l.questions.length > 0 && num(l.passCount, 1, l.questions.length), 'Invalid lesson size');
     const local = new Set<string>();
     for (const w of l.words) {
@@ -130,4 +132,64 @@ export function mistakeNotebook(catalog: Catalog, state: State) {
     const latest = [...state.attempts].reverse().find(a => a.lessonId === lesson.id && a.mistakes !== undefined);
     return lesson.questions.filter(q => latest?.mistakes?.includes(q.id)).map(q => ({lessonId:lesson.id,lessonTitle:lesson.title,question:q}));
   });
+}
+
+/** Formative practice is intentionally separate from assessment and persisted progress. */
+export type PracticeTask =
+  | { id: string; kind: 'match'; pairs: {hanzi:string; meaning:string}[]; options: string[] }
+  | { id: string; kind: 'pinyin' | 'listen'; prompt: string; options: string[]; answer: number; audioWordId?: string }
+  | { id: string; kind: 'type'; prompt: string; expected: string }
+  | { id: string; kind: 'order'; prompt: string; tokens: string[]; expected: string[] };
+export type PracticeAnswer = number | string | number[];
+export function practiceTasks(lesson: Lesson, seed: number): PracticeTask[] {
+  requireThat(num(seed,0,4294967295), 'Invalid practice seed');
+  let n=seed;
+  const random=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
+  function shuffle<T>(items: readonly T[]): T[] {
+    const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;
+  }
+  const distinct=(words: Word[], key: (w: Word)=>string)=>words.filter((w,i)=>words.findIndex(x=>key(x)===key(w))===i);
+  const words=shuffle(lesson.words), tasks:PracticeTask[]=[];
+  const meanings=distinct(distinct(words,w=>w.hanzi),w=>w.meaning);
+  if(meanings.length>=2){
+    const pairs=meanings.slice(0,Math.min(3,meanings.length)).map(w=>({hanzi:w.hanzi,meaning:w.meaning}));
+    tasks.push({id:lesson.id+'-match',kind:'match',pairs,options:shuffle(pairs.map(w=>w.meaning))});
+  }
+  const readings=distinct(words,w=>w.pinyin);
+  if(readings.length>=2){
+    const target=readings[0], options=shuffle(readings.slice(0,3).map(w=>w.pinyin));
+    tasks.push({id:target.id+'-pinyin',kind:'pinyin',prompt:target.hanzi,options,answer:options.indexOf(target.pinyin)});
+  }
+  // A prompt with multiple written answers is not appropriate for exact typing.
+  const uniqueMeaning=words.find(w=>words.filter(x=>x.meaning===w.meaning).length===1);
+  if(uniqueMeaning)tasks.push({id:uniqueMeaning.id+'-type',kind:'type',prompt:uniqueMeaning.meaning,expected:uniqueMeaning.hanzi});
+  const sentence=lesson.practiceSentences?.[0];
+  if(sentence){
+    let tokens=shuffle(sentence.tokens);
+    if(tokens.every((t,i)=>t===sentence.tokens[i]))tokens=[...tokens.slice(1),tokens[0]];
+    tasks.push({id:lesson.id+'-'+sentence.id,kind:'order',prompt:sentence.meaning,tokens,expected:[...sentence.tokens]});
+  }
+  // Never ask listeners to distinguish homophones solely by sound.
+  const target=meanings.find(w=>words.filter(x=>x.pinyin===w.pinyin).length===1);
+  if(target && meanings.length>=2){
+    const options=shuffle([target,...meanings.filter(w=>w.id!==target.id).slice(0,2)].map(w=>w.meaning));
+    tasks.push({id:target.id+'-listen',kind:'listen',prompt:'',options,answer:options.indexOf(target.meaning),audioWordId:target.id});
+  }
+  return tasks;
+}
+export function gradePractice(task: PracticeTask, response: PracticeAnswer): {correct:boolean; expected:string} {
+  if(task.kind==='match'){
+    requireThat(Array.isArray(response)&&response.length===task.pairs.length&&unique(response)&&Array.from(response).every(i=>num(i,0,task.options.length-1)), 'Invalid matching answer');
+    return {correct:task.pairs.every((p,i)=>task.options[response[i]]===p.meaning),expected:task.pairs.map(p=>p.hanzi+' = '+p.meaning).join('; ')};
+  }
+  if(task.kind==='order'){
+    requireThat(Array.isArray(response)&&response.length===task.tokens.length&&unique(response)&&Array.from(response).every(i=>num(i,0,task.tokens.length-1)), 'Invalid ordering answer');
+    return {correct:task.expected.every((t,i)=>task.tokens[response[i]]===t),expected:task.expected.join('')};
+  }
+  if(task.kind==='type'){
+    requireThat(typeof response==='string'&&response.trim().length>0&&response.length<=200, 'Invalid typed answer');
+    return {correct:response.trim().normalize('NFC')===task.expected.normalize('NFC'),expected:task.expected};
+  }
+  requireThat(num(response,0,task.options.length-1), 'Invalid choice answer');
+  return {correct:response===task.answer,expected:task.options[task.answer]};
 }

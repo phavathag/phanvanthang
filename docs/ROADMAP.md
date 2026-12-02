@@ -19,3 +19,6 @@ V0.2 giai đoạn 2: tích hợp planner/chấm bài/catalog vào giao diện Al
 
 
 V0.2 giai đoạn 3: Multi-Lesson Engine, tiến độ và mở khóa từng bài, sổ tay lỗi sai, schema v2 kho riêng giữ V1, 2 bài nhập môn thử nghiệm. 27/27 logic và 11/11 luồng Chromium memory-only đạt. Còn nghiệm thu lưu trữ, HTTP/PWA/Safari, CI, React/Vite/FSRS và phát hành.
+
+
+V0.2 giai đoạn 4: Exercise Engine 5 dạng bài trên hai bài nhập môn hiện có, giữ nguyên lịch sử đánh giá và schema V2; 34/34 logic, 18/18 luồng Chromium memory-only (TTS mô phỏng). Chưa xác nhận CI, âm thanh thật, HTTP/offline/Safari; chưa merge/deploy. Ưu tiên hoàn thành cổng nghiệm thu trước khi tăng giáo trình.

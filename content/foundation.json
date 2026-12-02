@@ -323,6 +323,18 @@
       "intro": [
         "Dùng 我叫 + tên để nói tên mình. Ví dụ: 我叫小安。 (Wǒ jiào Xiǎo Ān.) – Tôi tên là Tiểu An.",
         "他 và 她 đều đọc là tā; dùng chữ viết và ngữ cảnh để phân biệt."
+      ],
+      "practiceSentences": [
+        {
+          "id": "self-intro",
+          "tokens": [
+            "我",
+            "叫",
+            "小安"
+          ],
+          "meaning": "Tôi tên là Tiểu An.",
+          "explanation": "Dùng 我叫 + tên để nói tên mình. Ví dụ: 我叫小安。 (Wǒ jiào Xiǎo Ān.) – Tôi tên là Tiểu An."
+        }
       ]
     }
   ]
