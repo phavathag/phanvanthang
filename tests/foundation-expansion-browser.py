@@ -57,10 +57,25 @@ def contract(browser,old_catalog):
         def finish(lesson):
             for _ in lesson['words']:
                 page.get_by_role('button',name='Đánh dấu đã học',exact=True).first.click()
+            # With every word seen but the assessment still incomplete, the
+            # planner must return to this lesson, not the old selected lesson.
+            before=backup(page)
+            page.get_by_role('button',name=old_catalog['lessons'][0]['title']+' · Hoàn thành',exact=True).click()
+            group=page.get_by_role('group',name='Chức năng phiên học')
+            group.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(page.get_by_text('Đã gặp đủ mẫu từ của '+lesson['title']+' nhưng chưa hoàn thành bài. Hãy ôn từ đến hạn trước khi kiểm tra.',exact=True)).to_be_visible()
+            expect(page.get_by_role('button',name='Ôn trước',exact=True)).to_be_visible()
+            expect(page.get_by_role('button',name='Học bài được đề xuất',exact=True)).to_have_count(0)
+            page.get_by_role('button',name='Tiếp tục bài để kiểm tra',exact=True).click()
+            expect(page.get_by_role('heading',name=lesson['title'],exact=True)).to_be_visible()
+            assert backup(page)==before,'Continuing an incomplete assessment changed learner state'
             for i,q in enumerate(lesson['questions']):
                 page.locator('fieldset').nth(i).get_by_role('radio').nth(q['answer']).check()
             page.get_by_role('button',name='Ghi kết quả bài thử').click()
             expect(page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)).to_be_visible()
+            group.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(page.get_by_role('button',name='Tiếp tục bài để kiểm tra',exact=True)).to_have_count(0)
+            group.get_by_role('button',name='Học bài',exact=True).click()
         for i,lesson in enumerate(pending_lessons):
             if i:
                 page.get_by_role('button',name=lesson['title'],exact=True).click()
@@ -92,6 +107,6 @@ try:
             try:
                 for old_catalog in (OLD,OLD_FOUR):
                     contract(browser,old_catalog)
-                    print('PASS',engine,len(old_catalog['lessons']),'lesson V3 with real FSRS history; continuation through all six units, sequential unlock, enrollment, assessment, unchanged history and storage isolation',flush=True)
+                    print('PASS',engine,len(old_catalog['lessons']),'lesson V3 with real FSRS history; continuation through all six units, sequential unlock, enrollment, pending assessment navigation, assessment, unchanged history and storage isolation',flush=True)
             finally:browser.close()
 finally:server.shutdown();server.server_close()

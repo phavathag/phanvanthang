@@ -1,8 +1,8 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.12 source CI đã xanh; candidate mới cần verify-pair ngoài runner trước khi dùng. Dev.20.9 là baseline đã kiểm độc lập. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.13 thay đổi luồng kế hoạch và chưa nghiệm thu CI; các bộ Dev.20.12 dưới đây chỉ là baseline, không chứa sửa mới. Khi Dev.20.13 CI xanh, cập nhật candidate đúng SHA/revision/digest và verify-pair trước nghiệm thu. Dev.20.9 là baseline đã kiểm độc lập. Không thay đổi production.
 
-## 1. Candidate hiện tại Dev.20.12 — CI PASS, external verify-pair pending
+## 1. Candidate baseline Dev.20.12 — CI PASS, external verify-pair pending
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -163,3 +163,6 @@ Owner review: PENDING
 Gói Desktop QA Dev.20.11 đã cung cấp trước đó chứa app dev.20.9, chỉ dùng cho baseline D01-D09. Dev.20.12 CI đã xanh; candidate header mục 1 đã cập nhật. Kiểm verify-pair trước khi dùng; không dùng digest cũ với ZIP mới. Không triển khai công khai.
 
 D10 (phần online làm trước D08; kiểm ID offline trong D08 sau khi dừng server): mở bài 06, mở mục báo lỗi bằng bàn phím/cảm ứng, chọn toàn bài hoặc từ f06-nver; kiểm mã hiển thị và link soạn sẵn. Mở bài thử, chọn f06-q1, đổi đáp án và kiểm link vẫn không chứa đáp án/tiến độ. Trong phiên học thử, kiểm cả hai loại báo lỗi; không có yêu cầu đăng nhập để học. Mở link GitHub chỉ khi chủ động muốn kiểm form, dùng dữ liệu tổng hợp và không nhấn Submit. GitHub công khai, có thể yêu cầu đăng nhập/mạng; nếu không mở form được ghi BLOCKED phần đó. Khi offline, mã ID vẫn xem được. Ghi PASS/FAIL/BLOCKED/NOT RUN cho UI/ID, privacy, keyboard/reflow, form prefill riêng. Không chia sẻ URL có dữ liệu cá nhân; không tạo issue thử trên repo public. D10: NOT RUN. Automated feedback checks Dev.20.12 PASS trên Chromium/WebKit; không thay physical QA hoặc form prefill thực tế.
+
+## Dev.20.13 — tiếp tục bài đã gặp đủ từ nhưng chưa hoàn thành (2026-12-03; chưa phát hành)
+D04 bổ sung (chỉ chạy với candidate dev.20.13 đã qua CI/verify-pair): học đủ từ của một bài chưa hoàn thành, chuyển sang bài đã hoàn thành nếu có, mở Kế hoạch. Nút Ôn trước vẫn xuất hiện nếu có thẻ đến hạn; “Tiếp tục bài để kiểm tra” đưa về đúng bài đang học. Kiểm backup synthetic trước/sau điều hướng không đổi, sau khi đạt bài kiểm tra nút biến mất. D04 phần này NOT RUN. Các ZIP Dev.20.12 không chứa thay đổi này.

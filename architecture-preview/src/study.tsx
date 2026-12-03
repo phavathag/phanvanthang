@@ -151,6 +151,10 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const state=base.state;
   const progress=learningProjection(catalog,state);
   const plan=planSession(catalog,progress,Date.now());
+  // A lesson with no unseen words can still need its assessment before the
+  // next lesson unlocks. Keep the planner and persisted state unchanged.
+  const pendingAssessment=catalog.lessons.find(l=>isUnlocked(catalog,progress,l.id)&&
+    !state.completed.includes(l.id)&&l.words.every(w=>state.seen.includes(w.id)));
   const stats=reviewStats(state,Date.now());
   const lesson=catalog.lessons.find(l=>l.id===lessonId);
   const mistakes=mistakeNotebook(catalog,progress);
@@ -170,7 +174,11 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       <p>Còn {plan.remainingDue} thẻ đến hạn ngoài kế hoạch. Đây là ước tính theo Learning Planner, không phải điểm trình độ.</p>
       {plan.reviewIds.length>0&&<button onClick={()=>setTab('review')}>Ôn trước</button>}
       {plan.lessonId&&<button onClick={()=>{setLessonId(plan.lessonId!);setTab('learn')}}>Học bài được đề xuất</button>}
-      {!plan.lessonId&&!plan.reviewIds.length&&<button onClick={()=>setTab('learn')}>Xem bài học</button>}
+      {pendingAssessment&&<div>
+        <p>Đã gặp đủ mẫu từ của {pendingAssessment.title} nhưng chưa hoàn thành bài. Hãy ôn từ đến hạn trước khi kiểm tra.</p>
+        <button onClick={()=>{setLessonId(pendingAssessment.id);setTab('learn')}}>Tiếp tục bài để kiểm tra</button>
+      </div>}
+      {!plan.lessonId&&!plan.reviewIds.length&&!pendingAssessment&&<button onClick={()=>setTab('learn')}>Xem bài học</button>}
     </section>}
     {tab==='learn'&&<>
       <section className="panel"><h2>Lộ trình phiên học</h2>{catalog.lessons.map(l=><p key={l.id}><button disabled={!isUnlocked(catalog,progress,l.id)} onClick={()=>setLessonId(l.id)}>{l.title}{state.completed.includes(l.id)?' · Hoàn thành':!isUnlocked(catalog,progress,l.id)?' · Đang khóa':''}</button></p>)}</section>
