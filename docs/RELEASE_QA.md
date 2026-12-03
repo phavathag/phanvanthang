@@ -1,6 +1,6 @@
 # V0.2 Release Candidate – QA gate
 
-Status: Dev.19.3 preview, not a release candidate approved for publication.
+Status: Dev.19.3.1 preview, not a release candidate approved for publication.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)
@@ -101,3 +101,5 @@ Use an owner-approved HTTPS preview or a local HTTPS test host with a separate o
 | Update with previous preview cached; no mixed runtime | Pending | Pending | Pending |
 
 Stop release if any data loss, broken navigation, stale mixed release or critical offline failure occurs. Content expansion follows technical gates and CONTENT_RULES.md; no expert approval or HSK coverage claims without evidence.
+
+Dev.19.3 push lock bootstrap failed with npm Arborist edgesOut null; all preceding test steps passed. Dev.19.3.1 scopes legacy-peer-deps to isolated Vitest, mandates npm ls --all, retains exact versions, registry integrity, coverage and audit. New CI acceptance pending. Do not treat this workaround as successful until tested.

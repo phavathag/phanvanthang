@@ -85,6 +85,9 @@ jobs:
       - name: Install isolated Vitest dependencies
         working-directory: architecture-preview/unit-tests
         run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Validate installed Vitest dependency graph
+        working-directory: architecture-preview/unit-tests
+        run: npm ls --all
       - name: Run Vitest workspace and FSRS session coverage
         working-directory: architecture-preview/unit-tests
         run: npm run coverage

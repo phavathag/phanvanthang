@@ -1,6 +1,6 @@
 # Bàn giao dự án PHAN VĂN THẮNG
 
-Cập nhật 2026-12-03, milestone Dev.19.3 (chưa phát hành).
+Cập nhật 2026-12-03, milestone Dev.19.3.1 (chưa phát hành).
 
 - Repo: https://github.com/phavathag/phanvanthang
 - Nhánh làm việc: feature/core-learning-020; PR #2 Draft, phụ thuộc PR #1 feature/alpha-offline-qa. Không merge/deploy nếu chưa có lệnh rõ ràng của chủ dự án.
@@ -11,3 +11,5 @@ Cập nhật 2026-12-03, milestone Dev.19.3 (chưa phát hành).
 - Lưu trữ React chỉ bật localhost, database pvt-study-preview-v3 độc lập, lưu chủ động/opt-in autosave, CAS, fail closed, JSON export. Không mở/upgrade DB người học cũ; PWA scope riêng /dist-pwa/ trên localhost. Không tự migrate/restore/reset hoặc forced reload. Thiết bị thật và kích hoạt ngoài localhost pending.
 - Sau khi Dev.19.3 xanh: khóa lockfile Vitest, xác minh coverage/audit và test cũ; tiếp theo Dev.19.4 Foundation expansion rồi Dev.20 Release Candidate. Tiếp tục mở rộng Foundation theo lô nhỏ và nguồn thật; không thêm schema/IDs cũ nếu không có migration. PR #1 vẫn cần nghiệm thu độc lập. Production Alpha 0.1.0 không thay đổi.
 - Báo cáo chỉ những kiểm thử thực sự chạy; ghi SHA, link CI và blocker. Nếu đổi chat, dán URL repo và yêu cầu đọc tài liệu này, tiếp tục từ HEAD thực tế, không hỏi lại thông tin đã có.
+
+Dev.19.3 push 47029199770 failed at initial npm lock bootstrap with edgesOut null, not a Vitest assertion failure; preceding tests passed. Dev.19.3.1 adds scoped unit-tests/.npmrc legacy-peer-deps=true to avoid unused optional peer auto-resolution and mandatory npm ls --all; see upstream npm/cli#9787, KNOX-3518. Read latest CI first, do not assume the workaround works. Keep pinned versions and coverage/audit gates; recover real lock only after successful resolution.

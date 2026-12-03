@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0-dev.19.3.1 (Vitest npm resolver compatibility, chưa phát hành)
+- Dev.19.3 npm lock bootstrap failed with edgesOut null; existing Node/FSRS gates passed. Vitest itself not run.
+- Scope npm legacy-peer-deps to the Node-only test package, keep patched pins, validate graph with npm ls --all, preserve coverage and moderate audit. New CI pending. No merge/deploy.
+
 ## 0.2.0-dev.19.3 (Vitest integration, chưa phát hành)
 - Dev.19.2 cả push/PR xanh; old V3/FSRS history và 4 bài/30 glyphs normal/offline đạt.
 - Thêm package Vitest 4.1.12/V8 coverage độc lập, 15 tests workspace/session với scheduler thật, coverage gate hai module và báo cáo JSON/LCOV; giữ test cũ.
