@@ -1,6 +1,6 @@
 # V0.2 Release Candidate – QA gate
 
-Status: Dev.19.2 preview, not a release candidate approved for publication.
+Status: Dev.19.3 preview, not a release candidate approved for publication.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)
@@ -69,6 +69,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 ## Verified baseline (Dev.19.1)
 - [Push #44](https://github.com/phavathag/phanvanthang/actions/runs/47025804045) and [PR #45](https://github.com/phavathag/phanvanthang/actions/runs/47025810858) passed all jobs including all 19 glyphs, corrupt/missing rejection and explicit reload, offline and two-version updates; four audit gates reported zero findings at CI. Manifest 45 resources/934894 bytes, revision 4106951160885e5c59f8d1314c2633c04bb3363d5874a718437d2e889cc6283f.
 - Dev.19.2 appends numbers 0–11 in two new units, retaining all old lesson/question/source objects, changes legacy cache revision and adds old-catalog fixture, V1/V2 and actual FSRS V3 browser compatibility tests. New CI and physical-device tests pending. No expert/HSK review, no production release approval.
+
+## Verified baseline (Dev.19.2)
+- [Push #46](https://github.com/phavathag/phanvanthang/actions/runs/47027578374) and [PR #47](https://github.com/phavathag/phanvanthang/actions/runs/47027585015) passed all jobs; old two-lesson V3 with actual FSRS history, continuation/unlock of units 3/4, 30 glyphs, corruption/recovery and two-version offline update on both engines. All four audits reported zero findings at CI. Manifest 56 resources/956017 bytes, revision 9fd1825f3e7ab498a4ad4817d5384da9217403daecc5aa0719a187084432b014. ZIPs not independently downloaded this time.
+- Dev.19.3 adds isolated Vitest 4.1.12 test-only package, real workspace/session regression and V8 coverage threshold scoped to two modules. Fifth lockfile bootstrap and new coverage/audit acceptance pending. Existing regression/browser tests remain mandatory. No release approval.
 
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.

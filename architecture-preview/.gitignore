@@ -10,3 +10,4 @@ pwa/.public/
 dist-pwa-update/
 pwa-release.json
 public/hanzi/
+unit-tests/coverage/

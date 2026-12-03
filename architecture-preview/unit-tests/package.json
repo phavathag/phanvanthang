@@ -1,0 +1,18 @@
+{
+  "name": "pvt-unit-tests",
+  "version": "0.2.0-dev.19.3",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "vitest run --config vitest.config.mts",
+    "coverage": "vitest run --config vitest.config.mts --coverage"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "4.1.12",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  }
+}

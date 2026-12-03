@@ -29,3 +29,5 @@ Dev.19 adds [Hanzi Writer](hanzi/README.md) on demand, with 19 unmodified local 
 Dev.19.1 locks the verified fourth package (Hanzi); all four packages now use committed lockfiles. The generated practice script embeds the local index hash and validates glyph bytes before rendering (HTTPS/localhost required). Adds explicit frame reload and all-glyph/corruption browser tests. Dev.19 baseline CI passed; Dev.19.1 pending. No production deployment.
 
 Dev.19.2 appends Foundation 03/04 (numbers 0–11, 24 total words, 30 distinct glyphs). Both earlier lessons and source indices unchanged. Lesson intro is now visible inside the interactive study session. Old V1/V2/V3 compatibility and new sequential unlock QA added; new CI pending. No dependency or learner schema changes, no official HSK claim. No deployment.
+
+Dev.19.3 adds [isolated Vitest coverage](unit-tests/README.md) of the actual study-store and FSRS session controller. Test-only, no learner runtime/build dependency changes. Fifth lockfile bootstrap and CI acceptance pending; existing four locks and Dev.19.2 app ID unchanged.

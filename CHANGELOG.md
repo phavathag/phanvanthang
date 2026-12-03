@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.19.3 (Vitest integration, chưa phát hành)
+- Dev.19.2 cả push/PR xanh; old V3/FSRS history và 4 bài/30 glyphs normal/offline đạt.
+- Thêm package Vitest 4.1.12/V8 coverage độc lập, 15 tests workspace/session với scheduler thật, coverage gate hai module và báo cáo JSON/LCOV; giữ test cũ.
+- Bootstrap lockfile thứ năm và audit moderate trong CI. Chưa nghiệm thu CI mới; không đổi runtime/schema/giáo trình hay merge/deploy.
+
 ## 0.2.0-dev.19.2 (Foundation expansion, chưa phát hành)
 - Dev.19.1 cả push/PR CI xanh, Hanzi integrity và offline đạt.
 - Thêm hai bài số đếm 0–11, 12 mục/12 câu mới, tổng 4 bài/24 mục/30 chữ Hán; nguồn đối chiếu rõ, chưa duyệt chuyên gia/HSK.
