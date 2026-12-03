@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.17.2 (autosave hardening, chưa phát hành)
+- Dev.17.1 push CI thành công, checkpoint và bảo toàn dữ liệu trên hai engine đã xác minh. PR CI chưa xác nhận success tại lúc commit.
+- Tự động lưu opt-in theo phiên, debounce, CAS, một write, dừng khi lỗi; hiển thị dirty/saved trên mọi route, giữ RAM/JSON và cảnh báo khi thoát.
+- Mở rộng browser QA, chưa nghiệm thu CI mới. Không thay đổi dependency/schema, không merge/deploy.
+
 ## 0.2.0-dev.17.1 (persistent checkpoint, chưa phát hành)
 - Dev.17 CI push/PR xanh, React learning/FSRS và V3 regression đạt.
 - Thêm lưu/mở checkpoint Dexie/Zod trên localhost, CAS, chống ghi đè phiên khác, giữ RAM khi lỗi, cảnh báo chưa lưu. Không truy cập kho học cũ, chưa autosave.

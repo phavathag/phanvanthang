@@ -40,6 +40,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - [Push #30](https://github.com/phavathag/phanvanthang/actions/runs/47011102836) and [PR #31](https://github.com/phavathag/phanvanthang/actions/runs/47011110381) passed all jobs including memory workspace, actual FSRS ratings, export/import and copy isolation on both engines.
 - Dev.17.1 adds explicit localhost-only checkpoints in a new database; verification of reload, CAS, corruption rejection and legacy isolation pending. Real migration, React PWA and device QA remain gates.
 
+## Verified baseline (Dev.17.1)
+- [Push #32](https://github.com/phavathag/phanvanthang/actions/runs/47012021083) passed all jobs; both engines verified explicit checkpoints and FSRS reload, stale/fresh rejection, corrupt fail-closed, RAM recovery and legacy isolation. [PR #33](https://github.com/phavathag/phanvanthang/actions/runs/47012023608) not yet confirmed successful at commit.
+- Dev.17.2 adds opt-in session autosave and error pause gates. No production activation; device and React PWA checks pending.
+
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.
 - [ ] Push and PR jobs test the same recorded candidate head SHA and complete successfully.

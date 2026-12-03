@@ -120,6 +120,110 @@ def contract(browser,base):
     finally:
         context.close()
 
+def autosave_contract(browser,base):
+    context=browser.new_context(viewport={'width':375,'height':812},accept_downloads=True)
+    errors=[]
+    requests=[]
+    def new_page():
+        p=context.new_page()
+        p.on('pageerror',lambda e:errors.append(str(e)))
+        p.on('request',lambda r:requests.append(r.url))
+        p.goto(base+'#/study')
+        return p
+    def toggle(p):
+        return p.get_by_label('Tự động lưu trong phiên này')
+    def saved(p,revision):
+        expect(p.get_by_test_id('checkpoint-state')).to_have_text(
+            f'Revision đã lưu: {revision} · Phiên đã được lưu',timeout=12000)
+    def unchanged(p,expected):
+        # Wait past the debounce interval to demonstrate no background save.
+        p.wait_for_timeout(1350)
+        assert raw(p,DB)==expected
+    try:
+        a=new_page()
+        a.get_by_role('button',name='Mở tiến độ đã lưu',exact=True).click()
+        expect(a.get_by_text('Chưa có tiến độ lưu trên thiết bị.',exact=True)).to_be_visible()
+        a.get_by_role('button',name='Bắt đầu phiên trống').click()
+        expect(toggle(a)).not_to_be_checked()
+        expect(toggle(a)).to_be_disabled()
+        a.get_by_role('button',name='Học bài được đề xuất').click()
+        a.get_by_role('button',name='Đánh dấu đã học',exact=True).first.click()
+        a.get_by_role('button',name='Ôn FSRS',exact=True).click()
+        a.get_by_role('button',name='Ôn đến hạn',exact=True).click()
+        a.get_by_role('button',name='Hiện đáp án').click()
+        a.get_by_role('region',name='Thẻ ôn').get_by_role('button',name='Tốt',exact=False).click()
+        expect(a.get_by_test_id('study-summary')).to_contain_text('1 lượt ôn FSRS')
+        save(a)
+        saved(a,1)
+        initial=raw(a,DB)
+        assert len(initial['state']['reviewLog'])==1
+        expect(toggle(a)).to_be_enabled()
+        minutes(a,20)
+        unchanged(a,initial)
+        toggle(a).check()
+        saved(a,2)
+        assert raw(a,DB)['state']['minutes']==20
+        # The autosave guard remains mounted across the five main routes.
+        minutes(a,25)
+        a.get_by_role('link',name='Về Hôm nay (giữ phiên trong bộ nhớ)').click()
+        expect(a.get_by_test_id('global-save-state')).to_contain_text('Đã lưu tiến độ.',timeout=12000)
+        assert raw(a,DB)['revision']==3
+        a.get_by_role('link',name='Tiếp tục phiên học',exact=True).click()
+        saved(a,3)
+        toggle(a).uncheck()
+        last_auto=raw(a,DB)
+        minutes(a,30)
+        unchanged(a,last_auto)
+        expect(a.get_by_test_id('checkpoint-state')).to_contain_text('Có dữ liệu phiên chưa lưu')
+        save(a)
+        saved(a,4)
+        latest=raw(a,DB)
+        a.reload()
+        resume(a)
+        saved(a,4)
+        expect(toggle(a)).not_to_be_checked()
+        assert export_state(a)==latest['state']
+        b=new_page()
+        resume(b)
+        toggle(b).check()
+        a.bring_to_front()
+        minutes(a,15)
+        save(a)
+        saved(a,5)
+        winner=raw(a,DB)
+        b.bring_to_front()
+        minutes(b,20)
+        expect(b.get_by_role('alert')).to_contain_text('Xung đột tiến độ',timeout=12000)
+        expect(toggle(b)).not_to_be_checked()
+        expect(toggle(b)).to_be_disabled()
+        expect(b.get_by_test_id('global-save-state')).to_contain_text('Lưu lỗi')
+        assert export_state(b)['minutes']==20
+        minutes(b,10)
+        unchanged(b,winner)
+        assert export_state(b)['minutes']==10
+        end(b)
+        resume(b)
+        saved(b,5)
+        expect(toggle(b)).not_to_be_checked()
+        assert export_state(b)==winner['state']
+        # Corrupt the saved state only in this disposable browser fixture.
+        toggle(b).check()
+        bad={**winner,'state':{**winner['state'],'minutes':999}}
+        raw(b,DB,bad,True)
+        minutes(b,25)
+        expect(b.get_by_role('alert')).to_contain_text('Không lưu được tiến độ',timeout=12000)
+        expect(toggle(b)).not_to_be_checked()
+        unchanged(b,bad)
+        copy=export_state(b)
+        assert copy['minutes']==25
+        assert copy['cards']==initial['state']['cards']
+        assert copy['reviewLog']==initial['state']['reviewLog']
+        end(b)
+        assert not errors,errors
+        assert all(u.startswith(base) or u.startswith('blob:'+base.split('/architecture-preview/')[0]) for u in requests),requests
+    finally:
+        context.close()
+
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=ROOT))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}/architecture-preview/dist/'
@@ -130,6 +234,8 @@ try:
             try:
                 contract(browser,base)
                 print('PASS',engine,'explicit Dexie checkpoint, FSRS reload, stale/fresh write rejection, RAM recovery, corrupt fail closed, legacy unchanged',flush=True)
+                autosave_contract(browser,base)
+                print('PASS',engine,'autosave opt-in, cross-route save, off/reload, conflict and corrupt pause, retained RAM and FSRS',flush=True)
             finally:browser.close()
 finally:
     server.shutdown();server.server_close()

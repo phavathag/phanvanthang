@@ -9,15 +9,30 @@ import {learningProjection,type StudyStore} from './study-store';
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
 
-export function StudyGuard({store,savedLocalRevision}:{store:StudyStore;savedLocalRevision:number|null}) {
+/** Mounted above Routes, so navigating between screens never cancels an
+ * opted-in save. Timers are cancelled on new revisions, disable or unmount.
+ * A failed write disables autosave in App; there is no retry/rebase loop. */
+export function StudyGuard({store,savedLocalRevision,enabled,busy,error,save}:{
+  store:StudyStore;savedLocalRevision:number|null;enabled:boolean;busy:boolean;error:string;save:()=>Promise<void>
+}) {
   const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
+  const dirty=savedLocalRevision!==base.revision;
   useEffect(()=>{
-    if(savedLocalRevision===base.revision)return;
+    if(!dirty&&!busy)return;
     const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};
     window.addEventListener('beforeunload',warn);
     return ()=>window.removeEventListener('beforeunload',warn);
-  },[base.revision,savedLocalRevision]);
-  return null;
+  },[dirty,busy]);
+  useEffect(()=>{
+    if(!enabled||busy||!dirty||error)return;
+    const timer=window.setTimeout(()=>void save(),1000);
+    return ()=>window.clearTimeout(timer);
+  },[enabled,busy,dirty,error,base.revision,save]);
+  return <aside className="notice" data-testid="global-save-state" aria-live="polite">
+    {error?'Lưu lỗi — phiên trong bộ nhớ vẫn còn.':busy?'Đang lưu tiến độ...':dirty?'Có thay đổi chưa lưu.':'Đã lưu tiến độ.'}
+    {' · '}{enabled?'Tự động lưu bật.':'Tự động lưu tắt.'}{' '}
+    <Link to="/study">Kiểm tra trạng thái lưu</Link>
+  </aside>;
 }
 function exportBackup(state:StateV3) {
   const blob=new Blob([JSON.stringify({app:'phanvanthang',state},null,2)],{type:'application/json'});
@@ -122,7 +137,7 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
   </section>;
 }
 
-type CheckpointControls={available:boolean;busy:boolean;revision:number;localRevision:number|null;message:string;error:string;save:()=>Promise<void>};
+type CheckpointControls={available:boolean;busy:boolean;revision:number;localRevision:number|null;message:string;error:string;save:()=>Promise<void>;autoSave:boolean;toggleAutoSave:(enabled:boolean)=>void};
 export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:StudyStore;end:()=>void;checkpoint:CheckpointControls}) {
   const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
   const [tab,setTab]=useState<'plan'|'learn'|'review'|'mistakes'|'settings'>('plan');
@@ -139,7 +154,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   }
   return <>
     <h1>Phiên học thử</h1>
-    <p className="notice">Thay đổi nằm trong bộ nhớ đến khi chủ động lưu. Hãy lưu và tải JSON trước khi thoát. Không thay đổi kho học cũ hay bản sao gốc.</p>
+    <p className="notice">Thay đổi nằm trong bộ nhớ đến khi lưu thành công. Hãy kiểm tra trạng thái lưu và tải JSON trước khi thoát. Không thay đổi kho học cũ hay bản sao gốc.</p>
     <p data-testid="study-summary">Đã gặp {state.seen.length} mẫu từ · {state.completed.length} bài hoàn thành · {stats.reviews} lượt ôn FSRS</p>
     <div className="study-actions" aria-label="Chức năng phiên học">
       {([['plan','Kế hoạch'],['learn','Học bài'],['review','Ôn FSRS'],['mistakes','Lỗi sai'],['settings','Cài đặt']] as const).map(([key,label])=><button key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}
@@ -159,9 +174,11 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
     {tab==='mistakes'&&<section className="panel"><h2>Sổ tay lỗi sai</h2><p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>{mistakes.map(({lessonId,lessonTitle,question})=><article className="study-word" key={question.id}><strong>{lessonTitle}</strong><p>{question.prompt}</p><p>Đáp án: {question.options[question.answer]}</p><p>{question.explanation}</p><button onClick={()=>{setLessonId(lessonId);setTab('learn')}}>Luyện lại bài</button></article>)}</section>}
     {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
     <section className="panel" aria-label="Lưu tiến độ"><h2>Lưu tiến độ trên thiết bị</h2>
-      <p>Kho IndexedDB thử nghiệm riêng, không đồng bộ với Alpha/V3 cũ. Chưa tự động lưu. Bản lưu có thể bị trình duyệt xóa; luôn giữ JSON dự phòng.</p>
+      <p>Kho IndexedDB thử nghiệm riêng, không đồng bộ với Alpha/V3 cũ. Bản lưu có thể bị trình duyệt xóa; luôn giữ JSON dự phòng.</p>
       {checkpoint.available?<><p data-testid="checkpoint-state">{checkpoint.revision>0?'Revision đã lưu: '+checkpoint.revision:'Chưa lưu trên thiết bị'} · {checkpoint.localRevision===base.revision?'Phiên đã được lưu':'Có dữ liệu phiên chưa lưu'}</p>
         <button disabled={checkpoint.busy||checkpoint.localRevision===base.revision} onClick={()=>void checkpoint.save()}>Lưu tiến độ trên thiết bị</button>
+        <label className="toggle"><input type="checkbox" checked={checkpoint.autoSave} disabled={checkpoint.busy||checkpoint.revision===0||!!checkpoint.error} onChange={e=>checkpoint.toggleAutoSave(e.target.checked)}/> Tự động lưu trong phiên này</label>
+        <p>Tắt mặc định mỗi phiên. Lưu hoặc mở tiến độ trước khi bật; tự động lưu sau khi ngừng thay đổi khoảng 1 giây. Nếu lỗi hoặc xung đột, tự tắt và giữ bản RAM. Không bảo đảm lưu khi tắt ứng dụng đột ngột.</p>
         {checkpoint.busy&&<p role="status">Đang lưu tiến độ...</p>}
         {checkpoint.message&&<p role="status">{checkpoint.message}</p>}
         {checkpoint.error&&<p role="alert">{checkpoint.error}</p>}

@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useRef, useState } from 'react';
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import rawCatalog from '../../content/foundation.json';
@@ -25,7 +25,7 @@ function RouteFocus() {
 function Today({preview}: {preview: StateV3 | null}) {
   return <>
     <h1>Hôm nay</h1>
-    <p>Khám phá tiếng Trung từ nền tảng. Đây là bản thử nghiệm kiến trúc, không đọc kho tiến độ hoặc ghi dữ liệu học.</p>
+    <p>Khám phá tiếng Trung từ nền tảng. Đây là bản thử nghiệm kiến trúc, không đọc hoặc ghi kho học cũ.</p>
     {preview && <section className="panel"><h2>Bản sao đang xem</h2><p>Đã gặp {preview.seen.length} mẫu từ · {preview.completed.length} bài hoàn thành · {preview.minutes} phút/buổi.</p><Link to="/review">Xem lịch ôn trong bản sao</Link></section>}
     <section className="panel"><h2>Foundation</h2>
       <p>{catalog.lessons.length} bài nhập môn · {catalog.lessons.reduce((n, l) => n + l.words.length, 0)} mẫu từ trong giáo trình hiện có.</p>
@@ -136,7 +136,7 @@ type PreviewControls = {
 };
 
 function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.17.1 Architecture Preview</h2>
+  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.17.2 Architecture Preview</h2>
     <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. Chưa hỗ trợ PWA ngoại tuyến.</p>
     </section>
     <section className="panel"><h2>Xem bản sao lưu JSON</h2>
@@ -168,10 +168,18 @@ function App() {
   const [checkpointMessage,setCheckpointMessage]=useState('');
   const [checkpointError,setCheckpointError]=useState('');
   const operation=useRef(false);
+  const [autoSave,setAutoSave]=useState(false);
+  const autoSaveRef=useRef(false);
+  function stopAutoSave(){autoSaveRef.current=false;setAutoSave(false)}
+  function toggleAutoSave(enabled:boolean){
+    if(enabled&&(!studyRef.current||operation.current||checkpoint.revision===0||checkpointError))return;
+    autoSaveRef.current=enabled;setAutoSave(enabled);
+  }
   const localCheckpoint=checkpointAvailable();
   function startStudy(source?:StateV3,revision=0){
     if(studyRef.current)return;
     const next=createStudyStore(catalog,source);
+    stopAutoSave();
     studyRef.current=next;setStudy(next);
     setCheckpoint({revision,localRevision:revision>0?0:null});
     setCheckpointMessage('');setCheckpointError('');
@@ -180,6 +188,7 @@ function App() {
     const current=studyRef.current;
     if(!current||operation.current)return;
     if(!window.confirm('Kết thúc sẽ bỏ phiên trong bộ nhớ; bản đã lưu (nếu có) vẫn giữ nguyên. Bạn đã lưu hoặc tải JSON cần thiết?'))return;
+    stopAutoSave();
     current.close();studyRef.current=null;setStudy(null);
     setCheckpoint({revision:0,localRevision:null});setCheckpointMessage('');setCheckpointError('');
   }
@@ -194,21 +203,28 @@ function App() {
     }catch{setCheckpointError('Không đọc được kho thử nghiệm. Không tạo phiên thay thế hoặc sửa dữ liệu. Hãy giữ bản JSON dự phòng.')}
     finally{operation.current=false;setCheckpointBusy(false)}
   }
-  async function checkpointStudy(){
+  const checkpointStudy=useCallback(async()=>{
     const current=studyRef.current;
-    if(!current||operation.current||!localCheckpoint)return;
+    if(!current||current!==study||operation.current||!localCheckpoint)return;
+    if(current.getSnapshot().revision===checkpoint.localRevision)return;
     operation.current=true;setCheckpointBusy(true);setCheckpointError('');setCheckpointMessage('');
-    const base=structuredClone(current.getSnapshot());
     try{
+      // Capture the exact RAM revision being saved. Changes during this write
+      // remain dirty and are eligible for a later checkpoint, never marked saved.
+      const base=structuredClone(current.getSnapshot());
       const saved=await saveCheckpoint(catalog,checkpoint.revision,base.state);
       setCheckpoint({revision:saved.revision,localRevision:base.revision});
       setCheckpointMessage('Đã lưu tiến độ trên thiết bị.');
     }catch(e){
-      setCheckpointError(e instanceof Error&&e.name==='RevisionConflict'
+      autoSaveRef.current=false;setAutoSave(false);
+      setCheckpointError((e instanceof Error&&e.name==='RevisionConflict'
         ?'Xung đột tiến độ: bản lưu đã thay đổi hoặc phiên này chưa mở bản đã lưu. Không ghi đè. Hãy tải JSON phiên này, kết thúc rồi mở tiến độ đã lưu.'
-        :'Không lưu được tiến độ. Phiên trong bộ nhớ vẫn còn; hãy tải JSON dự phòng.');
+        :'Không lưu được tiến độ. Phiên trong bộ nhớ vẫn còn; hãy tải JSON dự phòng.')+' Tự động lưu đã tắt.');
     }finally{operation.current=false;setCheckpointBusy(false)}
-  }
+  },[study,localCheckpoint,checkpoint.revision,checkpoint.localRevision]);
+  const saveAutomatically=useCallback(async()=>{
+    if(autoSaveRef.current)await checkpointStudy();
+  },[checkpointStudy]);
   const [preview,setPreview]=useState<StateV3 | null>(null);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
@@ -234,10 +250,10 @@ function App() {
     request.current++;setPreview(null);setBusy(false);setMessage('');setError('');
   }
   return <>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.17.1 · Architecture Preview</small></div></header>
-    <aside className="notice">Bản thử nghiệm độc lập · Lưu tiến độ theo thao tác chủ động · Chưa phải bản phát hành.</aside>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.17.2 · Architecture Preview</small></div></header>
+    <aside className="notice">Bản thử nghiệm độc lập · Tự động lưu chỉ khi được bật · Chưa phải bản phát hành.</aside>
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>
-    {study&&<StudyGuard store={study} savedLocalRevision={checkpoint.localRevision}/>}
+    {study&&<StudyGuard store={study} savedLocalRevision={checkpoint.localRevision} enabled={autoSave} busy={checkpointBusy} error={checkpointError} save={saveAutomatically}/>}
     <RouteFocus/>
     <main id="main" tabIndex={-1}>
       <Routes>
@@ -248,7 +264,7 @@ function App() {
         <Route path="/assessment" element={<AssessmentList/>}/>
         <Route path="/assessment/:lessonId" element={<QuizRoute/>}/>
         <Route path="/profile" element={<><Profile preview={preview} busy={busy} message={message} error={error} open={open} clear={clear}/><section className="panel"><h2>Phiên học thử</h2><Link to="/study">{study?"Tiếp tục phiên học":"Mở phiên học thử"}</Link></section></>}/>
-        <Route path="/study" element={study?<StudyHub catalog={catalog} store={study} end={endStudy} checkpoint={{available:localCheckpoint,busy:checkpointBusy,revision:checkpoint.revision,localRevision:checkpoint.localRevision,message:checkpointMessage,error:checkpointError,save:checkpointStudy}}/>:<><h1>Phiên học thử</h1><section className="panel"><p>Chỉ học trong bộ nhớ cho đến khi chủ động lưu vào kho thử nghiệm. Không truy cập kho học cũ. Hãy tải JSON dự phòng.</p><div className="study-actions"><button disabled={checkpointBusy} onClick={()=>startStudy()}>Bắt đầu phiên trống</button>{preview&&<button disabled={checkpointBusy} onClick={()=>startStudy(preview)}>Học thử từ bản sao</button>}{localCheckpoint&&<button disabled={checkpointBusy} onClick={()=>void resumeCheckpoint()}>Mở tiến độ đã lưu</button>}</div>{!localCheckpoint&&<p>Lưu trên thiết bị chỉ khả dụng trong preview localhost.</p>}{checkpointBusy&&<p role="status">Đang mở kho thử nghiệm...</p>}{checkpointMessage&&<p role="status">{checkpointMessage}</p>}{checkpointError&&<p role="alert">{checkpointError}</p>}</section><Link to="/profile">Chọn bản sao lưu</Link></>}/>
+        <Route path="/study" element={study?<StudyHub catalog={catalog} store={study} end={endStudy} checkpoint={{available:localCheckpoint,busy:checkpointBusy,revision:checkpoint.revision,localRevision:checkpoint.localRevision,message:checkpointMessage,error:checkpointError,save:checkpointStudy,autoSave,toggleAutoSave}}/>:<><h1>Phiên học thử</h1><section className="panel"><p>Chỉ học trong bộ nhớ cho đến khi chủ động lưu vào kho thử nghiệm. Không truy cập kho học cũ. Hãy tải JSON dự phòng.</p><div className="study-actions"><button disabled={checkpointBusy} onClick={()=>startStudy()}>Bắt đầu phiên trống</button>{preview&&<button disabled={checkpointBusy} onClick={()=>startStudy(preview)}>Học thử từ bản sao</button>}{localCheckpoint&&<button disabled={checkpointBusy} onClick={()=>void resumeCheckpoint()}>Mở tiến độ đã lưu</button>}</div>{!localCheckpoint&&<p>Lưu trên thiết bị chỉ khả dụng trong preview localhost.</p>}{checkpointBusy&&<p role="status">Đang mở kho thử nghiệm...</p>}{checkpointMessage&&<p role="status">{checkpointMessage}</p>}{checkpointError&&<p role="alert">{checkpointError}</p>}</section><Link to="/profile">Chọn bản sao lưu</Link></>}/>
         <Route path="*" element={<NotFound/>}/>
       </Routes>
     </main>

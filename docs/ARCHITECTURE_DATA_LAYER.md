@@ -31,3 +31,6 @@ Dev.16.1 acceptance passed both runs 47010290258 and 47010297634, including simu
 
 ## Dev.17.1
 Dev.17 passed both CI runs 47011102836 and 47011110381. The explicit React checkpoint uses the validated Dexie/Zod transaction backend and existing CAS/restore logic with a new fixed localhost-only database (pvt-study-preview-v3). It does not open or upgrade any legacy database. A fresh memory session has expected revision zero; only a session loaded from a persisted checkpoint can update that checkpoint. Conflicts and malformed state fail closed, without rebasing or clearing the RAM copy. Manual JSON remains essential. Automatic saving, real learner migration, cross-device testing and production activation remain pending. New CI pending at commit.
+
+## Dev.17.2
+Dev.17.1 push 47012021083 verified explicit checkpoints, FSRS reload, CAS/legacy isolation and audit on both engines. PR 47012023608 not yet confirmed successful at commit. Autosave is opt-in per memory session after successful persistence, debounced, serialized, and paused on all errors. A stale session is not rebased or overwritten; export the RAM copy before reopening the stored checkpoint. App-level guard stays mounted across routes. The new browser regression is pending CI. Legacy migration, production activation, device QA and PWA remain pending.
