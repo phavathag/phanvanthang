@@ -45,7 +45,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.17' in body
+    assert 'Phiên bản preview: dev.20.18' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -218,15 +218,22 @@ def run(browser, engine, base):
         expect(jump).to_be_disabled()
         expect(submit).to_be_enabled()
         expect(page.get_by_text('Đáp án đúng:', exact=True)).to_have_count(0)
-        submit.click()
-        expect(page.get_by_role('heading',name=f'Kết quả: {len(questions)-1}/{len(questions)}',exact=True)).to_be_visible()
+        submit.focus()
+        page.keyboard.press('Enter')
+        result_heading = page.get_by_role('heading',name=f'Kết quả: {len(questions)-1}/{len(questions)}',exact=True)
+        expect(result_heading).to_be_visible()
+        expect(result_heading).to_have_attribute('tabindex','-1')
+        expect(result_heading).to_be_focused()
         expect(fields.first.get_by_text('Đáp án đúng: '+questions[0]['options'][questions[0]['answer']],exact=True)).to_be_visible()
         expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(1)
         expect(fields.first.get_by_role('radio').first).to_be_disabled()
         expect(progress).to_have_count(0)
         expect(jump).to_have_count(0)
         expect(page.locator('details.content-feedback a')).to_have_attribute('href', issue)
-        page.get_by_role('button',name='Làm lại',exact=True).click()
+        reset = page.get_by_role('button',name='Làm lại',exact=True)
+        reset.focus()
+        page.keyboard.press('Enter')
+        expect(fields.first.get_by_role('radio').first).to_be_focused()
         expect(progress).to_have_text(f'Đã trả lời 0/{len(questions)} câu.')
         expect(page.locator('input[type=radio]:checked')).to_have_count(0)
         expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
@@ -234,7 +241,7 @@ def run(browser, engine, base):
         jump.click()
         expect(fields.first.get_by_role('radio').first).to_be_focused()
         screen(page, 'Gia đình và bạn học – bài thử')
-        print('PASS',engine,'read-only assessment count, keyboard jump without selection, result answer and reset',flush=True)
+        print('PASS',engine,'read-only assessment count, keyboard jump, result focus, answer and reset focus without selection',flush=True)
         page.goto(base+'#/study')
         screen(page, 'Phiên học thử')
         start = page.get_by_role('button', name='Bắt đầu phiên trống')

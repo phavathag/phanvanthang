@@ -53,7 +53,9 @@ try:
                 for i,q in enumerate(FIRST['questions']):
                     choice=q['answer'] if correct else (q['answer']+1)%len(q['options'])
                     page.locator('fieldset').nth(i).get_by_role('radio').nth(choice).check()
-                page.get_by_role('button',name='Ghi kết quả bài thử').click()
+                grade_button=page.get_by_role('button',name='Ghi kết quả bài thử',exact=True)
+                grade_button.focus()
+                page.keyboard.press('Enter')
             def export_state():
                 with page.expect_download() as pending:
                     page.get_by_role('button',name='Tải JSON phiên học').click()
@@ -87,7 +89,10 @@ try:
             for i,q in enumerate(FIRST['questions']):
                 expect(fields.nth(i).get_by_text('Đáp án đúng: '+q['options'][q['answer']],exact=True)).to_be_visible()
             expect(fields.first.get_by_role('radio').first).to_be_disabled()
-            expect(page.get_by_text('Kết quả phiên: 0/6 · Chưa hoàn thành bài',exact=True)).to_be_visible()
+            result_status=page.get_by_text('Kết quả phiên: 0/6 · Chưa hoàn thành bài',exact=True)
+            expect(result_status).to_be_visible()
+            expect(result_status).to_have_attribute('tabindex','-1')
+            expect(result_status).to_be_focused()
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('6 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             notebook=page.get_by_role('region',name='Sổ tay lỗi sai')
@@ -128,16 +133,22 @@ try:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mistake notebook mobile overflow'
             page.get_by_role('button',name='Luyện lại bài').first.click()
             answer(True)
-            expect(page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)).to_be_visible()
+            result_status=page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)
+            expect(result_status).to_be_visible()
+            expect(result_status).to_have_attribute('tabindex','-1')
+            expect(result_status).to_be_focused()
             expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
             expect(page.get_by_role('button',name=SECOND['title'],exact=True)).to_be_enabled()
             after_grade=export_state()
-            page.get_by_role('button',name='Làm lại bài trong phiên',exact=True).click()
+            reset=page.get_by_role('button',name='Làm lại bài trong phiên',exact=True)
+            reset.focus()
+            page.keyboard.press('Enter')
+            expect(fields.first.get_by_role('radio').first).to_be_focused()
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             expect(submit).to_be_disabled()
             assert export_state()==after_grade, 'Resetting answers changed recorded attempt'
-            print('PASS',engine,'study assessment progress, jump without answer, explicit correct answer, backup parity before submit and after reset',flush=True)
+            print('PASS',engine,'study assessment progress, jump without answer, result/reset focus, explicit correct answer, backup parity before submit and after reset',flush=True)
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('0 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             expect(notebook.locator('article[data-question-id]')).to_have_count(0)

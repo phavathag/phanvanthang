@@ -1,5 +1,16 @@
-import {useRef} from 'react';
+import {useEffect,useRef} from 'react';
 import type {Lesson,gradeLesson} from '../../src/core/learning';
+
+type AssessmentGrade=ReturnType<typeof gradeLesson>;
+
+/** Focus a newly rendered result without adding another Tab stop. */
+export function useAssessmentResultFocus<T extends HTMLElement>(result:AssessmentGrade|null){
+  const summary=useRef<T>(null);
+  useEffect(()=>{
+    if(result!==null)summary.current?.focus();
+  },[result]);
+  return summary;
+}
 
 /** Shared, memory-only question UI. Only the caller can grade or commit. */
 export function AssessmentQuestions({lesson,answers,result,onAnswer,namePrefix=''}:{
@@ -7,6 +18,14 @@ export function AssessmentQuestions({lesson,answers,result,onAnswer,namePrefix='
   onAnswer:(id:string,index:number)=>void;namePrefix?:string
 }) {
   const fields=useRef<(HTMLFieldSetElement|null)[]>([]);
+  const wasGraded=useRef(false);
+  useEffect(()=>{
+    const reset=wasGraded.current&&result===null;
+    wasGraded.current=result!==null;
+    // Only an explicit reset of this mounted assessment moves focus.
+    // Merely opening a lesson or changing unrelated state does not.
+    if(reset)fields.current[0]?.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)')?.focus();
+  },[result]);
   const answered=lesson.questions.filter(q=>answers[q.id]!==undefined).length;
   const next=lesson.questions.findIndex(q=>answers[q.id]===undefined);
   function jump(){

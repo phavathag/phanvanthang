@@ -1,8 +1,8 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.17 #110/#111 đã xanh, ghim candidate chính mục 1. Dev.20.16 trở về trước chỉ baseline, không chứa assessment UI mới. Verify-pair ngoài runner trước nghiệm thu. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.18 cải tiến focus kết quả/reset; CI chưa nghiệm thu. Dev.20.17 #110/#111 đã xanh, mục 1 chỉ baseline, không chứa focus mới. Chỉ ghim candidate mới sau CI đúng SHA. Verify-pair ngoài runner trước nghiệm thu. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
 
-## 1. Candidate chính Dev.20.17 — CI PASS, external verify-pair pending
+## 1. Candidate baseline Dev.20.17 — CI PASS, external verify-pair pending
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -201,6 +201,8 @@ Hai ZIP 330456 bytes mỗi file, đã chạy verify-pair thành công ngoài run
 
 ## 2. Chạy desktop (Windows, macOS, Linux)
 
+**Lệnh bên dưới chỉ dành cho baseline Dev.20.17; không nghiệm thu Dev.20.18 với ZIP này.** Khi CI mới xanh, cần ghim source/revision/digest và lệnh tương ứng. Launcher QA commit c6650867c5f3aa0b9c8af0da488805547ce53b9d9d3a12582fd7cce4716d0228 [push #114](https://github.com/phavathag/phanvanthang/actions/runs/47108642792)/[PR #115](https://github.com/phavathag/phanvanthang/actions/runs/47108656480): 2/2 test jobs success, browser chưa nghiệm thu đủ tại lần kiểm; log test jobs 144261107213/144261155975 xác nhận 6/6 launcher tests mỗi job. Đây là evidence Dev.20.17/tooling, không gán cho runtime mới.
+
 **Gia cố launcher 2026-12-03:** nhánh DEV có bản sửa kiểm raw HTTP request target thay vì self.path đã được CPython chuẩn hóa. Chỉ dùng launcher từ SHA đã được CI bản sửa xác nhận (kiểm HANDOFF/HEAD/CI), cùng pwa-release.py không đổi từ checkout đó. Có thể sao chép hai script từ checkout đã kiểm thử vào thư mục QA riêng; không thay ZIP, fixture, source SHA/revision/digest của candidate ở mục 1. Không repin artifact vì thay đổi chỉ công cụ QA. CI bản sửa và kiểm ngoài runner chưa nghiệm thu tại thời điểm ghi; nếu chưa xanh, chưa dùng launcher sửa cho nghiệm thu.
 
 Yêu cầu Python 3.9+ có thư viện chuẩn, launcher và pwa-release.py trong cùng thư mục scripts của source SHA candidate ở mục 1; chạy verify-pair trước. Không npm install, không mạng runtime. Nếu dùng gói QA tải xuống, giải nén **gói QA ngoài** vào thư mục mới; giữ ZIP artifact bên trong nguyên vẹn. Mở PowerShell tại thư mục chứa scripts và ZIP, dùng đúng tên ZIP `dev2017-push.zip` sau khi verify-pair mục 1 PASS.
@@ -214,6 +216,8 @@ Nếu không có lệnh py, dùng python (Python 3.9+) hoặc python3. Ví dụ 
 Launcher chỉ bind IPv4 127.0.0.1 trên port OS chọn. Mở đúng URL /dist-pwa/ được in ra trong một **browser profile mới riêng biệt, không đăng nhập/sync**. Không dùng profile chứa tiến độ học thật, không mở website production song song trong profile đó. Không cần mở port firewall hoặc chia sẻ LAN. GET/HEAD chỉ phục vụ tài nguyên dist-pwa đã xác minh từ RAM. Không serve file ngoài inventory, manifest release, lockfiles, repository, backup hoặc log. Không giải nén ZIP artifact. Không phải server để công khai hoặc chạy lâu dài.
 
 ## 3. Checklist thao tác thực tế (chưa chạy)
+
+Checklist/bản build nêu dưới đây là baseline. Với Dev.20.18, sau khi ghim candidate mới, bổ sung D02/D04: Enter nộp bài → focus kết quả; Enter Làm lại → focus radio đầu câu đầu, không tự chọn; backup parity, không thêm attempt khi reset. Chưa có kết quả kiểm thật.
 
 Mỗi lượt ghi thiết bị/OS/browser/version, exact source SHA, revision, ngày, viewport/zoom/screen reader, mạng/cache và trạng thái PASS / FAIL / BLOCKED / NOT RUN. Ghi riêng từng engine/thiết bị. Không tải dữ liệu riêng lên GitHub.
 

@@ -7,7 +7,7 @@ import {createSession,type ReviewView} from './runtime';
 import {learningProjection,type StudyStore} from './study-store';
 import {ContentFeedback} from './content-feedback-view';
 import {LocalSpeech} from './local-speech';
-import {AssessmentQuestions} from './assessment-questions';
+import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questions';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -49,6 +49,7 @@ function exportBackup(state:StateV3) {
 function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson}) {
   const [answers,setAnswers]=useState<Record<string,number>>({});
   const [result,setResult]=useState<ReturnType<typeof gradeLesson>|null>(null);
+  const resultFocus=useAssessmentResultFocus<HTMLParagraphElement>(result);
   const [error,setError]=useState('');
   const state=base.state;
   const progress=learningProjection(catalog,state);
@@ -85,7 +86,7 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
     <h3>Kiểm tra cuối bài</h3>
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
     <AssessmentQuestions lesson={lesson} answers={answers} result={result} namePrefix="study-" onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))}/>
-    {result?<><p role="status">Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={()=>{setResult(null);setAnswers({})}}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
+    {result?<><p role="status" tabIndex={-1} ref={resultFocus}>Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={()=>{setResult(null);setAnswers({})}}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
     {error&&<p role="alert">{error}</p>}
     <ContentFeedback lesson={lesson} kind="word"/>
     <ContentFeedback lesson={lesson} kind="question"/>
