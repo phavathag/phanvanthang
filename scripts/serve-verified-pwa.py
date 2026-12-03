@@ -65,7 +65,10 @@ def make_handler(assets):
         def serve_asset(self, body):
             expected = '127.0.0.1:' + str(self.server.server_port)
             hosts = self.headers.get_all('Host', [])
-            status, mime, data = select_asset(assets, self.path, hosts[0] if len(hosts) == 1 else None, expected)
+            # BaseHTTPRequestHandler normalizes leading // before assigning self.path.
+            # Validate the original request target using the same tokenization as its parser.
+            raw_target = self.requestline.split()[1]
+            status, mime, data = select_asset(assets, raw_target, hosts[0] if len(hosts) == 1 else None, expected)
             if status != 200:
                 data = b'Not available. Use the printed loopback URL.\n'
                 mime = 'text/plain; charset=utf-8'

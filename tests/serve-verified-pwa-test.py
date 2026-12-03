@@ -89,6 +89,25 @@ class ServeTest(unittest.TestCase):
         handler.handle_one_request()
         return handler.wfile.getvalue()
 
+    def test_http_rejects_normalized_leading_slash_targets(self):
+        # CPython's HTTP parser reduces multiple leading slashes in self.path.
+        # Exercise the real parser, not only the select_asset helper.
+        for method in ('GET', 'HEAD'):
+            for target in ('//dist-pwa/', '///dist-pwa/', '//dist-pwa/assets/main.js?v=2'):
+                with self.subTest(method=method, target=target):
+                    head, body = self.request(method, target).split(b'\r\n\r\n', 1)
+                    self.assertIn(b'400 Bad Request', head)
+                    if method == 'HEAD':
+                        self.assertEqual(body, b'')
+                    else:
+                        self.assertEqual(body, b'Not available. Use the printed loopback URL.\n')
+        head, body = self.request('GET', '/dist-pwa/assets/main.js?v=2').split(b'\r\n\r\n', 1)
+        self.assertIn(b'200 OK', head)
+        self.assertEqual(body, self.files['dist-pwa/assets/main.js'])
+        head, body = self.request('HEAD', '/dist-pwa/').split(b'\r\n\r\n', 1)
+        self.assertIn(b'200 OK', head)
+        self.assertEqual(body, b'')
+
     def test_http_get_head_and_read_only(self):
         head, body = self.request('GET').split(b'\r\n\r\n', 1)
         self.assertIn(b'200 OK', head)

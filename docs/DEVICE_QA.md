@@ -201,6 +201,8 @@ Hai ZIP 330456 bytes mỗi file, đã chạy verify-pair thành công ngoài run
 
 ## 2. Chạy desktop (Windows, macOS, Linux)
 
+**Gia cố launcher 2026-12-03:** nhánh DEV có bản sửa kiểm raw HTTP request target thay vì self.path đã được CPython chuẩn hóa. Chỉ dùng launcher từ SHA đã được CI bản sửa xác nhận (kiểm HANDOFF/HEAD/CI), cùng pwa-release.py không đổi từ checkout đó. Có thể sao chép hai script từ checkout đã kiểm thử vào thư mục QA riêng; không thay ZIP, fixture, source SHA/revision/digest của candidate ở mục 1. Không repin artifact vì thay đổi chỉ công cụ QA. CI bản sửa và kiểm ngoài runner chưa nghiệm thu tại thời điểm ghi; nếu chưa xanh, chưa dùng launcher sửa cho nghiệm thu.
+
 Yêu cầu Python 3.9+ có thư viện chuẩn, launcher và pwa-release.py trong cùng thư mục scripts của source SHA candidate ở mục 1; chạy verify-pair trước. Không npm install, không mạng runtime. Nếu dùng gói QA tải xuống, giải nén **gói QA ngoài** vào thư mục mới; giữ ZIP artifact bên trong nguyên vẹn. Mở PowerShell tại thư mục chứa scripts và ZIP, dùng đúng tên ZIP `dev2017-push.zip` sau khi verify-pair mục 1 PASS.
 
 ```powershell
