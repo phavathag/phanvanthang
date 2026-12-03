@@ -39,6 +39,39 @@ def fixture():
     return lessons, ref
 
 
+def grouped_fixture():
+    lessons, ref = fixture()
+    meta = lessons['metadata']
+    meta.update(level='7-9', total_lessons=3, total_vocabulary=6,
+                vocab_id_range=[1, 6], words_per_lesson=2,
+                total_dialogues=3, total_grammar_points=3, total_exercises=3,
+                modules=[{'module': 'HSK ' + str(i), 'lessons': f'{i - 6}\u2013{i - 6}',
+                          'new_words': 2} for i in (7, 8, 9)])
+    ref['meta']['count_by_level'] = {'7-9': 6}
+    for row in ref['words']:
+        row['level'] = '7-9'
+    base = lessons['lessons'][0]
+    result = []
+    for i in range(3):
+        lesson = copy.deepcopy(base)
+        sub = 'HSK ' + str(i + 7)
+        lesson.update(lesson_number=i + 1, slug=f'private-slug-{i}', sub_level=sub,
+                      vocabulary=[])
+        for row in ref['words'][i * 2:i * 2 + 2]:
+            item = copy.deepcopy(row)
+            item['word_id'] = item.pop('id')
+            item['sub_level'] = sub
+            item['example'] = {'hanzi': 'private-context: ' + item['hanzi'],
+                               'pinyin': 'private-example', 'meaning_vi': 'private-meaning'}
+            lesson['vocabulary'].append(item)
+        lesson['dialogues'][0]['dialogue_id'] += str(i)
+        lesson['grammar_points'][0]['id'] += str(i)
+        lesson['exercises'][0]['id'] += str(i)
+        result.append(lesson)
+    lessons['lessons'] = result
+    return lessons, ref
+
+
 def encode(obj):
     return json.dumps(obj, ensure_ascii=False).encode('utf-8')
 
@@ -120,6 +153,44 @@ class TestLessonIntake(unittest.TestCase):
         lesson['exercises'][0]['answer'] = 1
         self.assertTrue({'content-count-mismatch', 'duplicate-content-id',
                          'invalid-boolean-key'} <= codes(lessons, ref))
+
+    def test_grouped_scope_is_editorial_and_counts_unique_words(self):
+        lessons, ref = grouped_fixture()
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {})
+        self.assertEqual(result['level'], '7-9')
+        self.assertEqual(result['module_partition_scope'], 'source-editorial-only-not-official-levels')
+        self.assertEqual(result['coverage']['present_reference_ids'], 6)
+        self.assertEqual(result['modules'], [
+            {'module': i, 'expected_new_words': 2, 'vocabulary_rows': 2,
+             'present_reference_ids': 2, 'unique_ids': 2} for i in (1, 2, 3)])
+        self.assertNotIn('private-', json.dumps(result))
+
+    def test_grouped_module_mismatch_and_repeated_id(self):
+        lessons, ref = grouped_fixture()
+        second = lessons['lessons'][1]
+        second['sub_level'] = 'HSK 9'
+        second['vocabulary'][0] = copy.deepcopy(lessons['lessons'][0]['vocabulary'][0])
+        self.assertTrue({'lesson-module-mismatch', 'word-module-mismatch',
+                         'cross-module-word-id', 'reference-coverage-mismatch'}
+                        <= codes(lessons, ref))
+        second['vocabulary'].pop()
+        self.assertTrue({'lesson-vocabulary-count-mismatch', 'module-unique-word-count-mismatch'}
+                        <= codes(lessons, ref))
+
+    def test_grouped_partition_rejects_overlap_gap_and_metadata_counts(self):
+        lessons, ref = grouped_fixture()
+        lessons['metadata']['modules'][1]['lessons'] = '1-2'
+        with self.assertRaises(ValueError):
+            report(lessons, ref)
+        lessons, ref = grouped_fixture()
+        lessons['metadata']['modules'][1]['lessons'] = '3-3'
+        with self.assertRaises(ValueError):
+            report(lessons, ref)
+        lessons, ref = grouped_fixture()
+        lessons['metadata']['modules'][1]['new_words'] = 3
+        self.assertTrue({'module-metadata-count-mismatch', 'module-unique-word-count-mismatch'}
+                        <= codes(lessons, ref))
 
     def test_invalid_shapes_and_reference_metadata(self):
         lessons, ref = fixture()

@@ -2,6 +2,7 @@
 """Read-only structural intake of private HSK mock references; never publish the source."""
 import argparse
 from collections import Counter
+from decimal import Decimal, DecimalException
 from functools import lru_cache
 import hashlib
 import json
@@ -12,7 +13,7 @@ import unicodedata
 LIMIT = 8 * 1024 * 1024
 SKILLS = ('listening', 'reading', 'writing', 'speaking')
 OPEN = {'practical_writing', 'essay_80_chars', 'qa_speaking', 'situation_speaking',
-        'short_writing', 'short_answer'}
+        'short_writing', 'short_answer', 'summary_writing', 'essay_150_chars'}
 KEYS = set('ABCDEF')
 PUNCT = set('，。！？、；：,.!?;:')
 
@@ -43,6 +44,21 @@ def rows(value, maximum):
 def integer(value, low=1, high=10000):
     require(type(value) is int and low <= value <= high)
     return value
+
+
+def half_point_units(value):
+    """Accept positive whole/half points, calculate with integer half-units."""
+    if type(value) is int:
+        return 2 * integer(value)
+    require(isinstance(value, Decimal) and value.is_finite()
+            and Decimal('0.5') <= value <= Decimal(10000))
+    units = int(value * 2)
+    require(value == Decimal(units) / 2)
+    return units
+
+
+def display_points(units):
+    return units // 2 if units % 2 == 0 else units / 2
 
 
 def nonempty(value):
@@ -87,7 +103,7 @@ def audit(raw):
     require(isinstance(raw, bytes) and 0 < len(raw) <= LIMIT)
     def reject_constant(_):
         require(False)
-    data = obj(json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant))
+    data = obj(json.loads(raw, object_pairs_hook=unique, parse_float=Decimal, parse_constant=reject_constant))
     meta = obj(data.get('metadata'))
     level = integer(meta.get('level'), 1, 9)
     exams = rows(data.get('exams'), 100)
@@ -141,7 +157,7 @@ def audit(raw):
             for pi, part in enumerate(groups, 1):
                 part = obj(part)
                 ploc = {**sloc, 'part': pi}
-                weight = integer(part.get('points_per_question'))
+                weight = half_point_units(part.get('points_per_question'))
                 questions = rows(part.get('questions'), 500)
                 sec_count += len(questions)
                 sec_points += len(questions) * weight
@@ -187,7 +203,7 @@ def audit(raw):
                         flag('unhandled-question-type', **qloc)
                 if len(keys) >= 5 and len(set(keys)) == 1:
                     flag('uniform-mcq-key', 'review', **ploc)
-            if sec_points != declared or declared != expected_points[skill]:
+            if sec_points != 2 * declared or declared != expected_points[skill]:
                 flag('section-score-mismatch', **sloc)
             section_counts[skill] = section_counts.get(skill, 0) + sec_count
             count += sec_count
@@ -198,10 +214,10 @@ def audit(raw):
             flag('question-count-mismatch', **loc)
         if minutes != duration:
             flag('duration-mismatch', **loc)
-        if points != score_total:
+        if points != 2 * score_total:
             flag('computed-score-mismatch', **loc)
         summaries.append({'exam': ei, 'counts': section_counts, 'questions': count,
-                          'minutes': minutes, 'computed_points': points,
+                          'minutes': minutes, 'computed_points': display_points(points),
                           'open_responses': open_count})
     if total_questions != expected_total:
         flag('total-question-count-mismatch')
@@ -222,7 +238,7 @@ def main(argv=None):
         with args.reference.open('rb') as stream:
             raw = stream.read(LIMIT + 1)
         report = audit(raw)
-    except (OSError, ValueError, TypeError, UnicodeError, RecursionError):
+    except (OSError, ValueError, TypeError, UnicodeError, RecursionError, DecimalException):
         print('FAIL: unreadable or unsupported reference structure', file=sys.stderr)
         return 2
     print(json.dumps(report, ensure_ascii=True, sort_keys=True, indent=2))

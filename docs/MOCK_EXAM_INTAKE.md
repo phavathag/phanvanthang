@@ -55,8 +55,28 @@ macOS/Linux dùng python3 và đường dẫn phù hợp. Không cần npm, inte
 
 - Check nội bộ: metadata, duplicate JSON keys/ID, section/đếm, điểm/thời lượng, MCQ key/boolean, duplicate option text, phân bố khóa đồng nhất, khả năng ghép token nguyên vẹn, token lặp và câu mở. Giới hạn 8 MiB/10.000 câu, 12 token/512 ký tự cho permutation check; quá giới hạn ghi review, không đoán. Dạng ngoài tập type nhận biết bị flag hoặc input unsupported. Dữ liệu malformed trả code 2, không in lỗi chứa source text.
 - Exit 0 chỉ nghĩa không phát hiện blocking trong phạm vi script; review vẫn bắt buộc. Exit 1 blocking; exit 2 không đọc được/shape chưa hỗ trợ. Không xác minh Pinyin, ngữ pháp, nghĩa, uniqueness của mọi cách sắp xếp, audio, phạm vi HSK, license, format/chấm thi chính thức. Không phải schema import và không tạo quyền publish.
-- 7 test methods synthetic trong tests/hsk-mock-intake-test.py, CI gọi Python standard library, không cần private source. Exact source #124/#125 đã PASS; local ClientError, chưa chạy trên private source. Sau CI xanh, chạy riêng trên file private HSK5; báo kết quả thật, sau đó thử HSK1/2/4 khi có nguồn, không giả định schema đồng nhất. Dùng lỗi thực tế để ưu tiên biên soạn gốc, không tự đổi catalog/backup schema.
+- 9 test methods synthetic (2 mới) trong tests/hsk-mock-intake-test.py, CI gọi Python standard library, không cần private source. Exact source #124/#125 đã PASS; local ClientError, chưa chạy trên private source. Sau CI xanh, chạy riêng trên file private HSK5; báo kết quả thật, sau đó thử HSK1/2/4 khi có nguồn, không giả định schema đồng nhất. Dùng lỗi thực tế để ưu tiên biên soạn gốc, không tự đổi catalog/backup schema.
 - Trạng thái tất cả đề: **NOT IMPORTED / NOT APPROVED**. Nghiệm thu runtime/device và review Foundation vẫn là gate ưu tiên.
 
 ### Evidence CI intake tool (2026-12-03)
 Audit đề thử source `bd65934687793d3a06a60024dce758e669c6629184d805e527040939029d6c37`, [push #124](https://github.com/phavathag/phanvanthang/actions/runs/47114232112) và [PR #125](https://github.com/phavathag/phanvanthang/actions/runs/47114241999): log test jobs 144280786515/144280819997 xác nhận Ran 7 tests / OK (tests/hsk-mock-intake-test.py). Cả push #124 và PR #125 completed/success, 4/4 jobs (144280786515/144280786117/144280819997/144280820797). Chưa chạy trên private JSON.
+
+## 6. HSK 6 — nửa điểm và dạng bài mở (2026-12-03; chưa nhập)
+Nguồn private hsk3_hsk6_mock_exams.json v1.0.0: metadata tự khai 3 đề/41 câu mỗi đề, tổng 123, 100 điểm/ngưỡng 60. Đề 1 quan sát 15 nghe, 15 đọc, 6 viết (4 sắp xếp, 2 mở), 5 nói mở; 25+35+20+10=90 phút, điểm 30+35+20+15=100; nhóm viết 4×2.5+2×5=20. Chỉ đối chiếu mẫu đề 1 và đoạn đề 2; chưa chạy toàn bộ source, chưa xác minh cấu trúc/điểm thi chính thức, vocabulary, audio, rights. NOT IMPORTED / NOT APPROVED.
+
+| Mục | Dòng hiển thị | Finding sơ bộ |
+|---|---:|---|
+| H6E2-W1-33 | 1189–1201 | Khóa chèn token vào giữa một cụm đã cho; không thể tái tạo khóa bằng hoán vị token nguyên vẹn. BLOCKING với dạng sắp xếp token. |
+| H6E1-R2-21…25 | 350–412 | 5/5 khóa B, review phân bố và chất lượng distractor. |
+| H6E2-L2-06…10 | 753–825 | 5/5 khóa B, review phân bố và distractor. |
+| H6E2-L2-09/10 | 798–825 | Pinyin thiếu toàn bộ lượt hỏi nam/nữ tương ứng, không dùng transcript rút gọn như bản khớp audio. |
+| H6E1-L1-01/04/05 | 45–92 | Pinyin thiếu hoặc thay cụm so với Hanzi. Cần đồng bộ nguyên văn, không suy diễn đây là lỗi phát âm thật. |
+| H6E2-R1-17 | 940–950 | Khóa quy lỗi kết hợp doanh số với động từ tăng; cách dùng này có thể chấp nhận theo ngữ cảnh. REVIEW tính duy nhất, không khẳng định kết luận nguồn sai. |
+
+Tooling fix: parse JSON weights bằng Decimal, chỉ chấp nhận whole/half points dương trong giới hạn, tính chính xác bằng integer half-units; max_score/total/passing vẫn nguyên theo cấu trúc nguồn. Dạng summary_writing và essay_150_chars là câu mở cần manual review, không chấm bằng mẫu. 2 test methods mới (9 tổng), gồm 2.5 và mismatch tổng 8.5, bool/quarter/negative/high precision invalid; chưa chạy code mới. Giữ schema runtime nguyên.
+
+```powershell
+py -3 scripts/audit-hsk-mock.py --reference "C:\HSK-private\hsk3_hsk6_mock_exams.json"
+```
+
+Chỉ chạy sau CI đúng SHA mới xanh, không upload file private/đáp án. Local container ClientError; chưa kiểm bytes nguồn. Không import/deploy/migrate.

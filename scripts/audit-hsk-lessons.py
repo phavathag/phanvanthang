@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import unicodedata
 
@@ -95,16 +96,44 @@ def reference_index(raw):
     return by_id
 
 
+def module_partition(meta, expected_lessons):
+    """Validate the source's editorial partition, not official level boundaries."""
+    modules = rows(meta.get('modules'), 3)
+    require(len(modules) == 3)
+    assignment, expected = {}, []
+    first = 1
+    for ordinal, entry in enumerate(modules, 1):
+        module = obj(entry)
+        require(module.get('module') == 'HSK ' + str(ordinal + 6))
+        interval = word(module.get('lessons'))
+        match = re.fullmatch(r'([1-9][0-9]{0,2})[\u2013-]([1-9][0-9]{0,2})', interval)
+        require(match is not None)
+        lo, hi = map(int, match.groups())
+        require(lo == first and lo <= hi <= expected_lessons <= 200)
+        assignment.update({i: ordinal for i in range(lo, hi + 1)})
+        expected.append(number(module.get('new_words')))
+        first = hi + 1
+    require(first == expected_lessons + 1)
+    return assignment, expected
+
+
 def audit(lesson_bytes, reference_bytes):
     data = parse(lesson_bytes)
     index = reference_index(reference_bytes)
     meta = obj(data.get('metadata'))
-    level = str(number(meta.get('level'), 1, 6))
+    raw_level = meta.get('level')
+    level = '7-9' if raw_level == '7-9' else str(number(raw_level, 1, 6))
     lessons = rows(data.get('lessons'), 200)
     expected_lessons = number(meta.get('total_lessons'))
     aliases = [number(meta[k]) for k in ('total_vocabulary', 'total_new_vocabulary') if k in meta]
     require(bool(aliases) and len(set(aliases)) == 1)
     expected_words = aliases[0]
+    grouped = level == '7-9'
+    assignment, module_expected = module_partition(meta, expected_lessons) if grouped else ({}, [])
+    module_ids = [set() for _ in module_expected]
+    module_rows = Counter()
+    first_module = {}
+    per_lesson = number(meta.get('words_per_lesson'), 1, 500) if grouped else None
     lo, hi = id_range(meta.get('vocab_id_range'))
     declared_ids = set(range(lo, hi + 1))
     reference_ids = {rid for rid, field in index.items() if field[-1] == level}
@@ -125,11 +154,17 @@ def audit(lesson_bytes, reference_bytes):
 
     if len(lessons) != expected_lessons:
         flag('lesson-count-mismatch')
+    if grouped and (sum(module_expected) != expected_words
+                    or per_lesson * expected_lessons != expected_words):
+        flag('module-metadata-count-mismatch')
     if len(declared_ids) != expected_words or declared_ids != reference_ids:
         flag('declared-scope-mismatch')
     for li, entry in enumerate(lessons, 1):
         lesson = obj(entry)
         loc = {'lesson': li}
+        module_number = assignment.get(li)
+        if grouped and (module_number is None or lesson.get('sub_level') != 'HSK ' + str(module_number + 6)):
+            flag('lesson-module-mismatch', **loc)
         if number(lesson.get('lesson_number')) != li:
             flag('lesson-order-mismatch', **loc)
         slug = word(lesson.get('slug'))
@@ -140,6 +175,10 @@ def audit(lesson_bytes, reference_bytes):
             word(lesson.get(name))
         words = rows(lesson.get('vocabulary'), 500)
         totals['vocabulary_rows'] += len(words)
+        if grouped and len(words) != per_lesson:
+            flag('lesson-vocabulary-count-mismatch', **loc)
+        if module_number is not None:
+            module_rows[module_number] += len(words)
         require(totals['vocabulary_rows'] <= MAX_ROWS)
         templates = defaultdict(list)
         for wi, entry in enumerate(words, 1):
@@ -151,6 +190,13 @@ def audit(lesson_bytes, reference_bytes):
                 duplicate_words += 1
                 flag('repeated-word-id', 'review', **wloc)
             seen.add(rid)
+            if grouped and (module_number is None or row.get('sub_level') != 'HSK ' + str(module_number + 6)):
+                flag('word-module-mismatch', **wloc)
+            if module_number is not None:
+                module_ids[module_number - 1].add(rid)
+                if rid in first_module and first_module[rid] != module_number:
+                    flag('cross-module-word-id', **wloc)
+                first_module.setdefault(rid, module_number)
             if rid not in reference_ids or rid not in declared_ids or row_level != level:
                 flag('word-outside-declared-level', **wloc)
             ref = index.get(rid)
@@ -202,6 +248,15 @@ def audit(lesson_bytes, reference_bytes):
                         elif skill == 'listening':
                             listening_keys.append(answer)
         summaries.append({'lesson': li, **counts})
+    module_summaries = []
+    for ordinal, ids in enumerate(module_ids, 1):
+        present = len(ids & reference_ids)
+        expected_count = module_expected[ordinal - 1]
+        if present != expected_count or len(ids) != expected_count:
+            flag('module-unique-word-count-mismatch', module=ordinal)
+        module_summaries.append({'module': ordinal, 'expected_new_words': expected_count,
+                                 'vocabulary_rows': module_rows[ordinal],
+                                 'present_reference_ids': present, 'unique_ids': len(ids)})
     missing = reference_ids - seen
     unexpected = seen - reference_ids
     if missing or unexpected:
@@ -213,18 +268,22 @@ def audit(lesson_bytes, reference_bytes):
             flag('content-count-mismatch', group=kind)
     if len(listening_keys) >= 5 and len(set(listening_keys)) == 1:
         flag('uniform-listening-boolean-keys', 'review', count=len(listening_keys))
-    return {'format': 'pvt-hsk-lesson-intake-v1',
+    report = {'format': 'pvt-hsk-lesson-intake-v1',
             'scope': 'reference-comparison-only-not-official-hsk',
             'import_status': 'NOT IMPORTED / NOT APPROVED',
             'lesson_sha256': hashlib.sha256(lesson_bytes).hexdigest(),
             'reference_sha256': hashlib.sha256(reference_bytes).hexdigest(),
-            'level': int(level), 'lessons': summaries, 'totals': dict(totals),
+            'level': level if grouped else int(level), 'lessons': summaries, 'totals': dict(totals),
             'coverage': {'expected_reference_ids': len(reference_ids),
                          'present_reference_ids': len(seen & reference_ids),
                          'unique_ids': len(seen), 'missing_ids': len(missing),
                          'unexpected_ids': len(unexpected), 'repeated_rows': duplicate_words},
             'findings': findings,
             'summary': dict(sorted(Counter(f['severity'] for f in findings).items()))}
+    if grouped:
+        report.update(module_partition_scope='source-editorial-only-not-official-levels',
+                      modules=module_summaries)
+    return report
 
 
 def main(argv=None):

@@ -99,6 +99,40 @@ class TestAudit(unittest.TestCase):
         self.assertIn('repeated-ordering-token', codes(data))
         self.assertNotIn('ordering-key-not-reconstructible', codes(data))
 
+    def test_half_point_scoring_and_new_open_types(self):
+        data = fixture()
+        writing = data['exams'][0]['sections'][2]
+        writing['max_score'] = 5
+        group = writing['parts'][0]
+        group['points_per_question'] = 2.5
+        group['questions'] = [
+            {'id': 'synthetic-open-1', 'type': 'summary_writing'},
+            {'id': 'synthetic-open-2', 'type': 'essay_150_chars'},
+        ]
+        data['metadata']['scoring'].update(writing=5, total=11)
+        data['metadata'].update(questions_per_exam=5, total_questions=5)
+        data['exams'][0]['total_score'] = 11
+        result = module.audit(encode(data))
+        self.assertEqual(result['summary'], {'review': 2})
+        self.assertEqual(result['exams'][0]['computed_points'], 11)
+        self.assertEqual(result['exams'][0]['open_responses'], 2)
+        group['questions'].pop()
+        result = module.audit(encode(data))
+        self.assertEqual(result['exams'][0]['computed_points'], 8.5)
+        self.assertIn('section-score-mismatch', {f['code'] for f in result['findings']})
+
+    def test_invalid_point_weights_fail_closed(self):
+        data = fixture()
+        group = data['exams'][0]['sections'][0]['parts'][0]
+        for invalid in (True, 0, -0.5, 0.25, 2.1, 10000.5, '2.5'):
+            with self.subTest(weight=invalid), self.assertRaises(ValueError):
+                group['points_per_question'] = invalid
+                module.audit(encode(data))
+        group['points_per_question'] = 2.5
+        raw = encode(data).replace(b'2.5', b'2.50000000000000000000000000000001')
+        with self.assertRaises(ValueError):
+            module.audit(raw)
+
     def test_invalid_json_and_shape(self):
         for raw in (b'{}', b'{"metadata":{}, "metadata":{}}', b'{"value":NaN}'):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
