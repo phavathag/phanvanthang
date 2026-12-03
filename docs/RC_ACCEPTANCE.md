@@ -10,12 +10,12 @@
 
 ## Gate trước release — trạng thái hiện tại (2026-12-03)
 
-Baseline CI xanh gần nhất: Dev.20.12 `75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e` (push #86, PR #87 sau rerun). External ZIP verify-pair chưa chạy được. Chưa phải candidate được phê duyệt; checkpoint tài liệu có HEAD/CI riêng. Desktop kit cũ chỉ chứa app Dev.20.9; không gán chứng cứ SHA cũ cho SHA mới.
+Candidate chính Dev.20.12 `75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e` (#86/#87) đã xanh; checkpoint tài liệu `fc3bbeafade8ccf2ed5fbb25916ed8effec6db6e32147f832a8469b70769dbc6` (#88/#89) cũng xanh. Cố định candidate chính, chỉ dùng cặp dự phòng đúng SHA/revision/digest nếu cần. External ZIP verify-pair chưa chạy được. Chưa phải release được phê duyệt. Desktop kit cũ chỉ chứa app Dev.20.9; không gán chứng cứ SHA cũ cho SHA mới.
 
 | Gate | Evidence hiện có | Trạng thái |
 |---|---|---|
-| PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 check/status chưa xác minh | Source QA đạt; native/approval pending |
-| Exact candidate CI | Dev.20.12 push #86/PR #87, 4/4 jobs, đúng checkout SHA | Source CI đạt; HEAD tài liệu kiểm riêng |
+| PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 API 0 checks/0 statuses, combined pending, không thấy runs đúng SHA | Source QA đạt; native/approval pending |
+| Exact candidate CI | Dev.20.12 candidate #86/#87 và checkpoint #88/#89 đều 4/4 jobs đúng SHA | CI đạt từng SHA; HEAD mới kiểm riêng |
 | Reproducible artifacts | Dev.20.12 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI đạt; Dev.20.12 verify-pair ngoài runner pending |
 | Accessibility | Chromium/WebKit 320px, keyboard/focus/language; desktop checklist D02/D03 và D10 mới chưa chạy | Automated đạt; native zoom/reader/device pending |
 | Performance | 71 files/1005138 bytes (+2458); chưa đo thiết bị thật | Timing pending |
@@ -172,3 +172,6 @@ Dev.20.11 đã đạt Push #84/PR #85 (4/4 jobs, 8/8 readbacks, 15 preflight/che
 
 ## Dev.20.12 — checkpoint nghiệm thu CI và candidate Desktop QA (2026-12-03; chưa phát hành)
 Dev.20.12 source `75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e`: [push #86](https://github.com/phavathag/phanvanthang/actions/runs/47064595563) và [PR #87](https://github.com/phavathag/phanvanthang/actions/runs/47064605715) completed/success, 4/4 jobs, 8/8 readbacks. PR #87 attempt đầu browser job 144108270518 thất bại tại npm ci PWA vì EIDLETIMEOUT registry.npmjs.org:443; chạy lại và đạt, không đổi lockfile hoặc hạ gate. App ID vẫn dev.20.12. Candidate PWA 71 files/1005138 bytes (+2458 bytes so Dev.20.11), revision `0e622984c145f2344b43a10fc3425616838c62e4aec28dc0248cadef67962192`. Hai ZIP đúng SHA đã tải; kiểm chứng độc lập ngoài runner chưa chạy được vì container/Python ClientError. Xem DEVICE_QA.md để chạy verify-pair và D01–D10 bằng dữ liệu tổng hợp. Physical QA, content review, mobile/staging, activation/rollback, PR1 native/approval và release approval vẫn pending. Chỉ cập nhật tài liệu; không đổi runtime, catalog, schema, lockfiles, Blueprint hoặc production.
+
+## Dev.20.12 — chốt CI checkpoint và cố định candidate Desktop QA (2026-12-03; chưa phát hành)
+Checkpoint tài liệu `fc3bbeafade8ccf2ed5fbb25916ed8effec6db6e32147f832a8469b70769dbc6`: [push #88](https://github.com/phavathag/phanvanthang/actions/runs/47070543422) và [PR #89](https://github.com/phavathag/phanvanthang/actions/runs/47070553215) completed/success, 4/4 jobs, 8/8 artifact readbacks; cùng inventory PWA 71 files/1005138 bytes, app dev.20.12. Chỉ 7 file docs khác source `75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e`; giữ cặp ZIP #86/#87 làm candidate Desktop QA chính, không đổi candidate chỉ vì commit tài liệu. Cặp #88/#89 là phương án dự phòng có SHA/revision/digest riêng trong DEVICE_QA. PR #2 đã cập nhật title/body, vẫn Draft stacked trên PR #1; PR1 native check-runs/status = 0/0, combined pending, không có push/PR runs exact SHA (pinned source QA riêng PASS). Container lần này vẫn ClientError, external verify-pair chưa chạy; D01–D10, content review, mobile/staging, activation/rollback và approval chưa đạt. Không tự merge/deploy/migrate; không thêm gate tương đương hoặc commit lặp chỉ để ghi CI của commit tài liệu.

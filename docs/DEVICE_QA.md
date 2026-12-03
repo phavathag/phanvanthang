@@ -27,7 +27,32 @@ py -3 scripts/pwa-release.py verify-pair dev2012-push.zip --compare dev2012-pr.z
 
 Chỉ tiếp tục nếu lệnh báo PASS cả pair và inventory 71 files/1005138 bytes. Nếu thất bại, dừng, giữ ZIP, ghi lỗi; không bỏ tham số hoặc seal lại. Nếu không có py, dùng python hoặc python3.
 
-## 1a. Candidate baseline đã kiểm chứng (app dev.20.9, không chứa feedback Dev.20.12)
+## 1a. Candidate dự phòng Dev.20.12 — chỉ đổi cả bộ khi cần
+
+Candidate chính ở mục 1 vẫn chưa hết hạn lúc kiểm 2026-12-03. Checkpoint tài liệu #88/#89 cũng PASS 4/4 jobs và 8/8 readbacks; chỉ khác 7 tài liệu, app ID và số byte inventory không đổi. Không bắt buộc tải lại nếu đã có candidate chính. Nếu dùng dự phòng, dùng đúng source/revision/digest sau, không trộn ZIP hai bộ. Chưa tải hoặc verify-pair cặp dự phòng ngoài runner.
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Source SHA | `fc3bbeafade8ccf2ed5fbb25916ed8effec6db6e32147f832a8469b70769dbc6` |
+| Revision | `ff9316e52c56df981e2eff88c6e049a749ec194045a79819baf4f064fb503450` |
+| CI | [push #88](https://github.com/phavathag/phanvanthang/actions/runs/47070543422) / [PR #89](https://github.com/phavathag/phanvanthang/actions/runs/47070553215) |
+| Push ZIP | [15700638511](https://github.com/phavathag/phanvanthang/actions/runs/47070543422/artifacts/15700638511) |
+| Push SHA-256 | `6a7f2e80c707ea27d3716931fbd8eeb5434cb22a7cf00fb1e426db2daf4c4ddb` |
+| PR ZIP | [15700938984](https://github.com/phavathag/phanvanthang/actions/runs/47070553215/artifacts/15700938984) |
+| PR SHA-256 | `4e91b0bc621938c31f1242d1e851651ad6a4d64c1ee582f914dae215646e2c3a` |
+| Inventory | 71 files/1005138 bytes, ZIP 331257 bytes mỗi file |
+
+Lấy hai scripts và fixtures từ [source dự phòng](https://github.com/phavathag/phanvanthang/tree/fc3bbeafade8ccf2ed5fbb25916ed8effec6db6e32147f832a8469b70769dbc6), tải ZIP nguyên vẹn, đặt tên `dev2012-alt-push.zip` và `dev2012-alt-pr.zip`. Trong PowerShell, dùng:
+
+```powershell
+py -3 scripts/pwa-release.py verify-pair dev2012-alt-push.zip --compare dev2012-alt-pr.zip --commit fc3bbeafade8ccf2ed5fbb25916ed8effec6db6e32147f832a8469b70769dbc6 --revision ff9316e52c56df981e2eff88c6e049a749ec194045a79819baf4f064fb503450 --archive-sha256 6a7f2e80c707ea27d3716931fbd8eeb5434cb22a7cf00fb1e426db2daf4c4ddb --compare-sha256 4e91b0bc621938c31f1242d1e851651ad6a4d64c1ee582f914dae215646e2c3a
+if ($LASTEXITCODE -ne 0) { throw "Stop: verify-pair failed" }
+py -3 scripts/serve-verified-pwa.py dev2012-alt-push.zip --commit fc3bbeafade8ccf2ed5fbb25916ed8effec6db6e32147f832a8469b70769dbc6 --revision ff9316e52c56df981e2eff88c6e049a749ec194045a79819baf4f064fb503450 --archive-sha256 6a7f2e80c707ea27d3716931fbd8eeb5434cb22a7cf00fb1e426db2daf4c4ddb
+```
+
+Chỉ tiếp tục khi verify-pair in PASS và đúng inventory. Ghi SHA/revision thực đã chạy ở báo cáo. Nếu cả hai candidate hết hạn, cần build CI mới đúng SHA rồi cập nhật toàn bộ thông số; không reseal ZIP hoặc bỏ gate.
+
+## 1b. Candidate baseline đã kiểm chứng (app dev.20.9, không chứa feedback Dev.20.12)
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -109,7 +134,7 @@ D05: NOT RUN (ghi từng fixture nếu đã thử)
 D06: NOT RUN
 D07: NOT RUN
 D09: NOT RUN (trước D08)
-D10: NOT RUN (UI/ID, privacy, keyboard/reflow, form prefill riêng; trước D08)
+D10: NOT RUN (UI/ID, privacy, keyboard/reflow, form prefill riêng trước D08; kiểm ID offline trong D08)
 D08: NOT RUN (cuối lượt)
 Cold ms: NOT RUN
 Warm ms: NOT RUN
@@ -137,4 +162,4 @@ Owner review: PENDING
 
 Gói Desktop QA Dev.20.11 đã cung cấp trước đó chứa app dev.20.9, chỉ dùng cho baseline D01-D09. Dev.20.12 CI đã xanh; candidate header mục 1 đã cập nhật. Kiểm verify-pair trước khi dùng; không dùng digest cũ với ZIP mới. Không triển khai công khai.
 
-D10 (làm trước D08): mở bài 06, mở mục báo lỗi bằng bàn phím/cảm ứng, chọn toàn bài hoặc từ f06-nver; kiểm mã hiển thị và link soạn sẵn. Mở bài thử, chọn f06-q1, đổi đáp án và kiểm link vẫn không chứa đáp án/tiến độ. Trong phiên học thử, kiểm cả hai loại báo lỗi; không có yêu cầu đăng nhập để học. Mở link GitHub chỉ khi chủ động muốn kiểm form, dùng dữ liệu tổng hợp và không nhấn Submit. GitHub công khai, có thể yêu cầu đăng nhập/mạng; nếu không mở form được ghi BLOCKED phần đó. Khi offline, mã ID vẫn xem được. Ghi PASS/FAIL/BLOCKED/NOT RUN cho UI/ID, privacy, keyboard/reflow, form prefill riêng. Không chia sẻ URL có dữ liệu cá nhân; không tạo issue thử trên repo public. D10: NOT RUN. Automated feedback checks Dev.20.12 PASS trên Chromium/WebKit; không thay physical QA hoặc form prefill thực tế.
+D10 (phần online làm trước D08; kiểm ID offline trong D08 sau khi dừng server): mở bài 06, mở mục báo lỗi bằng bàn phím/cảm ứng, chọn toàn bài hoặc từ f06-nver; kiểm mã hiển thị và link soạn sẵn. Mở bài thử, chọn f06-q1, đổi đáp án và kiểm link vẫn không chứa đáp án/tiến độ. Trong phiên học thử, kiểm cả hai loại báo lỗi; không có yêu cầu đăng nhập để học. Mở link GitHub chỉ khi chủ động muốn kiểm form, dùng dữ liệu tổng hợp và không nhấn Submit. GitHub công khai, có thể yêu cầu đăng nhập/mạng; nếu không mở form được ghi BLOCKED phần đó. Khi offline, mã ID vẫn xem được. Ghi PASS/FAIL/BLOCKED/NOT RUN cho UI/ID, privacy, keyboard/reflow, form prefill riêng. Không chia sẻ URL có dữ liệu cá nhân; không tạo issue thử trên repo public. D10: NOT RUN. Automated feedback checks Dev.20.12 PASS trên Chromium/WebKit; không thay physical QA hoặc form prefill thực tế.
