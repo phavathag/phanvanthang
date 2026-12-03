@@ -38,3 +38,26 @@ python3 tests/hsk-reference-test.py
 ```
 - Mặc định script đọc catalog hiện tại; chỉ in JSON gồm hash, số đếm, ID/mức cấp tham chiếu và trạng thái, không ghi catalog hay DB, không in toàn bộ nghĩa. Không tự chọn nếu nhiều ứng viên. Exit 0 thành công, 1 khi strict có mục không unique, 2 input không hợp lệ/không đọc được. Chuẩn hóa NFC/whitespace/dấu nháy typographic, giữ thanh, chữ và dấu phân âm tiết. Không dùng match để tự gắn nhãn HSK.
 - Tests cục bộ: 6/6 synthetic passed; file script SHA-256 f8cc3f1216ad3f88e8db8a51332132b50cb83122dd1c6292bba6a83ca7599f55; test SHA-256 dc2ea00dc9090f7e0a818bfa101a0cb4a0c6c83abe655ddc24253d4f1d00e33f. Đã so blob Git với tệp chạy. CI thêm test synthetic, không có dữ liệu nguồn riêng; kết quả CI mới chưa xác nhận.
+
+## Rà soát lại Foundation 05/06 — 2026-12-03, cùng phiên phát triển
+
+Baseline: `content/foundation.json` tại `37bb86d4a425a2ed4d9890488ffda44acb62b149f2513820a145ae9bc1559f5d`, Git blob `d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529`. Đọc lại toàn bộ hai bài, 12 word rows, 12 questions, intro, source indices. Tệp private hsk3_all.json dòng 1–303 được đọc lại; dòng mỗi mục ID+3. CC-CEDICT file `cedict_1_0_ts_utf-8_mdbg.txt`, mục từ tìm theo simplified Hanzi chính xác; header CC BY-SA 4.0, MDBG, https://www.mdbg.net/chinese/dictionary?page=cc-cedict, tra 03/12/2026. Không chép định nghĩa nguồn; dùng nghĩa/đọc để kiểm nội dung gốc đang có. Chưa đối chiếu đề cương chính thức và chưa thẩm định quyền dùng toàn bộ dữ liệu. Đây là review cùng phiên AI, **không** thay thế phản biện độc lập được yêu cầu ở HANDOFF.
+
+| ID | Ref ID / dòng hsk3_all | Dòng CC-CEDICT | Kết quả đối chiếu | Câu |
+|---|---|---:|---|---|
+| f05-baba | 3 / 6 | 71558 | Thanh 4 + nhẹ, cách gọi cha; phù hợp. | f05-q1 |
+| f05-mama | 114 / 117 | 31087 | Thanh 1 + nhẹ, mẹ; phù hợp. | f05-q2 |
+| f05-gege | 59 / 62 | 21810 | Thanh 1 + nhẹ, anh trai; vai vế đúng. | f05-q3 |
+| f05-jiejie | 92 / 95 | 30568 | Thanh 3 + nhẹ, chị gái; vai vế đúng. | f05-q4 |
+| f05-didi | 32 / 35 | 39312 | Thanh 4 + nhẹ, em trai; vai vế đúng. | f05-q5 |
+| f05-meimei | 123 / 126 | 30500 | Thanh 4 + nhẹ, em gái; phù hợp phạm vi thân thuộc. | f05-q6 |
+| f06-jia | 86 / 89 | 32885 | Nhà/gia đình; bài chủ động không dạy nghĩa lượng từ; phù hợp. | f06-q1 |
+| f06-jiaren | 87 / 90 | 32890 | Người trong gia đình, không chỉ nhà ở; phù hợp nghĩa hiện đại. | f06-q2 |
+| f06-erzi | 48 / 51 | 10951 | Thanh 2 + nhẹ, con trai trong quan hệ cha mẹ. | f06-q3 |
+| f06-nver | 153 / 156 | 29938 | Hai âm tiết (nu:3 er2 ở CEDICT), nǚ'ér; dấu nháy thẳng/cong cùng phân âm tiết. Không phải hậu tố erhua. | f06-q4 |
+| f06-pengyou | 156 / 159 | 55377 | Thanh 2 + nhẹ, bạn bè; phù hợp. | f06-q5 |
+| f06-tongxue | 211 / 214 | 20110 | Hai thanh 2, bạn học cùng lớp/trường; phân biệt phạm vi nghĩa 朋友. | f06-q6 |
+
+- Đọc từng stem/options/answer/explanation: trong phạm vi đã dạy, cả 12 khóa phù hợp, không nhận thấy lựa chọn trùng hoặc đáp án khác cũng đúng trong ngữ cảnh câu. Hai bài có 2/2/2 vị trí khóa; chỉ kiểm thủ công cùng phiên, không phải kết quả test semantic độc lập.
+- Intro 05 có thể làm rõ “âm tiết thứ hai trong sáu từ xưng hô lặp ở bài này” để không tổng quát hóa mọi từ lặp tiếng Trung; nội dung hiện có đã giới hạn “Trong bài này”, chưa cần thay catalog. Intro 06 giới hạn nghĩa 家, phân biệt 同学/朋友 và ghi 的 là hỗ trợ; giữ nguyên. Audio thực, cách đọc theo ngữ cảnh và phản biện độc lập vẫn pending.
+- Không sửa catalog, ID, trạng thái source-checked, candidate, hoặc dữ liệu học. Không khẳng định 12 mục thuộc phạm vi chính thức nếu chưa chỉ ra mục/trang đề cương. Next: phản biện độc lập từng ID/câu, đối chiếu exact syllabus và ghi kết quả; sau đó cân nhắc xử lý phát hiện mới. Xem [HSK1_DRAFT_BATCH_01](HSK1_DRAFT_BATCH_01.md) về lô thử nghiệm tiếp theo ngoài runtime.
