@@ -255,3 +255,6 @@ Xem [trạng thái](docs/PROJECT_STATE.md), [kế hoạch](docs/ROADMAP.md), [qu
 
 ## Dev.20.5 – checkpoint QA (chưa phát hành)
 Xem [bằng chứng nghiệm thu Dev.20.4](docs/RC_EVIDENCE_DEV20_4.md) và [HANDOFF](docs/HANDOFF.md). Workflow PR1 baseline kiểm nguồn được pin, không tự merge/deploy. CI mới chưa nghiệm thu.
+
+## Dev.20.6 – Kiểm tra trước chuyển phiên bản (chưa phát hành)
+CLI chỉ đọc bản sao JSON, kiểm V1/V2/V3 và đối chiếu catalog, không migration hoặc activation. Xem [MIGRATION_PREFLIGHT](docs/MIGRATION_PREFLIGHT.md). Không đưa backup lên GitHub. Local compiled-validator tests 7/7; CI exact-source mới chưa nghiệm thu.
