@@ -1,0 +1,659 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "title": "MDBG / CC-CEDICT – tra từ 你好, 谢谢, 再见, 对不起, 没关系",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E4%BD%A0%E5%A5%BD%E5%90%97%E6%88%91%E5%BE%88%E5%AF%B9%E4%B8%8D%E8%B5%B7%E6%B2%A1%E5%85%B3%E7%B3%BB%E5%86%8D%E8%A7%81%E8%B0%A2%E8%B0%A2%E6%82%A8%E4%B8%8D%E7%94%A8%E8%B0%A2&wdrst=0"
+    },
+    {
+      "title": "MDBG / CC-CEDICT – 不客气, 再见, 谢谢",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=you&wdrst=0"
+    },
+    {
+      "title": "Chiny – Greetings, ghi chú biến điệu 你好",
+      "url": "https://www.chiny.org/words/greetings"
+    },
+    {
+      "title": "Chinese Tools – Introductions (từ vựng và Pinyin)",
+      "url": "https://chine.in/method/index.php?lesson=5"
+    },
+    {
+      "title": "MDBG / CC-CEDICT – 名字",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=mingzi&wdrst=0"
+    },
+    {
+      "title": "Cambridge Dictionary – name (ngữ cảnh giới thiệu tên)",
+      "url": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/name"
+    },
+    {
+      "title": "The Open University – OpenLearn, Beginners’ Chinese: 4 Basic numbers (đối chiếu 0–11 và cách ghép số, truy cập 03/12/2026)",
+      "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=106502&section=6"
+    },
+    {
+      "title": "NetChai – Chinese Numbers (đối chiếu Pinyin số đếm và cách ghép số, truy cập 03/12/2026)",
+      "url": "https://chinese.netchai.jp/chinese-numbers/"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "foundation-01",
+      "title": "Chào hỏi đầu tiên",
+      "objective": "Nhận biết và sử dụng 6 cách nói chào hỏi, cảm ơn, xin lỗi và tạm biệt.",
+      "status": "ai-reviewed-draft",
+      "version": "0.1.0",
+      "words": [
+        {
+          "id": "f01-nihao",
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "Xin chào",
+          "note": "Cách chào thông dụng. Hai thanh 3 liền nhau: khi nói thường nghe như ní hǎo. Pinyin từ điển vẫn là nǐ hǎo.",
+          "source": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "f01-xiexie",
+          "hanzi": "谢谢",
+          "pinyin": "xièxie",
+          "meaning": "Cảm ơn",
+          "note": "Âm tiết thứ hai thường đọc thanh nhẹ.",
+          "source": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "f01-bukeqi",
+          "hanzi": "不客气",
+          "pinyin": "bù kèqi",
+          "meaning": "Không có gì (đáp lời cảm ơn)",
+          "note": "Khi nói, 不 trước thanh 4 thường đổi thành thanh 2: bú kèqi.",
+          "source": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "f01-duibuqi",
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning": "Xin lỗi",
+          "note": "Dùng để xin lỗi. Âm bu có thể đọc thanh nhẹ.",
+          "source": [
+            0
+          ]
+        },
+        {
+          "id": "f01-meiguanxi",
+          "hanzi": "没关系",
+          "pinyin": "méiguānxi",
+          "meaning": "Không sao",
+          "note": "Có thể đáp lại lời xin lỗi.",
+          "source": [
+            0
+          ]
+        },
+        {
+          "id": "f01-zaijian",
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning": "Tạm biệt",
+          "note": "Dùng khi chào tạm biệt.",
+          "source": [
+            0,
+            1
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "word": "f01-nihao",
+          "prompt": "Bạn gặp một người và muốn chào hỏi. Chọn cách nói phù hợp.",
+          "options": [
+            "再见",
+            "你好",
+            "谢谢"
+          ],
+          "answer": 1,
+          "explanation": "你好 nghĩa là xin chào."
+        },
+        {
+          "id": "q2",
+          "word": "f01-xiexie",
+          "prompt": "谢谢 có nghĩa là gì?",
+          "options": [
+            "Cảm ơn",
+            "Xin lỗi",
+            "Không sao"
+          ],
+          "answer": 0,
+          "explanation": "谢谢 (xièxie) là cảm ơn."
+        },
+        {
+          "id": "q3",
+          "word": "f01-bukeqi",
+          "prompt": "Bạn có thể đáp gì khi người khác nói 谢谢?",
+          "options": [
+            "对不起",
+            "再见",
+            "不客气"
+          ],
+          "answer": 2,
+          "explanation": "不客气 là cách đáp lời cảm ơn."
+        },
+        {
+          "id": "q4",
+          "word": "f01-duibuqi",
+          "prompt": "Bạn muốn xin lỗi. Chọn câu phù hợp.",
+          "options": [
+            "对不起",
+            "谢谢",
+            "你好"
+          ],
+          "answer": 0,
+          "explanation": "对不起 (duìbuqǐ) là xin lỗi."
+        },
+        {
+          "id": "q5",
+          "word": "f01-meiguanxi",
+          "prompt": "Đáp lại lời xin lỗi 对不起 một cách phù hợp.",
+          "options": [
+            "再见",
+            "没关系",
+            "你好"
+          ],
+          "answer": 1,
+          "explanation": "没关系 nghĩa là không sao."
+        },
+        {
+          "id": "q6",
+          "word": "f01-zaijian",
+          "prompt": "Từ nào có nghĩa là tạm biệt?",
+          "options": [
+            "不客气",
+            "你好",
+            "再见"
+          ],
+          "answer": 2,
+          "explanation": "再见 (zàijiàn) là tạm biệt."
+        }
+      ],
+      "passCount": 5
+    },
+    {
+      "id": "foundation-02",
+      "title": "Xưng hô và giới thiệu tên",
+      "objective": "Phân biệt bốn đại từ và sử dụng mẫu 我叫 + tên.",
+      "status": "source-checked",
+      "version": "0.2.0-dev.3",
+      "words": [
+        {
+          "id": "f02-wo",
+          "hanzi": "我",
+          "pinyin": "wǒ",
+          "meaning": "Tôi",
+          "note": "Đại từ ngôi thứ nhất số ít. Ví dụ tự biên soạn: 我叫小安。",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-ni",
+          "hanzi": "你",
+          "pinyin": "nǐ",
+          "meaning": "Bạn",
+          "note": "Dùng để nói trực tiếp với một người. Cách xưng hô lịch sự hơn sẽ học sau.",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-ta-m",
+          "hanzi": "他",
+          "pinyin": "tā",
+          "meaning": "Anh ấy / ông ấy",
+          "note": "Đại từ ngôi thứ ba; trong bài này chỉ người nam.",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-ta-f",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "meaning": "Cô ấy / bà ấy",
+          "note": "Đại từ ngôi thứ ba chỉ người nữ; phát âm giống 他, phân biệt bằng chữ viết hoặc ngữ cảnh.",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-jiao",
+          "hanzi": "叫",
+          "pinyin": "jiào",
+          "meaning": "Tên là (trong giới thiệu)",
+          "note": "Mẫu: 我叫 + tên. 叫 còn có nghĩa khác, bài này chỉ luyện giới thiệu tên.",
+          "source": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "f02-mingzi",
+          "hanzi": "名字",
+          "pinyin": "míngzi",
+          "meaning": "Tên",
+          "note": "Chỉ tên người hoặc vật. Âm zi thường là thanh nhẹ.",
+          "source": [
+            3,
+            4
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "f02-q1",
+          "word": "f02-wo",
+          "prompt": "Chữ nào chỉ người đang nói?",
+          "options": [
+            "你",
+            "我",
+            "她"
+          ],
+          "answer": 1,
+          "explanation": "我 là tôi."
+        },
+        {
+          "id": "f02-q2",
+          "word": "f02-ni",
+          "prompt": "Khi nói trực tiếp với một người, từ nào nghĩa là bạn?",
+          "options": [
+            "你",
+            "他",
+            "我"
+          ],
+          "answer": 0,
+          "explanation": "你 là bạn (ngôi thứ hai)."
+        },
+        {
+          "id": "f02-q3",
+          "word": "f02-ta-m",
+          "prompt": "Chữ viết nào thường chỉ một người nam đang được nhắc tới?",
+          "options": [
+            "她",
+            "我",
+            "他"
+          ],
+          "answer": 2,
+          "explanation": "他 chỉ anh ấy/ông ấy trong ngữ cảnh này."
+        },
+        {
+          "id": "f02-q4",
+          "word": "f02-ta-f",
+          "prompt": "Chữ viết nào chỉ một người nữ đang được nhắc tới?",
+          "options": [
+            "她",
+            "你",
+            "他"
+          ],
+          "answer": 0,
+          "explanation": "她 chỉ cô ấy/bà ấy; cùng phát âm tā với 他."
+        },
+        {
+          "id": "f02-q5",
+          "word": "f02-jiao",
+          "prompt": "Điền từ để giới thiệu tên: 我___小安。",
+          "options": [
+            "你",
+            "叫",
+            "名字"
+          ],
+          "answer": 1,
+          "explanation": "我叫小安。 nghĩa là Tôi tên là Tiểu An."
+        },
+        {
+          "id": "f02-q6",
+          "word": "f02-mingzi",
+          "prompt": "Từ nào có nghĩa là tên?",
+          "options": [
+            "叫",
+            "他",
+            "名字"
+          ],
+          "answer": 2,
+          "explanation": "名字 nghĩa là tên."
+        }
+      ],
+      "passCount": 5,
+      "intro": [
+        "Dùng 我叫 + tên để nói tên mình. Ví dụ: 我叫小安。 (Wǒ jiào Xiǎo Ān.) – Tôi tên là Tiểu An.",
+        "他 và 她 đều đọc là tā; dùng chữ viết và ngữ cảnh để phân biệt."
+      ],
+      "practiceSentences": [
+        {
+          "id": "self-intro",
+          "tokens": [
+            "我",
+            "叫",
+            "小安"
+          ],
+          "meaning": "Tôi tên là Tiểu An.",
+          "explanation": "Dùng 我叫 + tên để nói tên mình. Ví dụ: 我叫小安。 (Wǒ jiào Xiǎo Ān.) – Tôi tên là Tiểu An."
+        }
+      ]
+    },
+    {
+      "id": "foundation-03",
+      "title": "Số đếm từ 0 đến 5",
+      "objective": "Đọc, nhận biết và viết sáu số đếm đầu tiên; nhận diện dấu bốn thanh cơ bản.",
+      "status": "source-checked",
+      "version": "0.2.0-dev.19.2",
+      "intro": [
+        "Đếm từ 0 đến 5: 零、一、二、三、四、五. Tập đọc chậm từng số trước khi đọc cả dãy.",
+        "Pinyin có bốn thanh cơ bản: thanh 1 (¯) cao đều; thanh 2 (´) lên; thanh 3 (ˇ) thường thấp, có thể hạ rồi lên khi đọc riêng; thanh 4 (`) hạ nhanh. Dấu thanh ghi âm đọc từ điển, không phải mọi biến thể trong lời nói.",
+        "Đọc 一 riêng lẻ là yī. Ở bài này chỉ luyện số đếm; quy tắc biến điệu và lượng từ sẽ học sau. Đây là bài nhập môn, không phải bài thi HSK."
+      ],
+      "words": [
+        {
+          "id": "f03-ling",
+          "hanzi": "零",
+          "pinyin": "líng",
+          "meaning": "Không (0)",
+          "note": "Khi đếm, 零 là số 0; líng mang thanh 2, giọng đi lên.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-yi",
+          "hanzi": "一",
+          "pinyin": "yī",
+          "meaning": "Một (1)",
+          "note": "Đọc số một riêng lẻ là yī, thanh 1. Trong cụm từ, 一 có thể biến điệu; bài này học cách đọc số đếm.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-er",
+          "hanzi": "二",
+          "pinyin": "èr",
+          "meaning": "Hai (2)",
+          "note": "Đọc èr với thanh 4. Đây là số hai khi đếm; cách dùng 两 trước lượng từ sẽ học sau.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-san",
+          "hanzi": "三",
+          "pinyin": "sān",
+          "meaning": "Ba (3)",
+          "note": "Thanh 1; đọc âm đầu s, giữ giọng cao tương đối đều.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-si",
+          "hanzi": "四",
+          "pinyin": "sì",
+          "meaning": "Bốn (4)",
+          "note": "Thanh 4; không nhầm sì với sān (ba) hoặc shí (mười).",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-wu",
+          "hanzi": "五",
+          "pinyin": "wǔ",
+          "meaning": "Năm (5)",
+          "note": "Thanh 3. Học dấu thanh từ điển; trong lời nói nối tiếp, cách thể hiện thanh 3 có thể thay đổi.",
+          "source": [
+            6,
+            7
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "f03-q1",
+          "word": "f03-ling",
+          "prompt": "Chữ nào biểu thị số 0?",
+          "options": [
+            "一",
+            "零",
+            "三"
+          ],
+          "answer": 1,
+          "explanation": "零 (líng) là số 0."
+        },
+        {
+          "id": "f03-q2",
+          "word": "f03-yi",
+          "prompt": "Pinyin của 一 khi đọc riêng là gì?",
+          "options": [
+            "yī",
+            "yì",
+            "yǐ"
+          ],
+          "answer": 0,
+          "explanation": "Khi đọc riêng số một, 一 có âm yī, thanh 1."
+        },
+        {
+          "id": "f03-q3",
+          "word": "f03-er",
+          "prompt": "二 biểu thị số nào?",
+          "options": [
+            "5",
+            "3",
+            "2"
+          ],
+          "answer": 2,
+          "explanation": "二 (èr) là số 2."
+        },
+        {
+          "id": "f03-q4",
+          "word": "f03-san",
+          "prompt": "Chọn chữ biểu thị số 3.",
+          "options": [
+            "三",
+            "四",
+            "二"
+          ],
+          "answer": 0,
+          "explanation": "三 (sān) là số 3."
+        },
+        {
+          "id": "f03-q5",
+          "word": "f03-si",
+          "prompt": "Pinyin đúng của 四 là gì?",
+          "options": [
+            "sān",
+            "sì",
+            "shí"
+          ],
+          "answer": 1,
+          "explanation": "四 đọc sì, thanh 4; 十 đọc shí, thanh 2."
+        },
+        {
+          "id": "f03-q6",
+          "word": "f03-wu",
+          "prompt": "Dấu thanh trong wǔ là thanh mấy?",
+          "options": [
+            "Thanh 1",
+            "Thanh 4",
+            "Thanh 3"
+          ],
+          "answer": 2,
+          "explanation": "Dấu ˇ trên u của wǔ là thanh 3; 五 là số 5."
+        }
+      ],
+      "passCount": 5
+    },
+    {
+      "id": "foundation-04",
+      "title": "Số đếm từ 6 đến 11",
+      "objective": "Đọc, nhận biết sáu mục số đếm 6–11; hiểu cách ghép số hàng chục và hàng đơn vị đến 99.",
+      "status": "source-checked",
+      "version": "0.2.0-dev.19.2",
+      "intro": [
+        "Ôn 0–5, rồi đếm tiếp 六、七、八、九、十、十一.",
+        "Với số 11–19, đặt 十 trước hàng đơn vị: chẳng hạn 十三 là 13. Với 20–99, đặt chữ số hàng chục trước 十, thêm chữ số hàng đơn vị nếu khác 0: 二十 là 20, 二十六 là 26.",
+        "Chỉ sáu mục từ trong bài được đưa vào lịch ôn. Các số ghép trong phần giải thích là ví dụ để suy luận, không phải các mục từ riêng. Chưa đánh giá phát âm bằng giọng nói."
+      ],
+      "words": [
+        {
+          "id": "f04-liu",
+          "hanzi": "六",
+          "pinyin": "liù",
+          "meaning": "Sáu (6)",
+          "note": "Thanh 4; dấu thanh nằm trên u trong liù.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-qi",
+          "hanzi": "七",
+          "pinyin": "qī",
+          "meaning": "Bảy (7)",
+          "note": "Thanh 1. Âm đầu q khác âm đầu j và x trong hệ thống Pinyin.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-ba",
+          "hanzi": "八",
+          "pinyin": "bā",
+          "meaning": "Tám (8)",
+          "note": "Thanh 1; luyện phân biệt bā với wǔ (năm).",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-jiu",
+          "hanzi": "九",
+          "pinyin": "jiǔ",
+          "meaning": "Chín (9)",
+          "note": "Thanh 3; dấu thanh trên u trong jiǔ.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-shi",
+          "hanzi": "十",
+          "pinyin": "shí",
+          "meaning": "Mười (10)",
+          "note": "Thanh 2. 十 có thể đứng một mình để biểu thị số mười.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-shiyi",
+          "hanzi": "十一",
+          "pinyin": "shíyī",
+          "meaning": "Mười một (11)",
+          "note": "Ghép 十 và 一 theo thứ tự để được 11. Pinyin viết liền shíyī cho số này.",
+          "source": [
+            6,
+            7
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "f04-q1",
+          "word": "f04-liu",
+          "prompt": "六 biểu thị số nào?",
+          "options": [
+            "9",
+            "6",
+            "8"
+          ],
+          "answer": 1,
+          "explanation": "六 (liù) là số 6."
+        },
+        {
+          "id": "f04-q2",
+          "word": "f04-qi",
+          "prompt": "Chọn Pinyin đúng của 七.",
+          "options": [
+            "qī",
+            "qí",
+            "qǐ"
+          ],
+          "answer": 0,
+          "explanation": "七 đọc qī, thanh 1."
+        },
+        {
+          "id": "f04-q3",
+          "word": "f04-ba",
+          "prompt": "Chữ nào biểu thị số 8?",
+          "options": [
+            "九",
+            "十",
+            "八"
+          ],
+          "answer": 2,
+          "explanation": "八 (bā) là số 8."
+        },
+        {
+          "id": "f04-q4",
+          "word": "f04-jiu",
+          "prompt": "九 có nghĩa là gì trong số đếm?",
+          "options": [
+            "Chín (9)",
+            "Sáu (6)",
+            "Bảy (7)"
+          ],
+          "answer": 0,
+          "explanation": "九 (jiǔ) là số 9."
+        },
+        {
+          "id": "f04-q5",
+          "word": "f04-shi",
+          "prompt": "Chọn Pinyin đúng của 十.",
+          "options": [
+            "sì",
+            "shí",
+            "shì"
+          ],
+          "answer": 1,
+          "explanation": "十 đọc shí, thanh 2; 四 đọc sì."
+        },
+        {
+          "id": "f04-q6",
+          "word": "f04-shiyi",
+          "prompt": "Ghép 十 và 一 theo thứ tự này được số nào?",
+          "options": [
+            "1",
+            "10",
+            "11"
+          ],
+          "answer": 2,
+          "explanation": "十一 (shíyī) là 10 + 1 = 11."
+        }
+      ],
+      "passCount": 5
+    }
+  ]
+}

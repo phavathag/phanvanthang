@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-dev.19.4 (chưa phát hành)
+- Dev.19.3.2 source SHA 6aaedb9a7423a8fb586fc3e1e2be09716b8bbf1211499b1794b0c589a155ae91: push #52/PR #53 completed/success. Documentation checkpoint SHA 3160b9e6b903a4bc9e7f73276024e04c8a02e8da38c465d19fc94552b3eb00b3: [push #54](https://github.com/phavathag/phanvanthang/actions/runs/47030516455), [PR #55](https://github.com/phavathag/phanvanthang/actions/runs/47030522623) completed/success; HEAD and PR #2 matched this SHA before expansion.
+- Append Foundation 05/06, 12 words and 12 original questions, total 6 lessons/36 words/36 questions/45 unique Han glyphs. Existing four lessons and eight source entries preserved; exact Dev.19.2 catalog fixture. New lexical sources recorded; not independently reviewed, no expert or official HSK claim.
+- Regenerate embedded catalog by replacing only exact prior JSON anchor; retain core. Add two Node regression cases and extend browser contract from two- and four-lesson synthetic V3 backups with real FSRS history. Hanzi generator and existing all-glyph gates derive from catalog. PWA build ID and update test changed to dev.19.4; no schema, dependency or Blueprint changes.
+- Static JS structural checks passed (append-only, distinct readings/meanings, question references/answer bounds, glyph count). Local git DNS blocked; Node/TypeScript/Playwright and new CI not yet run/verified. No release, no merge/deploy.
+
 ## Dev.19.3.2 – checkpoint QA (chỉ tài liệu, chưa phát hành)
 - Xác minh HEAD/PR #2 và push #52/PR #53 đúng SHA; test jobs đều success, Vitest 16/16, 100% coverage bốn chỉ số chỉ hai module, audit 0. Dev.19.3.1 cả push/PR đã success.
 - Browser/PWA CI Dev.19.3.2 vẫn in_progress; giữ nguyên cổng nghiệm thu trước Dev.19.4. Cập nhật HANDOFF và tài liệu bằng chứng. Không thay đổi runtime, giáo trình, schema, Blueprint, lockfiles hoặc workflow; không merge/deploy.
