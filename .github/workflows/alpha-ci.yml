@@ -63,6 +63,8 @@ jobs:
       - run: python3 tests/hsk-reference-test.py
       - run: python3 tests/hsk-mock-intake-test.py
       - run: python3 tests/hsk-lesson-intake-test.py
+      - run: python3 tests/hsk-draft-review-test.py
+      - run: python3 scripts/check-hsk-draft-review.py --check-isolation
       - run: node --test tests/alpha.test.mjs tests/preview-release.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
       - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs tests/foundation-expansion.test.mjs
