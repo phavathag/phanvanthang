@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0-dev.14 (release hardening, chưa phát hành)
+- Xác nhận Dev.13 cả push và PR CI đạt, hai artifact tải về có sáu tệp giống từng byte và năm tài nguyên khớp SHA-256/kích thước.
+- Thêm verifier ZIP/thư mục, regression tests và cổng tái lập build trước upload. Dev.14 CI chưa xác nhận tại thời điểm commit. Không merge/deploy.
+
 ## 0.2.0-dev.13 (QA gate, chưa phát hành)
 - Dev.12 CI Node 84/84, Chromium và IndexedDB/PWA đạt; WebKit sáu luồng đạt, offline reload lỗi nội bộ. Artifact chưa tạo.
 - Nghiệm thu cache thực bằng SHA-256, HTTP no-store và origin ngừng thật trên hai engine; giữ Chromium offline emulation. Helper HTTP đã kiểm tra cục bộ, toàn bộ Dev.13 CI chưa nghiệm thu. Preview version dev.13, không thay đổi dữ liệu hoặc production.

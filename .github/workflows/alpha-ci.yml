@@ -50,6 +50,7 @@ jobs:
           assert Path('.github/workflows/alpha-ci.yml').read_text().count(inline) == 2
           PY
       - run: python3 tests/checkout-regression.py
+      - run: python3 tests/verify-preview-test.py
       - run: node --test tests/alpha.test.mjs tests/preview-release.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
       - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs
@@ -101,6 +102,13 @@ jobs:
       - run: python -m playwright install --with-deps webkit
       - run: npx --yes --package typescript@5.8.3 -c "python tests/v3-preview-browser.py --engine webkit"
       - run: npx --yes --package typescript@5.8.3 -c "node scripts/build-v3-preview.mjs preview-v3"
+      - name: Verify reproducible preview before upload
+        run: |
+          set -euo pipefail
+          second="$(mktemp -d)"
+          trap 'rm -rf "$second"' EXIT
+          npx --yes --package typescript@5.8.3 -c "node scripts/build-v3-preview.mjs $second/preview"
+          python3 scripts/verify-preview.py preview-v3 --compare "$second/preview"
       - uses: actions/upload-artifact@v4
         with:
           name: pvt-v3-preview

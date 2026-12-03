@@ -1,6 +1,6 @@
 # V0.2 Release Candidate – QA gate
 
-Status: Dev.13 preview, not a release candidate approved for publication.
+Status: Dev.14 preview, not a release candidate approved for publication.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)
@@ -8,6 +8,12 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - [Push CI](https://github.com/phavathag/phanvanthang/actions/runs/46989699843) and [PR CI](https://github.com/phavathag/phanvanthang/actions/runs/46989708960): both failed WebKit offline reload.
 - Node: 84/84 passed. SHA-256 checkout, TypeScript strict, FSRS actual upstream, Chromium HTTP, V3 IndexedDB, migration, backup/restore, PWA: passed on baseline.
 - WebKit: six V3 flows passed; Playwright offline emulation then failed at reload. Root cause not established. No Dev.12 artifact.
+
+## Verified baseline (Dev.13)
+- SHA 5dafa850a1e84cb9bbc5a63f8bf01feabfc4351e0efcc4ff1babc103ea3394a6.
+- [Push CI](https://github.com/phavathag/phanvanthang/actions/runs/46990436020) and [PR CI](https://github.com/phavathag/phanvanthang/actions/runs/46990443439): all jobs passed, including real origin outage on both engines.
+- Downloaded artifact IDs 15663624201 and 15662359432; ZIP SHA-256 matched provider metadata. All six extracted files byte-identical, five resource hashes and sizes verified. Revision 805c6643d5177f594e668eb6cecf8196f42df5b2408e315e08b743f555bfbc94.
+- Dev.14 adds automated verification before upload. Run `python3 scripts/verify-preview.py preview.zip --compare second.zip` for independent package comparison. This verifies consistency, not publisher authenticity; obtain packages from trusted GitHub runs.
 
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.
