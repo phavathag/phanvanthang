@@ -176,6 +176,7 @@ jobs:
           git diff --exit-code -- package-lock.json hanzi/package-lock.json
           echo "PASS architecture build byte-identical; lockfiles unchanged"
       - run: python tests/architecture-browser.py
+      - run: python tests/accessibility-browser.py
       - run: python tests/learning-browser.py
       - run: python tests/foundation-expansion-browser.py
       - run: python tests/checkpoint-browser.py

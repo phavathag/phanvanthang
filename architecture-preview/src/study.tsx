@@ -74,7 +74,7 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
     <p>Đã gặp {lesson.words.filter(w=>state.seen.includes(w.id)).length}/{lesson.words.length} mẫu từ. Đánh dấu đã học để đưa từ vào lịch ôn.</p>
     {lesson.words.map(w=><article className="study-word" key={w.id}>
       <strong className="hanzi" lang="zh-Hans">{w.hanzi}</strong>
-      {state.pinyin&&<p className="pinyin">{w.pinyin}</p>}<p>{w.meaning} · {w.note}</p>
+      {state.pinyin&&<p className="pinyin" lang="zh-Latn-pinyin">{w.pinyin}</p>}<p>{w.meaning} · {w.note}</p>
       <p><Link to={'/writing/'+w.id}>Luyện viết {w.hanzi}</Link></p>
       <button disabled={state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)} onClick={()=>enroll(w.id)}>{state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)?'Đã học':'Đánh dấu đã học'}</button>
     </article>)}
@@ -128,7 +128,7 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
         <p>Thẻ {view.index+1}/{view.total}</p>
         <div className="hanzi" lang="zh-Hans">{view.word?.hanzi}</div>
         {!view.revealed?<button disabled={busy||view.conflict} onClick={reveal}>Hiện đáp án</button>:<>
-          <p className="pinyin">{view.word?.pinyin}</p><p><strong>{view.word?.meaning}</strong></p><p>{view.word?.note}</p>
+          <p className="pinyin" lang="zh-Latn-pinyin">{view.word?.pinyin}</p><p><strong>{view.word?.meaning}</strong></p><p>{view.word?.note}</p>
           {view.mode==='free'?<button onClick={nextFree}>Thẻ tiếp theo</button>:<div className="study-actions">
             {ratings.map(([rating,label])=><button key={rating} disabled={busy||view.conflict||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}
           </div>}
@@ -159,7 +159,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
     <h1>Phiên học thử</h1>
     <p className="notice">Thay đổi nằm trong bộ nhớ đến khi lưu thành công. Hãy kiểm tra trạng thái lưu và tải JSON trước khi thoát. Không thay đổi kho học cũ hay bản sao gốc.</p>
     <p data-testid="study-summary">Đã gặp {state.seen.length} mẫu từ · {state.completed.length} bài hoàn thành · {stats.reviews} lượt ôn FSRS</p>
-    <div className="study-actions" aria-label="Chức năng phiên học">
+    <div className="study-actions" role="group" aria-label="Chức năng phiên học">
       {([['plan','Kế hoạch'],['learn','Học bài'],['review','Ôn FSRS'],['mistakes','Lỗi sai'],['settings','Cài đặt']] as const).map(([key,label])=><button key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}
     </div>
     {tab==='plan'&&<section className="panel"><h2>Kế hoạch hôm nay</h2>

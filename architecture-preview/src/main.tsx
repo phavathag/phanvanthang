@@ -17,9 +17,25 @@ const navigation = [
   ['/assessment', 'Kiểm tra'], ['/profile', 'Cá nhân'],
 ] as const;
 
+/** Focus the main landmark without replacing the HashRouter URL. */
+function focusMain() {
+  const main = document.getElementById('main');
+  if (!main) return;
+  main.focus({preventScroll:true});
+  main.scrollIntoView({block:'start'});
+}
 function RouteFocus() {
   const { pathname } = useLocation();
-  useEffect(() => { document.getElementById('main')?.focus(); }, [pathname]);
+  const previous = useRef(pathname);
+  useEffect(() => {
+    const heading = document.querySelector('#main h1')?.textContent?.trim();
+    document.title = heading ? heading + ' · PHAN VĂN THẮNG (Preview)' : 'PHAN VĂN THẮNG · Architecture Preview';
+    // Preserve normal Tab order on the first render, including StrictMode.
+    if (previous.current !== pathname) {
+      previous.current = pathname;
+      focusMain();
+    }
+  }, [pathname]);
   return null;
 }
 
@@ -57,7 +73,7 @@ function LessonView({lesson}: {lesson: Lesson}) {
     {lesson.intro?.map(s => <p key={s}>{s}</p>)}
     {lesson.words.map(w => <article className="panel word" key={w.id} data-word-id={w.id}>
       <div lang="zh-Hans" className="hanzi">{w.hanzi}</div>
-      {showPinyin && <div className="pinyin">{w.pinyin}</div>}
+      {showPinyin && <div className="pinyin" lang="zh-Latn-pinyin">{w.pinyin}</div>}
       <strong>{w.meaning}</strong><p>{w.note}</p>
       <p><Link to={'/writing/'+w.id}>Luyện viết {w.hanzi}</Link></p>
       <details><summary>Nguồn đối chiếu</summary>{w.source.map(i=><p key={i}><a href={catalog.sources[i].url} target="_blank" rel="noreferrer">{catalog.sources[i].title}</a></p>)}</details>
@@ -80,7 +96,7 @@ function WritingWord({word,lessonId,studyActive}:{word:Lesson['words'][number];l
     <Link to={'/lesson/'+lessonId}>← Về bài học</Link>{studyActive&&<p><Link to="/study">Về phiên học thử (giữ tiến độ)</Link></p>}
     <h1>Luyện viết chữ Hán</h1>
     <p><strong lang="zh-Hans">{word.hanzi}</strong> · {word.meaning}. Luyện từng chữ trong từ, không thay đổi kết quả học tập.</p>
-    <div className="study-actions" aria-label="Chọn chữ để luyện">{characters.map(c=><button key={c} lang="zh-Hans" aria-label={'Chọn chữ '+c} aria-pressed={selected===c} onClick={()=>setSelected(c)}>{c}</button>)}</div>
+    <div className="study-actions" role="group" aria-label="Chọn chữ để luyện">{characters.map(c=><button key={c} aria-label={'Chọn chữ '+c} aria-pressed={selected===c} onClick={()=>setSelected(c)}><span lang="zh-Hans">{c}</span></button>)}</div>
     {selected?<><p>Đổi chữ hoặc nạp lại sẽ bỏ nét luyện hiện tại; tiến độ học không thay đổi.</p>
       <button type="button" onClick={()=>setFrameVersion(v=>v+1)}>Nạp lại khung luyện</button>
       <iframe className="writing-frame" key={selected+':'+frameVersion} title={'Khung luyện viết chữ '+selected} src={'./hanzi/practice.html#'+selected.codePointAt(0)!.toString(16)}/></>:<p role="alert">Từ này chưa có chữ để luyện.</p>}
@@ -143,7 +159,7 @@ function Review({preview}: {preview: StateV3 | null}) {
       {stats.dueIds.length > 0 && <section className="panel"><h2>Mẫu từ đến hạn</h2>
         {stats.dueIds.map(id => {
           const word=catalog.lessons.flatMap(l=>l.words).find(w=>w.id===id);
-          return word && <p key={id}><strong lang="zh-Hans">{word.hanzi}</strong> · {preview.pinyin && <>{word.pinyin} · </>}{word.meaning}</p>;
+          return word && <p key={id}><strong lang="zh-Hans">{word.hanzi}</strong> · {preview.pinyin && <><span lang="zh-Latn-pinyin">{word.pinyin}</span> · </>}{word.meaning}</p>;
         })}
       </section>}
     </>}
@@ -160,7 +176,7 @@ type PreviewControls = {
 };
 
 function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.19.2 Architecture Preview</h2>
+  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.20.0 Architecture Preview</h2>
     <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. {import.meta.env.MODE==='pwa'?'PWA thử nghiệm: xem trạng thái Service Worker.':'Bản build này không đăng ký PWA.'}</p>
     </section>
     <section className="panel"><h2>Xem bản sao lưu JSON</h2>
@@ -274,13 +290,14 @@ function App() {
     request.current++;setPreview(null);setBusy(false);setMessage('');setError('');
   }
   return <>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.19.2 · Architecture Preview</small></div></header>
+    <button type="button" className="skip-to-main" onClick={focusMain}>Bỏ qua điều hướng, tới nội dung chính</button>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.20.0 · Architecture Preview</small></div></header>
     <aside className="notice">Bản thử nghiệm độc lập · Tự động lưu chỉ khi được bật · Chưa phải bản phát hành.</aside>
     {import.meta.env.MODE==='pwa'&&<PwaStatus/>}
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>
     {study&&<StudyGuard store={study} savedLocalRevision={checkpoint.localRevision} enabled={autoSave} busy={checkpointBusy} error={checkpointError} save={saveAutomatically}/>}
     <RouteFocus/>
-    <main id="main" tabIndex={-1}>
+    <main id="main" tabIndex={-1} aria-label="Nội dung chính">
       <Routes>
         <Route path="/" element={<><Today preview={preview}/><section className="panel"><h2>Học thử tương tác</h2><p>Học, kiểm tra và ôn FSRS trên phiên riêng. Không thay đổi bản sao gốc hay kho học cũ.</p><Link className="primary" to="/study">{study?"Tiếp tục phiên học":"Mở phiên học thử"}</Link></section></>}/>
         <Route path="/path" element={<PathView/>}/>

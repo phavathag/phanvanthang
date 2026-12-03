@@ -1,5 +1,5 @@
 # PHAN VĂN THẮNG — CHECKPOINT BÀN GIAO
-Cập nhật: 2026-12-03. Milestone Dev.19.4.1 — offline HSK reference audit, CI mới chưa nghiệm thu. Không phải phê duyệt phát hành.
+Cập nhật: 2026-12-03. Milestone Dev.20.0 — chuẩn bị RC, accessibility/reflow patch; CI mới chưa nghiệm thu. Không phải phê duyệt phát hành.
 
 ## 1. Nguồn sự thật
 - Repository: https://github.com/phavathag/phanvanthang
@@ -28,15 +28,22 @@ Cập nhật: 2026-12-03. Milestone Dev.19.4.1 — offline HSK reference audit, 
 - Rà soát AI trong cùng phiên (không gọi là phản biện độc lập/chuyên gia). Hai URL nguồn mới index 8 và 11 không truy xuất được trực tiếp; thay bằng trang có nội dung đã lập chỉ mục xác nhận từ và Pinyin, giữ index; nguồn 9 có kết quả lập chỉ mục, 10/12 đọc được trực tiếp. Không khẳng định URL cũ chết hoặc mọi URL mở được trên thiết bị. Đồng bộ JSON nhúng trong HTML; chỉ metadata nguồn thay đổi, không đổi lesson. Xem docs/HSK_REFERENCE_AUDIT.md.
 - MASTER BLUEPRINT, schema, 5 lockfiles, runtime preview build ID dev.19.4, main/PR #1/production giữ nguyên. PR #2 Draft; không merge/deploy. Dev.20 chỉ chuẩn bị khi CI xanh; vẫn cần phản biện độc lập, nguồn HSK chính thức, giấy phép, thiết bị thật, kế hoạch migration/activation, khả năng tiếp cận và owner approval.
 
+## 2d. Dev.20.0
+- Dev.19.4.1 SHA 4ffc6e708bfbc594a22dd06a9f439f947491cb2f7922830622aa378863b9e417: [push #58](https://github.com/phavathag/phanvanthang/actions/runs/47035031390), [PR #59](https://github.com/phavathag/phanvanthang/actions/runs/47035038242) completed/success, head_sha đúng, 4/4 test/browser jobs success. Push log test job 144008974110 ghi exact revision, Python HSK audit 6 tests, Node 20/54/15 tests, 2 Vitest files và coverage 100% chỉ scope hai module, audit 0. Browser job 144008974489 ghi 45 glyphs/83140 bytes upstream, backup hai/bốn bài tiếp tục đủ sáu bài, CAS/autosave, hai engine offline và waiting update; 4 audit gates browser 0 vulnerabilities. PWA manifest revision 231b15df2b1c66b81f126c068ff2039cbce7364fc49fc37bfc9d4232bb3b32f5, 71 files/998536 bytes, seal/verify đạt. Chưa tải ZIP riêng.
+- Dev.20.0 (RC preparation, chưa phải RC được nghiệm thu): sửa nhãn React cũ DEV.19.2 thành DEV.20.0, PWA IDs dev.20.0/dev.20.0-update-qa. Thêm nút skip-to-main đầu thứ tự Tab không đổi HashRouter, giữ focus tự nhiên lần mở đầu (kể cả StrictMode), focus/scroll main và document title theo heading khi đổi pathname, landmark có tên. Pinyin có language tag zh-Latn-pinyin, nhóm nút có role group, nhãn nút luyện viết tiếng Việt không gắn lang chữ Hán cho cả nút. CSS reflow/wrap, focus-visible không bị trạng thái selected che. Không đổi dữ liệu hay logic học.
+- Thêm tests/accessibility-browser.py vào browser job, chạy hai engine trên build thường: 320 CSS px, một h1/main, title, skip Tab/Enter, HashRouter/history, focus, aria-current/pressed, language, chiều cao nút/nav tối thiểu 44 CSS px (mục tiêu nội bộ), mô phỏng tăng root font-size 200% trên bài 06. Không phải chứng nhận WCAG, native zoom hay screen-reader QA. Git CLI tại môi trường hiện tại vẫn lỗi DNS github.com; chưa chạy build hoặc test mới cục bộ. CI mới phải xanh, không bỏ/hạ test cũ. Không thêm dependency.
+- PR #1 vẫn open, base main, head 52e558789c63beed4f201d5885b46ac0d85c2dcc45c64c876ba550f331966fb0. Truy vấn workflow runs push/pull_request theo exact head không trả run; chưa nghiệm thu PR #1, không tự sửa nhánh này. Cảnh báo Node20 action runtime (setup-node v4, setup-python v5, upload-artifact v4) có trong log, xử lý riêng, không đổi workflow actions phiên bản ở milestone UI này.
+- Xem docs/RC_ACCEPTANCE.md: quy trình chuẩn bị kiểm chứng artifact, thiết bị, accessibility/performance, bảo toàn backup, migration/activation và rollback. Chưa thực hiện migration, activation ngoài localhost, review độc lập, duyệt HSK/giấy phép hoặc physical device. Giữ nguyên MASTER BLUEPRINT, toàn bộ catalog 6/36/36/45, 5 lockfiles, schema, storage/FSRS, PR #1 và production Alpha 0.1.0. PR #2 Draft; không merge/deploy.
+
 ## 3. Biên giới an toàn
 - React checkpoint chỉ localhost, database pvt-study-preview-v3 riêng; lưu thủ công/opt-in autosave, CAS, fail closed, export JSON. Không mở hoặc nâng DB người học V1/V2/V3 cũ. Không tự restore/migrate/reset hoặc forced reload.
 - PWA scope localhost /dist-pwa/, assets local, precache integrity, update waiting. Hanzi yêu cầu secure context, dữ liệu/giấy phép gốc, không chấm điểm HSK hoặc ghi tiến độ luyện nét. Build sealed artifact không phải chữ ký hay approval. 
 - Nội dung append-only; giữ IDs/source index/câu hỏi/đáp án cũ; backup ID mới không đọc được trên catalog cũ. Đối chiếu nguồn thật, ghi status source-checked đúng phạm vi; không tuyên bố duyệt chuyên gia. 
 
 ## 4. Việc tiếp theo theo thứ tự
-1. Lấy HEAD Dev.19.4.1, xác minh PR #2 và push/PR CI đúng SHA; đọc log nếu đỏ. Kiểm test audit Python mới, mọi regression, browser/Hanzi/PWA. Không dùng CI SHA cũ làm bằng chứng.
-2. Đối chiếu lại docs/HSK_REFERENCE_AUDIT.md; kiểm tra độc lập 12 mục nếu có phiên riêng, chưa gắn HSK chính thức. Không công bố hsk3_all.json khi chưa rõ giấy phép. Giữ nguyên 不客气 và 十一 trừ khi có thay đổi nội dung được phê duyệt.
-3. Dev.20 Release Candidate: PR #1 QA riêng, device thật (Safari/iPhone/Android/desktop), kế hoạch backup/migration/activation ngoài localhost, kiểm tra hiệu năng và khả năng tiếp cận; không phát hành nếu chưa có lệnh rõ ràng của chủ dự án. Actions warning Node20 deprecation cần đánh giá riêng, không đổi chung với nội dung.
+1. Lấy HEAD Dev.20.0, xác minh PR #2 và push/PR CI đúng SHA; đọc log nếu đỏ. Kiểm tests/accessibility-browser.py, TypeScript, mọi regression, Hanzi/PWA, manifest/ZIP đúng SHA. Không dùng CI SHA cũ làm bằng chứng. Nếu pending không tạo commit chỉ để lặp trạng thái.
+2. Đọc docs/RC_ACCEPTANCE.md; PR #1 chưa có CI đúng head (không tự merge). Kiểm artifact độc lập, đánh giá action Node20 deprecation riêng, accessibility/native zoom/screen-reader và device thật theo checklist. Nếu CI xanh, ưu tiên gate còn thiếu, không mở rộng giáo trình vô điều kiện.
+3. Cần review độc lập theo CONTENT_RULES, đối chiếu HSK chính thức và giấy phép trước nhãn HSK/công bố dữ liệu. Migration/activation ngoài localhost là thiết kế cần phê duyệt và test riêng, không tự triển khai. Không release trước owner approval.
 4. Mỗi milestone: cập nhật tài liệu này và PROJECT_STATE/ROADMAP/CHANGELOG; ghi commit, các CI link/trạng thái đã xác minh, blocker và việc tiếp theo. Không tuyên bố chạy test khi chưa chạy.
 
 ## 5. Cách tiếp tục trong chat mới
