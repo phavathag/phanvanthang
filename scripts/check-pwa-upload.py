@@ -29,7 +29,7 @@ def positive(value):
     return type(value) is int and value > 0
 
 
-def verify_upload(root, archive, metadata_path, commit, run_id, artifact_id, repository_id, upload_digest):
+def verify_metadata(archive, metadata_path, commit, run_id, artifact_id, repository_id, upload_digest, name):
     release.valid_commit(commit)
     check(all(positive(x) for x in (run_id, artifact_id, repository_id)), 'Invalid CI IDs')
     check(metadata_path.is_file() and not metadata_path.is_symlink(), 'Expected regular metadata file')
@@ -39,7 +39,7 @@ def verify_upload(root, archive, metadata_path, commit, run_id, artifact_id, rep
     meta = json.loads(raw, object_pairs_hook=release.unique_object)
     check(isinstance(meta, dict), 'Invalid artifact metadata')
     check(positive(meta.get('id')) and meta['id'] == artifact_id
-          and meta.get('name') == 'pvt-react-pwa-preview'
+          and meta.get('name') == name
           and meta.get('expired') is False, 'Artifact identity mismatch')
     run = meta.get('workflow_run')
     check(isinstance(run, dict)
@@ -54,6 +54,12 @@ def verify_upload(root, archive, metadata_path, commit, run_id, artifact_id, rep
     check(positive(size) and size <= release.MAX_TOTAL, 'Invalid artifact size')
     check(archive.is_file() and not archive.is_symlink()
           and archive.stat().st_size == size, 'Archive size mismatch')
+    return expected_digest
+
+
+def verify_upload(root, archive, metadata_path, commit, run_id, artifact_id, repository_id, upload_digest):
+    expected_digest = verify_metadata(archive, metadata_path, commit, run_id, artifact_id,
+                                      repository_id, upload_digest, 'pvt-react-pwa-preview')
     local = release.verify(root, commit)
     remote = release.verify(archive, commit, archive_sha256=expected_digest,
                             expected_revision=local['revision'])

@@ -8,6 +8,9 @@ permissions:
   contents: read
 jobs:
   test:
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout exact revision with matching Git object format
@@ -54,6 +57,7 @@ jobs:
       - run: python3 tests/verify-preview-test.py
       - run: python3 tests/pwa-release-test.py
       - run: python3 tests/pwa-upload-test.py
+      - run: python3 tests/ci-upload-test.py
       - run: python3 tests/hsk-reference-test.py
       - run: node --test tests/alpha.test.mjs tests/preview-release.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
@@ -77,6 +81,7 @@ jobs:
         working-directory: architecture-preview/unit-tests
         run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: coverage_upload
         with:
           name: pvt-vitest-coverage
           path: |
@@ -86,6 +91,16 @@ jobs:
           retention-days: 14
           archive: true
           if-no-files-found: error
+      - name: Verify downloaded pvt-vitest-coverage
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.coverage_upload.outputs.artifact-id }}
+          UPLOAD_DIGEST: ${{ steps.coverage_upload.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          git diff --exit-code HEAD -- architecture-preview/unit-tests/package-lock.json
+          bash scripts/readback-ci-upload.sh pvt-vitest-coverage
   browser:
     permissions:
       contents: read
@@ -145,12 +160,22 @@ jobs:
           npx --yes --package typescript@5.8.3 -c "node scripts/build-v3-preview.mjs $second/preview"
           python3 scripts/verify-preview.py preview-v3 --compare "$second/preview"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: v3_upload
         with:
           name: pvt-v3-preview
           path: preview-v3/
           retention-days: 14
           archive: true
           if-no-files-found: error
+      - name: Verify downloaded pvt-v3-preview
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.v3_upload.outputs.artifact-id }}
+          UPLOAD_DIGEST: ${{ steps.v3_upload.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          bash scripts/readback-ci-upload.sh pvt-v3-preview
       - name: Verify committed architecture lockfile
         run: node scripts/verify-architecture-lock.mjs
       - name: Install isolated architecture dependencies
@@ -193,6 +218,7 @@ jobs:
         working-directory: architecture-preview
         run: npm audit --audit-level=high --registry=https://registry.npmjs.org
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: architecture_upload
         with:
           name: pvt-architecture-preview
           path: |
@@ -203,6 +229,16 @@ jobs:
           retention-days: 14
           archive: true
           if-no-files-found: error
+      - name: Verify downloaded pvt-architecture-preview
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.architecture_upload.outputs.artifact-id }}
+          UPLOAD_DIGEST: ${{ steps.architecture_upload.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          git diff --exit-code HEAD -- architecture-preview/package-lock.json architecture-preview/data-layer/package-lock.json architecture-preview/hanzi/package-lock.json
+          bash scripts/readback-ci-upload.sh pvt-architecture-preview
       - name: Build data-layer QA
         working-directory: architecture-preview/data-layer
         run: npm run build
