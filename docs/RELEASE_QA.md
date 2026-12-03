@@ -15,6 +15,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - Downloaded artifact IDs 15663624201 and 15662359432; ZIP SHA-256 matched provider metadata. All six extracted files byte-identical, five resource hashes and sizes verified. Revision 805c6643d5177f594e668eb6cecf8196f42df5b2408e315e08b743f555bfbc94.
 - Dev.14 adds automated verification before upload. Run `python3 scripts/verify-preview.py preview.zip --compare second.zip` for independent package comparison. This verifies consistency, not publisher authenticity; obtain packages from trusted GitHub runs.
 
+## Verified baseline (Dev.14)
+- SHA 159e95d4178b9298b0f3cc14af53abb7c7021017b654b8fc1124d0b46e14ca9f: [push](https://github.com/phavathag/phanvanthang/actions/runs/47005334712) and [PR](https://github.com/phavathag/phanvanthang/actions/runs/47005342073) passed all jobs including reproducibility before upload. Artifacts 15671461861 and 15671064322; metadata inspected, independent ZIP download pending.
+- Dev.15 architecture preview is isolated and deliberately does not replace V3. It is not a release candidate. It must eventually pass all V3 safety gates before release; no storage, FSRS or offline claims for this shell.
+
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.
 - [ ] Push and PR jobs test the same recorded candidate head SHA and complete successfully.

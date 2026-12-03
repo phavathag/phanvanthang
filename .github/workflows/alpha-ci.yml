@@ -115,3 +115,23 @@ jobs:
           path: preview-v3/
           retention-days: 14
           if-no-files-found: error
+      - name: Install isolated architecture dependencies
+        working-directory: architecture-preview
+        run: |
+          set -euo pipefail
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          fi
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build isolated React architecture
+        working-directory: architecture-preview
+        run: npm run build
+      - run: python tests/architecture-browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pvt-architecture-preview
+          path: |
+            architecture-preview/dist/
+            architecture-preview/package-lock.json
+          retention-days: 14
+          if-no-files-found: error

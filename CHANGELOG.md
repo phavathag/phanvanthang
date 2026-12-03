@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.15 (architecture foundation, chưa phát hành)
+- Dev.14 CI push/PR hoàn thành thành công, gồm kiểm tra tái lập build.
+- Thêm preview React/TypeScript/Vite/HashRouter độc lập, năm route, giáo trình cũ, bài thử trong bộ nhớ. Không truy cập dữ liệu học thật.
+- Thêm CI npm install/ci, typecheck/build, QA hai engine, artifact và lockfile. DNS cục bộ chặn npm; kết quả CI mới chưa xác nhận. Không merge/deploy.
+
 ## 0.2.0-dev.14 (release hardening, chưa phát hành)
 - Xác nhận Dev.13 cả push và PR CI đạt, hai artifact tải về có sáu tệp giống từng byte và năm tài nguyên khớp SHA-256/kích thước.
 - Thêm verifier ZIP/thư mục, regression tests và cổng tái lập build trước upload. Dev.14 CI chưa xác nhận tại thời điểm commit. Không merge/deploy.
