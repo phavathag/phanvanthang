@@ -2,8 +2,12 @@
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-const pkg=JSON.parse(readFileSync(new URL('../architecture-preview/package.json',import.meta.url),'utf8'));
-const bytes=readFileSync(new URL('../architecture-preview/package-lock.json',import.meta.url));
+const target=process.argv[2]??'react';
+const roots={react:'../architecture-preview/',data:'../architecture-preview/data-layer/'};
+assert.ok(Object.hasOwn(roots,target),'Unknown architecture package');
+const root=new URL(roots[target],import.meta.url);
+const pkg=JSON.parse(readFileSync(new URL('package.json',root),'utf8'));
+const bytes=readFileSync(new URL('package-lock.json',root));
 const lock=JSON.parse(bytes.toString('utf8'));
 assert.equal(lock.lockfileVersion,3);
 assert.equal(lock.name,pkg.name);
@@ -27,4 +31,4 @@ for(const [path,entry] of Object.entries(lock.packages)){
   assert.ok(!url.username&&!url.password&&!url.search&&!url.hash,'Unexpected source '+path);
   assert.match(entry.integrity,/^sha(?:256|384|512)-[A-Za-z0-9+/]+={0,2}$/);
 }
-console.log('PASS architecture lockfile',Object.keys(lock.packages).length-1,'packages',createHash('sha256').update(bytes).digest('hex'));
+console.log('PASS architecture lockfile',target,Object.keys(lock.packages).length-1,'packages',createHash('sha256').update(bytes).digest('hex'));

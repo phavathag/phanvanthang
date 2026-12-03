@@ -1,9 +1,7 @@
-# Dev.16 data layer QA
+# Dev.16.1 data layer QA
 
-Separate package, not imported by the React learner app. Dexie 4.4.7 and Zod 4.6.7 are pinned; npm registry availability was checked against public package metadata. See https://www.npmjs.com/package/dexie and https://www.npmjs.com/package/zod. This initial package needs a real CI-generated lockfile; the existing architecture-preview/package-lock.json is unchanged.
+Separate package, not imported by the React learner app. Dexie 4.4.7 and Zod 4.6.7 remain pinned. Lockfile recovered byte-for-byte from both successful Dev.16 CI runs: 35991 bytes, 67 entries, SHA-256 e93ccd79f5e37e929912667bc46cabee034866fa4befa42cc546b8d25202f787. Run `node scripts/verify-architecture-lock.mjs data` from repository root, then `npm ci --ignore-scripts` and `npm run build` in this directory. CI must not regenerate the lockfile.
 
-The backend uses a single outbound key and a Dexie read/write transaction, implements AtomicBackend, checks the snapshot shape with Zod without replacing it with the parsed copy, and delegates semantic validation/CAS/migration to createReviewStore. The backend refuses production database names and non-localhost origins. The separate test entry also exposes the native backend exclusively for a disposable browser context. Never serve the QA harness at the real learner origin.
+The adapter uses a single outbound key and read/write transaction, implements AtomicBackend, checks shape with Zod without replacing the original value, and delegates semantic validation/CAS/migration to createReviewStore. Only QA UUID database names and localhost origins are permitted. Never use the QA harness at the real learner origin.
 
-Build from this directory with npm ci --ignore-scripts after obtaining the lockfile. Run tests/data-layer-browser.py from the repository root after building preview-v3 with the verified upstream FSRS runtime. Tests use synthetic backups, two tabs, rollback, four real FSRS ratings, JSON restoration, reload and corruption checks in both engines. No publication or use of real learner data.
-
-CI initially generates and captures the public-registry-only lockfile before build, then installs, builds and tests. Commit the actual lockfile from CI and remove bootstrap in the next revision. No automated branch writes.
+Run tests/data-layer-browser.py after building preview-v3 and the QA package. Dev.16 native/Dexie contract tests passed in Chromium and WebKit. Dev.16.1 adds simultaneous independent-connection CAS and malformed reviewLog checks, plus reproducible builds. New CI is pending. No publication, actual learner data, or automatic branch writes.

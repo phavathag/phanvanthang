@@ -139,10 +139,35 @@ def contract(browser, base, kind):
         assert raw(b, 'pvt-learning-v2') == v2['state']
         print('PASS', kind, 'FSRS survives reload; V1/V2 unchanged', flush=True)
 
+        # Two independent connections now start their writes concurrently.
+        assert b.evaluate("""async ({kind,name})=>{
+            const second=await qa.api.open(kind,name);
+            try {
+                const firstBase=await qa.store.load(qa.legacy);
+                const secondBase=await second.store.load(qa.legacy);
+                if(firstBase.revision!==6||secondBase.revision!==6)return false;
+                const results=await Promise.allSettled([
+                    qa.store.update(firstBase,s=>({...s,minutes:25})),
+                    second.store.update(secondBase,s=>({...s,minutes:30}))
+                ]);
+                const winners=results.filter(x=>x.status==='fulfilled');
+                const losers=results.filter(x=>x.status==='rejected');
+                const actual=await qa.store.load(qa.legacy);
+                return winners.length===1 && losers.length===1 &&
+                    losers[0].reason.name==='RevisionConflict' &&
+                    actual.revision===7 && [25,30].includes(actual.state.minutes) &&
+                    JSON.stringify(actual)===JSON.stringify(winners[0].value) &&
+                    JSON.stringify(actual.state.reviewLog)===JSON.stringify(firstBase.state.reviewLog) &&
+                    JSON.stringify(actual.state.cards)===JSON.stringify(firstBase.state.cards);
+            } finally {second.store.close()}
+        }""", {'kind':kind,'name':name})
+        print('PASS', kind, 'concurrent connections: exactly one CAS winner; FSRS unchanged', flush=True)
+
         # Inject damage via native IDB only in the disposable fixture.
         for bad in [
             {'format':'pvt-review-v3','revision':0,'state':exported['state']},
-            {'format':'pvt-review-v3','revision':7,'state':{**exported['state'],'minutes':999}}
+            {'format':'pvt-review-v3','revision':8,'state':{**exported['state'],'minutes':999}},
+            {'format':'pvt-review-v3','revision':8,'state':{**exported['state'],'reviewLog':'invalid'}}
         ]:
             raw(b, db_name, bad, True)
             assert b.evaluate("""async()=>{

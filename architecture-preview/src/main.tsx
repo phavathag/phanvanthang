@@ -1,8 +1,9 @@
-import { StrictMode, useEffect, useState } from 'react';
+import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import rawCatalog from '../../content/foundation.json';
 import { gradeLesson, readCatalog, type Lesson } from '../../src/core/learning';
+import { readV3Backup, reviewStats, type StateV3 } from '../../src/review/state';
 import logo from '../../assets/app-icon.svg';
 import './style.css';
 
@@ -18,10 +19,11 @@ function RouteFocus() {
   return null;
 }
 
-function Today() {
+function Today({preview}: {preview: StateV3 | null}) {
   return <>
     <h1>Hôm nay</h1>
-    <p>Khám phá tiếng Trung từ nền tảng. Đây là bản thử nghiệm kiến trúc, không đọc hoặc lưu tiến độ thật.</p>
+    <p>Khám phá tiếng Trung từ nền tảng. Đây là bản thử nghiệm kiến trúc, không đọc kho tiến độ hoặc ghi dữ liệu học.</p>
+    {preview && <section className="panel"><h2>Bản sao đang xem</h2><p>Đã gặp {preview.seen.length} mẫu từ · {preview.completed.length} bài hoàn thành · {preview.minutes} phút/buổi.</p><Link to="/review">Xem lịch ôn trong bản sao</Link></section>}
     <section className="panel"><h2>Foundation</h2>
       <p>{catalog.lessons.length} bài nhập môn · {catalog.lessons.reduce((n, l) => n + l.words.length, 0)} mẫu từ trong giáo trình hiện có.</p>
       <Link className="primary" to="/path">Xem lộ trình</Link>
@@ -98,12 +100,57 @@ function QuizRoute() {
   return lesson ? <Quiz key={lesson.id} lesson={lesson}/> : <NotFound/>;
 }
 
-function Review() {
-  return <><h1>Ôn tập</h1><section className="panel"><h2>Smart Review chưa kết nối</h2><p>FSRS-6 và lịch ôn thật vẫn thuộc V3 Preview đã nghiệm thu. Bản kiến trúc này không tạo thẻ, không tính lịch đến hạn và không ghi đè dữ liệu.</p></section></>;
+function Review({preview}: {preview: StateV3 | null}) {
+  const stats = preview ? reviewStats(preview, Date.now()) : null;
+  return <><h1>Ôn tập</h1>
+    <section className="panel"><h2>Smart Review chưa kết nối</h2>
+      <p>Chỉ xem lịch ôn trong bản sao tự chọn; không chấm FSRS, tạo thẻ hay ghi tiến độ tại đây.</p>
+      {!stats && <Link to="/profile">Mở bản sao JSON</Link>}
+    </section>
+    {preview && stats && <>
+      <section className="panel"><h2>Thống kê bản sao</h2>
+        <p>Thẻ trong bản sao: {stats.total} · Đến hạn: {stats.dueIds.length}</p>
+        <p>Thẻ FSRS: {stats.fsrs} · Thẻ cũ: {stats.legacy} · Lượt ôn: {stats.reviews}</p>
+        <p>Đến hạn tính theo đồng hồ thiết bị tại lúc mở màn hình.</p>
+      </section>
+      {stats.dueIds.length > 0 && <section className="panel"><h2>Mẫu từ đến hạn</h2>
+        {stats.dueIds.map(id => {
+          const word=catalog.lessons.flatMap(l=>l.words).find(w=>w.id===id);
+          return word && <p key={id}><strong lang="zh-Hans">{word.hanzi}</strong> · {preview.pinyin && <>{word.pinyin} · </>}{word.meaning}</p>;
+        })}
+      </section>}
+    </>}
+  </>;
 }
 
-function Profile() {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.15.1 Architecture Preview</h2><p>Không tài khoản, không theo dõi, không đọc/ghi IndexedDB hoặc localStorage. Sao lưu và phục hồi chưa kết nối. Chưa hỗ trợ PWA ngoại tuyến.</p><p>Chỉ sử dụng để kiểm tra giao diện và kiến trúc.</p></section></>;
+type PreviewControls = {
+  preview: StateV3 | null;
+  busy: boolean;
+  message: string;
+  error: string;
+  open: (file: File) => Promise<void>;
+  clear: () => void;
+};
+
+function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
+  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.16.1 Architecture Preview</h2>
+    <p>Không tài khoản, không theo dõi, không đọc/ghi IndexedDB hoặc localStorage. Chưa hỗ trợ PWA ngoại tuyến.</p>
+    </section>
+    <section className="panel"><h2>Xem bản sao lưu JSON</h2>
+      <p>Chọn bản sao V1, V2 hoặc V3 tối đa 5 MiB. Chỉ đọc và kiểm tra trong bộ nhớ, không tải lên mạng, không phục hồi vào kho học. Reload sẽ xóa bản xem.</p>
+      <label htmlFor="backup-file">Chọn tệp JSON</label>
+      <input id="backup-file" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{
+        const file=e.currentTarget.files?.[0];
+        e.currentTarget.value='';
+        if(file)void open(file);
+      }}/>
+      {busy && <p role="status">Đang kiểm tra tệp...</p>}
+      {message && <p role="status">{message}</p>}
+      {error && <p role="alert">{error}</p>}
+      {preview && <><p>Đã gặp {preview.seen.length} mẫu từ · {preview.reviewLog.length} lượt ôn FSRS.</p><Link to="/review">Xem lịch ôn</Link></>}
+      {(preview || busy || error) && <p><button type="button" onClick={clear}>Xóa bản xem</button></p>}
+    </section>
+  </>;
 }
 
 function NotFound() {
@@ -111,20 +158,44 @@ function NotFound() {
 }
 
 function App() {
+  const [preview,setPreview]=useState<StateV3 | null>(null);
+  const [busy,setBusy]=useState(false);
+  const [message,setMessage]=useState('');
+  const [error,setError]=useState('');
+  const request=useRef(0);
+  async function open(file: File) {
+    const id=++request.current;
+    setBusy(true);setError('');setMessage('');
+    try {
+      if(file.size>5*1024*1024)throw Error('oversize');
+      const input:unknown=JSON.parse(await file.text());
+      if(id!==request.current)return;
+      const state=readV3Backup(input,catalog);
+      setPreview(state);
+      setMessage('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.');
+    } catch {
+      if(id===request.current)setError('Tệp không hợp lệ hoặc quá 5 MiB. Bản xem trước (nếu có) được giữ nguyên.');
+    } finally {
+      if(id===request.current)setBusy(false);
+    }
+  }
+  function clear() {
+    request.current++;setPreview(null);setBusy(false);setMessage('');setError('');
+  }
   return <>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.15.1 · Architecture Preview</small></div></header>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.16.1 · Architecture Preview</small></div></header>
     <aside className="notice">Bản thử nghiệm độc lập · Không lưu tiến độ · Chưa phải bản phát hành.</aside>
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>
     <RouteFocus/>
     <main id="main" tabIndex={-1}>
       <Routes>
-        <Route path="/" element={<Today/>}/>
+        <Route path="/" element={<Today preview={preview}/>}/>
         <Route path="/path" element={<PathView/>}/>
         <Route path="/lesson/:lessonId" element={<LessonRoute/>}/>
-        <Route path="/review" element={<Review/>}/>
+        <Route path="/review" element={<Review preview={preview}/>}/>
         <Route path="/assessment" element={<AssessmentList/>}/>
         <Route path="/assessment/:lessonId" element={<QuizRoute/>}/>
-        <Route path="/profile" element={<Profile/>}/>
+        <Route path="/profile" element={<Profile preview={preview} busy={busy} message={message} error={error} open={open} clear={clear}/>}/>
         <Route path="*" element={<NotFound/>}/>
       </Routes>
     </main>

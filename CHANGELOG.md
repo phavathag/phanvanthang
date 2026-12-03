@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.16.1 (data-layer hardening, chưa phát hành)
+- Xác nhận Dev.16 CI xanh, native/Dexie tương đương trên hai engine, audit 0 vulnerabilities tại lần chạy.
+- Commit lockfile QA chính xác; bỏ bootstrap, thêm build tái lập và kiểm thử hai kết nối CAS đồng thời.
+- React xem bản sao V1/V2/V3 trong bộ nhớ, thống kê từ dữ liệu thật của bản sao, giới hạn file và từ chối file lỗi; không nối kho học. CI mới chưa nghiệm thu. Không merge/deploy.
+
 ## 0.2.0-dev.16 (data layer QA, chưa phát hành)
 - Dev.15.2 cả push/PR CI xanh, npm ci và React build tái lập đạt.
 - Thêm Dexie/Zod AtomicBackend trên kho QA riêng; giữ createReviewStore/CAS và V3 validation. Không đọc/ghi kho học thật.

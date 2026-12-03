@@ -30,3 +30,6 @@ legend{font-weight:600;padding:0 6px;max-width:100%}
 summary{cursor:pointer;min-height:44px;padding:8px 0}
 :focus-visible{outline:3px solid #285C43;outline-offset:3px}
 footer{padding:16px;font-size:.85rem}
+
+input[type=file]{display:block;width:100%;height:auto;min-height:44px;max-width:100%;padding:8px 0;font:inherit}
+[role=alert]{background:var(--blush);padding:10px;border-radius:8px}

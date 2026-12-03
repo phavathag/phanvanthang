@@ -22,3 +22,6 @@ Pin direct versions, generate a real lockfile, inspect registry sources and inte
 ## Dev.16 implementation
 - Adapter source: architecture-preview/data-layer/src/backend.ts; browser-only QA entry: src/qa.ts in that package. Test: tests/data-layer-browser.py. Native backend runs in a fresh synthetic context; Dexie backend is restricted to localhost and QA UUID names. Actual FSRS scheduler is supplied by the existing verified runtime, not a new simulation.
 - Existing React package and its lockfile remain unchanged. Data-layer dependency resolution is bootstrapped separately in CI, with exact direct pins and public registry validation. Commit the real generated lockfile after checking its bytes. No learner activation until all acceptance gates are verified.
+
+## Dev.16.1
+Dev.16 native/Dexie contract and audit passed both CI runs (47008927745, 47008933229). The committed QA lockfile is verified against both logs, SHA-256 e93ccd79f5e37e929912667bc46cabee034866fa4befa42cc546b8d25202f787. New gates: reproducible build and concurrent independent-connection CAS. React now reads selected JSON in memory through the existing validator; no Dexie activation or real database writes. New CI pending; activation still requires an explicit migration/backup design and device QA.

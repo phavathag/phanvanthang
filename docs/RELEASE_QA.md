@@ -28,6 +28,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - [Push #24](https://github.com/phavathag/phanvanthang/actions/runs/47008021471) and [PR #25](https://github.com/phavathag/phanvanthang/actions/runs/47008028006): all jobs passed, including the committed architecture lock and reproducible React build.
 - Dev.16 adds a separate synthetic Dexie/Zod test package. No real learner database upgrade, no activation, no release claims until the adapter contract and new lockfile are verified.
 
+## Verified baseline (Dev.16)
+- [Push #26](https://github.com/phavathag/phanvanthang/actions/runs/47008927745) and [PR #27](https://github.com/phavathag/phanvanthang/actions/runs/47008933229): all jobs passed, including native/Dexie contract equivalence, real FSRS history, legacy preservation, both browser engines and audit.
+- Dev.16.1 commits the QA lockfile and adds concurrent CAS, reproducibility and memory-only JSON viewer gates. No real storage activation. CI pending at commit.
+
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.
 - [ ] Push and PR jobs test the same recorded candidate head SHA and complete successfully.

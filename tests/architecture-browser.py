@@ -1,4 +1,5 @@
 """QA the isolated React build at a nested static subpath. No storage access permitted."""
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -43,6 +44,50 @@ try:
             expect(page.get_by_role('heading', name='Kết quả: 6/6')).to_be_visible()
             page.get_by_role('button', name='Làm lại').click()
             expect(page.get_by_role('button', name='Chấm bài')).to_be_disabled()
+            # Backup viewer: validated V1/V2/V3 imports are memory-only.
+            page.get_by_role('navigation').get_by_role('link', name='Cá nhân', exact=True).click()
+            field = page.get_by_label('Chọn tệp JSON')
+            catalog = json.loads((ROOT / 'content/foundation.json').read_text())
+            word = catalog['lessons'][0]['words'][0]
+            wid = word['id']
+            common = {'seen':[wid], 'cards':{wid:{'stage':3,'due':123}},
+                      'attempts':[], 'pinyin':True, 'minutes':15}
+            def select(payload):
+                field.set_input_files({'name':'synthetic.json','mimeType':'application/json',
+                                       'buffer':json.dumps(payload).encode('utf-8')})
+            for schema in (1,2):
+                select({'app':'phanvanthang','state':{**common,'schema':schema,
+                       'completed':False if schema==1 else []}})
+                expect(page.get_by_text('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.',exact=True)).to_be_visible()
+                expect(page.get_by_text('Đã gặp 1 mẫu từ · 0 lượt ôn FSRS.',exact=True)).to_be_visible()
+            # Obtain a genuine FSRS history from the already-verified V3 runtime.
+            page.add_script_tag(path=str(ROOT / 'preview-v3/review-runtime.js'))
+            v3 = page.evaluate("""({catalog,common,wid})=>{
+                const api=globalThis.PVTReviewRuntime;
+                const cat=api.readCatalog(catalog);
+                const state=api.readV3Backup({app:'phanvanthang',state:{...common,schema:2,completed:[]}},cat);
+                return {app:'phanvanthang',state:api.applyDueReview(cat,state,wid,3,Date.parse('2026-01-01T00:00:00Z'))};
+            }""", {'catalog':catalog,'common':common,'wid':wid})
+            select(v3)
+            expect(page.get_by_text('Đã gặp 1 mẫu từ · 1 lượt ôn FSRS.',exact=True)).to_be_visible()
+            select({'app':'phanvanthang','state':{'schema':3}})
+            expect(page.get_by_role('alert')).to_contain_text('Tệp không hợp lệ')
+            expect(page.get_by_text('Đã gặp 1 mẫu từ · 1 lượt ôn FSRS.',exact=True)).to_be_visible()
+            field.set_input_files({'name':'too-large.json','mimeType':'application/json',
+                                   'buffer':b' '* (5*1024*1024+1)})
+            expect(page.get_by_role('alert')).to_contain_text('quá 5 MiB')
+            page.get_by_role('link',name='Xem lịch ôn',exact=True).click()
+            expect(page.get_by_text('Thẻ FSRS: 1 · Thẻ cũ: 0 · Lượt ôn: 1',exact=True)).to_be_visible()
+            page.get_by_role('navigation').get_by_role('link',name='Hôm nay',exact=True).click()
+            expect(page.get_by_role('heading',name='Bản sao đang xem')).to_be_visible()
+            page.get_by_role('navigation').get_by_role('link',name='Cá nhân',exact=True).click()
+            page.get_by_role('button',name='Xóa bản xem').click()
+            expect(page.get_by_role('link',name='Xem lịch ôn',exact=True)).to_have_count(0)
+            select(v3)
+            expect(page.get_by_text('Đã gặp 1 mẫu từ · 1 lượt ôn FSRS.',exact=True)).to_be_visible()
+            page.reload()
+            expect(page.get_by_role('link',name='Xem lịch ôn',exact=True)).to_have_count(0)
+            print('PASS',engine,'V1/V2/V3 backup viewer, invalid/oversize rejection, route state, clear and reload')
             page.goto(base+'#/lesson/unknown')
             expect(page.get_by_role('heading', name='Không tìm thấy trang')).to_be_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile overflow'
