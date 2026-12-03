@@ -10,6 +10,8 @@ import {createStudyStore,type StudyStore} from './study-store';
 import {StudyGuard,StudyHub} from './study';
 import {checkpointAvailable,loadCheckpoint,saveCheckpoint} from './checkpoint';
 import {PwaStatus} from './pwa-status';
+import {ContentFeedback} from './content-feedback-view';
+import {PREVIEW_BUILD_ID} from './content-feedback';
 import './style.css';
 
 const catalog = readCatalog(rawCatalog);
@@ -80,6 +82,7 @@ function LessonView({lesson}: {lesson: Lesson}) {
       <details><summary>Nguồn đối chiếu</summary>{w.source.map(i=><p key={i}><a href={catalog.sources[i].url} target="_blank" rel="noreferrer">{catalog.sources[i].title}</a></p>)}</details>
     </article>)}
     <Link className="primary" to={'/assessment/' + lesson.id}>Làm bài thử</Link>
+    <ContentFeedback lesson={lesson} kind="word"/>
   </>;
 }
 
@@ -135,6 +138,7 @@ function Quiz({lesson}: {lesson: Lesson}) {
       <p>{result.passed?'Đạt ngưỡng bài thử.':'Cần luyện thêm.'} Không ghi vào dữ liệu học.</p>
       <button onClick={()=>{setAnswers({});setResult(null)}}>Làm lại</button>
     </section> : <button className="primary" disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={()=>setResult(gradeLesson(lesson,lesson.questions.map(q=>answers[q.id])))}>Chấm bài</button>}
+    <ContentFeedback lesson={lesson} kind="question"/>
   </>;
 }
 
@@ -177,7 +181,7 @@ type PreviewControls = {
 };
 
 function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.20.9 Architecture Preview</h2>
+  return <><h1>Cá nhân</h1><section className="panel"><h2>{PREVIEW_BUILD_ID.toUpperCase()} Architecture Preview</h2>
     <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. {import.meta.env.MODE==='pwa'?'PWA thử nghiệm: xem trạng thái Service Worker.':'Bản build này không đăng ký PWA.'}</p>
     </section>
     <section className="panel"><h2>Xem bản sao lưu JSON</h2>
@@ -292,7 +296,7 @@ function App() {
   }
   return <>
     <button type="button" className="skip-to-main" onClick={focusMain}>Bỏ qua điều hướng, tới nội dung chính</button>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.20.9 · Architecture Preview</small></div></header>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>{PREVIEW_BUILD_ID.toUpperCase()} · Architecture Preview</small></div></header>
     <aside className="notice">Bản thử nghiệm độc lập · Tự động lưu chỉ khi được bật · Chưa phải bản phát hành.</aside>
     {import.meta.env.MODE==='pwa'&&<PwaStatus/>}
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>

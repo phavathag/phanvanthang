@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,37 @@ def screen(page, title):
     assert page.evaluate("""() => [...document.querySelectorAll('nav a, main button, main .primary')]
         .filter(el => el.getClientRects().length)
         .every(el => el.getBoundingClientRect().height >= 44)"""), 'Touch target under 44 CSS px: ' + title
+
+
+def feedback(page, kind, lesson, item):
+    name = 'Báo lỗi từ vựng / bài học' if kind == 'word' else 'Báo lỗi câu hỏi / bài học'
+    label = 'Mục từ cần báo lỗi' if kind == 'word' else 'Câu hỏi cần báo lỗi'
+    details = page.locator('details.content-feedback').filter(has=page.locator('summary', has_text=name))
+    summary = details.locator('summary')
+    summary.focus()
+    page.keyboard.press('Enter')
+    expect(details).to_have_attribute('open', '')
+    select = details.get_by_label(label)
+    select.select_option(item)
+    link = details.get_by_role('link', name='Mở biểu mẫu GitHub (tab mới)')
+    expect(link).to_be_visible()
+    expect(link).to_have_attribute('target', '_blank')
+    expect(link).to_have_attribute('rel', 'noopener noreferrer')
+    expect(link).to_have_attribute('referrerpolicy', 'no-referrer')
+    assert link.bounding_box()['height'] >= 44
+    url = urlsplit(link.get_attribute('href'))
+    assert (url.scheme, url.netloc, url.path, url.fragment) == ('https', 'github.com', '/phavathag/phanvanthang/issues/new', '')
+    fields = parse_qs(url.query)
+    assert set(fields) == {'title', 'body'}
+    assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
+    body = fields['body'][0]
+    assert 'Phiên bản preview: dev.20.12' in body
+    assert 'Bài: ' + lesson + '\n' in body
+    assert 'ID: ' + item + '\n' in body
+    assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
+    assert 'Không đính kèm dữ liệu học, bản sao lưu hoặc thông tin cá nhân.' in body
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    return link.get_attribute('href')
 
 
 def run(browser, engine, base):
@@ -66,12 +98,16 @@ def run(browser, engine, base):
         # Text enlargement simulation; not native browser zoom or screen-reader QA.
         page.evaluate("document.documentElement.style.fontSize='200%'")
         screen(page, 'Gia đình và bạn học')
+        feedback(page, 'word', 'foundation-06', 'f06-nver')
         page.evaluate("document.documentElement.style.fontSize=''")
         page.get_by_role('link', name='Làm bài thử').click()
         screen(page, 'Gia đình và bạn học – bài thử')
         expect(main).to_be_focused()
         for question in page.locator('fieldset').all():
             expect(question.locator('legend')).not_to_be_empty()
+        issue = feedback(page, 'question', 'foundation-06', 'f06-q1')
+        page.get_by_role('radio').first.check()
+        expect(page.locator('details.content-feedback a')).to_have_attribute('href', issue)
         page.goto(base+'#/study')
         screen(page, 'Phiên học thử')
         start = page.get_by_role('button', name='Bắt đầu phiên trống')
@@ -93,6 +129,11 @@ def run(browser, engine, base):
         expect(active).to_have_attribute('aria-pressed', 'false')
         expect(page.get_by_label('Phút mỗi buổi')).to_be_visible()
         screen(page, 'Phiên học thử')
+        group.get_by_role('button', name='Học bài').click()
+        feedback(page, 'word', 'foundation-01', 'f01-nihao')
+        feedback(page, 'question', 'foundation-01', 'q1')
+        screen(page, 'Phiên học thử')
+        print('PASS', engine, 'content feedback catalog IDs only; no external request or automatic submission', flush=True)
         assert not errors, errors
         assert all(url.startswith(base) for url in requests), requests
         print('PASS', engine, '320px reflow, keyboard skip and navigation, focus, history, titles, language and pressed-state checks', flush=True)

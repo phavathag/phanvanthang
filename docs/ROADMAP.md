@@ -283,3 +283,6 @@ Dev.20.9 đạt push #80/PR #81, 4/4 jobs, 8/8 readbacks, 14 Node tests và stri
 
 ## Dev.20.11 — Synthetic device QA inputs and current RC status (2026-12-03, chưa phát hành)
 Dev.20.10 đã đạt Push #82/PR #83, 4/4 jobs, 8/8 readbacks, 5 launcher tests. Dev.20.11 thêm sáu backup tổng hợp cho desktop QA và một test trong suite preflight hiện hữu; 15/15 local compiled harness, CI mới chưa nghiệm thu. Đồng bộ bảng RC và hướng dẫn ghi evidence. Không đổi app/build ID dev.20.9, schema, catalog, dependencies hoặc production; không merge/deploy/migrate.
+
+## Dev.20.12 — Content feedback by stable IDs (2026-12-03, chưa phát hành)
+Dev.20.11 đã đạt Push #84/PR #85 (4/4 jobs, 8/8 readbacks, 15 preflight/checkpoint, 5 launcher tests). Dev.20.12 bổ sung báo lỗi giáo trình tự nguyện theo ID tại bài đọc, quiz và phiên học; tạo link soạn sẵn GitHub, không tự gửi hoặc đưa dữ liệu học vào URL. 3/3 Node tests local trực tiếp, CI/typecheck/browser mới chưa nghiệm thu; app/PWA dev.20.12. Giữ catalog/schema/dependencies, không merge/deploy/migrate. Desktop kit cũ chỉ dùng làm baseline.

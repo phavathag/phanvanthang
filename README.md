@@ -274,3 +274,7 @@ Xem [DEVICE_QA](docs/DEVICE_QA.md) để tải đúng artifact Dev.20.9, kiểm 
 ## Dev.20.11 — Bộ dữ liệu tổng hợp để kiểm thử máy thật
 Dev.20.10 đã đạt Push #82/PR #83, 4/4 jobs, 8/8 readbacks, 5 launcher tests. Dev.20.11 thêm sáu backup tổng hợp cho desktop QA và một test trong suite preflight hiện hữu; 15/15 local compiled harness, CI mới chưa nghiệm thu. Đồng bộ bảng RC và hướng dẫn ghi evidence. Không đổi app/build ID dev.20.9, schema, catalog, dependencies hoặc production; không merge/deploy/migrate.
 Xem [DEVICE_QA](docs/DEVICE_QA.md), [fixture](tests/fixtures/device-qa/) và [HANDOFF](docs/HANDOFF.md).
+
+## Dev.20.12 — Báo lỗi giáo trình (preview, chưa phát hành)
+Dev.20.11 đã đạt Push #84/PR #85 (4/4 jobs, 8/8 readbacks, 15 preflight/checkpoint, 5 launcher tests). Dev.20.12 bổ sung báo lỗi giáo trình tự nguyện theo ID tại bài đọc, quiz và phiên học; tạo link soạn sẵn GitHub, không tự gửi hoặc đưa dữ liệu học vào URL. 3/3 Node tests local trực tiếp, CI/typecheck/browser mới chưa nghiệm thu; app/PWA dev.20.12. Giữ catalog/schema/dependencies, không merge/deploy/migrate. Desktop kit cũ chỉ dùng làm baseline.
+Mở mục báo lỗi trong bài học/bài thử, chọn ID, kiểm tra nội dung và tự quyết định gửi tại GitHub. Không gửi dữ liệu cá nhân hoặc backup. Học vẫn không cần tài khoản. Xem [HANDOFF](docs/HANDOFF.md) và [DEVICE_QA](docs/DEVICE_QA.md).

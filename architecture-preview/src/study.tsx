@@ -5,6 +5,7 @@ import {enrollWord,reviewStats,type Rating,type StateV3} from '../../src/review/
 import type {Snapshot} from '../../src/review/storage';
 import {createSession,type ReviewView} from './runtime';
 import {learningProjection,type StudyStore} from './study-store';
+import {ContentFeedback} from './content-feedback-view';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -87,6 +88,8 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
     </fieldset>)}
     {result?<><p role="status">Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={()=>{setResult(null);setAnswers({})}}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
     {error&&<p role="alert">{error}</p>}
+    <ContentFeedback lesson={lesson} kind="word"/>
+    <ContentFeedback lesson={lesson} kind="question"/>
   </section>;
 }
 

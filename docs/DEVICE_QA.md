@@ -2,7 +2,7 @@
 
 **Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.10 bổ sung launcher QA, app candidate Dev.20.9 đã qua hai CI. Không thay đổi production.
 
-## 1. Candidate đã kiểm chứng
+## 1. Candidate baseline đã kiểm chứng (app dev.20.9, không chứa feedback Dev.20.12)
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -105,3 +105,9 @@ Owner review: PENDING
 - Dev.20.11 QA-only: thêm 6 file tests/fixtures/device-qa/ gồm 3 synthetic-v1/v2/v3 và 3 reject-unknown-field/unknown-id/duplicate-key. V1/V2/V3 cùng sáu word IDs bài 01 đã hoàn thành, một attempt; lần lượt có 1/2/2 cards, 1/2/1 legacy cards, 0/0/1 FSRS cards và 0/0/1 FSRS reviews. Fixture V3 được sinh thực tế bằng PVTReviewRuntime pinned ts-fsrs 5.4.2 từ artifact Dev.20.4 ID 15691634609 đã kiểm trước đó, rating 3 ở 1767225600000; hoàn toàn tổng hợp, không phải lịch sử người học. Fixture reject field lạ nằm trong FSRS card, ID lạ ở seen, duplicate decoded schema key cùng giá trị. Không nhập hoặc lưu dữ liệu người dùng. Thêm 1 test definition vào tests/backup-preflight.test.mjs chạy qua CI step hiện hữu (9->10 preflight, 15 tổng preflight/checkpoint), xác nhận counts, earlierCatalog, activationApproved=false, reject cases và file bytes không đổi. Không thêm gate mới hay đổi runtime, build ID dev.20.9 giữ nguyên.
 - Local evidence: Node 22.16.0 trong /tmp/pvt2011, 15/15 PASS một lượt (0.973s) với mã preflight/checkpoint và compiled validators/createReviewStore từ Dev.20.4 đã xác minh, shim imports như Dev.20.9. Cả 6 fixture + test blob đối chiếu đúng byte local với Git; test blob d037c4b08efc3ac62247d56774840b5d8fee81a721524b3357880af0dd10757. Không báo đã chạy exact-source CI Dev.20.11 hoặc kiểm trên máy người dùng. Cập nhật DEVICE_QA với hướng dẫn chọn fixture, D09 trước D08 (dừng server cuối cùng), template kết quả riêng từng ID. Đồng bộ bảng gate đầu RC_ACCEPTANCE và trạng thái RELEASE_QA để phân biệt evidence baseline/candidate/head; không coi physical QA, content review, actual migration/activation hoặc owner approval đã đạt.
 - PR1 head vẫn 52e558789c63beed4f201d5885b46ac0d85c2dcc45c64c876ba550f331966fb0, pinned source QA #1 PASS; native PR1 status/approval riêng. Sau CI HEAD mới xanh, owner thực hiện DEVICE_QA trên máy thật, gửi kết quả synthetic không chứa backup/hash cá nhân; ưu tiên sửa lỗi tái hiện, review giáo trình riêng, owner review staging/cutover/rollback. Không thêm gate tương đương nếu không có lý do. MASTER BLUEPRINT, catalog 6/36/36/45, runtime/schema/legacy stores, 5 lockfiles, PR1/main/production Alpha 0.1.0 nguyên vẹn. Không tự merge/deploy/migrate hay thêm dịch vụ trả phí.
+
+## Dev.20.12 — D10: Báo lỗi giáo trình (chưa chạy trên thiết bị thật)
+
+Gói Desktop QA Dev.20.11 đã cung cấp trước đó chứa app dev.20.9, chỉ dùng cho baseline D01-D09. Sau khi Dev.20.12 CI xanh, lấy artifact mới đúng source SHA/revision/digest theo hướng dẫn trên, cập nhật candidate header/build ID và báo cáo; không dùng digest cũ với ZIP mới. Không triển khai công khai.
+
+D10 (làm trước D08): mở bài 06, mở mục báo lỗi bằng bàn phím/cảm ứng, chọn toàn bài hoặc từ f06-nver; kiểm mã hiển thị và link soạn sẵn. Mở bài thử, chọn f06-q1, đổi đáp án và kiểm link vẫn không chứa đáp án/tiến độ. Trong phiên học thử, kiểm cả hai loại báo lỗi; không có yêu cầu đăng nhập để học. Mở link GitHub chỉ khi chủ động muốn kiểm form, dùng dữ liệu tổng hợp và không nhấn Submit. GitHub công khai, có thể yêu cầu đăng nhập/mạng; nếu không mở form được ghi BLOCKED phần đó. Khi offline, mã ID vẫn xem được. Ghi PASS/FAIL/BLOCKED/NOT RUN cho UI/ID, privacy, keyboard/reflow, form prefill riêng. Không chia sẻ URL có dữ liệu cá nhân; không tạo issue thử trên repo public. D10: NOT RUN. CI mới chưa nghiệm thu.

@@ -10,18 +10,18 @@
 
 ## Gate trước release — trạng thái hiện tại (2026-12-03)
 
-Baseline CI xanh gần nhất: Dev.20.10 `52fad2e64236e82f712a2a2ac9fe62521090d1da952f513af4c20f30e0f88654` (push #82, PR #83). Dev.20.11 chỉ fixtures/test/tài liệu, phải xác minh CI HEAD mới; không phải candidate đã phê duyệt. Bộ desktop dùng artifact Dev.20.9 đã kiểm byte riêng (xem DEVICE_QA.md), không gán chứng cứ SHA cũ cho SHA mới.
+Baseline CI xanh gần nhất: Dev.20.11 `d73fb4f8ad7e521cfee2f4e82aa6eb09497e48e7360bcf25a341ccce3c4399b9` (push #84, PR #85). Dev.20.12 thay đổi React feedback UI/build ID, cần xác minh CI HEAD mới; chưa phải candidate được phê duyệt. Desktop kit cũ chỉ chứa app Dev.20.9; không gán chứng cứ SHA cũ cho SHA mới.
 
 | Gate | Evidence hiện có | Trạng thái |
 |---|---|---|
 | PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 check/status chưa xác minh | Source QA đạt; native/approval pending |
-| Exact candidate CI | Dev.20.10 push #82/PR #83, 4/4 jobs, đúng checkout SHA | Baseline đạt; Dev.20.11 pending |
-| Reproducible artifacts | Dev.20.10 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI đạt baseline; external check exact release SHA pending |
-| Accessibility | Chromium/WebKit 320px, keyboard/focus/language; desktop checklist D02/D03 | Automated đạt; native zoom/reader/device pending |
+| Exact candidate CI | Dev.20.11 push #84/PR #85, 4/4 jobs, đúng checkout SHA | Baseline đạt; Dev.20.12 pending |
+| Reproducible artifacts | Dev.20.11 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI đạt baseline; external check exact release SHA pending |
+| Accessibility | Chromium/WebKit 320px, keyboard/focus/language; desktop checklist D02/D03 và D10 mới chưa chạy | Automated đạt; native zoom/reader/device pending |
 | Performance | 71 files/1002680 bytes không tăng; chưa đo thiết bị thật | Timing pending |
-| Physical device | Launcher và fixture tổng hợp sẵn; không có báo cáo D01-D09 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
+| Physical device | Launcher và fixture tổng hợp sẵn; cần candidate mới; không có báo cáo D01-D10 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
 | Content | Foundation 6/36/36/45, audit tham chiếu đã ghi riêng; cần phản biện ở chat riêng, kiểm nguồn/rights | Pending, không chứng nhận HSK |
-| Migration/activation | 14 source tests + 12 lượt rehearsal và strict checkpoint baseline; preflight/cutover proposal | Synthetic QA đạt baseline; actual activation/old-app rollback pending |
+| Migration/activation | 15 source tests + 12 lượt rehearsal và strict checkpoint baseline; preflight/cutover proposal | Synthetic QA đạt baseline; actual activation/old-app rollback pending |
 | Owner approval | Chưa có phê duyệt merge/deploy/staging hoặc migration | Pending |
 
 Không tự nâng trạng thái gate khi chưa có evidence. Phần lịch sử dưới đây giữ nguyên để truy vết.
@@ -166,3 +166,6 @@ Dev.20.4 expected CI log per same-repo run: one `PASS PWA upload readback`, thre
 - Dev.20.11 QA-only: thêm 6 file tests/fixtures/device-qa/ gồm 3 synthetic-v1/v2/v3 và 3 reject-unknown-field/unknown-id/duplicate-key. V1/V2/V3 cùng sáu word IDs bài 01 đã hoàn thành, một attempt; lần lượt có 1/2/2 cards, 1/2/1 legacy cards, 0/0/1 FSRS cards và 0/0/1 FSRS reviews. Fixture V3 được sinh thực tế bằng PVTReviewRuntime pinned ts-fsrs 5.4.2 từ artifact Dev.20.4 ID 15691634609 đã kiểm trước đó, rating 3 ở 1767225600000; hoàn toàn tổng hợp, không phải lịch sử người học. Fixture reject field lạ nằm trong FSRS card, ID lạ ở seen, duplicate decoded schema key cùng giá trị. Không nhập hoặc lưu dữ liệu người dùng. Thêm 1 test definition vào tests/backup-preflight.test.mjs chạy qua CI step hiện hữu (9->10 preflight, 15 tổng preflight/checkpoint), xác nhận counts, earlierCatalog, activationApproved=false, reject cases và file bytes không đổi. Không thêm gate mới hay đổi runtime, build ID dev.20.9 giữ nguyên.
 - Local evidence: Node 22.16.0 trong /tmp/pvt2011, 15/15 PASS một lượt (0.973s) với mã preflight/checkpoint và compiled validators/createReviewStore từ Dev.20.4 đã xác minh, shim imports như Dev.20.9. Cả 6 fixture + test blob đối chiếu đúng byte local với Git; test blob d037c4b08efc3ac62247d56774840b5d8fee81a721524b3357880af0dd10757. Không báo đã chạy exact-source CI Dev.20.11 hoặc kiểm trên máy người dùng. Cập nhật DEVICE_QA với hướng dẫn chọn fixture, D09 trước D08 (dừng server cuối cùng), template kết quả riêng từng ID. Đồng bộ bảng gate đầu RC_ACCEPTANCE và trạng thái RELEASE_QA để phân biệt evidence baseline/candidate/head; không coi physical QA, content review, actual migration/activation hoặc owner approval đã đạt.
 - PR1 head vẫn 52e558789c63beed4f201d5885b46ac0d85c2dcc45c64c876ba550f331966fb0, pinned source QA #1 PASS; native PR1 status/approval riêng. Sau CI HEAD mới xanh, owner thực hiện DEVICE_QA trên máy thật, gửi kết quả synthetic không chứa backup/hash cá nhân; ưu tiên sửa lỗi tái hiện, review giáo trình riêng, owner review staging/cutover/rollback. Không thêm gate tương đương nếu không có lý do. MASTER BLUEPRINT, catalog 6/36/36/45, runtime/schema/legacy stores, 5 lockfiles, PR1/main/production Alpha 0.1.0 nguyên vẹn. Không tự merge/deploy/migrate hay thêm dịch vụ trả phí.
+
+## Dev.20.12 — Content feedback by stable IDs (2026-12-03, chưa phát hành)
+Dev.20.11 đã đạt Push #84/PR #85 (4/4 jobs, 8/8 readbacks, 15 preflight/checkpoint, 5 launcher tests). Dev.20.12 bổ sung báo lỗi giáo trình tự nguyện theo ID tại bài đọc, quiz và phiên học; tạo link soạn sẵn GitHub, không tự gửi hoặc đưa dữ liệu học vào URL. 3/3 Node tests local trực tiếp, CI/typecheck/browser mới chưa nghiệm thu; app/PWA dev.20.12. Giữ catalog/schema/dependencies, không merge/deploy/migrate. Desktop kit cũ chỉ dùng làm baseline.
