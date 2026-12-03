@@ -21,6 +21,21 @@ try:
             context.add_init_script("""for(const name of ['indexedDB','localStorage','sessionStorage']){
                 Object.defineProperty(window,name,{get(){throw Error(name+' forbidden')}});
             }""")
+            # Synthetic local speech. No real audio, no microphone, no remote voice.
+            context.add_init_script("""(() => {
+                const qa={voices:[{lang:'zh-CN',localService:false,name:'remote'},
+                    {lang:'cmn-Hans-CN',localService:true,name:'local Mandarin'}],
+                    calls:[],cancels:0,last:null};
+                window.__pvtReviewSpeechQA=qa;
+                class Utterance {constructor(text){this.text=text;this.voice=null;this.lang='';this.rate=1}}
+                Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,writable:true,value:Utterance});
+                Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+                    getVoices:()=>qa.voices.slice(),
+                    speak(u){qa.last=u;qa.calls.push({text:u.text,lang:u.lang,voice:u.voice?.name,
+                        local:u.voice?.localService,rate:u.rate})},
+                    cancel(){qa.cancels++;qa.last?.onerror?.()}
+                }});
+            })()""")
             page=context.new_page()
             errors=[]
             requests=[]
@@ -99,9 +114,42 @@ try:
             card=page.get_by_role('region',name='Thẻ ôn')
             expect(card.get_by_role('button',name='Hiện đáp án')).to_be_visible()
             expect(card.get_by_role('button',name='Quên')).to_have_count(0)
-            for label in ['Quên','Khó','Tốt','Dễ','Tốt','Dễ']:
+            # Speech must not expose hints before explicit reveal in either mode.
+            speech=card.get_by_role('region',name='Nghe từ vựng')
+            page.set_viewport_size({'width':320,'height':812})
+            expect(speech).to_have_count(0)
+            assert page.evaluate('window.__pvtReviewSpeechQA.calls.length')==0
+            def hear_review(rate=1):
+                expect(speech).to_be_visible()
+                select=speech.get_by_label('Từ để nghe')
+                expect(select.locator('option')).to_have_count(1)
+                selected=select.input_value()
+                word=next(w for w in FIRST['words'] if w['id']==selected)
+                expect(card.locator('.hanzi')).to_have_text(word['hanzi'])
+                button=speech.get_by_role('button',name='Nghe mẫu' if rate==1 else 'Nghe chậm',exact=True)
+                button.focus()
+                page.keyboard.press('Enter')
+                expect(speech.get_by_role('status')).to_contain_text('Đã yêu cầu phát')
+                expect(button).to_be_focused()
+                assert page.evaluate('window.__pvtReviewSpeechQA.calls.at(-1)')=={
+                    'text':word['hanzi'],'lang':'cmn-Hans-CN','voice':'local Mandarin','local':True,'rate':rate}
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Review speech mobile overflow'
+                assert all(b.bounding_box()['height']>=44 for b in speech.get_by_role('button').all())
+            for n,label in enumerate(['Quên','Khó','Tốt','Dễ','Tốt','Dễ']):
+                expect(speech).to_have_count(0)
                 card.get_by_role('button',name='Hiện đáp án').click()
+                if n==0:
+                    audio_before=export_state()
+                    audio_summary=page.get_by_test_id('study-summary').inner_text()
+                    hear_review()
+                    hear_review(0.75)
+                    expect(page.get_by_test_id('study-summary')).to_have_text(audio_summary)
+                    assert export_state()==audio_before, 'Due-card speech changed progress before rating'
+                    cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
                 card.get_by_role('button',name=label,exact=False).click()
+                expect(speech).to_have_count(0)
+                if n==0:
+                    assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Rating did not cancel speech'
             expect(card.get_by_text('Đã hoàn thành phiên ôn.')).to_be_visible()
             expect(page.get_by_test_id('study-summary')).to_contain_text('6 lượt ôn FSRS')
             saved=export_state()
@@ -117,9 +165,31 @@ try:
                 return JSON.stringify(copy)===JSON.stringify(saved.state);
             }""",{'saved':saved,'catalog':CAT})
             page.get_by_role('button',name='Luyện tự do',exact=True).click()
+            expect(speech).to_have_count(0)
             card.get_by_role('button',name='Hiện đáp án').click()
+            # Reject remote-only voices; still allow the user to learn and advance.
+            page.evaluate("() => { window.__pvtReviewSpeechQA.voices=[{lang:'zh-CN',localService:false,name:'remote'}]; }")
+            calls=page.evaluate('window.__pvtReviewSpeechQA.calls.length')
+            speech.get_by_role('button',name='Nghe mẫu',exact=True).click()
+            expect(speech.get_by_role('status')).to_contain_text('Không dùng giọng từ xa')
+            assert page.evaluate('window.__pvtReviewSpeechQA.calls.length')==calls
+            page.evaluate("() => { window.__pvtReviewSpeechQA.voices.push({lang:'cmn-Hans-CN',localService:true,name:'local Mandarin'}); }")
+            hear_review()
+            first_review_word=speech.get_by_label('Từ để nghe').input_value()
+            cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
             card.get_by_role('button',name='Thẻ tiếp theo').click()
-            assert export_state()==saved, 'Free practice changed progress'
+            expect(speech).to_have_count(0)
+            assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Free advance did not cancel speech'
+            card.get_by_role('button',name='Hiện đáp án').click()
+            assert speech.get_by_label('Từ để nghe').input_value()!=first_review_word
+            hear_review()
+            cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(speech).to_have_count(0)
+            assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Leaving review did not cancel speech'
+            assert export_state()==saved, 'Free practice or speech changed progress'
+            page.set_viewport_size({'width':375,'height':812})
+            print('PASS',engine,'review local speech only after reveal, current catalog word, keyboard, normal/slow, cancellation, backup parity, remote refusal and 320px reflow; actual audio NOT RUN',flush=True)
             page.get_by_role('link',name='Về Hôm nay (giữ phiên trong bộ nhớ)').click()
             page.get_by_role('link',name='Tiếp tục phiên học',exact=True).click()
             expect(page.get_by_test_id('study-summary')).to_contain_text('6 lượt ôn FSRS')

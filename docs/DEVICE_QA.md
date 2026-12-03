@@ -1,8 +1,8 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.15 #102/#103 đã xanh. Dùng candidate chính mục 1 và verify-pair ngoài runner trước nghiệm thu. Dev.20.14 trở về trước chỉ là baseline không chứa mistake recall mới. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.16 bổ sung review speech; CI chưa nghiệm thu. Dev.20.15 #102/#103 đã xanh và mục 1 chỉ là baseline, không chứa review speech. Giữ lệnh verify-pair/launcher đúng baseline; ghim candidate mới khi Dev.20.16 CI xanh. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
 
-## 1. Candidate chính Dev.20.15 — CI PASS, external verify-pair pending
+## 1. Candidate baseline Dev.20.15 — CI PASS, external verify-pair pending
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -256,3 +256,5 @@ Dev.20.14 #98/#99: mock local Mandarin speech PASS trên cả Chromium/WebKit sa
 D04 bổ sung (chỉ với Dev.20.15 sau CI/verify-pair): tạo lần kiểm tra sai bằng fixture tổng hợp. Sổ tay hiển thị câu hỏi/lựa chọn, không đánh dấu đáp án trước mở. Dùng Tab/Enter mở đáp án, kiểm giải thích và focus, thử ẩn lại/độc lập giữa các câu/rời tab quay lại. So JSON trước/sau thao tác, không đổi điểm/tiến độ/lịch FSRS. Luyện lại đúng bài, sổ tay chỉ còn lỗi từ lần mới nhất có chi tiết. Kiểm tràn ngang/zoom/reader trên máy thật. D04 phần này NOT RUN; Dev.20.14 không chứa sửa mới.
 
 Dev.20.15 #102/#103: learning-browser.py PASS cả Chromium/WebKit, gồm explicit reveal, keyboard/focus, reset, export parity và sửa đúng lại. External verify-pair, physical D01–D10 và audio thật NOT RUN. Không suy diễn từ browser CI/mock sang nghiệm thu thiết bị hoặc âm thanh thực tế.
+
+D04 bổ sung (chỉ với Dev.20.16 sau CI/verify-pair): mở Ôn FSRS, cả Ôn đến hạn và Luyện tự do. Trước reveal không có nút nghe; sau reveal thử Nghe mẫu/Nghe chậm/Dừng nghe, đúng chữ Hán đang ôn. Khi chuyển thẻ, rating, bắt đầu chế độ khác hoặc rời tab, kiểm yêu cầu phát dừng, không đọc tiếp thẻ cũ. So JSON tổng hợp trước/sau nghe (trước rating) và free review; rating thật chỉ ghi đúng một lượt. Không có voice local: ghi BLOCKED audio, kiểm cảnh báo và học tiếp. D08 sau dừng origin kiểm nút nghe sau reveal và thử audio nếu thiết bị có voice. Kiểm zoom/reader/320px, không tự phát/remote. D04/D08 phần review speech NOT RUN. Dev.20.15 không chứa thay đổi này.

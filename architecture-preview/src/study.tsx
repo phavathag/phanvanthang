@@ -124,6 +124,11 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
     try{if(session)setView(session.nextFree())}
     catch{setError('Hãy xem đáp án trước khi tiếp tục.')}
   }
+  // The review view deliberately hides the answer until reveal. Resolve the
+  // speech text from the validated catalog, never from learner-supplied text.
+  const speechWord=view?.revealed&&!view.done&&!busy
+    ?catalog.lessons.flatMap(l=>l.words).find(w=>w.id===view.word?.id)
+    :undefined;
   return <section className="panel">
     <h2>Smart Review · FSRS-6</h2>
     <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch.</p>
@@ -134,6 +139,7 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
         <div className="hanzi" lang="zh-Hans">{view.word?.hanzi}</div>
         {!view.revealed?<button disabled={busy||view.conflict} onClick={reveal}>Hiện đáp án</button>:<>
           <p className="pinyin" lang="zh-Latn-pinyin">{view.word?.pinyin}</p><p><strong>{view.word?.meaning}</strong></p><p>{view.word?.note}</p>
+          {speechWord&&<LocalSpeech key={speechWord.id} words={[speechWord]}/>}
           {view.mode==='free'?<button onClick={nextFree}>Thẻ tiếp theo</button>:<div className="study-actions">
             {ratings.map(([rating,label])=><button key={rating} disabled={busy||view.conflict||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}
           </div>}
