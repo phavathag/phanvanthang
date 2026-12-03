@@ -1,8 +1,34 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.14 thêm TTS và chưa nghiệm thu CI; candidate Dev.20.13 mục 1 chỉ là baseline không chứa TTS. Khi Dev.20.14 CI xanh, ghim candidate mới và verify-pair ngoài runner trước nghiệm thu. Các lệnh/ID Dev.20.13 dưới đây chỉ dành cho baseline. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.14 #98/#99 đã xanh sau sửa harness TTS. Dùng candidate chính mục 1 và verify-pair ngoài runner trước nghiệm thu. Dev.20.13 trở về trước chỉ là baseline không chứa TTS. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
 
-## 1. Candidate baseline Dev.20.13 — CI PASS, external verify-pair pending
+## 1. Candidate chính Dev.20.14 — CI PASS, external verify-pair pending
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Source SHA | `e62efaf8991f9befe3edd1c799547b41a46e394c87ca240426928dde2ea05f4e` |
+| App/PWA build ID | dev.20.14 |
+| Manifest revision | `fa7cf31b8549f034f08c19d173773b456302dce61cfe9a211d7accf633bd7a65` |
+| CI push | [#98](https://github.com/phavathag/phanvanthang/actions/runs/47076207450) |
+| CI PR | [#99](https://github.com/phavathag/phanvanthang/actions/runs/47076220925) |
+| Push ZIP | [15702914912](https://github.com/phavathag/phanvanthang/actions/runs/47076207450/artifacts/15702914912) |
+| Push ZIP SHA-256 | `bf65190a176c3e08fa30928096f93d5741e66644a6bee8a3155d821a3471be61` |
+| PR ZIP | [15704577745](https://github.com/phavathag/phanvanthang/actions/runs/47076220925/artifacts/15704577745) |
+| PR ZIP SHA-256 | `a77329fdddb13993ac405d3b2968d0978712e4f455c190ed0e235f7c707f6520` |
+| Inventory | 71 files, 1008250 bytes (69 web files + 2 lockfiles; manifest riêng) |
+
+Hai ZIP mỗi file 332143 bytes theo GitHub API, chưa hết hạn tại lần kiểm 2026-12-03; cả hai workflow success, 8/8 readbacks PASS, cùng revision. Tăng 2720 bytes so với Dev.20.13 (0,271%). Chưa kiểm chứng ZIP độc lập ngoài runner (container ClientError); không coi metadata là verify-pair. Không thay candidate vì docs-only. Tải hai artifact đúng ID (GitHub có thể yêu cầu đăng nhập để tải, không phải tài khoản học), giữ nguyên nội dung, đặt tên `dev2014-push.zip` và `dev2014-pr.zip`. Lấy scripts và synthetic fixtures từ [source đã kiểm thử](https://github.com/phavathag/phanvanthang/tree/e62efaf8991f9befe3edd1c799547b41a46e394c87ca240426928dde2ea05f4e) hoặc [source ZIP](https://github.com/phavathag/phanvanthang/archive/e62efaf8991f9befe3edd1c799547b41a46e394c87ca240426928dde2ea05f4e.zip); chỉ giải nén source vào thư mục mới, không giải nén artifact ZIP. Đặt hai ZIP tại thư mục gốc source chứa scripts. Không cần npm install.
+
+Trong PowerShell tại thư mục chứa scripts và hai ZIP:
+
+```powershell
+py -3 scripts/pwa-release.py verify-pair dev2014-push.zip --compare dev2014-pr.zip --commit e62efaf8991f9befe3edd1c799547b41a46e394c87ca240426928dde2ea05f4e --revision fa7cf31b8549f034f08c19d173773b456302dce61cfe9a211d7accf633bd7a65 --archive-sha256 bf65190a176c3e08fa30928096f93d5741e66644a6bee8a3155d821a3471be61 --compare-sha256 a77329fdddb13993ac405d3b2968d0978712e4f455c190ed0e235f7c707f6520
+if ($LASTEXITCODE -ne 0) { throw "Stop: verify-pair failed" }
+```
+
+Chỉ sang mục 2 khi PASS cả hai digest, exact source và sealed inventory, 71 files/1008250 bytes. Nếu lỗi, giữ ZIP và ghi BLOCKED/FAIL, không reseal hoặc bỏ tham số. Trên macOS/Linux dùng python3 và dừng nếu exit code khác 0. Nếu hết hạn, lấy cặp ZIP mới đã qua CI và cập nhật cả source/revision/digest; không trộn candidate.
+
+## 1a. Candidate baseline Dev.20.13 — CI PASS, external verify-pair pending
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -28,7 +54,7 @@ if ($LASTEXITCODE -ne 0) { throw "Stop: verify-pair failed" }
 
 Chỉ sang mục 2 khi có PASS cả hai digest, source commit và sealed inventory giống nhau, 71 files/1005530 bytes. Nếu lỗi, giữ ZIP, ghi BLOCKED/FAIL; không reseal hoặc bỏ tham số. Trên macOS/Linux dùng python3 với cùng tham số và dừng nếu exit code khác 0. Khi artifact hết hạn, cần cặp ZIP mới từ CI đúng source SHA hoặc candidate mới và đổi cả bộ SHA/revision/digest; không dùng baseline thay candidate mới.
 
-## 1a. Candidate baseline Dev.20.12 — CI PASS, external verify-pair pending
+## 1b. Candidate baseline Dev.20.12 — CI PASS, external verify-pair pending
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -53,9 +79,9 @@ py -3 scripts/pwa-release.py verify-pair dev2012-push.zip --compare dev2012-pr.z
 
 Chỉ tiếp tục nếu lệnh báo PASS cả pair và inventory 71 files/1005138 bytes. Nếu thất bại, dừng, giữ ZIP, ghi lỗi; không bỏ tham số hoặc seal lại. Nếu không có py, dùng python hoặc python3.
 
-## 1b. Candidate dự phòng cho baseline Dev.20.12 — không dùng thay Dev.20.13
+## 1c. Candidate dự phòng cho baseline Dev.20.12 — không dùng thay Dev.20.14
 
-Candidate baseline Dev.20.12 ở mục 1a chưa hết hạn lúc kiểm trước đó 2026-12-03. Checkpoint tài liệu #88/#89 cũng PASS 4/4 jobs và 8/8 readbacks; chỉ khác 7 tài liệu, app ID và số byte inventory không đổi. Chỉ dùng để tái hiện baseline Dev.20.12; không gán kết quả cho Dev.20.13. Nếu dùng dự phòng, dùng đúng source/revision/digest sau, không trộn ZIP hai bộ. Chưa tải hoặc verify-pair cặp dự phòng ngoài runner.
+Candidate baseline Dev.20.12 ở mục 1b chưa hết hạn lúc kiểm trước đó 2026-12-03. Checkpoint tài liệu #88/#89 cũng PASS 4/4 jobs và 8/8 readbacks; chỉ khác 7 tài liệu, app ID và số byte inventory không đổi. Chỉ dùng để tái hiện baseline Dev.20.12; không gán kết quả cho Dev.20.13. Nếu dùng dự phòng, dùng đúng source/revision/digest sau, không trộn ZIP hai bộ. Chưa tải hoặc verify-pair cặp dự phòng ngoài runner.
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -78,7 +104,7 @@ py -3 scripts/serve-verified-pwa.py dev2012-alt-push.zip --commit fc3bbeafade8cc
 
 Chỉ tiếp tục khi verify-pair in PASS và đúng inventory. Ghi SHA/revision thực đã chạy ở báo cáo. Nếu cả hai candidate hết hạn, cần build CI mới đúng SHA rồi cập nhật toàn bộ thông số; không reseal ZIP hoặc bỏ gate.
 
-## 1c. Candidate baseline đã kiểm chứng (app dev.20.9, không chứa feedback Dev.20.12)
+## 1d. Candidate baseline đã kiểm chứng (app dev.20.9, không chứa feedback Dev.20.12)
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -97,10 +123,10 @@ Hai ZIP 330456 bytes mỗi file, đã chạy verify-pair thành công ngoài run
 
 ## 2. Chạy desktop (Windows, macOS, Linux)
 
-Yêu cầu Python 3.9+ có thư viện chuẩn, launcher và pwa-release.py trong cùng thư mục scripts của source SHA candidate ở mục 1; chạy verify-pair trước. Không npm install, không mạng runtime. Nếu dùng gói QA tải xuống, giải nén **gói QA ngoài** vào thư mục mới; giữ ZIP artifact bên trong nguyên vẹn. Mở PowerShell tại thư mục chứa scripts và ZIP, dùng đúng tên ZIP `dev2013-push.zip` sau khi verify-pair mục 1 PASS.
+Yêu cầu Python 3.9+ có thư viện chuẩn, launcher và pwa-release.py trong cùng thư mục scripts của source SHA candidate ở mục 1; chạy verify-pair trước. Không npm install, không mạng runtime. Nếu dùng gói QA tải xuống, giải nén **gói QA ngoài** vào thư mục mới; giữ ZIP artifact bên trong nguyên vẹn. Mở PowerShell tại thư mục chứa scripts và ZIP, dùng đúng tên ZIP `dev2014-push.zip` sau khi verify-pair mục 1 PASS.
 
 ```powershell
-py -3 scripts/serve-verified-pwa.py dev2013-push.zip --commit cb274e02a36f60b148c32b21d33f8742c032b66b4851d7d50024d3e99ae3bb9c --revision 65829eef0c2ad1aabccfc9628a077af28d72f1de78d256d4b44a0e3d078a883b --archive-sha256 1e5af79ea1be1f47e1f10ec7e41cdf62d38f7f81ad85483a002a6c998788a788
+py -3 scripts/serve-verified-pwa.py dev2014-push.zip --commit e62efaf8991f9befe3edd1c799547b41a46e394c87ca240426928dde2ea05f4e --revision fa7cf31b8549f034f08c19d173773b456302dce61cfe9a211d7accf633bd7a65 --archive-sha256 bf65190a176c3e08fa30928096f93d5741e66644a6bee8a3155d821a3471be61
 ```
 
 Nếu không có lệnh py, dùng python (Python 3.9+) hoặc python3. Ví dụ trên dùng **push** ZIP, nếu dùng PR ZIP thì thay cả tên tệp và archive digest bằng giá trị PR ở mục 1. Nếu verification thất bại, dừng; không bỏ tham số hoặc seal lại ZIP để vượt qua.
@@ -113,16 +139,16 @@ Mỗi lượt ghi thiết bị/OS/browser/version, exact source SHA, revision, n
 
 | ID | Thao tác | Mong đợi |
 |---|---|---|
-| D01 | Mở URL mới; kiểm build ID, đủ năm màn hình, bài 06/deep link; back/forward | dev.20.13, đúng tiêu đề, không lỗi/tràn ngang |
+| D01 | Mở URL mới; kiểm build ID, đủ năm màn hình, bài 06/deep link; back/forward | dev.20.14, đúng tiêu đề, không lỗi/tràn ngang |
 | D02 | Tab đầu, Enter skip; Tab/Shift+Tab qua nav, quiz, tệp, nút FSRS; zoom thật 200% và text size của hệ điều hành nếu có | Focus rõ, không trap hoặc nội dung mất; ghi native zoom riêng |
 | D03 | NVDA/VoiceOver/TalkBack hoặc reader có sẵn: tiêu đề, main, Hán/Pinyin, lựa chọn quiz, pressed state, alert, status | Ghi cách đọc thực tế và điểm chưa phù hợp; không kết luận WCAG |
-| D04 | Phiên trống, học từ, làm bài và ôn đến hạn; thử các mức đánh giá, luyện tự do; kiểm tiếp tục bài chưa hoàn thành (mục Dev.20.13 cuối tài liệu) | Tiến độ/lịch cập nhật đúng, free practice không đổi lịch, điều hướng không ghi tiến độ; không dùng điểm HSK giả |
+| D04 | Phiên trống, học từ, làm bài và ôn đến hạn; thử các mức đánh giá, luyện tự do; kiểm tiếp tục bài chưa hoàn thành và TTS thật (mục Dev.20.13/20.14 cuối tài liệu) | Tiến độ/lịch cập nhật đúng, free practice không đổi lịch, điều hướng/TTS không ghi tiến độ; không dùng điểm HSK giả |
 | D05 | Export JSON tổng hợp; nhập lại; thử tệp sai JSON/field lạ; lưu thủ công rồi reload và mở checkpoint | Giữ bản xem khi lỗi, export parity, không tự import; dùng kho preview riêng |
 | D06 | Hai tab cùng checkpoint, lưu từ A rồi B với revision cũ; export B | B báo xung đột, không ghi đè A, RAM B xuất được; autosave mặc định tắt |
 | D07 | Luyện viết Hanzi bằng chuột/cảm ứng; kiểm tải glyph | Có hướng dẫn và asset cục bộ, không chấm điểm HSK |
 | D09 | Nếu browser cho cài PWA, thử từ profile QA rồi mở lại khi server còn chạy | Ghi thực tế khả năng install và launch; nếu không hỗ trợ thì BLOCKED hoặc FAIL theo nguyên nhân |
 | D10 | Kiểm báo lỗi theo ID tại bài đọc, quiz, phiên học; xem mục Dev.20.12 cuối tài liệu | Không tự gửi, chỉ ID catalog; không chứa đáp án/tiến độ |
-| D08 | Chờ Service Worker báo ready; reload online; lưu và export synthetic JSON; **dừng server bằng Ctrl+C ở cuối lượt**, reload đúng URL cũ và thử đường dẫn/bài học mới | Worker phục vụ offline, checkpoint phục hồi nếu đã lưu; không coi cache có thể không bị xóa |
+| D08 | Chờ Service Worker báo ready; reload online; lưu và export synthetic JSON; **dừng server bằng Ctrl+C ở cuối lượt**, reload đúng URL cũ và thử đường dẫn/bài học mới, ID báo lỗi và TTS offline nếu có voice | Worker phục vụ offline, checkpoint phục hồi nếu đã lưu; không coi cache có thể không bị xóa |
 
 D08 thực hiện cuối vì launcher không tái sử dụng port cố định; chạy launcher lại tạo origin khác. Không dùng nó cho two-version waiting-update QA cùng origin; CI đã kiểm synthetic update, kiểm thật cần quy trình staging riêng được duyệt. Trước reload/thoát luôn lưu hoặc xuất JSON tổng hợp. Dừng launcher không xóa IndexedDB/cache. Không xóa dữ liệu browser toàn cục để thử; chỉ đóng hoặc bỏ profile QA riêng sau khi lưu evidence. 
 Ở iPhone/Android, 127.0.0.1 của máy tính không phải localhost của điện thoại. Launcher không có LAN mode và không bypass guard. PWA/checkpoint trên non-localhost vẫn bị chặn có chủ đích. Chưa có staging origin được phê duyệt: ghi BLOCKED cho các thao tác cần origin đó, không dùng production làm môi trường thử. Khi owner duyệt staging riêng, UI/RAM trên HTTPS có thể test theo phạm vi guard hiện có; install, SW/offline/checkpoint/cutover cần thiết kế/test riêng, không vô hiệu hóa bảo vệ.
@@ -186,14 +212,16 @@ Owner review: PENDING
 
 ## Dev.20.12 — D10: Báo lỗi giáo trình (chưa chạy trên thiết bị thật)
 
-Gói Desktop QA Dev.20.11 đã cung cấp trước đó chứa app dev.20.9, chỉ dùng cho baseline D01-D09. Dev.20.12 CI đã xanh; Dev.20.13 hiện là candidate chính mục 1 và giữ chức năng feedback. Kiểm verify-pair trước khi dùng; không dùng digest cũ với ZIP mới. Không triển khai công khai.
+Gói Desktop QA Dev.20.11 đã cung cấp trước đó chứa app dev.20.9, chỉ dùng cho baseline D01-D09. Dev.20.12 CI đã xanh; Dev.20.14 hiện là candidate chính mục 1 và giữ chức năng feedback. Kiểm verify-pair trước khi dùng; không dùng digest cũ với ZIP mới. Không triển khai công khai.
 
 D10 (phần online làm trước D08; kiểm ID offline trong D08 sau khi dừng server): mở bài 06, mở mục báo lỗi bằng bàn phím/cảm ứng, chọn toàn bài hoặc từ f06-nver; kiểm mã hiển thị và link soạn sẵn. Mở bài thử, chọn f06-q1, đổi đáp án và kiểm link vẫn không chứa đáp án/tiến độ. Trong phiên học thử, kiểm cả hai loại báo lỗi; không có yêu cầu đăng nhập để học. Mở link GitHub chỉ khi chủ động muốn kiểm form, dùng dữ liệu tổng hợp và không nhấn Submit. GitHub công khai, có thể yêu cầu đăng nhập/mạng; nếu không mở form được ghi BLOCKED phần đó. Khi offline, mã ID vẫn xem được. Ghi PASS/FAIL/BLOCKED/NOT RUN cho UI/ID, privacy, keyboard/reflow, form prefill riêng. Không chia sẻ URL có dữ liệu cá nhân; không tạo issue thử trên repo public. D10: NOT RUN. Automated feedback checks Dev.20.12 PASS trên Chromium/WebKit; không thay physical QA hoặc form prefill thực tế.
 
 ## Dev.20.13 — tiếp tục bài đã gặp đủ từ nhưng chưa hoàn thành (2026-12-03; chưa phát hành)
-D04 bổ sung (chỉ chạy với candidate dev.20.13 đã qua CI/verify-pair): học đủ từ của một bài chưa hoàn thành, chuyển sang bài đã hoàn thành nếu có, mở Kế hoạch. Nút Ôn trước vẫn xuất hiện nếu có thẻ đến hạn; “Tiếp tục bài để kiểm tra” đưa về đúng bài đang học. Kiểm backup synthetic trước/sau điều hướng không đổi, sau khi đạt bài kiểm tra nút biến mất. D04 phần này NOT RUN. Các ZIP Dev.20.12 không chứa thay đổi này.
+D04 bổ sung (candidate dev.20.14 hiện tại hoặc baseline dev.20.13 đã qua CI/verify-pair): học đủ từ của một bài chưa hoàn thành, chuyển sang bài đã hoàn thành nếu có, mở Kế hoạch. Nút Ôn trước vẫn xuất hiện nếu có thẻ đến hạn; “Tiếp tục bài để kiểm tra” đưa về đúng bài đang học. Kiểm backup synthetic trước/sau điều hướng không đổi, sau khi đạt bài kiểm tra nút biến mất. D04 phần này NOT RUN. Các ZIP Dev.20.12 không chứa thay đổi này.
 
 Dev.20.13 CI #92/#93: 4/4 jobs, 8/8 readbacks, cả hai engine kiểm navigation/export parity từ catalog cũ 2 và 4 bài. Physical D01–D10 vẫn NOT RUN; external verify-pair chưa thực hiện. Không coi log CI là báo cáo thiết bị thật.
 
 ## Dev.20.14 — nghe từ vựng TTS cục bộ (chưa phát hành)
 D04 bổ sung (chỉ với candidate Dev.20.14 đã qua CI và verify-pair): mở bài đọc và phiên học, chọn từ, thử Nghe mẫu/Nghe chậm/Dừng nghe, đổi từ và rời màn hình khi đang đọc. Ghi OS/browser/version, có hay không voice local phù hợp, chất lượng âm thanh thực tế và khả năng dừng; không có voice ghi BLOCKED phần audio, vẫn kiểm học chữ/Pinyin, thông báo rõ và không fallback remote. Kiểm backup synthetic trước/sau thao tác không đổi. D08 kiểm lại sau dừng server/mất mạng, chỉ coi PASS audio offline khi nghe thực tế; không cài voice trả phí hoặc gửi dữ liệu cá nhân. D04/D08 phần TTS NOT RUN. Mock JS không thay kiểm âm thanh/phát âm thật.
+
+Dev.20.14 #98/#99: mock local Mandarin speech PASS trên cả Chromium/WebKit sau sửa harness; log ghi actual audio NOT RUN. External verify-pair và physical D01–D10 chưa chạy. Ghi riêng kết quả TTS có/không voice, offline, và các gate khác. Không suy diễn từ mock sang chất lượng phát âm.
