@@ -9,7 +9,10 @@ import baseConfig from '../vite.config.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const stage=fileURLToPath(new URL('./.public/',import.meta.url));
-const output=join(root,'dist-pwa');
+const variant=process.env.PVT_PWA_QA_UPDATE;
+if(variant!==undefined&&variant!=='1')throw Error('Unknown PWA QA variant');
+const buildId=variant==='1'?'dev.18.1-update-qa':'dev.18.1';
+const output=join(root,variant==='1'?'dist-pwa-update':'dist-pwa');
 execFileSync('npm',['run','prebuild'],{cwd:root,stdio:'inherit'});
 execFileSync('npm',['run','typecheck'],{cwd:root,stdio:'inherit'});
 rmSync(stage,{recursive:true,force:true});
@@ -30,6 +33,7 @@ try {
   },null,2)+'\n');
   await build({
     ...baseConfig,configFile:false,root,mode:'pwa',base:'./',publicDir:stage,
+    define:{...baseConfig.define,__PVT_PWA_BUILD_ID__:JSON.stringify(buildId)},
     build:{...baseConfig.build,outDir:output,emptyOutDir:true},
     plugins:[
       {name:'pvt-relative-manifest',transformIndexHtml(){return [{tag:'link',attrs:{rel:'manifest',href:'./manifest.webmanifest'},injectTo:'head'}]}},

@@ -1,5 +1,6 @@
 /** Local isolated build registration. No force-update or automatic reload. */
 import {useEffect,useState} from 'react';
+declare const __PVT_PWA_BUILD_ID__:string;
 type Status='preparing'|'ready'|'waiting'|'error'|'unsupported';
 const messages:Record<Status,string>={
   preparing:'Đang chuẩn bị Service Worker. Cần kết nối lần đầu.',
@@ -10,6 +11,21 @@ const messages:Record<Status,string>={
 };
 export function PwaStatus(){
   const [status,setStatus]=useState<Status>('preparing');
+  const [checking,setChecking]=useState(false);
+  const [checkMessage,setCheckMessage]=useState('');
+  async function checkUpdate(){
+    if(checking||status!=='ready')return;
+    setChecking(true);setCheckMessage('');
+    try{
+      const scope=new URL('./',location.href);
+      const worker=new URL('pvt-architecture-sw.js',scope).href;
+      const reg=await navigator.serviceWorker.getRegistration(scope.href);
+      if(reg?.scope!==scope.href||reg.active?.scriptURL!==worker)throw Error('Unexpected registration');
+      await reg.update();
+      setCheckMessage('Đã kiểm tra. Nếu có phiên bản mới, Service Worker sẽ chuẩn bị bản cập nhật.');
+    }catch{setCheckMessage('Không kiểm tra được cập nhật. Bản hiện tại không bị buộc tải lại.')}
+    finally{setChecking(false)}
+  }
   useEffect(()=>{
     const scope=new URL('./',location.href);
     if(!isSecureContext||!['localhost','127.0.0.1'].includes(location.hostname)||
@@ -62,5 +78,10 @@ export function PwaStatus(){
       observed?.removeEventListener('statechange',refresh);
     };
   },[]);
-  return <aside className="notice" aria-live="polite" data-testid="pwa-state">{messages[status]}</aside>;
+  return <aside className="notice">
+    <p data-testid="pwa-build-id">PWA build: {__PVT_PWA_BUILD_ID__}</p>
+    <p aria-live="polite" data-testid="pwa-state">{messages[status]}</p>
+    {status==='ready'&&<button disabled={checking} onClick={()=>void checkUpdate()}>Kiểm tra cập nhật</button>}
+    {checkMessage&&<p role="status">{checkMessage}</p>}
+  </aside>;
 }

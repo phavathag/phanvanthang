@@ -181,6 +181,17 @@ jobs:
           fi
       - name: Verify PWA build lockfile
         run: node scripts/verify-architecture-lock.mjs pwa
+      - name: Record verified public PWA lockfile for bootstrap
+        working-directory: architecture-preview/pwa
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const bytes=readFileSync('package-lock.json');
+          console.log('PVT_PWA_LOCK_SHA256 '+createHash('sha256').update(bytes).digest('hex'));
+          const encoded=bytes.toString('base64');
+          for(let i=0;i<encoded.length;i+=2000)console.log('PVT_PWA_LOCK_CHUNK '+encoded.slice(i,i+2000));
+          JS
       - uses: actions/upload-artifact@v4
         with:
           name: pvt-pwa-build-lockfile
@@ -200,12 +211,18 @@ jobs:
           cp -a dist-pwa "$second/dist-pwa"
           node pwa/build.mjs
           diff -r "$second/dist-pwa" dist-pwa
-          git diff --exit-code -- package-lock.json data-layer/package-lock.json
+          git diff --exit-code -- package-lock.json data-layer/package-lock.json pwa/package-lock.json
           echo "PASS React PWA build byte-identical"
       - run: python tests/react-pwa-browser.py
-      - name: Audit PWA build dependencies
+      - name: Build distinct PWA update fixture
+        working-directory: architecture-preview
+        env:
+          PVT_PWA_QA_UPDATE: '1'
+        run: node pwa/build.mjs
+      - run: python tests/react-pwa-update.py
+      - name: Audit PWA build dependencies (moderate gate)
         working-directory: architecture-preview/pwa
-        run: npm audit --audit-level=high --registry=https://registry.npmjs.org
+        run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
       - uses: actions/upload-artifact@v4
         with:
           name: pvt-react-pwa-preview

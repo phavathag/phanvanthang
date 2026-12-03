@@ -19,3 +19,5 @@ Dev.17.1 adds a localhost-only explicit checkpoint in a separate pvt-study-previ
 Dev.17.2 adds explicit session-only autosave after the first successful manual checkpoint or resume. Defaults off; uses a one-second debounce, the existing CAS writer, a single in-flight save, and an app-level guard across routes. Changes newer than the captured RAM revision stay dirty. Any write error disables autosave, keeps RAM and export, and never automatically retries or rebases. Autosave is not guaranteed on abrupt shutdown. The preview remains localhost-only for persistence. Extended checkpoint browser tests pending CI at commit.
 
 Dev.18 adds a distinct [PWA build](pwa/README.md) at dist-pwa, with vite-plugin-pwa/Workbox and a guarded localhost-only service worker. Normal dist remains non-PWA. New PWA toolchain lockfile and browser acceptance pending; existing two lockfiles unchanged.
+
+Dev.18.1 independently verifies Dev.18 artifacts, attempts scoped PWA build-only security overrides, adds build IDs and actual two-version update regression. See pwa/README.md. New lockfile and CI acceptance pending. Existing React/data lockfiles unchanged.

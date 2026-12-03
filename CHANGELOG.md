@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.18.1 (PWA hardening, chưa phát hành)
+- Dev.18 cả push/PR CI xanh; tải và kiểm độc lập bốn ZIP, lockfile và artifact khớp từng byte. PWA audit vẫn 4 moderate.
+- Thử scoped override glob 14.0.7/minimatch 11.0.9, cổng audit moderate, thu nhận lockfile mới qua CI; chưa xác minh tương thích hoặc audit.
+- Thêm build ID, kiểm tra update chủ động và QA hai release thật, waiting/no forced reload, offline update, bảo toàn FSRS và cache. CI mới chưa nghiệm thu. Không merge/deploy.
+
 ## 0.2.0-dev.18 (React PWA integration, chưa phát hành)
 - Dev.17.2 cả push/PR CI xanh, autosave hai engine và audit đạt.
 - Thêm vite-plugin-pwa/Workbox trong gói build độc lập, manifest tương đối, scope localhost /dist-pwa/, precache lazy chunks, không forced update/reload.

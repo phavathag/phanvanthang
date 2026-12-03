@@ -31,4 +31,14 @@ for(const [path,entry] of Object.entries(lock.packages)){
   assert.ok(!url.username&&!url.password&&!url.search&&!url.hash,'Unexpected source '+path);
   assert.match(entry.integrity,/^sha(?:256|384|512)-[A-Za-z0-9+/]+={0,2}$/);
 }
+if(target==='pwa'){
+  // Overrides apply to the build-only Workbox subtree. Do not silently accept
+  // the vulnerable original major if npm resolves a different package graph.
+  const globEntries=Object.entries(lock.packages).filter(([p])=>p.endsWith('/glob'));
+  assert.ok(globEntries.length>0,'Missing glob build dependency');
+  for(const [path,entry] of globEntries)assert.equal(entry.version,'14.0.7',path);
+  const mmEntries=Object.entries(lock.packages).filter(([p])=>p.endsWith('/minimatch')&&Number(lock.packages[p].version.split('.')[0])>=7);
+  assert.ok(mmEntries.length>0,'Missing modern minimatch dependency');
+  for(const [path,entry] of mmEntries)assert.equal(entry.version,'11.0.9',path);
+}
 console.log('PASS architecture lockfile',target,Object.keys(lock.packages).length-1,'packages',createHash('sha256').update(bytes).digest('hex'));
