@@ -12,6 +12,8 @@ import unicodedata
 LIMIT = 16 * 1024 * 1024
 MAX_ROWS = 20000
 LEVELS = {'1', '2', '3', '4', '5', '6', '7-9'}
+EXERCISE_SKILLS = ('listening', 'reading', 'writing', 'speaking')
+OPTION_LABELS = set('ABCDEF')
 
 
 def require(ok):
@@ -117,6 +119,66 @@ def module_partition(meta, expected_lessons):
     return assignment, expected
 
 
+def check_beginner_exercise(item, skill, kind, loc, flag, offered, used):
+    """Check the HSK1 reference shape, not linguistic validity or a grading key."""
+    if kind == 'true_false':
+        return  # Boolean keys are checked by the shared path.
+    if skill not in EXERCISE_SKILLS:
+        flag('unsupported-exercise-skill', **loc)
+        return
+    if kind == 'mcq':
+        options = item.get('options')
+        if (not isinstance(options, dict) or not 2 <= len(options) <= 6
+                or not set(options) <= OPTION_LABELS
+                or any(not isinstance(v, str) or not v.strip() for v in options.values())):
+            flag('invalid-exercise-options', **loc)
+            return
+        if len({nfc(v).strip() for v in options.values()}) != len(options):
+            flag('duplicate-exercise-option-text', **loc)
+        answer = item.get('answer')
+        if not isinstance(answer, str) or answer not in options:
+            flag('invalid-exercise-mcq-key', **loc)
+            return
+        offered[skill].update(options.keys())
+        used[skill][answer] += 1
+    elif kind == 'fill_in':
+        # Only the explicitly observed Vietnamese word-bank convention.
+        # Other prompt conventions need review rather than guessed parsing.
+        flag('fill-in-manual-review', 'review', **loc)
+        prompt = item.get('prompt')
+        answer = item.get('answer')
+        if not isinstance(prompt, str) or not prompt.strip() or not isinstance(answer, str) or not answer.strip():
+            flag('invalid-fill-in-key-shape', **loc)
+            return
+        match = re.fullmatch(r'\s*Điền từ thích hợp\s*\(([^()\n\r]+)\)\s*:\s*(.+)', nfc(prompt), re.DOTALL)
+        if match is None:
+            flag('fill-in-bank-shape-unchecked', 'review', **loc)
+            return
+        bank = [v.strip() for v in match[1].split('/')]
+        parts = [v.strip() for v in nfc(answer).split('/')]
+        blanks = len(re.findall(r'_{3,}', match[2]))
+        if not all(bank) or not all(parts) or not blanks:
+            flag('invalid-fill-in-key-shape', **loc)
+            return
+        if len(parts) != blanks:
+            flag('fill-in-key-count-mismatch', **loc)
+        if any(part not in bank for part in parts):
+            flag('fill-in-key-outside-bank', **loc)
+    elif kind == 'roleplay':
+        flag('open-exercise-manual-review', 'review', **loc)
+        if skill != 'speaking':
+            flag('open-exercise-skill-mismatch', **loc)
+        if 'answer' in item:
+            flag('open-exercise-has-fixed-key', **loc)
+        for field in ('sample_answer_zh', 'sample_answer_pinyin'):
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip():
+                flag('missing-open-exercise-sample', **loc)
+                break
+    else:
+        flag('exercise-type-unchecked', 'review', **loc)
+
+
 def audit(lesson_bytes, reference_bytes):
     data = parse(lesson_bytes)
     index = reference_index(reference_bytes)
@@ -145,6 +207,7 @@ def audit(lesson_bytes, reference_bytes):
     item_ids = set()
     totals = Counter()
     listening_keys = []
+    offered_options, used_options = defaultdict(Counter), defaultdict(Counter)
     duplicate_words = 0
 
     def flag(code, severity='blocking', **where):
@@ -241,6 +304,9 @@ def audit(lesson_bytes, reference_bytes):
                 if kind == 'exercises':
                     skill = word(item.get('skill'))
                     exercise_type = word(item.get('type'))
+                    if level == '1':
+                        check_beginner_exercise(item, skill, exercise_type, iloc, flag,
+                                                offered_options, used_options)
                     if exercise_type == 'true_false':
                         answer = item.get('answer')
                         if type(answer) is not bool:
@@ -268,6 +334,19 @@ def audit(lesson_bytes, reference_bytes):
             flag('content-count-mismatch', group=kind)
     if len(listening_keys) >= 5 and len(set(listening_keys)) == 1:
         flag('uniform-listening-boolean-keys', 'review', count=len(listening_keys))
+    if level == '1':
+        for skill in EXERCISE_SKILLS:
+            used, offered = used_options[skill], offered_options[skill]
+            count = sum(used.values())
+            if count >= 5:
+                if len(used) == 1:
+                    flag('uniform-exercise-mcq-key', 'review', skill=skill, count=count)
+                # Count only positions offered at least five times but never used.
+                # Do not emit the actual answer labels or distribution.
+                unused = sum(n >= 5 and used[key] == 0 for key, n in offered.items())
+                if unused:
+                    flag('unused-exercise-mcq-positions', 'review', skill=skill,
+                         count=count, unused_positions=unused)
     report = {'format': 'pvt-hsk-lesson-intake-v1',
             'scope': 'reference-comparison-only-not-official-hsk',
             'import_status': 'NOT IMPORTED / NOT APPROVED',
@@ -280,6 +359,8 @@ def audit(lesson_bytes, reference_bytes):
                          'unexpected_ids': len(unexpected), 'repeated_rows': duplicate_words},
             'findings': findings,
             'summary': dict(sorted(Counter(f['severity'] for f in findings).items()))}
+    if level == '1':
+        report['exercise_check_scope'] = 'observed-hsk1-reference-shapes-not-grading'
     if grouped:
         report.update(module_partition_scope='source-editorial-only-not-official-levels',
                       modules=module_summaries)

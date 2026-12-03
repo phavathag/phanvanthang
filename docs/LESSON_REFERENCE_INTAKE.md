@@ -4,7 +4,7 @@
 ## 1. Nguồn và phạm vi
 Nguồn private trong Project HSK, không commit file/định nghĩa hàng loạt/ví dụ vào repo public:
 - hsk3_all.json: metadata khai 10920 mục, có ID/Hanzi/Pinyin/level/POS/nghĩa; nguồn tự khai Flexi Classes. Không thay thế đề cương chính thức.
-- hsk3_hsk1_complete_15_lessons.json: metadata v1.0.0 tự khai 15 bài, 300 từ, ID 1–300, 30 hội thoại, 39 điểm ngữ pháp, 75 bài tập (dòng hiển thị 2–17). Có dạng total_vocabulary. Mới đọc metadata/đoạn bài 1 và 7, chưa đối chiếu toàn bộ file.
+- hsk3_hsk1_complete_15_lessons.json: metadata v1.0.0 tự khai 15 bài, 300 từ, ID 1–300, 30 hội thoại, 39 điểm ngữ pháp, 75 bài tập (dòng hiển thị 2–17). Có dạng total_vocabulary. Đã đối chiếu toàn bộ text hiển thị (9094 dòng) với 300 mục cấp 1 của nguồn; xem mục 6. Chưa chạy Python trên bytes, chưa review ngữ nghĩa/official scope/rights.
 - hsk3_hsk6_complete_36_lessons.json: metadata v1.0.0 tự khai 36 bài, 1800 từ mới, lũy kế 5400, ID 3601–5400, 36 hội thoại, 36 ngữ pháp, 108 bài tập (dòng 2–18). Có dạng total_new_vocabulary. Mỗi bài mục tiêu 50 từ. Chỉ đọc trích đoạn đầu Bài 1–3 và mẫu tìm kiếm Bài 7; chưa chạy parser trên bytes đầy đủ, chưa xác minh số đếm/độ bao phủ, chưa xác minh quyền sử dụng hoặc phạm vi chính thức. Không tuyên bố đã rà soát toàn bộ 36 bài.
 - Nguồn chính thức vẫn là 新版HSK考试大纲1219.pdf, HSK3.0考试能力描述.pdf, HSK3.0.zip; từ điển CC-CEDICT theo license. Chưa kiểm các nguồn chính thức ở milestone này; không tự gắn nhãn cấp.
 
@@ -63,3 +63,31 @@ Không thay dữ liệu học, không nhập/publish; không dùng 92 từ cho m
 
 ### Evidence grouped-lesson/fractional-mock
 Grouped lesson / fractional mock source `37baa92f5677572feb754de46a139da15d05647da1fb78f880309b957b796d89`: [push #128](https://github.com/phavathag/phanvanthang/actions/runs/47116902038) / [PR #129](https://github.com/phavathag/phanvanthang/actions/runs/47116914421), test jobs 144290198396/144290238537 completed/success; log xác nhận mock 9/9 và lesson 11/11 mỗi job. Cả push #128 và PR #129 completed/success, 4/4 jobs (144290198396/144290198150/144290238537/144290237885). Private lesson JSON vẫn chưa chạy script; không coi synthetic tests là thẩm định giáo trình.
+
+## 6. HSK1 — đối chiếu toàn bộ text hiển thị và kiểm chất lượng bài tập (2026-12-03)
+
+Nguồn private hsk3_hsk1_complete_15_lessons.json v1.0.0. Đọc đủ dòng 1–9094 (16 ranges liên tục), JSON parse text hiển thị; đọc hsk3_all.json dòng 1–306, gồm metadata và 303 mục đầu; chọn đúng 300 ID level "1". Đây là kiểm bằng JS riêng trên nội dung hiển thị, không phải chạy scripts/audit-hsk-lessons.py trên bytes, không có digest bytes mới, không xác minh lại toàn bộ 10920 mục. Không dùng kết quả để gắn nhãn official hoặc nhập/publish.
+
+| Hạng mục | Kết quả |
+|---|---|
+| Bài / từ / hội thoại / grammar / exercises | 15 / 300 / 30 / 39 / 75 |
+| Unique IDs / thiếu / trùng / ngoài cấp | 300 / 0 / 0 / 0 |
+| Khác Hanzi, Pinyin, nghĩa VI, POS, level | 0 mỗi trường (Pinyin NFC, whitespace, apostrophe; Hanzi/meaning NFC/trim; POS sort) |
+| Duplicate content ID trong từng nhóm | 0 |
+| Example không chứa target nguyên vẹn | 0 (không chứng minh tự nhiên hay đúng nghĩa) |
+| Từ/bài | 21,24,32,28,24,14,23,17,12,15,14,13,22,25,16; trung bình 20, min 12 max 32 |
+| Listening / reading / speaking exercises | 15 / 45 / 15 |
+| MCQ / true_false / fill_in / roleplay | 38 / 7 / 15 / 15 |
+| MCQ key không thuộc options / option text trùng | 0 / 0 (NFC/trim) |
+| Roleplay sample zh + pinyin / fixed answer | 15/15 / 0 |
+
+### Findings và hướng xử lý
+- Listening true_false: 7/7 cùng một khóa; ID L1-E1/L3-E1/L5-E1/L7-E1/L9-E1/L11-E1/L15-E1. MCQ 38 chỉ dùng hai vị trí; listening 8 câu, reading 30 câu, cả hai nhóm có vị trí được cung cấp ít nhất 5 lần nhưng không bao giờ dùng làm khóa. Review distractors và cân bằng khóa khi soạn câu gốc; không tự đảo khóa hoặc công bố đáp án nguồn. Không suy luận chất lượng câu từ phân bố đơn thuần.
+- 15 fill_in dùng convention word bank và underscore; kiểm token/arity/membership, vẫn review tính duy nhất theo ngữ cảnh và biến thể đúng. 15 roleplay (L1-E5…L15-E5) là bài mở, sample chỉ hướng dẫn, không làm khóa chấm; cần rubric năng lực và self-review, không ghi điểm nói giả.
+- Tất cả 15 bài tham khảo có trên 10 từ mới, nên chia thành các phiên 5–10 từ theo Blueprint, giữ ID và ưu tiên due-first. Đây là kế hoạch biên soạn, không tạo curriculum mới hoặc import bài nguồn.
+- Cần review riêng Foundation 05/06 trước, sau đó HSK1 theo lô 10–20 mục, đối chiếu syllabus/CC-CEDICT thực tế, quyền sử dụng, Pinyin từ điển vs biến điệu, nghĩa, câu tự nhiên, distractors và ngữ pháp. Trùng trường nguồn không phải chứng nhận correctness. NOT IMPORTED / NOT APPROVED.
+
+### Tooling HSK1 exercise intake
+Mở rộng audit-hsk-lessons.py với scope riêng level 1, không thay checks cấp khác. MCQ options 2–6 nhãn A–F không rỗng, duplicate option NFC/trim, key tồn tại; per-skill chỉ đếm MCQ có key hợp lệ, cảnh báo >=5 khóa đồng nhất hoặc vị trí được đưa ra >=5 lần nhưng chưa dùng. Chỉ in số vị trí chưa dùng, không in nhãn. fill_in: luôn manual-review; chỉ parse convention tiếng Việt đã quan sát, slash-separated word bank/answer và underscore blanks; malformed key/count/ngoài bank blocking; convention khác review, không đoán. roleplay: manual-review, skill speaking, sample fields không rỗng, không fixed answer. Type chưa hỗ trợ review; skill lạ với non-boolean blocking. Bool shared check giữ nguyên. Không kiểm tự nhiên, Pinyin, audio, tính duy nhất, rubric hay chấm điểm. Report fixed codes, ordinals, counts; không source text/key. 5 synthetic tests mới (16 lesson tests, 14 mock tests), giữ bước CI hiện hành. Local container thử lại ClientError, chưa chạy Python trên private bytes hoặc test mới. Sau exact SHA CI xanh, chạy lệnh mục 3 với private source ngoài repo; báo evidence thật, không upload báo cáo riêng. Không nhập nội dung, không sửa runtime/Blueprint.
+
+Grouped mock source `b871f1cafb774d6aeb21a7d5f5476f4b1a72e023016bc9ccc8682bd0789d3604`: [push #130](https://github.com/phavathag/phanvanthang/actions/runs/47118020142) / [PR #131](https://github.com/phavathag/phanvanthang/actions/runs/47118028706), test jobs 144294203423/144294231276 completed/success; log mock 14/14 và lesson 11/11 mỗi job. Cả push #130 và PR #131 completed/success, 4/4 jobs (144294203423/144294203058/144294231276/144294229541).

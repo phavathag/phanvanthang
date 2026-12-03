@@ -192,6 +192,84 @@ class TestLessonIntake(unittest.TestCase):
         self.assertTrue({'module-metadata-count-mismatch', 'module-unique-word-count-mismatch'}
                         <= codes(lessons, ref))
 
+    def test_beginner_mcq_valid_key_and_duplicate_options(self):
+        lessons, ref = fixture()
+        item = lessons['lessons'][0]['exercises'][0]
+        item.update(type='mcq', options={'A': 'private-a', 'B': 'private-b'}, answer='B')
+        self.assertEqual(report(lessons, ref)['summary'], {})
+        item['answer'] = 'C'
+        self.assertIn('invalid-exercise-mcq-key', codes(lessons, ref))
+        item.update(options={'A': 'same', 'B': ' same '}, answer='A')
+        self.assertIn('duplicate-exercise-option-text', codes(lessons, ref))
+        item['options'] = ['a', 'b']
+        self.assertIn('invalid-exercise-options', codes(lessons, ref))
+        item['options'] = {'private-secret': 'text', 'B': 'b'}
+        result = report(lessons, ref)
+        self.assertIn('invalid-exercise-options', {f['code'] for f in result['findings']})
+        self.assertNotIn('private-secret', json.dumps(result))
+
+    def test_beginner_mcq_unused_positions_and_uniform_keys(self):
+        lessons, ref = fixture()
+        items = lessons['lessons'][0]['exercises']
+        items[:] = [{'id': f'private-item-{i}', 'skill': 'reading', 'type': 'mcq',
+                     'options': {'A': 'one', 'B': 'two', 'C': 'three'},
+                     'answer': 'B' if i < 4 else 'C'} for i in range(5)]
+        lessons['metadata']['total_exercises'] = 5
+        result = report(lessons, ref)
+        self.assertEqual(result['exercise_check_scope'], 'observed-hsk1-reference-shapes-not-grading')
+        self.assertEqual(result['findings'], [
+            {'code': 'unused-exercise-mcq-positions', 'severity': 'review',
+             'skill': 'reading', 'count': 5, 'unused_positions': 1}])
+        items[-1]['answer'] = 'B'
+        self.assertIn('uniform-exercise-mcq-key', codes(lessons, ref))
+        items[0]['answer'], items[1]['answer'] = 'A', 'C'
+        self.assertNotIn('unused-exercise-mcq-positions', codes(lessons, ref))
+        self.assertNotIn('uniform-exercise-mcq-key', codes(lessons, ref))
+
+    def test_beginner_fill_in_bank_count_and_membership(self):
+        lessons, ref = fixture()
+        item = lessons['lessons'][0]['exercises'][0]
+        item.update(skill='reading', type='fill_in',
+                    prompt='Điền từ thích hợp (alpha / beta / gamma): ___ ___',
+                    answer='alpha / beta')
+        self.assertEqual(report(lessons, ref)['summary'], {'review': 1})
+        item['answer'] = 'alpha'
+        self.assertIn('fill-in-key-count-mismatch', codes(lessons, ref))
+        item['answer'] = 'alpha / outside'
+        self.assertIn('fill-in-key-outside-bank', codes(lessons, ref))
+        item['answer'] = 'alpha / '
+        self.assertIn('invalid-fill-in-key-shape', codes(lessons, ref))
+        item.update(prompt='other convention ___', answer='alpha')
+        self.assertEqual(report(lessons, ref)['summary'], {'review': 2})
+        self.assertIn('fill-in-bank-shape-unchecked', codes(lessons, ref))
+
+    def test_beginner_roleplay_and_unknown_types_are_not_grading_keys(self):
+        lessons, ref = fixture()
+        item = lessons['lessons'][0]['exercises'][0]
+        item.pop('answer')
+        item.update(skill='speaking', type='roleplay',
+                    sample_answer_zh='private-sample', sample_answer_pinyin='private-pinyin')
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'review': 1})
+        self.assertNotIn('private-', json.dumps(result))
+        item.update(answer='private-fixed', skill='reading', sample_answer_pinyin='')
+        self.assertTrue({'open-exercise-has-fixed-key', 'open-exercise-skill-mismatch',
+                         'missing-open-exercise-sample'} <= codes(lessons, ref))
+        item.update(skill='private-skill', type='private-type')
+        result = report(lessons, ref)
+        self.assertIn('unsupported-exercise-skill', {f['code'] for f in result['findings']})
+        self.assertNotIn('private-', json.dumps(result))
+        item['skill'] = 'reading'
+        self.assertIn('exercise-type-unchecked', codes(lessons, ref))
+
+    def test_beginner_checks_do_not_claim_higher_level_coverage(self):
+        lessons, ref = grouped_fixture()
+        item = lessons['lessons'][0]['exercises'][0]
+        item.update(type='roleplay', answer='private-key')
+        result = report(lessons, ref)
+        self.assertNotIn('exercise_check_scope', result)
+        self.assertNotIn('open-exercise-has-fixed-key', {f['code'] for f in result['findings']})
+
     def test_invalid_shapes_and_reference_metadata(self):
         lessons, ref = fixture()
         ref['meta']['count'] = True

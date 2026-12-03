@@ -100,3 +100,7 @@ py -3 scripts/audit-hsk-mock.py --reference "C:\HSK-private\hsk3_hsk7_9_mock_exa
 ```
 
 Chỉ chạy sau CI mới xanh, exact checkout, nguồn ngoài repo. Container thử lại ClientError, chưa chạy script trên private bytes. Không import/deploy/migrate. NOT IMPORTED / NOT APPROVED; Foundation/HSK1 và device gate vẫn ưu tiên.
+
+### Evidence grouped mock
+Grouped mock source `b871f1cafb774d6aeb21a7d5f5476f4b1a72e023016bc9ccc8682bd0789d3604`: [push #130](https://github.com/phavathag/phanvanthang/actions/runs/47118020142) / [PR #131](https://github.com/phavathag/phanvanthang/actions/runs/47118028706), test jobs 144294203423/144294231276 completed/success; log mock 14/14 và lesson 11/11 mỗi job. Cả push #130 và PR #131 completed/success, 4/4 jobs (144294203423/144294203058/144294231276/144294229541).
+Private mock Python audit NOT RUN; không coi synthetic test là thẩm định đề thi.
