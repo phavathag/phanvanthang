@@ -51,6 +51,7 @@ jobs:
           PY
       - run: python3 tests/checkout-regression.py
       - run: python3 tests/verify-preview-test.py
+      - run: python3 tests/pwa-release-test.py
       - run: node --test tests/alpha.test.mjs tests/preview-release.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
       - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs
@@ -172,32 +173,8 @@ jobs:
       - name: Audit data-layer QA dependencies
         working-directory: architecture-preview/data-layer
         run: npm audit --audit-level=high --registry=https://registry.npmjs.org
-      - name: Resolve isolated PWA build lockfile
-        working-directory: architecture-preview/pwa
-        run: |
-          set -euo pipefail
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
-          fi
-      - name: Verify PWA build lockfile
+      - name: Verify committed PWA build lockfile
         run: node scripts/verify-architecture-lock.mjs pwa
-      - name: Record verified public PWA lockfile for bootstrap
-        working-directory: architecture-preview/pwa
-        run: |
-          node --input-type=module <<'JS'
-          import {readFileSync} from 'node:fs';
-          import {createHash} from 'node:crypto';
-          const bytes=readFileSync('package-lock.json');
-          console.log('PVT_PWA_LOCK_SHA256 '+createHash('sha256').update(bytes).digest('hex'));
-          const encoded=bytes.toString('base64');
-          for(let i=0;i<encoded.length;i+=2000)console.log('PVT_PWA_LOCK_CHUNK '+encoded.slice(i,i+2000));
-          JS
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pvt-pwa-build-lockfile
-          path: architecture-preview/pwa/package-lock.json
-          retention-days: 14
-          if-no-files-found: error
       - name: Install isolated PWA build dependencies
         working-directory: architecture-preview/pwa
         run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
@@ -223,11 +200,18 @@ jobs:
       - name: Audit PWA build dependencies (moderate gate)
         working-directory: architecture-preview/pwa
         run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
+      - name: Seal and verify PWA release artifact
+        run: |
+          set -euo pipefail
+          sha="$(git rev-parse HEAD)"
+          python3 scripts/pwa-release.py seal architecture-preview --commit "$sha"
+          python3 scripts/pwa-release.py verify architecture-preview --commit "$sha"
       - uses: actions/upload-artifact@v4
         with:
           name: pvt-react-pwa-preview
           path: |
             architecture-preview/dist-pwa/
             architecture-preview/pwa/package-lock.json
+            architecture-preview/pwa-release.json
           retention-days: 14
           if-no-files-found: error

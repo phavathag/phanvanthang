@@ -8,3 +8,4 @@ public/licenses/zod.txt
 dist-pwa/
 pwa/.public/
 dist-pwa-update/
+pwa-release.json

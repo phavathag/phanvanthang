@@ -1,6 +1,6 @@
 # V0.2 Release Candidate – QA gate
 
-Status: Dev.18.1 preview, not a release candidate approved for publication.
+Status: Dev.18.2 preview, not a release candidate approved for publication.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)
@@ -51,6 +51,11 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 ## Verified baseline (Dev.18)
 - [Push #36](https://github.com/phavathag/phanvanthang/actions/runs/47013541242) and [PR #37](https://github.com/phavathag/phanvanthang/actions/runs/47013548168) passed; actual offline learning, lazy Dexie, FSRS/autosave/reload and cache hash gates on both engines. Four ZIPs independently downloaded and CRC/hash verified; two extracted build sets and both 383-entry lockfiles byte-identical. PWA audit reported four moderate findings; not a clean audit.
 - Dev.18.1 attempts scoped overrides, raises PWA audit gate to moderate, adds genuine two-release update QA. Lockfile regeneration/recovery and compatibility/security/update acceptance pending. No release approval.
+
+## Verified baseline (Dev.18.1)
+- [Push #38](https://github.com/phavathag/phanvanthang/actions/runs/47014568906) and [PR #39](https://github.com/phavathag/phanvanthang/actions/runs/47014578871) passed all jobs including real offline learning, update waiting/all-tabs-close, V3/FSRS preservation and exact cache bytes in both engines. All three npm audits reported zero findings at these runs.
+- Four ZIPs downloaded and independently checked: 15676138981, 15676024785, 15673964983, 15674389549. All 17 extracted PWA artifact files identical between runs. Lockfile bytes match both logs and all ZIPs: 208587 bytes, 373 entries, SHA-256 3b139916c347ec4f3005e3a8120d61d536db0865320129b87320c1d2602abf38.
+- Dev.18.2 commits the verified lockfile, removes bootstrap, and adds deterministic artifact manifest/ZIP verifier and unit tests. New CI pending. Manifest is not a signature; retain device and migration/release approval gates.
 
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.

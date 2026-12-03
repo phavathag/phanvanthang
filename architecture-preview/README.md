@@ -21,3 +21,5 @@ Dev.17.2 adds explicit session-only autosave after the first successful manual c
 Dev.18 adds a distinct [PWA build](pwa/README.md) at dist-pwa, with vite-plugin-pwa/Workbox and a guarded localhost-only service worker. Normal dist remains non-PWA. New PWA toolchain lockfile and browser acceptance pending; existing two lockfiles unchanged.
 
 Dev.18.1 independently verifies Dev.18 artifacts, attempts scoped PWA build-only security overrides, adds build IDs and actual two-version update regression. See pwa/README.md. New lockfile and CI acceptance pending. Existing React/data lockfiles unchanged.
+
+Dev.18.2 commits the verified PWA lockfile (all three packages now locked) and adds deterministic SHA-256/size inventory and a directory/ZIP artifact verifier. Runtime unchanged; app build ID remains dev.18.1. See pwa/README.md. New CI pending; no production deployment.

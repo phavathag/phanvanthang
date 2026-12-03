@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.18.2 (PWA dependency lock and release integrity, chưa phát hành)
+- Dev.18.1 cả push/PR CI xanh, cập nhật hai phiên bản và offline FSRS đạt; cả ba audit báo 0 tại CI.
+- Kiểm độc lập bốn ZIP và commit lockfile PWA thực 373 entries, SHA-256 khớp log/artifact. Bỏ bootstrap; giữ moderate audit gate.
+- Thêm manifest integrity theo exact Git SHA và kiểm thư mục/ZIP, tám test tổng hợp, CI seal/verify trước upload. CI mới chưa nghiệm thu. Không merge/deploy.
+
 ## 0.2.0-dev.18.1 (PWA hardening, chưa phát hành)
 - Dev.18 cả push/PR CI xanh; tải và kiểm độc lập bốn ZIP, lockfile và artifact khớp từng byte. PWA audit vẫn 4 moderate.
 - Thử scoped override glob 14.0.7/minimatch 11.0.9, cổng audit moderate, thu nhận lockfile mới qua CI; chưa xác minh tương thích hoặc audit.
