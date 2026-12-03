@@ -1,6 +1,6 @@
 # V0.2 Release Candidate – QA gate
 
-Status: Dev.19.3.2 preview, not a release candidate approved for publication.
+Status: Dev.19.3.2 preview, test jobs verified on the recorded source SHA; full browser/PWA CI and physical device acceptance pending. Not a release candidate approved for publication.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)
@@ -82,7 +82,7 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - [ ] Browser CacheStorage bytes match release.json SHA-256. Origin stopped and socket refuses connections. Both engines reload and navigate to a fresh query URL without origin; saved state and FSRS remain accessible. Chromium additionally passes offline emulation.
 - [ ] Artifact produced only after browser gate; verify all four assets and sw.js hashes and file lengths against release.json; reproduce build twice from same inputs.
 - [ ] Run physical device checks below; do not treat Linux WebKit as iPhone Safari.
-- [ ] Record unresolved architecture gaps (React/Vite/Dexie/Zod/Hanzi Writer and target PWA stack); preview is interim, not evidence of Blueprint completion.
+- [ ] Record unresolved activation, migration, device, accessibility, content and HSK-review gaps. React/Vite/Dexie/Zod/FSRS/Hanzi Writer/Workbox exist in isolated preview; this is not evidence of production activation or full Blueprint completion.
 - [ ] Owner explicitly approves merge order and release. No publish from this checklist.
 
 ## Device checklist (isolated preview, synthetic learner data only)
@@ -107,3 +107,9 @@ Dev.19.3 push lock bootstrap failed with npm Arborist edgesOut null; all precedi
 ## Verified Vitest baseline (Dev.19.3.1 test jobs)
 - [Push #50](https://github.com/phavathag/phanvanthang/actions/runs/47029372369) and [PR #51](https://github.com/phavathag/phanvanthang/actions/runs/47029378238) test jobs passed: npm ci, npm ls --all, 15/15 Vitest, two modules with 100% lines/statements/functions and 98.24% branches, moderate audit 0 findings. Browser jobs were still in progress at verification. Four ZIPs independently verified, identical lockfile and coverage summaries; lock SHA-256 a036fc1c8c939f01705222965dc652ee7296f62b5900fe431cd32f5a749bc39c, 57232 bytes/111 entries.
 - Dev.19.3.2 commits the exact fifth lockfile, removes bootstrap and adds equal-due tie-break regression. New CI and physical-device acceptance pending. No release approval.
+
+## Dev.19.3.2 – exact-source-SHA QA checkpoint (2026-12-03)
+- Dev.19.3.1 SHA c808dba26b8846cf53e96c44b9474f4a1b727215752eb62c4a6d8bd84f605914: [push #50](https://github.com/phavathag/phanvanthang/actions/runs/47029372369) và [PR #51](https://github.com/phavathag/phanvanthang/actions/runs/47029378238) đều completed/success, xác minh lại qua metadata run. Đây là baseline CI đầy đủ gần nhất tại lần kiểm tra.
+- Dev.19.3.2 SHA 6aaedb9a7423a8fb586fc3e1e2be09716b8bbf1211499b1794b0c589a155ae91: HEAD nhánh và head_sha PR #2 trùng; metadata [push #52](https://github.com/phavathag/phanvanthang/actions/runs/47029958705) và [PR #53](https://github.com/phavathag/phanvanthang/actions/runs/47029963904) cùng head_sha này. Test jobs [143992094817](https://github.com/phavathag/phanvanthang/actions/runs/47029958705/job/143992094817) và [143992112509](https://github.com/phavathag/phanvanthang/actions/runs/47029963904/job/143992112509) completed/success; log mỗi job ghi Verified revision đúng SHA (sha256), 7/7 checkout, Python 7 và 9 tests, Node 20/20 + 52/52 + 15/15, TypeScript strict/sync, FSRS, npm ci với lock đã commit, npm ls --all, Vitest 16/16 (2 files), audit 0 vulnerabilities. V8 đo 100% statements/branches/functions/lines ở hai module study-store.ts và review/session.ts, không đại diện toàn ứng dụng. Không tải/đối chiếu ZIP mới ở lần này.
+- Hai browser jobs 143992094974 (push) và 143992112082 (PR) vẫn in_progress tại lần kiểm tra; checkout, browser smoke, V3 trên Chromium/WebKit và Foundation expansion đã báo success ở step metadata, các cổng Hanzi/PWA/reproducibility cuối chưa hoàn tất. Không có kết luận toàn CI cho Dev.19.3.2.
+- Checkpoint này chỉ cập nhật tài liệu nghiệm thu, không sửa Blueprint, catalog, quiz, IDs, schema, runtime, 5 lockfile, test/CI workflow, production hoặc dữ liệu học. PR #2 Draft, không merge/deploy. Không mở rộng Dev.19.4 trước khi cả hai CI của SHA được kiểm tra và CI của HEAD mới (nếu đã có) đều xanh. Nếu trạng thái không đổi, không tạo thêm commit chỉ để lặp lại pending. Nếu CI đỏ, đọc log và sửa nguyên nhân trước.

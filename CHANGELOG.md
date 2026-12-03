@@ -1,5 +1,9 @@
 # Changelog
 
+## Dev.19.3.2 – checkpoint QA (chỉ tài liệu, chưa phát hành)
+- Xác minh HEAD/PR #2 và push #52/PR #53 đúng SHA; test jobs đều success, Vitest 16/16, 100% coverage bốn chỉ số chỉ hai module, audit 0. Dev.19.3.1 cả push/PR đã success.
+- Browser/PWA CI Dev.19.3.2 vẫn in_progress; giữ nguyên cổng nghiệm thu trước Dev.19.4. Cập nhật HANDOFF và tài liệu bằng chứng. Không thay đổi runtime, giáo trình, schema, Blueprint, lockfiles hoặc workflow; không merge/deploy.
+
 ## 0.2.0-dev.19.3.2 (locked Vitest and handoff, chưa phát hành)
 - Dev.19.3.1 test jobs success, 15/15 Vitest, coverage scoped 100/100/100/98.24, npm audit 0; browser jobs pending tại kiểm tra.
 - Kiểm độc lập bốn ZIP, commit exact 111-entry lockfile, bỏ bootstrap, giữ npm ci/graph/audit gates.
