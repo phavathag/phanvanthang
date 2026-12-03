@@ -1,5 +1,5 @@
 # PHAN VĂN THẮNG — CHECKPOINT BÀN GIAO
-Cập nhật: 2026-12-03. Milestone Dev.19.4 — Foundation expansion, CI mới chưa nghiệm thu. Đây là điểm khôi phục, không phải phê duyệt phát hành.
+Cập nhật: 2026-12-03. Milestone Dev.19.4.1 — offline HSK reference audit, CI mới chưa nghiệm thu. Không phải phê duyệt phát hành.
 
 ## 1. Nguồn sự thật
 - Repository: https://github.com/phavathag/phanvanthang
@@ -20,14 +20,22 @@ Cập nhật: 2026-12-03. Milestone Dev.19.4 — Foundation expansion, CI mới 
 - Regenerate embedded catalog by replacing only exact prior JSON anchor; retain core. Add two Node regression cases and extend browser contract from two- and four-lesson synthetic V3 backups with real FSRS history. Hanzi generator and existing all-glyph gates derive from catalog. PWA build ID and update test changed to dev.19.4; no schema, dependency or Blueprint changes.
 - Static JS structural checks passed (append-only, distinct readings/meanings, question references/answer bounds, glyph count). Local git DNS blocked; Node/TypeScript/Playwright and new CI not yet run/verified. No release, no merge/deploy.
 
+## 2c. Dev.19.4.1
+- Dev.19.4 SHA eedf45e16cbc860490cb1b0a9c535512ea95e2a68b9fe053d330e92cb86a0b7e: [push #56](https://github.com/phavathag/phanvanthang/actions/runs/47034001512) và [PR #57](https://github.com/phavathag/phanvanthang/actions/runs/47034008840) completed/success (run metadata đúng head_sha; cả test và browser jobs success). Không tải ZIP hoặc kiểm thiết bị thật.
+- Dev.19.4.1: đối chiếu tệp dự án hsk3_all.json cục bộ (SHA-256 87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1). 10920 rows/IDs duy nhất, counts 300/200/500/1000/1600/1800/5520 đúng metadata; đây là nguồn tham chiếu Flexi Classes do chủ dự án cung cấp, không phải đề cương chính thức hoặc giấy phép tái phân phối. Không commit tệp nguồn.
+- Dùng projection id/hanzi/pinyin chép từ catalog HEAD để chạy audit cục bộ: 36 mục có 32 exact, 2 normalized, 1 pinyin-mismatch (不客气: thanh gốc vs biến điệu), 1 unmatched (十一 là số ghép). 12 mục Foundation 05/06 có 11 exact + 1 normalized (女儿 dấu nháy thẳng/cong), tất cả unique và reference level 1; không tự gắn nhãn HSK. Giữ nguyên mọi lesson/word/question ID, nghĩa, Pinyin, đáp án, số lượng 6/36/36/45 và source indices. Không tự sửa hai mục cũ.
+- Bổ sung audit-hsk-reference.py chỉ đọc JSON, xác minh metadata/ID, phân biệt exact/normalized/ambiguous/pinyin-mismatch/unmatched, giữ thanh điệu, không tự chọn khi trùng, xuất JSON có SHA-256 và mã thoát strict. Không mạng/backend, không ghi vào catalog hay DB. 6/6 tests Python tổng hợp thực sự chạy đạt cục bộ; blob mã/test trong Git tree khớp từng byte với tệp đã chạy. Thêm CI test synthetic, không phụ thuộc tệp HSK cá nhân. CI HEAD mới chưa nghiệm thu.
+- Rà soát AI trong cùng phiên (không gọi là phản biện độc lập/chuyên gia). Hai URL nguồn mới index 8 và 11 không truy xuất được trực tiếp; thay bằng trang có nội dung đã lập chỉ mục xác nhận từ và Pinyin, giữ index; nguồn 9 có kết quả lập chỉ mục, 10/12 đọc được trực tiếp. Không khẳng định URL cũ chết hoặc mọi URL mở được trên thiết bị. Đồng bộ JSON nhúng trong HTML; chỉ metadata nguồn thay đổi, không đổi lesson. Xem docs/HSK_REFERENCE_AUDIT.md.
+- MASTER BLUEPRINT, schema, 5 lockfiles, runtime preview build ID dev.19.4, main/PR #1/production giữ nguyên. PR #2 Draft; không merge/deploy. Dev.20 chỉ chuẩn bị khi CI xanh; vẫn cần phản biện độc lập, nguồn HSK chính thức, giấy phép, thiết bị thật, kế hoạch migration/activation, khả năng tiếp cận và owner approval.
+
 ## 3. Biên giới an toàn
 - React checkpoint chỉ localhost, database pvt-study-preview-v3 riêng; lưu thủ công/opt-in autosave, CAS, fail closed, export JSON. Không mở hoặc nâng DB người học V1/V2/V3 cũ. Không tự restore/migrate/reset hoặc forced reload.
 - PWA scope localhost /dist-pwa/, assets local, precache integrity, update waiting. Hanzi yêu cầu secure context, dữ liệu/giấy phép gốc, không chấm điểm HSK hoặc ghi tiến độ luyện nét. Build sealed artifact không phải chữ ký hay approval. 
 - Nội dung append-only; giữ IDs/source index/câu hỏi/đáp án cũ; backup ID mới không đọc được trên catalog cũ. Đối chiếu nguồn thật, ghi status source-checked đúng phạm vi; không tuyên bố duyệt chuyên gia. 
 
 ## 4. Việc tiếp theo theo thứ tự
-1. Lấy HEAD Dev.19.4 và đối chiếu PR #2, push/PR CI đúng SHA; đọc log nếu đỏ. Kiểm Node, TypeScript/sync, browser hai engine, 45 glyphs, PWA offline/update/reproducibility, FSRS history và backup. Không dùng CI SHA cũ làm bằng chứng.
-2. Sau khi xanh, phản biện nội dung 12 mục mới độc lập; đối chiếu nguồn từng mục, ghi rõ trạng thái, sửa nếu cần. Chưa gắn HSK chính thức.
+1. Lấy HEAD Dev.19.4.1, xác minh PR #2 và push/PR CI đúng SHA; đọc log nếu đỏ. Kiểm test audit Python mới, mọi regression, browser/Hanzi/PWA. Không dùng CI SHA cũ làm bằng chứng.
+2. Đối chiếu lại docs/HSK_REFERENCE_AUDIT.md; kiểm tra độc lập 12 mục nếu có phiên riêng, chưa gắn HSK chính thức. Không công bố hsk3_all.json khi chưa rõ giấy phép. Giữ nguyên 不客气 và 十一 trừ khi có thay đổi nội dung được phê duyệt.
 3. Dev.20 Release Candidate: PR #1 QA riêng, device thật (Safari/iPhone/Android/desktop), kế hoạch backup/migration/activation ngoài localhost, kiểm tra hiệu năng và khả năng tiếp cận; không phát hành nếu chưa có lệnh rõ ràng của chủ dự án. Actions warning Node20 deprecation cần đánh giá riêng, không đổi chung với nội dung.
 4. Mỗi milestone: cập nhật tài liệu này và PROJECT_STATE/ROADMAP/CHANGELOG; ghi commit, các CI link/trạng thái đã xác minh, blocker và việc tiếp theo. Không tuyên bố chạy test khi chưa chạy.
 

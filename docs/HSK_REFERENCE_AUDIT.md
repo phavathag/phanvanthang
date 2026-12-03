@@ -1,0 +1,40 @@
+# Dev.19.4.1 — Đối chiếu nguồn từ vựng HSK 3.0 (2026-12-03)
+
+## Phạm vi và nguồn
+- Catalog trước sửa metadata: commit `eedf45e16cbc860490cb1b0a9c535512ea95e2a68b9fe053d330e92cb86a0b7e`, blob SHA-256 Git `f3bc0d7f6a5208f1de9e7bb7c0964c16a4955d2b33e337543ed0cc645ef814b7`.
+- Tệp riêng của project HSK: hsk3_all.json (1510941 bytes), SHA-256 `87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1`; metadata ghi Flexi Classes. Kiểm dữ liệu thật: 10920 rows/unique IDs; 1:300, 2:200, 3:500, 4:1000, 5:1600, 6:1800, 7-9:5520. Không khẳng định nguồn là đề cương chính thức hoặc đã cấp phép công bố. Không đưa tệp/định nghĩa hàng loạt lên GitHub.
+- Chạy script bằng bản projection id/hanzi/pinyin của 36 mục chép từ catalog ở SHA trên, không phải byte toàn bộ catalog; hash catalog của lần chạy projection không được dùng làm hash catalog chính thức. Kết quả chỉ đối chiếu mục từ/Pinyin, không chứng minh nghĩa, grammar hay phân cấp chính thức.
+- 32 exact, 2 normalized, 1 pinyin-mismatch, 1 unmatched. 不客气: bù kèqi trong catalog (thanh gốc), bú kèqi trong nguồn (biến điệu); giữ nguyên. 十一 không có mục độc lập, là số ghép hữu ích; giữ nguyên. 女儿: dấu nháy thẳng vs cong, không thay đổi âm tiết. Chênh lệch không phải kết luận lỗi.
+- 12 mục Foundation 05/06: 11 exact, 1 normalized, tất cả unique và reference level 1.
+
+| Word ID | Reference ID | Match |
+|---|---:|---|
+| f05-baba | 3 | exact |
+| f05-mama | 114 | exact |
+| f05-gege | 59 | exact |
+| f05-jiejie | 92 | exact |
+| f05-didi | 32 | exact |
+| f05-meimei | 123 | exact |
+| f06-jia | 86 | exact |
+| f06-jiaren | 87 | exact |
+| f06-erzi | 48 | exact |
+| f06-nver | 153 | normalized |
+| f06-pengyou | 156 | exact |
+| f06-tongxue | 211 | exact |
+
+## Rà soát ngữ nghĩa và nguồn công khai
+- 6 cách gọi bố/mẹ/anh/chị/em: phân biệt vai vế/giới đúng phạm vi bài; thanh nhẹ ở âm tiết thứ hai. Tra [ThoughtCo – Immediate Family Members](https://www.thoughtco.com/family-members-2279695), [pinyin.life – Family Members](https://pinyin.life/en/vocabulary/family-members-in-chinese) và [Jane's Mandarin Tutor – Family and Friends](https://janesmandarintutor.co.uk/resources/gcse-mandarin/family-and-friends/), qua nội dung được lập chỉ mục.
+- 家/家人: nghĩa nhà/gia đình so với thành viên; [ChineseDict 家](https://chinesedict.com/word/%E5%AE%B6/) và [MOE Concised Dictionary 家人](https://dict.concised.moe.edu.tw/dictView.jsp?ID=21850) (nội dung lập chỉ mục). 儿子/女儿 chỉ quan hệ với cha mẹ; [Yabla 女儿](https://chinese.yabla.com/chinese-english-pinyin-dictionary.php?define=%E5%A5%B3%E5%84%BF) mở trực tiếp, có hai âm tiết; nguồn dự án dùng nǚ’ér.
+- 朋友: [ChineseDict 朋友](https://chinesedict.com/word/%E6%9C%8B%E5%8F%8B/) (lập chỉ mục) xác nhận thanh nhẹ và nghĩa bạn; 同学: [Yabla 同学](https://chinese.yabla.com/chinese-english-pinyin-dictionary.php?define=%E5%90%8C%E5%AD%A6) mở trực tiếp, có nghĩa người cùng trường/lớp. Không đồng nhất bạn học với bạn thân.
+- 12 câu hỏi được đọc lại trong phạm vi nghĩa/Pinyin đã dạy; phương án đúng phù hợp, không nhận ra mâu thuẫn cần đổi đáp án. Không phải đánh giá độc lập hoặc chuyên gia. Ví dụ/giải thích gốc vẫn AI biên soạn; chưa thẩm định chính thức.
+- Thay hai metadata nguồn ở index 8 (Wanyu) và 11 (Yabla truy vấn friend), do không truy xuất được trực tiếp bằng công cụ, bằng nguồn lập chỉ mục có nội dung phù hợp. Không kết luận URL cũ hỏng, không bảo đảm truy cập trực tiếp các URL mới. Không đổi source indices, tám nguồn đầu, nội dung sáu bài hay fixture. Không đưa trích dẫn dài hoặc sao chép bài tập.
+
+## Chạy lại offline
+Từ root repo, đặt tệp tham chiếu ở ngoài repo:
+```sh
+python3 scripts/audit-hsk-reference.py --reference /path/to/hsk3_all.json
+python3 scripts/audit-hsk-reference.py --reference /path/to/hsk3_all.json --lesson foundation-05 --lesson foundation-06 --require-unique
+python3 tests/hsk-reference-test.py
+```
+- Mặc định script đọc catalog hiện tại; chỉ in JSON gồm hash, số đếm, ID/mức cấp tham chiếu và trạng thái, không ghi catalog hay DB, không in toàn bộ nghĩa. Không tự chọn nếu nhiều ứng viên. Exit 0 thành công, 1 khi strict có mục không unique, 2 input không hợp lệ/không đọc được. Chuẩn hóa NFC/whitespace/dấu nháy typographic, giữ thanh, chữ và dấu phân âm tiết. Không dùng match để tự gắn nhãn HSK.
+- Tests cục bộ: 6/6 synthetic passed; file script SHA-256 f8cc3f1216ad3f88e8db8a51332132b50cb83122dd1c6292bba6a83ca7599f55; test SHA-256 dc2ea00dc9090f7e0a818bfa101a0cb4a0c6c83abe655ddc24253d4f1d00e33f. Đã so blob Git với tệp chạy. CI thêm test synthetic, không có dữ liệu nguồn riêng; kết quả CI mới chưa xác nhận.
