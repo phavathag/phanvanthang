@@ -41,5 +41,26 @@ Gate không có trường kind. Không chỉnh release_state khỏi draft-not-ap
 
 ## 4. Bằng chứng hiện tại và bước tiếp
 Syllabus evidence source `ba6d402c3670cc48dc72c85a6d66713d44eeb6d802b80f0eb51f924a64f1862a`: [push #136](https://github.com/phavathag/phanvanthang/actions/runs/47122442664) / [PR #137](https://github.com/phavathag/phanvanthang/actions/runs/47122461045) completed/success, 4/4 jobs (test 144309734235/144309799365, browser 144309734953/144309800019).
-Đã chạy kiểm cấu trúc JS riêng trên text connector: 26 IDs/records đủ, 12 MCQ key trỏ target, 12 Hanzi mới không trùng 36 từ catalog, 0 collision ID, 4 gates pending. 10 test methods Python mới (kể cả stale record sau repin global, collision khi repin, unknown/missing ID, wrong key, no-write và fail closed); 2 steps CI mới, chưa chạy ở milestone này. Container ClientError, chưa chạy Python local. Exact draft Markdown/catalog giữ nguyên.
-Sau CI mới xanh, chạy default CLI và xác nhận BLOCKED phù hợp pending; cần phiên review độc lập và rights/audio/device evidence thật trước milestone nhập riêng (owner cho phép, schema/backup/FSRS/browser regression). Không merge/deploy, không repin candidate runtime chỉ vì tooling.
+Đã chạy kiểm cấu trúc JS riêng trên text connector: 26 IDs/records đủ, 12 MCQ key trỏ target, 12 Hanzi mới không trùng 36 từ catalog, 0 collision ID, 4 gates pending. 10 test methods Python (kể cả stale record sau repin global, collision khi repin, unknown/missing ID, wrong key, no-write và fail closed). Review gate source `5afa439371ac2e4a96cfaef7b3a017205c06944145473ceaadb392e0cc51ca1f`: [push #138](https://github.com/phavathag/phanvanthang/actions/runs/47129325487) / [PR #139](https://github.com/phavathag/phanvanthang/actions/runs/47129341604) completed/success, 4/4 jobs (test 144334379057/144334432468, browser 144334378700/144334433005). Hai test jobs xác nhận 10/10 Python review tests PASS; bước --check-isolation PASS nhưng report review_status BLOCKED, import_status NOT IMPORTED / NOT APPROVED. Không coi test/CI xanh là approval. Container ClientError, chưa chạy Python local. Exact draft Markdown/catalog giữ nguyên.
+Test CLI default exit 1 với BLOCKED và --check-isolation exit 0 đã PASS trong hai test jobs; chạy cục bộ riêng khi môi trường khả dụng; cần phiên review độc lập và rights/audio/device evidence thật trước milestone nhập riêng (owner cho phép, schema/backup/FSRS/browser regression). Không merge/deploy, không repin candidate runtime chỉ vì tooling.
+
+## 5. Diễn tập append-only Learning Engine (test-only, chưa nhập)
+
+Test `tests/hsk1-append-rehearsal.test.mjs` dựng 2 bài tổng hợp trong bộ nhớ từ catalog Foundation 6 bài/36 từ/36 câu. Mỗi bài giả lập có 6 từ/6 câu, ID `test-append-*`, placeholder text và URL example.invalid; không phải nội dung học, không phải draft 01, không phân phối asset/đưa vào runtime. Bản test không ghi catalog, backup hoặc DB. Exact `content/foundation.json`, draft Markdown và ledger giữ nguyên.
+
+| Test | Kỳ vọng cần CI xác nhận |
+|---|---|
+| Append/schema | Bảo toàn prefix 6 bài/source indices, reject draft status/duplicate IDs/source index/reference/key sai |
+| Strict backup | V1/V2/V3 synthetic device-QA fixtures và snapshot hoàn thành 6 bài restore như cũ; không rơi mistakes/log/cards/settings |
+| Planner/unlock | 36 due trong 10 phút → 20 ôn/16 còn, 0 mới; sau khi không due → 6 từ bài 7; bài 8 khóa cho tới seen đủ + pass |
+| Enrollment/rollback | Giữ card/log cũ, chặn bài khóa; khi có ID mới, catalog cũ reject; giữ backup gốc, preflight activationApproved=false |
+| Review transaction | Artificial scheduler fixture của từ mới thêm event/card hợp lệ, không sửa lịch sử/card cũ; không kiểm thuật toán FSRS |
+| Checkpoint/CAS | guardPreviewBackend/createReviewStore với memory backend; load không ghi, update explicit, stale CAS/old catalog load/restore reject, không fallback hoặc mất snapshot |
+
+Chạy từ root exact tooling checkout (Node 22, như CI), không cần npm/network/private files:
+
+```powershell
+node --experimental-strip-types --test tests/hsk1-append-rehearsal.test.mjs
+```
+
+Status: 6 tests đã viết, CI mới chưa có kết quả; local container thử lại ClientError. Không claim pass trước log. Đây là rehearsal cho biên mở rộng catalog và lưu trữ, không phê duyệt lô HSK1, không chứng minh actual HSK1 content/schema mapping, không thay thế phản biện độc lập/rights/audio/device QA. Trước import thật: cần evidence ledger phù hợp đúng bytes và owner approval, append-only candidate riêng với ID ổn định, regression trên candidate đó, external verify/physical QA, kế hoạch rollback không phá dữ liệu (giữ bản backup gốc; không downgrade khi có ID mới). Không merge/deploy/migrate ở milestone này.
