@@ -54,3 +54,5 @@ select{font:inherit;min-height:44px;max-width:100%}
 .feedback-link{display:inline-flex;align-items:center;min-height:44px;max-width:100%;font-weight:600}
 
 .local-speech select{display:block;width:100%;margin:4px 0 12px}
+.assessment-progress{margin:16px 0}
+.assessment-progress p{margin:0 0 8px}

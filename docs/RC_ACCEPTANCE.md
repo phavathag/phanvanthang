@@ -10,16 +10,16 @@
 
 ## Gate trước release — trạng thái hiện tại (2026-12-03)
 
-Candidate chính Dev.20.16 8e420dd5c79bf342404fd18b7afc1da378479433feb3427d5eda7563bc1e0826 (#106/#107) đã xanh; revision 13f703064d42dc7e3aac39073ebba160927738347b9a59b026c19e3014b7792c. Dev.20.15 #102–#105 là baseline riêng. External verify-pair và audio thật chưa chạy; không repin vì docs-only. Chưa phải release được phê duyệt.
+Dev.20.17 thay UI kiểm tra, CI runtime mới chưa nghiệm thu. Candidate baseline Dev.20.16 8e420dd5c79bf342404fd18b7afc1da378479433feb3427d5eda7563bc1e0826 (#106/#107) đã xanh; revision 13f703064d42dc7e3aac39073ebba160927738347b9a59b026c19e3014b7792c. Checkpoint #108/#109 xanh, không gán cho Dev.20.17. External verify-pair và audio thật chưa chạy; ghim candidate mới chỉ sau CI. Chưa phải release được phê duyệt.
 
 | Gate | Evidence hiện có | Trạng thái |
 |---|---|---|
 | PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 API 0 checks/0 statuses, combined pending, không thấy runs đúng SHA | Source QA đạt; native/approval pending |
-| Exact candidate CI | Dev.20.16 #106/#107 completed/success, 4/4 jobs đúng SHA | CI runtime PASS; docs HEAD kiểm riêng |
-| Reproducible artifacts | Dev.20.16 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI PASS; Dev.20.16 verify-pair ngoài runner pending |
-| Accessibility | Dev.20.16 Chromium/WebKit 320px, keyboard/focus/language, mistake recall và mock review TTS | Automated PASS; native zoom/reader/audio/device pending |
-| Performance | 71 files/1009119 bytes (+127 so Dev.20.15); chưa đo thiết bị thật | Timing pending |
-| Physical device | Dev.20.16 đã ghim; cần verify-pair; D04 review speech/mistake recall, TTS thật D04/D08; D01-D10 chưa chạy | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
+| Exact candidate CI | Dev.20.16 #106/#107 completed/success, checkpoint #108/#109 PASS | Baseline PASS; Dev.20.17 pending |
+| Reproducible artifacts | Dev.20.16 8/8 readbacks, cùng revision mỗi cặp; Dev.20.17 chưa nghiệm thu | Baseline CI PASS; external verify-pair pending |
+| Accessibility | Dev.20.16 Chromium/WebKit 320px, keyboard/focus/language và mock TTS; Dev.20.17 thêm assessment UI | Baseline automated PASS; new regression/native zoom/reader/audio/device pending |
+| Performance | Dev.20.16 baseline 71 files/1009119 bytes; Dev.20.17 chưa build/đo | New inventory/timing pending |
+| Physical device | Dev.20.16 baseline; Dev.20.17 cần CI/repin/verify-pair; D04 assessment UI, review speech/mistake recall; TTS thật D04/D08 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
 | Content | Foundation 6/36/36/45, audit tham chiếu đã ghi riêng; cần phản biện ở chat riêng, kiểm nguồn/rights | Pending, không chứng nhận HSK |
 | Migration/activation | 18 source tests (15 preflight/checkpoint + 3 feedback) + 12 lượt rehearsal và strict checkpoint Dev.20.12; preflight/cutover proposal | Synthetic QA đạt baseline; actual activation/old-app rollback pending |
 | Owner approval | Chưa có phê duyệt merge/deploy/staging hoặc migration | Pending |
@@ -205,3 +205,6 @@ SmartReview tái sử dụng LocalSpeech cho duy nhất từ hiện tại đã r
 - Candidate PWA 13f703064d42dc7e3aac39073ebba160927738347b9a59b026c19e3014b7792c, 71 files/1009119 bytes (+127 so Dev.20.15); push artifact 15708260553 and PR artifact 15707978524, 332400 bytes each, expiry 2026-12-17 10:17:57 / 10:17:56 UTC. ZIP SHA-256 API push 4ffaae6a6e988a42e7a5ad817c49a67f630459d44083a84d6c5358bea057ce89, PR fe0d82b1a9c67d54ffeb1b0dec42063a8743e15ee29a945d8990e40f44d338c0. Exact source/revision/digest and launcher at DEVICE_QA section 1. Container ClientError; external verify-pair NOT RUN, device D01–D10/audio NOT RUN. Dev.20.15 baseline only; do not repin for docs-only.
 - Readback pairs exact source: V3 revision 5799c0239ad4b9efb9466aa1980de9204a0f951bd971fde272144be51763a09a (15707542195/15707697005, 6 files/256977 bytes); architecture 509bd9a80a6186276bb1566817a18826bb3a690e6d633a7b4c8c1109ac61ae16 (15706624235/15708330207, 64 files/835315 bytes); coverage bb2fac0580f57cba2b2a55f8095e8340bff11d2e230b7c5fb375fa3a4762a6cf (15706713533/15706917929, 3 files/60763 bytes); PWA 13f703064d42dc7e3aac39073ebba160927738347b9a59b026c19e3014b7792c. Metadata and runner readback are not external verification.
 - MOCK_EXAM_INTAKE.md documents preliminary HSK 2 reference intake and risks by ID/source line, no private source publication or runtime import; no official format/rights/semantic approval. Separate mock bank from catalog/FSRS, no automatic score for open skills. No runtime/schema/catalog/dependency/Blueprint/main/production changes; no merge/deploy/migrate.
+
+## Dev.20.17 — điều hướng câu chưa trả lời và phản hồi kiểm tra (2026-12-03; chưa phát hành)
+AssessmentQuestions dùng chung cho Quiz và StudyLesson: số đã trả lời/tổng, aria-live polite, nút Tới câu chưa trả lời focus radio đầu câu chưa trả lời sớm nhất; không tự chọn. Câu sai hiện đáp án đúng từ catalog cùng giải thích cũ chỉ sau chấm; radio khóa, reset UI không thêm attempt. Giữ logic submit/grade/FSRS, ID/catalog/schema/checkpoint/legacy DB. App/PWA dev.20.17/update-qa; regression accessibility-browser.py/learning-browser.py hai engine đã bổ sung (keyboard, count, disable/enable, no answer before submit, feedback/reset, backup parity và privacy link). Chưa chạy build/typecheck/Playwright bản mới do container ClientError. Dev.20.16 #106/#107 và checkpoint ebd9b258d0e0a8464aa916d0d3e0a8a3e8626bf366b25d40f537dc7409d2109f #108/#109 xanh, chỉ baseline. Không ghim candidate Dev.20.17 trước CI. External ZIP verification/physical/audio thật NOT RUN; review giáo trình/đề thi riêng. Không đổi Blueprint/main/production/dependencies, không merge/deploy/migrate.

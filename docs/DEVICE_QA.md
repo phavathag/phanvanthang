@@ -1,8 +1,8 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.16 #106/#107 đã xanh, ghim candidate chính mục 1. Dev.20.15 trở về trước chỉ baseline, không chứa review speech mới. Verify-pair ngoài runner trước nghiệm thu. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.17 thay UI kiểm tra, CI chưa nghiệm thu. Dev.20.16 #106/#107 đã xanh, mục 1 chỉ baseline không chứa assessment UI mới. Giữ lệnh đúng baseline; ghim candidate mới sau CI xanh. Verify-pair ngoài runner trước nghiệm thu. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
 
-## 1. Candidate chính Dev.20.16 — CI PASS, external verify-pair pending
+## 1. Candidate baseline Dev.20.16 — CI PASS, external verify-pair pending
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -284,3 +284,6 @@ D04 bổ sung (Dev.20.15/20.16 sau CI/verify-pair): tạo lần kiểm tra sai b
 Dev.20.15 #102/#103: learning-browser.py PASS cả Chromium/WebKit, gồm explicit reveal, keyboard/focus, reset, export parity và sửa đúng lại. External verify-pair, physical D01–D10 và audio thật NOT RUN. Không suy diễn từ browser CI/mock sang nghiệm thu thiết bị hoặc âm thanh thực tế.
 
 D04 bổ sung (chỉ với Dev.20.16 sau CI/verify-pair): mở Ôn FSRS, cả Ôn đến hạn và Luyện tự do. Trước reveal không có nút nghe; sau reveal thử Nghe mẫu/Nghe chậm/Dừng nghe, đúng chữ Hán đang ôn. Khi chuyển thẻ, rating, bắt đầu chế độ khác hoặc rời tab, kiểm yêu cầu phát dừng, không đọc tiếp thẻ cũ. So JSON tổng hợp trước/sau nghe (trước rating) và free review; rating thật chỉ ghi đúng một lượt. Không có voice local: ghi BLOCKED audio, kiểm cảnh báo và học tiếp. D08 sau dừng origin kiểm nút nghe sau reveal và thử audio nếu thiết bị có voice. Kiểm zoom/reader/320px, không tự phát/remote. D04/D08 phần review speech NOT RUN. Dev.20.15 không chứa thay đổi này.
+
+## Dev.20.17 — điều hướng câu chưa trả lời và phản hồi kiểm tra (2026-12-03; chưa phát hành)
+D04 bổ sung (chỉ với Dev.20.17 sau CI/verify-pair): mở bài thử độc lập và Kiểm tra cuối bài trong phiên học. Đếm 0/tổng, trả lời câu đầu và câu thứ ba, kiểm số đếm 2/tổng; dùng Tab/Enter hoặc chạm Tới câu chưa trả lời, focus radio đầu câu thứ hai, không tự chọn hay mất câu cũ. Nút nộp chưa đủ phải disable; đủ câu, nút jump disable, nộp rõ ràng. Câu sai hiện đáp án đúng và giải thích chỉ sau chấm; radio khóa. Làm lại reset lựa chọn/số đếm, không ghi thêm attempt. So JSON tổng hợp trước nộp và sau reset, chỉ nộp thật trong StudyLesson ghi kết quả. Bài thử độc lập không ghi dữ liệu. Kiểm focus/scroll, 320px/native zoom/reader. Phần này NOT RUN; Dev.20.16 không chứa sửa mới.

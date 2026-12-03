@@ -1,4 +1,5 @@
 """Focused keyboard, language and mobile reflow checks, not WCAG certification."""
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -7,6 +8,7 @@ from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+CAT = json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))
 TITLE_SUFFIX = ' · PHAN VĂN THẮNG (Preview)'
 ROUTES = ('Hôm nay', 'Lộ trình', 'Ôn tập', 'Kiểm tra', 'Cá nhân')
 
@@ -43,7 +45,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.16' in body
+    assert 'Phiên bản preview: dev.20.17' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -191,8 +193,48 @@ def run(browser, engine, base):
         for question in page.locator('fieldset').all():
             expect(question.locator('legend')).not_to_be_empty()
         issue = feedback(page, 'question', 'foundation-06', 'f06-q1')
+        # Shared assessment UI: count selections, jump without answering, then grade.
+        lesson = next(l for l in CAT['lessons'] if l['id'] == 'foundation-06')
+        questions = lesson['questions']
+        fields = page.locator('fieldset')
+        progress = page.get_by_test_id('assessment-progress')
+        jump = page.get_by_role('button', name='Tới câu chưa trả lời', exact=True)
+        submit = page.get_by_role('button', name='Chấm bài', exact=True)
+        expect(progress).to_have_text(f'Đã trả lời 0/{len(questions)} câu.')
+        expect(submit).to_be_disabled()
         page.get_by_role('radio').first.check()
         expect(page.locator('details.content-feedback a')).to_have_attribute('href', issue)
+        expect(progress).to_have_text(f'Đã trả lời 1/{len(questions)} câu.')
+        jump.focus()
+        page.keyboard.press('Enter')
+        expect(fields.nth(1).get_by_role('radio').first).to_be_focused()
+        expect(page.locator('input[type=radio]:checked')).to_have_count(1)
+        expect(progress).to_have_text(f'Đã trả lời 1/{len(questions)} câu.')
+        expect(submit).to_be_disabled()
+        for i,q in enumerate(questions):
+            choice = (q['answer']+1)%len(q['options']) if i==0 else q['answer']
+            fields.nth(i).get_by_role('radio').nth(choice).check()
+        expect(progress).to_have_text(f'Đã trả lời {len(questions)}/{len(questions)} câu.')
+        expect(jump).to_be_disabled()
+        expect(submit).to_be_enabled()
+        expect(page.get_by_text('Đáp án đúng:', exact=True)).to_have_count(0)
+        submit.click()
+        expect(page.get_by_role('heading',name=f'Kết quả: {len(questions)-1}/{len(questions)}',exact=True)).to_be_visible()
+        expect(fields.first.get_by_text('Đáp án đúng: '+questions[0]['options'][questions[0]['answer']],exact=True)).to_be_visible()
+        expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(1)
+        expect(fields.first.get_by_role('radio').first).to_be_disabled()
+        expect(progress).to_have_count(0)
+        expect(jump).to_have_count(0)
+        expect(page.locator('details.content-feedback a')).to_have_attribute('href', issue)
+        page.get_by_role('button',name='Làm lại',exact=True).click()
+        expect(progress).to_have_text(f'Đã trả lời 0/{len(questions)} câu.')
+        expect(page.locator('input[type=radio]:checked')).to_have_count(0)
+        expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
+        expect(submit).to_be_disabled()
+        jump.click()
+        expect(fields.first.get_by_role('radio').first).to_be_focused()
+        screen(page, 'Gia đình và bạn học – bài thử')
+        print('PASS',engine,'read-only assessment count, keyboard jump without selection, result answer and reset',flush=True)
         page.goto(base+'#/study')
         screen(page, 'Phiên học thử')
         start = page.get_by_role('button', name='Bắt đầu phiên trống')

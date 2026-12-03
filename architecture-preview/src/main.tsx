@@ -12,6 +12,7 @@ import {checkpointAvailable,loadCheckpoint,saveCheckpoint} from './checkpoint';
 import {PwaStatus} from './pwa-status';
 import {ContentFeedback} from './content-feedback-view';
 import {LocalSpeech} from './local-speech';
+import {AssessmentQuestions} from './assessment-questions';
 import {PREVIEW_BUILD_ID} from './content-feedback';
 import './style.css';
 
@@ -128,14 +129,7 @@ function Quiz({lesson}: {lesson: Lesson}) {
   return <>
     <Link to="/assessment">← Kiểm tra</Link><h1>{lesson.title} – bài thử</h1>
     <p>Không lưu tiến độ. Bạn có thể làm lại bất cứ lúc nào.</p>
-    {lesson.questions.map((q, i) => <fieldset className="panel" key={q.id} disabled={result !== null}>
-      <legend>{i+1}. {q.prompt}</legend>
-      {q.options.map((option, index) => <label className="option" key={index}>
-        <input type="radio" name={q.id} value={index} checked={answers[q.id]===index} onChange={()=>setAnswers(old=>({...old,[q.id]:index}))}/>
-        <span>{option}</span>
-      </label>)}
-      {result && <p>{result.mistakes.includes(q.id)?'Chưa đúng. ':'Đúng. '}{q.explanation}</p>}
-    </fieldset>)}
+    <AssessmentQuestions lesson={lesson} answers={answers} result={result} onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))}/>
     {result ? <section className="panel" role="status"><h2>Kết quả: {result.score}/{result.total}</h2>
       <p>{result.passed?'Đạt ngưỡng bài thử.':'Cần luyện thêm.'} Không ghi vào dữ liệu học.</p>
       <button onClick={()=>{setAnswers({});setResult(null)}}>Làm lại</button>

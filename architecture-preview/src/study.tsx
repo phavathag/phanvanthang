@@ -7,6 +7,7 @@ import {createSession,type ReviewView} from './runtime';
 import {learningProjection,type StudyStore} from './study-store';
 import {ContentFeedback} from './content-feedback-view';
 import {LocalSpeech} from './local-speech';
+import {AssessmentQuestions} from './assessment-questions';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -83,11 +84,7 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
     </article>)}
     <h3>Kiểm tra cuối bài</h3>
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
-    {lesson.questions.map((q,i)=><fieldset className="panel" key={q.id} disabled={result!==null}>
-      <legend>{i+1}. {q.prompt}</legend>
-      {q.options.map((option,n)=><label className="option" key={n}><input type="radio" name={'study-'+q.id} checked={answers[q.id]===n} onChange={()=>setAnswers(old=>({...old,[q.id]:n}))}/><span>{option}</span></label>)}
-      {result&&<p>{result.mistakes.includes(q.id)?'Chưa đúng. ':'Đúng. '}{q.explanation}</p>}
-    </fieldset>)}
+    <AssessmentQuestions lesson={lesson} answers={answers} result={result} namePrefix="study-" onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))}/>
     {result?<><p role="status">Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={()=>{setResult(null);setAnswers({})}}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
     {error&&<p role="alert">{error}</p>}
     <ContentFeedback lesson={lesson} kind="word"/>

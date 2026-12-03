@@ -60,7 +60,33 @@ try:
                 download=pending.value
                 assert download.suggested_filename=='pvt-study-v3.json'
                 return json.loads(Path(download.path()).read_text(encoding='utf-8'))
+            # Navigation and selection are UI-only until explicit submission.
+            progress=page.get_by_test_id('assessment-progress')
+            jump=page.get_by_role('button',name='Tới câu chưa trả lời',exact=True)
+            submit=page.get_by_role('button',name='Ghi kết quả bài thử',exact=True)
+            fields=page.locator('fieldset')
+            total=len(FIRST['questions'])
+            before_answers=export_state()
+            expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
+            expect(submit).to_be_disabled()
+            for i in (0,2):
+                q=FIRST['questions'][i]
+                fields.nth(i).get_by_role('radio').nth((q['answer']+1)%len(q['options'])).check()
+            expect(progress).to_have_text(f'Đã trả lời 2/{total} câu.')
+            jump.focus()
+            page.keyboard.press('Enter')
+            expect(fields.nth(1).get_by_role('radio').first).to_be_focused()
+            expect(page.locator('input[type=radio]:checked')).to_have_count(2)
+            expect(submit).to_be_disabled()
+            expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
+            assert export_state()==before_answers, 'Assessment navigation or choices changed backup before submission'
             answer(False)
+            expect(progress).to_have_count(0)
+            expect(jump).to_have_count(0)
+            expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(total)
+            for i,q in enumerate(FIRST['questions']):
+                expect(fields.nth(i).get_by_text('Đáp án đúng: '+q['options'][q['answer']],exact=True)).to_be_visible()
+            expect(fields.first.get_by_role('radio').first).to_be_disabled()
             expect(page.get_by_text('Kết quả phiên: 0/6 · Chưa hoàn thành bài',exact=True)).to_be_visible()
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('6 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
@@ -103,7 +129,15 @@ try:
             page.get_by_role('button',name='Luyện lại bài').first.click()
             answer(True)
             expect(page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)).to_be_visible()
+            expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
             expect(page.get_by_role('button',name=SECOND['title'],exact=True)).to_be_enabled()
+            after_grade=export_state()
+            page.get_by_role('button',name='Làm lại bài trong phiên',exact=True).click()
+            expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
+            expect(page.locator('input[type=radio]:checked')).to_have_count(0)
+            expect(submit).to_be_disabled()
+            assert export_state()==after_grade, 'Resetting answers changed recorded attempt'
+            print('PASS',engine,'study assessment progress, jump without answer, explicit correct answer, backup parity before submit and after reset',flush=True)
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('0 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             expect(notebook.locator('article[data-question-id]')).to_have_count(0)
