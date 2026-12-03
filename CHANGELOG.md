@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.15.2 (dependency lock, chưa phát hành)
+- Xác nhận Dev.15.1 push/PR CI xanh, React/Vite build và QA hai engine đạt; npm audit 0 vulnerabilities tại thời điểm CI.
+- Commit lockfile thực 74 mục dependency từ hai CI, xác minh SHA-256; bỏ bootstrap tự sinh, thêm verifier lockfile và build React tái lập. Giữ app version Dev.15.1. CI mới chưa nghiệm thu.
+- Chuẩn bị hợp đồng data layer Dexie/Zod cách ly; chưa triển khai storage mới. Không merge/deploy.
+
 ## 0.2.0-dev.15.1 (architecture build repair, chưa phát hành)
 - Dev.15 cài npm thành công trên CI Push, V3 regression và artifact đạt; React typecheck dừng ở TS6133.
 - Bỏ tham số dư trong planner, đồng bộ generated HTML, giữ strict/no-unused. Không thay đổi hành vi học hay dữ liệu.

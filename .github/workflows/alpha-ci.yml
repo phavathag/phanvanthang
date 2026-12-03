@@ -115,45 +115,25 @@ jobs:
           path: preview-v3/
           retention-days: 14
           if-no-files-found: error
-      - name: Resolve isolated architecture lockfile
-        working-directory: architecture-preview
-        run: |
-          set -euo pipefail
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
-          fi
-          sha256sum package-lock.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pvt-architecture-lockfile
-          path: architecture-preview/package-lock.json
-          retention-days: 14
-          if-no-files-found: error
-      - name: Record public lockfile for initial bootstrap
-        working-directory: architecture-preview
-        run: |
-          node --input-type=module <<'JS'
-          import {readFileSync} from 'node:fs';
-          import {createHash} from 'node:crypto';
-          const bytes = readFileSync('package-lock.json');
-          const lock = JSON.parse(bytes.toString('utf8'));
-          for (const p of Object.values(lock.packages)) {
-            if (!p.resolved) continue;
-            const url = new URL(p.resolved);
-            if (url.protocol !== 'https:' || url.hostname !== 'registry.npmjs.org' || url.username || url.password || url.search || url.hash) {
-              throw Error('Unexpected dependency source');
-            }
-          }
-          const encoded = bytes.toString('base64');
-          console.log('PVT_LOCKFILE_SHA256 ' + createHash('sha256').update(bytes).digest('hex'));
-          for (let i=0; i<encoded.length; i+=2000) console.log('PVT_LOCKFILE_CHUNK ' + encoded.slice(i,i+2000));
-          JS
+      - name: Verify committed architecture lockfile
+        run: node scripts/verify-architecture-lock.mjs
       - name: Install isolated architecture dependencies
         working-directory: architecture-preview
         run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
       - name: Build isolated React architecture
         working-directory: architecture-preview
         run: npm run build
+      - name: Verify reproducible architecture build
+        working-directory: architecture-preview
+        run: |
+          set -euo pipefail
+          second="$(mktemp -d)"
+          trap 'rm -rf "$second"' EXIT
+          cp -a dist "$second/dist"
+          npm run build
+          diff -r "$second/dist" dist
+          git diff --exit-code -- package-lock.json
+          echo "PASS architecture build byte-identical; lockfile unchanged"
       - run: python tests/architecture-browser.py
       - name: Audit architecture dependencies
         working-directory: architecture-preview

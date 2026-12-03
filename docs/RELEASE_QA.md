@@ -19,6 +19,11 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - SHA 159e95d4178b9298b0f3cc14af53abb7c7021017b654b8fc1124d0b46e14ca9f: [push](https://github.com/phavathag/phanvanthang/actions/runs/47005334712) and [PR](https://github.com/phavathag/phanvanthang/actions/runs/47005342073) passed all jobs including reproducibility before upload. Artifacts 15671461861 and 15671064322; metadata inspected, independent ZIP download pending.
 - Dev.15 architecture preview is isolated and deliberately does not replace V3. It is not a release candidate. It must eventually pass all V3 safety gates before release; no storage, FSRS or offline claims for this shell.
 
+## Verified baseline (Dev.15.1)
+- Both [push](https://github.com/phavathag/phanvanthang/actions/runs/47007407496) and [PR](https://github.com/phavathag/phanvanthang/actions/runs/47007412234) passed all jobs, React build and both browser engines. npm audit reported 0 vulnerabilities at those runs.
+- Architecture preview artifacts 15673392774 and 15672417621. Lockfile bytes from both CI logs match independently computed SHA-256 4d11596f0a1dc6dc1c66ca2dde4f1497ffe9fe76fd374e76fb16a850803ad304. Dev.15.2 commits the verified lock and adds a reproducibility gate; no learner storage in React yet.
+- Data integration contract: [ARCHITECTURE_DATA_LAYER.md](ARCHITECTURE_DATA_LAYER.md).
+
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.
 - [ ] Push and PR jobs test the same recorded candidate head SHA and complete successfully.
