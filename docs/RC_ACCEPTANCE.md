@@ -61,3 +61,27 @@ python3 scripts/pwa-release.py verify-pair push.zip --compare pr.zip \\
   --compare-sha256 sha256:39a77467200deae829fa78a3f6c3daf926098119c9ce3e3e371900a2b7361fb3
 ```
 Với Dev.20.2 hoặc commit sau, lấy SHA/revision/IDs/digests mới từ metadata run đã kiểm đúng head_sha và log seal/verify; không tái sử dụng các giá trị Dev.20.1. Mỗi ZIP phải có digest riêng, hai file vật lý khác nhau, manifest revision cùng nhau. Lệnh exit 0 chỉ sau khi cả hai pass. CRC kiểm qua đọc từng member của zipfile; không extract. verify-pair không tự xác minh nguồn gốc của thông số nhập, chữ ký, approval, lockfile với source repo hoặc 3 loại artifact khác: các gate đó vẫn riêng. Dùng tests/pwa-release-test.py để chạy synthetic regressions. Không bỏ kiểm thủ công/thiết bị thật.
+
+## Dev.20.3 — kiểm chứng readback trên runner
+- Dev.20.2 SHA 839f79f69e21e3bb317c1e12ef4f283a5310e900c340c134ad9388c89cbcb508: [push #65](https://github.com/phavathag/phanvanthang/actions/runs/47041409133), [PR #64](https://github.com/phavathag/phanvanthang/actions/runs/47041404089) completed/success, đúng head_sha, 4/4 jobs success. Logs 144030375917/144030359493/144030376410/144030359116 xác minh exact SHA256 checkout, Python PWA 13/13 (bao gồm 4 ca mới), Python 7/6, Node 20/54/15, Vitest 16/16 và 100% coverage giới hạn hai module. Không thấy cảnh báo Node20 trong 4 logs; 5 npm audit mỗi run 0 vulnerabilities. Hai engine 320px/accessibility, Hanzi, FSRS, offline/waiting update đạt. Hai CI log seal/verify cùng revision 2beb81c3b23d92e65f21f4238f47fe2c9b00d3a35516a5b0676d45dc0f295994, 71 files/999632 bytes, không đổi so Dev.20.1; đủ 4 artifacts mỗi run đúng SHA.
+- Dev.20.2 PWA ZIP push ID 15688685549, digest sha256:32a3b2448d40962e2021640f6fd916edd3a154422bbc228a0372099c2f9de395; PR ID 15687369375, digest sha256:7f140c5ed1eb5cc485bc3749b7110ad5a8d1ddae265e394fd675c05e394242f8; cả hai 329378 bytes theo API, không phải hash tính lại từ byte. Container cục bộ tiếp tục ClientError; chưa tải và xác minh độc lập cặp Dev.20.2, chưa chạy verify-pair trên artifact thật. Xem bảng ID và lệnh cụ thể RC_ACCEPTANCE.md. Không báo đã kiểm CRC/từng tệp từ ZIP thật.
+- Dev.20.3 (QA-only): thêm scripts/check-pwa-upload.py, 6 synthetic test definitions tests/pwa-upload-test.py và CI step đọc lại artifact pvt-react-pwa-preview đã upload. Kiểm API metadata ID, đúng run/repo/head_sha, name, expired=false, digest khớp upload output, size; đối chiếu bản ZIP đã tải (SHA-256/CRC/path/limit/canonical manifest/revision) với bản sealed local build bằng verifier Dev.20.2. Dùng curl HTTPS-only, API https://api.github.com, giới hạn tải 1 MiB metadata/64 MiB ZIP, timeout/retry hữu hạn, thư mục tạm tự dọn, không extract, không thêm dependency. Bổ sung actions:read chỉ browser job (contents:read giữ nguyên); token GitHub tích hợp chỉ trong step download, không ghi log/commit token, không dùng --location-trusted, unset trước Python. Không dùng input URL từ ZIP, không tự deploy. Readback chạy push và PR cùng repo (fork PR skip step này vì checkout merge SHA khác; các regression cũ không đổi). Tham khảo [GitHub REST artifact API](https://docs.github.com/en/rest/actions/artifacts) và [curl redirect](https://curl.se/docs/manpage.html#--location). Chỉ static inverse diff/tree checks đã thực hiện; sáu test mới, API download/readback thực tế và token permissions chưa nghiệm thu, CI mới phải chạy. Không coi readback cùng CI là independent external audit hoặc verify-pair thực tế.
+- PR #1 vẫn open head 52e558789c63beed4f201d5885b46ac0d85c2dcc45c64c876ba550f331966fb0; chưa có evidence CI đúng SHA theo truy vấn trước, không tự sửa nhánh này. Còn cổng chặn: CI Dev.20.3 (đặc biệt log PASS PWA upload readback trên cả push/PR), độc lập kiểm pair/3 loại ZIP còn lại/lockfiles, PR #1, thiết bị thật/screen reader/native zoom, phản biện riêng và license/HSK, migration/activation/rollback có phê duyệt. Không thêm phí, không đổi MASTER BLUEPRINT, catalog/schema/learner data, runtime build ID Dev.20.0, 5 lockfiles, production Alpha 0.1.0; không merge/deploy.
+
+### Artifact metadata Dev.20.2
+| Artifact | Push #65 ID | PR #64 ID | Bytes theo API |
+|---|---:|---:|---:|
+| pvt-react-pwa-preview | 15688685549 | 15687369375 | 329378 |
+| pvt-architecture-preview | 15689510113 | 15687149440 | 277413 |
+| pvt-v3-preview | 15688239825 | 15687863317 | 92267 |
+| pvt-vitest-coverage | 15687969112 | 15688820122 | 13961 |
+
+Ví dụ verify-pair của Dev.20.2 (chưa thực thi trên cặp ZIP thật):
+```sh
+python3 scripts/pwa-release.py verify-pair push.zip --compare pr.zip \
+  --commit 839f79f69e21e3bb317c1e12ef4f283a5310e900c340c134ad9388c89cbcb508 \
+  --revision 2beb81c3b23d92e65f21f4238f47fe2c9b00d3a35516a5b0676d45dc0f295994 \
+  --archive-sha256 sha256:32a3b2448d40962e2021640f6fd916edd3a154422bbc228a0372099c2f9de395 \
+  --compare-sha256 sha256:7f140c5ed1eb5cc485bc3749b7110ad5a8d1ddae265e394fd675c05e394242f8
+```
+Khi Dev.20.3 chạy xong, đối chiếu riêng step readback với metadata và seal logs trên cả hai CI; cùng revision là bằng chứng inventory/hash parity theo verifier, không phải external audit. Thay tất cả thông số bằng SHA/revision/digest mới cho kiểm ngoài runner. Không đưa token hoặc URL redirect tạm thời vào tài liệu/log. Nếu lỗi API permissions hoặc metadata/hash, gate fail closed: đọc log, không dùng continue-on-error, không bỏ check. Không cần trả phí để thêm backend. Quyền actions:read chỉ cho browser job, không actions:write hoặc pages:write. CI trên fork PR bỏ qua readback vì khác source semantics; không coi skip là PASS readback.
