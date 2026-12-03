@@ -1,0 +1,72 @@
+{
+  "app": "phanvanthang",
+  "state": {
+    "schema": 3,
+    "seen": [
+      "f01-nihao",
+      "f01-xiexie",
+      "f01-bukeqi",
+      "f01-duibuqi",
+      "f01-meiguanxi",
+      "f01-zaijian"
+    ],
+    "cards": {
+      "f01-nihao": {
+        "engine": "fsrs-6",
+        "version": "5.4.2",
+        "due": 1767226200000,
+        "last_review": 1767225600000,
+        "stability": 2.3065,
+        "difficulty": 2.11810397,
+        "elapsed_days": 0,
+        "scheduled_days": 0,
+        "learning_steps": 1,
+        "reps": 1,
+        "lapses": 0,
+        "state": 1,
+        "futureField": "synthetic-unsupported"
+      },
+      "f01-xiexie": {
+        "engine": "legacy-v2",
+        "due": 1767225600000,
+        "stage": 3
+      }
+    },
+    "completed": [
+      "foundation-01"
+    ],
+    "attempts": [
+      {
+        "lessonId": "foundation-01",
+        "time": 1767225600000,
+        "score": 5,
+        "total": 6,
+        "mistakes": [
+          "q1"
+        ]
+      }
+    ],
+    "pinyin": true,
+    "minutes": 15,
+    "reviewLog": [
+      {
+        "wordId": "f01-nihao",
+        "engine": "fsrs-6",
+        "version": "5.4.2",
+        "previousEngine": "legacy-v2",
+        "previousDue": 1767225600000,
+        "rating": 3,
+        "state": 0,
+        "due": 1767225600000,
+        "review": 1767225600000,
+        "stability": 0,
+        "difficulty": 0,
+        "elapsed_days": 0,
+        "last_elapsed_days": 0,
+        "scheduled_days": 0,
+        "learning_steps": 0,
+        "nextDue": 1767226200000
+      }
+    ]
+  }
+}

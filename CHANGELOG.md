@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.0-dev.20.11 (chưa phát hành)
+Dev.20.10 đã đạt Push #82/PR #83, 4/4 jobs, 8/8 readbacks, 5 launcher tests. Dev.20.11 thêm sáu backup tổng hợp cho desktop QA và một test trong suite preflight hiện hữu; 15/15 local compiled harness, CI mới chưa nghiệm thu. Đồng bộ bảng RC và hướng dẫn ghi evidence. Không đổi app/build ID dev.20.9, schema, catalog, dependencies hoặc production; không merge/deploy/migrate.
+
 ## 0.2.0-dev.20.10 (chưa phát hành)
 Dev.20.9 đạt push #80/PR #81, 4/4 jobs, 8/8 readbacks, 14 Node tests và strict checkpoint browser. PWA ZIP pair được verify-pair ngoài runner. Dev.20.10 thêm launcher QA localhost không extract, 5/5 local tests và 69/69 HTTP assets thật khớp; CI mới và physical QA chưa nghiệm thu. App ID vẫn dev.20.9. Xem docs/DEVICE_QA.md và HANDOFF.md. Không merge/deploy/migrate.
 

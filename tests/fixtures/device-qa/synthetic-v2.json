@@ -1,0 +1,40 @@
+{
+  "app": "phanvanthang",
+  "state": {
+    "schema": 2,
+    "seen": [
+      "f01-nihao",
+      "f01-xiexie",
+      "f01-bukeqi",
+      "f01-duibuqi",
+      "f01-meiguanxi",
+      "f01-zaijian"
+    ],
+    "cards": {
+      "f01-nihao": {
+        "stage": 2,
+        "due": 1767225600000
+      },
+      "f01-xiexie": {
+        "stage": 3,
+        "due": 1767225600000
+      }
+    },
+    "completed": [
+      "foundation-01"
+    ],
+    "attempts": [
+      {
+        "lessonId": "foundation-01",
+        "time": 1767225600000,
+        "score": 5,
+        "total": 6,
+        "mistakes": [
+          "q1"
+        ]
+      }
+    ],
+    "pinyin": true,
+    "minutes": 15
+  }
+}

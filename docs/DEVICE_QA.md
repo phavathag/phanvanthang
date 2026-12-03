@@ -44,11 +44,26 @@ Mỗi lượt ghi thiết bị/OS/browser/version, exact source SHA, revision, n
 | D05 | Export JSON tổng hợp; nhập lại; thử tệp sai JSON/field lạ; lưu thủ công rồi reload và mở checkpoint | Giữ bản xem khi lỗi, export parity, không tự import; dùng kho preview riêng |
 | D06 | Hai tab cùng checkpoint, lưu từ A rồi B với revision cũ; export B | B báo xung đột, không ghi đè A, RAM B xuất được; autosave mặc định tắt |
 | D07 | Luyện viết Hanzi bằng chuột/cảm ứng; kiểm tải glyph | Có hướng dẫn và asset cục bộ, không chấm điểm HSK |
-| D08 | Chờ Service Worker báo ready; reload online; lưu và export synthetic JSON; **dừng server bằng Ctrl+C ở cuối lượt**, reload đúng URL cũ và thử đường dẫn/bài học mới | Worker phục vụ offline, checkpoint phục hồi nếu đã lưu; không coi cache có thể không bị xóa |
 | D09 | Nếu browser cho cài PWA, thử từ profile QA rồi mở lại khi server còn chạy | Ghi thực tế khả năng install và launch; nếu không hỗ trợ thì BLOCKED hoặc FAIL theo nguyên nhân |
+| D08 | Chờ Service Worker báo ready; reload online; lưu và export synthetic JSON; **dừng server bằng Ctrl+C ở cuối lượt**, reload đúng URL cũ và thử đường dẫn/bài học mới | Worker phục vụ offline, checkpoint phục hồi nếu đã lưu; không coi cache có thể không bị xóa |
 
 D08 thực hiện cuối vì launcher không tái sử dụng port cố định; chạy launcher lại tạo origin khác. Không dùng nó cho two-version waiting-update QA cùng origin; CI đã kiểm synthetic update, kiểm thật cần quy trình staging riêng được duyệt. Trước reload/thoát luôn lưu hoặc xuất JSON tổng hợp. Dừng launcher không xóa IndexedDB/cache. Không xóa dữ liệu browser toàn cục để thử; chỉ đóng hoặc bỏ profile QA riêng sau khi lưu evidence. 
 Ở iPhone/Android, 127.0.0.1 của máy tính không phải localhost của điện thoại. Launcher không có LAN mode và không bypass guard. PWA/checkpoint trên non-localhost vẫn bị chặn có chủ đích. Chưa có staging origin được phê duyệt: ghi BLOCKED cho các thao tác cần origin đó, không dùng production làm môi trường thử. Khi owner duyệt staging riêng, UI/RAM trên HTTPS có thể test theo phạm vi guard hiện có; install, SW/offline/checkpoint/cutover cần thiết kế/test riêng, không vô hiệu hóa bảo vệ.
+
+## 3a. Bộ JSON tổng hợp có sẵn (Dev.20.11)
+
+Các tệp nằm tại [tests/fixtures/device-qa](../tests/fixtures/device-qa/) trong repo hoặc thư mục fixtures trong bộ Desktop QA cập nhật. Chỉ dùng profile QA riêng; không sửa/xóa bản lưu cá nhân. Chọn từng file ở Cá nhân → Chọn tệp JSON. Trước khi mở phiên khác, xuất dữ liệu tổng hợp cần thiết rồi kết thúc phiên. Dùng viewer trước, không lưu tất cả các fixture vào cùng checkpoint vì CAS sẽ từ chối ghi đè phiên chưa mở bản lưu.
+
+| Tệp | Kết quả mong đợi ở viewer | Khi mở phiên từ bản sao |
+|---|---|---|
+| synthetic-v1.json | Hợp lệ, 6 mẫu từ, 0 lượt ôn FSRS | 1 bài hoàn thành, 1 legacy card, 1 attempt |
+| synthetic-v2.json | Hợp lệ, 6 mẫu từ, 0 lượt ôn FSRS | 1 bài hoàn thành, 2 legacy cards, 1 attempt có q1 sai |
+| synthetic-v3.json | Hợp lệ, 6 mẫu từ, 1 lượt ôn FSRS | 1 bài hoàn thành, 1 FSRS + 1 legacy card, 1 attempt có q1 sai |
+| reject-unknown-field.json | Báo lỗi, giữ bản xem hợp lệ trước đó | Không nhập tệp bị từ chối |
+| reject-unknown-id.json | Báo lỗi, giữ bản xem hợp lệ trước đó | Không nhập tệp bị từ chối |
+| reject-duplicate-key.json | Báo lỗi, giữ bản xem hợp lệ trước đó | Không nhập tệp bị từ chối |
+
+Đầu tiên chọn V3 hợp lệ, sau đó lần lượt chọn từng reject fixture; xác nhận vẫn hiển thị 6 mẫu từ và 1 lượt ôn FSRS. Không tự sửa file reject để qua gate. V3 được tạo bằng pinned runtime thật tại timestamp cố định 2026-01-01 UTC, không chứa dữ liệu học thật. Để thử D05/D06 lưu/reload/conflict, chọn một fixture hợp lệ rồi sử dụng profile/origin mới riêng; không dùng nút xóa database để chuyển fixture. Đối chiếu D05 export với nội dung state (V1/V2 chuyển documented V3, không yêu cầu raw JSON byte-identical qua conversion). D09 làm trước D08 khi cần thử cài đặt; dừng server cuối cùng.
 
 ## 4. Đo hiệu năng thật
 
@@ -60,7 +75,15 @@ Candidate SHA / revision:
 Device / OS / browser / version:
 Viewport / native zoom / reader:
 Origin type / cache state / network / date:
-D01-D09: NOT RUN (đổi từng dòng sau khi kiểm thực tế)
+D01: NOT RUN
+D02: NOT RUN
+D03: NOT RUN
+D04: NOT RUN
+D05: NOT RUN (ghi từng fixture nếu đã thử)
+D06: NOT RUN
+D07: NOT RUN
+D09: NOT RUN (trước D08)
+D08: NOT RUN (cuối lượt)
 Cold ms: NOT RUN
 Warm ms: NOT RUN
 Offline ms: NOT RUN
@@ -76,3 +99,9 @@ Owner review: PENDING
 - Dev.20.10 — desktop manual QA kit: thêm scripts/serve-verified-pwa.py, tái sử dụng verifier để kiểm và phục vụ đúng cùng byte sequence ZIP có SHA/revision/digest lấy từ CI. Chỉ 69 web files (loại 2 lockfiles + release manifest) trong bản Dev.20.9 được phục vụ từ RAM, không extract hoặc đọc thư mục repo qua HTTP, không đổi ZIP. Bind 127.0.0.1 với port OS chọn, GET/HEAD exact asset path, Host chính xác, no-store/nosniff, MIME rõ, không LAN, không log URL/query, không upload. Không tự mở browser, không tạo/xóa browser DB, không đổi app, PWA guard hoặc activation. Không phải production server. Thêm 5 synthetic tests và CI test step; không thêm dependency. docs/DEVICE_QA.md hướng dẫn chạy trên Windows/Python, checklist keyboard/native zoom/screen reader/checkpoint/offline và đo timing thực tế, mẫu ghi evidence chưa điền. 
 - Local evidence Python 3.13.5: py_compile và 5/5 tests PASS (0.015s); actual ZIP push Dev.20.9 load_verified PASS và HTTP loopback bằng http.client đọc 69/69 asset byte-identical, GET alias/SW query/HEAD, invalid host/manifest 400/404 đúng, ZIP gốc không đổi. Git blobs của launcher e4ac48a007344816ef5af98c5abbe5200830873d0633098e92db609652574710 và tests 3ea5abaacf797242655b92f578d82c692e63171b25fc6938d480138a7eab7642 khớp local. Đây là HTTP asset delivery test, không chạy trình duyệt hoặc thiết bị vật lý, không đo performance. CI HEAD mới chưa nghiệm thu. Tool mới dùng port ngẫu nhiên mỗi lần, không phải phương án test update hai version cùng origin. Không mở LAN/HTTPS tunnel; iPhone/Android PWA/checkpoint vẫn blocked do localhost guards, chỉ kiểm UI/RAM trên staging riêng khi owner duyệt. Desktop dùng browser profile tạm, synthetic data, không thử trên profile cá nhân. Không claim WCAG.
 - PR1 pinned source QA #1 đã PASS; native PR1 status/approval riêng. Dev.20.10 QA-only, app/build ID vẫn Dev.20.9. Sau CI mới xanh, ưu tiên owner chạy desktop/thiết bị thật theo DEVICE_QA.md, phản biện giáo trình riêng và phê duyệt staging/cutover/rollback; không tạo thêm gate tương đương chỉ để lặp trạng thái. MASTER BLUEPRINT, catalog 6/36/36/45, schema/legacy stores, năm lockfile, root Alpha/standalone V3, production Alpha 0.1.0 giữ nguyên. Không tự merge/deploy/migrate hoặc phát sinh dịch vụ trả phí.
+
+## Dev.20.11 — evidence mới
+- Dev.20.10 SHA 52fad2e64236e82f712a2a2ac9fe62521090d1da952f513af4c20f30e0f88654: [push #82](https://github.com/phavathag/phanvanthang/actions/runs/47062390261), [PR #83](https://github.com/phavathag/phanvanthang/actions/runs/47062399060) completed/success đúng head_sha, 4/4 jobs, 8/8 readbacks. Test jobs 144100846886/144100877834: exact SHA, 5 launcher tests, 14 preflight/checkpoint, 32 artifact + 7 checkout + 6 HSK tests, Node 20/54/15, Vitest 16/16. Browser jobs 144100846492/144100877411: strict backup/checkpoint, 320px/accessibility, 6 synthetic migration PASS mỗi job, offline/FSRS/2-version waiting update. Audit logs báo 0 vulnerabilities, không thấy warning Node20 trong 4 logs. Cùng inventory revisions: PWA 7f4d04255bbe64f72ddae6291ab7b60c84417b7be1499446c12d255a5946c959 (71 files/1002680 bytes, không tăng), V3 bd211d0d0af6f3659838b581db39e115e0ff8c20af84b3afae4242df1eb04a99, architecture 2736c3b81c0eef138698e7e8b816a69079a875fec7d3ff3356f06574ad8ac0b6, coverage 86583ac5bf7c501f669ef4c15d02a4fd6dd8bdb1294862352a6858bea29a3b7d. Không kiểm ZIP Dev.20.10 ngoài runner; desktop kit dùng đúng PWA Dev.20.9 đã verify-pair ngoài runner, không gọi đó là artifact Dev.20.10.
+- Dev.20.11 QA-only: thêm 6 file tests/fixtures/device-qa/ gồm 3 synthetic-v1/v2/v3 và 3 reject-unknown-field/unknown-id/duplicate-key. V1/V2/V3 cùng sáu word IDs bài 01 đã hoàn thành, một attempt; lần lượt có 1/2/2 cards, 1/2/1 legacy cards, 0/0/1 FSRS cards và 0/0/1 FSRS reviews. Fixture V3 được sinh thực tế bằng PVTReviewRuntime pinned ts-fsrs 5.4.2 từ artifact Dev.20.4 ID 15691634609 đã kiểm trước đó, rating 3 ở 1767225600000; hoàn toàn tổng hợp, không phải lịch sử người học. Fixture reject field lạ nằm trong FSRS card, ID lạ ở seen, duplicate decoded schema key cùng giá trị. Không nhập hoặc lưu dữ liệu người dùng. Thêm 1 test definition vào tests/backup-preflight.test.mjs chạy qua CI step hiện hữu (9->10 preflight, 15 tổng preflight/checkpoint), xác nhận counts, earlierCatalog, activationApproved=false, reject cases và file bytes không đổi. Không thêm gate mới hay đổi runtime, build ID dev.20.9 giữ nguyên.
+- Local evidence: Node 22.16.0 trong /tmp/pvt2011, 15/15 PASS một lượt (0.973s) với mã preflight/checkpoint và compiled validators/createReviewStore từ Dev.20.4 đã xác minh, shim imports như Dev.20.9. Cả 6 fixture + test blob đối chiếu đúng byte local với Git; test blob d037c4b08efc3ac62247d56774840b5d8fee81a721524b3357880af0dd10757. Không báo đã chạy exact-source CI Dev.20.11 hoặc kiểm trên máy người dùng. Cập nhật DEVICE_QA với hướng dẫn chọn fixture, D09 trước D08 (dừng server cuối cùng), template kết quả riêng từng ID. Đồng bộ bảng gate đầu RC_ACCEPTANCE và trạng thái RELEASE_QA để phân biệt evidence baseline/candidate/head; không coi physical QA, content review, actual migration/activation hoặc owner approval đã đạt.
+- PR1 head vẫn 52e558789c63beed4f201d5885b46ac0d85c2dcc45c64c876ba550f331966fb0, pinned source QA #1 PASS; native PR1 status/approval riêng. Sau CI HEAD mới xanh, owner thực hiện DEVICE_QA trên máy thật, gửi kết quả synthetic không chứa backup/hash cá nhân; ưu tiên sửa lỗi tái hiện, review giáo trình riêng, owner review staging/cutover/rollback. Không thêm gate tương đương nếu không có lý do. MASTER BLUEPRINT, catalog 6/36/36/45, runtime/schema/legacy stores, 5 lockfiles, PR1/main/production Alpha 0.1.0 nguyên vẹn. Không tự merge/deploy/migrate hay thêm dịch vụ trả phí.

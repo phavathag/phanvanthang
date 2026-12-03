@@ -121,3 +121,27 @@ test('strict input rejects duplicate decoded keys even when both values match',(
   assert.deepEqual(parseStrict(Buffer.from('{"a":{"x":1},"b":{"x":1},"s":"quoted \\\" key: {}"}')),
     {a:{x:1},b:{x:1},s:'quoted " key: {}'});
 });
+
+test('manual device QA fixtures agree with the strict input boundary',()=>{
+  const root=new URL('./fixtures/device-qa/',import.meta.url);
+  const loadRaw=name=>readFileSync(new URL(name,root));
+  const cases=[
+    ['synthetic-v1.json',[1,6,1,1,1,1,0,0]],
+    ['synthetic-v2.json',[2,6,1,1,2,2,0,0]],
+    ['synthetic-v3.json',[3,6,1,1,2,1,1,1]]
+  ];
+  for(const [name,expected] of cases){
+    const raw=loadRaw(name),input=parseStrict(raw),before=structuredClone(input);
+    const r=inspectBackup(input,catalog,earlier);
+    assert.deepEqual([r.sourceSchema,r.seen,r.completed,r.attempts,r.cards,r.legacyCards,r.fsrsCards,r.reviews],expected,name);
+    assert.equal(r.earlierCatalog,'compatible',name);
+    assert.equal(r.activationApproved,false);
+    assert.deepEqual(input,before,name);
+    assert.deepEqual(loadRaw(name),raw,name);
+  }
+  for(const name of ['reject-unknown-field.json','reject-unknown-id.json','reject-duplicate-key.json']){
+    const raw=loadRaw(name);
+    assert.throws(()=>inspectBackup(parseStrict(raw),catalog),undefined,name);
+    assert.deepEqual(loadRaw(name),raw,name);
+  }
+});
