@@ -58,6 +58,7 @@ jobs:
       - run: python3 tests/pwa-release-test.py
       - run: python3 tests/pwa-upload-test.py
       - run: python3 tests/ci-upload-test.py
+      - run: python3 tests/artifact-download-test.py
       - run: python3 tests/hsk-reference-test.py
       - run: node --test tests/alpha.test.mjs tests/preview-release.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
@@ -311,15 +312,4 @@ jobs:
           UPLOAD_DIGEST: ${{ steps.pwa_upload.outputs.artifact-digest }}
         shell: bash
         run: |
-          set -euo pipefail
-          test "$GITHUB_API_URL" = 'https://api.github.com'
-          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
-          temp="$(mktemp -d)"
-          trap 'rm -rf "$temp"' EXIT
-          endpoint="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID"
-          # curl strips Authorization on a cross-host redirect; never use --location-trusted.
-          request=(--fail --silent --show-error --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 60 --retry 2 --retry-max-time 30 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2026-03-10')
-          curl -q "${request[@]}" --max-filesize 1048576 -o "$temp/meta.json" "$endpoint"
-          curl -q "${request[@]}" --location --max-redirs 3 --max-filesize 67108864 -o "$temp/artifact.zip" "$endpoint/zip"
-          unset GH_TOKEN request
-          python3 scripts/check-pwa-upload.py --root architecture-preview --archive "$temp/artifact.zip" --metadata "$temp/meta.json" --commit "$(git rev-parse HEAD)" --run-id "$GITHUB_RUN_ID" --artifact-id "$ARTIFACT_ID" --repository-id "$GITHUB_REPOSITORY_ID" --upload-digest "$UPLOAD_DIGEST"
+          bash scripts/readback-ci-upload.sh pvt-react-pwa-preview
