@@ -1,8 +1,39 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.19 cải tiến focus Smart Review; CI chưa nghiệm thu. Dev.20.17 #110/#111 đã xanh, mục 1 chỉ baseline, không chứa focus kiểm tra Dev.20.18 hay Smart Review Dev.20.19. Chỉ ghim candidate mới sau CI đúng SHA. Verify-pair ngoài runner trước nghiệm thu. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.19 #118/#119 completed/success. Ghim candidate chính đúng source, revision và digest ở mục 1; Dev.20.18 trở về trước là baseline. Verify-pair ngoài runner trước nghiệm thu; actual audio NOT RUN.
 
-## 1. Candidate baseline Dev.20.17 — CI PASS, external verify-pair pending
+## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair pending
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Source SHA | `bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f` |
+| App/PWA build ID | dev.20.19 |
+| Manifest revision | `5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841` |
+| CI push | [#118](https://github.com/phavathag/phanvanthang/actions/runs/47110320957) |
+| CI PR | [#119](https://github.com/phavathag/phanvanthang/actions/runs/47110330957) |
+| Push ZIP | [15722600659](https://github.com/phavathag/phanvanthang/actions/runs/47110320957/artifacts/15722600659) |
+| Push ZIP SHA-256 | `0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c` |
+| PR ZIP | [15722296037](https://github.com/phavathag/phanvanthang/actions/runs/47110330957/artifacts/15722296037) |
+| PR ZIP SHA-256 | `90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127` |
+| Inventory | 71 files, 1010528 bytes (69 web files + 2 lockfiles; manifest riêng) |
+
+Hai ZIP 332857 byte mỗi file theo API, expiry 2026-12-17 12:59:52/13:00:26 UTC. CI 4/4 jobs, 8/8 readbacks, cùng manifest revision/inventory; +473 byte so Dev.20.18. API/CI evidence chưa phải external verify-pair. Tải đúng hai artifact; GitHub có thể yêu cầu đăng nhập để tải, không phải tài khoản học. Đặt tên `dev2019-push.zip` và `dev2019-pr.zip`; giữ nguyên ZIP. Tải [source ZIP](https://github.com/phavathag/phanvanthang/archive/bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f.zip), giải nén **source** vào thư mục mới chứa scripts và synthetic fixtures. Đặt hai ZIP artifact tại thư mục gốc source; không giải nén artifact, không npm install.
+
+PowerShell tại thư mục gốc:
+
+```powershell
+py -3 scripts/pwa-release.py verify-pair dev2019-push.zip --compare dev2019-pr.zip --commit bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f --revision 5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841 --archive-sha256 0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c --compare-sha256 90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127
+if ($LASTEXITCODE -ne 0) { throw "Stop: verify-pair failed" }
+```
+
+Chỉ sang mục 2 khi PASS hai digest, exact source, sealed inventory 71 files/1010528 bytes. Nếu lỗi/hết hạn ghi BLOCKED hoặc FAIL, không reseal/bỏ tham số/trộn candidate. macOS/Linux dùng python3 và dừng khi exit code khác 0. Không repin vì docs-only.
+
+## 1.00. Candidate baseline Dev.20.18 — CI PASS, external verify-pair pending
+
+Dev.20.18 source `bdb39358b04ca230aee96df0bce82622ab5521d61bf912088b9e18b3669b7920`, [push #116](https://github.com/phavathag/phanvanthang/actions/runs/47109581086)/[PR #117](https://github.com/phavathag/phanvanthang/actions/runs/47109592240) completed/success; 4/4 jobs (144264414481/144264414814/144264453650/144264454037), 8/8 readbacks, Node 107/107 + Vitest 16/16 mỗi test job, audit 0, assessment focus PASS hai engine. PWA revision `b44b91e67b4f36981baa15a3e1a2141c2f1bb8d35d57f0165ec70a94c9a3cee5`, 71 files/1010055 bytes, ZIP 332688 bytes mỗi file. Push [15722086538](https://github.com/phavathag/phanvanthang/actions/runs/47109581086/artifacts/15722086538) digest `eea59a220e0abe863148764998ff352bafb8a46c6d9da56e7c95e67ce28b7ba3`, expiry 2026-12-17 12:55:30 UTC; PR [15719429547](https://github.com/phavathag/phanvanthang/actions/runs/47109592240/artifacts/15719429547) digest `a303bd3b3310e22d73740f7996a6b771cf9b55d9c7552e5661cb233d668a633b`, expiry 2026-12-17 12:54:51 UTC. Chỉ baseline, không chứa Smart Review focus mới. External verify-pair NOT RUN.
+Không dùng ZIP baseline này cho nghiệm thu Dev.20.19.
+
+## 1.0a. Candidate baseline Dev.20.17 — CI PASS, external verify-pair pending
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -201,29 +232,25 @@ Hai ZIP 330456 bytes mỗi file, đã chạy verify-pair thành công ngoài run
 
 ## 2. Chạy desktop (Windows, macOS, Linux)
 
-**Lệnh bên dưới chỉ dành cho baseline Dev.20.17; không nghiệm thu Dev.20.18/19 với ZIP này.** Khi CI mới xanh, cần ghim source/revision/digest và lệnh tương ứng. Launcher QA commit c6650867c5f3aa0b9c8af0da488805547ce53b9d9d3a12582fd7cce4716d0228 [push #114](https://github.com/phavathag/phanvanthang/actions/runs/47108642792)/[PR #115](https://github.com/phavathag/phanvanthang/actions/runs/47108656480): 2/2 test jobs success, browser chưa nghiệm thu đủ tại lần kiểm; log test jobs 144261107213/144261155975 xác nhận 6/6 launcher tests mỗi job. Đây là evidence Dev.20.17/tooling, không gán cho runtime mới.
-
-**Gia cố launcher 2026-12-03:** nhánh DEV có bản sửa kiểm raw HTTP request target thay vì self.path đã được CPython chuẩn hóa. Chỉ dùng launcher từ SHA đã được CI bản sửa xác nhận (kiểm HANDOFF/HEAD/CI), cùng pwa-release.py không đổi từ checkout đó. Có thể sao chép hai script từ checkout đã kiểm thử vào thư mục QA riêng; không thay ZIP, fixture, source SHA/revision/digest của candidate ở mục 1. Không repin artifact vì thay đổi chỉ công cụ QA. CI bản sửa và kiểm ngoài runner chưa nghiệm thu tại thời điểm ghi; nếu chưa xanh, chưa dùng launcher sửa cho nghiệm thu.
-
-Yêu cầu Python 3.9+ có thư viện chuẩn, launcher và pwa-release.py trong cùng thư mục scripts của source SHA candidate ở mục 1; chạy verify-pair trước. Không npm install, không mạng runtime. Nếu dùng gói QA tải xuống, giải nén **gói QA ngoài** vào thư mục mới; giữ ZIP artifact bên trong nguyên vẹn. Mở PowerShell tại thư mục chứa scripts và ZIP, dùng đúng tên ZIP `dev2017-push.zip` sau khi verify-pair mục 1 PASS.
+Dev.20.19 source chứa bản sửa launcher kiểm raw HTTP request target (#114/#115 completed/success, 6/6 tests mỗi job). Dùng scripts từ exact source mục 1, Python 3.9+ với thư viện chuẩn. Chỉ chạy sau verify-pair PASS.
 
 ```powershell
-py -3 scripts/serve-verified-pwa.py dev2017-push.zip --commit 659d97ccb9c1e03ca35cdc095e34aca430d363ff857478c555ba049d462a5fea --revision c347c35125a0190258a314a348986c15e33dfe1c41c8af587dbc34a429497a27 --archive-sha256 9e25d751c5736e400d3f4ebfe467161d127109519a7f5303bc266a2123b15f91
+py -3 scripts/serve-verified-pwa.py dev2019-push.zip --commit bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f --revision 5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841 --archive-sha256 0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c
 ```
 
-Nếu không có lệnh py, dùng python (Python 3.9+) hoặc python3. Ví dụ trên dùng **push** ZIP, nếu dùng PR ZIP thì thay cả tên tệp và archive digest bằng giá trị PR ở mục 1. Nếu verification thất bại, dừng; không bỏ tham số hoặc seal lại ZIP để vượt qua.
+Nếu không có py, dùng python hoặc python3. Ví dụ dùng push ZIP. Nếu dùng PR ZIP phải đổi cả tên và archive digest đúng mục 1. Dừng nếu verification thất bại; không bỏ tham số hay reseal.
 
 Launcher chỉ bind IPv4 127.0.0.1 trên port OS chọn. Mở đúng URL /dist-pwa/ được in ra trong một **browser profile mới riêng biệt, không đăng nhập/sync**. Không dùng profile chứa tiến độ học thật, không mở website production song song trong profile đó. Không cần mở port firewall hoặc chia sẻ LAN. GET/HEAD chỉ phục vụ tài nguyên dist-pwa đã xác minh từ RAM. Không serve file ngoài inventory, manifest release, lockfiles, repository, backup hoặc log. Không giải nén ZIP artifact. Không phải server để công khai hoặc chạy lâu dài.
 
 ## 3. Checklist thao tác thực tế (chưa chạy)
 
-Checklist/bản build nêu dưới đây là baseline. Với Dev.20.19, sau khi ghim candidate mới, bổ sung D02/D04: Enter nộp bài → focus kết quả; Enter Làm lại → focus radio đầu câu đầu, không tự chọn; backup parity, không thêm attempt khi reset. Smart Review due/free: focus empty/start/reveal/rating/advance/done, không tự mở đáp án hay chọn rating; free giữ nguyên JSON; khi rating lỗi không tiến thẻ; kiểm không giành focus từ nút khác trong lúc ghi. D08 kiểm focus/reveal offline. Chưa có kết quả kiểm thật.
+Checklist dưới đây áp dụng candidate Dev.20.19 đã ghim. Bổ sung D02/D04: Enter nộp bài → focus kết quả; Enter Làm lại → focus radio đầu câu đầu, không tự chọn; backup parity, không thêm attempt khi reset. Smart Review due/free: focus empty/start/reveal/rating/advance/done, không tự mở đáp án hay chọn rating; free giữ nguyên JSON; khi rating lỗi không tiến thẻ; kiểm không giành focus từ nút khác trong lúc ghi. D08 kiểm focus/reveal offline. Chưa có kết quả kiểm thật.
 
 Mỗi lượt ghi thiết bị/OS/browser/version, exact source SHA, revision, ngày, viewport/zoom/screen reader, mạng/cache và trạng thái PASS / FAIL / BLOCKED / NOT RUN. Ghi riêng từng engine/thiết bị. Không tải dữ liệu riêng lên GitHub.
 
 | ID | Thao tác | Mong đợi |
 |---|---|---|
-| D01 | Mở URL mới; kiểm build ID, đủ năm màn hình, bài 06/deep link; back/forward | dev.20.17, đúng tiêu đề, không lỗi/tràn ngang |
+| D01 | Mở URL mới; kiểm build ID, đủ năm màn hình, bài 06/deep link; back/forward | dev.20.19, đúng tiêu đề, không lỗi/tràn ngang |
 | D02 | Tab đầu, Enter skip; Tab/Shift+Tab qua nav, quiz, tệp, nút FSRS; zoom thật 200% và text size của hệ điều hành nếu có | Focus rõ, không trap hoặc nội dung mất; ghi native zoom riêng |
 | D03 | NVDA/VoiceOver/TalkBack hoặc reader có sẵn: tiêu đề, main, Hán/Pinyin, lựa chọn quiz, pressed state, alert, status | Ghi cách đọc thực tế và điểm chưa phù hợp; không kết luận WCAG |
 | D04 | Phiên trống, học từ, làm bài và ôn đến hạn; thử các mức đánh giá, luyện tự do; kiểm pending assessment, TTS thật, mistake recall, review speech, assessment count/jump/feedback/reset (mục Dev.20.13–20.17 cuối tài liệu) | Tiến độ/lịch cập nhật đúng; free practice, điều hướng/TTS/mistake recall/reset không ghi tiến độ; không dùng điểm HSK giả |
@@ -321,3 +348,10 @@ D04 bổ sung (Dev.20.16/20.17 sau CI/verify-pair): mở Ôn FSRS, cả Ôn đ�
 D04 bổ sung (chỉ với Dev.20.17 sau CI/verify-pair): mở bài thử độc lập và Kiểm tra cuối bài trong phiên học. Đếm 0/tổng, trả lời câu đầu và câu thứ ba, kiểm số đếm 2/tổng; dùng Tab/Enter hoặc chạm Tới câu chưa trả lời, focus radio đầu câu thứ hai, không tự chọn hay mất câu cũ. Nút nộp chưa đủ phải disable; đủ câu, nút jump disable, nộp rõ ràng. Câu sai hiện đáp án đúng và giải thích chỉ sau chấm; radio khóa. Làm lại reset lựa chọn/số đếm, không ghi thêm attempt. So JSON tổng hợp trước nộp và sau reset, chỉ nộp thật trong StudyLesson ghi kết quả. Bài thử độc lập không ghi dữ liệu. Kiểm focus/scroll, 320px/native zoom/reader. Phần này NOT RUN; Dev.20.16 không chứa sửa mới.
 
 Dev.20.17 #110/#111: assertion assessment count, keyboard jump không chọn, explicit correct-answer feedback, reset và backup parity đã PASS Chromium/WebKit. D04 thiết bị thật vẫn NOT RUN; không dùng CI thay native zoom/reader/device QA.
+
+## Dev.20.19 — ghim candidate đã qua CI và rút gọn bàn giao (2026-12-03; chưa phát hành)
+Source `bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f`: [push #118](https://github.com/phavathag/phanvanthang/actions/runs/47110320957) và [PR #119](https://github.com/phavathag/phanvanthang/actions/runs/47110330957) completed/success; test jobs 144267054532/144267090478, browser jobs 144267055154/144267090969, 4/4 jobs và 8/8 CI upload readbacks đúng source. Node 20+54+18+15 = 107/107 mỗi test job; Vitest 16/16 mỗi job, audit logs 0 vulnerabilities. Chromium/WebKit cả hai runs PASS: assessment count/jump/result/reset focus không tự chọn, backup parity trước submit/sau reset; Smart Review focus empty/start/reveal/rating/advance/completion, TTS mock đúng từ, remote refusal, cancellation, 320px reflow, backup parity; origin outage offline learning/FSRS/Dexie/autosave/reload, two-version waiting update không forced reload, SHA-256 precache. Actual audio NOT RUN. PWA manifest revision `5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841`, 71 files/1010528 bytes (+473 byte so Dev.20.18 1010055; +793 so Dev.20.17 1009735), ZIP 332857 byte mỗi file. Push artifact [15722600659](https://github.com/phavathag/phanvanthang/actions/runs/47110320957/artifacts/15722600659) digest `0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c`, expiry 2026-12-17 12:59:52 UTC; PR artifact [15722296037](https://github.com/phavathag/phanvanthang/actions/runs/47110330957/artifacts/15722296037) digest `90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127`, expiry 2026-12-17 13:00:26 UTC. API metadata đúng source, log PWA readback cả hai cùng revision/inventory. Chưa tải/kiểm ZIP độc lập ngoài runner (container.exec ClientError); CI readback không thay external verify-pair/physical/audio. D01–D10 NOT RUN; PR1 native check-runs 0, statuses 0, combined pending ở head `52e558789c63beed4f201d5885b46ac0d85c2dcc45c64c876ba550f331966fb0`; pinned source QA trước đó không thay native/approval.
+
+Dev.20.18 source `bdb39358b04ca230aee96df0bce82622ab5521d61bf912088b9e18b3669b7920`, [push #116](https://github.com/phavathag/phanvanthang/actions/runs/47109581086)/[PR #117](https://github.com/phavathag/phanvanthang/actions/runs/47109592240) completed/success; 4/4 jobs (144264414481/144264414814/144264453650/144264454037), 8/8 readbacks, Node 107/107 + Vitest 16/16 mỗi test job, audit 0, assessment focus PASS hai engine. PWA revision `b44b91e67b4f36981baa15a3e1a2141c2f1bb8d35d57f0165ec70a94c9a3cee5`, 71 files/1010055 bytes, ZIP 332688 bytes mỗi file. Push [15722086538](https://github.com/phavathag/phanvanthang/actions/runs/47109581086/artifacts/15722086538) digest `eea59a220e0abe863148764998ff352bafb8a46c6d9da56e7c95e67ce28b7ba3`, expiry 2026-12-17 12:55:30 UTC; PR [15719429547](https://github.com/phavathag/phanvanthang/actions/runs/47109592240/artifacts/15719429547) digest `a303bd3b3310e22d73740f7996a6b771cf9b55d9c7552e5661cb233d668a633b`, expiry 2026-12-17 12:54:51 UTC. Chỉ baseline, không chứa Smart Review focus mới. External verify-pair NOT RUN.
+
+Tách toàn bộ snapshot HANDOFF trước checkpoint (99837 ký tự, source bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f) vào [HANDOFF_HISTORY_2026-12-03.md](https://github.com/phavathag/phanvanthang/blob/feature/core-learning-020/docs/HANDOFF_HISTORY_2026-12-03.md) với cảnh báo lịch sử. HANDOFF.md là checkpoint hiện hành ngắn, giữ nguồn sự thật, lệnh QA, ràng buộc, blocker và prompt tiếp tục; history không mất. Ghim candidate Dev.20.19 trong DEVICE_QA và cập nhật gate. Docs-only: không thay runtime/app/build ID, content/IDs, schema/FSRS/storage/legacy DB, dependencies/lockfiles, MASTER BLUEPRINT, main/production. Không merge/deploy/migrate. Chi phí bổ sung 0đ. Kiểm tĩnh tài liệu và provenance CI đã thực hiện, không chạy test runtime cục bộ; HEAD docs mới cần kiểm CI riêng, không repin runtime chỉ vì docs-only. Không coi CI là phê duyệt release.

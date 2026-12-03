@@ -10,21 +10,21 @@
 
 ## Gate trước release — trạng thái hiện tại (2026-12-03)
 
-Dev.20.19 cải tiến focus Smart Review; CI runtime mới chưa nghiệm thu. Dev.20.18 source bdb39358b04ca230aee96df0bce82622ab5521d61bf912088b9e18b3669b7920 [push #116](https://github.com/phavathag/phanvanthang/actions/runs/47109581086)/[PR #117](https://github.com/phavathag/phanvanthang/actions/runs/47109592240): #116 in_progress/pending, #117 in_progress/pending lúc kiểm; 2/2 test jobs (144264414481/144264453650) success; cả hai browser jobs 144264414814/144264454037 đã PASS accessibility-browser.py và learning-browser.py, chỉ evidence baseline. Launcher #114/#115 completed/success; 6/6 launcher tests mỗi job. Candidate baseline Dev.20.17 659d97ccb9c1e03ca35cdc095e34aca430d363ff857478c555ba049d462a5fea (#110/#111) đã xanh; revision c347c35125a0190258a314a348986c15e33dfe1c41c8af587dbc34a429497a27. Bảng dưới chỉ là evidence baseline, không phải kết quả Dev.20.19. Dev.20.16 #106–#109 là baseline riêng. External verify-pair và audio thật chưa chạy; không repin vì docs-only. Chưa phải release được phê duyệt.
+Dev.20.19 `bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f`: [push #118](https://github.com/phavathag/phanvanthang/actions/runs/47110320957) và [PR #119](https://github.com/phavathag/phanvanthang/actions/runs/47110330957) completed/success. Candidate pinned DEVICE_QA mục 1, revision `5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841`. Dev.20.18 trở về trước chỉ baseline. Chưa kiểm ZIP độc lập, thiết bị/audio thật; không phải release được duyệt.
 
 | Gate | Evidence hiện có | Trạng thái |
 |---|---|---|
-| PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 API 0 checks/0 statuses, combined pending, không thấy runs đúng SHA | Source QA đạt; native/approval pending |
-| Exact candidate CI | Dev.20.17 #110/#111 completed/success, 4/4 jobs đúng SHA | Dev.20.19 PENDING; ghim mới sau CI |
-| Reproducible artifacts | Dev.20.17 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI PASS; Dev.20.17 verify-pair ngoài runner pending |
-| Accessibility | Dev.20.17 Chromium/WebKit 320px, keyboard/focus/language, assessment jump/feedback, mistake recall và mock TTS | Automated PASS; native zoom/reader/audio/device pending |
-| Performance | 71 files/1009735 bytes (+616 so Dev.20.16); chưa đo thiết bị thật | Timing pending |
-| Physical device | Dev.20.17 đã ghim; cần verify-pair; D04 assessment UI/review speech/mistake recall, TTS thật D04/D08 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
-| Content | Foundation 6/36/36/45, audit tham chiếu đã ghi riêng; cần phản biện ở chat riêng, kiểm nguồn/rights | Pending, không chứng nhận HSK |
-| Migration/activation | 18 source tests (15 preflight/checkpoint + 3 feedback) + 12 lượt rehearsal và strict checkpoint Dev.20.12; preflight/cutover proposal | Synthetic QA đạt baseline; actual activation/old-app rollback pending |
-| Owner approval | Chưa có phê duyệt merge/deploy/staging hoặc migration | Pending |
+| PR #1 | Source QA riêng đã PASS; native 0 checks/0 statuses, combined pending | Native/approval pending |
+| Exact candidate CI | Dev.20.19 #118/#119, 4/4 jobs đúng source, Node 107/107 + Vitest 16/16 mỗi test job | CI PASS; HEAD docs kiểm riêng |
+| Reproducible artifacts | 8/8 readbacks, same revision/inventory, 71 files/1010528 bytes | CI PASS; external verify-pair pending |
+| Accessibility | Chromium/WebKit assessment/Smart Review focus, keyboard, 320px, mock TTS | Automated PASS; native zoom/reader/audio/device pending |
+| Performance | +473 byte so Dev.20.18; chưa đo thiết bị thật | Timing pending |
+| Physical device | Candidate ghim; D01–D10, D04 assessment/review focus/audio thật, D08 offline | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
+| Content | Foundation 6/36/36/45, phản biện độc lập và rights chưa đủ | Pending, không chứng nhận HSK |
+| Migration/activation | Synthetic rehearsal/checkpoint đã PASS trên baseline; Dev.20.19 regression PASS | Actual activation/old-app rollback pending |
+| Owner approval | Chưa phê duyệt merge/deploy/staging hoặc migration | Pending |
 
-Không tự nâng trạng thái gate khi chưa có evidence. Phần lịch sử dưới đây giữ nguyên để truy vết.
+Không tự nâng trạng thái gate khi chưa có evidence. Lịch sử bên dưới giữ nguyên.
 
 ## Manual test protocol (synthetic data only)
 1. Record exact SHA, manifest revision, OS/browser/version, viewport/device, available storage, mode and date. Use local HTTPS test host/separate origin approved by owner; current checkpoint is localhost-only, do not disable that restriction to run device tests. For non-localhost use read-only/memory routes, record storage tests blocked until an isolated approved activation build exists.
