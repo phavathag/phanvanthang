@@ -1,7 +1,7 @@
 /** Build an optional public issue draft from catalog IDs only. No network or learner state. */
 import type {Lesson} from '../../src/core/learning.ts';
 
-export const PREVIEW_BUILD_ID='dev.20.14';
+export const PREVIEW_BUILD_ID='dev.20.15';
 const ISSUE_URL='https://github.com/phavathag/phanvanthang/issues/new';
 export type FeedbackKind='word'|'question';
 

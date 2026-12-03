@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {useEffect,useId,useRef,useState,useSyncExternalStore} from 'react';
 import {Link} from 'react-router';
 import {gradeLesson,isUnlocked,mistakeNotebook,planSession,recordAttempt,type Catalog,type Lesson} from '../../src/core/learning';
 import {enrollWord,reviewStats,type Rating,type StateV3} from '../../src/review/state';
@@ -145,6 +145,24 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
   </section>;
 }
 
+/** Active recall without writing a new assessment or review event. */
+function MistakePractice({lessonTitle,question,retry}:{lessonTitle:string;question:Lesson['questions'][number];retry:()=>void}) {
+  const [revealed,setRevealed]=useState(false);
+  const answerId=useId();
+  return <article className="study-word" data-question-id={question.id}>
+    <strong>{lessonTitle}</strong>
+    <p>{question.prompt}</p>
+    <ol>{question.options.map((option,i)=><li key={i}>{option}</li>)}</ol>
+    <div className="study-actions">
+      <button type="button" aria-expanded={revealed} aria-controls={answerId} onClick={()=>setRevealed(v=>!v)}>{revealed?'Ẩn đáp án và giải thích':'Hiện đáp án và giải thích'}</button>
+      <button type="button" onClick={retry}>Luyện lại bài</button>
+    </div>
+    <div id={answerId} hidden={!revealed}>
+      {revealed&&<><p>Đáp án: {question.options[question.answer]}</p><p>{question.explanation}</p></>}
+    </div>
+  </article>;
+}
+
 type CheckpointControls={available:boolean;busy:boolean;revision:number;localRevision:number|null;message:string;error:string;save:()=>Promise<void>;autoSave:boolean;toggleAutoSave:(enabled:boolean)=>void};
 export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:StudyStore;end:()=>void;checkpoint:CheckpointControls}) {
   const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
@@ -187,7 +205,11 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       {lesson&&<StudyLesson key={lesson.id} catalog={catalog} store={store} base={base} lesson={lesson}/>}
     </>}
     {tab==='review'&&<SmartReview catalog={catalog} store={store}/>}
-    {tab==='mistakes'&&<section className="panel"><h2>Sổ tay lỗi sai</h2><p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>{mistakes.map(({lessonId,lessonTitle,question})=><article className="study-word" key={question.id}><strong>{lessonTitle}</strong><p>{question.prompt}</p><p>Đáp án: {question.options[question.answer]}</p><p>{question.explanation}</p><button onClick={()=>{setLessonId(lessonId);setTab('learn')}}>Luyện lại bài</button></article>)}</section>}
+    {tab==='mistakes'&&<section className="panel" aria-label="Sổ tay lỗi sai"><h2>Sổ tay lỗi sai</h2>
+      <p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>
+      {mistakes.length>0&&<p>Thử nhớ đáp án trước khi mở giải thích. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}
+      {mistakes.map(({lessonId,lessonTitle,question})=><MistakePractice key={question.id} lessonTitle={lessonTitle} question={question} retry={()=>{setLessonId(lessonId);setTab('learn')}}/>)}
+    </section>}
     {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
     <section className="panel" aria-label="Lưu tiến độ"><h2>Lưu tiến độ trên thiết bị</h2>
       <p>Kho IndexedDB thử nghiệm riêng, không đồng bộ với Alpha/V3 cũ. Bản lưu có thể bị trình duyệt xóa; luôn giữ JSON dự phòng.</p>

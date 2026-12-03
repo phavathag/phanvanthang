@@ -39,16 +39,59 @@ try:
                     choice=q['answer'] if correct else (q['answer']+1)%len(q['options'])
                     page.locator('fieldset').nth(i).get_by_role('radio').nth(choice).check()
                 page.get_by_role('button',name='Ghi kết quả bài thử').click()
+            def export_state():
+                with page.expect_download() as pending:
+                    page.get_by_role('button',name='Tải JSON phiên học').click()
+                download=pending.value
+                assert download.suggested_filename=='pvt-study-v3.json'
+                return json.loads(Path(download.path()).read_text(encoding='utf-8'))
             answer(False)
             expect(page.get_by_text('Kết quả phiên: 0/6 · Chưa hoàn thành bài',exact=True)).to_be_visible()
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('6 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
+            notebook=page.get_by_role('region',name='Sổ tay lỗi sai')
+            cards=notebook.locator('article[data-question-id]')
+            expect(cards).to_have_count(len(FIRST['questions']))
+            before=export_state()
+            before_summary=page.get_by_test_id('study-summary').inner_text()
+            # Each card hides the marked answer and explanation until explicitly opened.
+            for i,q in enumerate(FIRST['questions']):
+                mistake=cards.nth(i)
+                expect(mistake).to_have_attribute('data-question-id',q['id'])
+                expect(mistake.get_by_text(q['prompt'],exact=True)).to_be_visible()
+                expect(mistake.locator('ol li')).to_have_text(q['options'])
+                expect(mistake.get_by_role('button',name='Hiện đáp án và giải thích')).to_have_attribute('aria-expanded','false')
+                expect(mistake.get_by_text('Đáp án: '+q['options'][q['answer']],exact=True)).to_have_count(0)
+                expect(mistake.get_by_text(q['explanation'],exact=True)).to_have_count(0)
+            first=cards.first
+            q=FIRST['questions'][0]
+            reveal=first.get_by_role('button',name='Hiện đáp án và giải thích',exact=True)
+            reveal.focus()
+            page.keyboard.press('Enter')
+            hide=first.get_by_role('button',name='Ẩn đáp án và giải thích',exact=True)
+            expect(hide).to_have_attribute('aria-expanded','true')
+            expect(hide).to_be_focused()
+            expect(first.get_by_text('Đáp án: '+q['options'][q['answer']],exact=True)).to_be_visible()
+            expect(first.get_by_text(q['explanation'],exact=True)).to_be_visible()
+            expect(cards.nth(1).get_by_role('button',name='Hiện đáp án và giải thích')).to_have_attribute('aria-expanded','false')
+            hide.click()
+            expect(reveal).to_have_attribute('aria-expanded','false')
+            expect(first.get_by_text('Đáp án: '+q['options'][q['answer']],exact=True)).to_have_count(0)
+            reveal.click()
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            page.get_by_role('button',name='Lỗi sai',exact=True).click()
+            expect(reveal).to_have_attribute('aria-expanded','false')
+            expect(first.get_by_text('Đáp án: '+q['options'][q['answer']],exact=True)).to_have_count(0)
+            expect(page.get_by_test_id('study-summary')).to_have_text(before_summary)
+            assert export_state()==before, 'Mistake recall changed progress'
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mistake notebook mobile overflow'
             page.get_by_role('button',name='Luyện lại bài').first.click()
             answer(True)
             expect(page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)).to_be_visible()
             expect(page.get_by_role('button',name=SECOND['title'],exact=True)).to_be_enabled()
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('0 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
+            expect(notebook.locator('article[data-question-id]')).to_have_count(0)
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
             expect(page.get_by_text('15 phút · 6 thẻ ôn · 6 từ mới',exact=True)).to_be_visible()
             page.get_by_role('button',name='Ôn trước',exact=True).click()
@@ -61,12 +104,6 @@ try:
                 card.get_by_role('button',name=label,exact=False).click()
             expect(card.get_by_text('Đã hoàn thành phiên ôn.')).to_be_visible()
             expect(page.get_by_test_id('study-summary')).to_contain_text('6 lượt ôn FSRS')
-            def export_state():
-                with page.expect_download() as pending:
-                    page.get_by_role('button',name='Tải JSON phiên học').click()
-                download=pending.value
-                assert download.suggested_filename=='pvt-study-v3.json'
-                return json.loads(Path(download.path()).read_text(encoding='utf-8'))
             saved=export_state()
             state=saved['state']
             assert state['schema']==3 and len(state['reviewLog'])==6
@@ -106,7 +143,7 @@ try:
             assert not errors,errors
             assert all(u.startswith(base) or u.startswith('blob:'+base.split('/architecture-preview/')[0]) for u in requests),requests
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mobile overflow'
-            print('PASS',engine,'planner, enrollment, unlock, assessment, mistakes, four FSRS ratings, free review, export/import, copy isolation and storage forbidden',flush=True)
+            print('PASS',engine,'planner, enrollment, unlock, assessment, mistake recall with explicit reveal and backup parity, four FSRS ratings, free review, export/import, copy isolation and storage forbidden',flush=True)
             context.close();browser.close()
 finally:
     server.shutdown();server.server_close()

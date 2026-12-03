@@ -10,16 +10,16 @@
 
 ## Gate trước release — trạng thái hiện tại (2026-12-03)
 
-Candidate chính Dev.20.14 `e62efaf8991f9befe3edd1c799547b41a46e394c87ca240426928dde2ea05f4e` (#98/#99) đã xanh sau sửa harness, revision `fa7cf31b8549f034f08c19d173773b456302dce61cfe9a211d7accf633bd7a65`. Dev.20.13 #92–#95 là baseline riêng. External verify-pair và audio thật chưa chạy; không repin vì docs-only. Chưa phải release được phê duyệt.
+Dev.20.15 thay runtime; CI mới chưa nghiệm thu. Candidate baseline Dev.20.14 `e62efaf8991f9befe3edd1c799547b41a46e394c87ca240426928dde2ea05f4e` (#98/#99) đã xanh sau sửa harness, revision `fa7cf31b8549f034f08c19d173773b456302dce61cfe9a211d7accf633bd7a65`. Dev.20.13 #92–#95 là baseline riêng. External verify-pair và audio thật chưa chạy; không repin vì docs-only. Chưa phải release được phê duyệt.
 
 | Gate | Evidence hiện có | Trạng thái |
 |---|---|---|
 | PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 API 0 checks/0 statuses, combined pending, không thấy runs đúng SHA | Source QA đạt; native/approval pending |
-| Exact candidate CI | Dev.20.14 #98/#99 completed/success sau sửa harness, 4/4 jobs đúng SHA | CI runtime PASS; docs HEAD kiểm riêng |
+| Exact candidate CI | Dev.20.14 #98/#99 completed/success; Dev.20.15 thay runtime | Baseline PASS; Dev.20.15 pending |
 | Reproducible artifacts | Dev.20.14 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI PASS; Dev.20.14 verify-pair ngoài runner pending |
 | Accessibility | Dev.20.14 Chromium/WebKit 320px, keyboard/focus/language và mock TTS; D02/D03/D10 chưa chạy | Automated PASS; native zoom/reader/audio/device pending |
 | Performance | 71 files/1008250 bytes (+2720 so Dev.20.13); chưa đo thiết bị thật | Timing pending |
-| Physical device | Dev.20.14 đã ghim candidate; cần verify-pair; D04/D08 TTS thật, D01-D10 chưa chạy | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
+| Physical device | Dev.20.14 baseline; Dev.20.15 cần CI/repin/verify-pair; D04 mistake recall, TTS thật D04/D08; D01-D10 chưa chạy | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
 | Content | Foundation 6/36/36/45, audit tham chiếu đã ghi riêng; cần phản biện ở chat riêng, kiểm nguồn/rights | Pending, không chứng nhận HSK |
 | Migration/activation | 18 source tests (15 preflight/checkpoint + 3 feedback) + 12 lượt rehearsal và strict checkpoint Dev.20.12; preflight/cutover proposal | Synthetic QA đạt baseline; actual activation/old-app rollback pending |
 | Owner approval | Chưa có phê duyệt merge/deploy/staging hoặc migration | Pending |
@@ -190,3 +190,6 @@ Dev.20.14 source `d0cc8e7c1d086056f98b6be4b3637effc945322c43c96edd93fa2e16fec20f
 
 ## Dev.20.14 — xác minh CI bản sửa và ghim candidate Desktop QA (2026-12-03; chưa phát hành)
 Source `e62efaf8991f9befe3edd1c799547b41a46e394c87ca240426928dde2ea05f4e`: [Push #98](https://github.com/phavathag/phanvanthang/actions/runs/47076207450) và [PR #99](https://github.com/phavathag/phanvanthang/actions/runs/47076220925) completed/success, 4/4 jobs, 8/8 artifact readbacks, exact SHA. Bản sửa harness khắc phục TypeError của #96/#97, không đổi runtime. Test jobs 144147996361/144148043225: Node 20/54/18/15, Vitest 16/16, audit 0 findings. Browser jobs 144147996976/144148043459: React typecheck/build, Chromium/WebKit mocked local Mandarin speech normal/slow, no default fallback, stop/route cleanup, study summary unchanged; log ghi actual audio NOT RUN. Content feedback/no external request, 320px keyboard/reflow, pending assessment navigation, old catalog V3 continuation, 12 migration rehearsals, checkpoint/FSRS/offline/waiting update đều PASS. Candidate PWA dev.20.14: 71 files/1008250 bytes (+2720 bytes, khoảng 0,271% so Dev.20.13), revision `fa7cf31b8549f034f08c19d173773b456302dce61cfe9a211d7accf633bd7a65`, push ZIP 15702914912 / PR ZIP 15704577745, mỗi file 332143 bytes. Hai artifact đúng SHA và chưa hết hạn theo API. Ghim source/revision/digests/lệnh verify-pair và launcher trong DEVICE_QA mục 1; Dev.20.13 chỉ baseline, không repin vì docs-only. Container thử lại vẫn ClientError; chưa tải/verify-pair hai ZIP độc lập ngoài runner, chưa chạy physical D01–D10 hoặc audio thật. Không đổi runtime, catalog/IDs, schema, dependencies, lockfiles, Blueprint, production; không merge/deploy/migrate.
+
+## Dev.20.15 — tự nhớ lại trong Sổ tay lỗi sai (chưa phát hành)
+Sổ tay lỗi sai hiển thị prompt/lựa chọn, ẩn đáp án và giải thích đến khi người học mở riêng từng câu. Giữ Luyện lại bài, aria-expanded/aria-controls và focus; đổi tab reset. Tự luyện không ghi kết quả, lịch FSRS hoặc backup. Regression learning-browser.py đã bổ sung nhưng chưa chạy bản mới (container ClientError); app/PWA ID dev.20.15/update-qa. Dev.20.14 #98/#99 chỉ baseline. Không thay catalog/IDs, schema, dependencies, TTS, Blueprint hay production.

@@ -1,8 +1,8 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.14 #98/#99 đã xanh sau sửa harness TTS. Dùng candidate chính mục 1 và verify-pair ngoài runner trước nghiệm thu. Dev.20.13 trở về trước chỉ là baseline không chứa TTS. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.15 thay luồng Sổ tay lỗi sai và chưa nghiệm thu CI; candidate Dev.20.14 mục 1 chỉ là baseline. Khi Dev.20.15 CI xanh, ghim candidate mới và verify-pair trước nghiệm thu. Các lệnh/ID Dev.20.14 dưới đây chỉ dành cho baseline. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
 
-## 1. Candidate chính Dev.20.14 — CI PASS, external verify-pair pending
+## 1. Candidate baseline Dev.20.14 — CI PASS, external verify-pair pending
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -212,7 +212,7 @@ Owner review: PENDING
 
 ## Dev.20.12 — D10: Báo lỗi giáo trình (chưa chạy trên thiết bị thật)
 
-Gói Desktop QA Dev.20.11 đã cung cấp trước đó chứa app dev.20.9, chỉ dùng cho baseline D01-D09. Dev.20.12 CI đã xanh; Dev.20.14 hiện là candidate chính mục 1 và giữ chức năng feedback. Kiểm verify-pair trước khi dùng; không dùng digest cũ với ZIP mới. Không triển khai công khai.
+Gói Desktop QA Dev.20.11 đã cung cấp trước đó chứa app dev.20.9, chỉ dùng cho baseline D01-D09. Dev.20.12 CI đã xanh; Dev.20.14 mục 1 là baseline giữ chức năng feedback. Kiểm verify-pair trước khi dùng; không dùng digest cũ với ZIP mới. Không triển khai công khai.
 
 D10 (phần online làm trước D08; kiểm ID offline trong D08 sau khi dừng server): mở bài 06, mở mục báo lỗi bằng bàn phím/cảm ứng, chọn toàn bài hoặc từ f06-nver; kiểm mã hiển thị và link soạn sẵn. Mở bài thử, chọn f06-q1, đổi đáp án và kiểm link vẫn không chứa đáp án/tiến độ. Trong phiên học thử, kiểm cả hai loại báo lỗi; không có yêu cầu đăng nhập để học. Mở link GitHub chỉ khi chủ động muốn kiểm form, dùng dữ liệu tổng hợp và không nhấn Submit. GitHub công khai, có thể yêu cầu đăng nhập/mạng; nếu không mở form được ghi BLOCKED phần đó. Khi offline, mã ID vẫn xem được. Ghi PASS/FAIL/BLOCKED/NOT RUN cho UI/ID, privacy, keyboard/reflow, form prefill riêng. Không chia sẻ URL có dữ liệu cá nhân; không tạo issue thử trên repo public. D10: NOT RUN. Automated feedback checks Dev.20.12 PASS trên Chromium/WebKit; không thay physical QA hoặc form prefill thực tế.
 
@@ -225,3 +225,6 @@ Dev.20.13 CI #92/#93: 4/4 jobs, 8/8 readbacks, cả hai engine kiểm navigation
 D04 bổ sung (chỉ với candidate Dev.20.14 đã qua CI và verify-pair): mở bài đọc và phiên học, chọn từ, thử Nghe mẫu/Nghe chậm/Dừng nghe, đổi từ và rời màn hình khi đang đọc. Ghi OS/browser/version, có hay không voice local phù hợp, chất lượng âm thanh thực tế và khả năng dừng; không có voice ghi BLOCKED phần audio, vẫn kiểm học chữ/Pinyin, thông báo rõ và không fallback remote. Kiểm backup synthetic trước/sau thao tác không đổi. D08 kiểm lại sau dừng server/mất mạng, chỉ coi PASS audio offline khi nghe thực tế; không cài voice trả phí hoặc gửi dữ liệu cá nhân. D04/D08 phần TTS NOT RUN. Mock JS không thay kiểm âm thanh/phát âm thật.
 
 Dev.20.14 #98/#99: mock local Mandarin speech PASS trên cả Chromium/WebKit sau sửa harness; log ghi actual audio NOT RUN. External verify-pair và physical D01–D10 chưa chạy. Ghi riêng kết quả TTS có/không voice, offline, và các gate khác. Không suy diễn từ mock sang chất lượng phát âm.
+
+## Dev.20.15 — tự nhớ lại trong Sổ tay lỗi sai (chưa phát hành)
+D04 bổ sung (chỉ với Dev.20.15 sau CI/verify-pair): tạo lần kiểm tra sai bằng fixture tổng hợp. Sổ tay hiển thị câu hỏi/lựa chọn, không đánh dấu đáp án trước mở. Dùng Tab/Enter mở đáp án, kiểm giải thích và focus, thử ẩn lại/độc lập giữa các câu/rời tab quay lại. So JSON trước/sau thao tác, không đổi điểm/tiến độ/lịch FSRS. Luyện lại đúng bài, sổ tay chỉ còn lỗi từ lần mới nhất có chi tiết. Kiểm tràn ngang/zoom/reader trên máy thật. D04 phần này NOT RUN; Dev.20.14 không chứa sửa mới.
