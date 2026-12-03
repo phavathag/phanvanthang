@@ -37,6 +37,19 @@ def load_verified(archive, commit, revision, digest):
     return MappingProxyType(assets), actual
 
 
+def load_verified_pair(archive, compare, commit, revision, digest, compare_digest):
+    """Keep the primary's verified bytes; verify the companion before binding."""
+    release.check(isinstance(compare_digest, str) and
+                  re.fullmatch(r'(?:sha256:)?[0-9a-f]{64}', compare_digest),
+                  'Expected comparison archive digest required')
+    release.check(not archive.samefile(compare), 'Provide two distinct ZIP files')
+    assets, meta = load_verified(archive, commit, revision, digest)
+    other = release.verify(compare, commit, archive_sha256=compare_digest,
+                           expected_revision=revision)
+    release.check(meta == other, 'CI release inventories differ')
+    return assets, meta
+
+
 def select_asset(assets, target, host, expected_host):
     if host != expected_host or not target.startswith('/') or target.startswith('//'):
         return 400, None, None
@@ -94,9 +107,21 @@ def main(argv=None):
     parser.add_argument('--commit', required=True)
     parser.add_argument('--revision', required=True)
     parser.add_argument('--archive-sha256', required=True)
+    parser.add_argument('--compare', type=Path, help='Second CI ZIP; verify both before serving')
+    parser.add_argument('--compare-sha256', help='Expected SHA-256 of second CI ZIP')
     args = parser.parse_args(argv)
     try:
-        assets, meta = load_verified(args.archive, args.commit, args.revision, args.archive_sha256)
+        release.check((args.compare is None) == (args.compare_sha256 is None),
+                      'Provide --compare and --compare-sha256 together')
+        if args.compare is not None:
+            assets, meta = load_verified_pair(args.archive, args.compare, args.commit,
+                                              args.revision, args.archive_sha256,
+                                              args.compare_sha256)
+            print('PASS both CI ZIP digests, exact source commit and identical sealed inventory',
+                  flush=True)
+        else:
+            assets, meta = load_verified(args.archive, args.commit, args.revision, args.archive_sha256)
+            print('Single ZIP only; independent pair verification not performed.', flush=True)
         print('PASS verified PWA ZIP', meta['commit'], meta['revision'], len(assets), 'web files', flush=True)
         # Fresh OS-selected port; no LAN mode, no repository directory exposure.
         with ThreadingHTTPServer(('127.0.0.1', 0), make_handler(assets)) as server:

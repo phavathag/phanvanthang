@@ -242,6 +242,16 @@ Nếu không có py, dùng python hoặc python3. Ví dụ dùng push ZIP. Nếu
 
 Launcher chỉ bind IPv4 127.0.0.1 trên port OS chọn. Mở đúng URL /dist-pwa/ được in ra trong một **browser profile mới riêng biệt, không đăng nhập/sync**. Không dùng profile chứa tiến độ học thật, không mở website production song song trong profile đó. Không cần mở port firewall hoặc chia sẻ LAN. GET/HEAD chỉ phục vụ tài nguyên dist-pwa đã xác minh từ RAM. Không serve file ngoài inventory, manifest release, lockfiles, repository, backup hoặc log. Không giải nén ZIP artifact. Không phải server để công khai hoặc chạy lâu dài.
 
+## 2a. Phương án một lệnh — tooling mới, CI pending
+
+Sau khi xác minh CI đúng SHA của bản sửa launcher (xem HANDOFF/HEAD), lấy scripts/serve-verified-pwa.py và scripts/pwa-release.py từ **cùng exact tooling checkout đã PASS**, đặt tại thư mục scripts riêng cùng hai ZIP candidate Dev.20.19 nguyên vẹn. Không lấy tùy chọn mới từ source runtime cũ. Nếu CI chưa PASS, dùng phương án 2 bước mục 1–2.
+
+```powershell
+py -3 scripts/serve-verified-pwa.py dev2019-push.zip --compare dev2019-pr.zip --commit bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f --revision 5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841 --archive-sha256 0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c --compare-sha256 90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127
+```
+
+Bắt buộc hai archive khác nhau, đúng source, revision, hai digest, và sealed inventory; launcher chỉ mở loopback khi kiểm chứng cả hai thành công. Cần thấy dòng `PASS both CI ZIP digests, exact source commit and identical sealed inventory` rồi URL; nếu FAIL thì dừng, không bỏ --compare hay --compare-sha256 để vượt gate. Single ZIP mode cũ chỉ xác minh một ZIP, không thay kiểm cặp. Không trộn scripts khác SHA, không repin ZIP vì tooling-only. Không mở LAN, không nhập dữ liệu thật. Ghi exact tooling SHA, candidate SHA/revision, kết quả verify và D01–D10 vào báo cáo cục bộ.
+
 ## 3. Checklist thao tác thực tế (chưa chạy)
 
 Checklist dưới đây áp dụng candidate Dev.20.19 đã ghim. Bổ sung D02/D04: Enter nộp bài → focus kết quả; Enter Làm lại → focus radio đầu câu đầu, không tự chọn; backup parity, không thêm attempt khi reset. Smart Review due/free: focus empty/start/reveal/rating/advance/done, không tự mở đáp án hay chọn rating; free giữ nguyên JSON; khi rating lỗi không tiến thẻ; kiểm không giành focus từ nút khác trong lúc ghi. D08 kiểm focus/reveal offline. Chưa có kết quả kiểm thật.

@@ -5,6 +5,8 @@ import io
 import tempfile
 import unittest
 import zipfile
+from contextlib import redirect_stdout, redirect_stderr
+from unittest import mock
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -74,6 +76,98 @@ class ServeTest(unittest.TestCase):
             self.assertEqual(module.select_asset(assets, path, HOST, HOST)[0], 400)
         for host in (None, 'localhost:49152', 'other.example', '127.0.0.1:9999'):
             self.assertEqual(module.select_asset(assets, '/dist-pwa/', host, HOST)[0], 400)
+
+    def companion(self, files=None):
+        other = self.archive.with_name('companion.zip')
+        files = self.files if files is None else files
+        with zipfile.ZipFile(other, 'w', compression=zipfile.ZIP_STORED) as out:
+            for name in sorted(files, reverse=True):
+                out.writestr(name, files[name])
+            out.writestr(release.MANIFEST, release.canonical(release.metadata(files, SHA)))
+        return other, hashlib.sha256(other.read_bytes()).hexdigest()
+
+    def cli_args(self):
+        return [str(self.archive), '--commit', SHA, '--revision', self.meta['revision'],
+                '--archive-sha256', self.digest]
+
+    def launch_cli(self, extra=()):
+        stdout, stderr = io.StringIO(), io.StringIO()
+        # Mock only the socket server. ZIP hashing, sealed metadata checks and
+        # argument parsing run for real; no port or browser is needed.
+        with mock.patch.object(module, 'ThreadingHTTPServer') as server, \
+                mock.patch.object(module, 'make_handler', wraps=module.make_handler) as handler, \
+                redirect_stdout(stdout), redirect_stderr(stderr):
+            server.return_value.__enter__.return_value.server_port = 49152
+            result = module.main(self.cli_args() + list(extra))
+        return result, stdout.getvalue(), stderr.getvalue(), server, handler
+
+    def test_pair_cli_verifies_both_then_binds_loopback(self):
+        other, digest = self.companion()
+        self.assertNotEqual(self.digest, digest)
+        originals = [p.read_bytes() for p in (self.archive, other)]
+        code, stdout, stderr, server, handler = self.launch_cli(
+            ['--compare', str(other), '--compare-sha256', 'sha256:' + digest])
+        self.assertEqual((code, stderr), (0, ''))
+        self.assertIn('PASS both CI ZIP digests', stdout)
+        self.assertIn('Open http://127.0.0.1:49152/dist-pwa/', stdout)
+        self.assertLess(stdout.index('PASS both CI ZIP digests'), stdout.index('Open http:'))
+        server.assert_called_once()
+        self.assertEqual(server.call_args[0][0], ('127.0.0.1', 0))
+        server.return_value.__enter__.return_value.serve_forever.assert_called_once()
+        self.assertEqual(dict(handler.call_args[0][0]),
+                         {'/' + k: v for k, v in self.files.items() if k.startswith('dist-pwa/')})
+        self.assertEqual([p.read_bytes() for p in (self.archive, other)], originals)
+        self.assertEqual(set(self.archive.parent.iterdir()), {self.archive, other})
+
+    def test_pair_cli_refuses_bad_companion_before_bind(self):
+        other, digest = self.companion()
+        changed = dict(self.files)
+        changed['dist-pwa/index.html'] = b'other sealed build'
+        different, different_digest = self.companion(changed)
+        # Restore a valid companion after capturing the distinct sealed build.
+        distinct = other.with_name('different.zip')
+        different.rename(distinct)
+        other, digest = self.companion()
+        broken = other.with_name('broken.zip')
+        broken.write_bytes(b'not a ZIP')
+        cases = [
+            (other, '0' * 64),
+            (other, 'invalid'),
+            (distinct, different_digest),
+            (broken, hashlib.sha256(broken.read_bytes()).hexdigest()),
+            (self.archive, self.digest),
+            (other.with_name('missing.zip'), digest),
+        ]
+        for path, expected in cases:
+            with self.subTest(path=path.name, digest=expected):
+                code, stdout, stderr, server, handler = self.launch_cli(
+                    ['--compare', str(path), '--compare-sha256', expected])
+                self.assertEqual(code, 1)
+                self.assertIn('FAIL:', stderr)
+                self.assertNotIn('PASS both CI ZIP digests', stdout)
+                self.assertNotIn('Open http:', stdout)
+                server.assert_not_called()
+                handler.assert_not_called()
+
+    def test_pair_cli_requires_both_comparison_arguments(self):
+        other, digest = self.companion()
+        for extra in (['--compare', str(other)], ['--compare-sha256', digest]):
+            with self.subTest(extra=extra):
+                code, stdout, stderr, server, handler = self.launch_cli(extra)
+                self.assertEqual(code, 1)
+                self.assertIn('FAIL:', stderr)
+                self.assertEqual(stdout, '')
+                server.assert_not_called()
+                handler.assert_not_called()
+
+    def test_single_zip_cli_remains_explicitly_single(self):
+        code, stdout, stderr, server, handler = self.launch_cli()
+        self.assertEqual((code, stderr), (0, ''))
+        self.assertIn('Single ZIP only; independent pair verification not performed.', stdout)
+        self.assertNotIn('PASS both CI ZIP digests', stdout)
+        self.assertIn('PASS verified PWA ZIP', stdout)
+        server.assert_called_once()
+        handler.assert_called_once()
 
     def request(self, method, target='/dist-pwa/', hosts=(HOST,)):
         # Invoke the real BaseHTTPRequestHandler parser/writer over in-memory streams.
