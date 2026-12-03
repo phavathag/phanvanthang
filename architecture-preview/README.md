@@ -7,3 +7,5 @@ Node 22.12+. From repository root, run `node scripts/verify-architecture-lock.mj
 The lockfile comes from two successful Dev.15.1 CI runs. SHA-256: 4d11596f0a1dc6dc1c66ca2dde4f1497ffe9fe76fd374e76fb16a850803ad304. It is preserved byte-for-byte; package version remains Dev.15.1 because this change is build hardening only. Do not regenerate in CI. For an intentional dependency change, resolve a new lockfile in a controlled environment, inspect the diff, verify integrity and audit, and commit it with package.json.
 
 Next: [isolated data layer plan](../docs/ARCHITECTURE_DATA_LAYER.md). No deployment.
+
+Dev.16 adds a separate [data-layer QA package](data-layer/README.md), not imported by this React shell. The committed React lockfile remains unchanged.

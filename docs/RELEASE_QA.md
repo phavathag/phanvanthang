@@ -24,6 +24,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - Architecture preview artifacts 15673392774 and 15672417621. Lockfile bytes from both CI logs match independently computed SHA-256 4d11596f0a1dc6dc1c66ca2dde4f1497ffe9fe76fd374e76fb16a850803ad304. Dev.15.2 commits the verified lock and adds a reproducibility gate; no learner storage in React yet.
 - Data integration contract: [ARCHITECTURE_DATA_LAYER.md](ARCHITECTURE_DATA_LAYER.md).
 
+## Verified baseline (Dev.15.2)
+- [Push #24](https://github.com/phavathag/phanvanthang/actions/runs/47008021471) and [PR #25](https://github.com/phavathag/phanvanthang/actions/runs/47008028006): all jobs passed, including the committed architecture lock and reproducible React build.
+- Dev.16 adds a separate synthetic Dexie/Zod test package. No real learner database upgrade, no activation, no release claims until the adapter contract and new lockfile are verified.
+
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.
 - [ ] Push and PR jobs test the same recorded candidate head SHA and complete successfully.

@@ -146,3 +146,40 @@ jobs:
             architecture-preview/package-lock.json
           retention-days: 14
           if-no-files-found: error
+      - name: Resolve data-layer QA lockfile
+        working-directory: architecture-preview/data-layer
+        run: |
+          set -euo pipefail
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+          fi
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const bytes=readFileSync('package-lock.json');
+          const lock=JSON.parse(bytes.toString('utf8'));
+          for(const [path,p] of Object.entries(lock.packages)){
+            if(!path)continue;
+            const url=new URL(p.resolved);
+            if(url.protocol!=='https:'||url.host!=='registry.npmjs.org'||url.username||url.password||url.search||url.hash||!p.integrity)throw Error('Unexpected dependency source');
+          }
+          console.log('PVT_DATA_LOCK_SHA256 '+createHash('sha256').update(bytes).digest('hex'));
+          const encoded=bytes.toString('base64');
+          for(let i=0;i<encoded.length;i+=2000)console.log('PVT_DATA_LOCK_CHUNK '+encoded.slice(i,i+2000));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pvt-data-layer-lockfile
+          path: architecture-preview/data-layer/package-lock.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Install data-layer QA dependencies
+        working-directory: architecture-preview/data-layer
+        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Build data-layer QA
+        working-directory: architecture-preview/data-layer
+        run: npm run build
+      - run: python tests/data-layer-browser.py
+      - name: Audit data-layer QA dependencies
+        working-directory: architecture-preview/data-layer
+        run: npm audit --audit-level=high --registry=https://registry.npmjs.org

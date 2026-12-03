@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.16 (data layer QA, chưa phát hành)
+- Dev.15.2 cả push/PR CI xanh, npm ci và React build tái lập đạt.
+- Thêm Dexie/Zod AtomicBackend trên kho QA riêng; giữ createReviewStore/CAS và V3 validation. Không đọc/ghi kho học thật.
+- Thêm browser contract test native/Dexie, migration, rollback, FSRS thực, JSON restore, reload và corruption. Bootstrap lockfile QA qua CI do DNS cục bộ bị chặn; chưa nghiệm thu CI mới. Không merge/deploy.
+
 ## 0.2.0-dev.15.2 (dependency lock, chưa phát hành)
 - Xác nhận Dev.15.1 push/PR CI xanh, React/Vite build và QA hai engine đạt; npm audit 0 vulnerabilities tại thời điểm CI.
 - Commit lockfile thực 74 mục dependency từ hai CI, xác minh SHA-256; bỏ bootstrap tự sinh, thêm verifier lockfile và build React tái lập. Giữ app version Dev.15.1. CI mới chưa nghiệm thu.
