@@ -1,6 +1,7 @@
 # V0.2 Release Candidate – QA gate
 
 Status (2026-12-03): Dev.20.19 exact runtime bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f #118/#119 completed/success (4/4 jobs, 8/8 artifact readbacks). Candidate pinned in DEVICE_QA. Chromium/WebKit assessment and Smart Review focus, mock TTS, backup parity, offline and waiting update passed. Actual audio NOT RUN. External ZIP verification, physical acceptance, content review, production activation/rollback and owner approval remain pending. This docs-only checkpoint does not change runtime or release approval.
+QA tooling baseline #142/#143 PASS on `5d38a66356cfe2949c3c1aeb22b67eb84c90e6ae7741786f1813e4d764b26642` (8/8 device QA report tests each); audio chronology/offset fix with 2 additional regression methods is pending exact-HEAD CI. No new runtime or release approval.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)

@@ -20,7 +20,7 @@ Dev.20.19 `bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f`: [p
 | Reproducible artifacts | 8/8 readbacks, same revision/inventory, 71 files/1010528 bytes | CI PASS; external verify-pair pending |
 | Accessibility | Chromium/WebKit assessment/Smart Review focus, keyboard, 320px, mock TTS | Automated PASS; native zoom/reader/audio/device pending |
 | Performance | +473 byte so Dev.20.18; chưa đo thiết bị thật | Timing pending |
-| Physical device | Candidate ghim; D01–D10, D04 assessment/review focus/audio thật, D08 offline; checker hồ sơ ở DEVICE_QA §4a (CI mới pending) | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt; checker không phê duyệt |
+| Physical device | Candidate ghim; D01–D10, D04 assessment/review focus/audio thật, D08 offline; checker hồ sơ ở DEVICE_QA §4a (baseline #142/#143 8/8 PASS; chronology fix 10 tests pending) | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt; checker không phê duyệt |
 | Content | Foundation 6/36/36/45, phản biện độc lập và rights chưa đủ | Pending, không chứng nhận HSK |
 | Migration/activation | Synthetic rehearsal/checkpoint đã PASS trên baseline; Dev.20.19 regression PASS | Actual activation/old-app rollback pending |
 | Owner approval | Chưa phê duyệt merge/deploy/staging hoặc migration | Pending |

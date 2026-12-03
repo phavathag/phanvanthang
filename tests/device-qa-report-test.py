@@ -84,6 +84,39 @@ class DeviceQA(unittest.TestCase):
         data['steps']['D09']['status'] = 'BLOCKED'
         self.assertIn('D09', module.inspect(data)['blockers'])
 
+    def test_audio_records_are_inside_enclosing_step_and_after_online_steps(self):
+        # Valid: equivalent UTC timestamps with a different explicit offset.
+        data = full()
+        data['audio']['online']['observed_at'] = '2026-01-01T08:04:00+07:00'
+        data['audio']['offline']['observed_at'] = '2026-01-01T08:09:30+07:00'
+        self.assertEqual(module.inspect(data)['blockers'], ['external-verify-pair'])
+        for change in (
+            lambda d: d['audio']['online'].update(observed_at='2026-01-01T01:04:01Z'),
+            lambda d: d['audio']['offline'].update(observed_at='2026-01-01T01:09:00Z'),
+            lambda d: d['audio']['offline'].update(observed_at='2026-01-01T01:10:01Z'),
+            lambda d: (d['steps'].update(D04=module.pending()), d['audio']['online'].update(status='FAIL')),
+            lambda d: (d['steps'].update(D08=module.pending()), d['audio']['offline'].update(status='FAIL')),
+            lambda d: (d['steps']['D08'].update(status='BLOCKED'), d['audio']['offline'].update(status='FAIL')),
+        ):
+            data = full()
+            change(data)
+            with self.assertRaises(ValueError):
+                module.inspect(data)
+        # An actual blocker is still a legitimate record, never a PASS.
+        data = full()
+        data['steps']['D08']['status'] = 'BLOCKED'
+        data['audio']['offline']['status'] = 'BLOCKED'
+        data['timing']['offline'] = []
+        self.assertIn('audio-offline', module.inspect(data)['blockers'])
+
+    def test_timestamp_rejects_noncanonical_offsets(self):
+        for stamp in ('2026-01-01T01:04:00+00:60', '2026-01-01T01:04:00-01:99',
+                      '2026-01-01T01:04:00+24:00'):
+            with self.subTest(stamp=stamp), self.assertRaises(ValueError):
+                module.timestamp(stamp)
+        self.assertEqual(module.timestamp('2026-01-01T08:04:00+07:00'),
+                         module.timestamp('2026-01-01T01:04:00Z'))
+
     def test_environment_and_actual_audio_fields(self):
         for key, value in (('isolated_profile', False), ('synthetic_only', False),
                            ('native_zoom_percent', 100), ('reader', None), ('local_voice', None),

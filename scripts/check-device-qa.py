@@ -65,7 +65,7 @@ def template(pin=PIN):
 
 def timestamp(value):
     require(isinstance(value, str) and re.fullmatch(
-        r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})', value),
+        r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)', value),
         'Expected timestamp with explicit offset')
     result = datetime.fromisoformat(value.replace('Z', '+00:00'))
     require(result.utcoffset() is not None, 'Timezone required')
@@ -124,6 +124,18 @@ def validate_report(data, pin=PIN):
         require(steps['D08']['status'] == 'PASS', 'Offline audio PASS needs offline step PASS')
     if audio['online']['status'] == 'PASS':
         require(steps['D04']['status'] in ('PASS', 'FAIL'), 'Online audio needs observed D04')
+    # Audio records belong to the corresponding step, not merely to this report.
+    # Equal timestamps are allowed for an audio check and its enclosing step.
+    for audio_id, step_id in (('online', 'D04'), ('offline', 'D08')):
+        if audio_id not in audio_times:
+            continue
+        require(step_id in step_times, 'Audio record needs its enclosing step')
+        require(audio_times[audio_id] <= step_times[step_id], 'Audio after step completion')
+        if audio[audio_id]['status'] in ('PASS', 'FAIL'):
+            require(steps[step_id]['status'] in ('PASS', 'FAIL'), 'Audio needs observed step')
+    if 'offline' in audio_times and steps['D08']['status'] in ('PASS', 'FAIL'):
+        require(all(at < audio_times['offline'] for k, at in step_times.items() if k != 'D08'),
+                'Offline audio must follow recorded online steps')
     if audio_times.keys() >= {'online', 'offline'}:
         require(audio_times['online'] < audio_times['offline'], 'Audio order mismatch')
 
