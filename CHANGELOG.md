@@ -1,5 +1,8 @@
 # Changelog
 
+## Dev.20.12 — checkpoint QA (chưa phát hành; app ID không đổi)
+Dev.20.12 source `75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e`: [push #86](https://github.com/phavathag/phanvanthang/actions/runs/47064595563) và [PR #87](https://github.com/phavathag/phanvanthang/actions/runs/47064605715) completed/success, 4/4 jobs, 8/8 readbacks. PR #87 attempt đầu browser job 144108270518 thất bại tại npm ci PWA vì EIDLETIMEOUT registry.npmjs.org:443; chạy lại và đạt, không đổi lockfile hoặc hạ gate. App ID vẫn dev.20.12. Candidate PWA 71 files/1005138 bytes (+2458 bytes so Dev.20.11), revision `0e622984c145f2344b43a10fc3425616838c62e4aec28dc0248cadef67962192`. Hai ZIP đúng SHA đã tải; kiểm chứng độc lập ngoài runner chưa chạy được vì container/Python ClientError. Xem DEVICE_QA.md để chạy verify-pair và D01–D10 bằng dữ liệu tổng hợp. Physical QA, content review, mobile/staging, activation/rollback, PR1 native/approval và release approval vẫn pending. Chỉ cập nhật tài liệu; không đổi runtime, catalog, schema, lockfiles, Blueprint hoặc production.
+
 ## 0.2.0-dev.20.12 (chưa phát hành)
 Dev.20.11 đã đạt Push #84/PR #85 (4/4 jobs, 8/8 readbacks, 15 preflight/checkpoint, 5 launcher tests). Dev.20.12 bổ sung báo lỗi giáo trình tự nguyện theo ID tại bài đọc, quiz và phiên học; tạo link soạn sẵn GitHub, không tự gửi hoặc đưa dữ liệu học vào URL. 3/3 Node tests local trực tiếp, CI/typecheck/browser mới chưa nghiệm thu; app/PWA dev.20.12. Giữ catalog/schema/dependencies, không merge/deploy/migrate. Desktop kit cũ chỉ dùng làm baseline.
 

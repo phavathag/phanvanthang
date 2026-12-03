@@ -1,8 +1,33 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.10 bổ sung launcher QA, app candidate Dev.20.9 đã qua hai CI. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.12 source CI đã xanh; candidate mới cần verify-pair ngoài runner trước khi dùng. Dev.20.9 là baseline đã kiểm độc lập. Không thay đổi production.
 
-## 1. Candidate baseline đã kiểm chứng (app dev.20.9, không chứa feedback Dev.20.12)
+## 1. Candidate hiện tại Dev.20.12 — CI PASS, external verify-pair pending
+
+| Thuộc tính | Giá trị |
+|---|---|
+| Source SHA | `75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e` |
+| App/PWA build ID | dev.20.12 |
+| Manifest revision | `0e622984c145f2344b43a10fc3425616838c62e4aec28dc0248cadef67962192` |
+| CI push | [push #86](https://github.com/phavathag/phanvanthang/actions/runs/47064595563) |
+| CI PR | [PR #87](https://github.com/phavathag/phanvanthang/actions/runs/47064605715) (rerun success) |
+| Push ZIP | [artifact 15699427089](https://github.com/phavathag/phanvanthang/actions/runs/47064595563/artifacts/15699427089) |
+| Push ZIP SHA-256 | `75d6e0dbb66747fa3f028370ccf0a09376bf796a0d1ad9dd3d1b3f9484427e53` |
+| PR ZIP | [artifact 15699762534](https://github.com/phavathag/phanvanthang/actions/runs/47064605715/artifacts/15699762534) |
+| PR ZIP SHA-256 | `c4c888e90aea22910063d275ecda5d05acb8248c0bfa603fbff3a595a76f37ec` |
+| Inventory | 71 files, 1005138 bytes (69 web files + 2 lockfiles; manifest riêng) |
+
+Hai ZIP mỗi file 331258 bytes theo GitHub API; 8/8 CI readbacks PASS, cùng manifest revision. Đã tải hai ZIP nhưng container/Python báo ClientError, chưa chạy verify-pair ngoài runner. Không coi metadata là kiểm độc lập. Tải đúng hai artifact ID trên (có thể cần đăng nhập GitHub; không bắt buộc tài khoản khi học), lưu nguyên ZIP với tên dev2012-push.zip và dev2012-pr.zip. Artifact có hạn lưu giữ; nếu hết hạn, dùng candidate mới đã xác minh và cập nhật mọi tham số. Lấy scripts/serve-verified-pwa.py, scripts/pwa-release.py và tests/fixtures/device-qa từ [source SHA đã kiểm thử](https://github.com/phavathag/phanvanthang/tree/75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e), không dùng bản không rõ nguồn.
+
+Trước launcher, chạy trong PowerShell tại thư mục chứa scripts và hai ZIP:
+
+```powershell
+py -3 scripts/pwa-release.py verify-pair dev2012-push.zip --compare dev2012-pr.zip --commit 75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e --revision 0e622984c145f2344b43a10fc3425616838c62e4aec28dc0248cadef67962192 --archive-sha256 75d6e0dbb66747fa3f028370ccf0a09376bf796a0d1ad9dd3d1b3f9484427e53 --compare-sha256 c4c888e90aea22910063d275ecda5d05acb8248c0bfa603fbff3a595a76f37ec
+```
+
+Chỉ tiếp tục nếu lệnh báo PASS cả pair và inventory 71 files/1005138 bytes. Nếu thất bại, dừng, giữ ZIP, ghi lỗi; không bỏ tham số hoặc seal lại. Nếu không có py, dùng python hoặc python3.
+
+## 1a. Candidate baseline đã kiểm chứng (app dev.20.9, không chứa feedback Dev.20.12)
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -21,13 +46,13 @@ Hai ZIP 330456 bytes mỗi file, đã chạy verify-pair thành công ngoài run
 
 ## 2. Chạy desktop (Windows, macOS, Linux)
 
-Yêu cầu Python 3.9+ có thư viện chuẩn, launcher và pwa-release.py trong cùng thư mục scripts của branch Dev.20.10. Không npm install, không mạng runtime. Nếu dùng gói QA tải xuống, giải nén **gói QA ngoài** vào thư mục mới; giữ ZIP artifact bên trong nguyên vẹn. Mở PowerShell tại thư mục chứa scripts và ZIP, ví dụ tên ZIP `pvt-react-pwa-preview.zip` (đổi tên file tải về nếu cần).
+Yêu cầu Python 3.9+ có thư viện chuẩn, launcher và pwa-release.py trong cùng thư mục scripts của source SHA candidate ở mục 1; chạy verify-pair trước. Không npm install, không mạng runtime. Nếu dùng gói QA tải xuống, giải nén **gói QA ngoài** vào thư mục mới; giữ ZIP artifact bên trong nguyên vẹn. Mở PowerShell tại thư mục chứa scripts và ZIP, dùng đúng tên ZIP `dev2012-push.zip` sau khi verify-pair PASS.
 
 ```powershell
-py -3 scripts/serve-verified-pwa.py pvt-react-pwa-preview.zip --commit 83a9fa9c56d1244979b8ba6d55abaa2488fd19712c0e77f577b356e5cec25fbd --revision 2ced311fdb36909d24b3c262ebb9ccb5385cfcde67a79ce45f71c263ff31c1e3 --archive-sha256 76243d82b930681cb7ea2be3ca3fe4415d6ee2ac35b84792fd2c6a3384885377
+py -3 scripts/serve-verified-pwa.py dev2012-push.zip --commit 75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e --revision 0e622984c145f2344b43a10fc3425616838c62e4aec28dc0248cadef67962192 --archive-sha256 75d6e0dbb66747fa3f028370ccf0a09376bf796a0d1ad9dd3d1b3f9484427e53
 ```
 
-Nếu không có lệnh py, dùng python (Python 3.9+) hoặc python3. Ví dụ trên dùng **push** ZIP, nếu dùng PR ZIP thì thay archive digest bằng digest PR trong bảng. Nếu verification thất bại, dừng; không bỏ tham số hoặc seal lại ZIP để vượt qua.
+Nếu không có lệnh py, dùng python (Python 3.9+) hoặc python3. Ví dụ trên dùng **push** ZIP, nếu dùng PR ZIP thì thay cả tên tệp và archive digest bằng giá trị PR ở mục 1. Nếu verification thất bại, dừng; không bỏ tham số hoặc seal lại ZIP để vượt qua.
 
 Launcher chỉ bind IPv4 127.0.0.1 trên port OS chọn. Mở đúng URL /dist-pwa/ được in ra trong một **browser profile mới riêng biệt, không đăng nhập/sync**. Không dùng profile chứa tiến độ học thật, không mở website production song song trong profile đó. Không cần mở port firewall hoặc chia sẻ LAN. GET/HEAD chỉ phục vụ tài nguyên dist-pwa đã xác minh từ RAM. Không serve file ngoài inventory, manifest release, lockfiles, repository, backup hoặc log. Không giải nén ZIP artifact. Không phải server để công khai hoặc chạy lâu dài.
 
@@ -37,7 +62,7 @@ Mỗi lượt ghi thiết bị/OS/browser/version, exact source SHA, revision, n
 
 | ID | Thao tác | Mong đợi |
 |---|---|---|
-| D01 | Mở URL mới; kiểm build ID, đủ năm màn hình, bài 06/deep link; back/forward | dev.20.9, đúng tiêu đề, không lỗi/tràn ngang |
+| D01 | Mở URL mới; kiểm build ID, đủ năm màn hình, bài 06/deep link; back/forward | dev.20.12, đúng tiêu đề, không lỗi/tràn ngang |
 | D02 | Tab đầu, Enter skip; Tab/Shift+Tab qua nav, quiz, tệp, nút FSRS; zoom thật 200% và text size của hệ điều hành nếu có | Focus rõ, không trap hoặc nội dung mất; ghi native zoom riêng |
 | D03 | NVDA/VoiceOver/TalkBack hoặc reader có sẵn: tiêu đề, main, Hán/Pinyin, lựa chọn quiz, pressed state, alert, status | Ghi cách đọc thực tế và điểm chưa phù hợp; không kết luận WCAG |
 | D04 | Phiên trống, học từ, làm bài và ôn đến hạn; thử các mức đánh giá, luyện tự do | Tiến độ/lịch cập nhật đúng, free practice không đổi lịch; không dùng điểm HSK giả |
@@ -45,6 +70,7 @@ Mỗi lượt ghi thiết bị/OS/browser/version, exact source SHA, revision, n
 | D06 | Hai tab cùng checkpoint, lưu từ A rồi B với revision cũ; export B | B báo xung đột, không ghi đè A, RAM B xuất được; autosave mặc định tắt |
 | D07 | Luyện viết Hanzi bằng chuột/cảm ứng; kiểm tải glyph | Có hướng dẫn và asset cục bộ, không chấm điểm HSK |
 | D09 | Nếu browser cho cài PWA, thử từ profile QA rồi mở lại khi server còn chạy | Ghi thực tế khả năng install và launch; nếu không hỗ trợ thì BLOCKED hoặc FAIL theo nguyên nhân |
+| D10 | Kiểm báo lỗi theo ID tại bài đọc, quiz, phiên học; xem mục Dev.20.12 cuối tài liệu | Không tự gửi, chỉ ID catalog; không chứa đáp án/tiến độ |
 | D08 | Chờ Service Worker báo ready; reload online; lưu và export synthetic JSON; **dừng server bằng Ctrl+C ở cuối lượt**, reload đúng URL cũ và thử đường dẫn/bài học mới | Worker phục vụ offline, checkpoint phục hồi nếu đã lưu; không coi cache có thể không bị xóa |
 
 D08 thực hiện cuối vì launcher không tái sử dụng port cố định; chạy launcher lại tạo origin khác. Không dùng nó cho two-version waiting-update QA cùng origin; CI đã kiểm synthetic update, kiểm thật cần quy trình staging riêng được duyệt. Trước reload/thoát luôn lưu hoặc xuất JSON tổng hợp. Dừng launcher không xóa IndexedDB/cache. Không xóa dữ liệu browser toàn cục để thử; chỉ đóng hoặc bỏ profile QA riêng sau khi lưu evidence. 
@@ -83,6 +109,7 @@ D05: NOT RUN (ghi từng fixture nếu đã thử)
 D06: NOT RUN
 D07: NOT RUN
 D09: NOT RUN (trước D08)
+D10: NOT RUN (UI/ID, privacy, keyboard/reflow, form prefill riêng; trước D08)
 D08: NOT RUN (cuối lượt)
 Cold ms: NOT RUN
 Warm ms: NOT RUN
@@ -108,6 +135,6 @@ Owner review: PENDING
 
 ## Dev.20.12 — D10: Báo lỗi giáo trình (chưa chạy trên thiết bị thật)
 
-Gói Desktop QA Dev.20.11 đã cung cấp trước đó chứa app dev.20.9, chỉ dùng cho baseline D01-D09. Sau khi Dev.20.12 CI xanh, lấy artifact mới đúng source SHA/revision/digest theo hướng dẫn trên, cập nhật candidate header/build ID và báo cáo; không dùng digest cũ với ZIP mới. Không triển khai công khai.
+Gói Desktop QA Dev.20.11 đã cung cấp trước đó chứa app dev.20.9, chỉ dùng cho baseline D01-D09. Dev.20.12 CI đã xanh; candidate header mục 1 đã cập nhật. Kiểm verify-pair trước khi dùng; không dùng digest cũ với ZIP mới. Không triển khai công khai.
 
-D10 (làm trước D08): mở bài 06, mở mục báo lỗi bằng bàn phím/cảm ứng, chọn toàn bài hoặc từ f06-nver; kiểm mã hiển thị và link soạn sẵn. Mở bài thử, chọn f06-q1, đổi đáp án và kiểm link vẫn không chứa đáp án/tiến độ. Trong phiên học thử, kiểm cả hai loại báo lỗi; không có yêu cầu đăng nhập để học. Mở link GitHub chỉ khi chủ động muốn kiểm form, dùng dữ liệu tổng hợp và không nhấn Submit. GitHub công khai, có thể yêu cầu đăng nhập/mạng; nếu không mở form được ghi BLOCKED phần đó. Khi offline, mã ID vẫn xem được. Ghi PASS/FAIL/BLOCKED/NOT RUN cho UI/ID, privacy, keyboard/reflow, form prefill riêng. Không chia sẻ URL có dữ liệu cá nhân; không tạo issue thử trên repo public. D10: NOT RUN. CI mới chưa nghiệm thu.
+D10 (làm trước D08): mở bài 06, mở mục báo lỗi bằng bàn phím/cảm ứng, chọn toàn bài hoặc từ f06-nver; kiểm mã hiển thị và link soạn sẵn. Mở bài thử, chọn f06-q1, đổi đáp án và kiểm link vẫn không chứa đáp án/tiến độ. Trong phiên học thử, kiểm cả hai loại báo lỗi; không có yêu cầu đăng nhập để học. Mở link GitHub chỉ khi chủ động muốn kiểm form, dùng dữ liệu tổng hợp và không nhấn Submit. GitHub công khai, có thể yêu cầu đăng nhập/mạng; nếu không mở form được ghi BLOCKED phần đó. Khi offline, mã ID vẫn xem được. Ghi PASS/FAIL/BLOCKED/NOT RUN cho UI/ID, privacy, keyboard/reflow, form prefill riêng. Không chia sẻ URL có dữ liệu cá nhân; không tạo issue thử trên repo public. D10: NOT RUN. Automated feedback checks Dev.20.12 PASS trên Chromium/WebKit; không thay physical QA hoặc form prefill thực tế.

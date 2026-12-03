@@ -10,18 +10,18 @@
 
 ## Gate trước release — trạng thái hiện tại (2026-12-03)
 
-Baseline CI xanh gần nhất: Dev.20.11 `d73fb4f8ad7e521cfee2f4e82aa6eb09497e48e7360bcf25a341ccce3c4399b9` (push #84, PR #85). Dev.20.12 thay đổi React feedback UI/build ID, cần xác minh CI HEAD mới; chưa phải candidate được phê duyệt. Desktop kit cũ chỉ chứa app Dev.20.9; không gán chứng cứ SHA cũ cho SHA mới.
+Baseline CI xanh gần nhất: Dev.20.12 `75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e` (push #86, PR #87 sau rerun). External ZIP verify-pair chưa chạy được. Chưa phải candidate được phê duyệt; checkpoint tài liệu có HEAD/CI riêng. Desktop kit cũ chỉ chứa app Dev.20.9; không gán chứng cứ SHA cũ cho SHA mới.
 
 | Gate | Evidence hiện có | Trạng thái |
 |---|---|---|
 | PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 check/status chưa xác minh | Source QA đạt; native/approval pending |
-| Exact candidate CI | Dev.20.11 push #84/PR #85, 4/4 jobs, đúng checkout SHA | Baseline đạt; Dev.20.12 pending |
-| Reproducible artifacts | Dev.20.11 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI đạt baseline; external check exact release SHA pending |
+| Exact candidate CI | Dev.20.12 push #86/PR #87, 4/4 jobs, đúng checkout SHA | Source CI đạt; HEAD tài liệu kiểm riêng |
+| Reproducible artifacts | Dev.20.12 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI đạt; Dev.20.12 verify-pair ngoài runner pending |
 | Accessibility | Chromium/WebKit 320px, keyboard/focus/language; desktop checklist D02/D03 và D10 mới chưa chạy | Automated đạt; native zoom/reader/device pending |
-| Performance | 71 files/1002680 bytes không tăng; chưa đo thiết bị thật | Timing pending |
-| Physical device | Launcher và fixture tổng hợp sẵn; cần candidate mới; không có báo cáo D01-D10 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
+| Performance | 71 files/1005138 bytes (+2458); chưa đo thiết bị thật | Timing pending |
+| Physical device | Launcher và fixture tổng hợp sẵn; candidate mới có SHA/revision/digest, cần verify-pair; không có báo cáo D01-D10 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
 | Content | Foundation 6/36/36/45, audit tham chiếu đã ghi riêng; cần phản biện ở chat riêng, kiểm nguồn/rights | Pending, không chứng nhận HSK |
-| Migration/activation | 15 source tests + 12 lượt rehearsal và strict checkpoint baseline; preflight/cutover proposal | Synthetic QA đạt baseline; actual activation/old-app rollback pending |
+| Migration/activation | 18 source tests (15 preflight/checkpoint + 3 feedback) + 12 lượt rehearsal và strict checkpoint Dev.20.12; preflight/cutover proposal | Synthetic QA đạt baseline; actual activation/old-app rollback pending |
 | Owner approval | Chưa có phê duyệt merge/deploy/staging hoặc migration | Pending |
 
 Không tự nâng trạng thái gate khi chưa có evidence. Phần lịch sử dưới đây giữ nguyên để truy vết.
@@ -169,3 +169,6 @@ Dev.20.4 expected CI log per same-repo run: one `PASS PWA upload readback`, thre
 
 ## Dev.20.12 — Content feedback by stable IDs (2026-12-03, chưa phát hành)
 Dev.20.11 đã đạt Push #84/PR #85 (4/4 jobs, 8/8 readbacks, 15 preflight/checkpoint, 5 launcher tests). Dev.20.12 bổ sung báo lỗi giáo trình tự nguyện theo ID tại bài đọc, quiz và phiên học; tạo link soạn sẵn GitHub, không tự gửi hoặc đưa dữ liệu học vào URL. 3/3 Node tests local trực tiếp, CI/typecheck/browser mới chưa nghiệm thu; app/PWA dev.20.12. Giữ catalog/schema/dependencies, không merge/deploy/migrate. Desktop kit cũ chỉ dùng làm baseline.
+
+## Dev.20.12 — checkpoint nghiệm thu CI và candidate Desktop QA (2026-12-03; chưa phát hành)
+Dev.20.12 source `75f1fa9f8d9a7ac048c6e4abfa3a649489c8111e014be5bf6ac640564f8d591e`: [push #86](https://github.com/phavathag/phanvanthang/actions/runs/47064595563) và [PR #87](https://github.com/phavathag/phanvanthang/actions/runs/47064605715) completed/success, 4/4 jobs, 8/8 readbacks. PR #87 attempt đầu browser job 144108270518 thất bại tại npm ci PWA vì EIDLETIMEOUT registry.npmjs.org:443; chạy lại và đạt, không đổi lockfile hoặc hạ gate. App ID vẫn dev.20.12. Candidate PWA 71 files/1005138 bytes (+2458 bytes so Dev.20.11), revision `0e622984c145f2344b43a10fc3425616838c62e4aec28dc0248cadef67962192`. Hai ZIP đúng SHA đã tải; kiểm chứng độc lập ngoài runner chưa chạy được vì container/Python ClientError. Xem DEVICE_QA.md để chạy verify-pair và D01–D10 bằng dữ liệu tổng hợp. Physical QA, content review, mobile/staging, activation/rollback, PR1 native/approval và release approval vẫn pending. Chỉ cập nhật tài liệu; không đổi runtime, catalog, schema, lockfiles, Blueprint hoặc production.
