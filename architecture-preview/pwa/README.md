@@ -11,3 +11,5 @@ CI runs normal and data QA, locked PWA install, reproducible builds, real outage
 Dev.19 adds a fourth package architecture-preview/hanzi for local writing practice. Install it before builds; lockfile capture/acceptance pending. PWA precaches the local iframe and JSON/TXT assets, no CDN. Artifact verifier includes Hanzi lockfile and license resources; build IDs dev.19 and dev.19-update-qa. Earlier three lockfiles unchanged. No production activation.
 
 Dev.19.1 commits the Hanzi lockfile, removes its bootstrap, and verifies index/glyph bytes before rendering. Install all four packages using npm ci; build IDs dev.19.1 and dev.19.1-update-qa. Dev.19 two-engine normal/offline writing passed, both PWA ZIPs independently verified. New CI pending.
+
+Dev.19.2 builds the expanded Foundation catalog and derived Hanzi subset. Build IDs dev.19.2 / dev.19.2-update-qa; four lockfiles unchanged. New CI pending. Before downgrading, keep the pre-expansion JSON; older catalogs reject unknown new word IDs. No production deployment.

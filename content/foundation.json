@@ -24,6 +24,14 @@
     {
       "title": "Cambridge Dictionary – name (ngữ cảnh giới thiệu tên)",
       "url": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/name"
+    },
+    {
+      "title": "The Open University – OpenLearn, Beginners’ Chinese: 4 Basic numbers (đối chiếu 0–11 và cách ghép số, truy cập 03/12/2026)",
+      "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=106502&section=6"
+    },
+    {
+      "title": "NetChai – Chinese Numbers (đối chiếu Pinyin số đếm và cách ghép số, truy cập 03/12/2026)",
+      "url": "https://chinese.netchai.jp/chinese-numbers/"
     }
   ],
   "lessons": [
@@ -336,6 +344,316 @@
           "explanation": "Dùng 我叫 + tên để nói tên mình. Ví dụ: 我叫小安。 (Wǒ jiào Xiǎo Ān.) – Tôi tên là Tiểu An."
         }
       ]
+    },
+    {
+      "id": "foundation-03",
+      "title": "Số đếm từ 0 đến 5",
+      "objective": "Đọc, nhận biết và viết sáu số đếm đầu tiên; nhận diện dấu bốn thanh cơ bản.",
+      "status": "source-checked",
+      "version": "0.2.0-dev.19.2",
+      "intro": [
+        "Đếm từ 0 đến 5: 零、一、二、三、四、五. Tập đọc chậm từng số trước khi đọc cả dãy.",
+        "Pinyin có bốn thanh cơ bản: thanh 1 (¯) cao đều; thanh 2 (´) lên; thanh 3 (ˇ) thường thấp, có thể hạ rồi lên khi đọc riêng; thanh 4 (`) hạ nhanh. Dấu thanh ghi âm đọc từ điển, không phải mọi biến thể trong lời nói.",
+        "Đọc 一 riêng lẻ là yī. Ở bài này chỉ luyện số đếm; quy tắc biến điệu và lượng từ sẽ học sau. Đây là bài nhập môn, không phải bài thi HSK."
+      ],
+      "words": [
+        {
+          "id": "f03-ling",
+          "hanzi": "零",
+          "pinyin": "líng",
+          "meaning": "Không (0)",
+          "note": "Khi đếm, 零 là số 0; líng mang thanh 2, giọng đi lên.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-yi",
+          "hanzi": "一",
+          "pinyin": "yī",
+          "meaning": "Một (1)",
+          "note": "Đọc số một riêng lẻ là yī, thanh 1. Trong cụm từ, 一 có thể biến điệu; bài này học cách đọc số đếm.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-er",
+          "hanzi": "二",
+          "pinyin": "èr",
+          "meaning": "Hai (2)",
+          "note": "Đọc èr với thanh 4. Đây là số hai khi đếm; cách dùng 两 trước lượng từ sẽ học sau.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-san",
+          "hanzi": "三",
+          "pinyin": "sān",
+          "meaning": "Ba (3)",
+          "note": "Thanh 1; đọc âm đầu s, giữ giọng cao tương đối đều.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-si",
+          "hanzi": "四",
+          "pinyin": "sì",
+          "meaning": "Bốn (4)",
+          "note": "Thanh 4; không nhầm sì với sān (ba) hoặc shí (mười).",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f03-wu",
+          "hanzi": "五",
+          "pinyin": "wǔ",
+          "meaning": "Năm (5)",
+          "note": "Thanh 3. Học dấu thanh từ điển; trong lời nói nối tiếp, cách thể hiện thanh 3 có thể thay đổi.",
+          "source": [
+            6,
+            7
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "f03-q1",
+          "word": "f03-ling",
+          "prompt": "Chữ nào biểu thị số 0?",
+          "options": [
+            "一",
+            "零",
+            "三"
+          ],
+          "answer": 1,
+          "explanation": "零 (líng) là số 0."
+        },
+        {
+          "id": "f03-q2",
+          "word": "f03-yi",
+          "prompt": "Pinyin của 一 khi đọc riêng là gì?",
+          "options": [
+            "yī",
+            "yì",
+            "yǐ"
+          ],
+          "answer": 0,
+          "explanation": "Khi đọc riêng số một, 一 có âm yī, thanh 1."
+        },
+        {
+          "id": "f03-q3",
+          "word": "f03-er",
+          "prompt": "二 biểu thị số nào?",
+          "options": [
+            "5",
+            "3",
+            "2"
+          ],
+          "answer": 2,
+          "explanation": "二 (èr) là số 2."
+        },
+        {
+          "id": "f03-q4",
+          "word": "f03-san",
+          "prompt": "Chọn chữ biểu thị số 3.",
+          "options": [
+            "三",
+            "四",
+            "二"
+          ],
+          "answer": 0,
+          "explanation": "三 (sān) là số 3."
+        },
+        {
+          "id": "f03-q5",
+          "word": "f03-si",
+          "prompt": "Pinyin đúng của 四 là gì?",
+          "options": [
+            "sān",
+            "sì",
+            "shí"
+          ],
+          "answer": 1,
+          "explanation": "四 đọc sì, thanh 4; 十 đọc shí, thanh 2."
+        },
+        {
+          "id": "f03-q6",
+          "word": "f03-wu",
+          "prompt": "Dấu thanh trong wǔ là thanh mấy?",
+          "options": [
+            "Thanh 1",
+            "Thanh 4",
+            "Thanh 3"
+          ],
+          "answer": 2,
+          "explanation": "Dấu ˇ trên u của wǔ là thanh 3; 五 là số 5."
+        }
+      ],
+      "passCount": 5
+    },
+    {
+      "id": "foundation-04",
+      "title": "Số đếm từ 6 đến 11",
+      "objective": "Đọc, nhận biết sáu mục số đếm 6–11; hiểu cách ghép số hàng chục và hàng đơn vị đến 99.",
+      "status": "source-checked",
+      "version": "0.2.0-dev.19.2",
+      "intro": [
+        "Ôn 0–5, rồi đếm tiếp 六、七、八、九、十、十一.",
+        "Với số 11–19, đặt 十 trước hàng đơn vị: chẳng hạn 十三 là 13. Với 20–99, đặt chữ số hàng chục trước 十, thêm chữ số hàng đơn vị nếu khác 0: 二十 là 20, 二十六 là 26.",
+        "Chỉ sáu mục từ trong bài được đưa vào lịch ôn. Các số ghép trong phần giải thích là ví dụ để suy luận, không phải các mục từ riêng. Chưa đánh giá phát âm bằng giọng nói."
+      ],
+      "words": [
+        {
+          "id": "f04-liu",
+          "hanzi": "六",
+          "pinyin": "liù",
+          "meaning": "Sáu (6)",
+          "note": "Thanh 4; dấu thanh nằm trên u trong liù.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-qi",
+          "hanzi": "七",
+          "pinyin": "qī",
+          "meaning": "Bảy (7)",
+          "note": "Thanh 1. Âm đầu q khác âm đầu j và x trong hệ thống Pinyin.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-ba",
+          "hanzi": "八",
+          "pinyin": "bā",
+          "meaning": "Tám (8)",
+          "note": "Thanh 1; luyện phân biệt bā với wǔ (năm).",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-jiu",
+          "hanzi": "九",
+          "pinyin": "jiǔ",
+          "meaning": "Chín (9)",
+          "note": "Thanh 3; dấu thanh trên u trong jiǔ.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-shi",
+          "hanzi": "十",
+          "pinyin": "shí",
+          "meaning": "Mười (10)",
+          "note": "Thanh 2. 十 có thể đứng một mình để biểu thị số mười.",
+          "source": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "f04-shiyi",
+          "hanzi": "十一",
+          "pinyin": "shíyī",
+          "meaning": "Mười một (11)",
+          "note": "Ghép 十 và 一 theo thứ tự để được 11. Pinyin viết liền shíyī cho số này.",
+          "source": [
+            6,
+            7
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "f04-q1",
+          "word": "f04-liu",
+          "prompt": "六 biểu thị số nào?",
+          "options": [
+            "9",
+            "6",
+            "8"
+          ],
+          "answer": 1,
+          "explanation": "六 (liù) là số 6."
+        },
+        {
+          "id": "f04-q2",
+          "word": "f04-qi",
+          "prompt": "Chọn Pinyin đúng của 七.",
+          "options": [
+            "qī",
+            "qí",
+            "qǐ"
+          ],
+          "answer": 0,
+          "explanation": "七 đọc qī, thanh 1."
+        },
+        {
+          "id": "f04-q3",
+          "word": "f04-ba",
+          "prompt": "Chữ nào biểu thị số 8?",
+          "options": [
+            "九",
+            "十",
+            "八"
+          ],
+          "answer": 2,
+          "explanation": "八 (bā) là số 8."
+        },
+        {
+          "id": "f04-q4",
+          "word": "f04-jiu",
+          "prompt": "九 có nghĩa là gì trong số đếm?",
+          "options": [
+            "Chín (9)",
+            "Sáu (6)",
+            "Bảy (7)"
+          ],
+          "answer": 0,
+          "explanation": "九 (jiǔ) là số 9."
+        },
+        {
+          "id": "f04-q5",
+          "word": "f04-shi",
+          "prompt": "Chọn Pinyin đúng của 十.",
+          "options": [
+            "sì",
+            "shí",
+            "shì"
+          ],
+          "answer": 1,
+          "explanation": "十 đọc shí, thanh 2; 四 đọc sì."
+        },
+        {
+          "id": "f04-q6",
+          "word": "f04-shiyi",
+          "prompt": "Ghép 十 và 一 theo thứ tự này được số nào?",
+          "options": [
+            "1",
+            "10",
+            "11"
+          ],
+          "answer": 2,
+          "explanation": "十一 (shíyī) là 10 + 1 = 11."
+        }
+      ],
+      "passCount": 5
     }
   ]
 }

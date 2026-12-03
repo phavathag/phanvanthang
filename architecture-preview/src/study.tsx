@@ -69,6 +69,8 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
   }
   return <section className="panel">
     <h2>{lesson.title}</h2>
+    <p>{lesson.objective}</p>
+    {lesson.intro?.map((line,i)=><p key={i}>{line}</p>)}
     <p>Đã gặp {lesson.words.filter(w=>state.seen.includes(w.id)).length}/{lesson.words.length} mẫu từ. Đánh dấu đã học để đưa từ vào lịch ôn.</p>
     {lesson.words.map(w=><article className="study-word" key={w.id}>
       <strong className="hanzi" lang="zh-Hans">{w.hanzi}</strong>

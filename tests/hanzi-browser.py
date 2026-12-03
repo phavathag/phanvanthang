@@ -184,7 +184,9 @@ def contract(browser,engine):
             corrupt_contract(page,base)
         page.goto(base+'#/writing/unknown')
         expect(page.locator('iframe')).to_have_count(0)
-        page.goto(base+'hanzi/practice.html#4e00')
+        unknown='龘'
+        assert unknown not in CHARS
+        page.goto(base+'hanzi/practice.html#'+format(ord(unknown),'x'))
         expect(page.get_by_role('alert')).to_contain_text('Không có dữ liệu nét viết hợp lệ')
         assert not errors,errors
         assert all(u.startswith(base) for u in requests),requests

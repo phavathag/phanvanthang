@@ -11,6 +11,7 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+LESSON_COUNT = len(json.loads((ROOT / 'content/foundation.json').read_text(encoding='utf-8'))['lessons'])
 
 
 def run(page, context, url):
@@ -46,7 +47,7 @@ def run(page, context, url):
     expect(page.locator('.score')).to_have_text('6/6')
     print('PASS quiz score')
     page.locator('main a[href="#/home"]').click()
-    expect(page.locator('.stats')).to_contain_text('1/2')
+    expect(page.locator('.stats')).to_contain_text(f'1/{LESSON_COUNT}')
     expect(page.locator('main')).to_contain_text('6 mẫu từ mới đề xuất')
     print('PASS progress displayed and plan updated')
     page.locator('#nav a[href="#/review"]').click()
@@ -73,7 +74,7 @@ def run(page, context, url):
         page.locator('[data-action=next-question]').click()
     expect(page.locator('.score')).to_have_text('5/6')
     page.locator('main a[href="#/home"]').click()
-    expect(page.locator('.stats')).to_contain_text('2/2')
+    expect(page.locator('.stats')).to_contain_text(f'2/{LESSON_COUNT}')
     print('PASS second lesson unlock, learn, grade and progress')
     page.locator('#nav a[href="#/exam"]').click()
     page.locator('main a[href="#/mistakes"]').click()
@@ -157,7 +158,7 @@ def run(page, context, url):
     page.locator('main a[href="#/mistakes"]').click()
     expect(page.locator('main')).to_contain_text('Ch\u1eef n\u00e0o ch\u1ec9 ng\u01b0\u1eddi \u0111ang n\u00f3i?')
     page.locator('#nav a[href="#/home"]').click()
-    expect(page.locator('.stats')).to_contain_text('2/2')
+    expect(page.locator('.stats')).to_contain_text(f'2/{LESSON_COUNT}')
     print('PASS formative exercises leave existing progress and mistake notebook unchanged')
 
     if url:
@@ -176,14 +177,14 @@ def run(page, context, url):
           } finally { db.close(); }
         }""")
         page.reload(wait_until='domcontentloaded')
-        expect(page.locator('.stats')).to_contain_text('2/2')
+        expect(page.locator('.stats')).to_contain_text(f'2/{LESSON_COUNT}')
         expect(page.locator('main')).to_contain_text('Mục tiêu 30 phút')
         print('PASS IndexedDB reload')
         page.wait_for_function('!!navigator.serviceWorker.controller', timeout=20000)
         context.set_offline(True)
         try:
             page.reload(wait_until='domcontentloaded')
-            expect(page.locator('.stats')).to_contain_text('2/2')
+            expect(page.locator('.stats')).to_contain_text(f'2/{LESSON_COUNT}')
         finally:
             context.set_offline(False)
         print('PASS offline navigation and progress')
@@ -199,14 +200,14 @@ def run(page, context, url):
         page.locator('#import-file').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':backup})
         expect(page.locator('#notice')).to_contain_text('Đã khôi phục và lưu')
         page.locator('#nav a[href="#/home"]').click()
-        expect(page.locator('.stats')).to_contain_text('2/2')
+        expect(page.locator('.stats')).to_contain_text(f'2/{LESSON_COUNT}')
         print('PASS backup and restore')
 
     page.locator('#nav a[href="#/profile"]').click()
     page.once('dialog', lambda d: d.accept())
     page.locator('[data-action=reset]').click()
     page.locator('#nav a[href="#/home"]').click()
-    expect(page.locator('.stats')).to_contain_text('0/2')
+    expect(page.locator('.stats')).to_contain_text(f'0/{LESSON_COUNT}')
     print('PASS reset')
     assert not errors, errors
     print('No uncaught JavaScript errors')
@@ -223,7 +224,7 @@ def check_legacy_migration(browser, url):
           await new Promise((resolve,reject)=>{const tx=db.transaction('data','readwrite');tx.objectStore('data').put(old,'state');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();
         }""")
         page.goto(url, wait_until='domcontentloaded')
-        expect(page.locator('.stats')).to_contain_text('1/2')
+        expect(page.locator('.stats')).to_contain_text(f'1/{LESSON_COUNT}')
         expect(page.locator('main')).to_contain_text('Mục tiêu 20 phút')
         page.locator('#nav a[href="#/profile"]').click()
         page.locator('#minutes').select_option('25')

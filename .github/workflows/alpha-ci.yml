@@ -54,7 +54,7 @@ jobs:
       - run: python3 tests/pwa-release-test.py
       - run: node --test tests/alpha.test.mjs tests/preview-release.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
-      - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs
+      - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs tests/foundation-expansion.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "node scripts/test-fsrs.mjs"
   browser:
     runs-on: ubuntu-24.04
@@ -150,6 +150,7 @@ jobs:
           echo "PASS architecture build byte-identical; lockfiles unchanged"
       - run: python tests/architecture-browser.py
       - run: python tests/learning-browser.py
+      - run: python tests/foundation-expansion-browser.py
       - run: python tests/checkpoint-browser.py
       - run: python tests/hanzi-browser.py --normal
       - name: Audit architecture dependencies

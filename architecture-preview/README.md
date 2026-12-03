@@ -27,3 +27,5 @@ Dev.18.2 commits the verified PWA lockfile (all three packages now locked) and a
 Dev.19 adds [Hanzi Writer](hanzi/README.md) on demand, with 19 unmodified local glyph files from current Foundation vocabulary and both upstream licenses. Build requires architecture-preview/hanzi installed; initial lockfile bootstrap pending. Writing is isolated in a per-character document, no learner storage or official score. Browser QA pending.
 
 Dev.19.1 locks the verified fourth package (Hanzi); all four packages now use committed lockfiles. The generated practice script embeds the local index hash and validates glyph bytes before rendering (HTTPS/localhost required). Adds explicit frame reload and all-glyph/corruption browser tests. Dev.19 baseline CI passed; Dev.19.1 pending. No production deployment.
+
+Dev.19.2 appends Foundation 03/04 (numbers 0–11, 24 total words, 30 distinct glyphs). Both earlier lessons and source indices unchanged. Lesson intro is now visible inside the interactive study session. Old V1/V2/V3 compatibility and new sequential unlock QA added; new CI pending. No dependency or learner schema changes, no official HSK claim. No deployment.

@@ -1,6 +1,6 @@
 # V0.2 Release Candidate – QA gate
 
-Status: Dev.19.1 preview, not a release candidate approved for publication.
+Status: Dev.19.2 preview, not a release candidate approved for publication.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)
@@ -65,6 +65,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - [Push #42](https://github.com/phavathag/phanvanthang/actions/runs/47016927519) and [PR #43](https://github.com/phavathag/phanvanthang/actions/runs/47016934143) passed all jobs, Hanzi real gestures normal/offline on both engines, exact glyph/license bytes, no storage/CDN, PWA update and all four audits (0 findings at CI).
 - Four ZIPs independently checked: 15678246185, 15676422357, 15677407241, 15678266548. Both PWA artifacts contain the same 45 resources (933356 bytes), manifest revision 5fff8fac13055c4b80d0b214cf706baeec10a80838b021ac0b1316ca14083fe6. Hanzi lockfile 999 bytes, 2 dependencies, SHA-256 39ed051ba00575d32dd3af8d8892eef3fabce76e908f979f5bd51165681937f6.
 - Dev.19.1 commits exact Hanzi lock, checks index/glyph hash at runtime, adds all-glyph and corrupt-file recovery QA. New CI pending; device touch, migration/activation and release approval gates remain.
+
+## Verified baseline (Dev.19.1)
+- [Push #44](https://github.com/phavathag/phanvanthang/actions/runs/47025804045) and [PR #45](https://github.com/phavathag/phanvanthang/actions/runs/47025810858) passed all jobs including all 19 glyphs, corrupt/missing rejection and explicit reload, offline and two-version updates; four audit gates reported zero findings at CI. Manifest 45 resources/934894 bytes, revision 4106951160885e5c59f8d1314c2633c04bb3363d5874a718437d2e889cc6283f.
+- Dev.19.2 appends numbers 0–11 in two new units, retaining all old lesson/question/source objects, changes legacy cache revision and adds old-catalog fixture, V1/V2 and actual FSRS V3 browser compatibility tests. New CI and physical-device tests pending. No expert/HSK review, no production release approval.
 
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.19.2 (Foundation expansion, chưa phát hành)
+- Dev.19.1 cả push/PR CI xanh, Hanzi integrity và offline đạt.
+- Thêm hai bài số đếm 0–11, 12 mục/12 câu mới, tổng 4 bài/24 mục/30 chữ Hán; nguồn đối chiếu rõ, chưa duyệt chuyên gia/HSK.
+- Giữ nguyên bài/ID cũ, đồng bộ catalog Alpha, hiển thị intro trong phiên React, mở rộng QA tương thích backup và sequential unlock. CI mới chưa nghiệm thu; không merge/deploy.
+
 ## 0.2.0-dev.19.1 (Hanzi hardening, chưa phát hành)
 - Dev.19 cả push/PR xanh, normal/offline Hanzi, real gestures, 19 glyph parity, audit 0 tại CI.
 - Kiểm độc lập bốn ZIP và commit đúng lockfile Hanzi, bỏ bootstrap; cả bốn package đã khóa.

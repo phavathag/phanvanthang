@@ -50,7 +50,7 @@ function worker() {
   const events = {}; const calls = {added:[],removed:[],claimed:0,fetched:[]};
   const origin='https://example.test/phanvanthang/'; let online=true;
   const cache = {addAll:async requests=>{calls.added=requests.map(r=>r.url);},match:async key=>key===origin+'index.html'?new Response('cached html'):key===origin+'manifest.webmanifest'?new Response('cached manifest'):undefined};
-  const mock={URL,Request,Response,caches:{open:async()=>cache,keys:async()=>['pvt-alpha:/phanvanthang/:old','pvt-alpha:/phanvanthang/:v0.2.0-dev.4','unrelated','pvt-alpha:/another/:old'],delete:async key=>{calls.removed.push(key);return true;}},self:{registration:{scope:origin},clients:{claim:async()=>{calls.claimed++;}},addEventListener:(name,handler)=>{events[name]=handler;}},fetch:async request=>{calls.fetched.push(request.url);if(!online)throw Error('offline');return new Response('online html');}};
+  const mock={URL,Request,Response,caches:{open:async()=>cache,keys:async()=>['pvt-alpha:/phanvanthang/:old','pvt-alpha:/phanvanthang/:v0.2.0-dev.4-content.2','unrelated','pvt-alpha:/another/:old'],delete:async key=>{calls.removed.push(key);return true;}},self:{registration:{scope:origin},clients:{claim:async()=>{calls.claimed++;}},addEventListener:(name,handler)=>{events[name]=handler;}},fetch:async request=>{calls.fetched.push(request.url);if(!online)throw Error('offline');return new Response('online html');}};
   vm.runInNewContext(read('sw.js'),mock);
   return {origin,calls,offline:()=>{online=false;},event:async name=>{let work;events[name]({waitUntil:p=>{work=p;}});await work;},request:(url,mode='navigate',method='GET')=>{let response;events.fetch({request:{url,mode,method},respondWith:p=>{response=p;}});return response;}};
 }
