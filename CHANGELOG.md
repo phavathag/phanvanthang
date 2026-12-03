@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.17.1 (persistent checkpoint, chưa phát hành)
+- Dev.17 CI push/PR xanh, React learning/FSRS và V3 regression đạt.
+- Thêm lưu/mở checkpoint Dexie/Zod trên localhost, CAS, chống ghi đè phiên khác, giữ RAM khi lỗi, cảnh báo chưa lưu. Không truy cập kho học cũ, chưa autosave.
+- Giữ lockfiles, cài data-layer trước React build, thêm license và browser QA. CI mới chưa nghiệm thu. Không merge/deploy.
+
 ## 0.2.0-dev.17 (learning integration, chưa phát hành)
 - Dev.16.1 cả push/PR CI xanh; backup viewer, concurrent CAS, hai lockfile và build tái lập đạt.
 - React phiên học thử riêng trong bộ nhớ: planner, enrollment, unlock, assessment, mistakes, FSRS thật và V3 JSON export. Bản sao nguồn/DB thật không đổi.

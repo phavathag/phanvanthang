@@ -36,6 +36,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - [Push #28](https://github.com/phavathag/phanvanthang/actions/runs/47010290258) and [PR #29](https://github.com/phavathag/phanvanthang/actions/runs/47010297634) all jobs passed; concurrent CAS and backup viewer verified in both engines; both lockfiles reproducible and audit reported zero vulnerabilities at those runs.
 - Dev.17 adds an isolated interactive memory workspace and actual FSRS runtime; browser QA pending. No persistence activation or React PWA release yet.
 
+## Verified baseline (Dev.17)
+- [Push #30](https://github.com/phavathag/phanvanthang/actions/runs/47011102836) and [PR #31](https://github.com/phavathag/phanvanthang/actions/runs/47011110381) passed all jobs including memory workspace, actual FSRS ratings, export/import and copy isolation on both engines.
+- Dev.17.1 adds explicit localhost-only checkpoints in a new database; verification of reload, CAS, corruption rejection and legacy isolation pending. Real migration, React PWA and device QA remain gates.
+
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.
 - [ ] Push and PR jobs test the same recorded candidate head SHA and complete successfully.

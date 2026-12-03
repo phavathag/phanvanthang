@@ -9,14 +9,14 @@ import {learningProjection,type StudyStore} from './study-store';
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
 
-export function StudyGuard({store}:{store:StudyStore}) {
+export function StudyGuard({store,savedLocalRevision}:{store:StudyStore;savedLocalRevision:number|null}) {
   const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
   useEffect(()=>{
-    if(base.revision===0)return;
+    if(savedLocalRevision===base.revision)return;
     const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};
     window.addEventListener('beforeunload',warn);
     return ()=>window.removeEventListener('beforeunload',warn);
-  },[base.revision]);
+  },[base.revision,savedLocalRevision]);
   return null;
 }
 function exportBackup(state:StateV3) {
@@ -122,7 +122,8 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
   </section>;
 }
 
-export function StudyHub({catalog,store,end}:{catalog:Catalog;store:StudyStore;end:()=>void}) {
+type CheckpointControls={available:boolean;busy:boolean;revision:number;localRevision:number|null;message:string;error:string;save:()=>Promise<void>};
+export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:StudyStore;end:()=>void;checkpoint:CheckpointControls}) {
   const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
   const [tab,setTab]=useState<'plan'|'learn'|'review'|'mistakes'|'settings'>('plan');
   const [lessonId,setLessonId]=useState(catalog.lessons[0].id);
@@ -138,7 +139,7 @@ export function StudyHub({catalog,store,end}:{catalog:Catalog;store:StudyStore;e
   }
   return <>
     <h1>Phiên học thử</h1>
-    <p className="notice">Chỉ lưu trong bộ nhớ. Hãy tải JSON trước khi kết thúc hoặc tải lại. Không thay đổi dữ liệu học thật hay bản sao gốc.</p>
+    <p className="notice">Thay đổi nằm trong bộ nhớ đến khi chủ động lưu. Hãy lưu và tải JSON trước khi thoát. Không thay đổi kho học cũ hay bản sao gốc.</p>
     <p data-testid="study-summary">Đã gặp {state.seen.length} mẫu từ · {state.completed.length} bài hoàn thành · {stats.reviews} lượt ôn FSRS</p>
     <div className="study-actions" aria-label="Chức năng phiên học">
       {([['plan','Kế hoạch'],['learn','Học bài'],['review','Ôn FSRS'],['mistakes','Lỗi sai'],['settings','Cài đặt']] as const).map(([key,label])=><button key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}
@@ -157,6 +158,15 @@ export function StudyHub({catalog,store,end}:{catalog:Catalog;store:StudyStore;e
     {tab==='review'&&<SmartReview catalog={catalog} store={store}/>}
     {tab==='mistakes'&&<section className="panel"><h2>Sổ tay lỗi sai</h2><p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>{mistakes.map(({lessonId,lessonTitle,question})=><article className="study-word" key={question.id}><strong>{lessonTitle}</strong><p>{question.prompt}</p><p>Đáp án: {question.options[question.answer]}</p><p>{question.explanation}</p><button onClick={()=>{setLessonId(lessonId);setTab('learn')}}>Luyện lại bài</button></article>)}</section>}
     {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
-    <section className="panel"><h2>Sao lưu phiên thử</h2><p>Revision {base.revision}. Tệp V3 có lịch sử ôn thật của phiên, có thể kiểm tra bằng trình xem bản sao.</p><div className="study-actions"><button onClick={()=>exportBackup(state)}>Tải JSON phiên học</button><button onClick={end}>Kết thúc phiên học</button></div><p><Link to="/">Về Hôm nay (giữ phiên trong bộ nhớ)</Link></p></section>
+    <section className="panel" aria-label="Lưu tiến độ"><h2>Lưu tiến độ trên thiết bị</h2>
+      <p>Kho IndexedDB thử nghiệm riêng, không đồng bộ với Alpha/V3 cũ. Chưa tự động lưu. Bản lưu có thể bị trình duyệt xóa; luôn giữ JSON dự phòng.</p>
+      {checkpoint.available?<><p data-testid="checkpoint-state">{checkpoint.revision>0?'Revision đã lưu: '+checkpoint.revision:'Chưa lưu trên thiết bị'} · {checkpoint.localRevision===base.revision?'Phiên đã được lưu':'Có dữ liệu phiên chưa lưu'}</p>
+        <button disabled={checkpoint.busy||checkpoint.localRevision===base.revision} onClick={()=>void checkpoint.save()}>Lưu tiến độ trên thiết bị</button>
+        {checkpoint.busy&&<p role="status">Đang lưu tiến độ...</p>}
+        {checkpoint.message&&<p role="status">{checkpoint.message}</p>}
+        {checkpoint.error&&<p role="alert">{checkpoint.error}</p>}
+      </>:<p>Chỉ khả dụng trong preview localhost. Hãy dùng JSON để lưu phiên.</p>}
+    </section>
+    <section className="panel"><h2>Sao lưu phiên thử</h2><p>Revision phiên {base.revision}. Tệp V3 có lịch sử ôn thật của phiên, có thể kiểm tra bằng trình xem bản sao.</p><div className="study-actions"><button onClick={()=>exportBackup(state)}>Tải JSON phiên học</button><button disabled={checkpoint.busy} onClick={end}>Kết thúc phiên học</button></div><p><Link to="/">Về Hôm nay (giữ phiên trong bộ nhớ)</Link></p></section>
   </>;
 }

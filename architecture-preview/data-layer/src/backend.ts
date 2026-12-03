@@ -31,6 +31,16 @@ export async function openDexieQaBackend(name: string): Promise<AtomicBackend> {
   if (!/^pvt-data-qa-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(name)) {
     throw Error('Only a synthetic QA database name is permitted');
   }
+  return openLocalBackend(name);
+}
+
+// A separate, fixed-name preview checkpoint. Never open pvt-learning-v1/v2/v3.
+export const PREVIEW_DATABASE = 'pvt-study-preview-v3';
+export async function openDexiePreviewBackend(): Promise<AtomicBackend> {
+  return openLocalBackend(PREVIEW_DATABASE);
+}
+
+async function openLocalBackend(name: string): Promise<AtomicBackend> {
   if (typeof location === 'undefined' || !['localhost','127.0.0.1'].includes(location.hostname)) {
     throw Error('QA backend requires a local test origin');
   }

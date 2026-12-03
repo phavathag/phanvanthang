@@ -3,3 +3,5 @@ dist/
 *.tsbuildinfo
 src/generated/
 public/licenses/ts-fsrs.txt
+public/licenses/dexie.txt
+public/licenses/zod.txt

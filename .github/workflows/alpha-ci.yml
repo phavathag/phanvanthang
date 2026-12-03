@@ -120,6 +120,11 @@ jobs:
       - name: Install isolated architecture dependencies
         working-directory: architecture-preview
         run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Verify committed data-layer QA lockfile
+        run: node scripts/verify-architecture-lock.mjs data
+      - name: Install data-layer QA dependencies
+        working-directory: architecture-preview/data-layer
+        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
       - name: Build isolated React architecture
         working-directory: architecture-preview
         run: npm run build
@@ -136,6 +141,7 @@ jobs:
           echo "PASS architecture build byte-identical; lockfile unchanged"
       - run: python tests/architecture-browser.py
       - run: python tests/learning-browser.py
+      - run: python tests/checkpoint-browser.py
       - name: Audit architecture dependencies
         working-directory: architecture-preview
         run: npm audit --audit-level=high --registry=https://registry.npmjs.org
@@ -145,13 +151,9 @@ jobs:
           path: |
             architecture-preview/dist/
             architecture-preview/package-lock.json
+            architecture-preview/data-layer/package-lock.json
           retention-days: 14
           if-no-files-found: error
-      - name: Verify committed data-layer QA lockfile
-        run: node scripts/verify-architecture-lock.mjs data
-      - name: Install data-layer QA dependencies
-        working-directory: architecture-preview/data-layer
-        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
       - name: Build data-layer QA
         working-directory: architecture-preview/data-layer
         run: npm run build

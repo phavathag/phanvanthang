@@ -28,3 +28,6 @@ Dev.16 native/Dexie contract and audit passed both CI runs (47008927745, 4700893
 
 ## Dev.17
 Dev.16.1 acceptance passed both runs 47010290258 and 47010297634, including simultaneous CAS and locked builds. The new React workspace uses a memory-only CAS store with the existing schema 3 validator and actual FSRS controller. It can clone a selected backup, and exports a compatible JSON without altering the original. Dexie remains isolated; explicit safe persistent activation, migration/device QA and PWA gates are still pending. Dev.17 CI pending at commit.
+
+## Dev.17.1
+Dev.17 passed both CI runs 47011102836 and 47011110381. The explicit React checkpoint uses the validated Dexie/Zod transaction backend and existing CAS/restore logic with a new fixed localhost-only database (pvt-study-preview-v3). It does not open or upgrade any legacy database. A fresh memory session has expected revision zero; only a session loaded from a persisted checkpoint can update that checkpoint. Conflicts and malformed state fail closed, without rebasing or clearing the RAM copy. Manual JSON remains essential. Automatic saving, real learner migration, cross-device testing and production activation remain pending. New CI pending at commit.
