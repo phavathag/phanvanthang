@@ -1,6 +1,6 @@
 # V0.2 Release Candidate – QA gate
 
-Status: Dev.14 preview, not a release candidate approved for publication.
+Status: Dev.18 preview, not a release candidate approved for publication.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)
@@ -43,6 +43,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 ## Verified baseline (Dev.17.1)
 - [Push #32](https://github.com/phavathag/phanvanthang/actions/runs/47012021083) passed all jobs; both engines verified explicit checkpoints and FSRS reload, stale/fresh rejection, corrupt fail-closed, RAM recovery and legacy isolation. [PR #33](https://github.com/phavathag/phanvanthang/actions/runs/47012023608) not yet confirmed successful at commit.
 - Dev.17.2 adds opt-in session autosave and error pause gates. No production activation; device and React PWA checks pending.
+
+## Verified baseline (Dev.17.2)
+- [Push #34](https://github.com/phavathag/phanvanthang/actions/runs/47012916123) and [PR #35](https://github.com/phavathag/phanvanthang/actions/runs/47012923712) passed; PR logs confirm both engines passed opt-in autosave, cross-route, conflict/corrupt pause and FSRS/RAM preservation.
+- Dev.18 adds an isolated React PWA. New gates: real lockfile, reproducible build, exact scoped precache bytes, origin outage on both engines including lazy persistence, autosave/reload/JSON. Pending actual multi-version update and physical-device install tests. No production activation.
 
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.

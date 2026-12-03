@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 const target=process.argv[2]??'react';
-const roots={react:'../architecture-preview/',data:'../architecture-preview/data-layer/'};
+const roots={react:'../architecture-preview/',data:'../architecture-preview/data-layer/',pwa:'../architecture-preview/pwa/'};
 assert.ok(Object.hasOwn(roots,target),'Unknown architecture package');
 const root=new URL(roots[target],import.meta.url);
 const pkg=JSON.parse(readFileSync(new URL('package.json',root),'utf8'));

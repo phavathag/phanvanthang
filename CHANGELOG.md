@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.18 (React PWA integration, chưa phát hành)
+- Dev.17.2 cả push/PR CI xanh, autosave hai engine và audit đạt.
+- Thêm vite-plugin-pwa/Workbox trong gói build độc lập, manifest tương đối, scope localhost /dist-pwa/, precache lazy chunks, không forced update/reload.
+- Thêm cổng QA origin outage, kiểm tra SHA-256 cache và build tái lập. Lockfile PWA mới cần thu nhận từ CI; CI mới chưa nghiệm thu. Không merge/deploy.
+
 ## 0.2.0-dev.17.2 (autosave hardening, chưa phát hành)
 - Dev.17.1 push CI thành công, checkpoint và bảo toàn dữ liệu trên hai engine đã xác minh. PR CI chưa xác nhận success tại lúc commit.
 - Tự động lưu opt-in theo phiên, debounce, CAS, một write, dừng khi lỗi; hiển thị dirty/saved trên mọi route, giữ RAM/JSON và cảnh báo khi thoát.

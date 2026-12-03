@@ -8,6 +8,7 @@ import logo from '../../assets/app-icon.svg';
 import {createStudyStore,type StudyStore} from './study-store';
 import {StudyGuard,StudyHub} from './study';
 import {checkpointAvailable,loadCheckpoint,saveCheckpoint} from './checkpoint';
+import {PwaStatus} from './pwa-status';
 import './style.css';
 
 const catalog = readCatalog(rawCatalog);
@@ -136,8 +137,8 @@ type PreviewControls = {
 };
 
 function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.17.2 Architecture Preview</h2>
-    <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. Chưa hỗ trợ PWA ngoại tuyến.</p>
+  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.18 Architecture Preview</h2>
+    <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. {import.meta.env.MODE==='pwa'?'PWA thử nghiệm: xem trạng thái Service Worker.':'Bản build này không đăng ký PWA.'}</p>
     </section>
     <section className="panel"><h2>Xem bản sao lưu JSON</h2>
       <p>Chọn bản sao V1, V2 hoặc V3 tối đa 5 MiB. Chỉ đọc và kiểm tra trong bộ nhớ, không tải lên mạng, không phục hồi vào kho học. Reload sẽ xóa bản xem.</p>
@@ -250,8 +251,9 @@ function App() {
     request.current++;setPreview(null);setBusy(false);setMessage('');setError('');
   }
   return <>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.17.2 · Architecture Preview</small></div></header>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.18 · Architecture Preview</small></div></header>
     <aside className="notice">Bản thử nghiệm độc lập · Tự động lưu chỉ khi được bật · Chưa phải bản phát hành.</aside>
+    {import.meta.env.MODE==='pwa'&&<PwaStatus/>}
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>
     {study&&<StudyGuard store={study} savedLocalRevision={checkpoint.localRevision} enabled={autoSave} busy={checkpointBusy} error={checkpointError} save={saveAutomatically}/>}
     <RouteFocus/>
