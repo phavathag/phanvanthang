@@ -43,7 +43,7 @@ Nguồn private Project HSK: hsk3_hsk5_mock_exams.json, metadata v1.0.0. Đã đ
 
 Chỉ commit bảng phát hiện theo ID, không commit text/câu trả lời, file nguồn hoặc sample đầy đủ. HSK3/4 chưa rà soát toàn bộ ở milestone này. Các nguồn HSK4/5 mới có trong Project không thay thế đề mẫu/đề cương chính thức.
 
-## 5. Công cụ structural intake offline (tooling mới, CI pending)
+## 5. Công cụ structural intake offline (CI PASS trên synthetic fixtures)
 
 Để chạy từ root của exact tooling checkout đã PASS CI, với file nguồn ở ngoài repo:
 
@@ -55,5 +55,8 @@ macOS/Linux dùng python3 và đường dẫn phù hợp. Không cần npm, inte
 
 - Check nội bộ: metadata, duplicate JSON keys/ID, section/đếm, điểm/thời lượng, MCQ key/boolean, duplicate option text, phân bố khóa đồng nhất, khả năng ghép token nguyên vẹn, token lặp và câu mở. Giới hạn 8 MiB/10.000 câu, 12 token/512 ký tự cho permutation check; quá giới hạn ghi review, không đoán. Dạng ngoài tập type nhận biết bị flag hoặc input unsupported. Dữ liệu malformed trả code 2, không in lỗi chứa source text.
 - Exit 0 chỉ nghĩa không phát hiện blocking trong phạm vi script; review vẫn bắt buộc. Exit 1 blocking; exit 2 không đọc được/shape chưa hỗ trợ. Không xác minh Pinyin, ngữ pháp, nghĩa, uniqueness của mọi cách sắp xếp, audio, phạm vi HSK, license, format/chấm thi chính thức. Không phải schema import và không tạo quyền publish.
-- 7 test methods synthetic trong tests/hsk-mock-intake-test.py, CI gọi Python standard library, không cần private source. Mới kiểm tĩnh, local ClientError; chờ CI đúng SHA. Sau CI xanh, chạy riêng trên file private HSK5; báo kết quả thật, sau đó thử HSK1/2/4 khi có nguồn, không giả định schema đồng nhất. Dùng lỗi thực tế để ưu tiên biên soạn gốc, không tự đổi catalog/backup schema.
+- 7 test methods synthetic trong tests/hsk-mock-intake-test.py, CI gọi Python standard library, không cần private source. Exact source #124/#125 đã PASS; local ClientError, chưa chạy trên private source. Sau CI xanh, chạy riêng trên file private HSK5; báo kết quả thật, sau đó thử HSK1/2/4 khi có nguồn, không giả định schema đồng nhất. Dùng lỗi thực tế để ưu tiên biên soạn gốc, không tự đổi catalog/backup schema.
 - Trạng thái tất cả đề: **NOT IMPORTED / NOT APPROVED**. Nghiệm thu runtime/device và review Foundation vẫn là gate ưu tiên.
+
+### Evidence CI intake tool (2026-12-03)
+Audit đề thử source `bd65934687793d3a06a60024dce758e669c6629184d805e527040939029d6c37`, [push #124](https://github.com/phavathag/phanvanthang/actions/runs/47114232112) và [PR #125](https://github.com/phavathag/phanvanthang/actions/runs/47114241999): log test jobs 144280786515/144280819997 xác nhận Ran 7 tests / OK (tests/hsk-mock-intake-test.py). Cả push #124 và PR #125 completed/success, 4/4 jobs (144280786515/144280786117/144280819997/144280820797). Chưa chạy trên private JSON.
