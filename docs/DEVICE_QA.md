@@ -317,6 +317,39 @@ Lỗi, bước tái hiện, evidence tổng hợp không chứa dữ liệu riê
 Owner review: PENDING
 ```
 
+## 4a. Công cụ kiểm hồ sơ desktop Dev.20.19 (tooling mới, chờ CI)
+
+Thêm `scripts/check-device-qa.py` và `tests/device-qa-report-test.py`. Chỉ áp dụng candidate đã ghim ở mục 1, không dùng cho candidate khác, mobile hoặc staging. Pin build/source/revision/digests/inventory trong code khớp mục 1; tests kiểm pin với tài liệu. Tool chỉ kiểm tính nhất quán hồ sơ và (nếu cung cấp hai ZIP) xác minh cặp thật bằng verifier hiện có. Không tự thử trình duyệt, không tạo chứng cứ physical/audio, không duyệt release. 8 test methods mới, chưa có CI kết quả lúc viết; local container ClientError. Sau khi HEAD chứa tool PASS, tải **exact tooling source checkout đã qua CI** (không trộn script từ các SHA khác), giữ nguyên hai candidate ZIP Dev.20.19.
+
+Tạo mẫu **ngoài repository** (PowerShell, tạo thư mục QA riêng trước; không ghi đè báo cáo đã điền):
+
+```powershell
+$Report = Join-Path $HOME 'pvt-desktop-qa-dev2019.json'
+if (Test-Path $Report) { throw "Use a new report filename; do not overwrite existing evidence" }
+py -3 scripts/check-device-qa.py --template | Set-Content -Encoding Ascii $Report
+```
+
+macOS/Linux dùng `python3 scripts/check-device-qa.py --template` và lưu stdout vào file mới ngoài repo. Giữ JSON UTF-8 không BOM khi chỉnh sửa. Template toàn NOT RUN/null/arrays rỗng; **không** điền PASS trước khi làm thật. Thực hiện verify-pair và launcher mục 1–2a trước khi chạy thao tác; checker ở cuối không thay gate trước launcher. Mỗi thiết bị/browser riêng một report; dùng profile QA mới không sync, dữ liệu synthetic, không dùng tài khoản/backup thật. Điền:
+- environment: thiết bị (loại/model không cần serial hoặc tên cá nhân), OS, browser/version, viewport, mạng/cache; isolated_profile và synthetic_only chỉ true nếu thực tế đúng. native_zoom_percent=200 chỉ sau thử zoom native 200%; reader/OS text size ghi thực tế. local_voice ghi voice Mandarin local đã dùng, không coi mock audio là audio thật.
+- steps: D01–D07, D09, D10, D08. Mỗi PASS/FAIL/BLOCKED cần notes nêu quan sát hoặc lý do chặn và observed_at có timezone (ví dụ định dạng `2026-12-03T21:00:00+07:00`, **chỉ minh họa**, không dùng làm thời gian thử thật). NOT RUN thì notes/observed_at null. D09 nếu không hỗ trợ ghi BLOCKED; ghi D09/D10 trước D08, D08 thực hiện cuối, mốc hoàn thành riêng biệt theo giây. Không thử offline bằng origin khác.
+- audio: online/offline ghi riêng kết quả nghe thực tế D04/D08. Nếu không có voice local, ghi BLOCKED hoặc NOT RUN phù hợp; không nâng kết quả audio. D08 offline UI có thể PASS trong khi audio BLOCKED. Tool không kiểm được phát âm, voice thực sự local hoặc nội dung notes.
+- timing: method ghi cách đo thật; cold/warm/offline là mảng số ms từng lần, không nhập số ước tính, không đổi bytes/CI duration thành timing. Mỗi nhóm ít nhất 3 số đo để hồ sơ complete, tối đa 100; mỗi cold mới profile/origin, warm/offline cùng lượt theo mục 4. Tool tính count/median/min/max, không tự đưa ngưỡng hiệu năng. Khi không đo để arrays rỗng/method null. Không chạy thêm bước online sau D08 cùng lượt.
+- Không chỉnh candidate/format/scope hoặc owner_approval (PENDING). Ghi chú giữ local; không đưa report riêng hoặc JSON backup lên GitHub.
+
+Sau khi thực hiện các thao tác, kiểm report và cả hai ZIP nguyên vẹn từ exact tooling checkout:
+
+```powershell
+py -3 scripts/check-device-qa.py --report "$Report" --push dev2019-push.zip --pr dev2019-pr.zip
+```
+
+Nếu thiếu ZIP, có thể chạy chỉ --report để kiểm cấu trúc/tiến độ, nhưng luôn còn external-verify-pair blocker. Nếu có một ZIP, digest sai, cùng file hoặc manifest/inventory sai thì exit 2, dừng. Với hai ZIP đúng, tool chạy verify_ci_pair trong lần gọi đó; không nhận claim PASS từ report làm chứng cứ archive. Kết quả chỉ in identity public, statuses, blockers và thống kê, không in notes, path, thiết bị/voice/method. Exit 1 = BLOCKED còn kết quả thiếu/FAIL/BLOCKED; exit 2 = input không hợp lệ hoặc verification failure; exit 0 = RECORDS COMPLETE / NOT APPROVAL, không phải physical verification độc lập của manual claims, không phải owner approval. --template exit 0 chỉ in template. Không thay mẫu text cũ hoặc gate trước release.
+
+Chạy regression (sau checkout exact source):
+```powershell
+py -3 tests/device-qa-report-test.py
+```
+Các test dùng synthetic report và synthetic sealed ZIPs, không chạy trên thiết bị thật hoặc actual candidate. Append rehearsal source `b7132b33123ee7396340b0de4f547a3dbe52b80c55bd1cec34aa557d9d0f5430`: [push #140](https://github.com/phavathag/phanvanthang/actions/runs/47132048744) / [PR #141](https://github.com/phavathag/phanvanthang/actions/runs/47132063380) completed/success, 4/4 jobs (test 144344097572/144344150428, browser 144344098301/144344151034); log xác nhận 6/6 Node append-rehearsal tests, 0 fail mỗi test job. Chỉ fixture synthetic, chưa nhập HSK1. Không đổi candidate ZIP, không repin vì tooling-only.
+
 ## 5. Trạng thái và giới hạn
 
 - Dev.20.9 SHA 83a9fa9c56d1244979b8ba6d55abaa2488fd19712c0e77f577b356e5cec25fbd: [push #80](https://github.com/phavathag/phanvanthang/actions/runs/47061052815) và [PR #81](https://github.com/phavathag/phanvanthang/actions/runs/47061061197) completed/success đúng head_sha, 4/4 jobs, 8/8 artifact readbacks. Test logs 144096352637/144096381086: exact SHA, 14/14 (9 preflight + 5 checkpoint validation) trực tiếp TS, 32 artifact + 7 checkout + 6 HSK tests, Node 20/54/15, Vitest 16/16. Browser logs 144096352387/144096381468: mỗi job hai PASS strict checkpoint rejects unknown fields before read/write and inside CAS; RAM retained, strict backup, 6 migration rehearsals, Chromium/WebKit 320px, FSRS, offline, two-version waiting update, Hanzi 45 glyphs/83140 bytes. Audit logs 0 vulnerabilities; không thấy warning Node20. Cùng revision từng artifact: PWA 2ced311fdb36909d24b3c262ebb9ccb5385cfcde67a79ce45f71c263ff31c1e3 (71 inventory files/1002680 bytes, +915 bytes ~0.091% so Dev.20.8), V3 45e25876402b3c17bbdf590f5100de9430d9001a72734ecab699632f3351bcef, architecture 291426913ffbda1a9a69974d7a79f3c97c5cbec7375805eabe769e0787eb6f8b, coverage df673158f656739dd9aaaad3a0a0742fedea0f3ae8bcf1a4aa678ec5920e40b0.
