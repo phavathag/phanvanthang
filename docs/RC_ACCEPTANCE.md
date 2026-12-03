@@ -10,16 +10,16 @@
 
 ## Gate trước release — trạng thái hiện tại (2026-12-03)
 
-Dev.20.17 thay UI kiểm tra, CI runtime mới chưa nghiệm thu. Candidate baseline Dev.20.16 8e420dd5c79bf342404fd18b7afc1da378479433feb3427d5eda7563bc1e0826 (#106/#107) đã xanh; revision 13f703064d42dc7e3aac39073ebba160927738347b9a59b026c19e3014b7792c. Checkpoint #108/#109 xanh, không gán cho Dev.20.17. External verify-pair và audio thật chưa chạy; ghim candidate mới chỉ sau CI. Chưa phải release được phê duyệt.
+Candidate chính Dev.20.17 659d97ccb9c1e03ca35cdc095e34aca430d363ff857478c555ba049d462a5fea (#110/#111) đã xanh; revision c347c35125a0190258a314a348986c15e33dfe1c41c8af587dbc34a429497a27. Dev.20.16 #106–#109 là baseline riêng. External verify-pair và audio thật chưa chạy; không repin vì docs-only. Chưa phải release được phê duyệt.
 
 | Gate | Evidence hiện có | Trạng thái |
 |---|---|---|
 | PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 API 0 checks/0 statuses, combined pending, không thấy runs đúng SHA | Source QA đạt; native/approval pending |
-| Exact candidate CI | Dev.20.16 #106/#107 completed/success, checkpoint #108/#109 PASS | Baseline PASS; Dev.20.17 pending |
-| Reproducible artifacts | Dev.20.16 8/8 readbacks, cùng revision mỗi cặp; Dev.20.17 chưa nghiệm thu | Baseline CI PASS; external verify-pair pending |
-| Accessibility | Dev.20.16 Chromium/WebKit 320px, keyboard/focus/language và mock TTS; Dev.20.17 thêm assessment UI | Baseline automated PASS; new regression/native zoom/reader/audio/device pending |
-| Performance | Dev.20.16 baseline 71 files/1009119 bytes; Dev.20.17 chưa build/đo | New inventory/timing pending |
-| Physical device | Dev.20.16 baseline; Dev.20.17 cần CI/repin/verify-pair; D04 assessment UI, review speech/mistake recall; TTS thật D04/D08 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
+| Exact candidate CI | Dev.20.17 #110/#111 completed/success, 4/4 jobs đúng SHA | CI runtime PASS; docs HEAD kiểm riêng |
+| Reproducible artifacts | Dev.20.17 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI PASS; Dev.20.17 verify-pair ngoài runner pending |
+| Accessibility | Dev.20.17 Chromium/WebKit 320px, keyboard/focus/language, assessment jump/feedback, mistake recall và mock TTS | Automated PASS; native zoom/reader/audio/device pending |
+| Performance | 71 files/1009735 bytes (+616 so Dev.20.16); chưa đo thiết bị thật | Timing pending |
+| Physical device | Dev.20.17 đã ghim; cần verify-pair; D04 assessment UI/review speech/mistake recall, TTS thật D04/D08 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
 | Content | Foundation 6/36/36/45, audit tham chiếu đã ghi riêng; cần phản biện ở chat riêng, kiểm nguồn/rights | Pending, không chứng nhận HSK |
 | Migration/activation | 18 source tests (15 preflight/checkpoint + 3 feedback) + 12 lượt rehearsal và strict checkpoint Dev.20.12; preflight/cutover proposal | Synthetic QA đạt baseline; actual activation/old-app rollback pending |
 | Owner approval | Chưa có phê duyệt merge/deploy/staging hoặc migration | Pending |
@@ -208,3 +208,9 @@ SmartReview tái sử dụng LocalSpeech cho duy nhất từ hiện tại đã r
 
 ## Dev.20.17 — điều hướng câu chưa trả lời và phản hồi kiểm tra (2026-12-03; chưa phát hành)
 AssessmentQuestions dùng chung cho Quiz và StudyLesson: số đã trả lời/tổng, aria-live polite, nút Tới câu chưa trả lời focus radio đầu câu chưa trả lời sớm nhất; không tự chọn. Câu sai hiện đáp án đúng từ catalog cùng giải thích cũ chỉ sau chấm; radio khóa, reset UI không thêm attempt. Giữ logic submit/grade/FSRS, ID/catalog/schema/checkpoint/legacy DB. App/PWA dev.20.17/update-qa; regression accessibility-browser.py/learning-browser.py hai engine đã bổ sung (keyboard, count, disable/enable, no answer before submit, feedback/reset, backup parity và privacy link). Chưa chạy build/typecheck/Playwright bản mới do container ClientError. Dev.20.16 #106/#107 và checkpoint ebd9b258d0e0a8464aa916d0d3e0a8a3e8626bf366b25d40f537dc7409d2109f #108/#109 xanh, chỉ baseline. Không ghim candidate Dev.20.17 trước CI. External ZIP verification/physical/audio thật NOT RUN; review giáo trình/đề thi riêng. Không đổi Blueprint/main/production/dependencies, không merge/deploy/migrate.
+
+## Dev.20.17 — xác minh CI và ghim candidate Desktop QA (2026-12-03; chưa phát hành)
+Source 659d97ccb9c1e03ca35cdc095e34aca430d363ff857478c555ba049d462a5fea: [push #110](https://github.com/phavathag/phanvanthang/actions/runs/47100494993) và [PR #111](https://github.com/phavathag/phanvanthang/actions/runs/47100505654) completed/success, 4/4 jobs, 8/8 readbacks đúng SHA. Test jobs 144232654341/144232690757: Node 20/54/18/15 (107/107 mỗi job), Vitest 16/16, audit 0 findings. Browser jobs 144232654859/144232690277: Chromium/WebKit read-only assessment count, keyboard jump without selection, result answer/reset; study assessment progress, explicit correct answer, backup parity trước nộp/sau reset. Planner/enrollment/unlock/FSRS, mistake recall, review speech mock, old V3 continuation, checkpoint, offline origin refusal, autosave/reload/backup parity, waiting update và Hanzi 45 glyphs/83140 bytes đều PASS. Actual audio NOT RUN.
+- Candidate Desktop QA Dev.20.17: 71 files/1009735 bytes (+616 bytes, khoảng 0,061% so Dev.20.16), revision c347c35125a0190258a314a348986c15e33dfe1c41c8af587dbc34a429497a27; push ZIP 15715222727 / PR ZIP 15715733658, 332646 bytes mỗi file, chưa hết hạn lúc kiểm, expiry 2026-12-17 11:59:58 / 12:00:15 UTC. Digests/source/verify-pair/launcher trong DEVICE_QA mục 1. Dev.20.16 #106–#109 chỉ baseline; không repin vì docs-only.
+- Container.exec thử lại vẫn ClientError; chưa kiểm ZIP độc lập ngoài runner, D01–D10 và audio thật NOT RUN. Không coi CI là nghiệm thu thiết bị. Review giáo trình/đề tham khảo riêng theo CONTENT_RULES/MOCK_EXAM_INTAKE, không tự nhập nguồn chưa duyệt.
+- Không đổi runtime/app ID, catalog/IDs, grading core, schema, FSRS, TTS, storage, dependencies/lockfiles, Blueprint, main/production; không merge/deploy/migrate. Tiếp theo: verify-pair và QA thiết bị thật; ưu tiên lỗi thực hoặc cải tiến nhỏ theo Blueprint, không lặp commit CI-status docs.
