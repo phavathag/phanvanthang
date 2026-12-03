@@ -56,6 +56,7 @@ jobs:
       - run: python3 tests/checkout-regression.py
       - run: python3 tests/verify-preview-test.py
       - run: python3 tests/pwa-release-test.py
+      - run: python3 tests/serve-verified-pwa-test.py
       - run: python3 tests/pwa-upload-test.py
       - run: python3 tests/ci-upload-test.py
       - run: python3 tests/artifact-download-test.py

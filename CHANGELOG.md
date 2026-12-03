@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.0-dev.20.10 (chưa phát hành)
+Dev.20.9 đạt push #80/PR #81, 4/4 jobs, 8/8 readbacks, 14 Node tests và strict checkpoint browser. PWA ZIP pair được verify-pair ngoài runner. Dev.20.10 thêm launcher QA localhost không extract, 5/5 local tests và 69/69 HTTP assets thật khớp; CI mới và physical QA chưa nghiệm thu. App ID vẫn dev.20.9. Xem docs/DEVICE_QA.md và HANDOFF.md. Không merge/deploy/migrate.
+
 ## 0.2.0-dev.20.9 (chưa phát hành)
 Dev.20.8 đã đạt push #78/PR #79 (4/4 jobs, 8/8 readbacks). Dev.20.9 kiểm bảo toàn raw snapshot trong giao dịch CAS của checkpoint React, từ chối field lạ và giữ RAM export; local compiled harness 14/14, CI mới chưa nghiệm thu. Không đổi schema/old DB, không tự migrate/deploy. Xem docs/HANDOFF.md và docs/RC_ACCEPTANCE.md.
 
