@@ -6,6 +6,7 @@ import type {Snapshot} from '../../src/review/storage';
 import {createSession,type ReviewView} from './runtime';
 import {learningProjection,type StudyStore} from './study-store';
 import {ContentFeedback} from './content-feedback-view';
+import {LocalSpeech} from './local-speech';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -72,6 +73,7 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
     <h2>{lesson.title}</h2>
     <p>{lesson.objective}</p>
     {lesson.intro?.map((line,i)=><p key={i}>{line}</p>)}
+    <LocalSpeech words={lesson.words}/>
     <p>Đã gặp {lesson.words.filter(w=>state.seen.includes(w.id)).length}/{lesson.words.length} mẫu từ. Đánh dấu đã học để đưa từ vào lịch ôn.</p>
     {lesson.words.map(w=><article className="study-word" key={w.id}>
       <strong className="hanzi" lang="zh-Hans">{w.hanzi}</strong>

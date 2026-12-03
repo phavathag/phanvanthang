@@ -11,6 +11,7 @@ import {StudyGuard,StudyHub} from './study';
 import {checkpointAvailable,loadCheckpoint,saveCheckpoint} from './checkpoint';
 import {PwaStatus} from './pwa-status';
 import {ContentFeedback} from './content-feedback-view';
+import {LocalSpeech} from './local-speech';
 import {PREVIEW_BUILD_ID} from './content-feedback';
 import './style.css';
 
@@ -74,6 +75,7 @@ function LessonView({lesson}: {lesson: Lesson}) {
     <Link to="/path">← Lộ trình</Link><h1>{lesson.title}</h1><p>{lesson.objective}</p>
     <label className="toggle"><input type="checkbox" checked={showPinyin} onChange={e=>setShowPinyin(e.target.checked)}/> Hiện Pinyin</label>
     {lesson.intro?.map(s => <p key={s}>{s}</p>)}
+    <LocalSpeech words={lesson.words}/>
     {lesson.words.map(w => <article className="panel word" key={w.id} data-word-id={w.id}>
       <div lang="zh-Hans" className="hanzi">{w.hanzi}</div>
       {showPinyin && <div className="pinyin" lang="zh-Latn-pinyin">{w.pinyin}</div>}

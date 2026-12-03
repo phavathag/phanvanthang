@@ -1,8 +1,8 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.13 CI #92/#93 đã xanh. Dùng candidate chính mục 1 và verify-pair ngoài runner trước nghiệm thu. Dev.20.12 là baseline, không chứa sửa luồng mới; Dev.20.9 là baseline đã kiểm độc lập. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.14 thêm TTS và chưa nghiệm thu CI; candidate Dev.20.13 mục 1 chỉ là baseline không chứa TTS. Khi Dev.20.14 CI xanh, ghim candidate mới và verify-pair ngoài runner trước nghiệm thu. Các lệnh/ID Dev.20.13 dưới đây chỉ dành cho baseline. Không thay đổi production.
 
-## 1. Candidate chính Dev.20.13 — CI PASS, external verify-pair pending
+## 1. Candidate baseline Dev.20.13 — CI PASS, external verify-pair pending
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -194,3 +194,6 @@ D10 (phần online làm trước D08; kiểm ID offline trong D08 sau khi dừng
 D04 bổ sung (chỉ chạy với candidate dev.20.13 đã qua CI/verify-pair): học đủ từ của một bài chưa hoàn thành, chuyển sang bài đã hoàn thành nếu có, mở Kế hoạch. Nút Ôn trước vẫn xuất hiện nếu có thẻ đến hạn; “Tiếp tục bài để kiểm tra” đưa về đúng bài đang học. Kiểm backup synthetic trước/sau điều hướng không đổi, sau khi đạt bài kiểm tra nút biến mất. D04 phần này NOT RUN. Các ZIP Dev.20.12 không chứa thay đổi này.
 
 Dev.20.13 CI #92/#93: 4/4 jobs, 8/8 readbacks, cả hai engine kiểm navigation/export parity từ catalog cũ 2 và 4 bài. Physical D01–D10 vẫn NOT RUN; external verify-pair chưa thực hiện. Không coi log CI là báo cáo thiết bị thật.
+
+## Dev.20.14 — nghe từ vựng TTS cục bộ (chưa phát hành)
+D04 bổ sung (chỉ với candidate Dev.20.14 đã qua CI và verify-pair): mở bài đọc và phiên học, chọn từ, thử Nghe mẫu/Nghe chậm/Dừng nghe, đổi từ và rời màn hình khi đang đọc. Ghi OS/browser/version, có hay không voice local phù hợp, chất lượng âm thanh thực tế và khả năng dừng; không có voice ghi BLOCKED phần audio, vẫn kiểm học chữ/Pinyin, thông báo rõ và không fallback remote. Kiểm backup synthetic trước/sau thao tác không đổi. D08 kiểm lại sau dừng server/mất mạng, chỉ coi PASS audio offline khi nghe thực tế; không cài voice trả phí hoặc gửi dữ liệu cá nhân. D04/D08 phần TTS NOT RUN. Mock JS không thay kiểm âm thanh/phát âm thật.

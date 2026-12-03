@@ -43,7 +43,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.13' in body
+    assert 'Phiên bản preview: dev.20.14' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -52,11 +52,90 @@ def feedback(page, kind, lesson, item):
     return link.get_attribute('href')
 
 
+def speech_panel(page):
+    return page.get_by_role('region', name='Nghe từ vựng')
+
+
+def speech_contract(page):
+    panel = speech_panel(page)
+    select = panel.get_by_label('Từ để nghe')
+    select.select_option('f06-nver')
+    hanzi = page.locator('[data-word-id="f06-nver"] .hanzi').inner_text()
+    play = panel.get_by_role('button', name='Nghe mẫu', exact=True)
+    slow = panel.get_by_role('button', name='Nghe chậm', exact=True)
+    stop = panel.get_by_role('button', name='Dừng nghe', exact=True)
+    status = panel.get_by_role('status')
+    expect(stop).to_be_disabled()
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == 0, 'Unexpected automatic speech'
+    # API absent, then empty voices; never fall back to the system default.
+    page.evaluate('window.SpeechSynthesisUtterance = undefined')
+    play.click()
+    expect(status).to_contain_text('Trình duyệt chưa hỗ trợ')
+    page.evaluate('window.SpeechSynthesisUtterance = window.__pvtSpeechQA.Constructor')
+    play.click()
+    expect(status).to_contain_text('Chưa có giọng Quan thoại cục bộ')
+    page.evaluate("""window.__pvtSpeechQA.voices=[
+        {lang:'zh-CN',localService:false,name:'remote'},
+        {lang:'yue-HK',localService:true,name:'Cantonese'},
+        {lang:'zh',localService:true,name:'ambiguous'},
+        {lang:'zh-CN',name:'unverified'}
+    ]""")
+    play.click()
+    expect(status).to_contain_text('Không dùng giọng từ xa')
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == 0
+    # Voices may load after the first click. Recheck on each request.
+    page.evaluate("window.__pvtSpeechQA.voices.push({lang:'zh-CN',localService:true,name:'local Mandarin'})")
+    play.focus()
+    page.keyboard.press('Enter')
+    expect(status).to_contain_text('Đã yêu cầu phát giọng cục bộ')
+    expect(stop).to_be_enabled()
+    assert page.evaluate('window.__pvtSpeechQA.calls') == [
+        {'text':hanzi,'lang':'zh-CN','voice':'local Mandarin','local':True,'rate':1}
+    ]
+    slow.click()
+    assert page.evaluate('window.__pvtSpeechQA.calls[1]') == {
+        'text':hanzi,'lang':'zh-CN','voice':'local Mandarin','local':True,'rate':0.75}
+    assert page.evaluate('window.__pvtSpeechQA.cancels') == 1
+    expect(status).to_contain_text('Đã yêu cầu phát giọng cục bộ')
+    stop.click()
+    expect(stop).to_be_disabled()
+    expect(status).to_contain_text('Đã dừng')
+    assert page.evaluate('window.__pvtSpeechQA.cancels') == 2
+    # Completion and an engine error are terminal; no remote fallback.
+    play.click()
+    page.evaluate('window.__pvtSpeechQA.last.onend()')
+    expect(status).to_contain_text('Đã kết thúc')
+    expect(stop).to_be_disabled()
+    play.click()
+    page.evaluate('window.__pvtSpeechQA.last.onerror()')
+    expect(status).to_contain_text('Không chuyển sang giọng từ xa')
+    expect(stop).to_be_disabled()
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == 4
+    # Leave a request active so route change exercises cleanup.
+    play.click()
+    return page.evaluate('window.__pvtSpeechQA.cancels')
+
+
 def run(browser, engine, base):
     context = browser.new_context(viewport={'width': 320, 'height': 720})
     context.add_init_script("""for (const key of ['indexedDB', 'localStorage', 'sessionStorage']) {
         Object.defineProperty(window,key,{get(){throw Error(key+' forbidden')}});
     }""")
+    # Explicit synthetic speech service. No real audio/voice quality claim.
+    context.add_init_script("""(() => {
+        class Utterance {
+            constructor(text){this.text=text;this.voice=null;this.lang='';this.rate=1}
+        }
+        const qa={voices:[],calls:[],cancels:0,last:null,Constructor:Utterance};
+        window.__pvtSpeechQA=qa;
+        Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,writable:true,value:Utterance});
+        Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+            getVoices:()=>qa.voices.slice(),
+            speak(u){qa.last=u;qa.calls.push({text:u.text,lang:u.lang,voice:u.voice?.name,
+                local:u.voice?.localService,rate:u.rate})},
+            cancel(){qa.cancels++;qa.last?.onerror?.()}
+        }});
+    })()""")
     try:
         page = context.new_page()
         errors = []
@@ -99,9 +178,12 @@ def run(browser, engine, base):
         page.evaluate("document.documentElement.style.fontSize='200%'")
         screen(page, 'Gia đình và bạn học')
         feedback(page, 'word', 'foundation-06', 'f06-nver')
+        before_cancel = speech_contract(page)
+        screen(page, 'Gia đình và bạn học')
         page.evaluate("document.documentElement.style.fontSize=''")
         page.get_by_role('link', name='Làm bài thử').click()
         screen(page, 'Gia đình và bạn học – bài thử')
+        assert page.evaluate('window.__pvtSpeechQA.cancels') == before_cancel + 1, 'Route did not cancel speech'
         expect(main).to_be_focused()
         for question in page.locator('fieldset').all():
             expect(question.locator('legend')).not_to_be_empty()
@@ -132,7 +214,23 @@ def run(browser, engine, base):
         group.get_by_role('button', name='Học bài').click()
         feedback(page, 'word', 'foundation-01', 'f01-nihao')
         feedback(page, 'question', 'foundation-01', 'q1')
+        before = page.get_by_test_id('study-summary').inner_text()
+        speech = speech_panel(page)
+        speech.get_by_label('Từ để nghe').select_option('f01-nihao')
+        # Reinitialize voices even if the browser performed a full navigation.
+        page.evaluate("window.__pvtSpeechQA.voices=[{lang:'cmn-Hans-CN',localService:true,name:'local Mandarin'}]")
+        speech.get_by_role('button', name='Nghe mẫu', exact=True).click()
+        expect(speech.get_by_role('status')).to_contain_text('Đã yêu cầu phát')
+        assert page.evaluate('window.__pvtSpeechQA.calls.at(-1)') == {
+            'text':'你好','lang':'cmn-Hans-CN','voice':'local Mandarin','local':True,'rate':1}
+        expect(page.get_by_test_id('study-summary')).to_have_text(before)
+        cancels = page.evaluate('window.__pvtSpeechQA.cancels')
+        group.get_by_role('button', name='Kế hoạch', exact=True).click()
+        expect(speech).to_have_count(0)
+        assert page.evaluate('window.__pvtSpeechQA.cancels') == cancels + 1
+        expect(page.get_by_test_id('study-summary')).to_have_text(before)
         screen(page, 'Phiên học thử')
+        print('PASS', engine, 'mocked local Mandarin speech only, normal/slow, no default fallback, stop/route cleanup, study summary unchanged; actual audio NOT RUN', flush=True)
         print('PASS', engine, 'content feedback catalog IDs only; no external request or automatic submission', flush=True)
         assert not errors, errors
         assert all(url.startswith(base) for url in requests), requests

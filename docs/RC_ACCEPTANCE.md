@@ -10,16 +10,16 @@
 
 ## Gate trước release — trạng thái hiện tại (2026-12-03)
 
-Candidate chính Dev.20.13 `cb274e02a36f60b148c32b21d33f8742c032b66b4851d7d50024d3e99ae3bb9c` (#92/#93) đã xanh; revision `65829eef0c2ad1aabccfc9628a077af28d72f1de78d256d4b44a0e3d078a883b`. Dev.20.12 #86–#91 là baseline. External ZIP verify-pair chưa chạy được; không đổi candidate vì docs-only. Chưa phải release được phê duyệt.
+Dev.20.14 TTS thay runtime, CI mới chưa nghiệm thu. Candidate baseline Dev.20.13 `cb274e02a36f60b148c32b21d33f8742c032b66b4851d7d50024d3e99ae3bb9c` (#92/#93) đã xanh; revision `65829eef0c2ad1aabccfc9628a077af28d72f1de78d256d4b44a0e3d078a883b`. Dev.20.12 #86–#91 là baseline. External ZIP verify-pair chưa chạy được; không đổi candidate vì docs-only. Chưa phải release được phê duyệt.
 
 | Gate | Evidence hiện có | Trạng thái |
 |---|---|---|
 | PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 API 0 checks/0 statuses, combined pending, không thấy runs đúng SHA | Source QA đạt; native/approval pending |
-| Exact candidate CI | Dev.20.13 #92/#93 completed/success, 4/4 jobs đúng SHA | CI runtime PASS; HEAD docs kiểm riêng |
+| Exact candidate CI | Dev.20.13 #92/#93 completed/success; Dev.20.14 thay runtime | Baseline PASS; Dev.20.14 pending |
 | Reproducible artifacts | Dev.20.13 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI PASS; Dev.20.13 verify-pair ngoài runner pending |
 | Accessibility | Chromium/WebKit 320px, keyboard/focus/language; desktop checklist D02/D03 và D10 mới chưa chạy | Automated đạt; native zoom/reader/device pending |
 | Performance | 71 files/1005530 bytes (+392 so Dev.20.12); chưa đo thiết bị thật | Timing pending |
-| Physical device | Dev.20.13 đã ghim candidate; cần verify-pair; launcher/fixture sẵn; D04 thêm pending assessment; chưa có báo cáo D01-D10 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
+| Physical device | Dev.20.13 baseline; Dev.20.14 cần CI/repin/verify-pair; D04/D08 thêm TTS thật; chưa có báo cáo D01-D10 | Desktop NOT RUN; mobile PWA/checkpoint BLOCKED bởi guard/staging chưa duyệt |
 | Content | Foundation 6/36/36/45, audit tham chiếu đã ghi riêng; cần phản biện ở chat riêng, kiểm nguồn/rights | Pending, không chứng nhận HSK |
 | Migration/activation | 18 source tests (15 preflight/checkpoint + 3 feedback) + 12 lượt rehearsal và strict checkpoint Dev.20.12; preflight/cutover proposal | Synthetic QA đạt baseline; actual activation/old-app rollback pending |
 | Owner approval | Chưa có phê duyệt merge/deploy/staging hoặc migration | Pending |
@@ -181,3 +181,6 @@ Dev.20.13 sửa luồng Kế hoạch hôm nay trong React: planSession chỉ g�
 
 ## Dev.20.13 — xác minh CI và ghim candidate Desktop QA (2026-12-03; chưa phát hành)
 Source `cb274e02a36f60b148c32b21d33f8742c032b66b4851d7d50024d3e99ae3bb9c`: [Push #92](https://github.com/phavathag/phanvanthang/actions/runs/47072873502) và [PR #93](https://github.com/phavathag/phanvanthang/actions/runs/47072885806) completed/success, 4/4 jobs, 8/8 artifact readbacks. Test jobs 144136494679/144136535086, browser jobs 144136494209/144136535669. Node 20/54/18/15, Vitest 16/16, audit 0 findings. Cả hai browser jobs đều PASS Chromium/WebKit với hai catalog cũ 2 và 4 bài, điều hướng bài chưa hoàn thành, export parity, hoàn thành bài/mở khóa tuần tự, bảo toàn lịch sử. Feedback IDs, synthetic V1/V2/V3 (12 rehearsals), checkpoint, FSRS, offline và waiting update cũng PASS. Candidate Dev.20.13 PWA 71 files/1005530 bytes (+392 bytes, 0,039% so Dev.20.12), revision `65829eef0c2ad1aabccfc9628a077af28d72f1de78d256d4b44a0e3d078a883b`; Push ZIP 15702693252/PR ZIP 15702866724, mỗi ZIP 331347 bytes. Cặp ZIP và SHA-256 digests đã ghim ở DEVICE_QA.md mục 1 kèm source ZIP, lệnh verify-pair/launcher và D01–D10 (D04 regression mới). Dev.20.12 chỉ baseline; không repin candidate vì docs-only. Container vẫn ClientError; chưa chạy verify-pair độc lập ngoài runner, chưa nghiệm thu thiết bị thật. Không thay runtime, catalog, schema/old DB, dependencies, Blueprint hay production; không merge/deploy/migrate.
+
+## Dev.20.14 — nghe từ vựng TTS cục bộ (chưa phát hành)
+Thêm LocalSpeech cho bài đọc và phiên học React: chỉ đọc Hanzi catalog theo thao tác người học, tốc độ 1/0.75 và dừng. Chỉ chọn voice localService === true với whitelist tag Quan thoại/chữ giản thể, không dùng voice mặc định/remote nếu không có voice phù hợp. Không thu âm, không lưu dữ liệu, không audio asset hoặc API trả phí. Hủy utterance khi stop/đổi từ/rời màn hình/pagehide. Đây là kiểm soát theo metadata browser, không chứng nhận phát âm hay audio offline thực tế. Thêm regression mock vào accessibility-browser.py (hai engine), 14/14 mô phỏng predicate JS riêng; typecheck, browser mock CI và audio thiết bị thật chưa chạy tại thời điểm commit (container ClientError). App/PWA ID dev.20.14/update-qa; Dev.20.13 #92/#93 chỉ baseline. Không đổi schema/FSRS/catalog/lockfiles/Blueprint/production.
