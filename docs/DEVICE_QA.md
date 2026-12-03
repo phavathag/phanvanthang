@@ -242,9 +242,9 @@ Nếu không có py, dùng python hoặc python3. Ví dụ dùng push ZIP. Nếu
 
 Launcher chỉ bind IPv4 127.0.0.1 trên port OS chọn. Mở đúng URL /dist-pwa/ được in ra trong một **browser profile mới riêng biệt, không đăng nhập/sync**. Không dùng profile chứa tiến độ học thật, không mở website production song song trong profile đó. Không cần mở port firewall hoặc chia sẻ LAN. GET/HEAD chỉ phục vụ tài nguyên dist-pwa đã xác minh từ RAM. Không serve file ngoài inventory, manifest release, lockfiles, repository, backup hoặc log. Không giải nén ZIP artifact. Không phải server để công khai hoặc chạy lâu dài.
 
-## 2a. Phương án một lệnh — tooling mới, CI pending
+## 2a. Phương án một lệnh — launcher pair mode CI PASS
 
-Sau khi xác minh CI đúng SHA của bản sửa launcher (xem HANDOFF/HEAD), lấy scripts/serve-verified-pwa.py và scripts/pwa-release.py từ **cùng exact tooling checkout đã PASS**, đặt tại thư mục scripts riêng cùng hai ZIP candidate Dev.20.19 nguyên vẹn. Không lấy tùy chọn mới từ source runtime cũ. Nếu CI chưa PASS, dùng phương án 2 bước mục 1–2.
+Launcher source `3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f` đã qua [push #122](https://github.com/phavathag/phanvanthang/actions/runs/47112939209) và [PR #123](https://github.com/phavathag/phanvanthang/actions/runs/47112951117), 4/4 jobs; launcher 10/10 tests trong mỗi test job. Tải [exact tooling source ZIP](https://github.com/phavathag/phanvanthang/archive/3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f.zip), giải nén source riêng, lấy scripts/serve-verified-pwa.py và scripts/pwa-release.py từ **cùng exact tooling checkout đã PASS**, đặt tại thư mục scripts riêng cùng hai ZIP candidate Dev.20.19 nguyên vẹn. Không lấy tùy chọn mới từ source runtime cũ. Phương án hai bước mục 1–2 vẫn dùng được. External verify-pair/physical NOT RUN.
 
 ```powershell
 py -3 scripts/serve-verified-pwa.py dev2019-push.zip --compare dev2019-pr.zip --commit bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f --revision 5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841 --archive-sha256 0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c --compare-sha256 90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127

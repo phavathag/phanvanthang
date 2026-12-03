@@ -16,7 +16,7 @@ Dev.20.19 `bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f`: [p
 |---|---|---|
 | PR #1 | Source QA riêng đã PASS; native 0 checks/0 statuses, combined pending | Native/approval pending |
 | Exact candidate CI | Dev.20.19 #118/#119, 4/4 jobs đúng source, Node 107/107 + Vitest 16/16 mỗi test job | CI PASS; HEAD launcher tooling kiểm riêng |
-| Launcher pair mode | #120/#121 checkpoint trước PASS; 4 test methods mới chưa chạy | PENDING exact tooling CI; external verify-pair NOT RUN |
+| Launcher pair mode | Exact tooling `3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f` #122/#123, 4/4 jobs, launcher 10/10 mỗi test job | CI PASS; external verify-pair NOT RUN |
 | Reproducible artifacts | 8/8 readbacks, same revision/inventory, 71 files/1010528 bytes | CI PASS; external verify-pair pending |
 | Accessibility | Chromium/WebKit assessment/Smart Review focus, keyboard, 320px, mock TTS | Automated PASS; native zoom/reader/audio/device pending |
 | Performance | +473 byte so Dev.20.18; chưa đo thiết bị thật | Timing pending |
