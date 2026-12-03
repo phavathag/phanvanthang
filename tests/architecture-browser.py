@@ -70,6 +70,27 @@ try:
             }""", {'catalog':catalog,'common':common,'wid':wid})
             select(v3)
             expect(page.get_by_text('Đã gặp 1 mẫu từ · 1 lượt ôn FSRS.',exact=True)).to_be_visible()
+            # Strict import: preserve the last good preview on every rejected input.
+            good = json.dumps(v3).encode('utf-8')
+            duplicate = good.replace(b'"schema": 3', b'"schema": 3, "\\u0073chema": 3', 1)
+            assert duplicate != good
+            extra_state = json.loads(good)
+            extra_state['state']['unknown'] = 42
+            extra_card = json.loads(good)
+            extra_card['state']['cards'][wid]['unknown'] = 42
+            extra_log = json.loads(good)
+            extra_log['state']['reviewLog'][0]['unknown'] = 42
+            extra_envelope = {**v3, 'unknown': 'private fixture'}
+            invalid_utf8 = good[:-1] + b', "unknown": "\xff"}'
+            for bad in (duplicate, json.dumps(extra_state).encode(), json.dumps(extra_card).encode(),
+                        json.dumps(extra_log).encode(), json.dumps(extra_envelope).encode(), invalid_utf8):
+                select(v3)
+                expect(page.get_by_text('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.',exact=True)).to_be_visible()
+                expect(page.get_by_role('alert')).to_have_count(0)
+                field.set_input_files({'name':'strict-reject.json','mimeType':'application/json','buffer':bad})
+                expect(page.get_by_role('alert')).to_contain_text('Tệp không hợp lệ')
+                expect(page.get_by_text('Đã gặp 1 mẫu từ · 1 lượt ôn FSRS.',exact=True)).to_be_visible()
+            print('PASS',engine,'strict backup input rejects duplicate keys, invalid UTF-8 and unsupported fields; previous preview retained')
             select({'app':'phanvanthang','state':{'schema':3}})
             expect(page.get_by_role('alert')).to_contain_text('Tệp không hợp lệ')
             expect(page.get_by_text('Đã gặp 1 mẫu từ · 1 lượt ôn FSRS.',exact=True)).to_be_visible()

@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import rawCatalog from '../../content/foundation.json';
 import { gradeLesson, readCatalog, type Lesson } from '../../src/core/learning';
-import { readV3Backup, reviewStats, type StateV3 } from '../../src/review/state';
+import { reviewStats, type StateV3 } from '../../src/review/state';
+import { MAX_BACKUP_BYTES, parseStrict, validatePreserved } from '../../src/backup-input';
 import logo from '../../assets/app-icon.svg';
 import {createStudyStore,type StudyStore} from './study-store';
 import {StudyGuard,StudyHub} from './study';
@@ -176,11 +177,11 @@ type PreviewControls = {
 };
 
 function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.20.0 Architecture Preview</h2>
+  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.20.8 Architecture Preview</h2>
     <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. {import.meta.env.MODE==='pwa'?'PWA thử nghiệm: xem trạng thái Service Worker.':'Bản build này không đăng ký PWA.'}</p>
     </section>
     <section className="panel"><h2>Xem bản sao lưu JSON</h2>
-      <p>Chọn bản sao V1, V2 hoặc V3 tối đa 5 MiB. Chỉ đọc và kiểm tra trong bộ nhớ, không tải lên mạng, không phục hồi vào kho học. Reload sẽ xóa bản xem.</p>
+      <p>Chọn bản sao V1, V2 hoặc V3 tối đa 5 MiB. Chỉ đọc trong bộ nhớ; từ chối JSON lỗi, khóa trùng hoặc dữ liệu không được hỗ trợ. Không tải lên mạng, không tự phục hồi vào kho học. Reload sẽ xóa bản xem.</p>
       <label htmlFor="backup-file">Chọn tệp JSON</label>
       <input id="backup-file" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{
         const file=e.currentTarget.files?.[0];
@@ -274,14 +275,14 @@ function App() {
     const id=++request.current;
     setBusy(true);setError('');setMessage('');
     try {
-      if(file.size>5*1024*1024)throw Error('oversize');
-      const input:unknown=JSON.parse(await file.text());
+      if(file.size>MAX_BACKUP_BYTES)throw Error('oversize');
+      const bytes=new Uint8Array(await file.arrayBuffer());
       if(id!==request.current)return;
-      const state=readV3Backup(input,catalog);
+      const state=validatePreserved(parseStrict(bytes),catalog);
       setPreview(state);
       setMessage('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.');
     } catch {
-      if(id===request.current)setError('Tệp không hợp lệ hoặc quá 5 MiB. Bản xem trước (nếu có) được giữ nguyên.');
+      if(id===request.current)setError('Tệp không hợp lệ, có dữ liệu không được hỗ trợ hoặc quá 5 MiB. Hãy giữ bản gốc. Bản xem trước (nếu có) được giữ nguyên.');
     } finally {
       if(id===request.current)setBusy(false);
     }
@@ -291,7 +292,7 @@ function App() {
   }
   return <>
     <button type="button" className="skip-to-main" onClick={focusMain}>Bỏ qua điều hướng, tới nội dung chính</button>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.20.0 · Architecture Preview</small></div></header>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.20.8 · Architecture Preview</small></div></header>
     <aside className="notice">Bản thử nghiệm độc lập · Tự động lưu chỉ khi được bật · Chưa phải bản phát hành.</aside>
     {import.meta.env.MODE==='pwa'&&<PwaStatus/>}
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>

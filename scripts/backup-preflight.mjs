@@ -2,40 +2,15 @@
 /** Read-only migration rehearsal. Never opens a browser store or writes a backup. */
 import {openSync,readSync,closeSync,fstatSync,constants} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {isDeepStrictEqual,parseArgs,TextDecoder} from 'node:util';
+import {isDeepStrictEqual,parseArgs} from 'node:util';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-import {readCatalog,readBackup} from '../src/core/learning.ts';
-import {readV3Backup} from '../src/review/state.ts';
+import {readCatalog} from '../src/core/learning.ts';
+import {MAX_BACKUP_BYTES,parseStrict,validatePreserved} from '../src/backup-input.ts';
+export {parseStrict};
 
-const MAX_BYTES=5*1024*1024;
-const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const MAX_BYTES=MAX_BACKUP_BYTES;
 function check(ok,message){if(!ok)throw new Error(message);}
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-
-/** JSON.parse alone silently keeps the last duplicate key. Reject that before inspection. */
-export function parseStrict(bytes){
-  check(bytes.byteLength<=MAX_BYTES,'Input exceeds 5 MiB');
-  const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-  const data=JSON.parse(text);
-  const stack=[];
-  const tokens=/"(?:[^"\\]|\\[\s\S])*"|[{}\[\]]/g;
-  const colon=/\s*:/y;
-  for(const match of text.matchAll(tokens)){
-    const t=match[0];
-    if(t==='{')stack.push(new Set());
-    else if(t==='[')stack.push(null);
-    else if(t==='}'||t===']')stack.pop();
-    else if(stack.at(-1)){
-      colon.lastIndex=match.index+t.length;
-      if(colon.test(text)){
-        const keys=stack.at(-1),key=JSON.parse(t);
-        check(!keys.has(key),'Duplicate JSON key');
-        keys.add(key);
-      }
-    }
-  }
-  return data;
-}
 
 function readBounded(path){
   // No output file, no symlink following on platforms that support O_NOFOLLOW.
@@ -54,40 +29,6 @@ function readBounded(path){
     check(count===before.size&&after.size===before.size&&after.mtimeMs===before.mtimeMs,'Input changed while reading');
     return bytes.subarray(0,count);
   }finally{closeSync(fd);}
-}
-
-const envelope=state=>({app:'phanvanthang',state});
-function requireKnownEnvelope(input){
-  check(record(input)&&input.app==='phanvanthang'&&record(input.state),'Invalid backup envelope');
-  check(Object.keys(input).every(k=>['app','state','exportedAt'].includes(k)),'Unknown backup envelope field');
-  if(Object.hasOwn(input,'exportedAt')){
-    check(typeof input.exportedAt==='string'&&Number.isFinite(Date.parse(input.exportedAt)),'Invalid export timestamp');
-  }
-}
-
-/** Refuse silent changes beyond the documented V1/V2 -> V3 conversion. */
-function validatePreserved(input,catalog){
-  requireKnownEnvelope(input);
-  const original=input.state;
-  const candidate=readV3Backup(input,catalog);
-  let expected;
-  if(original.schema===1||original.schema===2){
-    const old=readBackup(input,catalog);
-    if(original.schema===1){
-      expected={...old,schema:1,completed:old.completed.includes('foundation-01'),
-        attempts:old.attempts.map(({time,score})=>({time,score}))};
-    }else expected=old;
-    check(isDeepStrictEqual(original,expected),'Source contains unsupported or normalized fields');
-    const converted={...old,schema:3,
-      cards:Object.fromEntries(Object.entries(old.cards).map(([id,c])=>[id,{...c,engine:'legacy-v2'}])),
-      reviewLog:[]};
-    check(isDeepStrictEqual(candidate,converted),'Legacy conversion changed progress or invented review history');
-  }else{
-    check(original.schema===3&&isDeepStrictEqual(original,candidate),'Source contains unsupported or normalized fields');
-  }
-  check(isDeepStrictEqual(readV3Backup(JSON.parse(JSON.stringify(envelope(candidate))),catalog),candidate),
-    'V3 round-trip mismatch');
-  return candidate;
 }
 
 /** Compare only in memory. Earlier-catalog validation uses current V3 validator,

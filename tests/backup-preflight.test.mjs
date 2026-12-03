@@ -53,6 +53,8 @@ test('V3 synthetic review-history structure and round-trip, no downgrade',()=>{
   assert.equal(report.downGrade,'not-performed');assert.deepEqual(input,before);
   const broken=structuredClone(input);broken.state.reviewLog=[];
   assert.throws(()=>inspectBackup(broken,catalog));
+  const extra=structuredClone(input);extra.state.reviewLog[0].unknown=42;
+  assert.throws(()=>inspectBackup(extra,catalog));
 });
 test('expanded catalog state is not compatible with earlier catalog',()=>{
   const old=readV3Backup(env(completedFour()),earlier);
@@ -101,4 +103,21 @@ test('CLI exit codes, bounded reads, no private data or file writes',()=>{
     writeFileSync(backup,Buffer.alloc(5*1024*1024+1));assert.equal(call().status,2);
     rmSync(backup);symlinkSync(earlierPath,backup);assert.equal(call().status,2);
   }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test('shared browser boundary accepts reordered object keys but rejects invalid envelope data',()=>{
+  const input=env(v2());
+  const reordered={state:{minutes:10,pinyin:true,attempts:input.state.attempts,completed:[],cards:input.state.cards,seen:[id],schema:2},app:'phanvanthang'};
+  assert.deepEqual(inspectBackup(reordered,catalog),inspectBackup(input,catalog));
+  assert.throws(()=>inspectBackup({...input,exportedAt:'not-a-date'},catalog));
+  assert.throws(()=>inspectBackup({...input,exportedAt:123},catalog));
+  assert.throws(()=>inspectBackup({...input,metadata:{private:1}},catalog));
+});
+test('strict input rejects duplicate decoded keys even when both values match',()=>{
+  for(const source of ['{"app":"phanvanthang","app":"phanvanthang"}',
+    '{"state":{"schema":3,"\\u0073chema":3}}','{"a":{"b":true,"b":true}}']){
+    assert.throws(()=>parseStrict(Buffer.from(source)),/Duplicate JSON key/);
+  }
+  assert.deepEqual(parseStrict(Buffer.from('{"a":{"x":1},"b":{"x":1},"s":"quoted \\\" key: {}"}')),
+    {a:{x:1},b:{x:1},s:'quoted " key: {}'});
 });
