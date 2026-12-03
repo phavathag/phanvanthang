@@ -5,19 +5,34 @@ const controls=['animate','quiz','reset'].map(byId);
 const status=message=>{byId('status').textContent=message;};
 const error=message=>{byId('error').textContent=message;byId('error').hidden=false;status('Không thể luyện nét.');};
 const setBusy=busy=>controls.forEach(button=>{button.disabled=busy;});
-async function json(name){
+// Replaced at build time; never trust a runtime index as its own hash authority.
+const EXPECTED_INDEX_SHA256='__PVT_HANZI_INDEX_SHA256__';
+const MAX_JSON_BYTES=128*1024;
+async function verifiedJson(name,expectedHash,expectedSize){
+  if(!/^[0-9a-f]{64}$/.test(expectedHash))throw Error('Invalid expected hash');
   const res=await fetch(new URL(name,location.href),{redirect:'error',credentials:'same-origin'});
   if(!res.ok)throw Error('Local data unavailable');
-  return res.json();
+  const bytes=await res.arrayBuffer();
+  if(bytes.byteLength<1||bytes.byteLength>MAX_JSON_BYTES||
+     (expectedSize!==undefined&&bytes.byteLength!==expectedSize))throw Error('Invalid local file size');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(hash!==expectedHash)throw Error('Local data integrity mismatch');
+  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
 }
 async function main(){
+  if(!window.isSecureContext||!window.crypto?.subtle){
+    error('Luyện viết cần HTTPS hoặc localhost để kiểm tra toàn vẹn dữ liệu nét viết. Không nạp dữ liệu chưa xác minh.');
+    return;
+  }
   const code=location.hash.slice(1);
   if(!/^[0-9a-f]{4,6}$/.test(code))throw Error('Invalid codepoint');
-  const index=await json('index.json');
+  const index=await verifiedJson('index.json',EXPECTED_INDEX_SHA256);
   if(index.format!=='pvt-hanzi-v1'||index.library!=='3.7.3'||index.data!=='2.0.1'||!Array.isArray(index.characters))throw Error('Invalid index');
   const row=index.characters.find(r=>r.code===code);
   if(!row||String.fromCodePoint(parseInt(code,16))!==row.character||!/^\p{Script=Han}$/u.test(row.character))throw Error('Outside catalog');
-  const glyph=await json(code+'.json');
+  if(!Number.isInteger(row.bytes)||row.bytes<1||row.bytes>MAX_JSON_BYTES||
+     !Number.isInteger(row.strokes)||row.strokes<1||row.strokes>64)throw Error('Invalid glyph metadata');
+  const glyph=await verifiedJson(code+'.json',row.sha256,row.bytes);
   if(!Array.isArray(glyph.strokes)||glyph.strokes.length!==row.strokes||row.strokes<1||!glyph.strokes.every(p=>typeof p==='string'&&p.length>0)||!Array.isArray(glyph.medians)||glyph.medians.length!==row.strokes||!glyph.medians.every(m=>Array.isArray(m)&&m.length>=2&&m.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))))throw Error('Invalid glyph');
   byId('character').textContent=row.character;byId('count').textContent=row.strokes+' nét';
   const target=byId('writing-target');
@@ -30,7 +45,7 @@ async function main(){
   async function action(fn){
     if(busy)return;busy=true;setBusy(true);byId('error').hidden=true;
     const id=++token;
-    try{await fn(id);}catch{error('Thao tác luyện viết thất bại. Chọn lại chữ để thử lại.');}
+    try{await fn(id);}catch{error('Thao tác luyện viết thất bại. Nạp lại khung luyện để thử lại.');}
     finally{busy=false;setBusy(false);}
   }
   byId('animate').addEventListener('click',()=>void action(async id=>{

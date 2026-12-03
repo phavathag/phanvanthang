@@ -12,7 +12,8 @@ from preview_http import PreviewHandler, stop_origin
 ROOT=Path(__file__).resolve().parents[1]
 ARCH=ROOT/'architecture-preview'
 CAT=json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))
-CHARS=set(''.join(w['hanzi'] for lesson in CAT['lessons'] for w in lesson['words']))
+WORDS=[w for lesson in CAT['lessons'] for w in lesson['words']]
+CHARS=set(''.join(w['hanzi'] for w in WORDS))
 DATA=ARCH/'hanzi/node_modules/hanzi-writer-data'
 parser=argparse.ArgumentParser()
 group=parser.add_mutually_exclusive_group(required=True)
@@ -20,7 +21,12 @@ group.add_argument('--normal',action='store_true')
 group.add_argument('--pwa',action='store_true')
 args=parser.parse_args()
 DIST=ARCH/('dist-pwa' if args.pwa else 'dist')
-INDEX=json.loads((DIST/'hanzi/index.json').read_text(encoding='utf-8'))
+INDEX_BYTES=(DIST/'hanzi/index.json').read_bytes()
+INDEX=json.loads(INDEX_BYTES)
+INDEX_HASH=hashlib.sha256(INDEX_BYTES).hexdigest()
+script=(DIST/'hanzi/practice.js').read_text(encoding='utf-8')
+assert "EXPECTED_INDEX_SHA256='"+INDEX_HASH+"'" in script
+assert '__PVT_HANZI_INDEX_SHA256__' not in script
 assert INDEX['format']=='pvt-hanzi-v1' and INDEX['library']=='3.7.3' and INDEX['data']=='2.0.1'
 assert {r['character'] for r in INDEX['characters']}==CHARS
 for r in INDEX['characters']:
@@ -85,6 +91,58 @@ def trace(page,content,character):
     content.get_by_role('button',name='Hiện chữ mẫu').click()
     expect(content.locator('#status')).to_have_text('Đang hiện chữ mẫu.')
 
+def all_glyphs(page,base):
+    seen=set()
+    for word in WORDS:
+        page.goto(base+'#/writing/'+word['id'])
+        for character in dict.fromkeys(word['hanzi']):
+            page.get_by_role('button',name='Chọn chữ '+character,exact=True).click()
+            content=frame(page,character)
+            row=next(r for r in INDEX['characters'] if r['character']==character)
+            expect(content.locator('#character')).to_have_text(character)
+            expect(content.locator('#count')).to_have_text(str(row['strokes'])+' nét')
+            expect(content.locator('#writing-target svg')).to_be_visible()
+            expect(content.get_by_role('button',name='Luyện theo nét')).to_be_enabled()
+            seen.add(character)
+    assert seen==CHARS
+    print('PASS all',len(seen),'Hanzi glyphs render from verified local data',flush=True)
+
+
+def corrupt_contract(page,base):
+    page.goto(base+'#/writing/f01-nihao')
+    frame(page,'你')
+    selector='iframe[title="Khung luyện viết chữ 你"]'
+    pattern_index='**/hanzi/index.json'
+    pattern_glyph='**/hanzi/4f60.json'
+    # Valid JSON, exact same size, different bytes: shape checking alone
+    # would allow this index. Its expected digest is embedded at build time.
+    changed_index=INDEX_BYTES[:-1]+b' '
+    assert changed_index!=INDEX_BYTES and json.loads(changed_index)==INDEX
+    original=(DIST/'hanzi/4f60.json').read_bytes()
+    changed_glyph=original.replace(b'0',b'1',1)
+    assert changed_glyph!=original and len(changed_glyph)==len(original)
+    json.loads(changed_glyph)
+    def reject(pattern,body=None,code=200):
+        def handler(route):
+            route.fulfill(status=code,content_type='application/json',body=body or b'')
+        page.route(pattern,handler)
+        try:
+            page.get_by_role('button',name='Nạp lại khung luyện',exact=True).click()
+            content=page.frame_locator(selector)
+            expect(content.get_by_role('alert')).to_contain_text('Không có dữ liệu nét viết hợp lệ',timeout=15000)
+            expect(content.locator('#writing-target svg')).to_have_count(0)
+            expect(content.get_by_role('button',name='Luyện theo nét')).to_be_disabled()
+        finally:
+            page.unroute(pattern,handler)
+        page.get_by_role('button',name='Nạp lại khung luyện',exact=True).click()
+        frame(page,'你')
+    reject(pattern_index,changed_index)
+    reject(pattern_glyph,changed_glyph)
+    reject(pattern_glyph,original+b' ')
+    reject(pattern_glyph,code=404)
+    print('PASS corrupt index, same-size modified glyph, wrong size, missing glyph, explicit reload recovery',flush=True)
+
+
 def contract(browser,engine):
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(PreviewHandler,directory=ROOT))
     Thread(target=server.serve_forever,daemon=True).start()
@@ -121,6 +179,9 @@ def contract(browser,engine):
         page.goto(base+'#/writing/f01-xiexie')
         expect(page.get_by_role('button',name='Chọn chữ 谢')).to_have_count(1)
         frame(page,'谢')
+        all_glyphs(page,base)
+        if not args.pwa:
+            corrupt_contract(page,base)
         page.goto(base+'#/writing/unknown')
         expect(page.locator('iframe')).to_have_count(0)
         page.goto(base+'hanzi/practice.html#4e00')

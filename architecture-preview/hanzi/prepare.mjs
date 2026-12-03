@@ -30,8 +30,16 @@ assert.ok(rows.reduce((n,r)=>n+r.bytes,0)<=2*1024*1024,'Foundation data exceeds 
 rmSync(output,{recursive:true,force:true});
 mkdirSync(output,{recursive:true});
 for(const {code,raw} of rows)writeFileSync(join(output,code+'.json'),raw);
-writeFileSync(join(output,'index.json'),JSON.stringify({format:'pvt-hanzi-v1',library:'3.7.3',data:'2.0.1',characters:rows.map(({raw,...row})=>row)},null,2)+'\n');
-for(const name of ['practice.html','practice.js','practice.css','NOTICE.txt'])copyFileSync(new URL('./'+name,import.meta.url),join(output,name));
+const index=Buffer.from(JSON.stringify({format:'pvt-hanzi-v1',library:'3.7.3',data:'2.0.1',characters:rows.map(({raw,...row})=>row)},null,2)+'\n','utf8');
+writeFileSync(join(output,'index.json'),index);
+const indexHash=createHash('sha256').update(index).digest('hex');
+// Tie the generated practice script to this exact catalog index. A stale or
+// damaged index (including a mixed PWA version) must fail before rendering.
+const marker='__PVT_HANZI_INDEX_SHA256__';
+const template=readFileSync(new URL('./practice.js',import.meta.url),'utf8');
+assert.equal(template.split(marker).length,2,'Missing or repeated index hash marker');
+writeFileSync(join(output,'practice.js'),template.replace(marker,indexHash));
+for(const name of ['practice.html','practice.css','NOTICE.txt'])copyFileSync(new URL('./'+name,import.meta.url),join(output,name));
 copyFileSync(script,join(output,'hanzi-writer.min.js'));
 copyFileSync(mit,join(output,'MIT.txt'));
 copyFileSync(arphic,join(output,'ARPHICPL.TXT'));

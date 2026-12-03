@@ -25,3 +25,5 @@ Dev.18.1 independently verifies Dev.18 artifacts, attempts scoped PWA build-only
 Dev.18.2 commits the verified PWA lockfile (all three packages now locked) and adds deterministic SHA-256/size inventory and a directory/ZIP artifact verifier. Runtime unchanged; app build ID remains dev.18.1. See pwa/README.md. New CI pending; no production deployment.
 
 Dev.19 adds [Hanzi Writer](hanzi/README.md) on demand, with 19 unmodified local glyph files from current Foundation vocabulary and both upstream licenses. Build requires architecture-preview/hanzi installed; initial lockfile bootstrap pending. Writing is isolated in a per-character document, no learner storage or official score. Browser QA pending.
+
+Dev.19.1 locks the verified fourth package (Hanzi); all four packages now use committed lockfiles. The generated practice script embeds the local index hash and validates glyph bytes before rendering (HTTPS/localhost required). Adds explicit frame reload and all-glyph/corruption browser tests. Dev.19 baseline CI passed; Dev.19.1 pending. No production deployment.

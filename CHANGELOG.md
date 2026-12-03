@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.19.1 (Hanzi hardening, chưa phát hành)
+- Dev.19 cả push/PR xanh, normal/offline Hanzi, real gestures, 19 glyph parity, audit 0 tại CI.
+- Kiểm độc lập bốn ZIP và commit đúng lockfile Hanzi, bỏ bootstrap; cả bốn package đã khóa.
+- Gắn SHA-256 index vào generated script, xác minh bytes/hash trước nạp glyph, fail closed, explicit reload; mở rộng QA toàn bộ 19 glyphs và corrupt/missing cases. CI mới chưa nghiệm thu. Không merge/deploy.
+
 ## 0.2.0-dev.19 (Hanzi Writer practice, chưa phát hành)
 - Dev.18.2 cả push/PR xanh, manifest, offline/update và audit đạt.
 - Thêm Hanzi Writer 3.7.3 / data 2.0.1, subset 19 chữ Foundation, asset/license cục bộ, route luyện nét, phản hồi thật, không ghi kho học hoặc điểm HSK.
