@@ -68,18 +68,21 @@ def speech_contract(page):
     expect(stop).to_be_disabled()
     assert page.evaluate('window.__pvtSpeechQA.calls.length') == 0, 'Unexpected automatic speech'
     # API absent, then empty voices; never fall back to the system default.
-    page.evaluate('window.SpeechSynthesisUtterance = undefined')
+    page.evaluate('() => { window.SpeechSynthesisUtterance = undefined; }')
     play.click()
     expect(status).to_contain_text('Trình duyệt chưa hỗ trợ')
-    page.evaluate('window.SpeechSynthesisUtterance = window.__pvtSpeechQA.Constructor')
+    # Do not return the assigned class: Playwright evaluates a function-valued
+    # expression as a callable, whereas a class constructor requires new.
+    page.evaluate('() => { window.SpeechSynthesisUtterance = window.__pvtSpeechQA.Constructor; }')
+    assert page.evaluate('() => window.SpeechSynthesisUtterance === window.__pvtSpeechQA.Constructor')
     play.click()
     expect(status).to_contain_text('Chưa có giọng Quan thoại cục bộ')
-    page.evaluate("""window.__pvtSpeechQA.voices=[
+    page.evaluate("""() => { window.__pvtSpeechQA.voices=[
         {lang:'zh-CN',localService:false,name:'remote'},
         {lang:'yue-HK',localService:true,name:'Cantonese'},
         {lang:'zh',localService:true,name:'ambiguous'},
         {lang:'zh-CN',name:'unverified'}
-    ]""")
+    ]; }""")
     play.click()
     expect(status).to_contain_text('Không dùng giọng từ xa')
     assert page.evaluate('window.__pvtSpeechQA.calls.length') == 0
@@ -218,7 +221,7 @@ def run(browser, engine, base):
         speech = speech_panel(page)
         speech.get_by_label('Từ để nghe').select_option('f01-nihao')
         # Reinitialize voices even if the browser performed a full navigation.
-        page.evaluate("window.__pvtSpeechQA.voices=[{lang:'cmn-Hans-CN',localService:true,name:'local Mandarin'}]")
+        page.evaluate("() => { window.__pvtSpeechQA.voices=[{lang:'cmn-Hans-CN',localService:true,name:'local Mandarin'}]; }")
         speech.get_by_role('button', name='Nghe mẫu', exact=True).click()
         expect(speech.get_by_role('status')).to_contain_text('Đã yêu cầu phát')
         assert page.evaluate('window.__pvtSpeechQA.calls.at(-1)') == {
