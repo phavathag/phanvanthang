@@ -93,7 +93,10 @@ def contract(browser,engine):
         review=page.get_by_role('region',name='Thẻ ôn')
         speech=review.get_by_role('region',name='Nghe từ vựng')
         expect(speech).to_have_count(0)
-        page.get_by_role('button',name='Hiện đáp án').click()
+        reveal=review.get_by_role('button',name='Hiện đáp án',exact=True)
+        expect(reveal).to_be_focused()
+        page.keyboard.press('Enter')
+        expect(review.get_by_role('group',name='Đáp án thẻ ôn',exact=True)).to_be_focused()
         # Offline UI availability only. Do not request real device audio in CI.
         expect(speech.get_by_role('button',name='Nghe mẫu',exact=True)).to_be_enabled()
         expect(speech.get_by_role('button',name='Nghe chậm',exact=True)).to_be_enabled()

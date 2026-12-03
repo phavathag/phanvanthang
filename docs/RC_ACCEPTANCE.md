@@ -10,12 +10,12 @@
 
 ## Gate trước release — trạng thái hiện tại (2026-12-03)
 
-Dev.20.18 cải tiến focus kết quả/reset; CI runtime mới chưa nghiệm thu. Candidate baseline Dev.20.17 659d97ccb9c1e03ca35cdc095e34aca430d363ff857478c555ba049d462a5fea (#110/#111) đã xanh; revision c347c35125a0190258a314a348986c15e33dfe1c41c8af587dbc34a429497a27. Bảng dưới chỉ là evidence baseline, không phải kết quả Dev.20.18. Dev.20.16 #106–#109 là baseline riêng. External verify-pair và audio thật chưa chạy; không repin vì docs-only. Chưa phải release được phê duyệt.
+Dev.20.19 cải tiến focus Smart Review; CI runtime mới chưa nghiệm thu. Dev.20.18 source bdb39358b04ca230aee96df0bce82622ab5521d61bf912088b9e18b3669b7920 [push #116](https://github.com/phavathag/phanvanthang/actions/runs/47109581086)/[PR #117](https://github.com/phavathag/phanvanthang/actions/runs/47109592240): #116 in_progress/pending, #117 in_progress/pending lúc kiểm; 2/2 test jobs (144264414481/144264453650) success; cả hai browser jobs 144264414814/144264454037 đã PASS accessibility-browser.py và learning-browser.py, chỉ evidence baseline. Launcher #114/#115 completed/success; 6/6 launcher tests mỗi job. Candidate baseline Dev.20.17 659d97ccb9c1e03ca35cdc095e34aca430d363ff857478c555ba049d462a5fea (#110/#111) đã xanh; revision c347c35125a0190258a314a348986c15e33dfe1c41c8af587dbc34a429497a27. Bảng dưới chỉ là evidence baseline, không phải kết quả Dev.20.19. Dev.20.16 #106–#109 là baseline riêng. External verify-pair và audio thật chưa chạy; không repin vì docs-only. Chưa phải release được phê duyệt.
 
 | Gate | Evidence hiện có | Trạng thái |
 |---|---|---|
 | PR #1 | Pinned source SHA QA #1 PASS (9 Node tests + Chromium HTTP); native PR1 API 0 checks/0 statuses, combined pending, không thấy runs đúng SHA | Source QA đạt; native/approval pending |
-| Exact candidate CI | Dev.20.17 #110/#111 completed/success, 4/4 jobs đúng SHA | Dev.20.18 PENDING; ghim mới sau CI |
+| Exact candidate CI | Dev.20.17 #110/#111 completed/success, 4/4 jobs đúng SHA | Dev.20.19 PENDING; ghim mới sau CI |
 | Reproducible artifacts | Dev.20.17 8/8 readbacks, cùng revision mỗi cặp; external 8 ZIP Dev.20.4 và PWA pair Dev.20.9 | CI PASS; Dev.20.17 verify-pair ngoài runner pending |
 | Accessibility | Dev.20.17 Chromium/WebKit 320px, keyboard/focus/language, assessment jump/feedback, mistake recall và mock TTS | Automated PASS; native zoom/reader/audio/device pending |
 | Performance | 71 files/1009735 bytes (+616 so Dev.20.16); chưa đo thiết bị thật | Timing pending |

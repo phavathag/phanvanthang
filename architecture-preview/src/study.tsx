@@ -100,26 +100,43 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
   const [busy,setBusy]=useState(false);
   const pending=useRef(false);
   const [error,setError]=useState('');
+  const cardRef=useRef<HTMLElement>(null);
+  const answerFocus=useRef<HTMLDivElement>(null);
+  const nextFocus=useRef<HTMLButtonElement>(null);
+  const doneFocus=useRef<HTMLParagraphElement>(null);
+  const focusRequested=useRef(false);
+  useEffect(()=>{
+    if(!focusRequested.current||busy||!view)return;
+    focusRequested.current=false;
+    // Do not steal focus from another control while an async rating completes.
+    const target=view.done?doneFocus.current:view.revealed?answerFocus.current:nextFocus.current;
+    target?.focus();
+  },[view,busy]);
   function start(mode:'due'|'free'){
     if(pending.current)return;
     setError('');setChoices([]);
-    try{const next=createSession(catalog,store.getSnapshot(),store,mode);setSession(next);setView(next.view())}
+    try{const next=createSession(catalog,store.getSnapshot(),store,mode);setSession(next);focusRequested.current=true;setView(next.view())}
     catch{setError('Không thể mở phiên ôn. Kiểm tra dữ liệu và đồng hồ thiết bị.')}
   }
   function reveal(){
     if(!session||pending.current)return;
-    try{const next=session.reveal();setView(next);setChoices(next.mode==='due'?session.preview():[])}
+    try{const next=session.reveal();focusRequested.current=true;setView(next);setChoices(next.mode==='due'?session.preview():[])}
     catch{setError('Không thể mở đáp án hoặc dự báo lịch ôn.')}
   }
   async function rate(rating:Rating){
     if(!session||pending.current)return;
     pending.current=true;setBusy(true);setError('');
-    try{setView(await session.rate(rating));setChoices([])}
+    try{
+      const next=await session.rate(rating);
+      const active=document.activeElement;
+      focusRequested.current=active===document.body||!!cardRef.current?.contains(active);
+      setView(next);setChoices([]);
+    }
     catch{setView(session.view());setError('Chưa ghi được đánh giá. Không tự chuyển sang thẻ tiếp theo.')}
     finally{pending.current=false;setBusy(false)}
   }
   function nextFree(){
-    try{if(session)setView(session.nextFree())}
+    try{if(session){const next=session.nextFree();focusRequested.current=true;setView(next)}}
     catch{setError('Hãy xem đáp án trước khi tiếp tục.')}
   }
   // The review view deliberately hides the answer until reveal. Resolve the
@@ -131,12 +148,14 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
     <h2>Smart Review · FSRS-6</h2>
     <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch.</p>
     <div className="study-actions"><button disabled={busy} onClick={()=>start('due')}>Ôn đến hạn</button><button disabled={busy} onClick={()=>start('free')}>Luyện tự do</button></div>
-    {view&&<section className="review-card" aria-label="Thẻ ôn">
-      {view.done?<p role="status">{view.total===0?'Không có thẻ phù hợp.':'Đã hoàn thành phiên ôn.'}</p>:<>
+    {view&&<section className="review-card" aria-label="Thẻ ôn" ref={cardRef}>
+      {view.done?<p role="status" tabIndex={-1} ref={doneFocus}>{view.total===0?'Không có thẻ phù hợp.':'Đã hoàn thành phiên ôn.'}</p>:<>
         <p>Thẻ {view.index+1}/{view.total}</p>
         <div className="hanzi" lang="zh-Hans">{view.word?.hanzi}</div>
-        {!view.revealed?<button disabled={busy||view.conflict} onClick={reveal}>Hiện đáp án</button>:<>
-          <p className="pinyin" lang="zh-Latn-pinyin">{view.word?.pinyin}</p><p><strong>{view.word?.meaning}</strong></p><p>{view.word?.note}</p>
+        {!view.revealed?<button ref={nextFocus} disabled={busy||view.conflict} onClick={reveal}>Hiện đáp án</button>:<>
+          <div role="group" aria-label="Đáp án thẻ ôn" tabIndex={-1} ref={answerFocus}>
+            <p className="pinyin" lang="zh-Latn-pinyin">{view.word?.pinyin}</p><p><strong>{view.word?.meaning}</strong></p><p>{view.word?.note}</p>
+          </div>
           {speechWord&&<LocalSpeech key={speechWord.id} words={[speechWord]}/>}
           {view.mode==='free'?<button onClick={nextFree}>Thẻ tiếp theo</button>:<div className="study-actions">
             {ratings.map(([rating,label])=><button key={rating} disabled={busy||view.conflict||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}

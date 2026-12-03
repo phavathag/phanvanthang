@@ -44,6 +44,17 @@ try:
             page.goto(base+'#/study')
             page.get_by_role('button',name='Bắt đầu phiên trống').click()
             expect(page.get_by_text('15 phút · 0 thẻ ôn · 6 từ mới',exact=True)).to_be_visible()
+            # Empty review is a result, not a fabricated card or review event.
+            page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+            for mode in ('Ôn đến hạn','Luyện tự do'):
+                start_review=page.get_by_role('button',name=mode,exact=True)
+                start_review.focus()
+                page.keyboard.press('Enter')
+                empty=page.get_by_role('region',name='Thẻ ôn').get_by_text('Không có thẻ phù hợp.',exact=True)
+                expect(empty).to_be_focused()
+                expect(page.get_by_role('button',name='Hiện đáp án',exact=True)).to_have_count(0)
+            expect(page.get_by_test_id('study-summary')).to_contain_text('0 lượt ôn FSRS')
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
             page.get_by_role('button',name='Học bài được đề xuất').click()
             expect(page.get_by_role('button',name=SECOND['title']+' · Đang khóa',exact=True)).to_be_disabled()
             for _ in FIRST['words']:
@@ -157,7 +168,11 @@ try:
             page.get_by_role('button',name='Ôn trước',exact=True).click()
             page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
             card=page.get_by_role('region',name='Thẻ ôn')
-            expect(card.get_by_role('button',name='Hiện đáp án')).to_be_visible()
+            show=card.get_by_role('button',name='Hiện đáp án',exact=True)
+            answer_group=card.get_by_role('group',name='Đáp án thẻ ôn',exact=True)
+            expect(show).to_be_visible()
+            expect(show).to_be_focused()
+            expect(answer_group).to_have_count(0)
             expect(card.get_by_role('button',name='Quên')).to_have_count(0)
             # Speech must not expose hints before explicit reveal in either mode.
             speech=card.get_by_role('region',name='Nghe từ vựng')
@@ -182,7 +197,11 @@ try:
                 assert all(b.bounding_box()['height']>=44 for b in speech.get_by_role('button').all())
             for n,label in enumerate(['Quên','Khó','Tốt','Dễ','Tốt','Dễ']):
                 expect(speech).to_have_count(0)
-                card.get_by_role('button',name='Hiện đáp án').click()
+                expect(show).to_be_focused()
+                expect(answer_group).to_have_count(0)
+                page.keyboard.press('Enter')
+                expect(answer_group).to_be_focused()
+                expect(answer_group).to_have_attribute('tabindex','-1')
                 if n==0:
                     audio_before=export_state()
                     audio_summary=page.get_by_test_id('study-summary').inner_text()
@@ -191,11 +210,16 @@ try:
                     expect(page.get_by_test_id('study-summary')).to_have_text(audio_summary)
                     assert export_state()==audio_before, 'Due-card speech changed progress before rating'
                     cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
-                card.get_by_role('button',name=label,exact=False).click()
+                rating_button=card.get_by_role('button',name=label,exact=False)
+                rating_button.focus()
+                page.keyboard.press('Enter')
                 expect(speech).to_have_count(0)
+                if n<5:
+                    expect(show).to_be_focused()
+                    expect(answer_group).to_have_count(0)
                 if n==0:
                     assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Rating did not cancel speech'
-            expect(card.get_by_text('Đã hoàn thành phiên ôn.')).to_be_visible()
+            expect(card.get_by_text('Đã hoàn thành phiên ôn.',exact=True)).to_be_focused()
             expect(page.get_by_test_id('study-summary')).to_contain_text('6 lượt ôn FSRS')
             saved=export_state()
             state=saved['state']
@@ -211,7 +235,9 @@ try:
             }""",{'saved':saved,'catalog':CAT})
             page.get_by_role('button',name='Luyện tự do',exact=True).click()
             expect(speech).to_have_count(0)
-            card.get_by_role('button',name='Hiện đáp án').click()
+            expect(show).to_be_focused()
+            page.keyboard.press('Enter')
+            expect(answer_group).to_be_focused()
             # Reject remote-only voices; still allow the user to learn and advance.
             page.evaluate("() => { window.__pvtReviewSpeechQA.voices=[{lang:'zh-CN',localService:false,name:'remote'}]; }")
             calls=page.evaluate('window.__pvtReviewSpeechQA.calls.length')
@@ -222,10 +248,14 @@ try:
             hear_review()
             first_review_word=speech.get_by_label('Từ để nghe').input_value()
             cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
-            card.get_by_role('button',name='Thẻ tiếp theo').click()
+            free_next=card.get_by_role('button',name='Thẻ tiếp theo',exact=True)
+            free_next.focus()
+            page.keyboard.press('Enter')
+            expect(show).to_be_focused()
             expect(speech).to_have_count(0)
             assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Free advance did not cancel speech'
-            card.get_by_role('button',name='Hiện đáp án').click()
+            page.keyboard.press('Enter')
+            expect(answer_group).to_be_focused()
             assert speech.get_by_label('Từ để nghe').input_value()!=first_review_word
             hear_review()
             cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
@@ -234,7 +264,7 @@ try:
             assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Leaving review did not cancel speech'
             assert export_state()==saved, 'Free practice or speech changed progress'
             page.set_viewport_size({'width':375,'height':812})
-            print('PASS',engine,'review local speech only after reveal, current catalog word, keyboard, normal/slow, cancellation, backup parity, remote refusal and 320px reflow; actual audio NOT RUN',flush=True)
+            print('PASS',engine,'review focus on empty/start/reveal/rating/advance/completion, local speech only after reveal, current catalog word, keyboard, normal/slow, cancellation, backup parity, remote refusal and 320px reflow; actual audio NOT RUN',flush=True)
             page.get_by_role('link',name='Về Hôm nay (giữ phiên trong bộ nhớ)').click()
             page.get_by_role('link',name='Tiếp tục phiên học',exact=True).click()
             expect(page.get_by_test_id('study-summary')).to_contain_text('6 lượt ôn FSRS')

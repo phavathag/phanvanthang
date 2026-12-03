@@ -1,6 +1,6 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.18 cải tiến focus kết quả/reset; CI chưa nghiệm thu. Dev.20.17 #110/#111 đã xanh, mục 1 chỉ baseline, không chứa focus mới. Chỉ ghim candidate mới sau CI đúng SHA. Verify-pair ngoài runner trước nghiệm thu. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.19 cải tiến focus Smart Review; CI chưa nghiệm thu. Dev.20.17 #110/#111 đã xanh, mục 1 chỉ baseline, không chứa focus kiểm tra Dev.20.18 hay Smart Review Dev.20.19. Chỉ ghim candidate mới sau CI đúng SHA. Verify-pair ngoài runner trước nghiệm thu. Mock speech PASS không thay kiểm âm thanh thật. Không thay đổi production.
 
 ## 1. Candidate baseline Dev.20.17 — CI PASS, external verify-pair pending
 
@@ -201,7 +201,7 @@ Hai ZIP 330456 bytes mỗi file, đã chạy verify-pair thành công ngoài run
 
 ## 2. Chạy desktop (Windows, macOS, Linux)
 
-**Lệnh bên dưới chỉ dành cho baseline Dev.20.17; không nghiệm thu Dev.20.18 với ZIP này.** Khi CI mới xanh, cần ghim source/revision/digest và lệnh tương ứng. Launcher QA commit c6650867c5f3aa0b9c8af0da488805547ce53b9d9d3a12582fd7cce4716d0228 [push #114](https://github.com/phavathag/phanvanthang/actions/runs/47108642792)/[PR #115](https://github.com/phavathag/phanvanthang/actions/runs/47108656480): 2/2 test jobs success, browser chưa nghiệm thu đủ tại lần kiểm; log test jobs 144261107213/144261155975 xác nhận 6/6 launcher tests mỗi job. Đây là evidence Dev.20.17/tooling, không gán cho runtime mới.
+**Lệnh bên dưới chỉ dành cho baseline Dev.20.17; không nghiệm thu Dev.20.18/19 với ZIP này.** Khi CI mới xanh, cần ghim source/revision/digest và lệnh tương ứng. Launcher QA commit c6650867c5f3aa0b9c8af0da488805547ce53b9d9d3a12582fd7cce4716d0228 [push #114](https://github.com/phavathag/phanvanthang/actions/runs/47108642792)/[PR #115](https://github.com/phavathag/phanvanthang/actions/runs/47108656480): 2/2 test jobs success, browser chưa nghiệm thu đủ tại lần kiểm; log test jobs 144261107213/144261155975 xác nhận 6/6 launcher tests mỗi job. Đây là evidence Dev.20.17/tooling, không gán cho runtime mới.
 
 **Gia cố launcher 2026-12-03:** nhánh DEV có bản sửa kiểm raw HTTP request target thay vì self.path đã được CPython chuẩn hóa. Chỉ dùng launcher từ SHA đã được CI bản sửa xác nhận (kiểm HANDOFF/HEAD/CI), cùng pwa-release.py không đổi từ checkout đó. Có thể sao chép hai script từ checkout đã kiểm thử vào thư mục QA riêng; không thay ZIP, fixture, source SHA/revision/digest của candidate ở mục 1. Không repin artifact vì thay đổi chỉ công cụ QA. CI bản sửa và kiểm ngoài runner chưa nghiệm thu tại thời điểm ghi; nếu chưa xanh, chưa dùng launcher sửa cho nghiệm thu.
 
@@ -217,7 +217,7 @@ Launcher chỉ bind IPv4 127.0.0.1 trên port OS chọn. Mở đúng URL /dist-p
 
 ## 3. Checklist thao tác thực tế (chưa chạy)
 
-Checklist/bản build nêu dưới đây là baseline. Với Dev.20.18, sau khi ghim candidate mới, bổ sung D02/D04: Enter nộp bài → focus kết quả; Enter Làm lại → focus radio đầu câu đầu, không tự chọn; backup parity, không thêm attempt khi reset. Chưa có kết quả kiểm thật.
+Checklist/bản build nêu dưới đây là baseline. Với Dev.20.19, sau khi ghim candidate mới, bổ sung D02/D04: Enter nộp bài → focus kết quả; Enter Làm lại → focus radio đầu câu đầu, không tự chọn; backup parity, không thêm attempt khi reset. Smart Review due/free: focus empty/start/reveal/rating/advance/done, không tự mở đáp án hay chọn rating; free giữ nguyên JSON; khi rating lỗi không tiến thẻ; kiểm không giành focus từ nút khác trong lúc ghi. D08 kiểm focus/reveal offline. Chưa có kết quả kiểm thật.
 
 Mỗi lượt ghi thiết bị/OS/browser/version, exact source SHA, revision, ngày, viewport/zoom/screen reader, mạng/cache và trạng thái PASS / FAIL / BLOCKED / NOT RUN. Ghi riêng từng engine/thiết bị. Không tải dữ liệu riêng lên GitHub.
 
