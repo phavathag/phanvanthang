@@ -15,6 +15,10 @@ from pathlib import Path
 
 MANIFEST = 'pwa-release.json'
 LOCK = 'pwa/package-lock.json'
+HANZI_LOCK = 'hanzi/package-lock.json'
+HANZI_REQUIRED = {HANZI_LOCK, *('dist-pwa/hanzi/'+name for name in (
+    'practice.html', 'practice.js', 'practice.css', 'hanzi-writer.min.js',
+    'index.json', 'MIT.txt', 'ARPHICPL.TXT', 'NOTICE.txt'))}
 FORMAT = 'pvt-react-pwa-release-v1'
 REQUIRED = {LOCK, 'dist-pwa/index.html', 'dist-pwa/manifest.webmanifest',
             'dist-pwa/pvt-architecture-sw.js', 'dist-pwa/pvt-icon.svg'}
@@ -38,7 +42,7 @@ def safe_path(name):
 
 def resource_path(name):
     safe_path(name)
-    check(name == LOCK or name.startswith('dist-pwa/'), 'Unexpected resource: ' + name)
+    check(name in (LOCK, HANZI_LOCK) or name.startswith('dist-pwa/'), 'Unexpected resource: ' + name)
     check(not name.endswith('.map') and 'node_modules' not in name.split('/'),
           'Unexpected build material: ' + name)
 
@@ -51,6 +55,8 @@ def read_regular(path):
 
 def check_inventory(files):
     check(REQUIRED.issubset(files), 'Missing required resources')
+    if HANZI_LOCK in files or any(name.startswith('dist-pwa/hanzi/') for name in files):
+        check(HANZI_REQUIRED.issubset(files), 'Missing required Hanzi resources')
     check(len(files) <= MAX_FILES, 'Too many resources')
     check(sum(len(data) for data in files.values()) <= MAX_TOTAL, 'Artifact too large')
     for name, data in files.items():
@@ -64,7 +70,10 @@ def directory_files(root):
     check(dist.is_dir() and not dist.is_symlink(), 'Invalid dist-pwa directory')
     check((root / 'pwa').is_dir() and not (root / 'pwa').is_symlink(), 'Invalid lockfile directory')
     files = {LOCK: read_regular(root / LOCK)}
-    total = len(files[LOCK])
+    if (dist / 'hanzi').exists():
+        check((root / 'hanzi').is_dir() and not (root / 'hanzi').is_symlink(), 'Invalid Hanzi lock directory')
+        files[HANZI_LOCK] = read_regular(root / HANZI_LOCK)
+    total = sum(map(len, files.values()))
     for path in sorted(dist.rglob('*')):
         check(not path.is_symlink(), 'Symlink in build')
         if path.is_dir():
@@ -98,7 +107,7 @@ def zip_files(path):
                   (kind != stat.S_IFDIR or member.is_dir()) and
                   (kind != stat.S_IFREG or not member.is_dir()), 'Unsafe ZIP entry type')
             if member.is_dir():
-                check(name in ('pwa/', 'dist-pwa/') or name.startswith('dist-pwa/'),
+                check(name in ('pwa/', 'hanzi/', 'dist-pwa/') or name.startswith('dist-pwa/'),
                       'Unexpected ZIP directory')
                 continue
             if name != MANIFEST:

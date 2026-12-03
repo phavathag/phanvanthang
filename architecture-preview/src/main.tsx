@@ -59,6 +59,7 @@ function LessonView({lesson}: {lesson: Lesson}) {
       <div lang="zh-Hans" className="hanzi">{w.hanzi}</div>
       {showPinyin && <div className="pinyin">{w.pinyin}</div>}
       <strong>{w.meaning}</strong><p>{w.note}</p>
+      <p><Link to={'/writing/'+w.id}>Luyện viết {w.hanzi}</Link></p>
       <details><summary>Nguồn đối chiếu</summary>{w.source.map(i=><p key={i}><a href={catalog.sources[i].url} target="_blank" rel="noreferrer">{catalog.sources[i].title}</a></p>)}</details>
     </article>)}
     <Link className="primary" to={'/assessment/' + lesson.id}>Làm bài thử</Link>
@@ -71,6 +72,25 @@ function LessonRoute() {
   return lesson ? <LessonView key={lesson.id} lesson={lesson}/> : <NotFound/>;
 }
 
+function WritingWord({word,lessonId,studyActive}:{word:Lesson['words'][number];lessonId:string;studyActive:boolean}) {
+  const characters=[...new Set(Array.from(word.hanzi).filter(c=>/^\p{Script=Han}$/u.test(c)))];
+  const [selected,setSelected]=useState(characters[0]);
+  return <>
+    <Link to={'/lesson/'+lessonId}>← Về bài học</Link>{studyActive&&<p><Link to="/study">Về phiên học thử (giữ tiến độ)</Link></p>}
+    <h1>Luyện viết chữ Hán</h1>
+    <p><strong lang="zh-Hans">{word.hanzi}</strong> · {word.meaning}. Luyện từng chữ trong từ, không thay đổi kết quả học tập.</p>
+    <div className="study-actions" aria-label="Chọn chữ để luyện">{characters.map(c=><button key={c} lang="zh-Hans" aria-label={'Chọn chữ '+c} aria-pressed={selected===c} onClick={()=>setSelected(c)}>{c}</button>)}</div>
+    {selected?<iframe className="writing-frame" key={selected} title={'Khung luyện viết chữ '+selected} src={'./hanzi/practice.html#'+selected.codePointAt(0)!.toString(16)}/>:<p role="alert">Từ này chưa có chữ để luyện.</p>}
+  </>;
+}
+function WritingRoute({studyActive}:{studyActive:boolean}) {
+  const {wordId}=useParams();
+  for(const lesson of catalog.lessons){
+    const word=lesson.words.find(w=>w.id===wordId);
+    if(word)return <WritingWord key={word.id} word={word} lessonId={lesson.id} studyActive={studyActive}/>;
+  }
+  return <NotFound/>;
+}
 function AssessmentList() {
   return <><h1>Kiểm tra</h1><p>Bài thử trong bộ nhớ, không phải đề thi HSK; không ghi vào lịch sử học.</p>
     {catalog.lessons.map(l => <section className="panel" key={l.id}><h2><Link to={'/assessment/' + l.id}>{l.title}</Link></h2><p>{l.questions.length} câu hỏi</p></section>)}
@@ -137,7 +157,7 @@ type PreviewControls = {
 };
 
 function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.18.1 Architecture Preview</h2>
+  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.19 Architecture Preview</h2>
     <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. {import.meta.env.MODE==='pwa'?'PWA thử nghiệm: xem trạng thái Service Worker.':'Bản build này không đăng ký PWA.'}</p>
     </section>
     <section className="panel"><h2>Xem bản sao lưu JSON</h2>
@@ -251,7 +271,7 @@ function App() {
     request.current++;setPreview(null);setBusy(false);setMessage('');setError('');
   }
   return <>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.18.1 · Architecture Preview</small></div></header>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.19 · Architecture Preview</small></div></header>
     <aside className="notice">Bản thử nghiệm độc lập · Tự động lưu chỉ khi được bật · Chưa phải bản phát hành.</aside>
     {import.meta.env.MODE==='pwa'&&<PwaStatus/>}
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>
@@ -262,6 +282,7 @@ function App() {
         <Route path="/" element={<><Today preview={preview}/><section className="panel"><h2>Học thử tương tác</h2><p>Học, kiểm tra và ôn FSRS trên phiên riêng. Không thay đổi bản sao gốc hay kho học cũ.</p><Link className="primary" to="/study">{study?"Tiếp tục phiên học":"Mở phiên học thử"}</Link></section></>}/>
         <Route path="/path" element={<PathView/>}/>
         <Route path="/lesson/:lessonId" element={<LessonRoute/>}/>
+        <Route path="/writing/:wordId" element={<WritingRoute studyActive={study!==null}/>}/>
         <Route path="/review" element={<><Review preview={preview}/><section className="panel"><h2>Ôn tương tác</h2><Link to="/study">Ôn FSRS trong phiên học thử</Link></section></>}/>
         <Route path="/assessment" element={<AssessmentList/>}/>
         <Route path="/assessment/:lessonId" element={<QuizRoute/>}/>

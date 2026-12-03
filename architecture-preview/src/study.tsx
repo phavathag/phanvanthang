@@ -73,6 +73,7 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
     {lesson.words.map(w=><article className="study-word" key={w.id}>
       <strong className="hanzi" lang="zh-Hans">{w.hanzi}</strong>
       {state.pinyin&&<p className="pinyin">{w.pinyin}</p>}<p>{w.meaning} · {w.note}</p>
+      <p><Link to={'/writing/'+w.id}>Luyện viết {w.hanzi}</Link></p>
       <button disabled={state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)} onClick={()=>enroll(w.id)}>{state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)?'Đã học':'Đánh dấu đã học'}</button>
     </article>)}
     <h3>Kiểm tra cuối bài</h3>

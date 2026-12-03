@@ -126,6 +126,38 @@ jobs:
       - name: Install data-layer QA dependencies
         working-directory: architecture-preview/data-layer
         run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Resolve isolated Hanzi lockfile
+        working-directory: architecture-preview/hanzi
+        run: |
+          set -euo pipefail
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+          fi
+      - name: Verify Hanzi lockfile
+        run: node scripts/verify-architecture-lock.mjs hanzi
+      - name: Record verified public Hanzi lockfile for bootstrap
+        working-directory: architecture-preview/hanzi
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const bytes=readFileSync('package-lock.json');
+          console.log('PVT_HANZI_LOCK_SHA256 '+createHash('sha256').update(bytes).digest('hex'));
+          const encoded=bytes.toString('base64');
+          for(let i=0;i<encoded.length;i+=2000)console.log('PVT_HANZI_LOCK_CHUNK '+encoded.slice(i,i+2000));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pvt-hanzi-lockfile
+          path: architecture-preview/hanzi/package-lock.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Install isolated Hanzi dependencies
+        working-directory: architecture-preview/hanzi
+        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Audit Hanzi dependencies
+        working-directory: architecture-preview/hanzi
+        run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
       - name: Build isolated React architecture
         working-directory: architecture-preview
         run: npm run build
@@ -143,6 +175,7 @@ jobs:
       - run: python tests/architecture-browser.py
       - run: python tests/learning-browser.py
       - run: python tests/checkpoint-browser.py
+      - run: python tests/hanzi-browser.py --normal
       - name: Audit architecture dependencies
         working-directory: architecture-preview
         run: npm audit --audit-level=high --registry=https://registry.npmjs.org
@@ -153,6 +186,7 @@ jobs:
             architecture-preview/dist/
             architecture-preview/package-lock.json
             architecture-preview/data-layer/package-lock.json
+            architecture-preview/hanzi/package-lock.json
           retention-days: 14
           if-no-files-found: error
       - name: Build data-layer QA
@@ -191,6 +225,7 @@ jobs:
           git diff --exit-code -- package-lock.json data-layer/package-lock.json pwa/package-lock.json
           echo "PASS React PWA build byte-identical"
       - run: python tests/react-pwa-browser.py
+      - run: python tests/hanzi-browser.py --pwa
       - name: Build distinct PWA update fixture
         working-directory: architecture-preview
         env:
@@ -212,6 +247,7 @@ jobs:
           path: |
             architecture-preview/dist-pwa/
             architecture-preview/pwa/package-lock.json
+            architecture-preview/hanzi/package-lock.json
             architecture-preview/pwa-release.json
           retention-days: 14
           if-no-files-found: error

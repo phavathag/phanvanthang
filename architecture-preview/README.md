@@ -23,3 +23,5 @@ Dev.18 adds a distinct [PWA build](pwa/README.md) at dist-pwa, with vite-plugin-
 Dev.18.1 independently verifies Dev.18 artifacts, attempts scoped PWA build-only security overrides, adds build IDs and actual two-version update regression. See pwa/README.md. New lockfile and CI acceptance pending. Existing React/data lockfiles unchanged.
 
 Dev.18.2 commits the verified PWA lockfile (all three packages now locked) and adds deterministic SHA-256/size inventory and a directory/ZIP artifact verifier. Runtime unchanged; app build ID remains dev.18.1. See pwa/README.md. New CI pending; no production deployment.
+
+Dev.19 adds [Hanzi Writer](hanzi/README.md) on demand, with 19 unmodified local glyph files from current Foundation vocabulary and both upstream licenses. Build requires architecture-preview/hanzi installed; initial lockfile bootstrap pending. Writing is isolated in a per-character document, no learner storage or official score. Browser QA pending.

@@ -41,3 +41,5 @@ input[type=file]{display:block;width:100%;height:auto;min-height:44px;max-width:
 .study-word{padding:12px 0;border-top:1px solid var(--blue-gray)}
 .review-card{background:var(--cream);padding:16px;border-radius:12px;margin-top:12px}
 select{font:inherit;min-height:44px;max-width:100%}
+
+.writing-frame{display:block;width:100%;height:700px;border:1px solid var(--blue-gray);border-radius:12px;background:#fff}

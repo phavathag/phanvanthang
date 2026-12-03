@@ -9,3 +9,4 @@ dist-pwa/
 pwa/.public/
 dist-pwa-update/
 pwa-release.json
+public/hanzi/

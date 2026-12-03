@@ -18,3 +18,5 @@ for(const name of ['dexie','zod']){
   if(!license)throw Error('Missing bundled dependency license: '+name);
   copyFileSync(license,new URL('../public/licenses/'+name+'.txt',import.meta.url));
 }
+
+execFileSync(process.execPath,['architecture-preview/hanzi/prepare.mjs'],{cwd:root,stdio:'inherit'});

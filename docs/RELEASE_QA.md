@@ -1,6 +1,6 @@
 # V0.2 Release Candidate – QA gate
 
-Status: Dev.18.2 preview, not a release candidate approved for publication.
+Status: Dev.19 preview, not a release candidate approved for publication.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)
@@ -56,6 +56,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - [Push #38](https://github.com/phavathag/phanvanthang/actions/runs/47014568906) and [PR #39](https://github.com/phavathag/phanvanthang/actions/runs/47014578871) passed all jobs including real offline learning, update waiting/all-tabs-close, V3/FSRS preservation and exact cache bytes in both engines. All three npm audits reported zero findings at these runs.
 - Four ZIPs downloaded and independently checked: 15676138981, 15676024785, 15673964983, 15674389549. All 17 extracted PWA artifact files identical between runs. Lockfile bytes match both logs and all ZIPs: 208587 bytes, 373 entries, SHA-256 3b139916c347ec4f3005e3a8120d61d536db0865320129b87320c1d2602abf38.
 - Dev.18.2 commits the verified lockfile, removes bootstrap, and adds deterministic artifact manifest/ZIP verifier and unit tests. New CI pending. Manifest is not a signature; retain device and migration/release approval gates.
+
+## Verified baseline (Dev.18.2)
+- [Push #40](https://github.com/phavathag/phanvanthang/actions/runs/47015419227) and [PR #41](https://github.com/phavathag/phanvanthang/actions/runs/47015425337) passed all jobs, audit and sealed manifest (17 files, 832794 bytes, revision f53a5fff699855422e599e99ffa7c87405374262fe3645b0abf26c387392053e). Artifact metadata verified; ZIPs not independently downloaded in this revision.
+- Dev.19 adds on-demand Hanzi Writer, upstream license/provenance, and actual pointer stroke gestures under normal and PWA offline builds. Fourth lockfile bootstrap and new CI pending. No official writing grade or learner schema change. Device touch testing and release approval pending.
 
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.

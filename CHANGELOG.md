@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.19 (Hanzi Writer practice, chưa phát hành)
+- Dev.18.2 cả push/PR xanh, manifest, offline/update và audit đạt.
+- Thêm Hanzi Writer 3.7.3 / data 2.0.1, subset 19 chữ Foundation, asset/license cục bộ, route luyện nét, phản hồi thật, không ghi kho học hoặc điểm HSK.
+- Thêm QA gesture/ngoại tuyến và seal lockfile Hanzi; CI bootstrap lockfile riêng chưa nghiệm thu. Không merge/deploy.
+
 ## 0.2.0-dev.18.2 (PWA dependency lock and release integrity, chưa phát hành)
 - Dev.18.1 cả push/PR CI xanh, cập nhật hai phiên bản và offline FSRS đạt; cả ba audit báo 0 tại CI.
 - Kiểm độc lập bốn ZIP và commit lockfile PWA thực 373 entries, SHA-256 khớp log/artifact. Bỏ bootstrap; giữ moderate audit gate.

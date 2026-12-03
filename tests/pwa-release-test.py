@@ -64,6 +64,23 @@ class ReleaseTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Missing required'):
             release.verify(self.root, SHA)
 
+    def test_hanzi_lock_required_and_sealed(self):
+        for name in release.HANZI_REQUIRED - {release.HANZI_LOCK}:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'fixture')
+        with self.assertRaises(ValueError):
+            release.seal(self.root, SHA)
+        lock = self.root / release.HANZI_LOCK
+        lock.parent.mkdir()
+        lock.write_bytes(b'fixture lock')
+        self.meta = release.seal(self.root, SHA)
+        self.archive()
+        self.assertEqual(release.verify(self.zip, SHA), self.meta)
+        (self.root / 'dist-pwa/hanzi/ARPHICPL.TXT').unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing required Hanzi'):
+            release.verify(self.root, SHA)
+
     def test_wrong_commit(self):
         with self.assertRaisesRegex(ValueError, 'commit mismatch'):
             release.verify(self.root, 'b' * 64)

@@ -1,0 +1,7 @@
+# Dev.19 Hanzi Writer integration
+
+Pinned packages: hanzi-writer 3.7.3 (MIT), hanzi-writer-data 2.0.1 (Arphic Public License). References: https://hanziwriter.org/docs.html, https://hanziwriter.org/license.html, https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT. The initial fourth lockfile must be captured from CI and committed after acceptance. Three previous lockfiles are unchanged.
+
+Install the package in architecture-preview/hanzi (CI initially resolves lockfile, then npm ci). prepare.mjs copies exactly the distinct Han glyphs in content/foundation.json into generated public/hanzi, with the original UMD browser distribution, both unaltered licenses and provenance index. Every glyph is an unmodified JSON copy. Missing data, wrong package version, missing license or size-budget violation fails build. No runtime CDN. The PWA precaches the local practice document, script, CSS, index, JSON and both licenses.
+
+React word routes open one local iframe per selected character; changing or leaving the character destroys that document and its writer instance. This is lifecycle isolation, not a security sandbox. No writing results are persisted, no changes to V3/FSRS/assessment, no official handwriting score. User chooses animation or tracing; hint after three misses. Browser test uses actual median trajectories and real library callbacks, checks offline first use and blocks storage access. CI pending. No expert review claim or production activation.
