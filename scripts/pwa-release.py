@@ -6,6 +6,7 @@ from a trusted CI run. Never extract an unverified ZIP to the learner origin.
 """
 import argparse
 import hashlib
+import io
 import json
 import re
 import stat
@@ -89,10 +90,21 @@ def directory_files(root):
     return files
 
 
-def zip_files(path):
+def zip_files(path, archive_sha256=None):
     check(not path.is_symlink() and path.is_file(), 'Expected ZIP file')
     check(path.stat().st_size <= MAX_TOTAL, 'ZIP too large')
-    with zipfile.ZipFile(path) as archive:
+    source = path
+    if archive_sha256 is not None:
+        check(isinstance(archive_sha256, str) and
+              re.fullmatch(r'(?:sha256:)?[0-9a-f]{64}', archive_sha256), 'Invalid archive SHA-256')
+        # Hash and parse the very same bounded byte sequence; do not extract.
+        with path.open('rb') as stream:
+            raw = stream.read(MAX_TOTAL + 1)
+        check(len(raw) <= MAX_TOTAL, 'ZIP too large')
+        check(hashlib.sha256(raw).hexdigest() == archive_sha256.removeprefix('sha256:'),
+              'Archive SHA-256 mismatch')
+        source = io.BytesIO(raw)
+    with zipfile.ZipFile(source) as archive:
         members = archive.infolist()
         check(len(members) <= MAX_FILES + 100, 'Too many ZIP entries')
         names = set()
@@ -158,12 +170,16 @@ def seal(root, commit):
     return result
 
 
-def verify(path, commit=None):
+def verify(path, commit=None, *, archive_sha256=None, expected_revision=None):
+    if expected_revision is not None:
+        check(isinstance(expected_revision, str) and re.fullmatch(r'[0-9a-f]{64}', expected_revision),
+              'Invalid expected manifest revision')
     if path.is_dir():
+        check(archive_sha256 is None, 'Archive digest requires a ZIP file')
         files = directory_files(path)
         raw = read_regular(path / MANIFEST)
     else:
-        files, raw = zip_files(path)
+        files, raw = zip_files(path, archive_sha256)
     parsed = json.loads(raw, object_pairs_hook=unique_object)
     check(isinstance(parsed, dict), 'Invalid release manifest')
     source = parsed.get('commit')
@@ -173,21 +189,49 @@ def verify(path, commit=None):
         check(source == commit, 'Source commit mismatch')
     actual = metadata(files, source)
     check(raw == canonical(actual), 'Manifest/inventory/hash mismatch')
+    if expected_revision is not None:
+        check(actual['revision'] == expected_revision, 'Manifest revision mismatch')
     return actual
+
+
+def verify_ci_pair(first, second, commit, revision, first_digest, second_digest):
+    """Compare downloaded push and PR ZIPs using separately obtained CI evidence."""
+    valid_commit(commit)
+    check(isinstance(revision, str) and re.fullmatch(r'[0-9a-f]{64}', revision),
+          'Expected manifest revision required')
+    check(first_digest is not None and second_digest is not None, 'Both archive digests required')
+    check(not first.samefile(second), 'Provide two distinct ZIP files')
+    left = verify(first, commit, archive_sha256=first_digest, expected_revision=revision)
+    right = verify(second, commit, archive_sha256=second_digest, expected_revision=revision)
+    check(left == right, 'CI release inventories differ')
+    return left
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['seal', 'verify'])
+    parser.add_argument('action', choices=['seal', 'verify', 'verify-pair'])
     parser.add_argument('path', type=Path)
     parser.add_argument('--commit', help='Exact checked-out Git SHA')
+    parser.add_argument('--revision', help='Expected manifest revision from trusted CI logs')
+    parser.add_argument('--archive-sha256', help='Expected ZIP digest from GitHub artifact metadata')
+    parser.add_argument('--compare', type=Path, help='Second CI ZIP (verify-pair only)')
+    parser.add_argument('--compare-sha256', help='Second ZIP digest (verify-pair only)')
     args = parser.parse_args()
     try:
-        if args.action == 'seal':
-            check(args.commit is not None, 'seal requires --commit')
-            result = seal(args.path, args.commit)
+        if args.action == 'verify-pair':
+            check(args.compare is not None, 'verify-pair requires --compare')
+            result = verify_ci_pair(args.path, args.compare, args.commit, args.revision,
+                                    args.archive_sha256, args.compare_sha256)
+            print('PASS both CI ZIP digests, exact source commit and identical sealed inventory')
         else:
-            result = verify(args.path, args.commit)
+            check(args.compare is None and args.compare_sha256 is None, 'Comparison requires verify-pair')
+            if args.action == 'seal':
+                check(args.commit is not None, 'seal requires --commit')
+                check(args.revision is None and args.archive_sha256 is None, 'Verification options require verify')
+                result = seal(args.path, args.commit)
+            else:
+                result = verify(args.path, args.commit, archive_sha256=args.archive_sha256,
+                                expected_revision=args.revision)
         print('PASS PWA release', result['commit'], result['revision'], len(result['files']),
               'files', sum(x['bytes'] for x in result['files'].values()), 'bytes')
     except (OSError, ValueError, TypeError, UnicodeError, zipfile.BadZipFile, RuntimeError) as exc:

@@ -1,4 +1,5 @@
 """Integrity gate regression tests; all fixtures are synthetic."""
+import hashlib
 import importlib.util
 import tempfile
 import unittest
@@ -107,6 +108,57 @@ class ReleaseTest(unittest.TestCase):
         manifest.write_bytes(manifest.read_bytes() + b' ')
         with self.assertRaisesRegex(ValueError, 'hash mismatch'):
             release.verify(self.root, SHA)
+
+    def test_pair_distinct_zip_packaging_same_inventory(self):
+        self.archive()
+        other = Path(self.tmp.name) / 'pr.zip'
+        with zipfile.ZipFile(other, 'w', compression=zipfile.ZIP_STORED) as out:
+            for name in sorted(self.meta['files'].keys() | {release.MANIFEST}, reverse=True):
+                out.write(self.root / name, name)
+        left = hashlib.sha256(self.zip.read_bytes()).hexdigest()
+        right = hashlib.sha256(other.read_bytes()).hexdigest()
+        self.assertNotEqual(left, right)
+        self.assertEqual(release.verify_ci_pair(self.zip, other, SHA, self.meta['revision'],
+                                               'sha256:' + left, right), self.meta)
+        with self.assertRaisesRegex(ValueError, 'distinct ZIP'):
+            release.verify_ci_pair(self.zip, self.zip, SHA, self.meta['revision'], left, left)
+        with self.assertRaisesRegex(ValueError, 'Archive SHA-256 mismatch'):
+            release.verify_ci_pair(self.zip, other, SHA, self.meta['revision'], right, left)
+
+    def test_expected_archive_digest_and_revision(self):
+        self.archive()
+        digest = hashlib.sha256(self.zip.read_bytes()).hexdigest()
+        self.assertEqual(release.verify(self.zip, SHA, archive_sha256=digest,
+                                        expected_revision=self.meta['revision']), self.meta)
+        with self.assertRaisesRegex(ValueError, 'Archive SHA-256 mismatch'):
+            release.verify(self.zip, SHA, archive_sha256='0' * 64)
+        with self.assertRaisesRegex(ValueError, 'Invalid archive SHA-256'):
+            release.verify(self.zip, SHA, archive_sha256='bad')
+        with self.assertRaisesRegex(ValueError, 'Manifest revision mismatch'):
+            release.verify(self.zip, SHA, archive_sha256=digest, expected_revision='0' * 64)
+        with self.assertRaisesRegex(ValueError, 'Archive digest requires a ZIP'):
+            release.verify(self.root, SHA, archive_sha256=digest)
+
+    def test_rehashed_tampered_archive_still_fails_manifest(self):
+        (self.root / 'dist-pwa/index.html').write_bytes(b'tampered')
+        self.archive()
+        digest = hashlib.sha256(self.zip.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'hash mismatch'):
+            release.verify(self.zip, SHA, archive_sha256=digest, expected_revision=self.meta['revision'])
+
+    def test_pair_requires_trusted_evidence(self):
+        self.archive()
+        other = Path(self.tmp.name) / 'other.zip'
+        other.write_bytes(self.zip.read_bytes())
+        digest = hashlib.sha256(self.zip.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, 'Invalid source commit'):
+            release.verify_ci_pair(self.zip, other, None, self.meta['revision'], digest, digest)
+        with self.assertRaisesRegex(ValueError, 'Expected manifest revision'):
+            release.verify_ci_pair(self.zip, other, SHA, None, digest, digest)
+        with self.assertRaisesRegex(ValueError, 'Both archive digests'):
+            release.verify_ci_pair(self.zip, other, SHA, self.meta['revision'], digest, None)
+        with self.assertRaisesRegex(ValueError, 'Source commit mismatch'):
+            release.verify_ci_pair(self.zip, other, 'b' * 64, self.meta['revision'], digest, digest)
 
 
 if __name__ == '__main__':
