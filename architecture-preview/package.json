@@ -1,6 +1,6 @@
 {
   "name": "pvt-architecture-preview",
-  "version": "0.2.0-dev.15",
+  "version": "0.2.0-dev.15.1",
   "private": true,
   "type": "module",
   "engines": {

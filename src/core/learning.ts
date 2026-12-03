@@ -67,7 +67,7 @@ export function planSession(catalog: Catalog, state: State, now: number) {
   const remainingMinutes = state.minutes - reviewIds.length * 0.5;
   const newLimit = remainingDue ? 0 : Math.min(10, Math.floor(remainingMinutes / 1.5));
   const seen = new Set(state.seen);
-  const lesson = catalog.lessons.find((l,i) => isUnlocked(catalog,state,l.id) && l.words.some(w => !seen.has(w.id)));
+  const lesson = catalog.lessons.find(l => isUnlocked(catalog,state,l.id) && l.words.some(w => !seen.has(w.id)));
   const newIds = (lesson?.words.filter(w => !seen.has(w.id)) ?? []).slice(0, newLimit).map(w => w.id);
   return { reviewIds, remainingDue, newIds, lessonId: newIds.length ? lesson!.id : null };
 }

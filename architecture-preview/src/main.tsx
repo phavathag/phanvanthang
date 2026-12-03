@@ -103,7 +103,7 @@ function Review() {
 }
 
 function Profile() {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.15 Architecture Preview</h2><p>Không tài khoản, không theo dõi, không đọc/ghi IndexedDB hoặc localStorage. Sao lưu và phục hồi chưa kết nối. Chưa hỗ trợ PWA ngoại tuyến.</p><p>Chỉ sử dụng để kiểm tra giao diện và kiến trúc.</p></section></>;
+  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.15.1 Architecture Preview</h2><p>Không tài khoản, không theo dõi, không đọc/ghi IndexedDB hoặc localStorage. Sao lưu và phục hồi chưa kết nối. Chưa hỗ trợ PWA ngoại tuyến.</p><p>Chỉ sử dụng để kiểm tra giao diện và kiến trúc.</p></section></>;
 }
 
 function NotFound() {
@@ -112,7 +112,7 @@ function NotFound() {
 
 function App() {
   return <>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.15 · Architecture Preview</small></div></header>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.15.1 · Architecture Preview</small></div></header>
     <aside className="notice">Bản thử nghiệm độc lập · Không lưu tiến độ · Chưa phải bản phát hành.</aside>
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>
     <RouteFocus/>

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.15.1 (architecture build repair, chưa phát hành)
+- Dev.15 cài npm thành công trên CI Push, V3 regression và artifact đạt; React typecheck dừng ở TS6133.
+- Bỏ tham số dư trong planner, đồng bộ generated HTML, giữ strict/no-unused. Không thay đổi hành vi học hay dữ liệu.
+- Tách artifact lockfile trước build, ghi hash và byte public lockfile, thêm dependency audit. CI mới chưa xác nhận. Không merge/deploy.
+
 ## 0.2.0-dev.15 (architecture foundation, chưa phát hành)
 - Dev.14 CI push/PR hoàn thành thành công, gồm kiểm tra tái lập build.
 - Thêm preview React/TypeScript/Vite/HashRouter độc lập, năm route, giáo trình cũ, bài thử trong bộ nhớ. Không truy cập dữ liệu học thật.
