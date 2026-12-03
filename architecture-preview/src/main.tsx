@@ -177,7 +177,7 @@ type PreviewControls = {
 };
 
 function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.20.8 Architecture Preview</h2>
+  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.20.9 Architecture Preview</h2>
     <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. {import.meta.env.MODE==='pwa'?'PWA thử nghiệm: xem trạng thái Service Worker.':'Bản build này không đăng ký PWA.'}</p>
     </section>
     <section className="panel"><h2>Xem bản sao lưu JSON</h2>
@@ -292,7 +292,7 @@ function App() {
   }
   return <>
     <button type="button" className="skip-to-main" onClick={focusMain}>Bỏ qua điều hướng, tới nội dung chính</button>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.20.8 · Architecture Preview</small></div></header>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.20.9 · Architecture Preview</small></div></header>
     <aside className="notice">Bản thử nghiệm độc lập · Tự động lưu chỉ khi được bật · Chưa phải bản phát hành.</aside>
     {import.meta.env.MODE==='pwa'&&<PwaStatus/>}
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>

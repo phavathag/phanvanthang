@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT=Path(__file__).resolve().parents[1]
 DB='pvt-study-preview-v3'
-LEGACY=['pvt-learning-v1','pvt-learning-v2','pvt-learning-v3']
+LEGACY=['pvt-learning-alpha-v1','pvt-learning-v1','pvt-learning-v2','pvt-learning-v3']
 RAW="""({name,write,value})=>new Promise((resolve,reject)=>{
   const request=indexedDB.open(name);
   request.onupgradeneeded=()=>request.result.createObjectStore('data');
@@ -112,6 +112,30 @@ def contract(browser,base):
         b.get_by_role('button',name='Lưu tiến độ trên thiết bị',exact=True).click()
         expect(b.get_by_role('alert')).to_contain_text('Không lưu được tiến độ')
         assert raw(b,DB)==bad
+        # A newer/unsupported checkpoint must never be normalized or overwritten.
+        end(b)
+        unknown={**winner,'futureField':'retain'}
+        raw(b,DB,unknown,True)
+        b.get_by_role('button',name='Mở tiến độ đã lưu',exact=True).click()
+        expect(b.get_by_role('alert')).to_contain_text('Không đọc được kho thử nghiệm')
+        assert b.get_by_test_id('study-summary').count()==0
+        b.get_by_role('button',name='Bắt đầu phiên trống').click()
+        b.get_by_role('button',name='Lưu tiến độ trên thiết bị',exact=True).click()
+        expect(b.get_by_role('alert')).to_contain_text('Không lưu được tiến độ')
+        assert raw(b,DB)==unknown
+        end(b)
+        # Same revision, but an unsupported nested field appeared since resume.
+        raw(b,DB,winner,True)
+        resume(b)
+        nested=json.loads(json.dumps(winner))
+        nested['state']['reviewLog'][0]['futureField']='retain'
+        raw(b,DB,nested,True)
+        minutes(b,30)
+        b.get_by_role('button',name='Lưu tiến độ trên thiết bị',exact=True).click()
+        expect(b.get_by_role('alert')).to_contain_text('Không lưu được tiến độ')
+        assert raw(b,DB)==nested,'Unsupported same-revision record overwritten'
+        assert export_state(b)=={**winner['state'],'minutes':30}
+        print('PASS strict checkpoint rejects unknown fields before read/write and inside CAS; RAM retained',flush=True)
         for name,value in legacy.items():assert raw(b,name)==value
         end(b)
         assert not errors,errors

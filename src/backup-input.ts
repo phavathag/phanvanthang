@@ -3,7 +3,7 @@ import {readBackup, type Catalog} from './core/learning.ts';
 import {readV3Backup, type StateV3} from './review/state.ts';
 
 export const MAX_BACKUP_BYTES=5*1024*1024;
-const record=(x:unknown):x is Record<string,unknown>=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const record=(x:unknown):x is Record<string,unknown>=>x!==null&&typeof x==='object'&&Object.getPrototypeOf(x)===Object.prototype;
 function check(ok:unknown,message:string):asserts ok {if(!ok)throw Error(message);}
 const envelope=(state:unknown)=>({app:'phanvanthang',state});
 
@@ -42,8 +42,11 @@ function sameJson(left:unknown,right:unknown):boolean {
     const [a,b]=pending.pop()!;
     if(Object.is(a,b))continue;
     if(Array.isArray(a)&&Array.isArray(b)){
-      if(a.length!==b.length)return false;
-      for(let i=0;i<a.length;i++)pending.push([a[i],b[i]]);
+      if(a.length!==b.length||Object.keys(a).length!==a.length||Object.keys(b).length!==b.length)return false;
+      for(let i=0;i<a.length;i++){
+        if(!Object.hasOwn(a,i)||!Object.hasOwn(b,i))return false;
+        pending.push([a[i],b[i]]);
+      }
     }else if(record(a)&&record(b)){
       const keys=Object.keys(a);
       if(keys.length!==Object.keys(b).length)return false;

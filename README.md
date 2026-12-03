@@ -264,3 +264,6 @@ Dev.20.6 đã đạt push/PR CI. Thêm browser rehearsal V1/V2/V3, chỉ dữ li
 
 ## Dev.20.8 – Kiểm tra backup nghiêm ngặt trong preview (chưa phát hành)
 Dev.20.7 đạt cả hai CI, 12 lượt migration rehearsal tổng hợp. Dev.20.8 dùng cùng strict parser/validator cho CLI và React; từ chối dữ liệu có nguy cơ mất trường, giữ bản xem cũ và bản gốc. Build ID dev.20.8, CI mới chưa nghiệm thu. Không mở DB cũ, không tự migrate. Xem [MIGRATION_PREFLIGHT](docs/MIGRATION_PREFLIGHT.md) và [HANDOFF](docs/HANDOFF.md).
+
+## Dev.20.9 – Checkpoint preview fail closed (chưa phát hành)
+Dev.20.8 đã đạt push #78/PR #79 (4/4 jobs, 8/8 readbacks). Dev.20.9 kiểm bảo toàn raw snapshot trong giao dịch CAS của checkpoint React, từ chối field lạ và giữ RAM export; local compiled harness 14/14, CI mới chưa nghiệm thu. Không đổi schema/old DB, không tự migrate/deploy. Xem docs/HANDOFF.md và docs/RC_ACCEPTANCE.md.
