@@ -258,3 +258,6 @@ Xem [bằng chứng nghiệm thu Dev.20.4](docs/RC_EVIDENCE_DEV20_4.md) và [HAN
 
 ## Dev.20.6 – Kiểm tra trước chuyển phiên bản (chưa phát hành)
 CLI chỉ đọc bản sao JSON, kiểm V1/V2/V3 và đối chiếu catalog, không migration hoặc activation. Xem [MIGRATION_PREFLIGHT](docs/MIGRATION_PREFLIGHT.md). Không đưa backup lên GitHub. Local compiled-validator tests 7/7; CI exact-source mới chưa nghiệm thu.
+
+## Dev.20.7 – Diễn tập nhập và lưu backup (chưa phát hành)
+Dev.20.6 đã đạt push/PR CI. Thêm browser rehearsal V1/V2/V3, chỉ dữ liệu giả và kho preview localhost; chưa nghiệm thu CI mới. Xem [MIGRATION_PREFLIGHT](docs/MIGRATION_PREFLIGHT.md) và [HANDOFF](docs/HANDOFF.md). Không migrate/deploy tự động.

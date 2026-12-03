@@ -215,6 +215,7 @@ jobs:
       - run: python tests/learning-browser.py
       - run: python tests/foundation-expansion-browser.py
       - run: python tests/checkpoint-browser.py
+      - run: python tests/migration-rehearsal-browser.py
       - run: python tests/hanzi-browser.py --normal
       - name: Audit architecture dependencies
         working-directory: architecture-preview
