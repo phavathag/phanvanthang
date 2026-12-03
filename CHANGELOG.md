@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.19.3.2 (locked Vitest and handoff, chưa phát hành)
+- Dev.19.3.1 test jobs success, 15/15 Vitest, coverage scoped 100/100/100/98.24, npm audit 0; browser jobs pending tại kiểm tra.
+- Kiểm độc lập bốn ZIP, commit exact 111-entry lockfile, bỏ bootstrap, giữ npm ci/graph/audit gates.
+- Thêm equal-due ordering regression và durable handoff. CI mới chưa nghiệm thu; không đổi runtime/giáo trình/schema/production, không merge/deploy.
+
 ## 0.2.0-dev.19.3.1 (Vitest npm resolver compatibility, chưa phát hành)
 - Dev.19.3 npm lock bootstrap failed with edgesOut null; existing Node/FSRS gates passed. Vitest itself not run.
 - Scope npm legacy-peer-deps to the Node-only test package, keep patched pins, validate graph with npm ls --all, preserve coverage and moderate audit. New CI pending. No merge/deploy.

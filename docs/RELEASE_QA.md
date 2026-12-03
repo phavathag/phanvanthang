@@ -1,6 +1,6 @@
 # V0.2 Release Candidate – QA gate
 
-Status: Dev.19.3.1 preview, not a release candidate approved for publication.
+Status: Dev.19.3.2 preview, not a release candidate approved for publication.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
 ## Verified baseline (Dev.12)
@@ -103,3 +103,7 @@ Use an owner-approved HTTPS preview or a local HTTPS test host with a separate o
 Stop release if any data loss, broken navigation, stale mixed release or critical offline failure occurs. Content expansion follows technical gates and CONTENT_RULES.md; no expert approval or HSK coverage claims without evidence.
 
 Dev.19.3 push lock bootstrap failed with npm Arborist edgesOut null; all preceding test steps passed. Dev.19.3.1 scopes legacy-peer-deps to isolated Vitest, mandates npm ls --all, retains exact versions, registry integrity, coverage and audit. New CI acceptance pending. Do not treat this workaround as successful until tested.
+
+## Verified Vitest baseline (Dev.19.3.1 test jobs)
+- [Push #50](https://github.com/phavathag/phanvanthang/actions/runs/47029372369) and [PR #51](https://github.com/phavathag/phanvanthang/actions/runs/47029378238) test jobs passed: npm ci, npm ls --all, 15/15 Vitest, two modules with 100% lines/statements/functions and 98.24% branches, moderate audit 0 findings. Browser jobs were still in progress at verification. Four ZIPs independently verified, identical lockfile and coverage summaries; lock SHA-256 a036fc1c8c939f01705222965dc652ee7296f62b5900fe431cd32f5a749bc39c, 57232 bytes/111 entries.
+- Dev.19.3.2 commits the exact fifth lockfile, removes bootstrap and adds equal-due tie-break regression. New CI and physical-device acceptance pending. No release approval.

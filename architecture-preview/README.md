@@ -31,3 +31,5 @@ Dev.19.1 locks the verified fourth package (Hanzi); all four packages now use co
 Dev.19.2 appends Foundation 03/04 (numbers 0–11, 24 total words, 30 distinct glyphs). Both earlier lessons and source indices unchanged. Lesson intro is now visible inside the interactive study session. Old V1/V2/V3 compatibility and new sequential unlock QA added; new CI pending. No dependency or learner schema changes, no official HSK claim. No deployment.
 
 Dev.19.3 adds [isolated Vitest coverage](unit-tests/README.md) of the actual study-store and FSRS session controller. Test-only, no learner runtime/build dependency changes. Fifth lockfile bootstrap and CI acceptance pending; existing four locks and Dev.19.2 app ID unchanged.
+
+Dev.19.3.2 commits the exact verified fifth lockfile (Vitest test-only); no package bootstrap remains. Dev.19.3.1 passed 15 tests and scoped coverage/audit; new equal-due test and locked CI pending. Runtime remains Dev.19.2, content and storage unchanged. See docs/HANDOFF.md at the branch HEAD.

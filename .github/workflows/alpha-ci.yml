@@ -56,32 +56,8 @@ jobs:
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
       - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs tests/foundation-expansion.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "node scripts/test-fsrs.mjs"
-      - name: Resolve isolated Vitest lockfile
-        working-directory: architecture-preview/unit-tests
-        run: |
-          set -euo pipefail
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
-          fi
-      - name: Verify Vitest lockfile
+      - name: Verify committed Vitest lockfile
         run: node scripts/verify-architecture-lock.mjs vitest
-      - name: Record verified public Vitest lockfile for bootstrap
-        working-directory: architecture-preview/unit-tests
-        run: |
-          node --input-type=module <<'JS'
-          import {readFileSync} from 'node:fs';
-          import {createHash} from 'node:crypto';
-          const bytes=readFileSync('package-lock.json');
-          console.log('PVT_VITEST_LOCK_SHA256 '+createHash('sha256').update(bytes).digest('hex'));
-          const encoded=bytes.toString('base64');
-          for(let i=0;i<encoded.length;i+=2000)console.log('PVT_VITEST_LOCK_CHUNK '+encoded.slice(i,i+2000));
-          JS
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pvt-vitest-lockfile
-          path: architecture-preview/unit-tests/package-lock.json
-          retention-days: 14
-          if-no-files-found: error
       - name: Install isolated Vitest dependencies
         working-directory: architecture-preview/unit-tests
         run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
@@ -90,7 +66,10 @@ jobs:
         run: npm ls --all
       - name: Run Vitest workspace and FSRS session coverage
         working-directory: architecture-preview/unit-tests
-        run: npm run coverage
+        run: |
+          set -euo pipefail
+          npm run coverage
+          git diff --exit-code -- package-lock.json
       - name: Audit Vitest dependencies
         working-directory: architecture-preview/unit-tests
         run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org

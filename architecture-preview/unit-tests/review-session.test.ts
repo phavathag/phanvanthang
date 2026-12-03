@@ -40,6 +40,21 @@ describe('real FSRS session orchestration',()=>{
     expect(session.reveal().word).toHaveProperty('meaning');
     store.close();
   });
+  it('uses stable word ID order for cards with the same due timestamp',async()=>{
+    const state=enrollWord(catalog,one(),second,now);
+    expect(state.cards[first].due).toBe(state.cards[second].due);
+    const store=createStudyStore(catalog,state);
+    const session=createReviewSession(catalog,store.getSnapshot(),store,'due',clock);
+    const ids=[first,second].sort((a,b)=>a.localeCompare(b));
+    expect(session.view()).toMatchObject({total:2,index:0,word:{id:ids[0]}});
+    session.reveal();
+    const next=await session.rate(3);
+    expect(next).toMatchObject({total:2,index:1,word:{id:ids[1]},revealed:false});
+    session.reveal();
+    expect((await session.rate(3)).done).toBe(true);
+    expect(store.getSnapshot().state.reviewLog.map(row=>row.wordId)).toEqual(ids);
+    store.close();
+  });
   it.each([1,2,3,4] as const)('rating %i commits exactly the real previewed schedule and one log',async rating=>{
     const store=setup();
     const base=store.getSnapshot();
