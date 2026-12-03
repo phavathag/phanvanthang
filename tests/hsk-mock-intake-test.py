@@ -35,6 +35,32 @@ def fixture():
                        'sections': sections}]}
 
 
+def grouped_fixture():
+    data = fixture()
+    meta, exam = data['metadata'], data['exams'][0]
+    meta.update(level='7-9', questions_per_exam=7, total_questions=7)
+    meta['scoring'].pop('passing')
+    meta['scoring'].update(writing=4, translation=4, total=14,
+                           bands={'HSK_7': '4\u20136', 'HSK_8': '7\u20139', 'HSK_9': '10\u201314'})
+    exam.pop('passing_score')
+    exam.update(level='7-9', total_score=14, duration_minutes=25,
+                band_thresholds={'HSK_7': '4-6 \u0111i\u1ec3m', 'HSK_8': '7-9 \u0111i\u1ec3m',
+                                 'HSK_9': '10-14 \u0111i\u1ec3m'})
+    writing = exam['sections'][2]
+    writing['max_score'] = 4
+    writing['parts'][0]['questions'] = [
+        {'id': 'private-open-essay', 'type': 'academic_essay', 'sample_answer_zh': 'private-essay'},
+        {'id': 'private-open-order', 'type': 'sentence_ordering', 'words': ['a', 'b'], 'answer': 'ba'},
+    ]
+    exam['sections'].insert(3, {'section_id': 'translation', 'duration_minutes': 5, 'max_score': 4,
+                                 'parts': [{'points_per_question': 2, 'questions': [
+                                     {'id': 'private-open-translate', 'type': 'vi_to_zh_translation',
+                                      'sample_answer_zh': 'private-translation'},
+                                     {'id': 'private-open-interpret', 'type': 'zh_to_vi_interpreting',
+                                      'sample_answer_vi': 'private-interpretation'}]}]})
+    return data
+
+
 def encode(data):
     return json.dumps(data, ensure_ascii=False).encode('utf-8')
 
@@ -132,6 +158,69 @@ class TestAudit(unittest.TestCase):
         raw = encode(data).replace(b'2.5', b'2.50000000000000000000000000000001')
         with self.assertRaises(ValueError):
             module.audit(raw)
+
+    def test_grouped_five_skill_structure_and_no_band_values_in_report(self):
+        data = grouped_fixture()
+        result = module.audit(encode(data))
+        self.assertEqual(result['level'], '7-9')
+        self.assertEqual(result['summary'], {'review': 3})
+        self.assertEqual(result['exams'][0]['counts'],
+                         {'listening': 1, 'reading': 1, 'writing': 2, 'translation': 2, 'speaking': 1})
+        self.assertEqual(result['exams'][0]['computed_points'], 14)
+        self.assertEqual(result['exams'][0]['open_responses'], 3)
+        self.assertEqual(result['band_scope'], 'source-metadata-only-not-official-hsk-classification')
+        for secret in ('private-', 'HSK_7', 'band_thresholds', '4-6'):
+            self.assertNotIn(secret, json.dumps(result))
+
+    def test_grouped_band_mismatch_and_gaps(self):
+        data = grouped_fixture()
+        data['exams'][0]['band_thresholds']['HSK_7'] = '5-6'
+        self.assertIn('exam-band-metadata-mismatch', codes(data))
+        data = grouped_fixture()
+        data['metadata']['scoring']['bands']['HSK_8'] = '8-9'
+        self.assertIn('metadata-band-partition-mismatch', codes(data))
+        data = grouped_fixture()
+        data['metadata']['scoring']['bands']['HSK_9'] = '9-14'
+        self.assertIn('metadata-band-partition-mismatch', codes(data))
+        data = grouped_fixture()
+        data['metadata']['scoring']['bands']['HSK_9'] = '10-13'
+        self.assertIn('metadata-band-partition-mismatch', codes(data))
+
+    def test_grouped_rejects_unsupported_band_shapes(self):
+        for invalid in ('4 to 6', '4-99999', '6-4', True, ['4-6']):
+            data = grouped_fixture()
+            data['metadata']['scoring']['bands']['HSK_7'] = invalid
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                module.audit(encode(data))
+        data = grouped_fixture()
+        data['metadata']['scoring']['passing'] = 4
+        with self.assertRaises(ValueError):
+            module.audit(encode(data))
+        data = grouped_fixture()
+        data['exams'][0]['passing_score'] = 4
+        with self.assertRaises(ValueError):
+            module.audit(encode(data))
+
+    def test_grouped_missing_translation_and_open_response_gates(self):
+        data = grouped_fixture()
+        data['exams'][0]['sections'].pop(3)
+        self.assertTrue({'missing-section', 'computed-score-mismatch'} <= codes(data))
+        data = grouped_fixture()
+        translation = questions(data, 3)
+        translation[0].update(type='academic_essay', sample_answer_zh='', answer='private-key')
+        self.assertTrue({'unsupported-translation-question-type', 'open-response-skill-mismatch',
+                         'missing-open-response-sample', 'open-response-has-fixed-key'}
+                        <= codes(data))
+        translation[1].update(type='mcq', options={'A': 'a', 'B': 'b'}, answer='A')
+        self.assertIn('unsupported-translation-question-type', codes(data))
+
+    def test_grouped_uniform_four_and_ordering_indivisible(self):
+        data = grouped_fixture()
+        part = questions(data, 1)
+        for i in range(3):
+            part.append({**copy.deepcopy(part[0]), 'id': f'private-extra-{i}'})
+        questions(data, 2)[1].update(words=['x...y', 'z'], answer='xzy')
+        self.assertTrue({'uniform-mcq-key', 'ordering-key-not-reconstructible'} <= codes(data))
 
     def test_invalid_json_and_shape(self):
         for raw in (b'{}', b'{"metadata":{}, "metadata":{}}', b'{"value":NaN}'):

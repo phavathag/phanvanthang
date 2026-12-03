@@ -55,7 +55,7 @@ macOS/Linux dùng python3 và đường dẫn phù hợp. Không cần npm, inte
 
 - Check nội bộ: metadata, duplicate JSON keys/ID, section/đếm, điểm/thời lượng, MCQ key/boolean, duplicate option text, phân bố khóa đồng nhất, khả năng ghép token nguyên vẹn, token lặp và câu mở. Giới hạn 8 MiB/10.000 câu, 12 token/512 ký tự cho permutation check; quá giới hạn ghi review, không đoán. Dạng ngoài tập type nhận biết bị flag hoặc input unsupported. Dữ liệu malformed trả code 2, không in lỗi chứa source text.
 - Exit 0 chỉ nghĩa không phát hiện blocking trong phạm vi script; review vẫn bắt buộc. Exit 1 blocking; exit 2 không đọc được/shape chưa hỗ trợ. Không xác minh Pinyin, ngữ pháp, nghĩa, uniqueness của mọi cách sắp xếp, audio, phạm vi HSK, license, format/chấm thi chính thức. Không phải schema import và không tạo quyền publish.
-- 9 test methods synthetic (2 mới) trong tests/hsk-mock-intake-test.py, CI gọi Python standard library, không cần private source. Exact source #124/#125 đã PASS; local ClientError, chưa chạy trên private source. Sau CI xanh, chạy riêng trên file private HSK5; báo kết quả thật, sau đó thử HSK1/2/4 khi có nguồn, không giả định schema đồng nhất. Dùng lỗi thực tế để ưu tiên biên soạn gốc, không tự đổi catalog/backup schema.
+- 14 test methods synthetic (5 mới) trong tests/hsk-mock-intake-test.py, CI gọi Python standard library, không cần private source. Exact source #124/#125 đã PASS; local ClientError, chưa chạy trên private source. Sau CI xanh, chạy riêng trên file private HSK5; báo kết quả thật, sau đó thử HSK1/2/4 khi có nguồn, không giả định schema đồng nhất. Dùng lỗi thực tế để ưu tiên biên soạn gốc, không tự đổi catalog/backup schema.
 - Trạng thái tất cả đề: **NOT IMPORTED / NOT APPROVED**. Nghiệm thu runtime/device và review Foundation vẫn là gate ưu tiên.
 
 ### Evidence CI intake tool (2026-12-03)
@@ -80,3 +80,23 @@ py -3 scripts/audit-hsk-mock.py --reference "C:\HSK-private\hsk3_hsk6_mock_exams
 ```
 
 Chỉ chạy sau CI đúng SHA mới xanh, không upload file private/đáp án. Local container ClientError; chưa kiểm bytes nguồn. Không import/deploy/migrate.
+
+## 7. Đề tham khảo HSK 7–9 — kiểm năm kỹ năng, không phân loại điểm HSK (2026-12-03)
+Nguồn private hsk3_hsk7_9_mock_exams.json v1.0.0, level "7-9". Đã đọc đủ 1554 dòng hiển thị bằng 8 ranges liên tục, parse JSON của nội dung hiển thị và tính lại bằng JavaScript riêng: 3 đề, 90 câu, không trùng ID câu hỏi. Mỗi đề: nghe 10 câu/20 điểm, đọc 9/25, viết 3/20, dịch 3/20, nói 5/15; tổng 30 câu, 100 điểm; 25+30+25+25+15=120 phút. 9 câu mở/đề (1 essay, 3 dịch, 5 nói), tổng 27. Chưa chạy Python trên bytes nguồn, chưa có digest nguồn, chưa xác minh official format, bands, phạm vi từ vựng, audio hay rights. Không chuyển các khoảng điểm tự khai thành ngưỡng HSK hoặc hứa phân loại người học.
+
+| Mục | Dòng hiển thị | Finding |
+|---|---:|---|
+| H79E3-W1-20/21 | 1384–1409 | Hai khóa không tái tạo được bằng hoán vị token nguyên vẹn, kể cả bỏ khoảng trắng và dấu câu thường. Token pattern có placeholder cần model riêng; câu còn lại chèn phó từ vào giữa token. BLOCKING với dạng sắp xếp hiện tại. Không tự tách token hoặc sửa nguồn. 4 câu ordering ở hai đề trước tái tạo được; không chứng minh uniqueness/ngữ nghĩa. |
+| H79E1/2/3-R1-11…14 | 216–265, 725–774, 1233–1282 | Mỗi nhóm 4/4 cùng vị trí khóa, cả ba đề. Cảnh báo review; cần distractor và phân bố khóa hợp lý. |
+| H79E1-L2-05…07; H79E2-L2-05…07 | 102–144, 611–653 | Pinyin bỏ lượt hỏi và rút gọn lượt đáp. Đồng bộ transcript Hanzi/Pinyin, không coi bản rút gọn là audio tương ứng. |
+| H79E1-W2-22 | 403–408 | Pinyin mẫu rút gọn mạnh so với bài Hán. Không dùng làm transcript đầy đủ hoặc sample làm khóa chấm. |
+| H79E1-S-26 | 469–480 | Pinyin prompt bỏ câu hỏi thứ hai. Review mục tiêu/rubric và nội dung đầy đủ. |
+| H79E1/2/3-T1/T2 | 415–455, 923–963, 1432–1472 | Dịch Việt–Trung và chuyển ngữ Trung–Việt là câu mở; nhiều cách diễn đạt hợp lệ. Ngữ liệu có prompt chữ Hán, chưa có bằng chứng audio thật cho phiên dịch. Không dùng sample làm đáp án duy nhất hoặc tự chấm. |
+
+Tooling: profile grouped chỉ nhận đúng năm skills và band shape đã quan sát, đọc khoảng nguyên dùng hyphen/en dash (có thể có hậu tố điểm), kiểm không overlap/gap giữa bands và upper bằng total, so với từng đề. Không yêu cầu band đầu bắt đầu từ 0. Không xuất ngưỡng, không phân loại, không chấm người học. Các loại academic_essay, vi_to_zh_translation, zh_to_vi_interpreting kiểm section và sample field, không chấp nhận fixed key; manual review luôn bắt buộc. Cảnh báo uniform từ 4 khóa ở profile grouped; giữ 5 ở profile cũ. Unsupported shapes fail closed. Grouped lesson / fractional mock source `37baa92f5677572feb754de46a139da15d05647da1fb78f880309b957b796d89`: [push #128](https://github.com/phavathag/phanvanthang/actions/runs/47116902038) / [PR #129](https://github.com/phavathag/phanvanthang/actions/runs/47116914421), test jobs 144290198396/144290238537 completed/success; log xác nhận mock 9/9 và lesson 11/11 mỗi job. Cả push #128 và PR #129 completed/success, 4/4 jobs (144290198396/144290198150/144290238537/144290237885). 5 test methods mới chưa chạy; giữ fixtures tổng hợp.
+
+```powershell
+py -3 scripts/audit-hsk-mock.py --reference "C:\HSK-private\hsk3_hsk7_9_mock_exams.json"
+```
+
+Chỉ chạy sau CI mới xanh, exact checkout, nguồn ngoài repo. Container thử lại ClientError, chưa chạy script trên private bytes. Không import/deploy/migrate. NOT IMPORTED / NOT APPROVED; Foundation/HSK1 và device gate vẫn ưu tiên.

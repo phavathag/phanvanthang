@@ -7,6 +7,7 @@ from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import unicodedata
 
@@ -14,6 +15,12 @@ LIMIT = 8 * 1024 * 1024
 SKILLS = ('listening', 'reading', 'writing', 'speaking')
 OPEN = {'practical_writing', 'essay_80_chars', 'qa_speaking', 'situation_speaking',
         'short_writing', 'short_answer', 'summary_writing', 'essay_150_chars'}
+GROUPED_SKILLS = ('listening', 'reading', 'writing', 'translation', 'speaking')
+BAND_NAMES = ('HSK_7', 'HSK_8', 'HSK_9')
+# Source shape only. Never grade or classify a learner by reference bands.
+GROUPED_OPEN = {'academic_essay': ('writing', 'sample_answer_zh'),
+                'vi_to_zh_translation': ('translation', 'sample_answer_zh'),
+                'zh_to_vi_interpreting': ('translation', 'sample_answer_vi')}
 KEYS = set('ABCDEF')
 PUNCT = set('，。！？、；：,.!?;:')
 
@@ -66,6 +73,27 @@ def nonempty(value):
     return value
 
 
+def bands(value, total):
+    """Read bounded integer bands with optional Vietnamese unit suffix."""
+    value = obj(value)
+    require(set(value) == set(BAND_NAMES))
+    result = []
+    for key in BAND_NAMES:
+        label = nonempty(value[key])
+        match = re.fullmatch(r'\s*([0-9]{1,5})\s*[-\u2013]\s*([0-9]{1,5})(?:\s+\u0111i\u1ec3m)?\s*', label)
+        require(match is not None)
+        lo, hi = map(int, match.groups())
+        require(0 <= lo <= hi <= total)
+        result.append((lo, hi))
+    return tuple(result)
+
+
+def valid_partition(intervals, total):
+    # Scores below the first band may intentionally remain unclassified.
+    return (intervals[-1][1] == total
+            and all(a[1] + 1 == b[0] for a, b in zip(intervals, intervals[1:])))
+
+
 def norm(text):
     # Ignore spacing and common sentence punctuation for token reconstruction,
     # not for meaning, pronunciation, or grading.
@@ -105,15 +133,21 @@ def audit(raw):
         require(False)
     data = obj(json.loads(raw, object_pairs_hook=unique, parse_float=Decimal, parse_constant=reject_constant))
     meta = obj(data.get('metadata'))
-    level = integer(meta.get('level'), 1, 9)
+    raw_level = meta.get('level')
+    grouped = raw_level == '7-9'
+    level = '7-9' if grouped else integer(raw_level, 1, 9)
+    skills = GROUPED_SKILLS if grouped else SKILLS
     exams = rows(data.get('exams'), 100)
     expected_count = integer(meta.get('total_exams'))
     expected_questions = integer(meta.get('questions_per_exam'))
     expected_total = integer(meta.get('total_questions'))
     scoring = obj(meta.get('scoring'))
-    expected_points = {skill: integer(scoring.get(skill)) for skill in SKILLS}
+    expected_points = {skill: integer(scoring.get(skill)) for skill in skills}
     score_total = integer(scoring.get('total'))
-    pass_score = integer(scoring.get('passing'), 0, score_total)
+    require(('passing' in scoring) != grouped and ('bands' in scoring) == grouped)
+    require(set(scoring) == set(skills) | {'total', 'bands' if grouped else 'passing'})
+    pass_score = None if grouped else integer(scoring.get('passing'), 0, score_total)
+    declared_bands = bands(scoring.get('bands'), score_total) if grouped else None
     findings, summaries = [], []
     exam_ids, question_ids = set(), set()
     total_questions = 0
@@ -123,6 +157,8 @@ def audit(raw):
         # options, answer keys or sample responses in the report.
         findings.append({'code': code, 'severity': severity, **loc})
 
+    if grouped and not valid_partition(declared_bands, score_total):
+        flag('metadata-band-partition-mismatch')
     if expected_count != len(exams):
         flag('exam-count-mismatch')
     if sum(expected_points.values()) != score_total:
@@ -134,17 +170,25 @@ def audit(raw):
         if eid in exam_ids:
             flag('duplicate-exam-id', **loc)
         exam_ids.add(eid)
-        if integer(exam.get('exam_number')) != ei or integer(exam.get('level'), 1, 9) != level:
+        exam_level = exam.get('level') if grouped else integer(exam.get('level'), 1, 9)
+        if integer(exam.get('exam_number')) != ei or exam_level != level:
             flag('exam-identity-mismatch', **loc)
-        if integer(exam.get('total_score')) != score_total or integer(exam.get('passing_score'), 0) != pass_score:
+        if integer(exam.get('total_score')) != score_total:
+            flag('exam-score-metadata-mismatch', **loc)
+        require(('passing_score' in exam) != grouped and ('band_thresholds' in exam) == grouped)
+        if grouped:
+            exam_bands = bands(exam.get('band_thresholds'), score_total)
+            if exam_bands != declared_bands or not valid_partition(exam_bands, score_total):
+                flag('exam-band-metadata-mismatch', **loc)
+        elif integer(exam.get('passing_score'), 0) != pass_score:
             flag('exam-score-metadata-mismatch', **loc)
         duration = integer(exam.get('duration_minutes'))
         section_counts = {}
         minutes = points = open_count = count = 0
-        for section in rows(exam.get('sections'), 4):
+        for section in rows(exam.get('sections'), len(skills)):
             section = obj(section)
             skill = section.get('section_id')
-            require(isinstance(skill, str) and skill in SKILLS)
+            require(isinstance(skill, str) and skill in skills)
             sloc = {**loc, 'section': skill}
             if skill in section_counts:
                 flag('duplicate-section', **sloc)
@@ -172,7 +216,20 @@ def audit(raw):
                         flag('duplicate-question-id', **qloc)
                     question_ids.add(qid)
                     kind = nonempty(q.get('type'))
-                    if kind == 'mcq':
+                    if skill == 'translation' and kind not in ('vi_to_zh_translation', 'zh_to_vi_interpreting'):
+                        flag('unsupported-translation-question-type', **qloc)
+                    if kind in GROUPED_OPEN:
+                        open_count += 1
+                        expected_skill, sample_field = GROUPED_OPEN[kind]
+                        if not grouped or skill != expected_skill:
+                            flag('open-response-skill-mismatch', **qloc)
+                        sample = q.get(sample_field)
+                        if not isinstance(sample, str) or not sample.strip():
+                            flag('missing-open-response-sample', **qloc)
+                        if 'answer' in q:
+                            flag('open-response-has-fixed-key', **qloc)
+                        flag('open-response-manual-review', 'review', **qloc)
+                    elif kind == 'mcq':
                         options = obj(q.get('options'))
                         require(2 <= len(options) <= 6 and set(options) <= KEYS)
                         values = [nonempty(v) for v in options.values()]
@@ -201,14 +258,14 @@ def audit(raw):
                         flag('open-response-manual-review', 'review', **qloc)
                     else:
                         flag('unhandled-question-type', **qloc)
-                if len(keys) >= 5 and len(set(keys)) == 1:
+                if len(keys) >= (4 if grouped else 5) and len(set(keys)) == 1:
                     flag('uniform-mcq-key', 'review', **ploc)
             if sec_points != 2 * declared or declared != expected_points[skill]:
                 flag('section-score-mismatch', **sloc)
             section_counts[skill] = section_counts.get(skill, 0) + sec_count
             count += sec_count
             points += sec_points
-        if set(section_counts) != set(SKILLS):
+        if set(section_counts) != set(skills):
             flag('missing-section', **loc)
         if count != expected_questions:
             flag('question-count-mismatch', **loc)
@@ -222,11 +279,14 @@ def audit(raw):
     if total_questions != expected_total:
         flag('total-question-count-mismatch')
     summary = dict(sorted(Counter(f['severity'] for f in findings).items()))
-    return {'scope': 'reference-structure-only-not-official-hsk',
+    report = {'scope': 'reference-structure-only-not-official-hsk',
             'import_status': 'NOT IMPORTED / NOT APPROVED',
             'sha256': hashlib.sha256(raw).hexdigest(), 'level': level,
             'exams': summaries, 'total_questions': total_questions,
             'findings': findings, 'summary': summary}
+    if grouped:
+        report['band_scope'] = 'source-metadata-only-not-official-hsk-classification'
+    return report
 
 
 def main(argv=None):

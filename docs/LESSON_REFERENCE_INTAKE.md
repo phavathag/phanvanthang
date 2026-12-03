@@ -60,3 +60,6 @@ py -3 scripts/audit-hsk-lessons.py --lessons "C:\HSK-private\hsk3_hsk7_9_complet
 ```
 
 Không thay dữ liệu học, không nhập/publish; không dùng 92 từ cho một buổi học mặc định. Foundation và HSK1 vẫn ưu tiên. Gate review/rights/official evidence không đổi.
+
+### Evidence grouped-lesson/fractional-mock
+Grouped lesson / fractional mock source `37baa92f5677572feb754de46a139da15d05647da1fb78f880309b957b796d89`: [push #128](https://github.com/phavathag/phanvanthang/actions/runs/47116902038) / [PR #129](https://github.com/phavathag/phanvanthang/actions/runs/47116914421), test jobs 144290198396/144290238537 completed/success; log xác nhận mock 9/9 và lesson 11/11 mỗi job. Cả push #128 và PR #129 completed/success, 4/4 jobs (144290198396/144290198150/144290238537/144290237885). Private lesson JSON vẫn chưa chạy script; không coi synthetic tests là thẩm định giáo trình.
