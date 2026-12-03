@@ -32,6 +32,10 @@ Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target ar
 - [Push #26](https://github.com/phavathag/phanvanthang/actions/runs/47008927745) and [PR #27](https://github.com/phavathag/phanvanthang/actions/runs/47008933229): all jobs passed, including native/Dexie contract equivalence, real FSRS history, legacy preservation, both browser engines and audit.
 - Dev.16.1 commits the QA lockfile and adds concurrent CAS, reproducibility and memory-only JSON viewer gates. No real storage activation. CI pending at commit.
 
+## Verified baseline (Dev.16.1)
+- [Push #28](https://github.com/phavathag/phanvanthang/actions/runs/47010290258) and [PR #29](https://github.com/phavathag/phanvanthang/actions/runs/47010297634) all jobs passed; concurrent CAS and backup viewer verified in both engines; both lockfiles reproducible and audit reported zero vulnerabilities at those runs.
+- Dev.17 adds an isolated interactive memory workspace and actual FSRS runtime; browser QA pending. No persistence activation or React PWA release yet.
+
 ## Required on exact candidate SHA
 - [ ] PR #1 regression CI confirmed; PR #2 remains stacked on PR #1.
 - [ ] Push and PR jobs test the same recorded candidate head SHA and complete successfully.

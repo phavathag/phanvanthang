@@ -25,3 +25,6 @@ Pin direct versions, generate a real lockfile, inspect registry sources and inte
 
 ## Dev.16.1
 Dev.16 native/Dexie contract and audit passed both CI runs (47008927745, 47008933229). The committed QA lockfile is verified against both logs, SHA-256 e93ccd79f5e37e929912667bc46cabee034866fa4befa42cc546b8d25202f787. New gates: reproducible build and concurrent independent-connection CAS. React now reads selected JSON in memory through the existing validator; no Dexie activation or real database writes. New CI pending; activation still requires an explicit migration/backup design and device QA.
+
+## Dev.17
+Dev.16.1 acceptance passed both runs 47010290258 and 47010297634, including simultaneous CAS and locked builds. The new React workspace uses a memory-only CAS store with the existing schema 3 validator and actual FSRS controller. It can clone a selected backup, and exports a compatible JSON without altering the original. Dexie remains isolated; explicit safe persistent activation, migration/device QA and PWA gates are still pending. Dev.17 CI pending at commit.

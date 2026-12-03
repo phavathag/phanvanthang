@@ -5,6 +5,8 @@ import rawCatalog from '../../content/foundation.json';
 import { gradeLesson, readCatalog, type Lesson } from '../../src/core/learning';
 import { readV3Backup, reviewStats, type StateV3 } from '../../src/review/state';
 import logo from '../../assets/app-icon.svg';
+import {createStudyStore,type StudyStore} from './study-store';
+import {StudyGuard,StudyHub} from './study';
 import './style.css';
 
 const catalog = readCatalog(rawCatalog);
@@ -103,8 +105,8 @@ function QuizRoute() {
 function Review({preview}: {preview: StateV3 | null}) {
   const stats = preview ? reviewStats(preview, Date.now()) : null;
   return <><h1>Ôn tập</h1>
-    <section className="panel"><h2>Smart Review chưa kết nối</h2>
-      <p>Chỉ xem lịch ôn trong bản sao tự chọn; không chấm FSRS, tạo thẻ hay ghi tiến độ tại đây.</p>
+    <section className="panel"><h2>Lịch ôn trong bản sao chỉ đọc</h2>
+      <p>Chỉ xem lịch ôn trong bản sao tự chọn. Để chấm FSRS, hãy mở phiên học thử riêng.</p>
       {!stats && <Link to="/profile">Mở bản sao JSON</Link>}
     </section>
     {preview && stats && <>
@@ -133,7 +135,7 @@ type PreviewControls = {
 };
 
 function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
-  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.16.1 Architecture Preview</h2>
+  return <><h1>Cá nhân</h1><section className="panel"><h2>DEV.17 Architecture Preview</h2>
     <p>Không tài khoản, không theo dõi, không đọc/ghi IndexedDB hoặc localStorage. Chưa hỗ trợ PWA ngoại tuyến.</p>
     </section>
     <section className="panel"><h2>Xem bản sao lưu JSON</h2>
@@ -158,6 +160,19 @@ function NotFound() {
 }
 
 function App() {
+  const [study,setStudy]=useState<StudyStore|null>(null);
+  const studyRef=useRef<StudyStore|null>(null);
+  function startStudy(source?:StateV3){
+    if(studyRef.current)return;
+    const next=createStudyStore(catalog,source);
+    studyRef.current=next;setStudy(next);
+  }
+  function endStudy(){
+    const current=studyRef.current;
+    if(!current)return;
+    if(!window.confirm('Kết thúc sẽ bỏ phiên trong bộ nhớ. Bạn đã tải JSON hoặc chấp nhận bỏ phiên?'))return;
+    current.close();studyRef.current=null;setStudy(null);
+  }
   const [preview,setPreview]=useState<StateV3 | null>(null);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
@@ -183,19 +198,21 @@ function App() {
     request.current++;setPreview(null);setBusy(false);setMessage('');setError('');
   }
   return <>
-    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.16.1 · Architecture Preview</small></div></header>
-    <aside className="notice">Bản thử nghiệm độc lập · Không lưu tiến độ · Chưa phải bản phát hành.</aside>
+    <header><img src={logo} alt="" width="44" height="44"/><div><strong>PHAN VĂN THẮNG</strong><small>DEV.17 · Architecture Preview</small></div></header>
+    <aside className="notice">Bản thử nghiệm độc lập · Phiên học chỉ lưu trong bộ nhớ · Chưa phải bản phát hành.</aside>
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>
+    {study&&<StudyGuard store={study}/>}
     <RouteFocus/>
     <main id="main" tabIndex={-1}>
       <Routes>
-        <Route path="/" element={<Today preview={preview}/>}/>
+        <Route path="/" element={<><Today preview={preview}/><section className="panel"><h2>Học thử tương tác</h2><p>Học, kiểm tra và ôn FSRS trên phiên riêng. Không thay đổi bản sao gốc hay IndexedDB.</p><Link className="primary" to="/study">{study?"Tiếp tục phiên học":"Mở phiên học thử"}</Link></section></>}/>
         <Route path="/path" element={<PathView/>}/>
         <Route path="/lesson/:lessonId" element={<LessonRoute/>}/>
-        <Route path="/review" element={<Review preview={preview}/>}/>
+        <Route path="/review" element={<><Review preview={preview}/><section className="panel"><h2>Ôn tương tác</h2><Link to="/study">Ôn FSRS trong phiên học thử</Link></section></>}/>
         <Route path="/assessment" element={<AssessmentList/>}/>
         <Route path="/assessment/:lessonId" element={<QuizRoute/>}/>
-        <Route path="/profile" element={<Profile preview={preview} busy={busy} message={message} error={error} open={open} clear={clear}/>}/>
+        <Route path="/profile" element={<><Profile preview={preview} busy={busy} message={message} error={error} open={open} clear={clear}/><section className="panel"><h2>Phiên học thử</h2><Link to="/study">{study?"Tiếp tục phiên học":"Mở phiên học thử"}</Link></section></>}/>
+        <Route path="/study" element={study?<StudyHub catalog={catalog} store={study} end={endStudy}/>:<><h1>Phiên học thử</h1><section className="panel"><p>Chỉ thao tác trong bộ nhớ; không truy cập kho học. Tải JSON để giữ kết quả trước khi thoát.</p><div className="study-actions"><button onClick={()=>startStudy()}>Bắt đầu phiên trống</button>{preview&&<button onClick={()=>startStudy(preview)}>Học thử từ bản sao</button>}</div></section><Link to="/profile">Chọn bản sao lưu</Link></>}/>
         <Route path="*" element={<NotFound/>}/>
       </Routes>
     </main>

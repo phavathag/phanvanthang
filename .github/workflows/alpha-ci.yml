@@ -135,6 +135,7 @@ jobs:
           git diff --exit-code -- package-lock.json
           echo "PASS architecture build byte-identical; lockfile unchanged"
       - run: python tests/architecture-browser.py
+      - run: python tests/learning-browser.py
       - name: Audit architecture dependencies
         working-directory: architecture-preview
         run: npm audit --audit-level=high --registry=https://registry.npmjs.org

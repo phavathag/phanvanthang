@@ -11,3 +11,5 @@ Next: [isolated data layer plan](../docs/ARCHITECTURE_DATA_LAYER.md). No deploym
 Dev.16 adds a separate [data-layer QA package](data-layer/README.md), not imported by this React shell. The committed React lockfile remains unchanged.
 
 Dev.16.1 adds an explicitly selected JSON backup viewer (V1/V2/V3) using the existing pure validators and review statistics. File size is limited to 5 MiB. The view is in memory only; invalid files retain the last valid view, and clearing/reloading removes it. No storage access or backup restoration. The separate QA package has a committed lockfile. Package metadata stays at Dev.15.1; UI milestone label is Dev.16.1.
+
+Dev.17 adds an explicit memory-only study workspace: planner, enrollment, sequential unlock, recorded quiz, mistake notebook, real FSRS review and JSON export. The build/dev pre-script generates the pinned verified runtime using the existing test script and copies its license. Existing dependencies/lockfiles unchanged. The workspace starts empty or clones a validated selected backup. No IndexedDB access or persistent restoration; export before exiting. New browser QA: tests/learning-browser.py. Not published.

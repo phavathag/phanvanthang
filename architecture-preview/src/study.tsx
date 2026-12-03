@@ -1,0 +1,162 @@
+import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {Link} from 'react-router';
+import {gradeLesson,isUnlocked,mistakeNotebook,planSession,recordAttempt,type Catalog,type Lesson} from '../../src/core/learning';
+import {enrollWord,reviewStats,type Rating,type StateV3} from '../../src/review/state';
+import type {Snapshot} from '../../src/review/storage';
+import {createSession,type ReviewView} from './runtime';
+import {learningProjection,type StudyStore} from './study-store';
+
+const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
+const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
+
+export function StudyGuard({store}:{store:StudyStore}) {
+  const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
+  useEffect(()=>{
+    if(base.revision===0)return;
+    const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};
+    window.addEventListener('beforeunload',warn);
+    return ()=>window.removeEventListener('beforeunload',warn);
+  },[base.revision]);
+  return null;
+}
+function exportBackup(state:StateV3) {
+  const blob=new Blob([JSON.stringify({app:'phanvanthang',state},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='pvt-study-v3.json';
+  document.body.appendChild(a);a.click();a.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson}) {
+  const [answers,setAnswers]=useState<Record<string,number>>({});
+  const [result,setResult]=useState<ReturnType<typeof gradeLesson>|null>(null);
+  const [error,setError]=useState('');
+  const state=base.state;
+  const progress=learningProjection(catalog,state);
+  if(!isUnlocked(catalog,progress,lesson.id))return <p role="alert">Bài học đang khóa.</p>;
+  function enroll(id:string) {
+    setError('');
+    try{store.commit(base,s=>enrollWord(catalog,s,id,Date.now()))}
+    catch{setError('Không cập nhật được phiên. Hãy thử lại.')}
+  }
+  function submit(){
+    setError('');
+    try{
+      const picks=lesson.questions.map(q=>answers[q.id]);
+      const grade=gradeLesson(lesson,picks);
+      store.commit(base,s=>{
+        const next=recordAttempt(catalog,learningProjection(catalog,s),lesson.id,picks,Date.now(),true).state;
+        return {...s,attempts:next.attempts,completed:next.completed};
+      });
+      setResult(grade);
+    }catch{setError('Không ghi được bài kiểm tra vào phiên. Hãy thử lại.')}
+  }
+  return <section className="panel">
+    <h2>{lesson.title}</h2>
+    <p>Đã gặp {lesson.words.filter(w=>state.seen.includes(w.id)).length}/{lesson.words.length} mẫu từ. Đánh dấu đã học để đưa từ vào lịch ôn.</p>
+    {lesson.words.map(w=><article className="study-word" key={w.id}>
+      <strong className="hanzi" lang="zh-Hans">{w.hanzi}</strong>
+      {state.pinyin&&<p className="pinyin">{w.pinyin}</p>}<p>{w.meaning} · {w.note}</p>
+      <button disabled={state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)} onClick={()=>enroll(w.id)}>{state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)?'Đã học':'Đánh dấu đã học'}</button>
+    </article>)}
+    <h3>Kiểm tra cuối bài</h3>
+    <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
+    {lesson.questions.map((q,i)=><fieldset className="panel" key={q.id} disabled={result!==null}>
+      <legend>{i+1}. {q.prompt}</legend>
+      {q.options.map((option,n)=><label className="option" key={n}><input type="radio" name={'study-'+q.id} checked={answers[q.id]===n} onChange={()=>setAnswers(old=>({...old,[q.id]:n}))}/><span>{option}</span></label>)}
+      {result&&<p>{result.mistakes.includes(q.id)?'Chưa đúng. ':'Đúng. '}{q.explanation}</p>}
+    </fieldset>)}
+    {result?<><p role="status">Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={()=>{setResult(null);setAnswers({})}}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
+    {error&&<p role="alert">{error}</p>}
+  </section>;
+}
+
+function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
+  const [session,setSession]=useState<ReturnType<typeof createSession>|null>(null);
+  const [view,setView]=useState<ReviewView|null>(null);
+  const [choices,setChoices]=useState<{rating:Rating;due:number}[]>([]);
+  const [busy,setBusy]=useState(false);
+  const pending=useRef(false);
+  const [error,setError]=useState('');
+  function start(mode:'due'|'free'){
+    if(pending.current)return;
+    setError('');setChoices([]);
+    try{const next=createSession(catalog,store.getSnapshot(),store,mode);setSession(next);setView(next.view())}
+    catch{setError('Không thể mở phiên ôn. Kiểm tra dữ liệu và đồng hồ thiết bị.')}
+  }
+  function reveal(){
+    if(!session||pending.current)return;
+    try{const next=session.reveal();setView(next);setChoices(next.mode==='due'?session.preview():[])}
+    catch{setError('Không thể mở đáp án hoặc dự báo lịch ôn.')}
+  }
+  async function rate(rating:Rating){
+    if(!session||pending.current)return;
+    pending.current=true;setBusy(true);setError('');
+    try{setView(await session.rate(rating));setChoices([])}
+    catch{setView(session.view());setError('Chưa ghi được đánh giá. Không tự chuyển sang thẻ tiếp theo.')}
+    finally{pending.current=false;setBusy(false)}
+  }
+  function nextFree(){
+    try{if(session)setView(session.nextFree())}
+    catch{setError('Hãy xem đáp án trước khi tiếp tục.')}
+  }
+  return <section className="panel">
+    <h2>Smart Review · FSRS-6</h2>
+    <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch.</p>
+    <div className="study-actions"><button disabled={busy} onClick={()=>start('due')}>Ôn đến hạn</button><button disabled={busy} onClick={()=>start('free')}>Luyện tự do</button></div>
+    {view&&<section className="review-card" aria-label="Thẻ ôn">
+      {view.done?<p role="status">{view.total===0?'Không có thẻ phù hợp.':'Đã hoàn thành phiên ôn.'}</p>:<>
+        <p>Thẻ {view.index+1}/{view.total}</p>
+        <div className="hanzi" lang="zh-Hans">{view.word?.hanzi}</div>
+        {!view.revealed?<button disabled={busy||view.conflict} onClick={reveal}>Hiện đáp án</button>:<>
+          <p className="pinyin">{view.word?.pinyin}</p><p><strong>{view.word?.meaning}</strong></p><p>{view.word?.note}</p>
+          {view.mode==='free'?<button onClick={nextFree}>Thẻ tiếp theo</button>:<div className="study-actions">
+            {ratings.map(([rating,label])=><button key={rating} disabled={busy||view.conflict||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}
+          </div>}
+        </>}
+        {busy&&<p role="status">Đang ghi vào phiên...</p>}
+      </>}
+    </section>}
+    {error&&<p role="alert">{error}</p>}
+  </section>;
+}
+
+export function StudyHub({catalog,store,end}:{catalog:Catalog;store:StudyStore;end:()=>void}) {
+  const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
+  const [tab,setTab]=useState<'plan'|'learn'|'review'|'mistakes'|'settings'>('plan');
+  const [lessonId,setLessonId]=useState(catalog.lessons[0].id);
+  const state=base.state;
+  const progress=learningProjection(catalog,state);
+  const plan=planSession(catalog,progress,Date.now());
+  const stats=reviewStats(state,Date.now());
+  const lesson=catalog.lessons.find(l=>l.id===lessonId);
+  const mistakes=mistakeNotebook(catalog,progress);
+  const [error,setError]=useState('');
+  function settings(patch:Partial<Pick<StateV3,'minutes'|'pinyin'>>){
+    setError('');try{store.commit(base,s=>({...s,...patch}))}catch{setError('Không cập nhật được phiên.')}
+  }
+  return <>
+    <h1>Phiên học thử</h1>
+    <p className="notice">Chỉ lưu trong bộ nhớ. Hãy tải JSON trước khi kết thúc hoặc tải lại. Không thay đổi dữ liệu học thật hay bản sao gốc.</p>
+    <p data-testid="study-summary">Đã gặp {state.seen.length} mẫu từ · {state.completed.length} bài hoàn thành · {stats.reviews} lượt ôn FSRS</p>
+    <div className="study-actions" aria-label="Chức năng phiên học">
+      {([['plan','Kế hoạch'],['learn','Học bài'],['review','Ôn FSRS'],['mistakes','Lỗi sai'],['settings','Cài đặt']] as const).map(([key,label])=><button key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}
+    </div>
+    {tab==='plan'&&<section className="panel"><h2>Kế hoạch hôm nay</h2>
+      <p>{state.minutes} phút · {plan.reviewIds.length} thẻ ôn · {plan.newIds.length} từ mới</p>
+      <p>Còn {plan.remainingDue} thẻ đến hạn ngoài kế hoạch. Đây là ước tính theo Learning Planner, không phải điểm trình độ.</p>
+      {plan.reviewIds.length>0&&<button onClick={()=>setTab('review')}>Ôn trước</button>}
+      {plan.lessonId&&<button onClick={()=>{setLessonId(plan.lessonId!);setTab('learn')}}>Học bài được đề xuất</button>}
+      {!plan.lessonId&&!plan.reviewIds.length&&<button onClick={()=>setTab('learn')}>Xem bài học</button>}
+    </section>}
+    {tab==='learn'&&<>
+      <section className="panel"><h2>Lộ trình phiên học</h2>{catalog.lessons.map(l=><p key={l.id}><button disabled={!isUnlocked(catalog,progress,l.id)} onClick={()=>setLessonId(l.id)}>{l.title}{state.completed.includes(l.id)?' · Hoàn thành':!isUnlocked(catalog,progress,l.id)?' · Đang khóa':''}</button></p>)}</section>
+      {lesson&&<StudyLesson key={lesson.id} catalog={catalog} store={store} base={base} lesson={lesson}/>}
+    </>}
+    {tab==='review'&&<SmartReview catalog={catalog} store={store}/>}
+    {tab==='mistakes'&&<section className="panel"><h2>Sổ tay lỗi sai</h2><p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>{mistakes.map(({lessonId,lessonTitle,question})=><article className="study-word" key={question.id}><strong>{lessonTitle}</strong><p>{question.prompt}</p><p>Đáp án: {question.options[question.answer]}</p><p>{question.explanation}</p><button onClick={()=>{setLessonId(lessonId);setTab('learn')}}>Luyện lại bài</button></article>)}</section>}
+    {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
+    <section className="panel"><h2>Sao lưu phiên thử</h2><p>Revision {base.revision}. Tệp V3 có lịch sử ôn thật của phiên, có thể kiểm tra bằng trình xem bản sao.</p><div className="study-actions"><button onClick={()=>exportBackup(state)}>Tải JSON phiên học</button><button onClick={end}>Kết thúc phiên học</button></div><p><Link to="/">Về Hôm nay (giữ phiên trong bộ nhớ)</Link></p></section>
+  </>;
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-dev.17 (learning integration, chưa phát hành)
+- Dev.16.1 cả push/PR CI xanh; backup viewer, concurrent CAS, hai lockfile và build tái lập đạt.
+- React phiên học thử riêng trong bộ nhớ: planner, enrollment, unlock, assessment, mistakes, FSRS thật và V3 JSON export. Bản sao nguồn/DB thật không đổi.
+- Sinh runtime đã kiểm tra từ upstream pinned, thêm hai-engine learning QA. CI mới chưa nghiệm thu. Không merge/deploy.
+
 ## 0.2.0-dev.16.1 (data-layer hardening, chưa phát hành)
 - Xác nhận Dev.16 CI xanh, native/Dexie tương đương trên hai engine, audit 0 vulnerabilities tại lần chạy.
 - Commit lockfile QA chính xác; bỏ bootstrap, thêm build tái lập và kiểm thử hai kết nối CAS đồng thời.

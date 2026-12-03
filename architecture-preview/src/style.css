@@ -33,3 +33,11 @@ footer{padding:16px;font-size:.85rem}
 
 input[type=file]{display:block;width:100%;height:auto;min-height:44px;max-width:100%;padding:8px 0;font:inherit}
 [role=alert]{background:var(--blush);padding:10px;border-radius:8px}
+
+.study-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.study-actions button{flex:1 1 120px;overflow-wrap:anywhere}
+.study-actions button[aria-pressed=true]{outline:3px solid var(--palm);outline-offset:2px}
+.study-actions button small{display:block;font-size:.75rem;font-weight:400}
+.study-word{padding:12px 0;border-top:1px solid var(--blue-gray)}
+.review-card{background:var(--cream);padding:16px;border-radius:12px;margin-top:12px}
+select{font:inherit;min-height:44px;max-width:100%}
