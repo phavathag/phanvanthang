@@ -85,6 +85,7 @@ jobs:
       - run: node scripts/check-hsk1-listening-l2.mjs
       - run: node --test tests/hsk1-listening-l3-test.mjs
       - run: node scripts/check-hsk1-listening-l3.mjs
+      - run: node scripts/check-hsk1-l3-dialogue-revision.mjs
       - run: node --test tests/hsk1-listening-l4-test.mjs
       - run: node scripts/check-hsk1-listening-l4.mjs
       - run: node --test tests/hsk1-draft-review-test.mjs
