@@ -12,9 +12,14 @@ import unicodedata
 ROOT = Path(__file__).resolve().parents[1]
 DRAFT = ROOT / 'docs/HSK1_DRAFT_BATCH_01.md'
 LEDGER = ROOT / 'docs/HSK1_DRAFT_BATCH_01.review.json'
+DRAFT_02 = ROOT / 'docs/HSK1_DRAFT_BATCH_02.md'
+LEDGER_02 = ROOT / 'docs/HSK1_DRAFT_BATCH_02.review.json'
 CATALOG = ROOT / 'content/foundation.json'
 LIMIT = 1024 * 1024
 GATES = ('foundation-review', 'rights', 'audio', 'device-qa')
+GATES_02 = GATES + ('batch-01-review',)
+BATCH_SESSIONS = {'01': ('hsk1-draft-01', 'hsk1-draft-02'),
+                  '02': ('hsk1-draft-03', 'hsk1-draft-04')}
 STATES = ('pending', 'needs-fix', 'recorded')
 
 
@@ -58,12 +63,13 @@ def fields(value, keys, message):
     require(isinstance(value, dict) and set(value) == set(keys), message)
 
 
-def draft_items(raw):
-    """Deliberately limited to the checked-in batch-01 Markdown convention."""
+def draft_items(raw, batch='01'):
+    """Deliberately limited to the checked-in batch-01/02 Markdown convention."""
+    require(batch in ('01', '02'), 'Unsupported draft batch')
     body = decode(raw)
     require('DRAFT / NOT IMPORTED / NOT APPROVED' in body, 'Missing draft marker')
-    sections = list(re.finditer(r'^## [34]\. [^\n]+ — (hsk1-draft-0[12])$', body, re.M))
-    require([m[1] for m in sections] == ['hsk1-draft-01', 'hsk1-draft-02'],
+    sections = list(re.finditer(r'^## [34]\. [^\n]+ — (hsk1-draft-0[1-4])$', body, re.M))
+    require(tuple(m[1] for m in sections) == BATCH_SESSIONS[batch],
             'Invalid draft session headings')
     end = re.search(r'^## 5\. ', body, re.M)
     require(end is not None and end.start() > sections[1].start(), 'Missing draft evidence section')
@@ -79,7 +85,7 @@ def draft_items(raw):
         require(part.count('### Tự luyện nói — không có đáp án duy nhất') == 1,
                 'Missing or duplicate open speaking exercise')
         add(sid, 'session')
-        words = re.findall(r'^\| (hsk1-draft-0[12]-[a-z]+) \| ([^\s|]+) · ([^|\n]+) \|',
+        words = re.findall(r'^\| (hsk1-draft-0[1-4]-[a-z]+) \| ([^\s|]+) · ([^|\n]+) \|',
                            part, re.M)
         require(len(words) == 6, 'Expected six word rows per draft session')
         local = {}
@@ -90,7 +96,7 @@ def draft_items(raw):
             local[ident.removeprefix(sid + '-')] = nfc(word)
             add(ident, 'word')
         questions = re.findall(
-            r'^([0-9]+)\. ' + chr(96) + r'(hsk1-draft-0[12]-q-[a-z]+)' + chr(96) +
+            r'^([0-9]+)\. ' + chr(96) + r'(hsk1-draft-0[1-4]-q-[a-z]+)' + chr(96) +
             r' — ([^\n]+)\n   - A\. ([^\n]+?) · B\. ([^\n]+?) · C\. ([^\n]+?)'
             r'\n   - Đáp án dự kiến: ([ABC])\. ([^\n]+)$', part, re.M)
         require([q[0] for q in questions] == [str(n) for n in range(1, 7)],
@@ -154,30 +160,47 @@ def records(rows, expected, with_kind, revision):
     return pending, dict(sorted(Counter(row['status'] for row in rows).items()))
 
 
-def audit(draft_raw, catalog_raw, ledger_raw):
+def audit(draft_raw, catalog_raw, ledger_raw, *, batch='01', prerequisite_raw=None):
+    require(batch in ('01', '02'), 'Unsupported draft batch')
+    second = batch == '02'
+    require((prerequisite_raw is not None) == second, 'Missing or unexpected prerequisite draft')
+    expected_gates = GATES_02 if second else GATES
+    version = 'v2' if second else 'v1'
+    batch_id = 'hsk1-draft-batch-' + batch
     ledger = parse(ledger_raw)
-    fields(ledger, ('format', 'batch', 'draft_sha256', 'catalog_sha256',
-                    'release_state', 'items', 'gates'), 'Invalid review ledger envelope')
-    require(ledger['format'] == 'pvt-hsk1-draft-review-v1'
-            and ledger['batch'] == 'hsk1-draft-batch-01'
+    keys = ('format', 'batch', 'draft_sha256', 'catalog_sha256',
+            'release_state', 'items', 'gates')
+    if second:
+        keys += ('prerequisite_draft_sha256',)
+    fields(ledger, keys, 'Invalid review ledger envelope')
+    require(ledger['format'] == 'pvt-hsk1-draft-review-' + version
+            and ledger['batch'] == batch_id
             and ledger['release_state'] == 'draft-not-approved', 'Unsupported review ledger or approval')
     draft_digest, catalog_digest = sha(draft_raw), sha(catalog_raw)
     require(ledger['draft_sha256'] == draft_digest, 'Stale draft review digest')
     require(ledger['catalog_sha256'] == catalog_digest, 'Stale catalog review digest')
-    items, hanzi = draft_items(draft_raw)
-    assert_isolated(parse(catalog_raw), set(items), hanzi)
+    items, hanzi = draft_items(draft_raw, batch)
+    catalog = parse(catalog_raw)
+    assert_isolated(catalog, set(items), hanzi)
     revision = {'draft_sha256': draft_digest, 'catalog_sha256': catalog_digest}
+    if second:
+        prerequisite_digest = sha(prerequisite_raw)
+        require(ledger['prerequisite_draft_sha256'] == prerequisite_digest,
+                'Stale prerequisite draft digest')
+        prior_items, prior_hanzi = draft_items(prerequisite_raw, '01')
+        require(not set(items) & set(prior_items), 'Draft ID collision across batches')
+        require(not hanzi & prior_hanzi, 'Draft Hanzi collision across batches')
+        assert_isolated(catalog, set(prior_items), prior_hanzi)
+        revision['prerequisite_draft_sha256'] = prerequisite_digest
     pending, counts = records(ledger['items'], items, True, revision)
-    gates, gate_counts = records(ledger['gates'], dict.fromkeys(GATES), False, revision)
-    return {'format': 'pvt-hsk1-draft-review-report-v1',
-            'batch': 'hsk1-draft-batch-01', 'draft_sha256': draft_digest,
-            'catalog_sha256': catalog_digest,
-            'catalog_isolation': 'PASS', 'item_count': len(items), 'gate_count': len(GATES),
+    gates, gate_counts = records(ledger['gates'], dict.fromkeys(expected_gates), False, revision)
+    return {'format': 'pvt-hsk1-draft-review-report-' + version,
+            'batch': batch_id, **revision,
+            'catalog_isolation': 'PASS', 'item_count': len(items), 'gate_count': len(expected_gates),
             'item_status_counts': counts, 'gate_status_counts': gate_counts,
             'pending_items': pending, 'pending_gates': gates,
             'review_status': 'BLOCKED' if pending or gates else 'RECORDS COMPLETE / NOT APPROVAL',
             'import_status': 'NOT IMPORTED / NOT APPROVED'}
-
 
 def read(path):
     with path.open('rb') as stream:
@@ -186,14 +209,23 @@ def read(path):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--draft', type=Path, default=DRAFT)
+    parser.add_argument('--batch', choices=('01', '02'), default='01')
+    parser.add_argument('--draft', type=Path)
     parser.add_argument('--catalog', type=Path, default=CATALOG)
-    parser.add_argument('--ledger', type=Path, default=LEDGER)
+    parser.add_argument('--ledger', type=Path)
+    parser.add_argument('--prerequisite-draft', type=Path,
+                        help='batch 02 only; defaults to checked-in batch 01 draft')
     parser.add_argument('--check-isolation', action='store_true',
                         help='CI integrity/isolation only; success does not mean approved')
     args = parser.parse_args(argv)
     try:
-        report = audit(read(args.draft), read(args.catalog), read(args.ledger))
+        second = args.batch == '02'
+        require(second or args.prerequisite_draft is None, 'Unexpected prerequisite draft')
+        draft = args.draft or (DRAFT_02 if second else DRAFT)
+        ledger = args.ledger or (LEDGER_02 if second else LEDGER)
+        prior = read(args.prerequisite_draft or DRAFT) if second else None
+        report = audit(read(draft), read(args.catalog), read(ledger),
+                       batch=args.batch, prerequisite_raw=prior)
     except (OSError, ValueError, TypeError, RecursionError, OverflowError):
         # Do not echo paths, arbitrary review references, or source content.
         print('FAIL: invalid or stale draft review ledger, or catalog isolation failure', file=sys.stderr)

@@ -177,5 +177,108 @@ class TestDraftReview(unittest.TestCase):
             self.assertEqual(set(root.iterdir()), set(files))
 
 
+class TestDraftReviewBatch02(unittest.TestCase):
+    def setUp(self):
+        self.draft = module.DRAFT_02.read_bytes()
+        self.prior = module.DRAFT.read_bytes()
+        self.catalog = module.CATALOG.read_bytes()
+        self.checked_in = json.loads(module.LEDGER_02.read_bytes())
+        self.ledger = copy.deepcopy(self.checked_in)
+        for row in self.ledger['items'] + self.ledger['gates']:
+            row.update(status='pending', evidence=[], revision=None)
+
+    def audit(self, ledger=None, draft=None, prior=None, catalog=None, repin=False):
+        ledger = copy.deepcopy(self.ledger if ledger is None else ledger)
+        draft = self.draft if draft is None else draft
+        prior = self.prior if prior is None else prior
+        catalog = self.catalog if catalog is None else catalog
+        if repin:
+            ledger.update(draft_sha256=module.sha(draft), catalog_sha256=module.sha(catalog),
+                          prerequisite_draft_sha256=module.sha(prior))
+        return module.audit(draft, catalog, encode(ledger), batch='02', prerequisite_raw=prior)
+
+    def test_checked_in_and_pending_batch02(self):
+        report = self.audit(self.checked_in)
+        self.assertEqual(report['batch'], 'hsk1-draft-batch-02')
+        self.assertEqual(report['format'], 'pvt-hsk1-draft-review-report-v2')
+        self.assertEqual(report['catalog_isolation'], 'PASS')
+        self.assertEqual(report['item_count'], 26)
+        self.assertEqual(report['gate_count'], 5)
+        self.assertEqual(report['prerequisite_draft_sha256'], module.sha(self.prior))
+        self.assertEqual(report['import_status'], 'NOT IMPORTED / NOT APPROVED')
+        self.assertEqual(self.audit()['review_status'], 'BLOCKED')
+        self.assertEqual(self.audit()['item_status_counts'], {'pending': 26})
+        self.assertEqual(self.audit()['gate_status_counts'], {'pending': 5})
+        self.assertIn({'id': 'batch-01-review', 'status': 'pending'}, self.audit()['pending_gates'])
+
+    def test_explicit_batch_and_prerequisite_required(self):
+        with self.assertRaisesRegex(ValueError, 'Missing or unexpected prerequisite'):
+            module.audit(self.draft, self.catalog, encode(self.ledger), batch='02')
+        with self.assertRaisesRegex(ValueError, 'Missing or unexpected prerequisite'):
+            module.audit(self.draft, self.catalog, encode(self.ledger), prerequisite_raw=self.prior)
+        with self.assertRaises(ValueError):
+            module.audit(self.draft, self.catalog, encode(self.ledger))
+        with self.assertRaisesRegex(ValueError, 'Stale prerequisite'):
+            self.audit(prior=self.prior + b'\n')
+        with self.assertRaises(ValueError):
+            self.audit(prior=self.draft, repin=True)
+        with self.assertRaises(ValueError):
+            self.audit(draft=self.prior, repin=True)
+        v1 = json.loads(module.LEDGER.read_bytes())
+        with self.assertRaises(ValueError):
+            self.audit(ledger=v1)
+
+    def test_repin_does_not_hide_cross_batch_hanzi_or_prior_catalog_collision(self):
+        draft = self.draft.decode('utf-8').replace(' | 有 · ', ' | 老师 · ', 1)
+        draft = draft.replace('A. 是 · B. 有 · C. 没有', 'A. 是 · B. 老师 · C. 没有', 1)
+        with self.assertRaisesRegex(ValueError, 'Hanzi collision across batches'):
+            self.audit(draft=draft.encode('utf-8'), repin=True)
+        catalog = json.loads(self.catalog)
+        catalog['lessons'][0]['words'][0]['hanzi'] = '老师'
+        with self.assertRaisesRegex(ValueError, 'Draft Hanzi in current catalog'):
+            self.audit(catalog=encode(catalog), repin=True)
+
+    def test_per_record_revision_and_dependency_gate(self):
+        ledger = copy.deepcopy(self.ledger)
+        revision = {k: ledger[k] for k in ('draft_sha256', 'catalog_sha256',
+                                          'prerequisite_draft_sha256')}
+        for row in ledger['items'] + ledger['gates']:
+            row.update(status='recorded', evidence=['synthetic-test-only'], revision=revision)
+        report = self.audit(ledger)
+        self.assertEqual(report['review_status'], 'RECORDS COMPLETE / NOT APPROVAL')
+        self.assertEqual(report['import_status'], 'NOT IMPORTED / NOT APPROVED')
+        self.assertNotIn('synthetic-test-only', json.dumps(report))
+        with self.assertRaisesRegex(ValueError, 'per-record review revision'):
+            self.audit(ledger, prior=self.prior + b'\n', repin=True)
+        ledger['gates'][-1].update(status='pending', evidence=[], revision=None)
+        self.assertEqual(self.audit(ledger)['review_status'], 'BLOCKED')
+        ledger['gates'].pop()
+        with self.assertRaises(ValueError):
+            self.audit(ledger)
+
+    def test_cli_batch02_paths_exit_codes_and_no_writes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            files = [root / n for n in ('draft.md', 'prior.md', 'catalog.json', 'review.json')]
+            data = (self.draft, self.prior, self.catalog, encode(self.ledger))
+            for path, raw in zip(files, data):
+                path.write_bytes(raw)
+            args = [sys.executable, str(SCRIPT), '--batch', '02', '--draft', str(files[0]),
+                    '--prerequisite-draft', str(files[1]), '--catalog', str(files[2]),
+                    '--ledger', str(files[3])]
+            result = subprocess.run(args, capture_output=True, check=False)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(json.loads(result.stdout)['review_status'], 'BLOCKED')
+            result = subprocess.run(args + ['--check-isolation'], capture_output=True, check=False)
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(json.loads(result.stdout)['import_status'], 'NOT IMPORTED / NOT APPROVED')
+            self.assertEqual([p.read_bytes() for p in files], list(data))
+            files[1].write_bytes(self.prior + b'\n')
+            result = subprocess.run(args + ['--check-isolation'], capture_output=True, check=False)
+            self.assertEqual(result.returncode, 2)
+            self.assertNotIn(str(root).encode(), result.stdout + result.stderr)
+            self.assertEqual(set(root.iterdir()), set(files))
+
+
 if __name__ == '__main__':
     unittest.main()

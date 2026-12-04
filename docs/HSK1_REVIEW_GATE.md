@@ -67,3 +67,22 @@ Status: Append rehearsal source `b7132b33123ee7396340b0de4f547a3dbe52b80c55bd1ce
 
 ### Hồ sơ device-qa
 [DEVICE_QA](DEVICE_QA.md) §4a có checker manual desktop report và verify_ci_pair với exact candidate Dev.20.19. 8 tests mới chờ CI. Device gate trong ledger vẫn pending; không tự đánh dấu recorded dựa vào tool/CI. Cần evidence physical thật và owner approval riêng.
+
+## 6. Gate độc lập batch 02 (2026-12-04; NOT IMPORTED / NOT APPROVED)
+
+Bổ sung [ledger batch02](HSK1_DRAFT_BATCH_02.review.json) cho [draft02](HSK1_DRAFT_BATCH_02.md), không sửa draft hoặc ledger01. Phiên 03/04 phụ thuộc draft01; checker chỉ giữ cách ly hai draft khỏi catalog hiện tại và kiểm giao nhau, không cấp phép import hay đọc dữ liệu người học. Ledger02 dùng format v2 riêng; mặc định checker vẫn kiểm v1 lô01.
+
+- Exact draft02 Git blob `2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd`, SHA-256 bytes `f3f01fb77f3081359295ef944609d90aa263422a15f1d0fa1f89093e96999725`.
+- Exact draft01 và catalog: digest như §1. Ledger02 ghim thêm prerequisite_draft_sha256 của draft01. Mỗi record needs-fix/recorded phải có đủ cả ba digest đúng phiên bản đang review; pending không evidence/revision. Nếu một trong ba bytes đổi, không repin để tái dùng review cũ.
+- 26 item (2 session, 12 word, 12 MCQ) và 5 gate (foundation-review, rights, audio, device-qa, batch-01-review), đều pending. Gate batch-01-review cần bằng chứng review lô01 và điều kiện tiền đề thực tế, không lấy PASS isolation hay recorded làm phê duyệt. Không tự đọc ledger01 để nâng status; owner approval và append candidate riêng vẫn bắt buộc.
+- Lệnh kiểm (Windows, từ exact tooling checkout sau khi CI PASS; macOS/Linux dùng python3):
+
+```powershell
+py -3 scripts/check-hsk-draft-review.py --batch 02
+py -3 scripts/check-hsk-draft-review.py --batch 02 --check-isolation
+py -3 tests/hsk-draft-review-test.py
+```
+
+Kỳ vọng exit 1 BLOCKED khi pending; isolation exit 0 nếu shape/hash/collision hợp lệ, exit 2 nếu stale/malformed/collision. `--prerequisite-draft` chỉ dành cho batch02 (default draft01); workspace review riêng có thể truyền --draft/--catalog/--ledger cùng đường dẫn tiền đề chính xác. Không sử dụng với batch01. Không xuất evidence, không ghi file, không chấm ngữ nghĩa. CI chạy cả hai isolation, không phải approval.
+
+Thêm ledger lô02 riêng (26 item + 5 gate, tất cả pending), ghim exact SHA-256 của draft02, draft01 tiền đề và Foundation. Checker mở rộng bằng `--batch 02`, v2 envelope/revision gồm digest tiền đề; giữ mặc định v1 của lô01, reject sai batch, stale digest, collision Hanzi/ID giữa hai lô hoặc catalog, thiếu gate tiền đề và revision cũ sau repin. `batch-01-review` là gate hồ sơ thủ công, không suy diễn quyền nhập từ checker hoặc ledger01. CI chạy isolation hai lô; thêm 5 regression (tổng 15 Python methods), chưa chạy runner trên commit mới. JS đọc exact GitHub text, xác minh SHA-256 abc/empty, Git blob và digest lô01/catalog đã ghim; 26 item lô02, 130/130 ID và 60/60 Hanzi unique tính cả Foundation và hai draft, khóa MCQ trỏ đúng target; đây là kiểm cấu trúc, không phải chạy Python hay phản biện ngữ nghĩa. Baseline f524b0e1c2916425f96e518fe6e243a63d5b13b8d59a7336bcf423072d33c737 [push #172](https://github.com/phavathag/phanvanthang/actions/runs/47246008788)/[PR #173](https://github.com/phavathag/phanvanthang/actions/runs/47246018858) completed/success, 4/4 jobs; log test #172 (144749353889) xác nhận grammar synthetic wrapper PASS và 10/10 review tests cũ. #168/#169 completed/success đúng source b0709b86e5141cd08582488e5dd9e46bc6bca2a5dd235e1bdaabc47d37ec6c01. Không gán PASS cho checker mới; local shell ClientError. Không thay draft01/02/ledger01/catalog/runtime/Blueprint/schema/FSRS/deps/main/production/candidate, không merge/deploy/migrate, 0đ. HSK1 NOT IMPORTED / NOT APPROVED. Tiếp theo kiểm CI mới exact SHA, hoàn thiện 94 hàng crosswalk, đối chiếu grammar và phản biện độc lập hai lô, rights/audio/physical/owner vẫn pending.
