@@ -266,7 +266,7 @@ def module_partition(meta, expected_lessons):
 
 
 def check_beginner_exercise(item, skill, kind, loc, flag, offered, used):
-    """Check the HSK1 reference shape, not linguistic validity or a grading key."""
+    """Check observed HSK1 shapes and HSK2 MCQ, not linguistic validity or grading."""
     if skill not in EXERCISE_SKILLS:
         flag('unsupported-exercise-skill', **loc)
         return
@@ -496,7 +496,7 @@ def audit(lesson_bytes, reference_bytes):
                         check_reading_pair(item, 'audio_script_zh', 'audio_script_pinyin',
                                            {**iloc, 'field': 'audio_script'}, flag, pinyin_coverage)
                     exercise_type = word(item.get('type'))
-                    if level == '1':
+                    if level == '1' or (level == '2' and exercise_type == 'mcq'):
                         check_beginner_exercise(item, skill, exercise_type, iloc, flag,
                                                 offered_options, used_options)
                     if ((level == '6' and exercise_type == 'summary_or_essay')
@@ -531,7 +531,7 @@ def audit(lesson_bytes, reference_bytes):
             flag('content-count-mismatch', group=kind)
     if len(listening_keys) >= 5 and len(set(listening_keys)) == 1:
         flag('uniform-listening-boolean-keys', 'review', count=len(listening_keys))
-    if level == '1':
+    if level in ('1', '2'):
         for skill in EXERCISE_SKILLS:
             used, offered = used_options[skill], offered_options[skill]
             count = sum(used.values())
@@ -560,6 +560,8 @@ def audit(lesson_bytes, reference_bytes):
             'summary': dict(sorted(Counter(f['severity'] for f in findings).items()))}
     if level == '1':
         report['exercise_check_scope'] = 'observed-hsk1-reference-shapes-not-grading'
+    elif level == '2':
+        report['exercise_check_scope'] = 'observed-hsk2-mcq-shape-only-not-grading'
     if level in ('6', '7-9'):
         report['writing_check_scope'] = 'observed-bank-contiguous-strings-not-grading'
     if grouped:
