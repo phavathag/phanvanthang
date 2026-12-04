@@ -1,0 +1,9 @@
+import test from 'node:test';
+import {loadGlossOverlay,validateGlossOverlay} from '../scripts/check-hsk1-gloss-editorial-overlay.mjs';
+function overlayCases(data,pilot,revision){
+ const clone=x=>JSON.parse(JSON.stringify(x)),req=(b)=>{if(!b)throw Error("assertion failed")},reject=fn=>{const x=clone(data);fn(x);let rejected=false;try{validateGlossOverlay(x,pilot,revision)}catch{rejected=true}req(rejected)};
+ return [["positive and immutable",()=>{const b=JSON.stringify([data,pilot]);const r=validateGlossOverlay(data,pilot,revision);req(r.proposedSenseRevisions===6&&r.proposedFieldRevisions===10&&r.retainedDrafts===10&&!r.independenceVerified&&r.integration==="BLOCKED"&&JSON.stringify([data,pilot])===b)}],
+ ["approval rejected",()=>reject(x=>x.approval="APPROVED")],["independent claim rejected",()=>reject(x=>x.reviewType="independent")],["rights rejected",()=>reject(x=>x.rights="approved")],["stale revision rejected",()=>reject(x=>x.pilotRevision="0".repeat(64))],["missing sense rejected",()=>reject(x=>x.rows.pop())],["reorder rejected",()=>reject(x=>x.rows.reverse())],["Pinyin change rejected",()=>reject(x=>x.rows[0].pinyin="duó")],["link change rejected",()=>reject(x=>x.rows[0].exampleIds=[] )],["locator change rejected",()=>reject(x=>x.rows[0].cedictLines=[1])],["stale before rejected",()=>reject(x=>x.rows[0].patches[0].before="stale")],["unrelated field rejected",()=>reject(x=>x.rows[0].patches[0].field="hanzi")],["duplicate patch rejected",()=>reject(x=>x.rows[0].patches[1]=x.rows[0].patches[0])],["blank after rejected",()=>reject(x=>x.rows[0].patches[0].after=" ")],["missing revision rejected",()=>reject(x=>{x.rows[0].patches=[];x.rows[0].verdict="retain-draft"})]]
+}
+const {data,pilot,revision}=loadGlossOverlay();
+for(const [name,run] of overlayCases(data,pilot,revision))test(name,run);
