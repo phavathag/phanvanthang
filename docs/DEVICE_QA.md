@@ -2,6 +2,8 @@
 
 **Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.19 #118/#119 completed/success. Ghim candidate chính đúng source, revision và digest ở mục 1; Dev.20.18 trở về trước là baseline. External verify-pair PASS trong Python kernel ngày 2026-12-04; phải xác minh lại trên máy nghiệm thu. Physical/audio/timing NOT RUN.
 
+**Cập nhật kit 2026-12-04:** [Bộ nghiệm thu desktop đầy đủ](DEV2019_DESKTOP_QA_KIT.md) gồm 2 ZIP nguyên bản, 3 exact scripts, 6 synthetic fixtures, mẫu report trống, checklist tiếng Việt và checksums. Đã chạy blank+pair thực tế: exit1, pair verified, 16 blockers; không phải physical PASS. Giữ ZIP inner nguyên byte, verify lại tại máy nghiệm thu; không commit kit hoặc report local. Hướng dẫn dưới đây vẫn là chuẩn.
+
 ## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair PASS (môi trường ChatGPT)
 
 | Thuộc tính | Giá trị |
