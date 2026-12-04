@@ -16,7 +16,7 @@ Python đọc 300 mục HSK1 trong `hsk3_all.json`: projection SHA-256 `7a12a734
 
 **Mẫu:** Danh từ / đại từ / cụm danh từ + vị ngữ.
 
-Chủ ngữ là thành phần được vị ngữ nói đến. Trong các mẫu, 医生 là danh từ, 你们 là đại từ, 两只狗 là cụm danh từ; chúng lần lượt được miêu tả hoặc được nêu hoạt động. Phân biệt cả chủ ngữ với từ trung tâm bên trong chủ ngữ.
+Chủ ngữ là thành phần được vị ngữ nói đến trong câu chủ–vị. Trong các mẫu, 医生 là danh từ, 你们 là đại từ, 两只狗 là cụm danh từ; vị ngữ nêu trạng thái hoặc hoạt động của chúng. Phân biệt toàn bộ chủ ngữ với từ trung tâm bên trong chủ ngữ; không đồng nhất chủ ngữ ngữ pháp với mọi chủ đề giao tiếp.
 
 **Lưu ý:** Không đồng nhất chủ ngữ với người chủ động thực hiện hành động: 两只狗 được miêu tả về kích thước. Không suy mọi câu bắt buộc có chủ ngữ hiển ngôn hoặc mọi từ đứng đầu câu đều là chủ ngữ.
 
@@ -42,13 +42,13 @@ Chủ ngữ của 医生很忙 là gì?
 
 你们 làm chủ ngữ; 学习汉语 là vị ngữ.
 
-Đại từ nào làm chủ ngữ?
+Trong 你们学习汉语, thành phần nào làm chủ ngữ?
 
 - A. 汉语
 - B. 学习
 - C. 你们
 
-Đáp án dự kiến: C. 你们 chỉ người được nói đến, là chủ ngữ.
+Đáp án dự kiến: C. 你们 là đại từ làm chủ ngữ; 学习汉语 là vị ngữ, trong đó 汉语 là tân ngữ.
 
 **Ví dụ 3:** 两只狗很小。 — Liǎng zhī gǒu hěn xiǎo. — Hai con chó rất nhỏ.
 
@@ -70,7 +70,7 @@ Toàn bộ chủ ngữ của câu là phần nào?
 
 **Mẫu:** Chủ ngữ + vị ngữ (danh từ/cụm số lượng trong ngữ cảnh phù hợp; hoặc động từ/cụm động từ, tính từ/cụm tính từ).
 
-Vị ngữ nêu hoạt động, trạng thái hoặc thông tin về chủ ngữ. Trong các mẫu ngày thứ và tuổi, tiếng Trung có thể dùng danh từ chỉ ngày thứ hoặc cụm số lượng trực tiếp làm vị ngữ. 买水果 và 很大 lần lượt là cụm động từ và cụm tính từ làm vị ngữ.
+Vị ngữ nêu hoạt động, trạng thái hoặc thông tin về chủ ngữ. Trong ngữ cảnh hỏi về ngày thứ hoặc tuổi, tiếng Trung có thể dùng danh từ chỉ ngày thứ hoặc cụm số lượng trực tiếp làm vị ngữ. 买水果 và 很大 lần lượt là cụm động từ và cụm tính từ làm vị ngữ. Ở mức phân tích này, xét cả cụm vị ngữ, không chỉ từ trung tâm.
 
 **Lưu ý:** Không tự thêm 是 vào mọi câu miêu tả tính từ; không suy mọi danh từ có thể trực tiếp làm vị ngữ trong mọi ngữ cảnh. 很 có thể ít nhấn mạnh mức độ trong nhận xét thông thường. Không biến mẫu khẳng định thành quy tắc phủ định tuyệt đối.
 
@@ -82,13 +82,13 @@ Vị ngữ nêu hoạt động, trạng thái hoặc thông tin về chủ ngữ
 
 Trong tình huống giả định hỏi ngày thứ, 星期天 là danh từ làm vị ngữ, không có 是.
 
-Trong câu, thành phần nào nêu thông tin về 明天?
+Trong ngữ cảnh hỏi ngày mai là thứ mấy, vị ngữ của 明天星期天 là phần nào?
 
 - A. 明天
 - B. 星期天
 - C. 明天星期天
 
-Đáp án dự kiến: B. 星期天 là vị ngữ danh từ trong mẫu nói về lịch; đây không phải thông báo ngày hiện tại.
+Đáp án dự kiến: B. 星期天 là vị ngữ danh từ trong ngữ cảnh lịch giả định; 明天 là đối tượng được nói đến. Không phải thông báo lịch thực tế.
 
 **Ví dụ 2:** 妹妹八岁。 — Mèimei bā suì. — Em gái tám tuổi.
 
@@ -122,15 +122,15 @@ Toàn bộ vị ngữ (gồm động từ và tân ngữ) là gì?
 
 **Thành phần phân tích:** 很大 (token [1, 3); adjective-phrase-predicate).
 
-很大 là cụm tính từ làm vị ngữ; 大 là trung tâm, 很 bổ nghĩa mức độ.
+很大 là cả cụm tính từ làm vị ngữ; 大 là trung tâm, 很 là trạng ngữ chỉ mức độ. Trong nhận xét trung tính, 很 không nhất thiết phải dịch là rất.
 
-Cụm nào làm vị ngữ tính từ?
+Trong 房间很大, toàn bộ vị ngữ là phần nào?
 
 - A. 房间
 - B. 很大
 - C. 房间很
 
-Đáp án dự kiến: B. 很大 miêu tả kích thước của 房间; không cần 是 trong mẫu này.
+Đáp án dự kiến: B. 很大 là cả vị ngữ miêu tả 房间, không chỉ riêng 大; 很 có thể nhấn mức độ hoặc ít nhấn mạnh trong nhận xét thông thường.
 
 ### hsk1-grammar-partial-23 — Tân ngữ (R1-387-10)
 
@@ -150,13 +150,13 @@ Tân ngữ có quan hệ với động từ chi phối. Trong các mẫu, 饺子
 
 饺子 là danh từ làm tân ngữ của 吃.
 
-Danh từ nào làm tân ngữ?
+Trong 我吃饺子, thành phần nào làm tân ngữ của 吃?
 
 - A. 我
 - B. 吃
 - C. 饺子
 
-Đáp án dự kiến: C. 饺子 chỉ món ăn, là đối tượng của 吃.
+Đáp án dự kiến: C. 饺子 là danh từ chỉ món ăn, làm tân ngữ của 吃.
 
 **Ví dụ 2:** 老师认识他。 — Lǎoshī rènshi tā. — Giáo viên quen biết anh ấy.
 
@@ -178,13 +178,13 @@ Trong câu, 认识 chi phối tân ngữ nào?
 
 三个苹果 là cả cụm danh từ làm tân ngữ; 了 là trợ từ thể gắn với 买 trong câu.
 
-Toàn bộ tân ngữ của 买 là gì?
+Trong 她买了三个苹果, toàn bộ tân ngữ của 买 là gì?
 
-- A. 苹果了
+- A. 苹果
 - B. 三个苹果
 - C. 三个
 
-Đáp án dự kiến: B. 三个 nêu số lượng bên trong cụm; 苹果 là trung tâm; 了 không phải tân ngữ.
+Đáp án dự kiến: B. 三个苹果 là cả cụm danh từ làm tân ngữ; 苹果 chỉ là từ trung tâm, 三个 nêu số lượng; 了 là trợ từ thể.
 
 **Ví dụ 4:** 我喜欢这本书。 — Wǒ xǐhuan zhè běn shū. — Tôi thích quyển sách này.
 
@@ -208,7 +208,7 @@ Phần nào là toàn bộ tân ngữ của 喜欢?
 
 Định ngữ làm rõ quan hệ, đặc điểm hoặc số lượng của danh từ. 爸爸 là thành phần danh từ, 很漂亮 là cụm tính từ, 两只 là cụm số lượng. 的 nối hai thành phần trong hai mẫu đầu; mẫu số lượng không có 的.
 
-**Lưu ý:** Không coi 的 là phần từ vựng của danh từ trung tâm, không thêm 的 máy móc sau lượng từ. Trong hai mẫu có 的, vùng được đánh dấu chỉ thành phần bổ nghĩa trước 的; toàn cụm định ngữ có thể được biểu diễn kèm dấu hiệu 的 theo cách phân tích khác.
+**Lưu ý:** Không coi 的 là phần từ vựng của danh từ trung tâm hoặc thêm 的 máy móc sau lượng từ. Để thống nhất quy ước đánh dấu trong lô, span chỉ phần từ/cụm từ bổ nghĩa trước 的; khi phân tích cả định ngữ có thể biểu diễn kèm dấu hiệu 的. Không đánh đồng hai quy ước.
 
 **Phần còn thiếu:** Cần luyện đại từ/chỉ thị, nhiều định ngữ, điều kiện có hoặc không 的; không mở rộng sang mệnh đề định ngữ trong lô này.
 
@@ -218,13 +218,13 @@ Phần nào là toàn bộ tân ngữ của 喜欢?
 
 爸爸 là danh từ chỉ người sở hữu; 爸爸的 bổ nghĩa cho 手机. Span chọn thành phần 爸爸 trước 的.
 
-Trong 爸爸的手机, từ nào nêu người sở hữu?
+Trong 爸爸的手机, danh từ nào đứng trước 的 và bổ nghĩa cho 手机?
 
 - A. 爸爸
 - B. 手机
 - C. 好看
 
-Đáp án dự kiến: A. 爸爸 là thành phần danh từ bổ nghĩa cho 手机 qua 的.
+Đáp án dự kiến: A. 爸爸 là thành phần danh từ bổ nghĩa cho 手机 qua 的; theo quy ước của bài, span chỉ 爸爸, không gồm dấu hiệu 的.
 
 **Ví dụ 2:** 我喜欢很漂亮的衣服。 — Wǒ xǐhuan hěn piàoliang de yīfu. — Tôi thích quần áo rất đẹp.
 
@@ -260,7 +260,7 @@ Cụm số lượng làm định ngữ là gì?
 
 **Mẫu:** Chủ ngữ + trạng ngữ + động từ/cụm động từ (cũng có mẫu trạng ngữ bổ nghĩa tính từ).
 
-Trạng ngữ bổ nghĩa cho thành phần vị ngữ. Trong các câu mẫu, 不 biểu thị phủ định, 早 nêu việc đến sớm, 晚上 chỉ thời gian và 在饭店 chỉ nơi làm việc. Trạng ngữ có thể là từ đơn hoặc cụm từ; loại từ và chức năng cú pháp là hai khái niệm khác nhau.
+Trạng ngữ bổ nghĩa cho động từ, tính từ hoặc cụm trung tâm trong các mẫu này. 不 biểu thị phủ định, 早 nêu việc đến sớm, 晚上 chỉ thời gian và 在饭店 chỉ nơi làm việc. Một câu có thể có nhiều trạng ngữ, như 明天 và 早. Từ loại và chức năng cú pháp là hai khái niệm khác nhau; ở đây 早 được xếp vào tính từ theo từ vựng nguồn và dùng làm trạng ngữ.
 
 **Lưu ý:** Không đồng nhất 早 trong 早来 với danh từ chỉ buổi sáng; không chuyển 不 ra sau 喝 trong mẫu này. Không coi thời gian/nơi chốn luôn phải đứng ở một vị trí cố định hoặc mọi tính từ đều có thể làm trạng ngữ không cần 地.
 
@@ -284,15 +284,15 @@ Từ nào làm trạng ngữ phủ định?
 
 **Thành phần phân tích:** 早 (token [2, 3); adjective-adverbial).
 
-Trong lời dặn giả định, 早 bổ nghĩa cho 来, chỉ việc đến sớm; 明天 cũng là trạng ngữ thời gian nhưng không phải span được hỏi.
+Trong lời dặn giả định, 明天 chỉ ngày và 早 bổ nghĩa cho 来, nêu việc đến sớm. Cả hai là trạng ngữ theo phân tích đang dùng; span chỉ 早 vì câu hỏi nhắm vào thành phần này.
 
-Từ nào nêu việc đến sớm trong lời dặn?
+Trong 你明天早来, thành phần nào làm trạng ngữ chỉ việc đến sớm, không phải ngày đến?
 
 - A. 明天
 - B. 早
 - C. 来
 
-Đáp án dự kiến: B. 早 đứng trước 来 và bổ nghĩa thời điểm đến; 明天 chỉ ngày.
+Đáp án dự kiến: B. 早 bổ nghĩa cho 来 và nêu việc đến sớm; 明天 cũng là trạng ngữ nhưng chỉ ngày. 来 là động từ trung tâm.
 
 **Ví dụ 3:** 我晚上看电视。 — Wǒ wǎnshang kàn diànshì. — Tôi xem tivi vào buổi tối.
 
@@ -312,7 +312,7 @@ Trạng ngữ nêu thời gian xem tivi là gì?
 
 **Thành phần phân tích:** 在饭店 (token [1, 3); place-adverbial).
 
-在饭店 là cụm giới–tân làm trạng ngữ nơi chốn; 工作 là động từ trung tâm.
+在饭店 là cụm giới–tân làm trạng ngữ nơi chốn; 工作 là động từ trung tâm. Cả 在饭店工作 là vị ngữ của 妈妈 trong cách phân tích đang dùng.
 
 Cụm nào làm trạng ngữ chỉ nơi chốn?
 
@@ -320,9 +320,11 @@ Cụm nào làm trạng ngữ chỉ nơi chốn?
 - B. 饭店工作
 - C. 妈妈
 
-Đáp án dự kiến: A. 在 dẫn địa điểm 饭店; cả cụm đứng trước 工作.
+Đáp án dự kiến: A. 在 dẫn địa điểm 饭店; cả 在饭店 bổ nghĩa cho 工作. Phân biệt cụm trạng ngữ với cả vị ngữ 在饭店工作.
 
 ## Kiểm định và giới hạn
+Xem [hồ sơ rà soát partial05](HSK1_GRAMMAR_PARTIAL_BATCH_05_REVIEW.md): cải tiến 7 câu hỏi, diễn giải và quy ước span; giữ Hanzi/Pinyin/token/role/span/ID/khóa. Checker buộc đáp án khớp span và các lựa chọn thuộc đoạn token liên tiếp; không khái quát quy tắc sang bài dịch nghĩa. Ledger chưa nghiệm thu.
+
 5 nhóm/18 ví dụ/18 MCQ, 18 span, khóa A/B/C 6/6/6, không trùng 94 mẫu cũ trong các draft đã kiểm theo Hanzi bỏ dấu câu và khoảng trắng. Tổng 25/35 partial có draft bổ sung, 10 chưa có; reverse 30/35/9 giữ nguyên. Checker kiểm cấu trúc, token, ID, role/span cố định theo lô, mirror JSON/Markdown và Pinyin; quy tắc Hanzi nối token + 。 chỉ áp dụng 18 câu đơn giản này, không phải parser/kiểm ngữ nghĩa. Chưa nhập, chưa chấm nói/điểm HSK. Cần phản biện riêng, ledger, provenance, rights, audio, device, owner.
 
 ```sh

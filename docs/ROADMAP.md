@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: partial05 review 5 unit/18 example/18 MCQ, cải tiến 7 câu hỏi, checker chống sai đáp án span và nhiễu ngoài ranh giới token; 36+36 JS assertions PASS, mirror/Pinyin/span 18/18, 55/55 headword CC-CEDICT, 46 hồ sơ pending, 12 pin. Baseline #218/#219 completed/success, CI mới chờ. Tiếp theo partial06 (10/35 chưa có draft), independent/provenance/rights/audio/device/owner pending; không nhập/repin runtime.
+
 Checkpoint 2026-12-04: partial05 5 nhóm thành phần câu/18 ví dụ/18 MCQ, 18 span, 71 token/55 ID, ảnh private PDF387 đọc trực tiếp; 32 JS assertions PASS, mirror/Pinyin/span 18/18. 25/35 partial có draft, 10 chưa có; baseline #216/#217 completed/success, CI mới chờ. Tiếp theo review/ledger partial05, partial06; independent/provenance/rights/audio/device/owner pending, không nhập/repin runtime.
 
 Checkpoint 2026-12-04: partial04 review 5 unit/12 example/12 MCQ, sửa 4 câu hỏi/2 bản dịch; checker chống dấu câu/khoảng trắng chen span, 32+33 JS assertions PASS, mirror/Pinyin/span 12/12, 47/47 headword CC-CEDICT, 34 hồ sơ pending, 11 pin. Baseline #214/#215 success, CI mới chờ. Tiếp theo partial05 (15/35 chưa có draft), independent/provenance/rights/audio/device/owner pending; không nhập/repin runtime.

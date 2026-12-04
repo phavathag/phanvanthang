@@ -47,6 +47,13 @@ export function validatePartial05(draft,inputs,prior,prior02,prior03,prior04,che
    // These are editorial anchors, not a Chinese syntax parser.
    req(exact(e.span,['start','end','hanzi'])&&e.span.start===start&&e.span.end===end&&start>=0&&end<=e.tokens.length&&end-start>=1&&e.span.hanzi===phrase&&e.tokens.slice(start,end).map(t=>t.hanzi).join('')===phrase);
    const q=u.questions[j];req(exact(q,['id','exampleId','promptVi','optionsVi','correctIndex','explanationVi'])&&q.id===id+'-q-'+(j+1)&&q.exampleId===e.id&&str(q.promptVi)&&str(q.explanationVi)&&Array.isArray(q.optionsVi)&&q.optionsVi.length===3&&q.optionsVi.every(str)&&new Set(q.optionsVi.map(x=>x.trim().toLowerCase())).size===3&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<3);
+   // For this span-identification batch, every choice must be a contiguous token slice.
+   const slices=new Set();
+   for(let from=0;from<e.tokens.length;from++){
+    let label='';
+    for(let to=from;to<e.tokens.length;to++){label+=e.tokens[to].hanzi;slices.add(label)}
+   }
+   req(q.optionsVi.every(v=>slices.has(v))&&q.optionsVi[q.correctIndex]===e.span.hanzi);
    add(q.id);keys[q.correctIndex]++;questions++;
   }
  }

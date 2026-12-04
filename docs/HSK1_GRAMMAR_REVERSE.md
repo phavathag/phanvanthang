@@ -165,3 +165,6 @@ Exact source 7a410f96925867522334a108574594eba83455a80a5c787df5594487b1b2f632, #
 
 ### Bổ sung partial05 (2026-12-04)
 [HSK1_GRAMMAR_PARTIAL_BATCH_05](HSK1_GRAMMAR_PARTIAL_BATCH_05.md): thêm 5 nhóm thành phần câu PDF387 R1-387-08/09/10/11/12, 18 ví dụ/18 MCQ/18 span. 32 JS assertions PASS, mirror/Pinyin 18/18; còn thiếu dạng vị ngữ đại từ/số từ độc lập, không coi coverage đã đóng. Tổng 25/35 partial có draft, 10 chưa có; reverse JSON 30/35/9 không đổi. NOT IMPORTED / NOT APPROVED.
+
+### Rà soát partial05 (2026-12-04)
+[HSK1_GRAMMAR_PARTIAL_BATCH_05_REVIEW](HSK1_GRAMMAR_PARTIAL_BATCH_05_REVIEW.md): rà 5 unit/18 example/18 MCQ, chỉnh 7 câu hỏi, 4 regression answer-span mới, ledger 46 pending, 12 pins; 36+36 JS assertions PASS, mirror/Pinyin/span 18/18. Giữ 25/35 partial có draft, 10 chưa có, reverse 30/35/9 không đổi. NOT IMPORTED / NOT APPROVED.

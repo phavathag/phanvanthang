@@ -19,7 +19,7 @@
       ],
       "goal": "Nhận diện danh từ, đại từ và cụm danh từ làm chủ ngữ trong câu đơn.",
       "pattern": "Danh từ / đại từ / cụm danh từ + vị ngữ.",
-      "explanation": "Chủ ngữ là thành phần được vị ngữ nói đến. Trong các mẫu, 医生 là danh từ, 你们 là đại từ, 两只狗 là cụm danh từ; chúng lần lượt được miêu tả hoặc được nêu hoạt động. Phân biệt cả chủ ngữ với từ trung tâm bên trong chủ ngữ.",
+      "explanation": "Chủ ngữ là thành phần được vị ngữ nói đến trong câu chủ–vị. Trong các mẫu, 医生 là danh từ, 你们 là đại từ, 两只狗 là cụm danh từ; vị ngữ nêu trạng thái hoặc hoạt động của chúng. Phân biệt toàn bộ chủ ngữ với từ trung tâm bên trong chủ ngữ; không đồng nhất chủ ngữ ngữ pháp với mọi chủ đề giao tiếp.",
       "pitfall": "Không đồng nhất chủ ngữ với người chủ động thực hiện hành động: 两只狗 được miêu tả về kích thước. Không suy mọi câu bắt buộc có chủ ngữ hiển ngôn hoặc mọi từ đứng đầu câu đều là chủ ngữ.",
       "remaining": "Luyện thêm nhận diện chủ ngữ dài và phân biệt chủ đề/trạng ngữ đầu câu; chỉ giới hạn ba loại được liệt kê trong đề cương HSK1.",
       "status": "draft",
@@ -141,14 +141,14 @@
         {
           "id": "hsk1-grammar-partial-21-q-2",
           "exampleId": "hsk1-grammar-partial-21-ex-2",
-          "promptVi": "Đại từ nào làm chủ ngữ?",
+          "promptVi": "Trong 你们学习汉语, thành phần nào làm chủ ngữ?",
           "optionsVi": [
             "汉语",
             "学习",
             "你们"
           ],
           "correctIndex": 2,
-          "explanationVi": "你们 chỉ người được nói đến, là chủ ngữ."
+          "explanationVi": "你们 là đại từ làm chủ ngữ; 学习汉语 là vị ngữ, trong đó 汉语 là tân ngữ."
         },
         {
           "id": "hsk1-grammar-partial-21-q-3",
@@ -174,7 +174,7 @@
       ],
       "goal": "Nhận diện vị ngữ danh từ, cụm số lượng, cụm động từ và cụm tính từ trong những ngữ cảnh cơ bản.",
       "pattern": "Chủ ngữ + vị ngữ (danh từ/cụm số lượng trong ngữ cảnh phù hợp; hoặc động từ/cụm động từ, tính từ/cụm tính từ).",
-      "explanation": "Vị ngữ nêu hoạt động, trạng thái hoặc thông tin về chủ ngữ. Trong các mẫu ngày thứ và tuổi, tiếng Trung có thể dùng danh từ chỉ ngày thứ hoặc cụm số lượng trực tiếp làm vị ngữ. 买水果 và 很大 lần lượt là cụm động từ và cụm tính từ làm vị ngữ.",
+      "explanation": "Vị ngữ nêu hoạt động, trạng thái hoặc thông tin về chủ ngữ. Trong ngữ cảnh hỏi về ngày thứ hoặc tuổi, tiếng Trung có thể dùng danh từ chỉ ngày thứ hoặc cụm số lượng trực tiếp làm vị ngữ. 买水果 và 很大 lần lượt là cụm động từ và cụm tính từ làm vị ngữ. Ở mức phân tích này, xét cả cụm vị ngữ, không chỉ từ trung tâm.",
       "pitfall": "Không tự thêm 是 vào mọi câu miêu tả tính từ; không suy mọi danh từ có thể trực tiếp làm vị ngữ trong mọi ngữ cảnh. 很 có thể ít nhấn mạnh mức độ trong nhận xét thông thường. Không biến mẫu khẳng định thành quy tắc phủ định tuyệt đối.",
       "remaining": "Đề cương còn liệt kê đại từ, số từ làm vị ngữ; cần mẫu ngữ cảnh xác minh riêng. Chưa bao quát vị ngữ động từ/tính từ đơn độc hoặc các dạng mở rộng.",
       "status": "draft",
@@ -269,7 +269,7 @@
           "hanzi": "房间很大。",
           "pinyinStandard": "Fángjiān hěn dà.",
           "meaningVi": "Căn phòng rất rộng.",
-          "analysisVi": "很大 là cụm tính từ làm vị ngữ; 大 là trung tâm, 很 bổ nghĩa mức độ.",
+          "analysisVi": "很大 là cả cụm tính từ làm vị ngữ; 大 là trung tâm, 很 là trạng ngữ chỉ mức độ. Trong nhận xét trung tính, 很 không nhất thiết phải dịch là rất.",
           "role": "adjective-phrase-predicate",
           "tokens": [
             {
@@ -299,14 +299,14 @@
         {
           "id": "hsk1-grammar-partial-22-q-1",
           "exampleId": "hsk1-grammar-partial-22-ex-1",
-          "promptVi": "Trong câu, thành phần nào nêu thông tin về 明天?",
+          "promptVi": "Trong ngữ cảnh hỏi ngày mai là thứ mấy, vị ngữ của 明天星期天 là phần nào?",
           "optionsVi": [
             "明天",
             "星期天",
             "明天星期天"
           ],
           "correctIndex": 1,
-          "explanationVi": "星期天 là vị ngữ danh từ trong mẫu nói về lịch; đây không phải thông báo ngày hiện tại."
+          "explanationVi": "星期天 là vị ngữ danh từ trong ngữ cảnh lịch giả định; 明天 là đối tượng được nói đến. Không phải thông báo lịch thực tế."
         },
         {
           "id": "hsk1-grammar-partial-22-q-2",
@@ -335,14 +335,14 @@
         {
           "id": "hsk1-grammar-partial-22-q-4",
           "exampleId": "hsk1-grammar-partial-22-ex-4",
-          "promptVi": "Cụm nào làm vị ngữ tính từ?",
+          "promptVi": "Trong 房间很大, toàn bộ vị ngữ là phần nào?",
           "optionsVi": [
             "房间",
             "很大",
             "房间很"
           ],
           "correctIndex": 1,
-          "explanationVi": "很大 miêu tả kích thước của 房间; không cần 是 trong mẫu này."
+          "explanationVi": "很大 là cả vị ngữ miêu tả 房间, không chỉ riêng 大; 很 có thể nhấn mức độ hoặc ít nhấn mạnh trong nhận xét thông thường."
         }
       ]
     },
@@ -511,14 +511,14 @@
         {
           "id": "hsk1-grammar-partial-23-q-1",
           "exampleId": "hsk1-grammar-partial-23-ex-1",
-          "promptVi": "Danh từ nào làm tân ngữ?",
+          "promptVi": "Trong 我吃饺子, thành phần nào làm tân ngữ của 吃?",
           "optionsVi": [
             "我",
             "吃",
             "饺子"
           ],
           "correctIndex": 2,
-          "explanationVi": "饺子 chỉ món ăn, là đối tượng của 吃."
+          "explanationVi": "饺子 là danh từ chỉ món ăn, làm tân ngữ của 吃."
         },
         {
           "id": "hsk1-grammar-partial-23-q-2",
@@ -535,14 +535,14 @@
         {
           "id": "hsk1-grammar-partial-23-q-3",
           "exampleId": "hsk1-grammar-partial-23-ex-3",
-          "promptVi": "Toàn bộ tân ngữ của 买 là gì?",
+          "promptVi": "Trong 她买了三个苹果, toàn bộ tân ngữ của 买 là gì?",
           "optionsVi": [
-            "苹果了",
+            "苹果",
             "三个苹果",
             "三个"
           ],
           "correctIndex": 1,
-          "explanationVi": "三个 nêu số lượng bên trong cụm; 苹果 là trung tâm; 了 không phải tân ngữ."
+          "explanationVi": "三个苹果 là cả cụm danh từ làm tân ngữ; 苹果 chỉ là từ trung tâm, 三个 nêu số lượng; 了 là trợ từ thể."
         },
         {
           "id": "hsk1-grammar-partial-23-q-4",
@@ -569,7 +569,7 @@
       "goal": "Nhận diện định ngữ danh từ, cụm tính từ và cụm số lượng bổ nghĩa cho danh từ trung tâm.",
       "pattern": "Định ngữ + (的, tùy cấu trúc) + danh từ trung tâm.",
       "explanation": "Định ngữ làm rõ quan hệ, đặc điểm hoặc số lượng của danh từ. 爸爸 là thành phần danh từ, 很漂亮 là cụm tính từ, 两只 là cụm số lượng. 的 nối hai thành phần trong hai mẫu đầu; mẫu số lượng không có 的.",
-      "pitfall": "Không coi 的 là phần từ vựng của danh từ trung tâm, không thêm 的 máy móc sau lượng từ. Trong hai mẫu có 的, vùng được đánh dấu chỉ thành phần bổ nghĩa trước 的; toàn cụm định ngữ có thể được biểu diễn kèm dấu hiệu 的 theo cách phân tích khác.",
+      "pitfall": "Không coi 的 là phần từ vựng của danh từ trung tâm hoặc thêm 的 máy móc sau lượng từ. Để thống nhất quy ước đánh dấu trong lô, span chỉ phần từ/cụm từ bổ nghĩa trước 的; khi phân tích cả định ngữ có thể biểu diễn kèm dấu hiệu 的. Không đánh đồng hai quy ước.",
       "remaining": "Cần luyện đại từ/chỉ thị, nhiều định ngữ, điều kiện có hoặc không 的; không mở rộng sang mệnh đề định ngữ trong lô này.",
       "status": "draft",
       "examples": [
@@ -703,14 +703,14 @@
         {
           "id": "hsk1-grammar-partial-24-q-1",
           "exampleId": "hsk1-grammar-partial-24-ex-1",
-          "promptVi": "Trong 爸爸的手机, từ nào nêu người sở hữu?",
+          "promptVi": "Trong 爸爸的手机, danh từ nào đứng trước 的 và bổ nghĩa cho 手机?",
           "optionsVi": [
             "爸爸",
             "手机",
             "好看"
           ],
           "correctIndex": 0,
-          "explanationVi": "爸爸 là thành phần danh từ bổ nghĩa cho 手机 qua 的."
+          "explanationVi": "爸爸 là thành phần danh từ bổ nghĩa cho 手机 qua 的; theo quy ước của bài, span chỉ 爸爸, không gồm dấu hiệu 的."
         },
         {
           "id": "hsk1-grammar-partial-24-q-2",
@@ -748,7 +748,7 @@
       ],
       "goal": "Nhận diện trạng ngữ phủ định, tính từ chỉ sớm, từ chỉ thời gian và cụm chỉ nơi chốn trong mẫu cơ bản.",
       "pattern": "Chủ ngữ + trạng ngữ + động từ/cụm động từ (cũng có mẫu trạng ngữ bổ nghĩa tính từ).",
-      "explanation": "Trạng ngữ bổ nghĩa cho thành phần vị ngữ. Trong các câu mẫu, 不 biểu thị phủ định, 早 nêu việc đến sớm, 晚上 chỉ thời gian và 在饭店 chỉ nơi làm việc. Trạng ngữ có thể là từ đơn hoặc cụm từ; loại từ và chức năng cú pháp là hai khái niệm khác nhau.",
+      "explanation": "Trạng ngữ bổ nghĩa cho động từ, tính từ hoặc cụm trung tâm trong các mẫu này. 不 biểu thị phủ định, 早 nêu việc đến sớm, 晚上 chỉ thời gian và 在饭店 chỉ nơi làm việc. Một câu có thể có nhiều trạng ngữ, như 明天 và 早. Từ loại và chức năng cú pháp là hai khái niệm khác nhau; ở đây 早 được xếp vào tính từ theo từ vựng nguồn và dùng làm trạng ngữ.",
       "pitfall": "Không đồng nhất 早 trong 早来 với danh từ chỉ buổi sáng; không chuyển 不 ra sau 喝 trong mẫu này. Không coi thời gian/nơi chốn luôn phải đứng ở một vị trí cố định hoặc mọi tính từ đều có thể làm trạng ngữ không cần 地.",
       "remaining": "Luyện vị trí trạng ngữ đầu câu, phối hợp nhiều trạng ngữ và phó từ mức độ trước tính từ; xác minh thêm tính từ làm trạng ngữ khác.",
       "status": "draft",
@@ -793,7 +793,7 @@
           "hanzi": "你明天早来。",
           "pinyinStandard": "Nǐ míngtiān zǎo lái.",
           "meaningVi": "Ngày mai bạn đến sớm nhé.",
-          "analysisVi": "Trong lời dặn giả định, 早 bổ nghĩa cho 来, chỉ việc đến sớm; 明天 cũng là trạng ngữ thời gian nhưng không phải span được hỏi.",
+          "analysisVi": "Trong lời dặn giả định, 明天 chỉ ngày và 早 bổ nghĩa cho 来, nêu việc đến sớm. Cả hai là trạng ngữ theo phân tích đang dùng; span chỉ 早 vì câu hỏi nhắm vào thành phần này.",
           "role": "adjective-adverbial",
           "tokens": [
             {
@@ -863,7 +863,7 @@
           "hanzi": "妈妈在饭店工作。",
           "pinyinStandard": "Māma zài fàndiàn gōngzuò.",
           "meaningVi": "Mẹ làm việc ở nhà hàng.",
-          "analysisVi": "在饭店 là cụm giới–tân làm trạng ngữ nơi chốn; 工作 là động từ trung tâm.",
+          "analysisVi": "在饭店 là cụm giới–tân làm trạng ngữ nơi chốn; 工作 là động từ trung tâm. Cả 在饭店工作 là vị ngữ của 妈妈 trong cách phân tích đang dùng.",
           "role": "place-adverbial",
           "tokens": [
             {
@@ -910,14 +910,14 @@
         {
           "id": "hsk1-grammar-partial-25-q-2",
           "exampleId": "hsk1-grammar-partial-25-ex-2",
-          "promptVi": "Từ nào nêu việc đến sớm trong lời dặn?",
+          "promptVi": "Trong 你明天早来, thành phần nào làm trạng ngữ chỉ việc đến sớm, không phải ngày đến?",
           "optionsVi": [
             "明天",
             "早",
             "来"
           ],
           "correctIndex": 1,
-          "explanationVi": "早 đứng trước 来 và bổ nghĩa thời điểm đến; 明天 chỉ ngày."
+          "explanationVi": "早 bổ nghĩa cho 来 và nêu việc đến sớm; 明天 cũng là trạng ngữ nhưng chỉ ngày. 来 là động từ trung tâm."
         },
         {
           "id": "hsk1-grammar-partial-25-q-3",
@@ -941,7 +941,7 @@
             "妈妈"
           ],
           "correctIndex": 0,
-          "explanationVi": "在 dẫn địa điểm 饭店; cả cụm đứng trước 工作."
+          "explanationVi": "在 dẫn địa điểm 饭店; cả 在饭店 bổ nghĩa cho 工作. Phân biệt cụm trạng ngữ với cả vị ngữ 在饭店工作."
         }
       ]
     }

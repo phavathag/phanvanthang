@@ -27,11 +27,16 @@ function cases(draft,md,inputs,prior,prior02,prior03,prior04,validate,mirror,ver
  x=cp(draft);x.units[0].examples[2].hanzi=x.units[0].examples[2].hanzi.replace('两','两 ');no(()=>run(x));
  x=cp(draft);x.units[3].examples[0].span.end=2;x.units[3].examples[0].span.hanzi='爸爸的';no(()=>run(x));
  no(()=>mirror(draft,md.replace(draft.units[0].questions[0].promptVi,'Sai câu hỏi')));no(()=>mirror(draft,md.replace('token [0, 1)','token [0, 2)')));
+ // Swap two answer keys without changing the aggregate A/B/C balance.
+ x=cp(draft);[x.units[0].questions[0].correctIndex,x.units[0].questions[1].correctIndex]=[x.units[0].questions[1].correctIndex,x.units[0].questions[0].correctIndex];no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].optionsVi[x.units[0].questions[0].correctIndex]='医生很';no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].optionsVi[0]='医';no(()=>run(x));
+ x=cp(draft);x.units[2].questions[2].optionsVi[0]='苹果了';no(()=>run(x));
  const rows=Array.from({length:300},(_,i)=>[i+1,'synthetic','ma',[],'1','synthetic']);for(const u of draft.units)for(const e of u.examples)for(const t of e.tokens)rows[t.referenceId-1]=[t.referenceId,t.hanzi,t.pinyin,[],'1','synthetic'];
  yes(verify(draft,{},()=>draft.source.referenceProjectionSha256,()=>rows)==='PINNED_REFERENCE_TOKENS_MATCH');no(()=>verify(draft,{},()=>'f'.repeat(64),()=>rows));rows[draft.units[0].examples[0].tokens[0].referenceId-1][1]='甲';no(()=>verify(draft,{},()=>draft.source.referenceProjectionSha256,()=>rows));
  return n;
 }
-test('partial05 scope, component spans, Pinyin, mirror, private verifier and cross-batch isolation',()=>equal(cases(draft,md,inputs,prior,prior02,prior03,prior04,validatePartial05,validatePartial05Markdown,verifyPartial02Reference),32));
+test('partial05 scope, component spans, Pinyin, mirror, private verifier and cross-batch isolation',()=>equal(cases(draft,md,inputs,prior,prior02,prior03,prior04,validatePartial05,validatePartial05Markdown,verifyPartial02Reference),36));
 test('partial05 CLI integrity only, rejects apply and hides private paths',()=>{
  const path=fileURLToPath(new URL('../scripts/check-hsk1-grammar-partial05.mjs',import.meta.url));
  let r=spawnSync(process.execPath,[path],{encoding:'utf8'});equal(r.status,0);const report=JSON.parse(r.stdout);equal(report.sourceCheck,'NOT_RUN');equal(report.reviewStatus,'PENDING');equal(report.approval,'NOT IMPORTED / NOT APPROVED');
