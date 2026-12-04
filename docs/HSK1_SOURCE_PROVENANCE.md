@@ -1,0 +1,36 @@
+# HSK1 — hồ sơ nguồn, quyền sử dụng và cách ly bản gốc
+2026-12-04 · NOT IMPORTED / NOT APPROVED.
+
+## Bằng chứng đã kiểm tra
+Baseline abd2466c8cfb660ba6d636292645d096066babde33fce8d3c43280364eab6d47. Push [#250](https://github.com/phavathag/phanvanthang/actions/runs/47313018244) và PR [#251](https://github.com/phavathag/phanvanthang/actions/runs/47313025516): cả hai test jobs 25 review-packet tests + CLI PASS, browser còn chạy ở lần kiểm cuối trước khi chuẩn bị commit. [Manifest](HSK1_SOURCE_PROVENANCE.json) ghi bytes/SHA-256 raw/Git blob SHA-256 của 8 nguồn được đọc trực tiếp trong Project HSK; tính hai hash streaming bằng Python. Không đưa bytes của tệp gốc lên GitHub. Chỉ phạm vi HSK1, không phải kiểm kê đầy đủ HSK2–9.
+
+Đã mở landing [HSK chính thức](https://www.chinesetest.cn/syllabus) và PDF được liên kết trực tiếp tại đó (URL trong manifest); xem bìa và ảnh trang PDF386/389 (trang in383/386). PDF public 406 trang, bìa ghi 2025-11 phát hành, 2026-07 áp dụng, đơn vị phát hành 中外语言交流合作中心. Private PDF 406 trang, 4.943.759 bytes, SHA-256 khớp pin sense-index. Render riêng PDF386 private, so các nhóm từ loại và ký hiệu với trang public: bảng phù hợp ở phạm vi được xem, private có watermark trong ảnh render còn ảnh xem public không hiển thị watermark. Không suy ra bytes giống hoặc khác từ ảnh. Thử tải trực tiếp URL public bằng curl bị lỗi DNS (không tải được bytes), nên publicByteIdentity NOT_VERIFIED; không dùng file tên giống hoặc link giống để xác nhận identity. Thông báo [lịch thi 2026-12-13](https://admin.chinesetest.cn/gonewcontent.do?id=51336724) là thông tin triển khai, không thay phiên bản in trên bìa. Chưa xác minh thêm định nghĩa từng chỉ số 吧/呢; 0 định nghĩa chỉ số được xác minh độc lập.
+
+Nguồn hsk3_all.json metadata ghi Flexi Classes, không phải từ điển tiếng Việt chính thức; raw hash khớp audit, tính trực tiếp Node SHA-256 của projection 300 từ level1 (id,hanzi,pinyin,pos,level,meaning_vi) = 7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466, khớp pin trước. Không in nghĩa nguồn. ZIP 395.322.335 bytes; xem central directory 33 entries (18 PDF,12 MP3,3 entries khác gồm thư mục nếu có), không giải nén/kiểm quyền hay xác minh nội dung từng thành viên. Không gán ZIP nguồn official byte identity. Header CC-CEDICT local nêu MDBG và CC BY-SA 4.0, khớp trang công bố giấy phép. Các JSON bài học/ngữ pháp/đề thử do project cung cấp: quyền và provenance chưa xác minh.
+
+## Phân loại và nguyên tắc phân phối
+| Nguồn | Vai trò | Chính sách hiện tại |
+|---|---|---|
+| Đề cương, mô tả năng lực, ZIP mẫu | Căn cứ phạm vi và hình thức | Giữ local, dùng tham chiếu; không phân phối PDF/MP3/ZIP gốc, quyền chưa xác minh. |
+| Từ vựng tiếng Việt Flexi | Tham chiếu đối chiếu | Giữ local, không sao chép hàng loạt bản dịch, POS hoặc bộ dữ liệu; xin phép rõ hoặc xây nội dung gốc từ căn cứ phù hợp trước phát hành. |
+| CC-CEDICT | Từ điển đối chiếu nghĩa/đọc | Header và trang nguồn xác nhận CC BY-SA 4.0; ghi công, liên kết giấy phép, nêu chỉnh sửa và áp dụng ShareAlike cho phần thích nghi thuộc phạm vi giấy phép khi chia sẻ. Chưa quyết định license cho dữ liệu tích hợp; không nhúng bản gốc ở milestone này. |
+| Ba JSON giáo trình tham khảo HSK1 | Tài liệu nội bộ hỗ trợ biên soạn | Không upload nguồn; xác định tác giả và quyền từng phần, dùng ví dụ tự soạn/đối chiếu. |
+
+Căn cứ web kiểm ngày 2026-12-04: [CTI Legal Notice](https://www.chinesetest.cn/legal-notice), mục 3–4 và 6, yêu cầu chỉ rõ nguồn, có nội dung không được sao chép dù ghi nguồn và điều kiện trích dẫn hợp lý; không xem đây là cấp phép mở cho toàn bộ tài liệu. Điều khoản [Flexi Classes](https://flexiclasses.com/terms-and-conditions/) mục Intellectual Property nêu quyền sở hữu của đơn vị và bên cấp phép; không thấy quyền tái phân phối bộ dữ liệu tiếng Việt trong điều khoản đã xem; không thực hiện scraping. [MDBG CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) và [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) xác nhận giấy phép và điều kiện. Không suy miễn phí/phi thương mại/tải được là được quyền phân phối, không gán giấy phép CC-CEDICT cho nguồn khác, không khẳng định toàn bộ mã hoặc nội dung dự án chịu cùng giấy phép. Đây là quản lý rủi ro nội dung, không phải kết luận pháp lý hoặc phê duyệt.
+
+## Kiểm tra cách ly tự động
+Tree Git exact baseline 358 entries (332 non-tree), API không truncated, 0 tên trùng 8 nguồn (NFC/case-insensitive), 0 Git blob trùng raw source, 0 asset flags theo suffix PDF/MP3/WAV/ZIP/GZ. Điều này chỉ kiểm các blob/path hiện tại; không audit history, nguồn đổi nội dung, bản trích nhỏ, archive lồng nhau, submodule, quyền đối với các câu/định nghĩa/Pinyin đã có trong docs hay tài nguyên build. Không coi là chứng minh không sao chép hoặc đã đủ quyền.
+
+Node 22, checkout object-format sha256 (giữ core.autocrlf=false), không cần npm install. Chạy từ repo:
+```sh
+node --test tests/hsk1-source-provenance-test.mjs
+node scripts/check-hsk1-source-provenance.mjs
+node scripts/check-hsk1-source-provenance.mjs --private-dir /path/to/local-hsk-sources
+node scripts/check-hsk1-source-provenance.mjs --public-pdf /path/to/manually-downloaded-public.pdf
+```
+Mặc định kiểm manifest, pin review packet và Git index (stage 0, NUL framing, exact names/Git blob). Có thể dùng cả hai option; chỉ đọc file bên ngoài repo, streaming 1 MiB, giới hạn size, kiểm regular file và thay đổi size/mtime/ctime; không đọc hay xuất nội dung/đường dẫn cá nhân. Private source thiếu/sai bytes bị từ chối; public PDF so bytes với pin private (kiểm prefix PDF, không phải parser PDF). MATCH_PINNED_BYTES chỉ chứng minh dữ liệu file đưa vào CLI trùng pin, không xác minh ai phát hành file đó; DIFFERENT_BYTES cần điều tra, không có nghĩa bản public sai. Không tự tải, không tự repin, không ghi output file. Exit 0 isolation đạt và không có mismatch public; exit 1 exact source xuất hiện trong index hoặc public khác pin; exit 2 dữ liệu lỗi/không đọc được. Asset flags khác chỉ báo để xem tay, không tự cấm mọi PDF hay kết luận vi phạm quyền. Chỉ áp dụng 8 nguồn ghim, không chống cố tình sửa manifest hoặc lách bằng cách biến đổi file.
+
+## Kết quả và bước tiếp theo
+Core JS kiểm exact tree thực, 9/9 manifest mutation rejects, thử synthetic phát hiện trùng tên/đổi tên cùng blob, asset flag, public match/difference/not-run, private inventory shape. 17 Node tests + CLI thêm CI; chưa chạy Node CLI repo local hoặc test mới trong CI. Tính fingerprint thật bằng Python và projection thật bằng Node riêng, không nhầm với chạy checker mới. Gói phản biện 76 record vẫn trống; chưa có phiên phản biện riêng hoặc thiết bị thật. Giữ 6 gates pending; rights/provenance không đóng vì giấy phép một nguồn hoặc kiểm hash. Giữ 288 audit v1 +14 predicate +30 interrogative +38 pronoun +18 classifier pending riêng; 43/43 draft mục từ, reverse 30/35/9, không đóng coverage. Dev.20.19 candidate, Blueprint/catalog/schema/learner data/deps/main/production giữ nguyên, 0đ. Migration BLOCKED. Không merge/deploy/import.
+
+Tiếp theo kiểm CI đúng HEAD; nếu xanh, hoàn thiện kiểm quyền theo từng trường dữ liệu/nguồn và kế hoạch thay thế bản dịch nguồn chưa rõ quyền bằng nội dung tự soạn (không đổi reference ID, không nhập). So public PDF bằng file do chủ dự án tải đúng link nếu có; thực hiện phản biện A/B riêng, audio/device/owner vẫn pending. Không ghi chứng cứ giả.

@@ -1,0 +1,107 @@
+{
+  "format": "pvt-hsk1-source-provenance-v1",
+  "status": "draft-not-approved",
+  "baselineSha": "abd2466c8cfb660ba6d636292645d096066babde33fce8d3c43280364eab6d47",
+  "reviewPacketBlob": "6af378c873211843eab1ad87edddacdb5810b606e91d16d99c9c041a9c79b1a9",
+  "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+  "files": [
+    {
+      "id": "syllabus",
+      "name": "新版HSK考试大纲1219.pdf",
+      "bytes": 4943759,
+      "sha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+      "gitBlob": "c38254176ab68b51be9803318ea6fb53607d9db6df8b6058e6cbb973340b88c5",
+      "role": "official-reference",
+      "rights": "permission-unconfirmed",
+      "distribution": "hold-raw-source"
+    },
+    {
+      "id": "competency",
+      "name": "HSK3.0考试能力描述.pdf",
+      "bytes": 73253,
+      "sha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+      "gitBlob": "64a019ba4e64d2e14c1f7926e1df8c91e350ce5ff2d8376c5517d053946fa16a",
+      "role": "official-reference",
+      "rights": "permission-unconfirmed",
+      "distribution": "hold-raw-source"
+    },
+    {
+      "id": "sample-archive",
+      "name": "HSK3.0.zip",
+      "bytes": 395322335,
+      "sha256": "eac959efb3ac4d16f15585e7a955a414252e5a8ed89392b5fe7607fb3d8a946a",
+      "gitBlob": "6130a447b39dfcad368246b1678cd91e4dbed549ebbbf57e9447e5676ee71b03",
+      "role": "official-reference",
+      "rights": "permission-unconfirmed",
+      "distribution": "hold-raw-source"
+    },
+    {
+      "id": "vietnamese-reference",
+      "name": "hsk3_all.json",
+      "bytes": 1510941,
+      "sha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+      "gitBlob": "5f418ea5dcecf6c209615eb824dbad7f6a0da7225490fdf0c0b71abb10ff7dc9",
+      "role": "third-party-reference",
+      "rights": "permission-unconfirmed",
+      "distribution": "hold-raw-source"
+    },
+    {
+      "id": "cedict",
+      "name": "cedict_1_0_ts_utf-8_mdbg.txt",
+      "bytes": 9884470,
+      "sha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+      "gitBlob": "f1cdaf337273c35dc201017d0d1b8bf9ec08551de5962f0fe8b5804ba72eea6c",
+      "role": "dictionary-reference",
+      "rights": "CC-BY-SA-4.0",
+      "distribution": "hold-raw-source"
+    },
+    {
+      "id": "grammar",
+      "name": "hsk3_0_grammar_curriculum_hsk1_v2.json",
+      "bytes": 116964,
+      "sha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+      "gitBlob": "7d5c69ff7285cc254e7baadd08f27d8561c81867ea2c0847f9217986b1d05f83",
+      "role": "project-reference",
+      "rights": "provenance-unconfirmed",
+      "distribution": "hold-raw-source"
+    },
+    {
+      "id": "lessons",
+      "name": "hsk3_hsk1_complete_15_lessons.json",
+      "bytes": 344463,
+      "sha256": "e21585393ccc08c38e3420e3dea013caa17b7e00328c09f0a293b30b738d3e42",
+      "gitBlob": "4d629fe76a6d2bf8d4375493d1eb16669555d6370925dc74529bd50faf98709e",
+      "role": "project-reference",
+      "rights": "provenance-unconfirmed",
+      "distribution": "hold-raw-source"
+    },
+    {
+      "id": "mock-exams",
+      "name": "hsk3_hsk1_mock_exams.json",
+      "bytes": 85836,
+      "sha256": "806c9e9cad8d543b67bf8985cf2309796afac4b8719f370913561e3328af889a",
+      "gitBlob": "6bd6f5f531d0453af42a2a8bf2e8dcd07cc3f26b389a6b756887af7011c113ed",
+      "role": "project-reference",
+      "rights": "provenance-unconfirmed",
+      "distribution": "hold-raw-source"
+    }
+  ],
+  "publicSyllabus": {
+    "landing": "https://www.chinesetest.cn/syllabus",
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf",
+    "pages": 406,
+    "release": "2025-11",
+    "implementationOnCover": "2026-07",
+    "publicByteIdentity": "NOT_VERIFIED",
+    "numberedDefinitionsVerified": 0
+  },
+  "gates": {
+    "syllabusProvenance": "pending",
+    "rights": "pending",
+    "independentReview": "pending",
+    "audio": "pending",
+    "deviceQA": "pending",
+    "owner": "pending"
+  },
+  "approval": "NOT IMPORTED / NOT APPROVED"
+}
