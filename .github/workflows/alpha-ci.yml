@@ -121,6 +121,8 @@ jobs:
       - run: node scripts/check-hsk1-grammar-word-class-audit.mjs
       - run: node --test tests/hsk1-grammar-interrogative-supplement-test.mjs
       - run: node scripts/check-hsk1-grammar-interrogative-supplement.mjs
+      - run: node --test tests/hsk1-grammar-pronoun-supplement-test.mjs
+      - run: node scripts/check-hsk1-grammar-pronoun-supplement.mjs
       - run: node --test tests/hsk2-grammar-scope-test.mjs
       - run: node scripts/check-hsk2-grammar-scope.mjs
       - run: node --test tests/hsk2-grammar-reverse-test.mjs

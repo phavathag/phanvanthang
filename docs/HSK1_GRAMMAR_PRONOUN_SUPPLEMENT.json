@@ -1,0 +1,906 @@
+{
+  "format": "pvt-hsk1-pronoun-supplement-v1",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "baselineSha": "c5222ebce866fc276975b88ade54b6488b86051551e9348eb8e220ec96bc5cc7",
+  "wordAuditBlob": "7ebe9fd5cee91580bd2262c8a1156c62ef60ca250060526014f964168f3b0fb4",
+  "interrogativeBlob": "04c0b5069f06a2ea1cb6026b20378f9a6d396d8872ff037351f9e4c992fa7723",
+  "baseAuditRevision": "351e9b42fbee584bfb998b5147dde1513497f2e1c92993945e77145d9a7f1889",
+  "pdfPage": 386,
+  "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+  "groups": [
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "reverseId": "R1-386-08",
+      "category": "人称代词",
+      "targets": [
+        "我",
+        "你",
+        "您",
+        "他",
+        "她",
+        "我们",
+        "你们",
+        "他们"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "reverseId": "R1-386-09",
+      "category": "指示代词",
+      "targets": [
+        "这",
+        "那",
+        "这儿",
+        "那儿",
+        "这里",
+        "那里",
+        "这些",
+        "那些"
+      ]
+    }
+  ],
+  "existing": [
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "term": "她们",
+      "exampleIds": [
+        "hsk1-grammar-partial-03-ex-1"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "term": "它",
+      "exampleIds": [
+        "hsk1-grammar-partial-03-ex-2"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "term": "它们",
+      "exampleIds": [
+        "hsk1-grammar-partial-03-ex-3"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "term": "大家",
+      "exampleIds": [
+        "hsk1-grammar-partial-03-ex-4"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "term": "有的",
+      "exampleIds": [
+        "hsk1-grammar-partial-04-ex-1"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "term": "这个",
+      "exampleIds": [
+        "hsk1-grammar-partial-04-ex-3"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "term": "那个",
+      "exampleIds": [
+        "hsk1-grammar-partial-04-ex-3"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "term": "有些",
+      "exampleIds": [
+        "hsk1-grammar-partial-04-ex-2"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "hsk1-grammar-pronoun-supplement-01",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-03",
+      "target": "我",
+      "kind": "speaker",
+      "hanzi": "我是你的新老师。",
+      "pinyinStandard": "Wǒ shì nǐ de xīn lǎoshī.",
+      "meaningVi": "Tôi là giáo viên mới của bạn.",
+      "contextVi": "Một giáo viên giới thiệu mình với một học sinh.",
+      "explanationVi": "我 chỉ người đang nói, làm chủ ngữ. Đại từ không đổi hình thức theo vai chủ ngữ/tân ngữ.",
+      "tokens": [
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 188,
+          "hanzi": "是",
+          "pinyin": "shì"
+        },
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 30,
+          "hanzi": "的",
+          "pinyin": "de"
+        },
+        {
+          "referenceId": 242,
+          "hanzi": "新",
+          "pinyin": "xīn"
+        },
+        {
+          "referenceId": 107,
+          "hanzi": "老师",
+          "pinyin": "lǎoshī"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-01-q",
+        "status": "pending",
+        "promptVi": "Trong câu viết này, 我 chỉ ai?",
+        "options": [
+          "Người học đang nghe",
+          "Người giáo viên đang nói",
+          "Một giáo viên khác"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-02",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-03",
+      "target": "你",
+      "kind": "addressee",
+      "hanzi": "你今天上班吗？",
+      "pinyinStandard": "Nǐ jīntiān shàngbān ma?",
+      "meaningVi": "Hôm nay bạn đi làm không?",
+      "contextVi": "Hai người bạn nói chuyện trực tiếp với nhau.",
+      "explanationVi": "你 chỉ một người nghe trong ngữ cảnh này, không mặc định luôn thiếu lịch sự. 吗 đặt câu hỏi có/không.",
+      "tokens": [
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 94,
+          "hanzi": "今天",
+          "pinyin": "jīntiān"
+        },
+        {
+          "referenceId": 176,
+          "hanzi": "上班",
+          "pinyin": "shàngbān"
+        },
+        {
+          "referenceId": 115,
+          "hanzi": "吗",
+          "pinyin": "ma"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-02-q",
+        "status": "pending",
+        "promptVi": "你 đang chỉ ai?",
+        "options": [
+          "Người bạn đang nghe",
+          "Người đặt câu hỏi",
+          "Một người thứ ba"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-03",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-03",
+      "target": "您",
+      "kind": "courteous",
+      "hanzi": "您想喝什么？",
+      "pinyinStandard": "Nín xiǎng hē shénme?",
+      "meaningVi": "Quý khách muốn uống gì ạ?",
+      "contextVi": "Nhân viên phục vụ hỏi một vị khách bằng cách xưng hô lịch sự.",
+      "explanationVi": "您 là cách gọi tôn kính/lịch sự của 你. Sắc thái phụ thuộc quan hệ và tình huống; không bắt buộc dùng với mọi người lớn tuổi. Trong mẫu chuẩn cơ bản không tạo dạng 您们.",
+      "tokens": [
+        {
+          "referenceId": 150,
+          "hanzi": "您",
+          "pinyin": "nín"
+        },
+        {
+          "referenceId": 233,
+          "hanzi": "想",
+          "pinyin": "xiǎng"
+        },
+        {
+          "referenceId": 77,
+          "hanzi": "喝",
+          "pinyin": "hē"
+        },
+        {
+          "referenceId": 182,
+          "hanzi": "什么",
+          "pinyin": "shénme"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-03-q",
+        "status": "pending",
+        "promptVi": "Vì sao người nói chọn 您 trong tình huống này?",
+        "options": [
+          "Để chỉ nhiều khách cùng lúc",
+          "Để chỉ chính mình",
+          "Để xưng hô lịch sự với khách"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-04",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-03",
+      "target": "他",
+      "kind": "third-person-object",
+      "hanzi": "我认识他。",
+      "pinyinStandard": "Wǒ rènshi tā.",
+      "meaningVi": "Tôi quen anh ấy.",
+      "contextVi": "Người nói chỉ một người nam đã được nhắc tới; câu được đọc bằng chữ, không phải nghe âm đơn lẻ.",
+      "explanationVi": "他 chỉ người thứ ba, làm tân ngữ của 认识. Hình thức tā không thay đổi theo vị trí; chữ 他/她/它 đồng âm, phải dựa vào văn bản hoặc ngữ cảnh.",
+      "tokens": [
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 171,
+          "hanzi": "认识",
+          "pinyin": "rènshi"
+        },
+        {
+          "referenceId": 200,
+          "hanzi": "他",
+          "pinyin": "tā"
+        }
+      ],
+      "targetIndex": 2,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-04-q",
+        "status": "pending",
+        "promptVi": "Trong câu, 他 giữ vai trò nào?",
+        "options": [
+          "Chủ ngữ của 认识",
+          "Người được nhắc đến, làm tân ngữ",
+          "Người nghe được gọi trực tiếp"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-05",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-03",
+      "target": "她",
+      "kind": "third-person-female",
+      "hanzi": "她是我的姐姐。",
+      "pinyinStandard": "Tā shì wǒ de jiějie.",
+      "meaningVi": "Cô ấy là chị gái của tôi.",
+      "contextVi": "Người nói giới thiệu người chị đã được chỉ ra.",
+      "explanationVi": "她 chỉ người nữ được nhắc đến, làm chủ ngữ. Không yêu cầu suy ra chữ 她 chỉ từ âm tā.",
+      "tokens": [
+        {
+          "referenceId": 202,
+          "hanzi": "她",
+          "pinyin": "tā"
+        },
+        {
+          "referenceId": 188,
+          "hanzi": "是",
+          "pinyin": "shì"
+        },
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 30,
+          "hanzi": "的",
+          "pinyin": "de"
+        },
+        {
+          "referenceId": 92,
+          "hanzi": "姐姐",
+          "pinyin": "jiějie"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-05-q",
+        "status": "pending",
+        "promptVi": "Trong câu viết, 她 chỉ ai?",
+        "options": [
+          "Chị gái của người nói",
+          "Người nói",
+          "Người nghe"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-06",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-03",
+      "target": "我们",
+      "kind": "speaker-group",
+      "hanzi": "我们明天去医院。",
+      "pinyinStandard": "Wǒmen míngtiān qù yīyuàn.",
+      "meaningVi": "Ngày mai chúng tôi đến bệnh viện.",
+      "contextVi": "Người nói kể với một người bạn không đi cùng về kế hoạch của mình và gia đình.",
+      "explanationVi": "我们 chỉ nhóm có người nói; người nghe có thể được bao gồm hoặc không tùy ngữ cảnh. Trong tình huống này người nghe không đi cùng.",
+      "tokens": [
+        {
+          "referenceId": 222,
+          "hanzi": "我们",
+          "pinyin": "wǒmen"
+        },
+        {
+          "referenceId": 129,
+          "hanzi": "明天",
+          "pinyin": "míngtiān"
+        },
+        {
+          "referenceId": 167,
+          "hanzi": "去",
+          "pinyin": "qù"
+        },
+        {
+          "referenceId": 257,
+          "hanzi": "医院",
+          "pinyin": "yīyuàn"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-06-q",
+        "status": "pending",
+        "promptVi": "Nhóm 我们 trong tình huống này gồm ai?",
+        "options": [
+          "Chỉ người bạn đang nghe",
+          "Người nói và người bạn đang nghe, nhất thiết phải có cả hai",
+          "Người nói và những người trong gia đình đi cùng"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-07",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-03",
+      "target": "你们",
+      "kind": "addressee-group",
+      "hanzi": "你们都是学生吗？",
+      "pinyinStandard": "Nǐmen dōu shì xuéshēng ma?",
+      "meaningVi": "Các bạn đều là học sinh à?",
+      "contextVi": "Một người đang nói trực tiếp với một nhóm người.",
+      "explanationVi": "你们 chỉ nhóm người nghe; 都 nêu phạm vi toàn nhóm trong câu hỏi này. Không chỉ nhóm người nói.",
+      "tokens": [
+        {
+          "referenceId": 148,
+          "hanzi": "你们",
+          "pinyin": "nǐmen"
+        },
+        {
+          "referenceId": 41,
+          "hanzi": "都",
+          "pinyin": "dōu"
+        },
+        {
+          "referenceId": 188,
+          "hanzi": "是",
+          "pinyin": "shì"
+        },
+        {
+          "referenceId": 248,
+          "hanzi": "学生",
+          "pinyin": "xuéshēng"
+        },
+        {
+          "referenceId": 115,
+          "hanzi": "吗",
+          "pinyin": "ma"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-07-q",
+        "status": "pending",
+        "promptVi": "你们 chỉ nhóm nào?",
+        "options": [
+          "Nhóm đang được nói chuyện trực tiếp với",
+          "Nhóm có người nói nhưng không có người nghe",
+          "Một người đang nghe"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-08",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-03",
+      "target": "他们",
+      "kind": "third-person-group",
+      "hanzi": "他们明天上课。",
+      "pinyinStandard": "Tāmen míngtiān shàngkè.",
+      "meaningVi": "Ngày mai họ có lớp học.",
+      "contextVi": "Hai người đang nói về một nhóm học sinh khác gồm cả nam và nữ.",
+      "explanationVi": "他们 chỉ nhóm người thứ ba trong ngữ cảnh này; có thể là nhóm hỗn hợp, không mặc định toàn nam. Không phân biệt chữ 他们/她们/它们 chỉ bằng âm tāmen.",
+      "tokens": [
+        {
+          "referenceId": 203,
+          "hanzi": "他们",
+          "pinyin": "tāmen"
+        },
+        {
+          "referenceId": 129,
+          "hanzi": "明天",
+          "pinyin": "míngtiān"
+        },
+        {
+          "referenceId": 177,
+          "hanzi": "上课",
+          "pinyin": "shàngkè"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-08-q",
+        "status": "pending",
+        "promptVi": "他们 trong câu chỉ ai?",
+        "options": [
+          "Những người đang hỏi và trả lời",
+          "Nhóm học sinh khác được nhắc tới",
+          "Chỉ một học sinh nam"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-09",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-04",
+      "target": "这",
+      "kind": "near-identification",
+      "hanzi": "这是我的手机。",
+      "pinyinStandard": "Zhè shì wǒ de shǒujī.",
+      "meaningVi": "Đây là điện thoại của tôi.",
+      "contextVi": "Người nói đang cầm điện thoại và giới thiệu nó.",
+      "explanationVi": "这 đứng độc lập làm chủ ngữ để chỉ đồ vật đã xác định. Không cần lượng từ giữa 这 và 是; không coi mẫu 这 + lượng từ + danh từ là cách dùng duy nhất.",
+      "tokens": [
+        {
+          "referenceId": 279,
+          "hanzi": "这",
+          "pinyin": "zhè"
+        },
+        {
+          "referenceId": 188,
+          "hanzi": "是",
+          "pinyin": "shì"
+        },
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 30,
+          "hanzi": "的",
+          "pinyin": "de"
+        },
+        {
+          "referenceId": 189,
+          "hanzi": "手机",
+          "pinyin": "shǒujī"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-09-q",
+        "status": "pending",
+        "promptVi": "这 trong câu chỉ gì?",
+        "options": [
+          "Điện thoại ở một nơi chưa xác định",
+          "Một nhóm điện thoại",
+          "Chiếc điện thoại người nói đang cầm"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-10",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-04",
+      "target": "那",
+      "kind": "distal-identification",
+      "hanzi": "那是我爸爸。",
+      "pinyinStandard": "Nà shì wǒ bàba.",
+      "meaningVi": "Kia là bố tôi.",
+      "contextVi": "Người nói chỉ về phía một người ở xa hơn trong phòng.",
+      "explanationVi": "那 đứng độc lập làm chủ ngữ, chỉ người được xác định qua tình huống. Phân biệt 那 nà chỉ định với 哪 nǎ hỏi lựa chọn; gần/xa không phải mọi cách dùng.",
+      "tokens": [
+        {
+          "referenceId": 136,
+          "hanzi": "那",
+          "pinyin": "nà"
+        },
+        {
+          "referenceId": 188,
+          "hanzi": "是",
+          "pinyin": "shì"
+        },
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 3,
+          "hanzi": "爸爸",
+          "pinyin": "bàba"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-10-q",
+        "status": "pending",
+        "promptVi": "Người nói đang xác định ai?",
+        "options": [
+          "Người bố đang ở phía kia",
+          "Một người chưa biết là ai",
+          "Chính người nói"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-11",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-04",
+      "target": "这儿",
+      "kind": "near-place-er",
+      "hanzi": "这儿有一家书店。",
+      "pinyinStandard": "Zhèr yǒu yī jiā shūdiàn.",
+      "meaningVi": "Ở đây có một hiệu sách.",
+      "contextVi": "Người nói đứng tại khu phố có hiệu sách và chỉ khu vực quanh mình.",
+      "explanationVi": "这儿 chỉ nơi chốn đang được nói tới, làm thành phần nơi chốn trước 有; zhèr có âm cuốn lưỡi. Trong mẫu này có thể dùng 这里, nhưng không khẳng định mọi cách dùng thay thế hoàn toàn.",
+      "tokens": [
+        {
+          "referenceId": 283,
+          "hanzi": "这儿",
+          "pinyin": "zhèr"
+        },
+        {
+          "referenceId": 263,
+          "hanzi": "有",
+          "pinyin": "yǒu"
+        },
+        {
+          "referenceId": 254,
+          "hanzi": "一",
+          "pinyin": "yī"
+        },
+        {
+          "referenceId": 86,
+          "hanzi": "家",
+          "pinyin": "jiā"
+        },
+        {
+          "referenceId": 191,
+          "hanzi": "书店",
+          "pinyin": "shūdiàn"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-11-q",
+        "status": "pending",
+        "promptVi": "这儿 chỉ gì?",
+        "options": [
+          "Hiệu sách được đếm bằng 家",
+          "Khu vực quanh người nói",
+          "Một thời điểm trong ngày"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-12",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-04",
+      "target": "那儿",
+      "kind": "distal-place-er",
+      "hanzi": "我朋友住在那儿。",
+      "pinyinStandard": "Wǒ péngyou zhù zài nàr.",
+      "meaningVi": "Bạn tôi sống ở đó.",
+      "contextVi": "Người nói chỉ một khu nhà đã nhắc tới ở xa hơn.",
+      "explanationVi": "那儿 là nơi cư trú trong cụm 住在那儿. Dạng này minh họa vị trí sau động từ; nàr có âm cuốn lưỡi. 我朋友 là cách nói thân thuộc, có thể nói 我的朋友.",
+      "tokens": [
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 156,
+          "hanzi": "朋友",
+          "pinyin": "péngyou"
+        },
+        {
+          "referenceId": 294,
+          "hanzi": "住",
+          "pinyin": "zhù"
+        },
+        {
+          "referenceId": 271,
+          "hanzi": "在",
+          "pinyin": "zài"
+        },
+        {
+          "referenceId": 140,
+          "hanzi": "那儿",
+          "pinyin": "nàr"
+        }
+      ],
+      "targetIndex": 4,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-12-q",
+        "status": "pending",
+        "promptVi": "那儿 chỉ thông tin nào?",
+        "options": [
+          "Người bạn đang được nhắc tới",
+          "Thời gian người bạn ở nhà",
+          "Nơi người bạn sống đã được chỉ ra"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-13",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-04",
+      "target": "这里",
+      "kind": "near-place",
+      "hanzi": "这里有很多书。",
+      "pinyinStandard": "Zhèlǐ yǒu hěn duō shū.",
+      "meaningVi": "Ở đây có rất nhiều sách.",
+      "contextVi": "Người nói đang ở trong phòng đọc, nói về sách có tại phòng.",
+      "explanationVi": "这里 chỉ nơi chốn; 很多书 là lượng sách ở nơi đó. 多 trong 很多 là nghĩa nhiều, không phải chức năng nghi vấn 多大. Giữ 这里 như một mục từ.",
+      "tokens": [
+        {
+          "referenceId": 282,
+          "hanzi": "这里",
+          "pinyin": "zhèlǐ"
+        },
+        {
+          "referenceId": 263,
+          "hanzi": "有",
+          "pinyin": "yǒu"
+        },
+        {
+          "referenceId": 79,
+          "hanzi": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "referenceId": 46,
+          "hanzi": "多",
+          "pinyin": "duō"
+        },
+        {
+          "referenceId": 190,
+          "hanzi": "书",
+          "pinyin": "shū"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-13-q",
+        "status": "pending",
+        "promptVi": "这里 đang chỉ gì?",
+        "options": [
+          "Phòng đọc nơi người nói đang đứng",
+          "Số lượng sách",
+          "Một người đang đọc sách"
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-14",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-04",
+      "target": "那里",
+      "kind": "distal-place",
+      "hanzi": "爸爸在那里工作。",
+      "pinyinStandard": "Bàba zài nàlǐ gōngzuò.",
+      "meaningVi": "Bố làm việc ở đó.",
+      "contextVi": "Người nói vừa chỉ nơi làm việc của bố trên đường đi.",
+      "explanationVi": "那里 chỉ nơi làm việc đã xác định trong cụm 在那里 trước 工作. Nguồn HSK ghi nàlǐ; CC-CEDICT ghi na4 li5, giữ dạng nguồn trong bản nháp, không chấm biến thể trước khi duyệt audio.",
+      "tokens": [
+        {
+          "referenceId": 3,
+          "hanzi": "爸爸",
+          "pinyin": "bàba"
+        },
+        {
+          "referenceId": 271,
+          "hanzi": "在",
+          "pinyin": "zài"
+        },
+        {
+          "referenceId": 139,
+          "hanzi": "那里",
+          "pinyin": "nàlǐ"
+        },
+        {
+          "referenceId": 63,
+          "hanzi": "工作",
+          "pinyin": "gōngzuò"
+        }
+      ],
+      "targetIndex": 2,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-14-q",
+        "status": "pending",
+        "promptVi": "那里 chỉ gì?",
+        "options": [
+          "Người bố",
+          "Nơi bố làm việc",
+          "Công việc của người bố"
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-15",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-04",
+      "target": "这些",
+      "kind": "near-set",
+      "hanzi": "这些苹果很大。",
+      "pinyinStandard": "Zhèxiē píngguǒ hěn dà.",
+      "meaningVi": "Những quả táo này rất to.",
+      "contextVi": "Người nói chỉ một nhóm táo đặt gần mình.",
+      "explanationVi": "这些 bổ nghĩa cho 苹果, chỉ tập hợp đã xác định; không thêm 个 trong mẫu 这些苹果. Không tự suy số lượng chính xác từ 些.",
+      "tokens": [
+        {
+          "referenceId": 284,
+          "hanzi": "这些",
+          "pinyin": "zhèxiē"
+        },
+        {
+          "referenceId": 159,
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ"
+        },
+        {
+          "referenceId": 79,
+          "hanzi": "很",
+          "pinyin": "hěn"
+        },
+        {
+          "referenceId": 25,
+          "hanzi": "大",
+          "pinyin": "dà"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-15-q",
+        "status": "pending",
+        "promptVi": "这些苹果 chỉ những quả táo nào?",
+        "options": [
+          "Tất cả táo ở mọi nơi",
+          "Một quả táo duy nhất",
+          "Nhóm táo đang được chỉ ở gần"
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-pronoun-supplement-16",
+      "status": "pending",
+      "unitId": "hsk1-grammar-partial-04",
+      "target": "那些",
+      "kind": "distal-set",
+      "hanzi": "我想买那些衣服。",
+      "pinyinStandard": "Wǒ xiǎng mǎi nàxiē yīfu.",
+      "meaningVi": "Tôi muốn mua những món quần áo kia.",
+      "contextVi": "Người mua chỉ nhóm quần áo đặt ở phía xa hơn.",
+      "explanationVi": "那些 bổ nghĩa cho 衣服, chỉ nhóm đã được xác định qua tình huống; không phải 哪些 hỏi chọn mục nào. Không suy số lượng cụ thể từ 些.",
+      "tokens": [
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 233,
+          "hanzi": "想",
+          "pinyin": "xiǎng"
+        },
+        {
+          "referenceId": 116,
+          "hanzi": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "referenceId": 141,
+          "hanzi": "那些",
+          "pinyin": "nàxiē"
+        },
+        {
+          "referenceId": 255,
+          "hanzi": "衣服",
+          "pinyin": "yīfu"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-pronoun-supplement-16-q",
+        "status": "pending",
+        "promptVi": "Người nói muốn mua nhóm nào?",
+        "options": [
+          "Nhóm quần áo ở phía kia đã được chỉ",
+          "Những món chưa xác định, đang hỏi người nghe chọn",
+          "Một nhóm quần áo ở gần người nói"
+        ],
+        "correctIndex": 0
+      }
+    }
+  ],
+  "pendingGates": [
+    {
+      "id": "independent-content-review",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "syllabus-provenance",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "owner",
+      "status": "pending",
+      "evidence": []
+    }
+  ]
+}
