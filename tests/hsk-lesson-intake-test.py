@@ -106,6 +106,47 @@ class TestLessonIntake(unittest.TestCase):
         lesson.update(title_pinyin='m')
         self.assertNotIn('pinyin-coverage-shortfall', codes(lessons, ref))
 
+    def test_dialogue_and_listening_reading_pairs(self):
+        lessons, ref = fixture()
+        lesson = lessons['lessons'][0]
+        lesson['dialogues'][0]['lines'] = [
+            {'hanzi': '甲乙丙丁。', 'pinyin': 'jiǎ yǐ'},
+            {'hanzi': '花儿', 'pinyin': 'huār'}]
+        item = lesson['exercises'][0]
+        item.update(audio_script_zh='甲乙丙丁', audio_script_pinyin='jiǎ yǐ')
+        result = report(lessons, ref)
+        findings = [f for f in result['findings'] if f['code'] == 'pinyin-coverage-shortfall']
+        self.assertEqual(len(findings), 2)
+        self.assertEqual({f['field'] for f in findings}, {'dialogue', 'audio_script'})
+        self.assertEqual(next(f for f in findings if f['field'] == 'dialogue')['line'], 1)
+        self.assertEqual(result['summary'], {'review': 2})
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+        lesson['dialogues'][0]['lines'][0]['pinyin'] = 'jiǎ yǐ bǐng dīng'
+        item['audio_script_pinyin'] = 'jiǎ yǐ bǐng dīng'
+        self.assertEqual(report(lessons, ref)['summary'], {})
+
+    def test_dialogue_and_audio_invalid_pairs_and_optional_shapes(self):
+        lessons, ref = fixture()
+        lesson = lessons['lessons'][0]
+        dialogue = lesson['dialogues'][0]
+        item = lesson['exercises'][0]
+        dialogue['lines'] = []
+        item['audio_script_zh'] = '甲乙'
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'blocking': 2})
+        self.assertEqual({f['code'] for f in result['findings']},
+                         {'invalid-dialogue-lines-shape', 'invalid-pinyin-pair-shape'})
+        dialogue['lines'] = [None, {'hanzi': '甲', 'pinyin': ' '}]
+        item['audio_script_pinyin'] = 1
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'blocking': 3})
+        self.assertIn('invalid-dialogue-line-shape', {f['code'] for f in result['findings']})
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+        del dialogue['lines']
+        del item['audio_script_zh']
+        del item['audio_script_pinyin']
+        self.assertEqual(report(lessons, ref)['summary'], {})
+
     def test_valid_coverage_and_report_privacy(self):
         lessons, ref = fixture()
         result = report(lessons, ref)

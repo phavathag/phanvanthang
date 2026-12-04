@@ -93,6 +93,32 @@ def check_reading_coverage(hanzi, pinyin, loc, flag):
              minimum_syllables=minimum, vowel_upper_bound=upper)
 
 
+def check_reading_pair(item, zh_key, pinyin_key, loc, flag):
+    """Validate an observed text/reading pair without exposing source text."""
+    zh, pinyin = item.get(zh_key), item.get(pinyin_key)
+    if any(not isinstance(v, str) or not v.strip() or len(v) > 10000
+           for v in (zh, pinyin)):
+        flag('invalid-pinyin-pair-shape', **loc)
+        return
+    check_reading_coverage(zh, pinyin, loc, flag)
+
+
+def check_dialogue_readings(item, loc, flag):
+    # Other dialogue formats remain outside this check.
+    if 'lines' not in item:
+        return
+    lines = item['lines']
+    if not isinstance(lines, list) or not 1 <= len(lines) <= 500:
+        flag('invalid-dialogue-lines-shape', **loc)
+        return
+    for ordinal, line in enumerate(lines, 1):
+        line_loc = {**loc, 'line': ordinal, 'field': 'dialogue'}
+        if not isinstance(line, dict):
+            flag('invalid-dialogue-line-shape', **line_loc)
+            continue
+        check_reading_pair(line, 'hanzi', 'pinyin', line_loc, flag)
+
+
 def fields(row):
     require(isinstance(row.get('pos'), list) and len(row['pos']) <= 32)
     pos = tuple(word(p) for p in row['pos'])
@@ -364,8 +390,14 @@ def audit(lesson_bytes, reference_bytes):
                 if ident in item_ids:
                     flag('duplicate-content-id', **iloc)
                 item_ids.add(ident)
+                if kind == 'dialogues':
+                    check_dialogue_readings(item, iloc, flag)
                 if kind == 'exercises':
                     skill = word(item.get('skill'))
+                    if skill == 'listening' and ('audio_script_zh' in item
+                                                 or 'audio_script_pinyin' in item):
+                        check_reading_pair(item, 'audio_script_zh', 'audio_script_pinyin',
+                                           {**iloc, 'field': 'audio_script'}, flag)
                     exercise_type = word(item.get('type'))
                     if level == '1':
                         check_beginner_exercise(item, skill, exercise_type, iloc, flag,
