@@ -1,0 +1,89 @@
+{
+  "format": "pvt-hsk1-l2-distractor-revision-v1",
+  "status": "candidate-not-applied-to-source",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "sourceBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385",
+  "scope": "two-items-distractors-only",
+  "gates": {
+    "language": "pending",
+    "pinyin": "pending",
+    "difficulty": "pending",
+    "accessibility": "pending",
+    "audio": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "changes": [
+    {
+      "slot": 6,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-06",
+      "sourceAnswerId": "B",
+      "replacements": [
+        {
+          "id": "A",
+          "text": {
+            "zh": "医院在这儿。",
+            "pinyin": "Yīyuàn zài zhèr.",
+            "referenceIds": [
+              257,
+              271,
+              283
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "text": {
+            "zh": "我九点去医院。",
+            "pinyin": "Wǒ jiǔ diǎn qù yīyuàn.",
+            "referenceIds": [
+              221,
+              95,
+              33,
+              167,
+              257
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "怎么去 hỏi cách đi. 坐车去 trả lời phương tiện; A nói vị trí bệnh viện, C nói giờ đi, không trực tiếp trả lời cách di chuyển."
+    },
+    {
+      "slot": 10,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-10",
+      "sourceAnswerId": "B",
+      "replacements": [
+        {
+          "id": "A",
+          "text": {
+            "zh": "衣服在椅子上。",
+            "pinyin": "Yīfu zài yǐzi shàng.",
+            "referenceIds": [
+              255,
+              271,
+              260,
+              175
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "text": {
+            "zh": "我想买那件衣服。",
+            "pinyin": "Wǒ xiǎng mǎi nà jiàn yīfu.",
+            "referenceIds": [
+              221,
+              233,
+              116,
+              136,
+              89,
+              255
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "谁的 hỏi sở hữu. 是我姐姐的 trả lời của chị gái tôi; A nói vị trí áo, C nói ý định mua, không xác định chủ sở hữu."
+    }
+  ]
+}
