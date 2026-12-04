@@ -4,7 +4,7 @@
 ## Phạm vi và nguồn
 Đã render và đọc trực tiếp ảnh trang PDF387 (trang in 384) từ `新版HSK考试大纲1219.pdf` private Project, SHA-256 bytes `d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad`. Bảng đề cương có 联合短语、偏正短语、动宾短语、数量短语、介宾短语. Đối chiếu text trang public cùng mục tại [PDF public](https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf#page=387); chưa so byte identity public/private. Năm đơn vị R1-387-01/02/03/05/06 là ID nội bộ, không phải số mục chính thức. Cụm chủ–vị đã có gap02; cụm phương vị direct trong reverse; không sửa phân loại cũ.
 
-Đọc lại grammar HSK1 v2.0.0 bytes SHA-256 `909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5` khớp reverse: G32, G07/12/36, G50, G10/11/12/13, G28/49. Nguồn này chưa dạy độc lập các cấu trúc cụm; một số diễn giải quá tuyệt đối (和 chỉ nối danh từ, luôn cần lượng từ, vị trí địa điểm luôn trước động từ), không kế thừa nguyên quy tắc. Đối chiếu tài liệu ngữ pháp hiện đại của Đại học Ngôn ngữ Bắc Kinh [phân loại cấu trúc cụm](https://manage.eblcu.cn/specls/cls/201083/coures/unit01/01_4_B_1.html) và [tổng kết](https://manage.eblcu.cn/specls/cls/201083/coures/unit01/01_4_D.html), truy xuất 2026-12-04: phân biệt cấu trúc và chức năng, định–trung/trạng–trung, lượng từ và giới–tân. Đây là nguồn lý thuyết, không thay đề cương cấp độ. Câu mẫu, diễn giải, bản dịch và câu hỏi đều do AI soạn, không chép bài mẫu. Chưa tra riêng toàn bộ 47 mục CC-CEDICT trong lượt này, chưa phản biện độc lập/kiểm audio.
+Đọc lại grammar HSK1 v2.0.0 bytes SHA-256 `909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5` khớp reverse: G32, G07/12/36, G50, G10/11/12/13, G28/49. Nguồn này chưa dạy độc lập các cấu trúc cụm; một số diễn giải quá tuyệt đối (和 chỉ nối danh từ, luôn cần lượng từ, vị trí địa điểm luôn trước động từ), không kế thừa nguyên quy tắc. Đối chiếu tài liệu ngữ pháp hiện đại của Đại học Ngôn ngữ Bắc Kinh [phân loại cấu trúc cụm](https://manage.eblcu.cn/specls/cls/201083/coures/unit01/01_4_B_1.html) và [bài tự kiểm tra](https://manage.eblcu.cn/specls/cls/201083/coures/unit01/01_4_D.html), truy xuất 2026-12-04: phân biệt cấu trúc và chức năng, định–trung/trạng–trung, lượng từ và giới–tân. Đây là nguồn lý thuyết, không thay đề cương cấp độ. Câu mẫu, diễn giải, bản dịch và câu hỏi đều do AI soạn, không chép bài mẫu. Chưa tra riêng toàn bộ 47 mục CC-CEDICT trong lượt này, chưa phản biện độc lập/kiểm audio.
 
 Đọc 300 mục từ HSK1 trong `hsk3_all.json`: projection SHA-256 `7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466`; 47 bộ ba [referenceId,Hanzi,Pinyin] theo ID SHA-256 `f7c390df56e034f1d33960ab349b97c23032af6f32fcd404065986f1d30bb125`, 58 lượt token từ nguồn. Pinyin theo mục từ nguồn, chưa xử lý biến điệu hoặc chính tả liền/tách ở cấp văn bản. Không gán officialNumber khi migration BLOCKED. Span là chỉ số token bắt đầu từ 0, start bao gồm/end không bao gồm. Role là nhãn biên tập, không phải phân tích tự động hoặc ID chính thức.
 
@@ -18,7 +18,7 @@
 
 Trong các ví dụ, hai thành phần danh từ có quan hệ ngang hàng; 和 nối chúng thành một cụm liên hợp. Cả cụm có thể làm chủ ngữ hoặc tân ngữ. Loại cấu trúc bên trong cụm khác với chức năng của cụm trong câu.
 
-**Lưu ý:** Không suy rằng mọi cụm có 和 đều là liên hợp: 和 cũng có thể dẫn người cùng tham gia hành động. Cụm liên hợp không giới hạn ở danh từ và không nhất thiết luôn có 和; lô này chỉ luyện mẫu danh từ.
+**Lưu ý:** Không suy rằng mọi cụm có 和 đều là liên hợp: 和 cũng có thể dẫn người cùng tham gia hành động. Cụm liên hợp không giới hạn ở danh từ, có thể có hơn hai thành phần và không nhất thiết dùng 和. Quan hệ ngang hàng không đồng nghĩa mọi thứ tự đều tự nhiên; lô này chỉ luyện mẫu danh từ.
 
 **Phần còn thiếu:** Còn luyện liên hợp không dùng 和 và các kiểu thành phần khác phù hợp cấp.
 
@@ -56,7 +56,7 @@ Cụm nào là tân ngữ liên hợp của 买?
 
 **Mẫu:** Định ngữ + (的) + danh từ trung tâm; trạng ngữ + động từ/tính từ trung tâm.
 
-Cụm thiên chính gồm thành phần phụ bổ nghĩa cho thành phần trung tâm. Trong 新衣服 và 她的手机, danh từ là trung tâm; trong 非常高兴, 高兴 là trung tâm được phó từ mức độ bổ nghĩa.
+Cụm thiên chính gồm thành phần phụ bổ nghĩa cho thành phần trung tâm. Trong 新衣服 và 她的手机, danh từ là trung tâm (định–trung); trong 非常高兴, tính từ 高兴 là trung tâm được phó từ mức độ bổ nghĩa (trạng–trung). Hai loại cùng thuộc thiên chính, không đồng nghĩa cả hai là cụm danh từ.
 
 **Lưu ý:** Không thêm 的 một cách máy móc vào mọi cụm, hoặc coi 非常高兴 là cụm động–tân. Phân tích cả cấu trúc bên trong và vai trò của cụm; các ví dụ không bao quát mọi trường hợp.
 
@@ -84,11 +84,11 @@ Trong 新衣服, từ trung tâm là gì?
 
 Trong 她的手机, 她的 đóng vai trò gì?
 
-- A. Tân ngữ của 贵
+- A. Chủ ngữ độc lập của câu
 - B. Định ngữ bổ nghĩa cho 手机
-- C. Vị ngữ của câu
+- C. Trạng ngữ chỉ mức độ
 
-Đáp án dự kiến: B. 的 nối thành phần bổ nghĩa 她 với danh từ trung tâm 手机.
+Đáp án dự kiến: B. 她 nêu người sở hữu, 的 nối thành phần bổ nghĩa với danh từ trung tâm 手机.
 
 **Ví dụ 3:** 他们非常高兴。 — Tāmen fēicháng gāoxìng. — Họ rất vui.
 
@@ -110,7 +110,7 @@ Trong 非常高兴, thành phần trung tâm là gì?
 
 **Mẫu:** Động từ + tân ngữ (ở đây là danh từ).
 
-Cụm động–tân gồm động từ và thành phần chịu hoặc liên quan đến hành động của động từ đó. Trong 看电影 và 喝牛奶, động từ nêu hành động, danh từ nêu đối tượng. Cả cụm có thể nằm sau 想 hoặc 喜欢.
+Cụm động–tân gồm động từ và tân ngữ do động từ chi phối. Trong 看电影 và 喝牛奶, động từ nêu hành động, danh từ nêu đối tượng của hành động. Cả cụm có thể đứng sau 想 hoặc 喜欢 trong hai mẫu này; không phải mọi thành phần đứng sau động từ đều là tân ngữ.
 
 **Lưu ý:** Không coi mọi từ đứng sau động từ là tân ngữ; có thể là bổ ngữ, hoặc phần khác. Không đồng nhất phân tích cấu trúc cụm với từ ghép/từ ly hợp; các mẫu ở đây chọn hai thành phần từ vựng riêng.
 
@@ -130,19 +130,19 @@ Trong 看电影, 电影 giữ vai trò nào?
 
 Đáp án dự kiến: A. 看 nêu hành động xem, 电影 nêu đối tượng được xem.
 
-**Ví dụ 2:** 我们喜欢喝牛奶。 — Wǒmen xǐhuan hē niúnǎi. — Chúng tôi thích uống sữa.
+**Ví dụ 2:** 我们喜欢喝牛奶。 — Wǒmen xǐhuan hē niúnǎi. — Chúng tôi thích uống sữa bò.
 
 **Cụm phân tích:** 喝牛奶 (token [2, 4); verb-object).
 
 喝牛奶 là cụm động–tân nêu hoạt động được yêu thích.
 
-Cụm nào có cấu trúc động–tân chỉ việc uống sữa?
+Trong 我们喜欢喝牛奶, cụm nào gồm động từ 喝 và tân ngữ của nó?
 
 - A. 我们喜欢
 - B. 喜欢喝
 - C. 喝牛奶
 
-Đáp án dự kiến: C. 喝 là động từ chỉ uống, 牛奶 là tân ngữ.
+Đáp án dự kiến: C. 喝 là động từ, 牛奶 (sữa bò) là tân ngữ trực tiếp của 喝; không cắt cụm giữa 喜欢 và 喝.
 
 ### hsk1-grammar-partial-19 — Cụm số lượng (R1-387-05)
 
@@ -152,7 +152,7 @@ Cụm nào có cấu trúc động–tân chỉ việc uống sữa?
 
 三件 và 两本 là cụm số lượng; khi đặt trước 衣服 hoặc 书, chúng nêu số lượng của đối tượng. 件 phù hợp với quần áo trong ví dụ, 本 phù hợp với sách. Chọn 两 trước 本 trong mẫu đếm này.
 
-**Lưu ý:** Không đánh đồng cả 三件衣服 với phần số lượng 三件. Không áp dụng một lượng từ cho mọi danh từ, hoặc suy mọi biểu đạt số lượng đều bắt buộc có lượng từ độc lập.
+**Lưu ý:** Không đánh đồng cả 三件衣服 với phần số lượng 三件. 件 đếm từng món quần áo ở đây, không mặc nhiên là một bộ. Không áp dụng một lượng từ cho mọi danh từ, hoặc suy mọi biểu đạt số lượng đều bắt buộc có lượng từ độc lập. 两本 ghi thanh gốc liǎng běn theo nguồn; biến điệu thanh ba trong lời nói là vấn đề phát âm riêng, chưa kiểm audio.
 
 **Phần còn thiếu:** Còn luyện lượng bất định, cụm số lượng làm thành phần khác và lựa chọn lượng từ trong nhiều ngữ cảnh.
 
@@ -176,13 +176,13 @@ Trong 三件衣服, cụm số lượng là phần nào?
 
 两本 là cụm số lượng bổ nghĩa cho 书.
 
-本 trong 两本书 giữ chức năng nào?
+Trong 两本书, cụm 两本 giữ chức năng nào?
 
-- A. Danh lượng từ đi với sách
-- B. Danh từ chỉ sách
-- C. Động từ chỉ việc mua
+- A. Nêu số lượng sách
+- B. Nêu người sở hữu sách
+- C. Nêu đặc điểm của sách
 
-Đáp án dự kiến: A. 两 là số từ, 本 là lượng từ; 书 là danh từ trung tâm.
+Đáp án dự kiến: A. 两 là số từ, 本 là lượng từ; cả 两本 nêu số lượng của danh từ trung tâm 书.
 
 ### hsk1-grammar-partial-20 — Cụm giới–tân (R1-387-06)
 
@@ -190,7 +190,7 @@ Trong 三件衣服, cụm số lượng là phần nào?
 
 **Mẫu:** Giới từ + danh từ/cụm danh từ; trong mẫu: cụm giới–tân đứng trước động từ.
 
-在学校 nêu nơi học, 和妈妈 nêu người cùng tham gia, 对学生 nêu đối tượng hướng tới của hành động nói. Trong ba câu, cả cụm làm trạng ngữ. Phân tích dựa trên ngữ cảnh, không dựa duy nhất vào mặt chữ.
+在学校 nêu nơi học, 和妈妈 nêu người cùng tham gia, 对学生 nêu đối tượng hướng tới của hành động nói. Trong ba câu, cả cụm làm trạng ngữ. Giới từ và thành phần được dẫn tạo một cụm; phân biệt chức năng của cả cụm với cấu trúc bên trong. Các ví dụ chỉ luyện vị trí trước động từ, không quy định mọi cụm giới–tân đều làm trạng ngữ.
 
 **Lưu ý:** Không đồng nhất 在 chỉ nơi chốn với 在 tiếp diễn; 和 trong mẫu này dẫn người cùng đi chứ không tạo cụm chủ ngữ liên hợp với 弟弟; 对 ở đây không mang nghĩa đúng. Không suy vị trí trạng ngữ luôn cố định ở mọi kết cấu.
 
@@ -224,21 +224,23 @@ Cụm giới–tân 在学校 cho biết điều gì?
 
 Đáp án dự kiến: A. 和 dẫn 妈妈; cả cụm cho biết người cùng đi, 明天 là thời gian.
 
-**Ví dụ 3:** 老师对学生说话。 — Lǎoshī duì xuéshēng shuōhuà. — Thầy/cô nói chuyện với học sinh.
+**Ví dụ 3:** 老师对学生说话。 — Lǎoshī duì xuéshēng shuōhuà. — Thầy/cô nói với học sinh.
 
 **Cụm phân tích:** 对学生 (token [1, 3); preposition-target).
 
 对学生 chỉ đối tượng mà lời nói hướng tới.
 
-对学生 trong câu chỉ điều gì?
+Trong 老师对学生说话, 对 dẫn thành phần nào?
 
-- A. Lời nói đúng hay sai
+- A. Thời gian của lời nói
 - B. Đối tượng hướng tới của lời nói
 - C. Địa điểm nói chuyện
 
-Đáp án dự kiến: B. 对 dẫn 学生 là đối tượng hướng tới, không phải tính từ mang nghĩa đúng.
+Đáp án dự kiến: B. 对 dẫn 学生 là đối tượng lời nói hướng tới; cả 对学生 làm trạng ngữ cho 说话, không phải tính từ nghĩa đúng.
 
 ## Kiểm định và giới hạn
+Xem [hồ sơ rà soát partial04](HSK1_GRAMMAR_PARTIAL_BATCH_04_REVIEW.md): sửa 4 câu hỏi, 2 bản dịch và diễn giải; bảo toàn Hanzi/Pinyin/token/role/span/ID/khóa. Checker chặn dấu câu hoặc khoảng trắng chen giữa token trong 12 câu đơn giản của lô; ledger chưa nghiệm thu.
+
 5 nhóm/12 ví dụ/12 MCQ, 12 span, khóa A/B/C 4/4/4, không trùng 82 mẫu cũ sau khi bỏ dấu câu và khoảng trắng. Tổng 20/35 partial có draft bổ sung, 15 chưa có; reverse 30/35/9 giữ nguyên. Checker kiểm cấu trúc, token, ID, role/span cố định theo lô, mirror và Pinyin; không phải parser hoặc xác minh ngữ nghĩa, không nhập giáo trình. Còn cần phản biện riêng, ledger, provenance, rights, audio, device, owner.
 
 ```sh

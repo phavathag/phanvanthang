@@ -159,3 +159,6 @@ Exact source 7a410f96925867522334a108574594eba83455a80a5c787df5594487b1b2f632, #
 
 ### Bổ sung partial04 (2026-12-04)
 [HSK1_GRAMMAR_PARTIAL_BATCH_04](HSK1_GRAMMAR_PARTIAL_BATCH_04.md): thêm 5 nhóm cấu trúc cụm PDF387 R1-387-01/02/03/05/06, 12 ví dụ/12 MCQ, 12 span theo token. Quan sát ảnh private và public cùng trang, đối chiếu BLCU; 29 JS assertions PASS, mirror/Pinyin 12/12. Tổng 20/35 partial có draft, 15 chưa có; reverse JSON 30/35/9 không đổi. NOT IMPORTED / NOT APPROVED.
+
+### Rà soát partial04 (2026-12-04)
+[HSK1_GRAMMAR_PARTIAL_BATCH_04_REVIEW](HSK1_GRAMMAR_PARTIAL_BATCH_04_REVIEW.md): rà 5 unit/12 example/12 MCQ, sửa 4 câu hỏi/2 bản dịch, 3 regression span mới, ledger 34 pending, 11 pins; 32+33 JS assertions PASS, mirror/Pinyin/span 12/12. Giữ 20/35 partial có draft, 15 chưa có, reverse 30/35/9 không đổi. NOT IMPORTED / NOT APPROVED.

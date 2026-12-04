@@ -20,7 +20,7 @@
       "goal": "Nhận diện hai thành phần ngang hàng nối bằng 和 trong cụm danh từ, phân biệt cụm làm chủ ngữ và làm tân ngữ.",
       "pattern": "Danh từ/cụm danh từ A + 和 + danh từ/cụm danh từ B.",
       "explanation": "Trong các ví dụ, hai thành phần danh từ có quan hệ ngang hàng; 和 nối chúng thành một cụm liên hợp. Cả cụm có thể làm chủ ngữ hoặc tân ngữ. Loại cấu trúc bên trong cụm khác với chức năng của cụm trong câu.",
-      "pitfall": "Không suy rằng mọi cụm có 和 đều là liên hợp: 和 cũng có thể dẫn người cùng tham gia hành động. Cụm liên hợp không giới hạn ở danh từ và không nhất thiết luôn có 和; lô này chỉ luyện mẫu danh từ.",
+      "pitfall": "Không suy rằng mọi cụm có 和 đều là liên hợp: 和 cũng có thể dẫn người cùng tham gia hành động. Cụm liên hợp không giới hạn ở danh từ, có thể có hơn hai thành phần và không nhất thiết dùng 和. Quan hệ ngang hàng không đồng nghĩa mọi thứ tự đều tự nhiên; lô này chỉ luyện mẫu danh từ.",
       "remaining": "Còn luyện liên hợp không dùng 和 và các kiểu thành phần khác phù hợp cấp.",
       "status": "draft",
       "examples": [
@@ -157,7 +157,7 @@
       ],
       "goal": "Nhận diện thành phần bổ nghĩa và thành phần trung tâm trong cụm định–trung và trạng–trung.",
       "pattern": "Định ngữ + (的) + danh từ trung tâm; trạng ngữ + động từ/tính từ trung tâm.",
-      "explanation": "Cụm thiên chính gồm thành phần phụ bổ nghĩa cho thành phần trung tâm. Trong 新衣服 và 她的手机, danh từ là trung tâm; trong 非常高兴, 高兴 là trung tâm được phó từ mức độ bổ nghĩa.",
+      "explanation": "Cụm thiên chính gồm thành phần phụ bổ nghĩa cho thành phần trung tâm. Trong 新衣服 và 她的手机, danh từ là trung tâm (định–trung); trong 非常高兴, tính từ 高兴 là trung tâm được phó từ mức độ bổ nghĩa (trạng–trung). Hai loại cùng thuộc thiên chính, không đồng nghĩa cả hai là cụm danh từ.",
       "pitfall": "Không thêm 的 một cách máy móc vào mọi cụm, hoặc coi 非常高兴 là cụm động–tân. Phân tích cả cấu trúc bên trong và vai trò của cụm; các ví dụ không bao quát mọi trường hợp.",
       "remaining": "Còn luyện trạng ngữ bổ nghĩa động từ và điều kiện dùng 的 trong các cấu trúc khác.",
       "status": "draft",
@@ -286,12 +286,12 @@
           "exampleId": "hsk1-grammar-partial-17-ex-2",
           "promptVi": "Trong 她的手机, 她的 đóng vai trò gì?",
           "optionsVi": [
-            "Tân ngữ của 贵",
+            "Chủ ngữ độc lập của câu",
             "Định ngữ bổ nghĩa cho 手机",
-            "Vị ngữ của câu"
+            "Trạng ngữ chỉ mức độ"
           ],
           "correctIndex": 1,
-          "explanationVi": "的 nối thành phần bổ nghĩa 她 với danh từ trung tâm 手机."
+          "explanationVi": "她 nêu người sở hữu, 的 nối thành phần bổ nghĩa với danh từ trung tâm 手机."
         },
         {
           "id": "hsk1-grammar-partial-17-q-3",
@@ -317,7 +317,7 @@
       ],
       "goal": "Tách động từ trung tâm và tân ngữ trong cụm động–tân nằm bên trong câu.",
       "pattern": "Động từ + tân ngữ (ở đây là danh từ).",
-      "explanation": "Cụm động–tân gồm động từ và thành phần chịu hoặc liên quan đến hành động của động từ đó. Trong 看电影 và 喝牛奶, động từ nêu hành động, danh từ nêu đối tượng. Cả cụm có thể nằm sau 想 hoặc 喜欢.",
+      "explanation": "Cụm động–tân gồm động từ và tân ngữ do động từ chi phối. Trong 看电影 và 喝牛奶, động từ nêu hành động, danh từ nêu đối tượng của hành động. Cả cụm có thể đứng sau 想 hoặc 喜欢 trong hai mẫu này; không phải mọi thành phần đứng sau động từ đều là tân ngữ.",
       "pitfall": "Không coi mọi từ đứng sau động từ là tân ngữ; có thể là bổ ngữ, hoặc phần khác. Không đồng nhất phân tích cấu trúc cụm với từ ghép/từ ly hợp; các mẫu ở đây chọn hai thành phần từ vựng riêng.",
       "remaining": "Còn luyện tân ngữ đại từ, cụm danh từ và các dạng kết cấu khác.",
       "status": "draft",
@@ -361,7 +361,7 @@
           "id": "hsk1-grammar-partial-18-ex-2",
           "hanzi": "我们喜欢喝牛奶。",
           "pinyinStandard": "Wǒmen xǐhuan hē niúnǎi.",
-          "meaningVi": "Chúng tôi thích uống sữa.",
+          "meaningVi": "Chúng tôi thích uống sữa bò.",
           "analysisVi": "喝牛奶 là cụm động–tân nêu hoạt động được yêu thích.",
           "role": "verb-object",
           "tokens": [
@@ -409,14 +409,14 @@
         {
           "id": "hsk1-grammar-partial-18-q-2",
           "exampleId": "hsk1-grammar-partial-18-ex-2",
-          "promptVi": "Cụm nào có cấu trúc động–tân chỉ việc uống sữa?",
+          "promptVi": "Trong 我们喜欢喝牛奶, cụm nào gồm động từ 喝 và tân ngữ của nó?",
           "optionsVi": [
             "我们喜欢",
             "喜欢喝",
             "喝牛奶"
           ],
           "correctIndex": 2,
-          "explanationVi": "喝 là động từ chỉ uống, 牛奶 là tân ngữ."
+          "explanationVi": "喝 là động từ, 牛奶 (sữa bò) là tân ngữ trực tiếp của 喝; không cắt cụm giữa 喜欢 và 喝."
         }
       ]
     },
@@ -431,7 +431,7 @@
       "goal": "Nhận diện cụm số từ + lượng từ và phân biệt cụm số lượng với danh từ đi sau.",
       "pattern": "Số từ + lượng từ; cụm số lượng + danh từ.",
       "explanation": "三件 và 两本 là cụm số lượng; khi đặt trước 衣服 hoặc 书, chúng nêu số lượng của đối tượng. 件 phù hợp với quần áo trong ví dụ, 本 phù hợp với sách. Chọn 两 trước 本 trong mẫu đếm này.",
-      "pitfall": "Không đánh đồng cả 三件衣服 với phần số lượng 三件. Không áp dụng một lượng từ cho mọi danh từ, hoặc suy mọi biểu đạt số lượng đều bắt buộc có lượng từ độc lập.",
+      "pitfall": "Không đánh đồng cả 三件衣服 với phần số lượng 三件. 件 đếm từng món quần áo ở đây, không mặc nhiên là một bộ. Không áp dụng một lượng từ cho mọi danh từ, hoặc suy mọi biểu đạt số lượng đều bắt buộc có lượng từ độc lập. 两本 ghi thanh gốc liǎng běn theo nguồn; biến điệu thanh ba trong lời nói là vấn đề phát âm riêng, chưa kiểm audio.",
       "remaining": "Còn luyện lượng bất định, cụm số lượng làm thành phần khác và lựa chọn lượng từ trong nhiều ngữ cảnh.",
       "status": "draft",
       "examples": [
@@ -537,14 +537,14 @@
         {
           "id": "hsk1-grammar-partial-19-q-2",
           "exampleId": "hsk1-grammar-partial-19-ex-2",
-          "promptVi": "本 trong 两本书 giữ chức năng nào?",
+          "promptVi": "Trong 两本书, cụm 两本 giữ chức năng nào?",
           "optionsVi": [
-            "Danh lượng từ đi với sách",
-            "Danh từ chỉ sách",
-            "Động từ chỉ việc mua"
+            "Nêu số lượng sách",
+            "Nêu người sở hữu sách",
+            "Nêu đặc điểm của sách"
           ],
           "correctIndex": 0,
-          "explanationVi": "两 là số từ, 本 là lượng từ; 书 là danh từ trung tâm."
+          "explanationVi": "两 là số từ, 本 là lượng từ; cả 两本 nêu số lượng của danh từ trung tâm 书."
         }
       ]
     },
@@ -558,7 +558,7 @@
       ],
       "goal": "Nhận diện giới từ và thành phần được dẫn trong ba cụm chỉ nơi chốn, người cùng tham gia và đối tượng hướng tới.",
       "pattern": "Giới từ + danh từ/cụm danh từ; trong mẫu: cụm giới–tân đứng trước động từ.",
-      "explanation": "在学校 nêu nơi học, 和妈妈 nêu người cùng tham gia, 对学生 nêu đối tượng hướng tới của hành động nói. Trong ba câu, cả cụm làm trạng ngữ. Phân tích dựa trên ngữ cảnh, không dựa duy nhất vào mặt chữ.",
+      "explanation": "在学校 nêu nơi học, 和妈妈 nêu người cùng tham gia, 对学生 nêu đối tượng hướng tới của hành động nói. Trong ba câu, cả cụm làm trạng ngữ. Giới từ và thành phần được dẫn tạo một cụm; phân biệt chức năng của cả cụm với cấu trúc bên trong. Các ví dụ chỉ luyện vị trí trước động từ, không quy định mọi cụm giới–tân đều làm trạng ngữ.",
       "pitfall": "Không đồng nhất 在 chỉ nơi chốn với 在 tiếp diễn; 和 trong mẫu này dẫn người cùng đi chứ không tạo cụm chủ ngữ liên hợp với 弟弟; 对 ở đây không mang nghĩa đúng. Không suy vị trí trạng ngữ luôn cố định ở mọi kết cấu.",
       "remaining": "Còn luyện 在 dẫn thời gian, giới từ với đại từ và phân biệt chi tiết các chức năng khác của giới từ.",
       "status": "draft",
@@ -647,7 +647,7 @@
           "id": "hsk1-grammar-partial-20-ex-3",
           "hanzi": "老师对学生说话。",
           "pinyinStandard": "Lǎoshī duì xuéshēng shuōhuà.",
-          "meaningVi": "Thầy/cô nói chuyện với học sinh.",
+          "meaningVi": "Thầy/cô nói với học sinh.",
           "analysisVi": "对学生 chỉ đối tượng mà lời nói hướng tới.",
           "role": "preposition-target",
           "tokens": [
@@ -707,14 +707,14 @@
         {
           "id": "hsk1-grammar-partial-20-q-3",
           "exampleId": "hsk1-grammar-partial-20-ex-3",
-          "promptVi": "对学生 trong câu chỉ điều gì?",
+          "promptVi": "Trong 老师对学生说话, 对 dẫn thành phần nào?",
           "optionsVi": [
-            "Lời nói đúng hay sai",
+            "Thời gian của lời nói",
             "Đối tượng hướng tới của lời nói",
             "Địa điểm nói chuyện"
           ],
           "correctIndex": 1,
-          "explanationVi": "对 dẫn 学生 là đối tượng hướng tới, không phải tính từ mang nghĩa đúng."
+          "explanationVi": "对 dẫn 学生 là đối tượng lời nói hướng tới; cả 对学生 làm trạng ngữ cho 说话, không phải tính từ nghĩa đúng."
         }
       ]
     }

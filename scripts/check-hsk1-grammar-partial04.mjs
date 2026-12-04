@@ -42,7 +42,8 @@ export function validatePartial04(draft,inputs,prior,prior02,prior03,check03=val
    req(exact(e,['id','hanzi','pinyinStandard','meaningVi','analysisVi','tokens','role','span'])&&e.id===id+'-ex-'+(j+1)&&e.role===role&&['hanzi','pinyinStandard','meaningVi','analysisVi'].every(k=>str(e[k]))&&/^\p{Script=Han}+$/u.test(clean(e.hanzi))&&Array.isArray(e.tokens)&&e.tokens.length>=2&&e.tokens.length<=20);
    add(e.id);req(!sentences.has(clean(e.hanzi)));sentences.add(clean(e.hanzi));examples++;
    for(const t of e.tokens){req(exact(t,['hanzi','referenceId','pinyin'])&&/^\p{Script=Han}+$/u.test(t.hanzi)&&/^[\p{Script=Latin}\p{M}’'\s]+$/u.test(t.pinyin));remember(t);used.add(t.referenceId);tokens++}
-   req(clean(e.hanzi)===e.tokens.map(t=>t.hanzi).join('')&&e.hanzi.endsWith('。'));
+   // This batch uses one unbroken sentence per example; reject punctuation/whitespace hidden by normalization.
+   req(e.hanzi===e.tokens.map(t=>t.hanzi).join('')+'。');
    // These are editorial anchors, not a Chinese syntax parser.
    req(exact(e.span,['start','end','hanzi'])&&e.span.start===start&&e.span.end===end&&start>=0&&end<=e.tokens.length&&end-start>=2&&e.span.hanzi===phrase&&e.tokens.slice(start,end).map(t=>t.hanzi).join('')===phrase);
    const q=u.questions[j];req(exact(q,['id','exampleId','promptVi','optionsVi','correctIndex','explanationVi'])&&q.id===id+'-q-'+(j+1)&&q.exampleId===e.id&&str(q.promptVi)&&str(q.explanationVi)&&Array.isArray(q.optionsVi)&&q.optionsVi.length===3&&q.optionsVi.every(str)&&new Set(q.optionsVi.map(x=>x.trim().toLowerCase())).size===3&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<3);

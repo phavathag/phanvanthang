@@ -24,11 +24,14 @@ function cases(draft,md,inputs,prior,prior02,prior03,validate,mirror,verify){
  let i=cp(inputs);i.reverse.items.find(t=>t.id===draft.units[0].reverseId).state='direct';no(()=>run(draft,i));
  x=cp(draft);x.units[0].examples[0].hanzi=prior03.units[0].examples[0].hanzi;no(()=>run(x));
  no(()=>mirror(draft,md.replace(draft.units[0].questions[0].promptVi,'Sai câu hỏi')));no(()=>mirror(draft,md.replace('token [0, 3)','token [1, 3)')));
+ x=cp(draft);x.units[0].examples[0].hanzi=x.units[0].examples[0].hanzi.replace('妈妈','妈妈，');x.units[0].examples[0].pinyinStandard=x.units[0].examples[0].pinyinStandard.replace('Māma ','Māma, ');no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].hanzi=x.units[0].examples[0].hanzi.replace('妈妈','妈妈 ');no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].hanzi=x.units[0].examples[0].hanzi.replace('妈妈','妈妈。');x.units[0].examples[0].pinyinStandard=x.units[0].examples[0].pinyinStandard.replace('Māma ','Māma. ');no(()=>run(x));
  const rows=Array.from({length:300},(_,i)=>[i+1,'synthetic','ma',[],'1','synthetic']);for(const u of draft.units)for(const e of u.examples)for(const t of e.tokens)rows[t.referenceId-1]=[t.referenceId,t.hanzi,t.pinyin,[],'1','synthetic'];
  yes(verify(draft,{},()=>draft.source.referenceProjectionSha256,()=>rows)==='PINNED_REFERENCE_TOKENS_MATCH');no(()=>verify(draft,{},()=>'f'.repeat(64),()=>rows));rows[draft.units[0].examples[0].tokens[0].referenceId-1][1]='甲';no(()=>verify(draft,{},()=>draft.source.referenceProjectionSha256,()=>rows));
  return n;
 }
-test('partial04 scope, phrase spans, Pinyin, mirror, private-source verifier and cross-batch isolation',()=>equal(cases(draft,md,inputs,prior,prior02,prior03,validatePartial04,validatePartial04Markdown,verifyPartial02Reference),29));
+test('partial04 scope, phrase spans, Pinyin, mirror, private-source verifier and cross-batch isolation',()=>equal(cases(draft,md,inputs,prior,prior02,prior03,validatePartial04,validatePartial04Markdown,verifyPartial02Reference),32));
 test('partial04 CLI integrity only, rejects apply and hides private paths',()=>{
  const path=fileURLToPath(new URL('../scripts/check-hsk1-grammar-partial04.mjs',import.meta.url));
  let r=spawnSync(process.execPath,[path],{encoding:'utf8'});equal(r.status,0);const report=JSON.parse(r.stdout);equal(report.sourceCheck,'NOT_RUN');equal(report.reviewStatus,'PENDING');equal(report.approval,'NOT IMPORTED / NOT APPROVED');
