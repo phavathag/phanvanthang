@@ -765,6 +765,62 @@ class TestLessonIntake(unittest.TestCase):
         item.update(type='short_paragraph', skill='writing')
         self.assertEqual(codes(lessons, ref), {'exercise-type-unchecked'})
 
+    def test_assessment_reuse_same_lesson_exact_matches_and_privacy(self):
+        lessons, ref = grouped_fixture()
+        lesson = lessons['lessons'][0]
+        point = lesson['grammar_points'][0]
+        point['examples'] = [
+            {'hanzi': '甲乙。', 'pinyin': 'jiǎ yǐ', 'meaning_vi': 'private-gloss'},
+            {'hanzi': ' 甲乙。 ', 'pinyin': 'jiǎ yǐ', 'meaning_vi': 'private-gloss'}]
+        exercise = lesson['exercises'][0]
+        exercise.update(audio_script_zh=' 甲乙。 ', audio_script_pinyin='jiǎ yǐ')
+        lesson['exercises'].insert(0, {
+            'id': 'private-translation', 'skill': 'translation',
+            'type': 'vi_to_zh_translation', 'sample_answer_zh': '甲乙。'})
+        lesson['exercises'].append({
+            'id': 'private-other-audio', 'skill': 'listening', 'type': 'true_false',
+            'answer': False, 'audio_script_zh': '甲乙。', 'audio_script_pinyin': 'jiǎ yǐ'})
+        lesson['exercises'].append({
+            'id': 'private-different-translation', 'skill': 'translation',
+            'type': 'vi_to_zh_translation', 'sample_answer_zh': '甲乙！'})
+        lesson['exercises'].append({
+            'id': 'private-missing-sample', 'skill': 'translation',
+            'type': 'vi_to_zh_translation', 'sample_answer_zh': None})
+        lessons['lessons'][1]['exercises'].append({
+            'id': 'private-cross-lesson-translation', 'skill': 'translation',
+            'type': 'vi_to_zh_translation', 'sample_answer_zh': '甲乙。'})
+        lessons['metadata']['total_exercises'] = 8
+        result = report(lessons, ref)
+        self.assertEqual(result['assessment_reuse_scope'],
+                         'exact-same-lesson-nfc-trim-editorial-review')
+        reuse = [f for f in result['findings'] if f['code'] in (
+            'listening-reuses-grammar-example', 'translation-reuses-listening-script')]
+        self.assertEqual(reuse, [
+            {'code': 'listening-reuses-grammar-example', 'severity': 'review',
+             'lesson': 1, 'group': 'exercises', 'item': 2, 'grammar_item': 1, 'example': 1},
+            {'code': 'listening-reuses-grammar-example', 'severity': 'review',
+             'lesson': 1, 'group': 'exercises', 'item': 3, 'grammar_item': 1, 'example': 1},
+            {'code': 'translation-reuses-listening-script', 'severity': 'review',
+             'lesson': 1, 'group': 'exercises', 'item': 1, 'listening_item': 2}])
+        self.assertNotIn('private-', json.dumps(result))
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+        self.assertNotIn('blocking', result['summary'])
+        # No punctuation stripping, cross-lesson matching or invalid-text match.
+        exercise['audio_script_zh'] = '甲乙！'
+        lesson['exercises'][2]['audio_script_zh'] = '甲乙？'
+        reuse = [f for f in report(lessons, ref)['findings']
+                 if f['code'].startswith('listening-reuses-')]
+        self.assertEqual(reuse, [])
+        # The observed advanced format does not change beginner audit scope.
+        lessons, ref = fixture()
+        lessons['lessons'][0]['grammar_points'][0]['examples'] = [
+            {'hanzi': '甲乙。', 'pinyin': 'jiǎ yǐ', 'meaning_vi': 'private-gloss'}]
+        lessons['lessons'][0]['exercises'][0].update(
+            audio_script_zh='甲乙。', audio_script_pinyin='jiǎ yǐ')
+        result = report(lessons, ref)
+        self.assertNotIn('assessment_reuse_scope', result)
+        self.assertNotIn('listening-reuses-grammar-example', codes(lessons, ref))
+
     def test_advanced_writing_counts_distinct_bank_terms_at_both_levels(self):
         for level, kind, phrase in (('6', 'summary_or_essay', 'vận dụng'),
                                     ('7-9', 'academic_commentary', 'lồng ghép')):

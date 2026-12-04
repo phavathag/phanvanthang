@@ -241,6 +241,47 @@ def check_reading_passage(lesson, loc, flag):
             seen.setdefault(key, set()).add(normalized_answer)
 
 
+
+def check_reused_assessment_material(lesson, loc, flag):
+    """Flag exact same-lesson reuse for editorial review, never grade it."""
+    def text_key(value):
+        if isinstance(value, str) and value.strip() and len(value) <= 10000:
+            return nfc(value).strip()
+        return None
+
+    grammar = {}
+    for gi, point in enumerate(lesson['grammar_points'], 1):
+        examples = point.get('examples')
+        if not isinstance(examples, list) or not 1 <= len(examples) <= 500:
+            continue
+        for ei, example in enumerate(examples, 1):
+            if isinstance(example, dict):
+                key = text_key(example.get('hanzi'))
+                if key is not None:
+                    grammar.setdefault(key, (gi, ei))
+
+    listening = {}
+    for ii, item in enumerate(lesson['exercises'], 1):
+        if item.get('skill') != 'listening':
+            continue
+        key = text_key(item.get('audio_script_zh'))
+        if key is None:
+            continue
+        listening.setdefault(key, ii)
+        if key in grammar:
+            gi, ei = grammar[key]
+            flag('listening-reuses-grammar-example', 'review', **loc,
+                 group='exercises', item=ii, grammar_item=gi, example=ei)
+
+    for ii, item in enumerate(lesson['exercises'], 1):
+        if item.get('skill') != 'translation' or item.get('type') != 'vi_to_zh_translation':
+            continue
+        key = text_key(item.get('sample_answer_zh'))
+        if key is not None and key in listening:
+            flag('translation-reuses-listening-script', 'review', **loc,
+                 group='exercises', item=ii, listening_item=listening[key])
+
+
 def fields(row):
     require(isinstance(row.get('pos'), list) and len(row['pos']) <= 32)
     pos = tuple(word(p) for p in row['pos'])
@@ -634,6 +675,8 @@ def audit(lesson_bytes, reference_bytes):
                             flag('invalid-boolean-key', **iloc)
                         elif skill == 'listening':
                             listening_keys.append(answer)
+        if level in ('4', '5', '6', '7-9'):
+            check_reused_assessment_material(lesson, loc, flag)
         summaries.append({'lesson': li, **counts})
     module_summaries = []
     for ordinal, ids in enumerate(module_ids, 1):
@@ -697,6 +740,8 @@ def audit(lesson_bytes, reference_bytes):
         report['exercise_check_scope'] = 'observed-hsk5-exercise-shapes-not-grading'
     if level in ('5', '6', '7-9'):
         report['writing_check_scope'] = 'observed-bank-contiguous-strings-not-grading'
+    if level in ('4', '5', '6', '7-9'):
+        report['assessment_reuse_scope'] = 'exact-same-lesson-nfc-trim-editorial-review'
     if grouped:
         report.update(module_partition_scope='source-editorial-only-not-official-levels',
                       modules=module_summaries)
