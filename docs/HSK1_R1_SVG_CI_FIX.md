@@ -21,3 +21,6 @@ PASS chromium: 6 prompts x 2 widths, 6 image decodes and distinct screenshots pe
 
 ## Gate
 Giữ 20/20 reading draft slots +3 demo, 0/20 listening; 7 R1 gates và các gate prior pending. Full sample ZIP mounted thiếu bytes (192937984 vs 395322335) theo review trước, chưa xác minh full sample/audio/rights. Dev.20.19 candidate/runtime/catalog/schema/learner data/Blueprint/deps/main/production không đổi; các ledger trước giữ nguyên. Physical/audio/timing/owner/PR1 native pending; migration BLOCKED; 0đ. Không merge/deploy/import. Tiếp theo exact CI của bản sửa; chỉ khi cả hai job browser và test PASS mới soạn L1 script-only 5 câu + demo, 3 ảnh/câu và provenance/checker.
+
+### Kết quả exact CI sau bản sửa
+HEAD `b4bc5f915709a616a46a75b1807b078b3a24523d1579622842ab3d46a21977be`: #294/#295 completed/success, 4/4 jobs; hai browser logs ghi Chromium (240,200), WebKit (120,100), negative controls PASS. R1 regression không tái hiện; không tự phê duyệt visual/accessibility/runtime. Xem [milestone L1](HSK1_LISTENING_PILOT_01.md).

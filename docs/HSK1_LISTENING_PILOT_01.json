@@ -1,0 +1,419 @@
+{
+  "format": "pvt-hsk1-listening-l1-v1",
+  "id": "pvt-hsk1-listening-pilot01",
+  "status": "draft",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "origin": "original-ai-draft",
+  "scope": "listening-part-1-script-only",
+  "snapshotBlob": "91944886f6e90781a3f3e4160fd86899385dcba14e83715b9fa7e8c27bf66774",
+  "readingR1Blob": "4fad866af7227723d50c005e4445a77f0029e094bfcb20d32934da67ecde09be",
+  "sourceEvidence": {
+    "illustration": "https://indopanda.co.id/wp-content/uploads/2026/01/HSK-3.0-HSK-1-Model-Test.pdf",
+    "illustrationPdfPage": 3,
+    "syllabus": "新版HSK考试大纲1219.pdf",
+    "vocabulary": "hsk3_all.json",
+    "fullSampleVerified": false,
+    "rawSourceIdentityVerified": false
+  },
+  "audioPolicy": {
+    "status": "script-only",
+    "renderedAudio": false,
+    "localVoiceVerified": false,
+    "remoteFallbackAllowed": false,
+    "playbackCount": null,
+    "timingVerified": false
+  },
+  "gates": {
+    "languageReview": "pending",
+    "pinyinReview": "pending",
+    "visualReview": "pending",
+    "accessibility": "pending",
+    "audioReview": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "vocabulary": [
+    {
+      "referenceId": 7,
+      "hanzi": "半",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 9,
+      "hanzi": "杯子",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 33,
+      "hanzi": "点",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 36,
+      "hanzi": "电脑",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 60,
+      "hanzi": "个",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 84,
+      "hanzi": "鸡蛋",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 111,
+      "hanzi": "两",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 113,
+      "hanzi": "六",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 126,
+      "hanzi": "面包",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 198,
+      "hanzi": "四",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 226,
+      "hanzi": "下",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 254,
+      "hanzi": "一",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 263,
+      "hanzi": "有",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 295,
+      "hanzi": "桌子",
+      "syllabusPdfPage": 87
+    }
+  ],
+  "part": {
+    "part": 1,
+    "kind": "per-item-three-picture-choice",
+    "instructionVi": "Nghe và chọn hình phù hợp trong ba phương án. Bản thảo chỉ có kịch bản, chưa phát âm thanh.",
+    "example": {
+      "id": "pvt-hsk1-listening-pilot01-l1-example",
+      "script": {
+        "zh": "两个杯子",
+        "pinyin": "Liǎng gè bēizi",
+        "referenceIds": [
+          111,
+          60,
+          9
+        ]
+      },
+      "audio": null,
+      "options": [
+        {
+          "id": "A",
+          "path": "docs/hsk1-listening-l1-assets/example-a.svg",
+          "gitBlob": "1c4d02223161c622813e30258955c3d82f9b3183a1c95a84d209cbf3e3237e5a",
+          "bytes": 447,
+          "width": 240,
+          "height": 200,
+          "origin": "original-ai-vector-code",
+          "rights": "pending-owner-review",
+          "altVi": "Một cái cốc có quai."
+        },
+        {
+          "id": "B",
+          "path": "docs/hsk1-listening-l1-assets/example-b.svg",
+          "gitBlob": "a5ca7bb836af6a91760c736935176350639ddb84d48b60497f68a5f0f9df2b93",
+          "bytes": 667,
+          "width": 240,
+          "height": 200,
+          "origin": "original-ai-vector-code",
+          "rights": "pending-owner-review",
+          "altVi": "Hai cái cốc có quai."
+        },
+        {
+          "id": "C",
+          "path": "docs/hsk1-listening-l1-assets/example-c.svg",
+          "gitBlob": "4981eaf95df7e7de7f51c1f97d4c4d63ff0c72ad8257d71227618b7029e928d6",
+          "bytes": 888,
+          "width": 240,
+          "height": 200,
+          "origin": "original-ai-vector-code",
+          "rights": "pending-owner-review",
+          "altVi": "Ba cái cốc có quai."
+        }
+      ],
+      "answerId": "B",
+      "feedbackVi": "Hai cái cốc: 两 dùng trước lượng từ 个."
+    },
+    "items": [
+      {
+        "id": "pvt-hsk1-listening-pilot01-l1-01",
+        "slot": 1,
+        "script": {
+          "zh": "电脑",
+          "pinyin": "Diànnǎo",
+          "referenceIds": [
+            36
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "path": "docs/hsk1-listening-l1-assets/01-a.svg",
+            "gitBlob": "8717594fe507387cd5d50653e5949bfb77697180a4117854d242e290f1cf5f37",
+            "bytes": 463,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Một chiếc tivi có chân đế."
+          },
+          {
+            "id": "B",
+            "path": "docs/hsk1-listening-l1-assets/01-b.svg",
+            "gitBlob": "6d61a200760ababf3f0eeb759a0830fd9261d9cd947f3dbca44735a500cfc7ce",
+            "bytes": 427,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Một điện thoại di động."
+          },
+          {
+            "id": "C",
+            "path": "docs/hsk1-listening-l1-assets/01-c.svg",
+            "gitBlob": "3e723da4ba717312447586e38c3b03a6185fea9f29a15913d1ee919b3d5bfe72",
+            "bytes": 590,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Một máy tính để bàn có bàn phím."
+          }
+        ],
+        "answerId": "C",
+        "feedbackVi": "电脑 là máy tính; hình có màn hình và bàn phím."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot01-l1-02",
+        "slot": 2,
+        "script": {
+          "zh": "四个鸡蛋",
+          "pinyin": "Sì gè jīdàn",
+          "referenceIds": [
+            198,
+            60,
+            84
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "path": "docs/hsk1-listening-l1-assets/02-a.svg",
+            "gitBlob": "c29c30ec9c5432b5d977dc98d695ca043bf8065a56e7ca1e4c1b42dd1fbf30d8",
+            "bytes": 886,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Bốn quả trứng."
+          },
+          {
+            "id": "B",
+            "path": "docs/hsk1-listening-l1-assets/02-b.svg",
+            "gitBlob": "3e09d3002972c672404587e6a2b510d791db25fa67cd0bc4d27c71fdd7852cc2",
+            "bytes": 723,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Ba quả trứng."
+          },
+          {
+            "id": "C",
+            "path": "docs/hsk1-listening-l1-assets/02-c.svg",
+            "gitBlob": "94561f4bac9d0a1f0f58c32ecb1592c12f1ba6d8e965c5a07f5aa991ee84d4c9",
+            "bytes": 1051,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Năm quả trứng."
+          }
+        ],
+        "answerId": "A",
+        "feedbackVi": "四 là bốn; 鸡蛋 là trứng gà."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot01-l1-03",
+        "slot": 3,
+        "script": {
+          "zh": "六点半",
+          "pinyin": "Liù diǎn bàn",
+          "referenceIds": [
+            113,
+            33,
+            7
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "path": "docs/hsk1-listening-l1-assets/03-a.svg",
+            "gitBlob": "854c9a0ab0d765ba602b333d55326082646916f58f9db87d918321481f0f9fe9",
+            "bytes": 1210,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Đồng hồ kim chỉ sáu giờ đúng."
+          },
+          {
+            "id": "B",
+            "path": "docs/hsk1-listening-l1-assets/03-b.svg",
+            "gitBlob": "ffd277a879c298ce383b26db202bc3e98ec3e73d382f1bc4aabc96b8aa2763ff",
+            "bytes": 1211,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Đồng hồ kim chỉ sáu giờ rưỡi."
+          },
+          {
+            "id": "C",
+            "path": "docs/hsk1-listening-l1-assets/03-c.svg",
+            "gitBlob": "2f106f6d7aa0f695124e1c6662d73a9406f2ed90a9cc9e5238bdbf33abe04ba7",
+            "bytes": 1210,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Đồng hồ kim chỉ bảy giờ rưỡi."
+          }
+        ],
+        "answerId": "B",
+        "feedbackVi": "六点半 là sáu giờ rưỡi; kim phút chỉ số sáu, kim giờ ở giữa sáu và bảy."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot01-l1-04",
+        "slot": 4,
+        "script": {
+          "zh": "桌子下有一个杯子。",
+          "pinyin": "Zhuōzi xià yǒu yī gè bēizi.",
+          "referenceIds": [
+            295,
+            226,
+            263,
+            254,
+            60,
+            9
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "path": "docs/hsk1-listening-l1-assets/04-a.svg",
+            "gitBlob": "2b3bac8d29cdb2d0d14ce67b1db33683e0c1765175f43a7b7416f652c0d39c70",
+            "bytes": 535,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Một cái cốc trên mặt bàn."
+          },
+          {
+            "id": "B",
+            "path": "docs/hsk1-listening-l1-assets/04-b.svg",
+            "gitBlob": "56d57f8dee2422c7d8082096a8fa1a9a728566e2ca5327829d67cc3e534a5783",
+            "bytes": 536,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Một cái cốc đặt ngoài hai chân bàn, bên phải."
+          },
+          {
+            "id": "C",
+            "path": "docs/hsk1-listening-l1-assets/04-c.svg",
+            "gitBlob": "744f445e5a9ca5ec74bb0a67696a07163d93e47590f4c94119416a1e04998419",
+            "bytes": 536,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Một cái cốc ở dưới mặt bàn, giữa hai chân bàn."
+          }
+        ],
+        "answerId": "C",
+        "feedbackVi": "桌子下 nghĩa là dưới bàn; 有一个杯子 là có một cái cốc."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot01-l1-05",
+        "slot": 5,
+        "script": {
+          "zh": "面包",
+          "pinyin": "Miànbāo",
+          "referenceIds": [
+            126
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "path": "docs/hsk1-listening-l1-assets/05-a.svg",
+            "gitBlob": "fe676999007b76bd342a188d3767115677d63e6fd753ac3b993612a326a4739b",
+            "bytes": 484,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Một ổ bánh mì."
+          },
+          {
+            "id": "B",
+            "path": "docs/hsk1-listening-l1-assets/05-b.svg",
+            "gitBlob": "605011a2e7d23fd907bc27aebe5b0caf89c570cd49b795e1222d1376a3bbeb6f",
+            "bytes": 536,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Một bát cơm trắng."
+          },
+          {
+            "id": "C",
+            "path": "docs/hsk1-listening-l1-assets/05-c.svg",
+            "gitBlob": "14e34516b666f3522b74dc41a5837af977c9bf50116c195629cff4258dda712f",
+            "bytes": 880,
+            "width": 240,
+            "height": 200,
+            "origin": "original-ai-vector-code",
+            "rights": "pending-owner-review",
+            "altVi": "Ba chiếc bánh chẻo."
+          }
+        ],
+        "answerId": "A",
+        "feedbackVi": "面包 là bánh mì, khác cơm và bánh chẻo."
+      }
+    ]
+  }
+}
