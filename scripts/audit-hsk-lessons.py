@@ -266,7 +266,7 @@ def module_partition(meta, expected_lessons):
 
 
 def check_beginner_exercise(item, skill, kind, loc, flag, offered, used, level):
-    """Check observed HSK1/2 exercise shapes, not linguistic validity or grading."""
+    """Check observed HSK1/2/3 exercise shapes, not linguistic validity or grading."""
     if skill not in EXERCISE_SKILLS:
         flag('unsupported-exercise-skill', **loc)
         return
@@ -296,8 +296,9 @@ def check_beginner_exercise(item, skill, kind, loc, flag, offered, used, level):
         if not isinstance(prompt, str) or not prompt.strip() or not isinstance(answer, str) or not answer.strip():
             flag('invalid-fill-in-key-shape', **loc)
             return
-        prefix = (r'Điền từ thích hợp' if level == '1' else
-                  r'(?:Điền từ|Điền động từ đúng|Điền lượng từ đúng|Điền bổ ngữ kết quả)')
+        prefix = {'1': r'Điền từ thích hợp',
+                  '2': r'(?:Điền từ|Điền động từ đúng|Điền lượng từ đúng|Điền bổ ngữ kết quả)',
+                  '3': r'Điền từ'}[level]
         match = re.fullmatch(r'\s*' + prefix + r'\s*\(([^()\n\r]+)\)\s*:\s*(.+)',
                              nfc(prompt), re.DOTALL)
         if match is None:
@@ -313,7 +314,7 @@ def check_beginner_exercise(item, skill, kind, loc, flag, offered, used, level):
             flag('fill-in-key-count-mismatch', **loc)
         if any(part not in bank for part in parts):
             flag('fill-in-key-outside-bank', **loc)
-    elif kind == 'short_answer' and level == '2':
+    elif kind == 'short_answer' and level in ('2', '3'):
         # The source calls a model answer "answer"; it is not an exact key.
         flag('open-exercise-manual-review', 'review', **loc)
         if skill != 'writing':
@@ -324,7 +325,7 @@ def check_beginner_exercise(item, skill, kind, loc, flag, offered, used, level):
                 flag('invalid-open-exercise-text', **loc, field=field)
     elif kind == 'roleplay':
         flag('open-exercise-manual-review', 'review', **loc)
-        if level == '2':
+        if level in ('2', '3'):
             prompt = item.get('prompt')
             if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 10000:
                 flag('invalid-open-exercise-text', **loc, field='prompt')
@@ -512,7 +513,7 @@ def audit(lesson_bytes, reference_bytes):
                         check_reading_pair(item, 'audio_script_zh', 'audio_script_pinyin',
                                            {**iloc, 'field': 'audio_script'}, flag, pinyin_coverage)
                     exercise_type = word(item.get('type'))
-                    if level in ('1', '2'):
+                    if level in ('1', '2', '3'):
                         check_beginner_exercise(item, skill, exercise_type, iloc, flag,
                                                 offered_options, used_options, level)
                     if ((level == '6' and exercise_type == 'summary_or_essay')
@@ -547,7 +548,7 @@ def audit(lesson_bytes, reference_bytes):
             flag('content-count-mismatch', group=kind)
     if len(listening_keys) >= 5 and len(set(listening_keys)) == 1:
         flag('uniform-listening-boolean-keys', 'review', count=len(listening_keys))
-    if level in ('1', '2'):
+    if level in ('1', '2', '3'):
         for skill in EXERCISE_SKILLS:
             used, offered = used_options[skill], offered_options[skill]
             count = sum(used.values())
@@ -578,6 +579,8 @@ def audit(lesson_bytes, reference_bytes):
         report['exercise_check_scope'] = 'observed-hsk1-reference-shapes-not-grading'
     elif level == '2':
         report['exercise_check_scope'] = 'observed-hsk2-exercise-shapes-not-grading'
+    elif level == '3':
+        report['exercise_check_scope'] = 'observed-hsk3-exercise-shapes-not-grading'
     if level in ('6', '7-9'):
         report['writing_check_scope'] = 'observed-bank-contiguous-strings-not-grading'
     if grouped:

@@ -520,6 +520,42 @@ class TestLessonIntake(unittest.TestCase):
                         <= codes(lessons, ref))
         self.assertNotIn('private-', json.dumps(report(lessons, ref)))
 
+    def test_hsk3_observed_exercise_formats_and_scope(self):
+        lessons, ref = fixture()
+        lessons['metadata']['level'] = 3
+        for row in ref['words']:
+            row['level'] = '3' if row['level'] == '1' else '1'
+        ref['meta']['count_by_level'] = {'1': 1, '3': 5}
+        for row in lessons['lessons'][0]['vocabulary']:
+            row['level'] = '3'
+        item = lessons['lessons'][0]['exercises'][0]
+        item.update(skill='reading', type='fill_in', prompt='Điền từ (甲 / 乙): ___ ___',
+                    answer='甲 / 乙')
+        result = report(lessons, ref)
+        self.assertEqual(result['exercise_check_scope'],
+                         'observed-hsk3-exercise-shapes-not-grading')
+        self.assertEqual(codes(lessons, ref), {'fill-in-manual-review'})
+        item['answer'] = '甲 / 丙'
+        self.assertIn('fill-in-key-outside-bank', codes(lessons, ref))
+        item['prompt'] = 'Điền lượng từ đúng (甲 / 乙): ___'
+        self.assertIn('fill-in-bank-shape-unchecked', codes(lessons, ref))
+        item.update(type='mcq', options={'A': 'one', 'B': 'two'}, answer='C')
+        self.assertIn('invalid-exercise-mcq-key', codes(lessons, ref))
+        item.update(skill='writing', type='short_answer', prompt='private-prompt',
+                    answer='private-model')
+        self.assertEqual(codes(lessons, ref), {'open-exercise-manual-review'})
+        item['answer'] = ''
+        self.assertIn('invalid-open-exercise-text', codes(lessons, ref))
+        item.pop('answer')
+        item.update(skill='speaking', type='roleplay', sample_answer_zh='你好',
+                    sample_answer_pinyin='nǐ hǎo')
+        self.assertEqual(codes(lessons, ref), {'open-exercise-manual-review'})
+        item['sample_answer_pinyin'] = ''
+        self.assertIn('missing-open-exercise-sample', codes(lessons, ref))
+        item.update(skill='listening', type='true_false', answer=1)
+        self.assertEqual(codes(lessons, ref), {'invalid-boolean-key'})
+        self.assertNotIn('private-', json.dumps(report(lessons, ref)))
+
     def test_beginner_fill_in_bank_count_and_membership(self):
         lessons, ref = fixture()
         item = lessons['lessons'][0]['exercises'][0]
