@@ -45,3 +45,20 @@ Baseline `8758f16056c5cdedaac56c078d01822500e52e423ea75f311baa823f421a309a`. Pus
 node --test tests/hsk1-gloss-editorial-overlay-test.mjs
 node scripts/check-hsk1-gloss-editorial-overlay.mjs
 ```
+
+## Quy trình phản biện có thể thực hiện — 2026-12-04
+Baseline `1a5bcc3177095c98639445ee6c060d593ede5199ec768e7f52de99c24a079897` [#258](https://github.com/phavathag/phanvanthang/actions/runs/47333122171)/[#259](https://github.com/phavathag/phanvanthang/actions/runs/47333131159): cả hai test jobs PASS (15 tests + CLI), browser còn chạy ở lần kiểm; #256/#257 completed/success. Giữ nguyên JSON overlay và pilot; ghim Git blob overlay `72030ce85540584709b9fc50f1ba801e8a86a8f5e0102d0b0ea0dac788f3a97a`. Kiểm exact mirror hai bảng (10 patch/16 nhận xét) và thứ tự heading; lần thử đầu sai giả định dòng trống, sửa renderer; 15 regression +17 ca mới =32/32 core JS checks chạy với exact pilot, overlay, 4 supplement và Markdown; response synthetic, không phải phản biện thật. Node CI mới chưa chạy; terminal ClientError.
+
+Đối chiếu lại sáu mục có patch: [多](https://www.zdic.net/hans/多) 基本解释 1,7–8; [多少](https://zdic.net/hans/多少) 词语解释 1,4–5; [几](https://www.zdic.net/hans/几) jǐ 基本解释 1–2; [口](https://www.zdic.net/hans/口) 详细解释 量/國語辭典 7; [您](https://www.zdic.net/hans/您) 基本解释/代. Trang 汉典 块 và 塊 không tải được lượt này, không coi đã reverify; thay bằng [國語辭典簡編本 塊](https://dict.concised.moe.edu.tw/dictView.jsp?ID=18700&la=0&powerMode=0), nghĩa lượng từ 3(1)–(2), bổ trợ cách dùng dạng khối/miếng và đơn vị tiền. Đây là đối chiếu Trung–Trung cho nghĩa, không phải nguồn xác định cấp HSK hoặc quyền phân phối. Không thay locator lịch sử đã ghim, không xác minh quyền, không đọc lại PDF/CC-CEDICT raw trong lượt này.
+
+### A/B/C, chỉ thao tác file local
+1. Dùng [gói A/B](HSK1_GLOSS_REVIEW.md) trong phiên phản biện riêng. Không mở C trước khi hoàn thành A và B. Tạo response A/B local đủ 16+16 bản ghi (kể cả verdict uncertain có bằng chứng). Checker cũ vẫn dùng schema cũ. Không có chứng cứ về thứ tự thực hiện thực tế, độc lập hoặc chất lượng bằng chứng.
+2. Xuất C chỉ khi A/B đủ cấu trúc; không đưa notes/evidence A/B vào C. C có 10 trường trước/sau, ngữ cảnh câu và nguồn, cùng template. Lưu riêng phần template thành c-response.json, điền mỗi verdict retain-original / prefer-proposal / needs-rewrite / uncertain và noteVi/evidence, hoặc để pending trống. Không chọn đề xuất chỉ vì AI đề xuất. Không sửa format/revision/ID. Lưu A/B nguyên bytes vì C ghim SHA-256 file response A/B; sửa hoặc định dạng lại A/B cần tạo C mới, không dùng kết quả C cũ.
+3. Kiểm kết quả C, chỉ nhận counts/ID chưa giải quyết, không in ghi chú hoặc bằng chứng. Kể cả đủ 10/10, migration BLOCKED / rights pending / NOT IMPORTED / NOT APPROVED, không áp patch. 10 field decisions tách khỏi 32 A/B và 76 supplement records. Dùng session không có draft/đáp án ở A nếu khả thi; public repo không đảm bảo blind. Không commit response hoặc output local. Nếu thiếu phản biện riêng, tiếp tục QA khác thay vì ghi trạng thái giả.
+
+```sh
+node --test tests/hsk1-gloss-editorial-overlay-test.mjs
+node scripts/check-hsk1-gloss-editorial-overlay.mjs
+node scripts/check-hsk1-gloss-editorial-overlay.mjs --phase-c /private/gloss-response.json > /private/gloss-c.json
+node scripts/check-hsk1-gloss-editorial-overlay.mjs --check-c /private/gloss-response.json /private/c-response.json
+```
