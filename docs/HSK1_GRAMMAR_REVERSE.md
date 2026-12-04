@@ -135,3 +135,6 @@ Checker xác minh 74 local IDs đúng thứ tự theo 32/30/12 unit, liên kết
 
 ### CI cập nhật (2026-12-04)
 Exact source 7a410f96925867522334a108574594eba83455a80a5c787df5594487b1b2f632, #184/#185 test jobs 144773826797/144773848965 completed/success; log reverse Node 2/2 PASS mỗi job, integrity PASS, 74 unit (30/35/9), sourceCheck NOT_RUN, NOT IMPORTED / NOT APPROVED. Browser còn chạy lúc kiểm. Reverse HSK2 xem [HSK2_GRAMMAR_REVERSE](HSK2_GRAMMAR_REVERSE.md), không sửa reverse HSK1.
+
+### Biên soạn lô gap01 (2026-12-04)
+[HSK1_GRAMMAR_GAP_BATCH_01](HSK1_GRAMMAR_GAP_BATCH_01.md) có 5/9 gap ở PDF386, 10 ví dụ/10 MCQ nhận biết. Token source check theo projection và crosswalk, 杯 grammar-only; chưa nghiệm thu nghĩa, ví dụ hoặc phát âm. Giữ trạng thái 30/35/9 của reverse reference; không nhập hoặc đổi nguồn. Bốn gap cấu trúc câu còn lại chờ lô kế tiếp.
