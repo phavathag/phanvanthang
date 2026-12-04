@@ -152,3 +152,6 @@ python3 tests/hsk-mock-level1-test.py
 python3 scripts/audit-hsk-mock.py --reference /private/hsk3_hsk1_mock_exams.json
 ```
 Chỉ giữ output chi tiết local. Chưa đọc lại official PDF/ZIP, chưa đối chiếu cấu trúc/điểm/độ khó/từ vựng, chưa kiểm toàn bộ ngữ nghĩa/Pinyin/audio/rights, không review độc lập. Không nhập ngân hàng đề, không đổi runtime/ID/schema/candidate/Blueprint/dữ liệu learner/main/production, 0đ. Migration BLOCKED. Tiếp theo đối chiếu đề mẫu/đề cương chính thức từng cấp và biên soạn gốc; kiểm CI đúng SHA, tiếp tục physical QA và review HSK1 theo gate hiện hành. Không merge/deploy/import.
+
+## Đối chiếu với bảng cấu trúc HSK 3.0 — 2026-12-04
+Xem [snapshot có ngày và so sánh](HSK3_EXAM_FORMAT_SNAPSHOT.md). Đọc lại toàn bộ 7 nguồn (21 đề/813 câu) qua Files, 21/21 lệch main count với bảng Test Structure website quan sát; không lấy điểm 100 và thời gian gộp nguồn làm official format. HSK1–2 nói luyện tập ngoài main, HSK3–6 nói riêng, HSK7–9 tích hợp 5 kỹ năng. 5 ordering blockers/176 review flags giữ nguyên; chưa mở lại ZIP đề mẫu, chưa xác minh scoring, audio, rights. NOT IMPORTED / NOT APPROVED, migration BLOCKED. Không sửa khóa hoặc runtime.
