@@ -270,6 +270,54 @@ class TestLessonIntake(unittest.TestCase):
         self.assertNotIn('exercise_check_scope', result)
         self.assertNotIn('open-exercise-has-fixed-key', {f['code'] for f in result['findings']})
 
+    def test_advanced_writing_counts_distinct_bank_terms_at_both_levels(self):
+        for level, kind, phrase in (('6', 'summary_or_essay', 'vận dụng'),
+                                    ('7-9', 'academic_commentary', 'lồng ghép')):
+            with self.subTest(level=level):
+                if level == '7-9':
+                    lessons, ref = grouped_fixture()
+                else:
+                    lessons, ref = fixture()
+                    lessons['metadata']['level'] = 6
+                    ref['meta']['count_by_level'] = {'6': 5, '2': 1}
+                    for row in ref['words'][:5]:
+                        row['level'] = '6'
+                    for row in lessons['lessons'][0]['vocabulary']:
+                        row['level'] = '6'
+                item = lessons['lessons'][0]['exercises'][0]
+                item.pop('answer')
+                item.update(skill='writing', type=kind,
+                            prompt=f'private-prompt, {phrase} ít nhất 2 từ trong nhóm: 甲, 乙, 丙 và cấu trúc private-rule.',
+                            sample_answer_zh='甲甲甲')
+                result = report(lessons, ref)
+                self.assertEqual(result['writing_check_scope'], 'observed-bank-contiguous-strings-not-grading')
+                self.assertIn({'code': 'advanced-writing-sample-bank-shortfall', 'severity': 'review',
+                               'lesson': 1, 'group': 'exercises', 'item': 1,
+                               'required': 2, 'matched': 1, 'bank_size': 3}, result['findings'])
+                self.assertNotIn('private-', json.dumps(result, ensure_ascii=False))
+                self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+                item['sample_answer_zh'] = '甲乙'
+                self.assertNotIn('advanced-writing-sample-bank-shortfall', codes(lessons, ref))
+                self.assertIn('advanced-writing-manual-review', codes(lessons, ref))
+
+    def test_advanced_writing_unsupported_bank_and_missing_sample(self):
+        lessons, ref = grouped_fixture()
+        item = lessons['lessons'][0]['exercises'][0]
+        item.update(skill='writing', type='academic_commentary', sample_answer_zh='甲乙')
+        for prompt in ('other convention',
+                       'lồng ghép ít nhất 3 từ trong nhóm: 甲, 乙 và cấu trúc x.',
+                       'lồng ghép ít nhất 2 từ trong nhóm: 甲, 甲 và cấu trúc x.',
+                       'lồng ghép ít nhất 2 từ trong nhóm: 甲 / 乙 và cấu trúc x.'):
+            item['prompt'] = prompt
+            result = report(lessons, ref)
+            self.assertIn('advanced-writing-bank-unchecked', {f['code'] for f in result['findings']})
+            self.assertNotIn('advanced-writing-sample-bank-shortfall', {f['code'] for f in result['findings']})
+            self.assertNotIn('blocking', result['summary'])
+        item.update(sample_answer_zh='', skill='reading')
+        result = report(lessons, ref)
+        self.assertTrue({'invalid-advanced-writing-sample-shape', 'advanced-writing-skill-mismatch'}
+                        <= {f['code'] for f in result['findings'] if f['severity'] == 'blocking'})
+
     def test_invalid_shapes_and_reference_metadata(self):
         lessons, ref = fixture()
         ref['meta']['count'] = True
