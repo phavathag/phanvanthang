@@ -1,0 +1,255 @@
+{
+  "format": "pvt-hsk1-predicate-supplement-v1",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "baselineSha": "14465a0540f32daf495b9a9507eb0f85870b349cf52cf9552ee0f78823495a4b",
+  "auditRevision": "351e9b42fbee584bfb998b5147dde1513497f2e1c92993945e77145d9a7f1889",
+  "unitId": "hsk1-grammar-partial-22",
+  "reverseId": "R1-387-09",
+  "pdfPage": 387,
+  "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+  "examples": [
+    {
+      "id": "hsk1-grammar-predicate-supplement-01",
+      "gap": "代词",
+      "status": "pending",
+      "hanzi": "你们的学校怎么样？",
+      "pinyin": "Nǐmen de xuéxiào zěnmeyàng?",
+      "meaningVi": "Trường của các bạn thế nào?",
+      "contextVi": "Hai bạn trò chuyện về trường học.",
+      "tokens": [
+        {
+          "referenceId": 148,
+          "hanzi": "你们",
+          "pinyin": "nǐmen"
+        },
+        {
+          "referenceId": 30,
+          "hanzi": "的",
+          "pinyin": "de"
+        },
+        {
+          "referenceId": 250,
+          "hanzi": "学校",
+          "pinyin": "xuéxiào"
+        },
+        {
+          "referenceId": 277,
+          "hanzi": "怎么样",
+          "pinyin": "zěnmeyàng"
+        }
+      ],
+      "spans": [
+        [
+          0,
+          4,
+          3,
+          4
+        ]
+      ],
+      "explanationVi": "怎么样 là đại từ nghi vấn hỏi tình trạng, trực tiếp làm vị ngữ của chủ ngữ 你们的学校. Không cần thêm 是 trong mẫu này.",
+      "question": {
+        "id": "hsk1-grammar-predicate-supplement-01-q",
+        "status": "pending",
+        "promptVi": "Từ nào trực tiếp làm vị ngữ để hỏi về trường?",
+        "options": [
+          "你们",
+          "怎么样",
+          "学校"
+        ],
+        "correctIndex": 1,
+        "targetClause": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-predicate-supplement-02",
+      "gap": "数词",
+      "status": "pending",
+      "hanzi": "姐姐九，弟弟六。",
+      "pinyin": "Jiějie jiǔ, dìdi liù.",
+      "meaningVi": "Chị gái chín tuổi, em trai sáu tuổi.",
+      "contextVi": "Người nói trả lời câu hỏi về tuổi của hai chị em; đơn vị tuổi đã rõ trong cuộc trò chuyện.",
+      "tokens": [
+        {
+          "referenceId": 92,
+          "hanzi": "姐姐",
+          "pinyin": "jiějie"
+        },
+        {
+          "referenceId": 95,
+          "hanzi": "九",
+          "pinyin": "jiǔ"
+        },
+        {
+          "referenceId": 32,
+          "hanzi": "弟弟",
+          "pinyin": "dìdi"
+        },
+        {
+          "referenceId": 113,
+          "hanzi": "六",
+          "pinyin": "liù"
+        }
+      ],
+      "spans": [
+        [
+          0,
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          4
+        ]
+      ],
+      "explanationVi": "Theo cách phân tích của GF 0025—2021, số từ trực tiếp làm vị ngữ trong kiểu câu nói tuổi ngắn này. Có thể hiểu 九岁 và 六岁. Cách đầy đủ có 岁 rõ nghĩa hơn cho người mới học; không dùng số từ trần tùy ý ngoài ngữ cảnh.",
+      "question": {
+        "id": "hsk1-grammar-predicate-supplement-02-q",
+        "status": "pending",
+        "promptVi": "Trong vế 姐姐九, vị ngữ là phần nào theo cách phân tích trên?",
+        "options": [
+          "九",
+          "姐姐",
+          "姐姐九"
+        ],
+        "correctIndex": 0,
+        "targetClause": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-predicate-supplement-03",
+      "gap": "动词（单独）",
+      "status": "pending",
+      "hanzi": "我来。",
+      "pinyin": "Wǒ lái.",
+      "meaningVi": "Tôi đến.",
+      "contextVi": "Người đang ở địa điểm gặp mặt hỏi ai sẽ tới chỗ mình; người nói nhận lời đến.",
+      "tokens": [
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 106,
+          "hanzi": "来",
+          "pinyin": "lái"
+        }
+      ],
+      "spans": [
+        [
+          0,
+          2,
+          1,
+          2
+        ]
+      ],
+      "explanationVi": "来 là toàn bộ vị ngữ động từ trong lời đáp; hướng chuyển động và thời gian dự kiến rõ từ ngữ cảnh. Không suy mọi động từ đều tự nhiên khi đứng đơn độc.",
+      "question": {
+        "id": "hsk1-grammar-predicate-supplement-03-q",
+        "status": "pending",
+        "promptVi": "Toàn bộ vị ngữ của 我来 là gì?",
+        "options": [
+          "我",
+          "我来",
+          "来"
+        ],
+        "correctIndex": 2,
+        "targetClause": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-predicate-supplement-04",
+      "gap": "形容词（单独）",
+      "status": "pending",
+      "hanzi": "昨天冷，今天热。",
+      "pinyin": "Zuótiān lěng, jīntiān rè.",
+      "meaningVi": "Hôm qua lạnh, hôm nay nóng.",
+      "contextVi": "Hai người đối chiếu thời tiết hai ngày trong tình huống giả định.",
+      "tokens": [
+        {
+          "referenceId": 297,
+          "hanzi": "昨天",
+          "pinyin": "zuótiān"
+        },
+        {
+          "referenceId": 109,
+          "hanzi": "冷",
+          "pinyin": "lěng"
+        },
+        {
+          "referenceId": 94,
+          "hanzi": "今天",
+          "pinyin": "jīntiān"
+        },
+        {
+          "referenceId": 169,
+          "hanzi": "热",
+          "pinyin": "rè"
+        }
+      ],
+      "spans": [
+        [
+          0,
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          4,
+          3,
+          4
+        ]
+      ],
+      "explanationVi": "冷 và 热 trực tiếp làm vị ngữ tính từ của từng vế. Ngữ cảnh đối chiếu cho phép tính từ đứng riêng không cần 很. Không suy mọi tính từ trần luôn biểu thị so sánh.",
+      "question": {
+        "id": "hsk1-grammar-predicate-supplement-04-q",
+        "status": "pending",
+        "promptVi": "Trong vế 今天热, từ nào là toàn bộ vị ngữ?",
+        "options": [
+          "今天",
+          "热",
+          "今天热"
+        ],
+        "correctIndex": 1,
+        "targetClause": 1
+      }
+    }
+  ],
+  "pendingGates": [
+    {
+      "id": "independent-content-review",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "syllabus-provenance",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "owner",
+      "status": "pending",
+      "evidence": []
+    }
+  ]
+}
