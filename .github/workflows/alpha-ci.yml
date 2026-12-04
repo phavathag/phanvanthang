@@ -65,6 +65,8 @@ jobs:
       - run: python3 tests/hsk-mock-intake-test.py
       - run: python3 tests/hsk-lesson-intake-test.py
       - run: node --test tests/hsk-grammar-intake-test.mjs
+      - run: node --test tests/hsk1-crosswalk-test.mjs
+      - run: node scripts/check-hsk1-crosswalk.mjs
       - run: python3 tests/hsk-draft-review-test.py
       - run: python3 scripts/check-hsk-draft-review.py --check-isolation
       - run: python3 scripts/check-hsk-draft-review.py --batch 02 --check-isolation

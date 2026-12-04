@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: HSK1 crosswalk text 300/300 Hanzi/cấp, 299/300 Pinyin, 35 ID khác số mục, 13 POS review. Giữ numeric mapping ngoài runtime; CI integrity + synthetic, chưa nghiệm thu Node runner mới. Sau exact CI, kiểm ảnh trang/POS/Pinyin, grammar HSK1 crosswalk và HSK2 intake, phản biện độc lập/rights/audio/device/owner. Không nhập hay repin candidate.
+
 Checkpoint 2026-12-04 (0.5 chuẩn bị, không nhập): ledger lô02 ghim draft02/draft01/Foundation, 26 item + 5 gate pending; giữ ledger01 26+4. Checker v2 batch02, CI isolation hai lô; 5 regression mới chưa nghiệm thu CI. Sau exact-HEAD CI, hoàn thiện crosswalk 94 mục chưa xác nhận, grammar và phản biện độc lập; rights/audio/device/owner gate bắt buộc. Không repin candidate runtime vì tooling.
 
 | Mốc | Sản phẩm | Điều kiện hoàn thành |
