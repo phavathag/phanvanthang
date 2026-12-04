@@ -16,7 +16,7 @@
       "hanzi": "你们的学校怎么样？",
       "pinyin": "Nǐmen de xuéxiào zěnmeyàng?",
       "meaningVi": "Trường của các bạn thế nào?",
-      "contextVi": "Hai bạn trò chuyện về trường học.",
+      "contextVi": "Một bạn hỏi một nhóm bạn đang học cùng trường về trường của họ.",
       "tokens": [
         {
           "referenceId": 148,
@@ -47,7 +47,7 @@
           4
         ]
       ],
-      "explanationVi": "怎么样 là đại từ nghi vấn hỏi tình trạng, trực tiếp làm vị ngữ của chủ ngữ 你们的学校. Không cần thêm 是 trong mẫu này.",
+      "explanationVi": "怎么样 là đại từ nghi vấn hỏi tình trạng hoặc đánh giá, trực tiếp làm vị ngữ của cụm chủ ngữ 你们的学校. 的 nối 你们 với 学校; không cần thêm 是 trong mẫu này.",
       "question": {
         "id": "hsk1-grammar-predicate-supplement-01-q",
         "status": "pending",
@@ -68,7 +68,7 @@
       "hanzi": "姐姐九，弟弟六。",
       "pinyin": "Jiějie jiǔ, dìdi liù.",
       "meaningVi": "Chị gái chín tuổi, em trai sáu tuổi.",
-      "contextVi": "Người nói trả lời câu hỏi về tuổi của hai chị em; đơn vị tuổi đã rõ trong cuộc trò chuyện.",
+      "contextVi": "Một phụ huynh đang trả lời câu hỏi về tuổi của hai người con; đơn vị tuổi đã được nêu rõ trước đó.",
       "tokens": [
         {
           "referenceId": 92,
@@ -105,7 +105,7 @@
           4
         ]
       ],
-      "explanationVi": "Theo cách phân tích của GF 0025—2021, số từ trực tiếp làm vị ngữ trong kiểu câu nói tuổi ngắn này. Có thể hiểu 九岁 và 六岁. Cách đầy đủ có 岁 rõ nghĩa hơn cho người mới học; không dùng số từ trần tùy ý ngoài ngữ cảnh.",
+      "explanationVi": "GF 0025—2021, A.2.4.1, có mẫu số từ làm vị ngữ trong lời nói tuổi. Ở đây 九 và 六 được hiểu là 九岁 và 六岁 nhờ ngữ cảnh; cũng có thể phân tích theo lược bỏ đơn vị tuổi. Ưu tiên cách đầy đủ có 岁 trong giao tiếp thông thường; mẫu này chỉ luyện nhận diện theo cách phân tích của chuẩn tham chiếu, không khẳng định số từ trần dùng tự do.",
       "question": {
         "id": "hsk1-grammar-predicate-supplement-02-q",
         "status": "pending",
@@ -125,8 +125,8 @@
       "status": "pending",
       "hanzi": "我来。",
       "pinyin": "Wǒ lái.",
-      "meaningVi": "Tôi đến.",
-      "contextVi": "Người đang ở địa điểm gặp mặt hỏi ai sẽ tới chỗ mình; người nói nhận lời đến.",
+      "meaningVi": "Tôi sẽ đến.",
+      "contextVi": "Người tổ chức đang ở địa điểm gặp mặt hỏi ai sẽ đến chỗ mình; người nói nhận lời đến đó.",
       "tokens": [
         {
           "referenceId": 221,
@@ -147,7 +147,7 @@
           2
         ]
       ],
-      "explanationVi": "来 là toàn bộ vị ngữ động từ trong lời đáp; hướng chuyển động và thời gian dự kiến rõ từ ngữ cảnh. Không suy mọi động từ đều tự nhiên khi đứng đơn độc.",
+      "explanationVi": "Trong lời đáp này, 来 là toàn bộ vị ngữ động từ, chỉ hướng đến chỗ người đang hỏi; ý tương lai do ngữ cảnh, không phải một thì của 来. Ở ngữ cảnh nhận làm việc gì đó, 我来 còn có thể nghĩa là để tôi làm; không gán nghĩa ấy cho câu đang học.",
       "question": {
         "id": "hsk1-grammar-predicate-supplement-03-q",
         "status": "pending",
@@ -205,7 +205,7 @@
           4
         ]
       ],
-      "explanationVi": "冷 và 热 trực tiếp làm vị ngữ tính từ của từng vế. Ngữ cảnh đối chiếu cho phép tính từ đứng riêng không cần 很. Không suy mọi tính từ trần luôn biểu thị so sánh.",
+      "explanationVi": "冷 và 热 trực tiếp làm vị ngữ tính từ trong hai vế đối chiếu. Ngữ cảnh giúp tính từ đứng riêng mà không cần 很; không suy rằng mọi tính từ trần đều mang nghĩa so sánh hoặc mọi câu với tính từ đều phải có 很.",
       "question": {
         "id": "hsk1-grammar-predicate-supplement-04-q",
         "status": "pending",

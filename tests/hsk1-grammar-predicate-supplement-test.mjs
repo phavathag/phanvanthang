@@ -13,3 +13,10 @@ for(const [name,mutate] of regressions())test('reject '+name,()=>{const {data,au
 test('reject duplicate old example',()=>{const {data,audit,prior}=load();prior[0].units[0].examples[0].hanzi=data.examples[0].hanzi;assert.throws(()=>validate(data,audit,prior),/duplicate sentence/);});
 test('reject reference ID conflict',()=>{const {data,audit,prior}=load();const t=prior.flatMap(b=>b.units).flatMap(u=>u.examples).flatMap(e=>e.tokens).find(t=>t.hanzi!==data.examples[0].tokens[0].hanzi);data.examples[0].tokens[0].referenceId=t.referenceId;assert.throws(()=>validate(data,audit,prior),/reference ID conflict/);});
 test('reject invalid reference projection',()=>{const {data}=load();assert.throws(()=>verifyReference(data,[]));});
+
+test('reject missing prior batches at the core boundary',()=>{const {data,audit,prior}=load();assert.throws(()=>validate(data,audit),/prior batches/);assert.throws(()=>validate(data,audit,[]),/prior batches/);assert.throws(()=>validate(data,audit,prior.slice(1)),/prior batches/);});
+test('reject prior example ID drift even when counts match',()=>{const {data,audit,prior}=load();prior[0].units[0].examples[0].id+='-drift';assert.throws(()=>validate(data,audit,prior),/prior ID inventory/);});
+test('reject prior question ID drift even when counts match',()=>{const {data,audit,prior}=load();prior[0].units[0].questions[0].id+='-drift';assert.throws(()=>validate(data,audit,prior),/prior ID inventory/);});
+test('reject merged Pinyin words',()=>{const {data,audit,prior}=load();data.examples[0].pinyin='Nǐmendexuéxiàozěnmeyàng?';assert.throws(()=>validate(data,audit,prior),/Pinyin token/);});
+test('reject removed clause comma and incorrect final punctuation',()=>{const {data,audit,prior}=load();data.examples[1].pinyin='Jiějie jiǔ dìdi liù.';assert.throws(()=>validate(data,audit,prior),/Pinyin token/);data.examples[1].pinyin='Jiějie jiǔ, dìdi liù?';assert.throws(()=>validate(data,audit,prior),/Pinyin token/);});
+test('reject Pinyin missing sentence capital',()=>{const {data,audit,prior}=load();data.examples[2].pinyin='wǒ lái.';assert.throws(()=>validate(data,audit,prior),/Pinyin token/);});

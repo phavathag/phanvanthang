@@ -15,9 +15,9 @@ Ví dụ, ngữ cảnh, giải thích và MCQ tự soạn. Giữ bảy lô, ledg
 
 **你们的学校怎么样？** — Nǐmen de xuéxiào zěnmeyàng? — Trường của các bạn thế nào?
 
-Hai bạn trò chuyện về trường học.
+Một bạn hỏi một nhóm bạn đang học cùng trường về trường của họ.
 
-怎么样 là đại từ nghi vấn hỏi tình trạng, trực tiếp làm vị ngữ của chủ ngữ 你们的学校. Không cần thêm 是 trong mẫu này.
+怎么样 là đại từ nghi vấn hỏi tình trạng hoặc đánh giá, trực tiếp làm vị ngữ của cụm chủ ngữ 你们的学校. 的 nối 你们 với 学校; không cần thêm 是 trong mẫu này.
 
 Từ nào trực tiếp làm vị ngữ để hỏi về trường?
 
@@ -33,9 +33,9 @@ Trạng thái: pending.
 
 **姐姐九，弟弟六。** — Jiějie jiǔ, dìdi liù. — Chị gái chín tuổi, em trai sáu tuổi.
 
-Người nói trả lời câu hỏi về tuổi của hai chị em; đơn vị tuổi đã rõ trong cuộc trò chuyện.
+Một phụ huynh đang trả lời câu hỏi về tuổi của hai người con; đơn vị tuổi đã được nêu rõ trước đó.
 
-Theo cách phân tích của GF 0025—2021, số từ trực tiếp làm vị ngữ trong kiểu câu nói tuổi ngắn này. Có thể hiểu 九岁 và 六岁. Cách đầy đủ có 岁 rõ nghĩa hơn cho người mới học; không dùng số từ trần tùy ý ngoài ngữ cảnh.
+GF 0025—2021, A.2.4.1, có mẫu số từ làm vị ngữ trong lời nói tuổi. Ở đây 九 và 六 được hiểu là 九岁 và 六岁 nhờ ngữ cảnh; cũng có thể phân tích theo lược bỏ đơn vị tuổi. Ưu tiên cách đầy đủ có 岁 trong giao tiếp thông thường; mẫu này chỉ luyện nhận diện theo cách phân tích của chuẩn tham chiếu, không khẳng định số từ trần dùng tự do.
 
 Trong vế 姐姐九, vị ngữ là phần nào theo cách phân tích trên?
 
@@ -49,11 +49,11 @@ Trạng thái: pending.
 
 ### hsk1-grammar-predicate-supplement-03 — 动词（单独）
 
-**我来。** — Wǒ lái. — Tôi đến.
+**我来。** — Wǒ lái. — Tôi sẽ đến.
 
-Người đang ở địa điểm gặp mặt hỏi ai sẽ tới chỗ mình; người nói nhận lời đến.
+Người tổ chức đang ở địa điểm gặp mặt hỏi ai sẽ đến chỗ mình; người nói nhận lời đến đó.
 
-来 là toàn bộ vị ngữ động từ trong lời đáp; hướng chuyển động và thời gian dự kiến rõ từ ngữ cảnh. Không suy mọi động từ đều tự nhiên khi đứng đơn độc.
+Trong lời đáp này, 来 là toàn bộ vị ngữ động từ, chỉ hướng đến chỗ người đang hỏi; ý tương lai do ngữ cảnh, không phải một thì của 来. Ở ngữ cảnh nhận làm việc gì đó, 我来 còn có thể nghĩa là để tôi làm; không gán nghĩa ấy cho câu đang học.
 
 Toàn bộ vị ngữ của 我来 là gì?
 
@@ -71,7 +71,7 @@ Trạng thái: pending.
 
 Hai người đối chiếu thời tiết hai ngày trong tình huống giả định.
 
-冷 và 热 trực tiếp làm vị ngữ tính từ của từng vế. Ngữ cảnh đối chiếu cho phép tính từ đứng riêng không cần 很. Không suy mọi tính từ trần luôn biểu thị so sánh.
+冷 và 热 trực tiếp làm vị ngữ tính từ trong hai vế đối chiếu. Ngữ cảnh giúp tính từ đứng riêng mà không cần 很; không suy rằng mọi tính từ trần đều mang nghĩa so sánh hoặc mọi câu với tính từ đều phải có 很.
 
 Trong vế 今天热, từ nào là toàn bộ vị ngữ?
 
@@ -83,8 +83,11 @@ C. 今天热
 
 Trạng thái: pending.
 
+## Rà soát biên tập 2026-12-04
+Mở lại ảnh/text PDF387/trang in384 và G50–52; kiểm 14 ID từ nguồn HSK1. Đối chiếu [GF 0025—2021, trang 185, mục 二48](https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf#page=191) qua text công khai (open/screenshot không tải được), [nghiên cứu SV của CCNU](https://ling.ccnu.edu.cn/info/1047/1769.htm) và [nghiên cứu về vị ngữ tính từ, mục III ngữ cảnh](https://xuebao.suibe.edu.cn/shdwjmdxxb/article/html/20180207). Không dùng chuẩn cũ thay đề cương 2025. Làm rõ đối tượng 你们, ngữ cảnh tuổi và cách phân tích lược 岁, nghĩa tương lai/hướng 来, điều kiện đối chiếu của tính từ. Giữ nguyên Hanzi/Pinyin nguồn, ID, span, khóa đáp án và pending. Đây là rà soát AI trong cùng phiên phát triển, không phải phản biện độc lập. Xem audit kế tiếp [HSK1_GRAMMAR_PREDICATE_REVIEW.md](HSK1_GRAMMAR_PREDICATE_REVIEW.md).
+
 ## Kiểm định
-Span [clauseStart,clauseEnd,predicateStart,predicateEnd) zero-based, một token vị ngữ trong mỗi vế. Checker kiểm cấu trúc, token mirror, dấu câu, khóa và trạng thái pending; không phải parser ngữ pháp. 4 ví dụ/4 MCQ; 8 record và 6 gate riêng pending. Core JS chạy positive fixture với audit thật (chưa nạp prior ở lần này), 12/12 mutation rejects, 1 source mismatch reject, 14 token/6 span POS khớp text Project. Đối chiếu 109 câu partial ở lượt trước không trùng Hanzi chuẩn hóa; CI mới yêu cầu 7 lô exact inventory. Không kiểm trùng ý nghĩa hoặc toàn catalog. Node CLI/subprocess local NOT RUN; CI mới cần nghiệm thu riêng.
+Span [clauseStart,clauseEnd,predicateStart,predicateEnd) zero-based, một token vị ngữ trong mỗi vế. Checker kiểm cấu trúc, token mirror, dấu câu, khóa và trạng thái pending; không phải parser ngữ pháp. 4 ví dụ/4 MCQ; 8 record và 6 gate riêng pending. Core JS chạy positive fixture với audit thật (chưa nạp prior ở lần này), 12/12 mutation rejects, 1 source mismatch reject, 14 token/6 span POS khớp text Project. Đối chiếu 109 câu partial ở lượt trước không trùng Hanzi chuẩn hóa; CI #232/#233 của bản gốc đạt. Bản sửa yêu cầu đủ 7 lô ngay ở core validator, đối chiếu row/ID và Pinyin theo từng token/vế; chưa gán CI cũ cho bản sửa. Không kiểm trùng ý nghĩa hoặc toàn catalog. Node CLI/subprocess local NOT RUN; CI mới cần nghiệm thu riêng.
 
 ```sh
 node --test tests/hsk1-grammar-predicate-supplement-test.mjs

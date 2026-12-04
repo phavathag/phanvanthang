@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {referenceProjection} from './check-hsk1-crosswalk.mjs';
 import {canonicalJson} from './check-hsk1-grammar-review.mjs';
-function validate(d,a,prior=[]){
+function validate(d,a,prior){
  const req=(b,m)=>{if(!b)throw Error("Predicate supplement: "+m)};
  const equal=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
  const clean=s=>s.normalize("NFC").replace(/[\p{P}\s]/gu,"").toLowerCase();
@@ -16,12 +16,19 @@ function validate(d,a,prior=[]){
  req(d.baselineSha==="14465a0540f32daf495b9a9507eb0f85870b349cf52cf9552ee0f78823495a4b"&&d.auditRevision===a.revision&&d.referenceProjectionSha256===a.source.referenceProjectionSha256&&a.status==="draft-not-approved","stale baseline");
  const ar=a.rows.find(x=>x.unitId===d.unitId);
  req(ar?.reverseId==="R1-387-09"&&d.reverseId===ar.reverseId&&d.pdfPage===387&&d.pdfPage===ar.page&&ar.classification==="focus-gap"&&equal(ar.focusGap,gaps),"audit row");
- req(Array.isArray(prior)&&(prior.length===0||prior.length===7),"prior batches");
+ req(Array.isArray(prior)&&prior.length===7,"prior batches");
  const units=prior.flatMap(b=>b.units),old=units.flatMap(u=>u.examples);
  const ids=new Set(a.rows.flatMap(u=>[u.unitId,...u.exampleIds,...u.questionIds]));
- req(ids.size===253,"audit IDs");
- const sentences=new Set(old.map(e=>clean(e.hanzi))),triples=new Map();
- if(prior.length){req(units.length===35&&old.length===109&&sentences.size===109,"prior inventory");for(const e of old)for(const t of e.tokens)triples.set(t.referenceId,[t.hanzi,t.pinyin])}
+ req(ids.size===253&&a.rows.length===35&&units.length===35&&old.length===109,"audit IDs and prior inventory");
+ const unitMap=new Map(units.map(u=>[u.id,u]));
+ req(unitMap.size===35&&a.rows.every(row=>{const u=unitMap.get(row.unitId);return u&&equal(u.examples.map(e=>e.id),row.exampleIds)&&equal(u.questions.map(q=>q.id),row.questionIds)}),"prior ID inventory");
+ const sentences=new Set(old.map(e=>clean(e.hanzi))),triples=new Map(),reverseTokens=new Map();
+ req(sentences.size===109,"duplicate sentence in prior");
+ for(const e of old)for(const t of e.tokens){
+  const pair=[t.hanzi,t.pinyin];
+  req((!triples.has(t.referenceId)||equal(triples.get(t.referenceId),pair))&&(!reverseTokens.has(t.hanzi)||reverseTokens.get(t.hanzi)===t.referenceId),"prior reference conflict");
+  triples.set(t.referenceId,pair);reverseTokens.set(t.hanzi,t.referenceId);
+ }
  req(Array.isArray(d.examples)&&d.examples.length===4&&equal(d.examples.map(e=>e.gap),gaps),"four exact gaps");
  let tokens=0,spans=0;
  for(let i=0;i<4;i++){
@@ -33,18 +40,22 @@ function validate(d,a,prior=[]){
   req(Array.isArray(e.tokens)&&e.tokens.length>=2,"tokens");
   for(const t of e.tokens){
    req(exact(t,"hanzi|pinyin|referenceId")&&Number.isInteger(t.referenceId)&&t.referenceId>=1&&t.referenceId<=300&&valid(t.hanzi)&&valid(t.pinyin),"reference token");
-   const pair=[t.hanzi,t.pinyin];req(!triples.has(t.referenceId)||equal(triples.get(t.referenceId),pair),"reference ID conflict");
-   triples.set(t.referenceId,pair);tokens++;
+   const pair=[t.hanzi,t.pinyin];req((!triples.has(t.referenceId)||equal(triples.get(t.referenceId),pair))&&(!reverseTokens.has(t.hanzi)||reverseTokens.get(t.hanzi)===t.referenceId),"reference ID conflict");
+   triples.set(t.referenceId,pair);reverseTokens.set(t.hanzi,t.referenceId);tokens++;
   }
-  req(clean(e.hanzi)===clean(e.tokens.map(t=>t.hanzi).join(""))&&clean(e.pinyin)===clean(e.tokens.map(t=>t.pinyin).join(" ")),"token mirror");
+  req(clean(e.hanzi)===clean(e.tokens.map(t=>t.hanzi).join("")),"Hanzi mirror");
   req(Array.isArray(e.spans)&&e.spans.length>=1,"spans");
-  let next=0;const clauses=[];
+  let next=0;const clauses=[],pinyinClauses=[];
   for(const s of e.spans){
    req(Array.isArray(s)&&s.length===4&&s.every(Number.isInteger),"span shape");
    const [start,end,ps,pe]=s;req(start===next&&end<=e.tokens.length&&ps>start&&ps===end-1&&pe===end,"single-token predicate");
-   clauses.push(e.tokens.slice(start,end).map(t=>t.hanzi).join(""));next=end;spans++;
+   clauses.push(e.tokens.slice(start,end).map(t=>t.hanzi).join(""));pinyinClauses.push(e.tokens.slice(start,end).map(t=>t.pinyin).join(" "));next=end;spans++;
   }
   req(next===e.tokens.length&&/^[。？]$/u.test(e.hanzi.slice(-1))&&e.hanzi===clauses.join("，")+e.hanzi.slice(-1),"clause boundaries");
+  // This overlay uses four known sentences with source-token word boundaries, not a general Pinyin parser.
+  const pinyin=pinyinClauses.join(", ");
+  const expected=pinyin[0].toUpperCase()+pinyin.slice(1)+(e.hanzi.endsWith("？")?"?":".");
+  req(e.pinyin.normalize("NFC")===expected.normalize("NFC"),"Pinyin token and clause mirror");
   req(Number.isInteger(q.targetClause)&&q.targetClause>=0&&q.targetClause<e.spans.length,"target clause");
   req(Array.isArray(q.options)&&q.options.length===3&&q.options.every(valid)&&new Set(q.options.map(clean)).size===3&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<3,"options");
   req(q.options[q.correctIndex]===e.tokens[e.spans[q.targetClause][2]].hanzi,"answer span");
@@ -54,7 +65,7 @@ function validate(d,a,prior=[]){
  return {integrity:"PASS",examples:4,questions:4,tokens,spans,priorExamples:old.length,reviewPending:8,gatesPending:6,approval:"NOT IMPORTED / NOT APPROVED"};
 }
 function verifyReference(d,rows){
- if(!Array.isArray(rows)||rows.length!==300||!rows.every((r,i)=>Array.isArray(r)&&r.length===6&&r[0]===i+1&&r[4]==="1"))throw Error("Invalid source projection");
+ if(!Array.isArray(rows)||rows.length!==300||!rows.every((r,i)=>Array.isArray(r)&&r.length===6&&r[0]===i+1&&r[4]==="1"&&Array.isArray(r[3])))throw Error("Invalid source projection");
  const pos=["đại từ","số từ","động từ","tính từ"];let count=0;
  for(let i=0;i<d.examples.length;i++){
   const e=d.examples[i];for(const t of e.tokens){const r=rows[t.referenceId-1];if(r[1]!==t.hanzi||r[2]!==t.pinyin)throw Error("Source token mismatch");count++}
