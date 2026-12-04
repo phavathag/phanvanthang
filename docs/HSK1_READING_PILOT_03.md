@@ -36,3 +36,6 @@ node scripts/check-hsk1-reading-r1.mjs --reference /private/hsk3_all.json
 ## Gate
 7 R1 gates language/pinyin/visual/accessibility/fullSample/rights/owner pending; 5 gates các draft trước giữ nguyên. Dev.20.19 runtime/candidate/catalog/schema/learner data/deps/Blueprint/main/production không đổi; 0đ. Các ledger HSK1 và 21 reference mismatches/5 blockers+176 flags giữ riêng. Physical/audio/timing/owner/PR1 native pending, migration BLOCKED. Không merge/deploy/import.
 Tiếp theo kiểm exact CI, phản biện R1 hình và câu phiên riêng, xác minh đề mẫu đầy đủ; thiết kế L1–L4 ngữ liệu gốc, asset/audio provenance, script và manual review, không đưa audio chưa đủ quyền hoặc tự chấm nói/điểm.
+
+### R1 review và browser QA sau baseline CI
+Xem [R1 review và browser QA](HSK1_READING_R1_REVIEW.md). Giữ nguyên exact manifest/assets, mọi gate pending; lưu blocker ZIP mounted thiếu bytes.
