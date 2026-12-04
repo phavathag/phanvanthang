@@ -1,0 +1,871 @@
+{
+  "format": "pvt-hsk1-reading-pilot-v1",
+  "id": "pvt-hsk1-reading-pilot01",
+  "status": "draft",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "origin": "original-ai-draft",
+  "snapshotBlob": "91944886f6e90781a3f3e4160fd86899385dcba14e83715b9fa7e8c27bf66774",
+  "scope": "reading-parts-2-and-4-only",
+  "pinyinMode": "lexical-tones-with-neutral-syllables-not-audio",
+  "sourceEvidence": {
+    "website": "https://www.chinesetest.cn/HSK/1",
+    "illustration": "https://indopanda.co.id/wp-content/uploads/2026/01/HSK-3.0-HSK-1-Model-Test.pdf",
+    "illustrationPdfPages": [
+      2,
+      6,
+      7
+    ],
+    "syllabus": "新版HSK考试大纲1219.pdf",
+    "syllabusPdfPages": [
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87
+    ],
+    "vocabulary": "hsk3_all.json",
+    "fullSampleVerified": false,
+    "rawSourceIdentityVerified": false
+  },
+  "gates": {
+    "languageReview": "pending",
+    "pinyinReview": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "vocabulary": [
+    {
+      "referenceId": 3,
+      "hanzi": "爸爸",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 10,
+      "hanzi": "本",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 13,
+      "hanzi": "不",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 17,
+      "hanzi": "茶",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 21,
+      "hanzi": "吃",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 30,
+      "hanzi": "的",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 32,
+      "hanzi": "弟弟",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 33,
+      "hanzi": "点",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 47,
+      "hanzi": "多少",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 49,
+      "hanzi": "二",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 51,
+      "hanzi": "饭店",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 59,
+      "hanzi": "哥哥",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 63,
+      "hanzi": "工作",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 64,
+      "hanzi": "狗",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 77,
+      "hanzi": "喝",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 81,
+      "hanzi": "回",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 85,
+      "hanzi": "几",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 86,
+      "hanzi": "家",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 90,
+      "hanzi": "饺子",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 94,
+      "hanzi": "今天",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 99,
+      "hanzi": "看",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 103,
+      "hanzi": "课",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 105,
+      "hanzi": "块",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 107,
+      "hanzi": "老师",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 111,
+      "hanzi": "两",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 114,
+      "hanzi": "妈妈",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 115,
+      "hanzi": "吗",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 119,
+      "hanzi": "猫",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 122,
+      "hanzi": "没有",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 129,
+      "hanzi": "明天",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 134,
+      "hanzi": "哪儿",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 146,
+      "hanzi": "你",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 151,
+      "hanzi": "牛奶",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 164,
+      "hanzi": "钱",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 167,
+      "hanzi": "去",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 170,
+      "hanzi": "人",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 173,
+      "hanzi": "三",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 178,
+      "hanzi": "上午",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 181,
+      "hanzi": "谁",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 182,
+      "hanzi": "什么",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 184,
+      "hanzi": "十",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 185,
+      "hanzi": "时候",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 188,
+      "hanzi": "是",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 189,
+      "hanzi": "手机",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 190,
+      "hanzi": "书",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 191,
+      "hanzi": "书店",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 192,
+      "hanzi": "水",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 198,
+      "hanzi": "四",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 200,
+      "hanzi": "他",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 202,
+      "hanzi": "她",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 221,
+      "hanzi": "我",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 223,
+      "hanzi": "五",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 225,
+      "hanzi": "喜欢",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 227,
+      "hanzi": "下雨",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 228,
+      "hanzi": "下班",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 230,
+      "hanzi": "下午",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 246,
+      "hanzi": "休息",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 248,
+      "hanzi": "学生",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 250,
+      "hanzi": "学校",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 257,
+      "hanzi": "医院",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 263,
+      "hanzi": "有",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 271,
+      "hanzi": "在",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 279,
+      "hanzi": "这",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 281,
+      "hanzi": "这个",
+      "syllabusPdfPage": 87
+    },
+    {
+      "referenceId": 287,
+      "hanzi": "只",
+      "syllabusPdfPage": 87
+    },
+    {
+      "referenceId": 291,
+      "hanzi": "中午",
+      "syllabusPdfPage": 87
+    }
+  ],
+  "parts": [
+    {
+      "part": 2,
+      "kind": "response-matching",
+      "instructionVi": "Đọc câu hỏi hoặc lời thoại, chọn câu đáp phù hợp. Ví dụ đã chọn một phương án; năm câu còn lại ghép với năm phương án khác.",
+      "example": {
+        "id": "pvt-hsk1-reading-pilot01-r2-example",
+        "prompt": {
+          "zh": "这是谁的手机？",
+          "pinyin": "Zhè shì shéi de shǒujī?",
+          "referenceIds": [
+            279,
+            188,
+            181,
+            30,
+            189
+          ]
+        },
+        "answerId": "A"
+      },
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "zh": "是我的。",
+            "pinyin": "Shì wǒ de.",
+            "referenceIds": [
+              188,
+              221,
+              30
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "text": {
+            "zh": "在医院。",
+            "pinyin": "Zài yīyuàn.",
+            "referenceIds": [
+              271,
+              257
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "text": {
+            "zh": "二十块。",
+            "pinyin": "Èrshí kuài.",
+            "referenceIds": [
+              49,
+              184,
+              105
+            ]
+          }
+        },
+        {
+          "id": "D",
+          "text": {
+            "zh": "不是，是学生。",
+            "pinyin": "Bù shì, shì xuéshēng.",
+            "referenceIds": [
+              13,
+              188,
+              188,
+              248
+            ]
+          }
+        },
+        {
+          "id": "E",
+          "text": {
+            "zh": "饺子。",
+            "pinyin": "Jiǎozi.",
+            "referenceIds": [
+              90
+            ]
+          }
+        },
+        {
+          "id": "F",
+          "text": {
+            "zh": "下午五点。",
+            "pinyin": "Xiàwǔ wǔ diǎn.",
+            "referenceIds": [
+              230,
+              223,
+              33
+            ]
+          }
+        }
+      ],
+      "items": [
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-26",
+          "slot": 26,
+          "prompt": {
+            "zh": "这个人是老师吗？",
+            "pinyin": "Zhège rén shì lǎoshī ma?",
+            "referenceIds": [
+              281,
+              170,
+              188,
+              107,
+              115
+            ]
+          },
+          "answerId": "D",
+          "feedbackVi": "Câu hỏi xác nhận vai trò; câu đáp phủ định và cho biết người đó là học sinh."
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-27",
+          "slot": 27,
+          "prompt": {
+            "zh": "你几点下班？",
+            "pinyin": "Nǐ jǐ diǎn xiàbān?",
+            "referenceIds": [
+              146,
+              85,
+              33,
+              228
+            ]
+          },
+          "answerId": "F",
+          "feedbackVi": "Câu hỏi giờ tan làm; câu đáp cho biết 5 giờ chiều."
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-28",
+          "slot": 28,
+          "prompt": {
+            "zh": "这本书多少钱？",
+            "pinyin": "Zhè běn shū duōshao qián?",
+            "referenceIds": [
+              279,
+              10,
+              190,
+              47,
+              164
+            ]
+          },
+          "answerId": "C",
+          "feedbackVi": "Câu hỏi giá của quyển sách; câu đáp cho biết giá 20 tệ."
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-29",
+          "slot": 29,
+          "prompt": {
+            "zh": "你妈妈在哪儿工作？",
+            "pinyin": "Nǐ māma zài nǎr gōngzuò?",
+            "referenceIds": [
+              146,
+              114,
+              271,
+              134,
+              63
+            ]
+          },
+          "answerId": "B",
+          "feedbackVi": "Câu hỏi nơi làm việc của mẹ; câu đáp chỉ địa điểm bệnh viện."
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-30",
+          "slot": 30,
+          "prompt": {
+            "zh": "你喜欢吃什么？",
+            "pinyin": "Nǐ xǐhuan chī shénme?",
+            "referenceIds": [
+              146,
+              225,
+              21,
+              182
+            ]
+          },
+          "answerId": "E",
+          "feedbackVi": "Câu hỏi món ăn yêu thích; câu đáp nêu món sủi cảo."
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "kind": "short-text-mcq",
+      "instructionVi": "Đọc câu hoặc đoạn ngắn, sau đó chọn một trong ba đáp án trả lời đúng câu hỏi.",
+      "items": [
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-36",
+          "slot": 36,
+          "passage": {
+            "zh": "她上午在学校，下午回家。",
+            "pinyin": "Tā shàngwǔ zài xuéxiào, xiàwǔ huí jiā.",
+            "referenceIds": [
+              202,
+              178,
+              271,
+              250,
+              230,
+              81,
+              86
+            ]
+          },
+          "question": {
+            "zh": "她下午去哪儿？",
+            "pinyin": "Tā xiàwǔ qù nǎr?",
+            "referenceIds": [
+              202,
+              230,
+              167,
+              134
+            ]
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "家",
+                "pinyin": "jiā",
+                "referenceIds": [
+                  86
+                ]
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "书店",
+                "pinyin": "shūdiàn",
+                "referenceIds": [
+                  191
+                ]
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "医院",
+                "pinyin": "yīyuàn",
+                "referenceIds": [
+                  257
+                ]
+              }
+            }
+          ],
+          "answerId": "A",
+          "feedbackVi": "Buổi chiều cô ấy về nhà, không phải đến hiệu sách hay bệnh viện."
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-37",
+          "slot": 37,
+          "passage": {
+            "zh": "爸爸今天不喝茶，他喝牛奶。",
+            "pinyin": "Bàba jīntiān bù hē chá, tā hē niúnǎi.",
+            "referenceIds": [
+              3,
+              94,
+              13,
+              77,
+              17,
+              200,
+              77,
+              151
+            ]
+          },
+          "question": {
+            "zh": "爸爸今天喝什么？",
+            "pinyin": "Bàba jīntiān hē shénme?",
+            "referenceIds": [
+              3,
+              94,
+              77,
+              182
+            ]
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "水",
+                "pinyin": "shuǐ",
+                "referenceIds": [
+                  192
+                ]
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "茶",
+                "pinyin": "chá",
+                "referenceIds": [
+                  17
+                ]
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "牛奶",
+                "pinyin": "niúnǎi",
+                "referenceIds": [
+                  151
+                ]
+              }
+            }
+          ],
+          "answerId": "C",
+          "feedbackVi": "Bố không uống trà hôm nay; câu sau nêu rõ bố uống sữa."
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-38",
+          "slot": 38,
+          "passage": {
+            "zh": "今天下雨，他在家看书。",
+            "pinyin": "Jīntiān xià yǔ, tā zài jiā kàn shū.",
+            "referenceIds": [
+              94,
+              227,
+              200,
+              271,
+              86,
+              99,
+              190
+            ]
+          },
+          "question": {
+            "zh": "他今天在哪儿看书？",
+            "pinyin": "Tā jīntiān zài nǎr kàn shū?",
+            "referenceIds": [
+              200,
+              94,
+              271,
+              134,
+              99,
+              190
+            ]
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "学校",
+                "pinyin": "xuéxiào",
+                "referenceIds": [
+                  250
+                ]
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "家",
+                "pinyin": "jiā",
+                "referenceIds": [
+                  86
+                ]
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "饭店",
+                "pinyin": "fàndiàn",
+                "referenceIds": [
+                  51
+                ]
+              }
+            }
+          ],
+          "answerId": "B",
+          "feedbackVi": "Địa điểm đọc sách được nêu trực tiếp là ở nhà."
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-39",
+          "slot": 39,
+          "passage": {
+            "zh": "哥哥有两只猫，没有狗。",
+            "pinyin": "Gēge yǒu liǎng zhī māo, méiyǒu gǒu.",
+            "referenceIds": [
+              59,
+              263,
+              111,
+              287,
+              119,
+              122,
+              64
+            ]
+          },
+          "question": {
+            "zh": "哥哥有几只猫？",
+            "pinyin": "Gēge yǒu jǐ zhī māo?",
+            "referenceIds": [
+              59,
+              263,
+              85,
+              287,
+              119
+            ]
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "三只",
+                "pinyin": "sān zhī",
+                "referenceIds": [
+                  173,
+                  287
+                ]
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "四只",
+                "pinyin": "sì zhī",
+                "referenceIds": [
+                  198,
+                  287
+                ]
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "两只",
+                "pinyin": "liǎng zhī",
+                "referenceIds": [
+                  111,
+                  287
+                ]
+              }
+            }
+          ],
+          "answerId": "C",
+          "feedbackVi": "Anh trai có hai con mèo; vế không có chó không thay đổi số mèo."
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-40",
+          "slot": 40,
+          "passage": {
+            "zh": "弟弟明天上午有课，下午休息。",
+            "pinyin": "Dìdi míngtiān shàngwǔ yǒu kè, xiàwǔ xiūxi.",
+            "referenceIds": [
+              32,
+              129,
+              178,
+              263,
+              103,
+              230,
+              246
+            ]
+          },
+          "question": {
+            "zh": "弟弟明天什么时候休息？",
+            "pinyin": "Dìdi míngtiān shénme shíhou xiūxi?",
+            "referenceIds": [
+              32,
+              129,
+              182,
+              185,
+              246
+            ]
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "上午",
+                "pinyin": "shàngwǔ",
+                "referenceIds": [
+                  178
+                ]
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "下午",
+                "pinyin": "xiàwǔ",
+                "referenceIds": [
+                  230
+                ]
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "中午",
+                "pinyin": "zhōngwǔ",
+                "referenceIds": [
+                  291
+                ]
+              }
+            }
+          ],
+          "answerId": "B",
+          "feedbackVi": "Buổi sáng em trai có tiết học, buổi chiều nghỉ."
+        }
+      ]
+    }
+  ]
+}

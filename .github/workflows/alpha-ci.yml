@@ -71,6 +71,8 @@ jobs:
       - run: python3 tests/hsk-mock-level1-test.py
       - run: node --test tests/hsk3-exam-format-test.mjs
       - run: node scripts/check-hsk3-exam-format.mjs
+      - run: node --test tests/hsk1-reading-pilot-test.mjs
+      - run: node scripts/check-hsk1-reading-pilot.mjs
       - run: python3 tests/hsk-lesson-intake-test.py
       - run: node --test tests/hsk-grammar-intake-test.mjs
       - run: node --test tests/hsk1-grammar-scope-test.mjs

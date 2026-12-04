@@ -58,3 +58,6 @@ node scripts/check-hsk3-exam-format.mjs
 ```
 
 Trạng thái sampleVerified=false, scoreConversionAllowed=false, rights pending, migration BLOCKED. Giữ 5 ordering blockers +176 review flags ở [audit trước](MOCK_EXAM_INTAKE.md); không đóng các mục HSK1. Bước tiếp: mở đúng ZIP chính thức, kiểm cover/instructions/sections từng cấp và phiên bản điểm, kiểm audio và quyền; biên soạn đề độc lập, review từng lô. Không nhập lại nguồn tham khảo như đề chuẩn. Không thay candidate Dev.20.19, runtime/catalog/schema/learner data/deps/Blueprint/main/production, không merge/deploy/import; chi phí 0đ.
+
+## Cập nhật 2026-12-04 — minh họa HSK1 và scope thời lượng
+Đã xem ảnh PDF2–7 của bản minh họa HSK1 2025-12 (mirror), 20 nghe +20 đọc, 4×5 mỗi kỹ năng. Khoảng 40 phút gồm thông tin/phiếu đáp án, trong khi website main 35 phút (12 nghe +3 phiếu +20 đọc). Cover full sample mirror qua index cũng nêu 5 phút thông tin. Chưa xem cover full sample trực tiếp hoặc ZIP private, không đổi snapshot, không chốt timer hay score. [Lô gốc R2/R4](HSK1_READING_PILOT_01.md) 10 câu đọc +1 demo đã soạn và kiểm cấu trúc; NOT IMPORTED / NOT APPROVED. Không thay nguồn, 21/21 reference count mismatch, 5 blockers/176 flags giữ nguyên.
