@@ -423,8 +423,23 @@ def check_hsk4_exercise(item, skill, kind, loc, flag):
              minimum=minimum, maximum=maximum, observed_segments=segments)
 
 
-def check_advanced_writing(item, loc, flag):
-    """Check the observed HSK6/7-9 prompt bank convention; never grade writing."""
+def check_hsk5_exercise(item, skill, kind, loc, flag):
+    """Limit HSK5 shape checks to the three observed exercise types."""
+    if kind in ('true_false', 'comprehension'):
+        check_hsk4_exercise(item, skill, kind, loc, flag)
+    elif kind == 'essay_80_chars':
+        if skill != 'writing':
+            flag('advanced-writing-skill-mismatch', **loc)
+        check_advanced_writing(item, loc, flag, '5')
+        # "Khoảng 80 chữ" is approximate; no arbitrary hard length threshold.
+    elif skill not in EXERCISE_SKILLS:
+        flag('unsupported-exercise-skill', **loc)
+    else:
+        flag('exercise-type-unchecked', 'review', **loc)
+
+
+def check_advanced_writing(item, loc, flag, level):
+    """Check observed HSK5/6/7-9 prompt banks; never grade writing."""
     flag('advanced-writing-manual-review', 'review', **loc)
     prompt, sample = item.get('prompt'), item.get('sample_answer_zh')
     if (not isinstance(prompt, str) or not prompt.strip()
@@ -433,15 +448,22 @@ def check_advanced_writing(item, loc, flag):
         flag('invalid-advanced-writing-sample-shape', **loc)
         return
     # Exact observed convention, not a general Vietnamese prompt parser.
-    matches = list(re.finditer(
-        r'(?:vận dụng|lồng ghép) ít nhất ([1-9][0-9]?) từ trong nhóm:\s*([^\r\n]+?)\s+và cấu trúc\b',
-        nfc(prompt)))
+    if level == '5':
+        matches = list(re.finditer(
+            r'sử dụng ít nhất ([1-9][0-9]?) trong ([1-9][0-9]?) từ sau:\s*([^\r\n]+?)\s+và cấu trúc\b',
+            nfc(prompt)))
+    else:
+        matches = list(re.finditer(
+            r'(?:vận dụng|lồng ghép) ít nhất ([1-9][0-9]?) từ trong nhóm:\s*([^\r\n]+?)\s+và cấu trúc\b',
+            nfc(prompt)))
     if len(matches) != 1:
         flag('advanced-writing-bank-unchecked', 'review', **loc)
         return
     minimum = int(matches[0][1])
-    bank = [part.strip() for part in matches[0][2].split(',')]
+    declared = int(matches[0][2]) if level == '5' else None
+    bank = [part.strip() for part in matches[0][3 if level == '5' else 2].split(',')]
     if (not 1 <= len(bank) <= 30 or minimum > len(bank) or len(set(bank)) != len(bank)
+            or (declared is not None and declared != len(bank))
             or any(not re.fullmatch(r'[\u3400-\u4dbf\u4e00-\u9fff]+', term) for term in bank)):
         flag('advanced-writing-bank-unchecked', 'review', **loc)
         return
@@ -599,11 +621,13 @@ def audit(lesson_bytes, reference_bytes):
                                                 offered_options, used_options, level, pinyin_coverage)
                     elif level == '4':
                         check_hsk4_exercise(item, skill, exercise_type, iloc, flag)
+                    elif level == '5':
+                        check_hsk5_exercise(item, skill, exercise_type, iloc, flag)
                     if ((level == '6' and exercise_type == 'summary_or_essay')
                             or (level == '7-9' and exercise_type == 'academic_commentary')):
                         if skill != 'writing':
                             flag('advanced-writing-skill-mismatch', **iloc)
-                        check_advanced_writing(item, iloc, flag)
+                        check_advanced_writing(item, iloc, flag, level)
                     if exercise_type == 'true_false':
                         answer = item.get('answer')
                         if type(answer) is not bool:
@@ -669,7 +693,9 @@ def audit(lesson_bytes, reference_bytes):
         report['exercise_check_scope'] = 'observed-hsk3-exercise-shapes-not-grading'
     elif level == '4':
         report['exercise_check_scope'] = 'observed-hsk4-exercise-shapes-and-sample-length-not-grading'
-    if level in ('6', '7-9'):
+    elif level == '5':
+        report['exercise_check_scope'] = 'observed-hsk5-exercise-shapes-not-grading'
+    if level in ('5', '6', '7-9'):
         report['writing_check_scope'] = 'observed-bank-contiguous-strings-not-grading'
     if grouped:
         report.update(module_partition_scope='source-editorial-only-not-official-levels',

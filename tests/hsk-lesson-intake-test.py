@@ -713,6 +713,58 @@ class TestLessonIntake(unittest.TestCase):
         self.assertNotIn('exercise_check_scope', result)
         self.assertNotIn('open-exercise-has-fixed-key', {f['code'] for f in result['findings']})
 
+    def test_hsk5_writing_bank_and_observed_exercise_shapes(self):
+        lessons, ref = fixture()
+        lessons['metadata']['level'] = 5
+        ref['meta']['count_by_level'] = {'5': 5, '2': 1}
+        for row in ref['words'][:5]:
+            row['level'] = '5'
+        for row in lessons['lessons'][0]['vocabulary']:
+            row['level'] = '5'
+        item = lessons['lessons'][0]['exercises'][0]
+        item.pop('answer')
+        item.update(skill='writing', type='essay_80_chars',
+                    prompt='Viết khoảng 80 chữ private-topic, sử dụng ít nhất 3 trong 5 từ sau: 甲, 乙, 丙, 丁, 戊 và cấu trúc private-rule.',
+                    sample_answer_zh='甲甲乙。')
+        result = report(lessons, ref)
+        self.assertEqual(result['exercise_check_scope'],
+                         'observed-hsk5-exercise-shapes-not-grading')
+        self.assertEqual(result['writing_check_scope'],
+                         'observed-bank-contiguous-strings-not-grading')
+        self.assertEqual(result['summary'], {'review': 2})
+        self.assertIn({'code': 'advanced-writing-sample-bank-shortfall', 'severity': 'review',
+                       'lesson': 1, 'group': 'exercises', 'item': 1, 'required': 3,
+                       'matched': 2, 'bank_size': 5}, result['findings'])
+        self.assertNotIn('private-', json.dumps(result))
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+        prompt = item['prompt']
+        item['sample_answer_zh'] = '甲乙丙。'
+        self.assertEqual(codes(lessons, ref), {'advanced-writing-manual-review'})
+        for bad in (prompt.replace('trong 5', 'trong 4'),
+                    prompt.replace('3 trong 5', '6 trong 5'),
+                    prompt.replace('丁, 戊', '丁, 丁'),
+                    prompt.replace('丁, 戊', '丁, A'),
+                    'vận dụng ít nhất 3 từ trong nhóm: 甲, 乙, 丙 và cấu trúc x.',
+                    prompt + ' ' + prompt):
+            with self.subTest():
+                item['prompt'] = bad
+                self.assertEqual(codes(lessons, ref),
+                                 {'advanced-writing-manual-review', 'advanced-writing-bank-unchecked'})
+        item.update(prompt=prompt, sample_answer_zh='', skill='reading')
+        self.assertTrue({'invalid-advanced-writing-sample-shape', 'advanced-writing-skill-mismatch'}
+                        <= codes(lessons, ref))
+        item.update(type='comprehension', skill='reading', prompt='private-question',
+                    answer='private-model')
+        self.assertEqual(codes(lessons, ref), {'open-exercise-manual-review'})
+        item['answer'] = 1
+        self.assertIn('invalid-open-exercise-text', codes(lessons, ref))
+        item.update(type='true_false', skill='listening', answer=False)
+        self.assertEqual(codes(lessons, ref), set())
+        item['answer'] = 1
+        self.assertEqual(codes(lessons, ref), {'invalid-boolean-key'})
+        item.update(type='short_paragraph', skill='writing')
+        self.assertEqual(codes(lessons, ref), {'exercise-type-unchecked'})
+
     def test_advanced_writing_counts_distinct_bank_terms_at_both_levels(self):
         for level, kind, phrase in (('6', 'summary_or_essay', 'vận dụng'),
                                     ('7-9', 'academic_commentary', 'lồng ghép')):
