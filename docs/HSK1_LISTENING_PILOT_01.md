@@ -28,3 +28,6 @@ node scripts/check-hsk1-listening-l1.mjs --reference /private/hsk3_all.json
 Local mounted HSK3.0.zip lần này 188743680 bytes, expected pin 395322335 (thiếu 206578655); zipfile.is_zipfile=false, không EOCD/ZIP64 locator ở tail; đọc metadata 8 local headers đầu, dừng ở entry chưa đủ compressed bytes, không giải nén hay xác nhận CRC/full sample. Kích thước mount khác lần trước; không kết luận bản gốc hỏng. Giữ provenance pin, fullSampleVerified=false; cần bản đầy đủ private, không upload.
 8 L1 gates language/pinyin/visual/accessibility/audio/fullSample/rights/owner pending; prior gates giữ nguyên. Dev.20.19 runtime/candidate/catalog/schema/learner data/Blueprint/deps/main/production không đổi; các ledger A/B/C và 21 reference mismatch/5 blockers+176 flags giữ riêng. Physical/audio/timing/owner/PR1 native pending, migration BLOCKED, 0đ. Không merge/deploy/import.
 Tiếp theo exact CI, phản biện L1 6 scripts ×3 hình và alt/semantic/lexical; sau đó L2 script-only (5+demo, 3 lời đáp chữ/Pinyin theo minh họa) nếu CI xanh. Audio cần quyền/giọng Quan thoại cục bộ và nghiệm thu thực tế; không tự chọn số lần nghe.
+
+### Phản biện sau CI
+#296/#297 exact SHA completed/success, 4/4 jobs; xem [L1 review](HSK1_LISTENING_L1_REVIEW.md) và [L2](HSK1_LISTENING_PILOT_02.md). Giữ exact assets/manifest/keys, các gate pending.
