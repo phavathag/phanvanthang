@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: 9/9 gap HSK1 có bản nháp riêng hai lô (18 ví dụ/18 MCQ), lô02 4 mục/8 ví dụ/8 MCQ/16 span, 27/27 token khớp private reference, 25 synthetic JS PASS; chờ Node CI. Không phải nghiệm thu; phản biện từng ID, bổ sung rubric, POS/Pinyin, hình trang, rights/audio/device/owner pending. Không import/repin runtime.
+
 Checkpoint 2026-12-04: soạn 5/9 gap HSK1 (10 ví dụ/10 MCQ), đối chiếu 47/49 token tham khảo và 2 杯 grammar-only, 19 synthetic JS PASS; chờ CI. Bốn gap cấu trúc câu, phản biện từng ID, POS/Pinyin, hình trang, rights/audio/device/owner pending. Không nhập/repin runtime.
 
 Checkpoint 2026-12-04: reverse HSK1 74 unit, reverse HSK2 101 unit (21 direct / 32 partial / 19 transfer / 29 gap), phân biệt nguồn chuyển cấp, 18 synthetic JS PASS; chờ Node CI. Không phải official count. Ưu tiên biên soạn gap HSK1 theo lô nhỏ, POS/Pinyin, hình trang, independent review/rights/audio/device/owner. Không import/repin runtime.
