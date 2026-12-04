@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
-import {load,validate} from './check-hsk1-grammar-predicate-supplement.mjs';
+import {load,validate,validateMarkdown,assertMarkdownSection} from './check-hsk1-grammar-predicate-supplement.mjs';
 function validateReview(v,a,d,actualPins){
  const req=(b,m)=>{if(!b)throw Error("Predicate review: "+m)};
  const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
@@ -25,10 +25,12 @@ function validateReview(v,a,d,actualPins){
  return {integrity:"PASS",basePending:288,overlayPending:14,rows:4,coverage:"focus-gap retained",approval:"NOT IMPORTED / NOT APPROVED"};
 }
 function renderReview(v){return ["| Tiểu dạng | Ví dụ / câu hỏi | Phát hiện biên tập | Trạng thái |","|---|---|---|---|",...v.rows.map(x=>`| ${x.gap} | ${x.exampleId} / ${x.questionId} | ${x.finding} | pending / pending |`)].join("\n")}
-export {validateReview,renderReview};
+function validateReviewMarkdown(review,markdown){return assertMarkdownSection(markdown,"Rà soát theo ID","Biên giới kiểm duyệt",renderReview(review));}
+export {validateReview,renderReview,validateReviewMarkdown};
 export function loadReview(){
  const {data:draft,audit,prior,markdown}=load();
  validate(draft,audit,prior);
+ validateMarkdown(draft,markdown);
  const files={"audit":"docs/HSK1_GRAMMAR_PARTIAL_AUDIT.json","draft":"docs/HSK1_GRAMMAR_PREDICATE_SUPPLEMENT.json","markdown":"docs/HSK1_GRAMMAR_PREDICATE_SUPPLEMENT.md"};
  const read=p=>readFileSync(new URL('../'+p,import.meta.url));
  const gitBlob=bytes=>createHash('sha256').update('blob '+bytes.length+'\0','utf8').update(bytes).digest('hex');
@@ -40,6 +42,6 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(process.argv.length!==2)throw Error('No arguments accepted');
  const {review,audit,draft,actualPins,reviewMarkdown}=loadReview();
  const result=validateReview(review,audit,draft,actualPins);
- if(!reviewMarkdown.includes('\n## Rà soát theo ID\n'+renderReview(review)+'\n\n## Biên giới kiểm duyệt\n'))throw Error('Review Markdown mirror mismatch');
+ validateReviewMarkdown(review,reviewMarkdown);
  console.log(JSON.stringify(result,null,2));
 }

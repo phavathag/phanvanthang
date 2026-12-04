@@ -76,7 +76,23 @@ function verifyReference(d,rows){
 function render(d){return d.examples.map(e=>[
  "### "+e.id+" — "+e.gap,"",`**${e.hanzi}** — ${e.pinyin} — ${e.meaningVi}`,"",e.contextVi,"",e.explanationVi,"",e.question.promptVi,"",...e.question.options.map((v,i)=>`${"ABC"[i]}. ${v}`),"",`Đáp án dự kiến: ${"ABC"[e.question.correctIndex]}. ${e.question.options[e.question.correctIndex]}.`,"","Trạng thái: pending."
 ].join("\n")).join("\n\n")}
-export {validate,verifyReference,render};
+function assertMarkdownSection(markdown,heading,nextHeading,body){
+ if(typeof markdown!=="string")throw Error("Markdown section mismatch");
+ const start="\n## "+heading+"\n",end="\n## "+nextHeading+"\n";
+ const first=markdown.split(start),last=markdown.split(end);
+ if(first.length!==2||last.length!==2)throw Error("Markdown section boundary mismatch");
+ const tail=first[1].split(end);
+ if(tail.length!==2||tail[0]!==body+"\n")throw Error("Markdown section content mismatch");
+ return true;
+}
+function validateMarkdown(data,markdown){
+ assertMarkdownSection(markdown,"Bản nháp","Rà soát biên tập 2026-12-04",render(data));
+ const review="\n## Rà soát biên tập 2026-12-04\n",verification="\n## Kiểm định\n";
+ const sections=markdown.split(review);
+ if(sections.length!==2||markdown.split(verification).length!==2||!sections[1].includes(verification))throw Error("Markdown review section order mismatch");
+ return true;
+}
+export {validate,verifyReference,render,assertMarkdownSection,validateMarkdown};
 export function load(){
  const readText=p=>new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(new URL('../'+p,import.meta.url)));
  const read=p=>JSON.parse(readText(p));
@@ -87,7 +103,8 @@ export function load(){
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const args=process.argv.slice(2);if(args.length!==0&&(args.length!==2||args[0]!=='--reference'))throw Error('Usage: node scripts/check-hsk1-grammar-predicate-supplement.mjs [--reference path]');
  const {data,audit,prior,markdown}=load(),report=validate(data,audit,prior);
- if(report.priorExamples!==109||!markdown.includes('\n## Bản nháp\n'+render(data)+'\n\n## Kiểm định\n'))throw Error('Markdown mirror or prior inventory mismatch');
+ if(report.priorExamples!==109)throw Error('Prior inventory mismatch');
+ validateMarkdown(data,markdown);
  report.sourceCheck='NOT_RUN';
  if(args.length){
   const st=statSync(args[1]);if(!st.isFile()||st.size>8000000)throw Error('Invalid source file');
