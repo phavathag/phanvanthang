@@ -99,7 +99,19 @@ def check_reading_coverage(hanzi, pinyin, loc, flag, coverage):
         flag('pinyin-coverage-shortfall', 'review', **loc,
              minimum_syllables=minimum, vowel_upper_bound=upper)
     else:
-        coverage[loc['field']]['checked_no_shortfall'] += 1
+        # Standard alphabetic Pinyin uses a consonant/y/w onset or an
+        # apostrophe/word boundary before an otherwise ambiguous a/o/e
+        # syllable. Adjacent vowels usually belong to one syllable.
+        # This is a stricter editorial signal, not a syllable parser:
+        # missing separators and syllabic consonants can yield false positives.
+        # Do not override the original, looser vowel-letter finding.
+        groups = len(re.findall(r'[aeiou]+', plain))
+        if groups < minimum:
+            coverage[loc['field']]['checked_shortfall'] += 1
+            flag('pinyin-vowel-group-shortfall', 'review', **loc,
+                 minimum_syllables=minimum, vowel_groups=groups)
+        else:
+            coverage[loc['field']]['checked_no_shortfall'] += 1
 
 
 def check_reading_pair(item, zh_key, pinyin_key, loc, flag, coverage):

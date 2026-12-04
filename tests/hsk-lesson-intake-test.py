@@ -272,6 +272,31 @@ class TestLessonIntake(unittest.TestCase):
         self.assertNotIn('private-', json.dumps(result))
         self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
 
+    def test_pinyin_vowel_group_shortfall_is_review_and_not_double_counted(self):
+        lessons, ref = fixture()
+        lesson = lessons['lessons'][0]
+        # Invented text: three Hanzi versus two vowel groups and four vowels.
+        lesson.update(title_zh='甲乙丙', title_pinyin='tiān xià')
+        result = report(lessons, ref)
+        self.assertEqual(result['findings'], [
+            {'code': 'pinyin-vowel-group-shortfall', 'severity': 'review',
+             'lesson': 1, 'field': 'title', 'minimum_syllables': 3, 'vowel_groups': 2}])
+        self.assertEqual(result['pinyin_coverage']['title']['checked_shortfall'], 1)
+        self.assertEqual(result['pinyin_coverage']['title']['checked_no_shortfall'], 0)
+        lesson.update(title_zh='甲乙丙丁戊', title_pinyin='tiān xià')
+        self.assertEqual({f['code'] for f in report(lessons, ref)['findings']},
+                         {'pinyin-coverage-shortfall'})
+        self.assertEqual(report(lessons, ref)['pinyin_coverage']['title']['checked_shortfall'], 1)
+        # Apostrophe, neutral tone, joined syllables and erhua retain their
+        # usual spelling; these cases must not introduce the new warning.
+        for zh, py in [('西安', "Xī'ān"), ('妈妈', 'māma'),
+                       ('出租车', 'chūzūchē'), ('花儿', 'huār'),
+                       ('西安', 'Xi’ān'), ('甲乙', 'jiǎ yǐ')]:
+            with self.subTest(py=py):
+                lesson.update(title_zh=zh, title_pinyin=py)
+                self.assertEqual(report(lessons, ref)['summary'], {})
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+
     def test_valid_coverage_and_report_privacy(self):
         lessons, ref = fixture()
         result = report(lessons, ref)
