@@ -1,5 +1,8 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-05 — Full HSK1 L2 candidate layout QA
+[Batch02](HSK1_L2_DISTRACTOR_BATCH02.md) committed at `cc1b34a9ae2196efbedf590b7ce07e99601e8534b9c1131f5a8c9a30d2831262`: six distractors slots 7–9, total five candidate items/ten distractors; source keys/IDs unchanged. Baseline #320/#321 completed/success 4/4 jobs, batch02 CLI and Chromium/WebKit layout PASS. [Full layout QA](HSK1_L2_FULL_CANDIDATE_LAYOUT_QA.md) extends to 25 variants/75 views/279 choices/108 decodes/24 controls per engine, planned not executed. Next exact CI, fix if red, L3 recognition/last-keyword review and L2 length cue audit. Preserve Dev.20.19/Blueprint/learner data/deps/ledger/production. 40/40 draft slots+7 demos, 0 audio/0 listening accepted, ZIP/migration BLOCKED, NOT IMPORTED / NOT APPROVED. No merge/deploy/import, 0đ.
+
 ## 2026-12-05 — HSK1 L2 candidate layout QA
 [L2 editorial revision](HSK1_L2_DISTRACTOR_REVISION.md) committed at `8d58aa5a3e68ce8e3a230f59570a520d873853568cdfbb86e3ad0caf150fc2bd`: four A/C distractors, slots 6/10; source B preserved. Prior lexical 4/4 and JS negative 9/9 PASS. Push #316/PR #317 L2 CLI/test jobs and four source layout browser steps PASS; overall CI pending at checkpoint. [Candidate layout QA](HSK1_L2_CANDIDATE_LAYOUT_QA.md) extends browser coverage to 66 views/252 choices/108 decodes/12 controls per engine; planned, not run. Next exact CI, fix if red, L2 slots 7–9 and L3 last-keyword/recognition review. 40/40 draft slots+7 demos, 0 audio/0 listening accepted; ZIP/migration BLOCKED; NOT IMPORTED / NOT APPROVED. Preserve Dev.20.19/Blueprint/learner data/deps/ledger/production; 0đ; no merge/deploy/import.
 

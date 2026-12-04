@@ -1,0 +1,6 @@
+# HSK1 L2 — full candidate layout QA
+2026-12-05 · QA-only · NOT IMPORTED / NOT APPROVED.
+
+Baseline cc1b34a9ae2196efbedf590b7ce07e99601e8534b9c1131f5a8c9a30d2831262: push #320 / PR #321 exact SHA completed/success, 4/4 jobs; batch02 CLI success in both test jobs and Chromium/WebKit layout success in both browser jobs.
+
+Extend [batch01 layout QA](HSK1_L2_CANDIDATE_LAYOUT_QA.md) to cover [batch02](HSK1_L2_DISTRACTOR_BATCH02.md). Harness tests/hsk1-l2-l4-layout-browser.py blob 07d4cda62c18bfc68d1f300dfa432e56a5465adbe92769759078802843921f3d. Both candidate JSONs pinned, source slots 6–10 exactly once, source keys A/B/C and correct option object preserved, not just B. Project only choice text/IDs, no feedback or key. Three extra variants and twelve extra negative controls, total 18 unique IDs / 25 variants / 75 layouts / 279 choices / 108 image decodes / 24 controls per engine. These are planned assertions, not executed results. Existing Chromium/WebKit CI steps reused. No new dependencies. No runtime, source, answer, scoring, audio, learner data or Blueprint changes. All gates remain pending; ZIP/migration BLOCKED. Next exact CI, fix if needed, L3 recognition/last-keyword review and L2 length cue audit. No merge/deploy/import. 0đ.

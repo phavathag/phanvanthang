@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 — Full HSK1 L2 candidate layout QA
+- [Batch02](docs/HSK1_L2_DISTRACTOR_BATCH02.md) committed at `cc1b34a9ae2196efbedf590b7ce07e99601e8534b9c1131f5a8c9a30d2831262`: six distractors slots 7–9; total five candidate items/ten distractors; source keys/IDs preserved.
+- Exact baseline #320/#321 completed/success 4/4 jobs, batch02 CLI and Chromium/WebKit layout PASS.
+- [Full candidate layout QA](docs/HSK1_L2_FULL_CANDIDATE_LAYOUT_QA.md): pin both batches, preserve correct option A/B/C object, 25 variants/75 layouts/279 choices/108 image decodes/24 controls per engine planned, not yet executed. Reuse existing CI. No source/runtime/Blueprint/learner data/deps/ledger/production change; 40/40 draft slots+7 demos, 0 audio/0 listening accepted; ZIP/migration BLOCKED; NOT IMPORTED / NOT APPROVED. No merge/deploy/import, 0đ.
+
 ## 2026-12-05 — HSK1 L2 distractor candidate + layout QA
 - L2 candidate commit `8d58aa5a3e68ce8e3a230f59570a520d873853568cdfbb86e3ad0caf150fc2bd`: four A/C distractors slots 6/10; source B/key/ID unchanged; prior lexical 4/4 and JS negative 9/9 PASS. [Editorial review](docs/HSK1_L2_DISTRACTOR_REVISION.md).
 - Baseline #316/#317: both test jobs, L2 CLI, four source layout browser steps PASS; overall CI pending at checkpoint.
