@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: HSK2 75/75 ID nguồn phân loại (21 core-candidate, 22 split-required, 28 extension-only, 2 prior-review, 2 unresolved), sàng lọc 25 bài theo link, canonical source pin, 25 synthetic JS PASS; chờ Node CI. HSK1 66/66 đã phân loại. Reverse coverage official HSK1/2, POS/Pinyin, hình trang, independent review/rights/audio/device/owner vẫn pending. Không import/repin runtime.
+
 Checkpoint 2026-12-04: phân loại 66/66 ID nguồn HSK1 theo chức năng, 44 core-candidate/12 split/9 extension/1 support; khóa bài theo grammar_ref (không chấm), 17 synthetic JS PASS, chờ Node CI. Chưa nhập. Tiếp theo 75 ID HSK2 và reverse coverage official, POS/Pinyin, hình trang, independent review/rights/audio/device/owner. Không repin runtime.
 
 Checkpoint 2026-12-04: tiếp nhận ngữ pháp HSK2 v1, 75 ID nguồn, 25 bài, 29/75 trực tiếp grammar_ref; tag core lẫn HSK1/3. Thêm profile kiểm định HSK2, 18 synthetic JS PASS, chờ Node CI. Chưa nhập. Crosswalk từng chức năng HSK1/2, 13 POS + 1 Pinyin, hình trang, independent review/rights/audio/device/owner vẫn cần trước import. Không repin runtime.

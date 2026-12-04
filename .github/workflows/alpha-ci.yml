@@ -67,6 +67,8 @@ jobs:
       - run: node --test tests/hsk-grammar-intake-test.mjs
       - run: node --test tests/hsk1-grammar-scope-test.mjs
       - run: node scripts/check-hsk1-grammar-scope.mjs
+      - run: node --test tests/hsk2-grammar-scope-test.mjs
+      - run: node scripts/check-hsk2-grammar-scope.mjs
       - run: node --test tests/hsk1-crosswalk-test.mjs
       - run: node scripts/check-hsk1-crosswalk.mjs
       - run: python3 tests/hsk-draft-review-test.py

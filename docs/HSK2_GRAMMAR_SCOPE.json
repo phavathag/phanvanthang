@@ -1,0 +1,657 @@
+{
+  "format": "pvt-hsk2-grammar-scope-v1",
+  "status": "text-scope-not-approved",
+  "reference": {
+    "version": "1.0.0",
+    "count": 75,
+    "canonicalSha256": "7f6d2bed437709f433311cbb947e217e4ae7ddddc0d4a33e00684c89ad86fe6c"
+  },
+  "syllabus": {
+    "pdfPages": [
+      386,
+      394
+    ],
+    "corePages": [
+      389,
+      391
+    ]
+  },
+  "items": [
+    {
+      "id": "HSK2-G01",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G02",
+      "disposition": "prior-review",
+      "pdfPages": [
+        386
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G03",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G04",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G05",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G06",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G07",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G08",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389,
+        391
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G09",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389,
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G10",
+      "disposition": "split-required",
+      "pdfPages": [
+        391,
+        394
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G11",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G12",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G13",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389,
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G14",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389,
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G15",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G16",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G17",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G18",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G19",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389,
+        390,
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G20",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389,
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G21",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        388,
+        389
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G22",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G23",
+      "disposition": "split-required",
+      "pdfPages": [
+        389
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G24",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G25",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389,
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G26",
+      "disposition": "extension-only",
+      "pdfPages": [
+        393
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G27",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G28",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        390
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G29",
+      "disposition": "split-required",
+      "pdfPages": [
+        389,
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G30",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G31",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G32",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G33",
+      "disposition": "unresolved",
+      "pdfPages": [],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G34",
+      "disposition": "prior-review",
+      "pdfPages": [
+        386
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G35",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G36",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G37",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G38",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G39",
+      "disposition": "extension-only",
+      "pdfPages": [
+        393
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G40",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G41",
+      "disposition": "extension-only",
+      "pdfPages": [
+        393
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G42",
+      "disposition": "extension-only",
+      "pdfPages": [
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G43",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389,
+        391
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G44",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        388,
+        389,
+        391
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G45",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389,
+        391
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G46",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G47",
+      "disposition": "extension-only",
+      "pdfPages": [
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G48",
+      "disposition": "unresolved",
+      "pdfPages": [],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G49",
+      "disposition": "split-required",
+      "pdfPages": [
+        390,
+        393
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G50",
+      "disposition": "split-required",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G51",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G52",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        389,
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G53",
+      "disposition": "split-required",
+      "pdfPages": [
+        390,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G54",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G55",
+      "disposition": "split-required",
+      "pdfPages": [
+        390,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G56",
+      "disposition": "split-required",
+      "pdfPages": [
+        387,
+        389,
+        392
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G57",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G58",
+      "disposition": "split-required",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G59",
+      "disposition": "split-required",
+      "pdfPages": [
+        390,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G60",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G61",
+      "disposition": "split-required",
+      "pdfPages": [
+        390,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G62",
+      "disposition": "split-required",
+      "pdfPages": [
+        390,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G63",
+      "disposition": "extension-only",
+      "pdfPages": [
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G64",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G65",
+      "disposition": "split-required",
+      "pdfPages": [
+        390
+      ],
+      "unresolvedParts": true
+    },
+    {
+      "id": "HSK2-G66",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        391
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G67",
+      "disposition": "extension-only",
+      "pdfPages": [
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G68",
+      "disposition": "split-required",
+      "pdfPages": [
+        391,
+        392,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G69",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G70",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G71",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392,
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G72",
+      "disposition": "extension-only",
+      "pdfPages": [
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G73",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392,
+        393
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G74",
+      "disposition": "extension-only",
+      "pdfPages": [
+        394
+      ],
+      "unresolvedParts": false
+    },
+    {
+      "id": "HSK2-G75",
+      "disposition": "extension-only",
+      "pdfPages": [
+        393
+      ],
+      "unresolvedParts": false
+    }
+  ]
+}

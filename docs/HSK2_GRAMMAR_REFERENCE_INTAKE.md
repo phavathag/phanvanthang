@@ -61,3 +61,6 @@ Tiếp nhận hsk3_0_grammar_curriculum_hsk2_v1.json: đọc toàn bộ 2398 dò
 
 ### CI cập nhật (2026-12-04)
 Exact source addf604fb99a6928daf02eefeea093ebab7aa428e6e05f10031a2c366bd8cc7a, #178/#179 test jobs 144765929733/144765956515 completed/success, log grammar intake Node 2/2 PASS mỗi job (11 HSK1 + 18 HSK2 ca synthetic), workflow browser còn chạy lúc kiểm. Không chạy nguồn private trong CI. HSK1 đã có scope từng ID ở [HSK1_GRAMMAR_SCOPE](HSK1_GRAMMAR_SCOPE.md); HSK2 vẫn chỉ đối chiếu nhóm §2, cần từng 75 ID.
+
+## 6. Scope từng ID nguồn HSK2 (2026-12-04)
+[HSK2_GRAMMAR_SCOPE](HSK2_GRAMMAR_SCOPE.md) và JSON: 21 core-candidate, 22 split-required, 28 extension-only, 2 prior-review, 2 unresolved; 25 bài: 7 extension-link, 2 unresolved-link, 12 split-link, 0 prior-review-link, 4 core-candidate-links. Kết quả thay thế phân nhóm sơ bộ §2 ở mức ID, không thay thế review từng ví dụ/ảnh trang hay reverse coverage. Cần kiểm nghĩa 就1/2, 还2/3, bổ ngữ, mẫu 不比 và dạng lặp V theo chức năng; không coi 75/75 là độ phủ official. Canonical pin full parsed JSON khác bytes gốc. Chưa nhập hoặc đổi ledger.
