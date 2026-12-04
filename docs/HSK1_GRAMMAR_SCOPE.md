@@ -100,3 +100,6 @@ Phân loại sơ bộ từng 66 ID ngữ pháp HSK1 v2.0.0, đọc lại đủ 2
 
 ### CI cập nhật (2026-12-04)
 Exact source a68cd0fd7641650a6d82060f330a2c439d6623737a6e30d965edf9cc360ffe3d, #180/#181 test jobs 144769079486/144769088998 completed/success; log scope Node 2/2 PASS mỗi job, integrity PASS, sourceCheck NOT_RUN, 44/12/9/1, NOT IMPORTED / NOT APPROVED. Browser còn chạy lúc kiểm. HSK2 xem [HSK2_GRAMMAR_SCOPE](HSK2_GRAMMAR_SCOPE.md); chưa có reverse map official cho cả hai cấp.
+
+### Reverse crosswalk (2026-12-04)
+[HSK1_GRAMMAR_REVERSE](HSK1_GRAMMAR_REVERSE.md) ghi 74 đơn vị biên tập theo text PDF386–388: 30 direct, 35 partial, 9 gap; 56/66 ID nguồn liên kết. Đây không phải số điểm official hoặc độ phủ đã duyệt. 9 phác thảo gap, không nhập, chưa review từng ví dụ/hình trang.

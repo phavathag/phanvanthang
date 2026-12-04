@@ -1,0 +1,645 @@
+{
+  "format": "pvt-hsk1-reverse-grammar-v1",
+  "status": "text-plan-not-approved",
+  "source": {
+    "pdfPages": [
+      386,
+      388
+    ],
+    "referenceVersion": "2.0.0",
+    "referenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5"
+  },
+  "items": [
+    {
+      "id": "R1-386-01",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G01",
+        "HSK1-G02"
+      ]
+    },
+    {
+      "id": "R1-386-02",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G03"
+      ]
+    },
+    {
+      "id": "R1-386-03",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G05",
+        "HSK1-G09"
+      ]
+    },
+    {
+      "id": "R1-386-04",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G09"
+      ]
+    },
+    {
+      "id": "R1-386-05",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G15",
+        "HSK1-G16",
+        "HSK1-G17",
+        "HSK1-G18",
+        "HSK1-G19"
+      ]
+    },
+    {
+      "id": "R1-386-06",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G20"
+      ]
+    },
+    {
+      "id": "R1-386-07",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G40",
+        "HSK1-G41",
+        "HSK1-G42",
+        "HSK1-G43",
+        "HSK1-G44",
+        "HSK1-G45",
+        "HSK1-G46",
+        "HSK1-G47"
+      ]
+    },
+    {
+      "id": "R1-386-08",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G03",
+        "HSK1-G06"
+      ]
+    },
+    {
+      "id": "R1-386-09",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G07",
+        "HSK1-G08",
+        "HSK1-G12"
+      ]
+    },
+    {
+      "id": "R1-386-10",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G10",
+        "HSK1-G11"
+      ]
+    },
+    {
+      "id": "R1-386-11",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G12",
+        "HSK1-G65"
+      ]
+    },
+    {
+      "id": "R1-386-12",
+      "page": 386,
+      "state": "gap",
+      "refs": []
+    },
+    {
+      "id": "R1-386-13",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G12",
+        "HSK1-G52",
+        "HSK1-G63",
+        "HSK1-G64"
+      ]
+    },
+    {
+      "id": "R1-386-14",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G23"
+      ]
+    },
+    {
+      "id": "R1-386-15",
+      "page": 386,
+      "state": "gap",
+      "refs": []
+    },
+    {
+      "id": "R1-386-16",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G24"
+      ]
+    },
+    {
+      "id": "R1-386-17",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G61"
+      ]
+    },
+    {
+      "id": "R1-386-18",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G26"
+      ]
+    },
+    {
+      "id": "R1-386-19",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G26"
+      ]
+    },
+    {
+      "id": "R1-386-20",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G25"
+      ]
+    },
+    {
+      "id": "R1-386-21",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G19",
+        "HSK1-G21",
+        "HSK1-G22",
+        "HSK1-G57"
+      ]
+    },
+    {
+      "id": "R1-386-22",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G28",
+        "HSK1-G49"
+      ]
+    },
+    {
+      "id": "R1-386-23",
+      "page": 386,
+      "state": "gap",
+      "refs": []
+    },
+    {
+      "id": "R1-386-24",
+      "page": 386,
+      "state": "gap",
+      "refs": []
+    },
+    {
+      "id": "R1-386-25",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G32"
+      ]
+    },
+    {
+      "id": "R1-386-26",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G36"
+      ]
+    },
+    {
+      "id": "R1-386-27",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G59"
+      ]
+    },
+    {
+      "id": "R1-386-28",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G39"
+      ]
+    },
+    {
+      "id": "R1-386-29",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G60"
+      ]
+    },
+    {
+      "id": "R1-386-30",
+      "page": 386,
+      "state": "direct",
+      "refs": [
+        "HSK1-G37"
+      ]
+    },
+    {
+      "id": "R1-386-31",
+      "page": 386,
+      "state": "partial",
+      "refs": [
+        "HSK1-G38",
+        "HSK1-G61"
+      ]
+    },
+    {
+      "id": "R1-386-32",
+      "page": 386,
+      "state": "gap",
+      "refs": []
+    },
+    {
+      "id": "R1-387-01",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G32"
+      ]
+    },
+    {
+      "id": "R1-387-02",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G07",
+        "HSK1-G12",
+        "HSK1-G36"
+      ]
+    },
+    {
+      "id": "R1-387-03",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G50"
+      ]
+    },
+    {
+      "id": "R1-387-04",
+      "page": 387,
+      "state": "gap",
+      "refs": []
+    },
+    {
+      "id": "R1-387-05",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G10",
+        "HSK1-G11",
+        "HSK1-G12",
+        "HSK1-G13"
+      ]
+    },
+    {
+      "id": "R1-387-06",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G28",
+        "HSK1-G49"
+      ]
+    },
+    {
+      "id": "R1-387-07",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G09"
+      ]
+    },
+    {
+      "id": "R1-387-08",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G06",
+        "HSK1-G50",
+        "HSK1-G52"
+      ]
+    },
+    {
+      "id": "R1-387-09",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G50",
+        "HSK1-G51",
+        "HSK1-G52"
+      ]
+    },
+    {
+      "id": "R1-387-10",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G06",
+        "HSK1-G50",
+        "HSK1-G56"
+      ]
+    },
+    {
+      "id": "R1-387-11",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G07",
+        "HSK1-G12",
+        "HSK1-G36"
+      ]
+    },
+    {
+      "id": "R1-387-12",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G23",
+        "HSK1-G25",
+        "HSK1-G28",
+        "HSK1-G49"
+      ]
+    },
+    {
+      "id": "R1-387-13",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G14"
+      ]
+    },
+    {
+      "id": "R1-387-14",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G50"
+      ]
+    },
+    {
+      "id": "R1-387-15",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G51"
+      ]
+    },
+    {
+      "id": "R1-387-16",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G52"
+      ]
+    },
+    {
+      "id": "R1-387-17",
+      "page": 387,
+      "state": "gap",
+      "refs": []
+    },
+    {
+      "id": "R1-387-18",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G50",
+        "HSK1-G51",
+        "HSK1-G52",
+        "HSK1-G53"
+      ]
+    },
+    {
+      "id": "R1-387-19",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G37"
+      ]
+    },
+    {
+      "id": "R1-387-20",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G40",
+        "HSK1-G41",
+        "HSK1-G42",
+        "HSK1-G43",
+        "HSK1-G44",
+        "HSK1-G45",
+        "HSK1-G46",
+        "HSK1-G47"
+      ]
+    },
+    {
+      "id": "R1-387-21",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G48"
+      ]
+    },
+    {
+      "id": "R1-387-22",
+      "page": 387,
+      "state": "partial",
+      "refs": [
+        "HSK1-G19",
+        "HSK1-G57"
+      ]
+    },
+    {
+      "id": "R1-387-23",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G58"
+      ]
+    },
+    {
+      "id": "R1-387-24",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G53"
+      ]
+    },
+    {
+      "id": "R1-387-25",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G22",
+        "HSK1-G54"
+      ]
+    },
+    {
+      "id": "R1-387-26",
+      "page": 387,
+      "state": "gap",
+      "refs": []
+    },
+    {
+      "id": "R1-387-27",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G54"
+      ]
+    },
+    {
+      "id": "R1-387-28",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G55"
+      ]
+    },
+    {
+      "id": "R1-387-29",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G55"
+      ]
+    },
+    {
+      "id": "R1-387-30",
+      "page": 387,
+      "state": "direct",
+      "refs": [
+        "HSK1-G56"
+      ]
+    },
+    {
+      "id": "R1-388-01",
+      "page": 388,
+      "state": "gap",
+      "refs": []
+    },
+    {
+      "id": "R1-388-02",
+      "page": 388,
+      "state": "partial",
+      "refs": [
+        "HSK1-G25"
+      ]
+    },
+    {
+      "id": "R1-388-03",
+      "page": 388,
+      "state": "partial",
+      "refs": [
+        "HSK1-G26"
+      ]
+    },
+    {
+      "id": "R1-388-04",
+      "page": 388,
+      "state": "direct",
+      "refs": [
+        "HSK1-G59"
+      ]
+    },
+    {
+      "id": "R1-388-05",
+      "page": 388,
+      "state": "direct",
+      "refs": [
+        "HSK1-G60"
+      ]
+    },
+    {
+      "id": "R1-388-06",
+      "page": 388,
+      "state": "partial",
+      "refs": [
+        "HSK1-G61"
+      ]
+    },
+    {
+      "id": "R1-388-07",
+      "page": 388,
+      "state": "partial",
+      "refs": [
+        "HSK1-G38",
+        "HSK1-G61"
+      ]
+    },
+    {
+      "id": "R1-388-08",
+      "page": 388,
+      "state": "partial",
+      "refs": [
+        "HSK1-G38",
+        "HSK1-G61"
+      ]
+    },
+    {
+      "id": "R1-388-09",
+      "page": 388,
+      "state": "partial",
+      "refs": [
+        "HSK1-G65"
+      ]
+    },
+    {
+      "id": "R1-388-10",
+      "page": 388,
+      "state": "direct",
+      "refs": [
+        "HSK1-G01"
+      ]
+    },
+    {
+      "id": "R1-388-11",
+      "page": 388,
+      "state": "direct",
+      "refs": [
+        "HSK1-G63"
+      ]
+    },
+    {
+      "id": "R1-388-12",
+      "page": 388,
+      "state": "partial",
+      "refs": [
+        "HSK1-G64"
+      ]
+    }
+  ]
+}
