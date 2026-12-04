@@ -268,6 +268,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/hsk1-reading-r1-browser.py --engine chromium
       - run: python tests/hsk1-speech-review-browser.py --engine chromium
+      - run: python tests/hsk1-l1-visual-revision-browser.py --engine chromium
       - run: python tests/browser_smoke.py
       - run: npx --yes --package typescript@5.8.3 -c "python tests/review-storage-browser.py"
       - run: npx --yes --package typescript@5.8.3 -c "python tests/review-panel-browser.py"
@@ -275,6 +276,7 @@ jobs:
       - run: python -m playwright install --with-deps webkit
       - run: python tests/hsk1-reading-r1-browser.py --engine webkit
       - run: python tests/hsk1-speech-review-browser.py --engine webkit
+      - run: python tests/hsk1-l1-visual-revision-browser.py --engine webkit
       - run: npx --yes --package typescript@5.8.3 -c "python tests/v3-preview-browser.py --engine webkit"
       - run: npx --yes --package typescript@5.8.3 -c "node scripts/build-v3-preview.mjs preview-v3"
       - name: Verify reproducible preview before upload
