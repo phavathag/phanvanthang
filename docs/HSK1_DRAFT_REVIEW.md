@@ -106,3 +106,6 @@ node scripts/check-hsk1-draft-review.mjs
 ## 6. Gate / tiến độ
 40/40 draft slots, 7 demos, 47 IDs; không đổi 7 JSON/30 SVG cũ, runtime/candidate/catalog/schema/learner data/Blueprint/deps/main/production. Full sample ZIP: hồ sơ pin expected 395322335 bytes; last observed 2026-12-04 mounted 213532672 bytes/invalid ZIP; không đo lại lượt này, không kết luận file gốc hỏng. Cần bản đầy đủ private verify raw bytes/hash theo provenance, không upload raw source. 10 review manifest gates và tất cả draft gates pending; rights, full sample, semantic/visual/Pinyin, AT, audio, timing, physical/device, owner/PR1 native pending; migration BLOCKED; ledger A/B/C/21 mismatch/5 blockers+176 flags giữ riêng. 0đ. Không merge/deploy/import.
 Tiếp theo exact CI review manifest (18 tests + CLI), sửa nếu đỏ; nếu xanh phản biện candidate 4 permutations và risk codes, tiếp tục QA-only fixture/voice guard/queue cancellation tests, giữ runtime unmodified; thu thập evidence thật trước bất kỳ import hoặc scoring. Cần owner cung cấp ZIP đầy đủ private và thiết bị/voice để mở các gate tương ứng. 
+
+### Candidate và mô phỏng sau CI
+#304/#305 exact SHA completed/success, 4/4 jobs; [speech review fixture](HSK1_SPEECH_REVIEW_FIXTURE.md) xác minh 24 permutations và mô phỏng 36 lượt đọc. Giữ candidate overlay và source pins; chưa tạo audio, chưa nghiệm thu, không import.
