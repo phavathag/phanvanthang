@@ -16,7 +16,7 @@ Mở text 300 dòng mục từ level 1 trong `hsk3_all.json`, recompute projecti
 
 **Mẫu:** S1 + vị ngữ 1，S2 + 也 + vị ngữ 2.
 
-也 là phó từ đứng trong vế sau, trước vị ngữ trong các mẫu này. Nó liên hệ thông tin tương đồng với vế trước: hai người có cùng sở thích/khả năng hoặc hai vật có cùng đặc điểm. Hai vế cùng được khẳng định, không biểu thị nguyên nhân hay thứ tự thời gian.
+也 là phó từ đứng trước vị ngữ trong vế sau ở các mẫu này. Hai vế nêu thông tin tương đồng: sở thích, khả năng hoặc đặc điểm. 也 không tự nó khẳng định sự đồng thời, quan hệ nguyên nhân hay thứ tự thời gian. Các ví dụ đều là câu khẳng định; cấu trúc 也 còn có thể xuất hiện trong vế phủ định.
 
 **Lưu ý:** Không dùng 也 như liên từ 和 nối trực tiếp hai danh từ. Không đòi hai vế phải dùng mọi từ giống nhau trong tất cả ngữ cảnh. Không coi 也 và 还 là hai từ luôn thay thế được cho nhau.
 
@@ -32,11 +32,11 @@ Mở text 300 dòng mục từ level 1 trong `hsk3_all.json`, recompute projecti
 
 Hai vế có quan hệ gì?
 
-- A. Cùng sở thích
-- B. Nguyên nhân và kết quả
+- A. Nguyên nhân và kết quả
+- B. Cùng sở thích
 - C. Hai lựa chọn loại trừ nhau
 
-Đáp án dự kiến: A. 也 đánh dấu điểm tương đồng, không yêu cầu chọn một trong hai.
+Đáp án dự kiến: B. 也 đánh dấu điểm tương đồng, không yêu cầu chọn một trong hai.
 
 **Ngữ cảnh 2:** Giới thiệu khả năng viết của hai em.
 
@@ -48,11 +48,11 @@ Hai vế có quan hệ gì?
 
 Trong vế sau, 也 đứng trước thành phần nào?
 
-- A. 妹妹
-- B. 会
+- A. 会
+- B. 妹妹
 - C. 汉字
 
-Đáp án dự kiến: B. 也 bổ nghĩa cho vị ngữ 会写汉字.
+Đáp án dự kiến: A. 也 bổ nghĩa cho vị ngữ 会写汉字.
 
 **Ngữ cảnh 3:** So sánh giá hai quyển sách.
 
@@ -60,15 +60,15 @@ Trong vế sau, 也 đứng trước thành phần nào?
 
 **Dấu hiệu:** 也 @8; parallel-ye; ngắt vế: 5.
 
-也 rất tự nhiên trước cụm tính từ 很贵; hai sách có chung đặc điểm về giá.
+也 đứng trước 很贵, cho biết cả hai quyển sách đều đắt; không hàm ý chúng có cùng giá.
 
-Vế sau cho biết điều gì về 那本书?
+也很贵 cho biết gì về quyển sách thứ hai?
 
 - A. Quyển sách kia rẻ hơn
-- B. Quyển sách kia chưa được bán
+- B. Hai quyển chắc chắn có cùng giá
 - C. Quyển sách kia cũng đắt
 
-Đáp án dự kiến: C. 也很贵 nêu đặc điểm tương đồng, không khẳng định giá hai quyển bằng nhau.
+Đáp án dự kiến: C. 也很贵 nêu cùng đặc điểm đắt; không khẳng định giá hai quyển bằng nhau.
 
 ### hsk1-grammar-partial-27 — Câu ghép song song với 还 (R1-388-03)
 
@@ -76,7 +76,7 @@ Vế sau cho biết điều gì về 那本书?
 
 **Mẫu:** S + vị ngữ 1，(S) + 还 + vị ngữ 2; trong mẫu này lược chủ ngữ lặp.
 
-还 đọc hái, bổ sung thông tin vào điều đã nêu. Ba mẫu nêu thêm dự định, khả năng hoặc quan hệ gia đình của cùng chủ thể. Vế sau có thể lược chủ ngữ khi đã rõ. Không suy hai hoạt động phải xảy ra theo thứ tự hay nhất thiết có quan hệ tăng tiến.
+还 đọc hái, trong ba mẫu này nêu thêm một thông tin về cùng chủ thể: dự định, khả năng hoặc quan hệ gia đình. Chủ ngữ ở vế sau được lược khi đã rõ. Không bắt buộc hai hành động xảy ra theo thứ tự hoặc đồng thời. Đây là cách dùng bổ sung, không phải mọi nghĩa của 还.
 
 **Lưu ý:** Phân biệt hái với huán nghĩa trả lại, và nghĩa bổ sung với nghĩa vẫn còn. Không thay 还 bằng 和 để nối hai vị ngữ một cách máy móc; không dạy 还 chỉ có thể dùng cùng một chủ ngữ trong mọi ngữ cảnh.
 
@@ -90,13 +90,13 @@ Vế sau cho biết điều gì về 那本书?
 
 还 bổ sung dự định mua máy tính; chủ ngữ 我 được hiểu tiếp ở vế sau.
 
-还 bổ sung thông tin nào?
+Câu 我想买手机，还想买电脑 bổ sung dự định nào ở vế sau?
 
-- A. Muốn mua máy tính
-- B. Đã trả lại điện thoại
-- C. Không muốn mua gì nữa
+- A. Đã mua thêm máy tính
+- B. Muốn trả lại máy tính
+- C. Muốn mua máy tính
 
-Đáp án dự kiến: A. 还想买电脑 nêu thêm một dự định; không khẳng định đã mua.
+Đáp án dự kiến: C. 还 bổ sung dự định mua máy tính bên cạnh dự định mua điện thoại; 想 không khẳng định đã thực hiện.
 
 **Ngữ cảnh 2:** Nói về hai khả năng của chị gái.
 
@@ -106,13 +106,13 @@ Vế sau cho biết điều gì về 那本书?
 
 还 đứng trước 会, thêm một khả năng của 姐姐.
 
-Vế sau bổ sung khả năng nào?
+Vế sau bổ sung khả năng nào của chị gái?
 
-- A. Biết uống trà
+- A. Biết đọc chữ Hán
 - B. Biết viết chữ Hán
-- C. Biết mua máy tính
+- C. Đang viết chữ Hán
 
-Đáp án dự kiến: B. 还会写汉字 bổ sung khả năng viết, không biểu thị hành động đang diễn ra.
+Đáp án dự kiến: B. 会写汉字 nêu khả năng viết; không chỉ khả năng đọc và không khẳng định chị đang viết.
 
 **Ngữ cảnh 3:** Giới thiệu anh chị em của một người.
 
@@ -124,11 +124,11 @@ Vế sau bổ sung khả năng nào?
 
 还 ở đây biểu thị điều gì?
 
-- A. Trả lại một vật
-- B. Hành động đang tiếp diễn
-- C. Có thêm một thông tin về gia đình
+- A. Có thêm một thông tin về gia đình
+- B. Trả lại một vật
+- C. Hành động đang tiếp diễn
 
-Đáp án dự kiến: C. 还 là hái bổ sung ý; không phải huán.
+Đáp án dự kiến: A. 还 là hái bổ sung ý; không phải huán.
 
 ### hsk1-grammar-partial-28 — Tiếp diễn với 在 hoặc 正在 (R1-388-06)
 
@@ -138,7 +138,7 @@ Vế sau bổ sung khả năng nào?
 
 在 hoặc 正在 đặt trước hành động để biểu đạt hành động đang diễn ra tại thời điểm quy chiếu. Trong lô này, ngữ cảnh là hiện tại. 正在 có thể nhấn vào việc đang thực hiện. Không coi cấu trúc là biến đổi hình thái của động từ hay một dấu hiệu chỉ thời hiện tại.
 
-**Lưu ý:** 在 trước địa điểm có chức năng khác với 在 trước động từ trong các mẫu này. Không thêm 正 độc lập vì không thuộc đúng dòng đề cương đang đối chiếu. Không khái quát tuyệt đối về mọi động từ trạng thái.
+**Lưu ý:** Phân biệt 在 trước động từ hành động với 在 đứng trước cụm chỉ địa điểm hoặc dùng làm động từ chỉ vị trí. Không thêm 正 độc lập vào mẫu đề cương này. Không áp dụng tiếp diễn một cách máy móc cho mọi động từ.
 
 **Phần còn thiếu:** Chưa luyện phủ định, câu hỏi và thời điểm quy chiếu quá khứ/tương lai; giữ mẫu khẳng định cơ bản.
 
@@ -152,11 +152,11 @@ Vế sau bổ sung khả năng nào?
 
 在 trong câu này có chức năng nào?
 
-- A. Biểu thị đang thực hiện hành động
-- B. Nêu địa điểm
+- A. Nêu địa điểm
+- B. Biểu thị đang thực hiện hành động
 - C. Nối hai danh từ
 
-Đáp án dự kiến: A. Sau 在 là 喝水 (hành động), không phải cụm địa điểm.
+Đáp án dự kiến: B. Sau 在 là 喝水 (hành động), không phải cụm địa điểm.
 
 **Ngữ cảnh 2:** Trả lời về hoạt động hiện tại của nhóm.
 
@@ -169,10 +169,10 @@ Vế sau bổ sung khả năng nào?
 Thành phần nào trực tiếp biểu thị tiếp diễn?
 
 - A. 我们
-- B. 正在
-- C. 汉语
+- B. 汉语
+- C. 正在
 
-Đáp án dự kiến: B. 正在 là phó từ đứng trước động từ 学习.
+Đáp án dự kiến: C. 正在 là phó từ đứng trước động từ 学习.
 
 **Ngữ cảnh 3:** Thấy anh trai đang nói qua điện thoại.
 
@@ -180,15 +180,15 @@ Thành phần nào trực tiếp biểu thị tiếp diễn?
 
 **Dấu hiệu:** 正在 @1; progressive-zhengzai; ngắt vế: không.
 
-正在 bổ nghĩa cho hành động 打电话; mục từ 打电话 được giữ một token với Pinyin có khoảng trắng.
+正在 đặt trước hành động 打电话. Cả mục từ 打电话 được giữ một token dữ liệu theo nguồn; cách viết Pinyin và tách từ trong văn bản cần kiểm riêng, không coi token là một âm tiết.
 
-Câu kể anh trai đang làm gì?
+哥哥正在打电话 cho biết điều gì tại thời điểm đang nói?
 
-- A. Đã tắt điện thoại
-- B. Sắp mua điện thoại
-- C. Đang gọi điện thoại
+- A. Đang gọi điện thoại
+- B. Anh trai đã gọi điện xong
+- C. Anh trai sắp gọi điện
 
-Đáp án dự kiến: C. 正在打电话 cho biết hành động đang diễn ra, không phải đã hoàn thành.
+Đáp án dự kiến: A. 正在 cho biết cuộc gọi đang diễn ra, không khẳng định đã hoàn thành hoặc chỉ sắp diễn ra.
 
 ### hsk1-grammar-partial-29 — Tiếp diễn với 在/正在…呢 (R1-388-07)
 
@@ -196,7 +196,7 @@ Câu kể anh trai đang làm gì?
 
 **Mẫu:** S + 在/正在 + V (+ O) + 呢。
 
-在/正在 trực tiếp biểu thị tiếp diễn; 呢 cuối câu có thể nhấn vào tình huống đang diễn ra và tạo sắc thái hội thoại. Trong các lời kể dưới đây, 呢 không phải dấu hỏi. Không gán nghĩa đang hoàn toàn cho riêng 呢 khi đã có phó từ.
+在/正在 trực tiếp biểu thị tiếp diễn trong các mẫu này; 呢 cuối câu cho thấy tình huống đang được nhắc tới vẫn diễn ra và góp sắc thái hội thoại. Không nhất thiết phải dịch 呢 thành một từ riêng trong tiếng Việt. Đây là lời kể, không phải câu hỏi chỉ vì có 呢.
 
 **Lưu ý:** Không tự thêm dấu hỏi chỉ vì có 呢, hoặc đưa 呢 lên trước động từ. Không suy rằng mọi câu có 呢 đều là câu tiếp diễn. Chỉ luyện cấu trúc được ghi ở đề cương, không thêm 正.
 
@@ -226,13 +226,13 @@ Câu kể anh trai đang làm gì?
 
 正在 trực tiếp biểu thị việc ăn đang diễn ra; 呢 đứng cuối.
 
-Trong lời kể này, 呢 có chức năng nào?
+Khi nói 弟弟正在吃包子呢 để trả lời về hoạt động hiện tại, 呢 có vai trò gì?
 
-- A. Hỏi bánh bao ở đâu
-- B. Nhấn tình huống đang diễn ra
-- C. Biểu thị đã ăn xong
+- A. Đặt câu hỏi về món ăn
+- B. Đánh dấu việc ăn đã kết thúc
+- C. Nhấn tình huống đang diễn ra
 
-Đáp án dự kiến: B. 正在 nêu tiếp diễn, 呢 góp sắc thái hội thoại; không biểu thị hoàn thành.
+Đáp án dự kiến: C. 正在 biểu thị tiếp diễn; 呢 góp sắc thái của lời kể về tình huống đang diễn ra.
 
 **Ngữ cảnh 3:** Trả lời người đang hỏi bạn làm gì.
 
@@ -240,15 +240,15 @@ Trong lời kể này, 呢 có chức năng nào?
 
 **Dấu hiệu:** 正在 @1, 呢 @4; progressive-zhengzai-ne; ngắt vế: không.
 
-正在 và 呢 bao quanh phần vị ngữ hành động 写汉字 theo mẫu đã học.
+正在 đứng trước 写汉字, 呢 đứng cuối câu. 写汉字 là phần hành động, không phải toàn bộ vị ngữ trong mọi cách phân tích.
 
 Câu trên là lời kể về điều gì?
 
 - A. Tôi không viết chữ Hán
-- B. Tôi đã viết xong chữ Hán
-- C. Tôi đang viết chữ Hán
+- B. Tôi đang viết chữ Hán
+- C. Tôi đã viết xong chữ Hán
 
-Đáp án dự kiến: C. Động từ 写 có 正在 trước và 呢 cuối câu, nêu hành động hiện thời.
+Đáp án dự kiến: B. Động từ 写 có 正在 trước và 呢 cuối câu, nêu hành động hiện thời.
 
 ### hsk1-grammar-partial-30 — Tiếp diễn chỉ dùng 呢 cuối câu (R1-388-08)
 
@@ -256,7 +256,7 @@ Câu trên là lời kể về điều gì?
 
 **Mẫu:** S + V (+ O) + 呢。 (ngữ cảnh đang hỏi/miêu tả hoạt động)
 
-Trong lời đáp về hoạt động hiện thời, câu có động từ hành động và 呢 cuối câu có thể diễn đạt việc đang xảy ra dù không có 在/正在. Ngữ cảnh là một phần cần thiết để hiểu nghĩa. Đây là một cách dùng của 呢, không phải nghĩa duy nhất.
+Trong lời đáp về hoạt động hiện thời, mẫu S + V (+ O) + 呢 có thể diễn đạt hành động đang xảy ra dù không có 在/正在. Chính hành động và ngữ cảnh giúp xác định cách hiểu này. 呢 còn có những chức năng khác; không phải dấu hiệu tiếp diễn bắt buộc hay duy nhất.
 
 **Lưu ý:** Không biến mọi câu có 呢 thành câu tiếp diễn; cụm danh từ + 呢 trong câu hỏi có thể hỏi tiếp hoặc hỏi vị trí. Không suy mọi câu có động từ + 呢 đều chỉ thời hiện tại nếu thiếu ngữ cảnh.
 
@@ -272,13 +272,13 @@ Trong lời đáp về hoạt động hiện thời, câu có động từ hành
 
 Trong ngữ cảnh này, câu diễn đạt điều gì?
 
-- A. Mẹ đang xem tivi
-- B. Mẹ muốn mua tivi
-- C. Hỏi tivi ở đâu
+- A. Mẹ muốn mua tivi
+- B. Hỏi tivi ở đâu
+- C. Mẹ đang xem tivi
 
-Đáp án dự kiến: A. Câu kể về hoạt động hiện thời của mẹ, không phải câu hỏi vị trí.
+Đáp án dự kiến: C. Câu kể về hoạt động hiện thời của mẹ, không phải câu hỏi vị trí.
 
-**Ngữ cảnh 2:** Trả lời người hỏi bố đang làm gì.
+**Ngữ cảnh 2:** Trả lời câu hỏi bố đang làm gì ngay lúc nói, trong tình huống đang gọi điện.
 
 **Ví dụ 2:** 爸爸打电话呢。 — Bàba dǎ diànhuà ne. — Bố đang gọi điện thoại.
 
@@ -286,13 +286,13 @@ Trong ngữ cảnh này, câu diễn đạt điều gì?
 
 Không có 在/正在; 呢 cuối lời kể và ngữ cảnh cho biết việc gọi điện đang diễn ra.
 
-Dấu hiệu ngữ khí cuối lời kể là từ nào?
+Trong 爸爸打电话呢, từ nào là trợ từ ngữ khí đứng cuối lời kể?
 
-- A. 爸爸
-- B. 呢
+- A. 呢
+- B. 爸爸
 - C. 打电话
 
-Đáp án dự kiến: B. 呢 là trợ từ cuối câu; 打电话 là hành động.
+Đáp án dự kiến: A. 呢 là trợ từ cuối câu; 打电话 là hành động, không phải trợ từ.
 
 **Ngữ cảnh 3:** Nghe thấy họ đang hát và nói cho bạn biết.
 
@@ -302,15 +302,17 @@ Dấu hiệu ngữ khí cuối lời kể là từ nào?
 
 唱歌 nêu hoạt động; 呢 kết hợp với ngữ cảnh hiện tại, không phải từ để hỏi.
 
-Vì sao hiểu câu là tiếp diễn?
+Với ngữ cảnh nghe thấy họ hát ngay lúc nói, vì sao 他们唱歌呢 được hiểu là tiếp diễn?
 
-- A. Vì có từ chỉ hoàn thành
-- B. Vì 呢 luôn có nghĩa đang
-- C. Vì lời kể hành động có 呢 và ngữ cảnh đang xảy ra
+- A. Vì 呢 đánh dấu hành động đã xong
+- B. Vì lời kể hành động có 呢 và ngữ cảnh đang xảy ra
+- C. Vì mọi câu có 呢 đều biểu thị tiếp diễn
 
-Đáp án dự kiến: C. Phải xét hành động và ngữ cảnh; không khái quát nghĩa của mọi 呢.
+Đáp án dự kiến: B. Nghĩa tiếp diễn được xác định từ cả câu và ngữ cảnh; 呢 không luôn đồng nghĩa với đang.
 
 ## Kiểm định và giới hạn
+Xem [hồ sơ rà soát partial06](HSK1_GRAMMAR_PARTIAL_BATCH_06_REVIEW.md). Cải tiến 7 câu hỏi, chỉnh diễn giải/ngữ cảnh; đổi vị trí đáp án của bản nháp để tránh A–B–C lặp, vẫn cân bằng 5/5/5. Checker ghim cả câu mẫu/ngữ cảnh/prompt/toàn bộ lựa chọn theo từng câu; không thay cho phản biện ngữ nghĩa. Giữ ID, Hanzi, Pinyin, token, role, split, marker, bản dịch. Ledger chưa nghiệm thu.
+
 5 nhóm/15 ví dụ/15 MCQ, 6 ngắt vế, 18 dấu hiệu, 15 ngữ cảnh, khóa A/B/C 5/5/5. Không trùng 112 mẫu trong các draft trước sau chuẩn hóa dấu câu/khoảng trắng. Tổng 30/35 partial có draft, 5 chưa có; reverse 30/35/9 giữ nguyên. Chưa nhập hoặc nghiệm thu; cần phản biện độc lập, ledger, nguồn/quyền, audio/device/owner. Checker đối chiếu chính xác dấu phẩy trong Hanzi và Pinyin, ranh giới token, marker, đáp án biên tập và JSON/Markdown; không phải kiểm tra ngữ nghĩa hay chấm điểm HSK.
 
 ```sh

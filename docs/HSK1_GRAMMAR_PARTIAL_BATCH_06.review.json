@@ -1,0 +1,299 @@
+{
+  "format": "pvt-hsk1-partial06-review-v1",
+  "releaseState": "draft-not-approved",
+  "pins": {
+    "draft": "da4fdf47016bd62aa1564f37999ee6a10f57e27e5a201ae7f06569b256a1b28d",
+    "lessonMarkdown": "582b3ce229decfae194271fb66deb1ebe356717ff864ec9ed9feb9591b6393ac",
+    "reverse": "c63210955d24c6aa70fd3a398c49a08af211a4ad3ae5ed5d39ce528521c31abf",
+    "crosswalk": "70bf8c914cefe79628111a38ba673498a55d8eb5dbf7e51effc4a1e56736f759",
+    "batch01": "7a0e0e4eacd4606e2a2e20671903e6699ad701bdc38f8af18e1a0904a1793bbf",
+    "batch02": "cfe087f9ad23dfbd4f0f86683abc0431793e80cdb3802e5bd03b7e6e33236bee",
+    "production": "e331b76c979bcc1eef0b49c1c072bc53d14c411bb3bad05bcc1e53a176cdd6ab",
+    "catalog": "23bc5664b94ce08bc00522abaa748fbcbace3e763529f6f14f63604895030310",
+    "priorPartial": "432cf669cd077463cacf16b0774b75503dfe0e752b72da9b431433e27f2e8995",
+    "priorPartial02": "4b0241fc763a4b20d407b7c8fbd40eb2d959f9a4c42ae12a6a87d399f98942ff",
+    "priorPartial03": "122874b9c450d33d8b880904d338c7c3f3d8e377d14381365b33f954d4804be6",
+    "priorPartial04": "d23576e1f02a344fcdf9b94d96d1c0b97115ffd74e2baf7f35028abf59f0a6ba",
+    "priorPartial05": "ac73215778429d94a041c95c09d21fce352116051c146eee1495d78e2315ea77"
+  },
+  "revision": "622b4f25d18c514f4c0356744b30588631c1201c9f21cae96934a44ad5a9629e",
+  "records": [
+    {
+      "id": "hsk1-grammar-partial-26",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-26-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-26-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-26-ex-3",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-26-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-26-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-26-q-3",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-27",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-27-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-27-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-27-ex-3",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-27-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-27-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-27-q-3",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-28",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-28-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-28-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-28-ex-3",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-28-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-28-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-28-q-3",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-29",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-29-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-29-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-29-ex-3",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-29-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-29-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-29-q-3",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-30",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-30-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-30-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-30-ex-3",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-30-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-30-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-partial-30-q-3",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "syllabus-provenance",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "owner",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    }
+  ]
+}

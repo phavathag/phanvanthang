@@ -30,18 +30,23 @@ function cases(draft,md,inputs,prior,prior02,prior03,prior04,prior05,validate,mi
  x=cp(draft);x.units[0].examples[0].pinyinStandard=x.units[0].examples[0].pinyinStandard.replace('Bàba xǐhuan','Bàbaxǐhuan');no(()=>run(x));
  x=cp(draft);x.units[0].questions[0].correctIndex=3;no(()=>run(x));x=cp(draft);x.units[0].questions[0].optionsVi[0]=x.units[0].questions[0].optionsVi[1];no(()=>run(x));
  x=cp(draft);[x.units[0].questions[0].correctIndex,x.units[0].questions[1].correctIndex]=[x.units[0].questions[1].correctIndex,x.units[0].questions[0].correctIndex];no(()=>run(x));
- x=cp(draft);x.units[0].questions[0].optionsVi[0]='Thông tin khác';no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].optionsVi[x.units[0].questions[0].correctIndex]='Thông tin khác';no(()=>run(x));
  x=cp(draft);x.units[0].questions[0].exampleId=x.units[0].examples[1].id;no(()=>run(x));
  let i=cp(inputs);i.reverse.items.find(t=>t.id===draft.units[0].reverseId).state='direct';no(()=>run(draft,i));
  x=cp(draft);x.units[0].examples[0].hanzi=prior05.units[0].examples[0].hanzi;no(()=>run(x));
  no(()=>mirror(draft,md.replace(draft.units[0].questions[0].promptVi,'Sai câu hỏi')));
  no(()=>mirror(draft,md.replace(draft.units[0].examples[0].contextVi,'Sai ngữ cảnh')));
  no(()=>mirror(draft,md.replace('ngắt vế: 4.','ngắt vế: 3.')));
+ // Mutations that previously passed the per-answer pin but broke item coupling.
+ x=cp(draft);x.units[0].examples[0].contextVi='Nói về giá sách.';no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].promptVi='Câu này có mấy từ?';no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].optionsVi[0]='Hai người cùng thích uống trà';no(()=>run(x));
+ x=cp(draft);let e=x.units[4].examples[0];e.tokens[0]=cp(draft.units[0].examples[0].tokens[0]);e.hanzi='爸爸看电视呢。';e.pinyinStandard='Bàba kàn diànshì ne.';no(()=>run(x));
  const rows=Array.from({length:300},(_,i)=>[i+1,'synthetic','ma',[],'1','synthetic']);for(const u of draft.units)for(const e of u.examples)for(const t of e.tokens)rows[t.referenceId-1]=[t.referenceId,t.hanzi,t.pinyin,[],'1','synthetic'];
  yes(verify(draft,{},()=>draft.source.referenceProjectionSha256,()=>rows)==='PINNED_REFERENCE_TOKENS_MATCH');no(()=>verify(draft,{},()=>'f'.repeat(64),()=>rows));rows[draft.units[0].examples[0].tokens[0].referenceId-1][1]='甲';no(()=>verify(draft,{},()=>draft.source.referenceProjectionSha256,()=>rows));
  return n;
 }
-test('partial06 contexts, clause boundaries, marker anchors, Pinyin, answer pins and source isolation',()=>equal(cases(draft,md,inputs,prior,prior02,prior03,prior04,prior05,validatePartial06,validatePartial06Markdown,verifyPartial02Reference),36));
+test('partial06 contexts, clause boundaries, marker anchors, Pinyin, answer pins and source isolation',()=>equal(cases(draft,md,inputs,prior,prior02,prior03,prior04,prior05,validatePartial06,validatePartial06Markdown,verifyPartial02Reference),40));
 test('partial06 CLI integrity only, rejects apply and hides private paths',()=>{
  const path=fileURLToPath(new URL('../scripts/check-hsk1-grammar-partial06.mjs',import.meta.url));
  let r=spawnSync(process.execPath,[path],{encoding:'utf8'});equal(r.status,0);const report=JSON.parse(r.stdout);equal(report.sourceCheck,'NOT_RUN');equal(report.reviewStatus,'PENDING');equal(report.approval,'NOT IMPORTED / NOT APPROVED');
