@@ -109,6 +109,8 @@ jobs:
       - run: node scripts/check-hsk1-grammar-partial06-review.mjs --check-isolation
       - run: node --test tests/hsk1-grammar-partial07-test.mjs
       - run: node scripts/check-hsk1-grammar-partial07.mjs
+      - run: node --test tests/hsk1-grammar-partial07-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial07-review.mjs --check-isolation
       - run: node --test tests/hsk2-grammar-scope-test.mjs
       - run: node scripts/check-hsk2-grammar-scope.mjs
       - run: node --test tests/hsk2-grammar-reverse-test.mjs

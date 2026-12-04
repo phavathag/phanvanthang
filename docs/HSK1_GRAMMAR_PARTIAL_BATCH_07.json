@@ -23,7 +23,7 @@
       ],
       "goal": "Phân biệt hành động ngắn hoặc nhẹ với số lần thực hiện hành động.",
       "pattern": "V + 一下 (+ O); V + (了) + số từ + 回 trong ngữ cảnh đếm lần.",
-      "explanation": "Bổ ngữ động lượng nêu lượng của hành động. 一下 sau động từ có thể biểu thị làm trong chốc lát, thử làm hoặc giảm sắc thái yêu cầu; không nhất thiết là đúng một lần. 回 có nghĩa lượng từ đếm lần trong văn nói, như 两回. Các mẫu không dạy toàn bộ trật tự tân ngữ.",
+      "explanation": "Bổ ngữ động lượng nêu lượng của hành động. 一下 sau động từ có thể biểu thị làm một chút, thử làm hoặc làm nhẹ lời yêu cầu; không nhất thiết là đúng một lần. 回 có nghĩa lượng từ đếm lần trong văn nói, như 两回. Trật tự bổ ngữ và tân ngữ phụ thuộc kiểu cấu trúc; chỉ dạy các mẫu đang có.",
       "pitfall": "Không hiểu 一下 là một giây hay luôn chính xác một lần. 回 trong 两回 không phải động từ quay về. 次 có trong G14 nhưng không có trong 300 mục level1 của nguồn từ vựng dự án; không đưa vào câu mẫu cốt lõi.",
       "remaining": "Cần đối chiếu phạm vi 次/遍 và các trật tự với tân ngữ trước khi mở rộng. Không tuyên bố bao quát mọi kiểu động lượng.",
       "status": "draft",
@@ -145,7 +145,7 @@
           ],
           "contextVi": "Đáp lại câu hỏi về số lần đã xem một đoạn phim.",
           "meaningVi": "Tôi đã xem hai lần.",
-          "analysisVi": "两回 là cụm động lượng nêu số lần xem; 回 là lượng từ trong ngữ cảnh này.",
+          "analysisVi": "两回 là cụm động lượng nêu số lần xem, đứng sau 看 và trợ từ 了; 回 ở đây là lượng từ đếm lần chứ không phải động từ trở về.",
           "role": "event-count",
           "span": {
             "start": 3,
@@ -159,7 +159,7 @@
         {
           "id": "hsk1-grammar-partial-31-q-1",
           "exampleId": "hsk1-grammar-partial-31-ex-1",
-          "promptVi": "一下 trong câu này có ý nghĩa gì?",
+          "promptVi": "Trong 我想看一下这本书, 看一下 diễn đạt ý gì?",
           "optionsVi": [
             "Đã đọc xong sách",
             "Muốn xem qua, không xác định chính xác số lần",
@@ -173,7 +173,7 @@
           "exampleId": "hsk1-grammar-partial-31-ex-2",
           "promptVi": "Người nói đang muốn người nghe làm gì?",
           "optionsVi": [
-            "Đếm số người nghe",
+            "Nghe rồi nhắc lại nguyên văn",
             "Nghe đúng một phút",
             "Nghe thử một chút"
           ],
@@ -299,7 +299,7 @@
           ],
           "contextVi": "Giới thiệu một người đang học.",
           "meaningVi": "Anh ấy là học sinh/sinh viên.",
-          "analysisVi": "是 nối chủ ngữ với thông tin loại người; mục đích là giới thiệu.",
+          "analysisVi": "是 là động từ trong vị ngữ 是学生; 学生 nêu loại người mà chủ ngữ thuộc về. Cả câu dùng để giới thiệu.",
           "role": "declarative-identification",
           "span": null,
           "numeric": null
@@ -376,7 +376,7 @@
           "promptVi": "Vì sao câu là trần thuật?",
           "optionsVi": [
             "Vì mọi câu đều cần 是",
-            "Vì câu hỏi tuổi",
+            "Vì câu dùng để hỏi tuổi",
             "Vì câu nêu thông tin về tuổi"
           ],
           "correctIndex": 2,
@@ -395,7 +395,7 @@
       ],
       "goal": "Nhận diện lời mời, lời ngăn cản và lời đề nghị qua 请、不要、吧.",
       "pattern": "请 + V (+ O); 不要 + V (+ O); S + V (+ O) + 吧.",
-      "explanation": "Câu cầu khiến hướng đến việc người nghe làm hoặc không làm một việc. 请 có thể biểu thị lời mời/yêu cầu lịch sự; 不要 có thể khuyên ngăn hoặc cấm; 吧 trong ngữ cảnh lời đề nghị có thể làm nhẹ sắc thái. Câu có thể có hoặc lược chủ ngữ.",
+      "explanation": "Câu cầu khiến hướng người nghe tới việc làm hoặc không làm một việc; có thể là lời mời, yêu cầu, khuyên ngăn hoặc đề nghị cùng làm. 请 có thể làm lời yêu cầu lịch sự; 不要 có thể ngăn cản; 吧 cuối lời đề nghị có thể làm nhẹ sắc thái. Câu có thể có hoặc lược chủ ngữ. Cần xét ngữ cảnh, không phân loại chỉ theo từ đánh dấu.",
       "pitfall": "Không phải mọi 请 đều là dấu hiệu câu cầu khiến, mọi 不 đều cấm đoán hoặc mọi 吧 đều đề nghị. Dấu chấm hoặc dấu chấm than không tự quyết định loại câu. 别 không có trong 300 mục level1 nguồn dự án, chưa dùng trong câu mẫu.",
       "remaining": "Cần thêm ngữ cảnh yêu cầu không có từ đánh dấu và đối chiếu ngữ điệu. Không dạy như mọi lời cầu khiến đều bắt buộc dùng 请/不要/吧.",
       "status": "draft",
@@ -530,14 +530,14 @@
         {
           "id": "hsk1-grammar-partial-33-q-3",
           "exampleId": "hsk1-grammar-partial-33-ex-3",
-          "promptVi": "Câu này có ý định giao tiếp gì?",
+          "promptVi": "Trong 你明天来吧, người nói muốn người nghe làm gì?",
           "optionsVi": [
             "Hỏi hôm nay là ngày gì",
             "Thông báo người nghe đã đến",
             "Đề nghị đến vào ngày mai"
           ],
           "correctIndex": 2,
-          "explanationVi": "吧 đi với lời đề nghị; 明天 là thời điểm đến."
+          "explanationVi": "Đề nghị người nghe đến vào ngày mai; 吧 làm nhẹ lời đề nghị trong ngữ cảnh này."
         }
       ]
     },
@@ -552,7 +552,7 @@
       ],
       "goal": "Đọc giá tiền bằng 块、元、钱 và dạng khẩu ngữ rút gọn chữ số hàng phần mười.",
       "pattern": "Số + 块 (+ 钱); số + 元; số + 块 + một chữ số (khẩu ngữ chỉ phần mười tệ).",
-      "explanation": "元 là đơn vị nhân dân tệ, 块 thường dùng trong lời nói. Một tệ bằng 100 phân tiền. Với mẫu năm tệ tám hào 五块八, chữ số sau 块 biểu thị phần mười tệ khi ngữ cảnh là giá tiền. 钱 có thể đi sau 块 trong số tiền tròn.",
+      "explanation": "元 là đơn vị nhân dân tệ, 块 thường dùng trong lời nói. Một tệ bằng 100 phân tiền. Trong mẫu 五块八, chữ số 八 sau 块 chỉ tám phần mười tệ khi ngữ cảnh là giá tiền. 钱 có thể theo sau 块 trong mẫu giá tròn. Không dùng mẫu rút gọn này cho mọi dạng giá.",
       "pitfall": "五块八 là 5,8 tệ chứ không phải 5,08 hay 58 tệ. Không đọc chữ số cuối như một đơn vị tệ mới. Không quy đổi sang VND hoặc gán giá thực tế; ví dụ là giá giả định. 毛/角 không có trong 300 mục level1 nguồn dự án.",
       "remaining": "Chưa luyện đầy đủ 毛/角/分 tiền, số tiền có phần trăm lẻ, đọc giá nhiều chữ số hoặc định dạng tiền chính thức. Cần kiểm từ vượt cấp trước khi mở rộng.",
       "status": "draft",
@@ -599,7 +599,8 @@
           },
           "numeric": {
             "kind": "money-fen",
-            "value": 200
+            "value": 200,
+            "contextPeriod": null
           }
         },
         {
@@ -649,7 +650,8 @@
           },
           "numeric": {
             "kind": "money-fen",
-            "value": 2000
+            "value": 2000,
+            "contextPeriod": null
           }
         },
         {
@@ -684,7 +686,7 @@
             }
           ],
           "contextVi": "Người bán nói giá bánh mì bằng dạng rút gọn.",
-          "meaningVi": "Cái bánh mì kia giá 5 tệ 8 hào.",
+          "meaningVi": "Cái bánh mì kia giá 5 tệ 8 hào (5,80 tệ).",
           "analysisVi": "五块八 trong ngữ cảnh giá là 5,8 tệ, lược đơn vị phần mười.",
           "role": "money-ellipsis",
           "span": {
@@ -694,7 +696,8 @@
           },
           "numeric": {
             "kind": "money-fen",
-            "value": 580
+            "value": 580,
+            "contextPeriod": null
           }
         },
         {
@@ -744,7 +747,8 @@
           },
           "numeric": {
             "kind": "money-fen",
-            "value": 10000
+            "value": 10000,
+            "contextPeriod": null
           }
         }
       ],
@@ -783,7 +787,7 @@
             "5,80 tệ"
           ],
           "correctIndex": 2,
-          "explanationVi": "八 sau 块 là tám phần mười tệ trong mẫu này."
+          "explanationVi": "五块八 = 5 + 8/10 tệ = 5,80 tệ = 580 phân tiền; không phải 5,08 hoặc 58 tệ."
         },
         {
           "id": "hsk1-grammar-partial-34-q-4",
@@ -810,7 +814,7 @@
       ],
       "goal": "Nhận diện giờ đúng, giờ rưỡi, phút có 零 và phút hai chữ số.",
       "pattern": "(Buổi) + số giờ + 点 + (半 hoặc (零) + số phút + 分).",
-      "explanation": "Đọc giờ trước phút. 点 chỉ giờ, 半 là 30 phút, 分 chỉ phút trong ngữ cảnh thời gian. Với phút từ một đến chín có thể dùng 零 trước chữ số để rõ ràng. 两点 là cách nói thông dụng cho 2 giờ. Buổi có thể đứng trước giờ để phân biệt sáng/chiều/tối.",
+      "explanation": "Đọc giờ trước phút. 点 chỉ giờ, 半 là 30 phút, 分 chỉ phút trong ngữ cảnh thời gian. Với phút 01–09 có thể dùng 零 trước chữ số. 两点 là cách nói thông dụng cho hai giờ. Từ chỉ buổi hoặc ngữ cảnh cho biết sáng/chiều/tối; chỉ riêng 七点零三分 không phân biệt 07:03 và 19:03.",
       "pitfall": "Không đảo giờ và phút hoặc đọc 零三分 thành 30 phút. Không đồng nhất 分 chỉ phút với 分 chỉ phân tiền. Không quy định mọi cách nói 2 giờ ngoài mẫu này là sai. 刻 không nằm trong 300 mục level1 nguồn dự án.",
       "remaining": "Chưa luyện giờ kém, một khắc, 24 giờ, cách đọc rút gọn hoặc chuyển thời điểm qua ngày. Chưa nghiệm thu phát âm.",
       "status": "draft",
@@ -852,7 +856,7 @@
             }
           ],
           "contextVi": "Nói kế hoạch đi học vào buổi chiều.",
-          "meaningVi": "Tôi đến trường lúc hai giờ chiều.",
+          "meaningVi": "Tôi đi đến trường lúc hai giờ chiều.",
           "analysisVi": "下午两点 chỉ 14:00 trong lịch giả định.",
           "role": "clock-hour",
           "span": {
@@ -862,7 +866,8 @@
           },
           "numeric": {
             "kind": "clock-minute",
-            "value": 840
+            "value": 840,
+            "contextPeriod": null
           }
         },
         {
@@ -917,7 +922,8 @@
           },
           "numeric": {
             "kind": "clock-minute",
-            "value": 1230
+            "value": 1230,
+            "contextPeriod": null
           }
         },
         {
@@ -958,7 +964,7 @@
           ],
           "contextVi": "Tình huống giả định buổi sáng, đọc đồng hồ.",
           "meaningVi": "Bây giờ là 7 giờ 03 phút.",
-          "analysisVi": "七点零三分 chỉ 7:03; câu không tự mã hóa sáng/tối, ngữ cảnh giả định là sáng.",
+          "analysisVi": "七点零三分 chỉ mặt đồng hồ 7:03; chỉ trong ngữ cảnh giả định buổi sáng mới xác định được 07:03 thay vì 19:03.",
           "role": "clock-zero-minute",
           "span": {
             "start": 1,
@@ -967,7 +973,8 @@
           },
           "numeric": {
             "kind": "clock-minute",
-            "value": 423
+            "value": 423,
+            "contextPeriod": "am"
           }
         },
         {
@@ -1027,7 +1034,8 @@
           },
           "numeric": {
             "kind": "clock-minute",
-            "value": 620
+            "value": 620,
+            "contextPeriod": null
           }
         }
       ],
@@ -1035,7 +1043,7 @@
         {
           "id": "hsk1-grammar-partial-35-q-1",
           "exampleId": "hsk1-grammar-partial-35-ex-1",
-          "promptVi": "Khi nào người nói đến trường?",
+          "promptVi": "Người nói đi đến trường lúc mấy giờ?",
           "optionsVi": [
             "02:00",
             "14:00",
@@ -1059,14 +1067,14 @@
         {
           "id": "hsk1-grammar-partial-35-q-3",
           "exampleId": "hsk1-grammar-partial-35-ex-3",
-          "promptVi": "Đồng hồ chỉ mấy giờ trong ngữ cảnh này?",
+          "promptVi": "Nếu đang là buổi sáng như ngữ cảnh đã cho, đồng hồ chỉ mấy giờ?",
           "optionsVi": [
             "07:30",
             "07:03",
             "07:13"
           ],
           "correctIndex": 1,
-          "explanationVi": "零三分 là 03 phút, không phải 30 phút."
+          "explanationVi": "零三分 là 03 phút; ngữ cảnh buổi sáng xác định 07:03, không phải 19:03."
         },
         {
           "id": "hsk1-grammar-partial-35-q-4",

@@ -177,3 +177,6 @@ Exact source 7a410f96925867522334a108574594eba83455a80a5c787df5594487b1b2f632, #
 
 ### Bổ sung partial07 (2026-12-04)
 [HSK1_GRAMMAR_PARTIAL_BATCH_07](HSK1_GRAMMAR_PARTIAL_BATCH_07.md): 5 nhóm R1-387-13/18/22, R1-388-09/12, 18 ví dụ/18 MCQ, 14 span, 8 numeric, 46 core JS assertions PASS cô lập, 18/18 mirror/Pinyin. Exact union 35/35 nhóm partial có draft bổ sung; reverse JSON 30/35/9 không đổi, không đóng tiểu dạng/coverage, chưa nhập/duyệt. Cần review/ledger partial07 và audit remaining toàn bộ.
+
+### Rà soát partial07 (2026-12-04)
+[HSK1_GRAMMAR_PARTIAL_BATCH_07_REVIEW](HSK1_GRAMMAR_PARTIAL_BATCH_07_REVIEW.md): rà 5 unit/18 example/18 MCQ, sửa 6 prompt/nhiễu và giải thích giá, 2 bản dịch; explicit contextPeriod, 17 regression mới, ledger 46 pending, 14 pins; 63 core + 41 isolated review JS assertions PASS. Giữ 35/35 partial có draft, reverse 30/35/9 không đổi; audit từng tiểu dạng còn mở. NOT IMPORTED / NOT APPROVED.

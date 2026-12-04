@@ -18,7 +18,7 @@ Span dùng token [start,end); null nếu phân loại cả câu. Numeric chỉ 8
 
 **Mẫu:** V + 一下 (+ O); V + (了) + số từ + 回 trong ngữ cảnh đếm lần.
 
-Bổ ngữ động lượng nêu lượng của hành động. 一下 sau động từ có thể biểu thị làm trong chốc lát, thử làm hoặc giảm sắc thái yêu cầu; không nhất thiết là đúng một lần. 回 có nghĩa lượng từ đếm lần trong văn nói, như 两回. Các mẫu không dạy toàn bộ trật tự tân ngữ.
+Bổ ngữ động lượng nêu lượng của hành động. 一下 sau động từ có thể biểu thị làm một chút, thử làm hoặc làm nhẹ lời yêu cầu; không nhất thiết là đúng một lần. 回 có nghĩa lượng từ đếm lần trong văn nói, như 两回. Trật tự bổ ngữ và tân ngữ phụ thuộc kiểu cấu trúc; chỉ dạy các mẫu đang có.
 
 **Lưu ý:** Không hiểu 一下 là một giây hay luôn chính xác một lần. 回 trong 两回 không phải động từ quay về. 次 có trong G14 nhưng không có trong 300 mục level1 của nguồn từ vựng dự án; không đưa vào câu mẫu cốt lõi.
 
@@ -32,7 +32,7 @@ Bổ ngữ động lượng nêu lượng của hành động. 一下 sau độn
 
 一下 đi sau 看 và trước tân ngữ, làm nhẹ ý định xem.
 
-一下 trong câu này có ý nghĩa gì?
+Trong 我想看一下这本书, 看一下 diễn đạt ý gì?
 
 - A. Đã đọc xong sách
 - B. Muốn xem qua, không xác định chính xác số lần
@@ -50,7 +50,7 @@ Bổ ngữ động lượng nêu lượng của hành động. 一下 sau độn
 
 Người nói đang muốn người nghe làm gì?
 
-- A. Đếm số người nghe
+- A. Nghe rồi nhắc lại nguyên văn
 - B. Nghe đúng một phút
 - C. Nghe thử một chút
 
@@ -62,7 +62,7 @@ Người nói đang muốn người nghe làm gì?
 
 **Phân tích:** event-count; span 两回 [3, 5); giá trị không áp dụng.
 
-两回 là cụm động lượng nêu số lần xem; 回 là lượng từ trong ngữ cảnh này.
+两回 là cụm động lượng nêu số lần xem, đứng sau 看 và trợ từ 了; 回 ở đây là lượng từ đếm lần chứ không phải động từ trở về.
 
 两回 ở đây biểu thị gì?
 
@@ -122,7 +122,7 @@ Câu này thuộc dạng nào?
 
 **Phân tích:** declarative-identification; span cả câu; giá trị không áp dụng.
 
-是 nối chủ ngữ với thông tin loại người; mục đích là giới thiệu.
+是 là động từ trong vị ngữ 是学生; 学生 nêu loại người mà chủ ngữ thuộc về. Cả câu dùng để giới thiệu.
 
 Chức năng của câu trong ngữ cảnh này là gì?
 
@@ -143,7 +143,7 @@ Chức năng của câu trong ngữ cảnh này là gì?
 Vì sao câu là trần thuật?
 
 - A. Vì mọi câu đều cần 是
-- B. Vì câu hỏi tuổi
+- B. Vì câu dùng để hỏi tuổi
 - C. Vì câu nêu thông tin về tuổi
 
 Đáp án dự kiến: C. Câu nêu tuổi chứ không hỏi hay yêu cầu.
@@ -154,7 +154,7 @@ Vì sao câu là trần thuật?
 
 **Mẫu:** 请 + V (+ O); 不要 + V (+ O); S + V (+ O) + 吧.
 
-Câu cầu khiến hướng đến việc người nghe làm hoặc không làm một việc. 请 có thể biểu thị lời mời/yêu cầu lịch sự; 不要 có thể khuyên ngăn hoặc cấm; 吧 trong ngữ cảnh lời đề nghị có thể làm nhẹ sắc thái. Câu có thể có hoặc lược chủ ngữ.
+Câu cầu khiến hướng người nghe tới việc làm hoặc không làm một việc; có thể là lời mời, yêu cầu, khuyên ngăn hoặc đề nghị cùng làm. 请 có thể làm lời yêu cầu lịch sự; 不要 có thể ngăn cản; 吧 cuối lời đề nghị có thể làm nhẹ sắc thái. Câu có thể có hoặc lược chủ ngữ. Cần xét ngữ cảnh, không phân loại chỉ theo từ đánh dấu.
 
 **Lưu ý:** Không phải mọi 请 đều là dấu hiệu câu cầu khiến, mọi 不 đều cấm đoán hoặc mọi 吧 đều đề nghị. Dấu chấm hoặc dấu chấm than không tự quyết định loại câu. 别 không có trong 300 mục level1 nguồn dự án, chưa dùng trong câu mẫu.
 
@@ -200,13 +200,13 @@ Người nói đang làm gì?
 
 吧 cuối câu góp sắc thái đề nghị trong ngữ cảnh này.
 
-Câu này có ý định giao tiếp gì?
+Trong 你明天来吧, người nói muốn người nghe làm gì?
 
 - A. Hỏi hôm nay là ngày gì
 - B. Thông báo người nghe đã đến
 - C. Đề nghị đến vào ngày mai
 
-Đáp án dự kiến: C. 吧 đi với lời đề nghị; 明天 là thời điểm đến.
+Đáp án dự kiến: C. Đề nghị người nghe đến vào ngày mai; 吧 làm nhẹ lời đề nghị trong ngữ cảnh này.
 
 ### hsk1-grammar-partial-34 — Biểu đạt số tiền (R1-388-09; PDF 388)
 
@@ -214,7 +214,7 @@ Câu này có ý định giao tiếp gì?
 
 **Mẫu:** Số + 块 (+ 钱); số + 元; số + 块 + một chữ số (khẩu ngữ chỉ phần mười tệ).
 
-元 là đơn vị nhân dân tệ, 块 thường dùng trong lời nói. Một tệ bằng 100 phân tiền. Với mẫu năm tệ tám hào 五块八, chữ số sau 块 biểu thị phần mười tệ khi ngữ cảnh là giá tiền. 钱 có thể đi sau 块 trong số tiền tròn.
+元 là đơn vị nhân dân tệ, 块 thường dùng trong lời nói. Một tệ bằng 100 phân tiền. Trong mẫu 五块八, chữ số 八 sau 块 chỉ tám phần mười tệ khi ngữ cảnh là giá tiền. 钱 có thể theo sau 块 trong mẫu giá tròn. Không dùng mẫu rút gọn này cho mọi dạng giá.
 
 **Lưu ý:** 五块八 là 5,8 tệ chứ không phải 5,08 hay 58 tệ. Không đọc chữ số cuối như một đơn vị tệ mới. Không quy đổi sang VND hoặc gán giá thực tế; ví dụ là giá giả định. 毛/角 không có trong 300 mục level1 nguồn dự án.
 
@@ -254,7 +254,7 @@ Số tiền được nói đến là bao nhiêu?
 
 **Ngữ cảnh 3:** Người bán nói giá bánh mì bằng dạng rút gọn.
 
-**Ví dụ 3:** 那个面包五块八。 — Nàge miànbāo wǔ kuài bā. — Cái bánh mì kia giá 5 tệ 8 hào.
+**Ví dụ 3:** 那个面包五块八。 — Nàge miànbāo wǔ kuài bā. — Cái bánh mì kia giá 5 tệ 8 hào (5,80 tệ).
 
 **Phân tích:** money-ellipsis; span 五块八 [2, 5); giá trị money-fen=580.
 
@@ -266,7 +266,7 @@ Số tiền được nói đến là bao nhiêu?
 - B. 58 tệ
 - C. 5,80 tệ
 
-Đáp án dự kiến: C. 八 sau 块 là tám phần mười tệ trong mẫu này.
+Đáp án dự kiến: C. 五块八 = 5 + 8/10 tệ = 5,80 tệ = 580 phân tiền; không phải 5,08 hoặc 58 tệ.
 
 **Ngữ cảnh 4:** Giá giả định ghi trên nhãn quần áo.
 
@@ -290,7 +290,7 @@ Giá món quần áo là bao nhiêu?
 
 **Mẫu:** (Buổi) + số giờ + 点 + (半 hoặc (零) + số phút + 分).
 
-Đọc giờ trước phút. 点 chỉ giờ, 半 là 30 phút, 分 chỉ phút trong ngữ cảnh thời gian. Với phút từ một đến chín có thể dùng 零 trước chữ số để rõ ràng. 两点 là cách nói thông dụng cho 2 giờ. Buổi có thể đứng trước giờ để phân biệt sáng/chiều/tối.
+Đọc giờ trước phút. 点 chỉ giờ, 半 là 30 phút, 分 chỉ phút trong ngữ cảnh thời gian. Với phút 01–09 có thể dùng 零 trước chữ số. 两点 là cách nói thông dụng cho hai giờ. Từ chỉ buổi hoặc ngữ cảnh cho biết sáng/chiều/tối; chỉ riêng 七点零三分 không phân biệt 07:03 và 19:03.
 
 **Lưu ý:** Không đảo giờ và phút hoặc đọc 零三分 thành 30 phút. Không đồng nhất 分 chỉ phút với 分 chỉ phân tiền. Không quy định mọi cách nói 2 giờ ngoài mẫu này là sai. 刻 không nằm trong 300 mục level1 nguồn dự án.
 
@@ -298,13 +298,13 @@ Giá món quần áo là bao nhiêu?
 
 **Ngữ cảnh 1:** Nói kế hoạch đi học vào buổi chiều.
 
-**Ví dụ 1:** 我下午两点去学校。 — Wǒ xiàwǔ liǎng diǎn qù xuéxiào. — Tôi đến trường lúc hai giờ chiều.
+**Ví dụ 1:** 我下午两点去学校。 — Wǒ xiàwǔ liǎng diǎn qù xuéxiào. — Tôi đi đến trường lúc hai giờ chiều.
 
 **Phân tích:** clock-hour; span 下午两点 [1, 4); giá trị clock-minute=840.
 
 下午两点 chỉ 14:00 trong lịch giả định.
 
-Khi nào người nói đến trường?
+Người nói đi đến trường lúc mấy giờ?
 
 - A. 02:00
 - B. 14:00
@@ -332,17 +332,17 @@ Bố về nhà lúc nào?
 
 **Ví dụ 3:** 现在七点零三分。 — Xiànzài qī diǎn líng sān fēn. — Bây giờ là 7 giờ 03 phút.
 
-**Phân tích:** clock-zero-minute; span 七点零三分 [1, 6); giá trị clock-minute=423.
+**Phân tích:** clock-zero-minute; span 七点零三分 [1, 6); giá trị clock-minute=423; contextPeriod=am.
 
-七点零三分 chỉ 7:03; câu không tự mã hóa sáng/tối, ngữ cảnh giả định là sáng.
+七点零三分 chỉ mặt đồng hồ 7:03; chỉ trong ngữ cảnh giả định buổi sáng mới xác định được 07:03 thay vì 19:03.
 
-Đồng hồ chỉ mấy giờ trong ngữ cảnh này?
+Nếu đang là buổi sáng như ngữ cảnh đã cho, đồng hồ chỉ mấy giờ?
 
 - A. 07:30
 - B. 07:03
 - C. 07:13
 
-Đáp án dự kiến: B. 零三分 là 03 phút, không phải 30 phút.
+Đáp án dự kiến: B. 零三分 là 03 phút; ngữ cảnh buổi sáng xác định 07:03, không phải 19:03.
 
 **Ngữ cảnh 4:** Hẹn gặp nhau vào buổi sáng.
 
@@ -361,6 +361,8 @@ Giờ hẹn là bao nhiêu?
 Đáp án dự kiến: A. 上午 + 十点二十分 chỉ 10:20 sáng.
 
 ## Kiểm định và giới hạn
+Xem [hồ sơ rà soát partial07](HSK1_GRAMMAR_PARTIAL_BATCH_07_REVIEW.md): sửa 6 câu hỏi/giải thích và 2 bản dịch; giữ chữ Hán, Pinyin nguồn, token, ID, khóa và giá trị số. Numeric có contextPeriod (null khi đã ghi buổi hoặc là tiền; am/pm chỉ khi thiếu từ chỉ buổi); parser giới hạn giờ 1–11, không quyết định 12 giờ trưa/đêm. Kiểm lựa chọn số theo giá trị chuẩn hóa, không chỉ chuỗi. Ledger chưa nghiệm thu.
+
 5 nhóm/18 ví dụ/18 MCQ, 14 span (4 câu trần thuật xét cả câu), 8 bài kiểm giá trị số, khóa A/B/C 6/6/6. Không trùng 127 mẫu cũ theo Hanzi chuẩn hóa. 35/35 partial có draft bổ sung, không đồng nghĩa đủ mọi tiểu dạng hoặc toàn bộ HSK1 đã nghiệm thu. Reverse 30/35/9 giữ nguyên; vị ngữ đại từ/số từ độc lập/động từ/tính từ đơn của partial05 và các remaining khác chưa đóng. Cần phản biện độc lập, ledger partial07, provenance, quyền, audio/device/owner. NOT IMPORTED / NOT APPROVED.
 
 ```sh
