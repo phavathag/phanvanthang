@@ -13,9 +13,15 @@ import unicodedata
 
 LIMIT = 8 * 1024 * 1024
 SKILLS = ('listening', 'reading', 'writing', 'speaking')
+# HSK1 private reference shape, not an official exam specification.
+LEVEL1_SKILLS = ('listening', 'reading', 'speaking')
 OPEN = {'practical_writing', 'essay_80_chars', 'qa_speaking', 'situation_speaking',
         'short_writing', 'short_answer', 'summary_writing', 'essay_150_chars'}
 GROUPED_SKILLS = ('listening', 'reading', 'writing', 'translation', 'speaking')
+# Only explicit open-response types with a known intended skill.
+OPEN_SKILL = {kind: 'writing' for kind in (
+    'practical_writing', 'essay_80_chars', 'short_writing', 'summary_writing', 'essay_150_chars')}
+OPEN_SKILL.update({'qa_speaking': 'speaking', 'situation_speaking': 'speaking'})
 BAND_NAMES = ('HSK_7', 'HSK_8', 'HSK_9')
 # Source shape only. Never grade or classify a learner by reference bands.
 GROUPED_OPEN = {'academic_essay': ('writing', 'sample_answer_zh'),
@@ -136,7 +142,7 @@ def audit(raw):
     raw_level = meta.get('level')
     grouped = raw_level == '7-9'
     level = '7-9' if grouped else integer(raw_level, 1, 9)
-    skills = GROUPED_SKILLS if grouped else SKILLS
+    skills = GROUPED_SKILLS if grouped else LEVEL1_SKILLS if level == 1 else SKILLS
     exams = rows(data.get('exams'), 100)
     expected_count = integer(meta.get('total_exams'))
     expected_questions = integer(meta.get('questions_per_exam'))
@@ -255,6 +261,11 @@ def audit(raw):
                             flag('repeated-ordering-token', 'review', **qloc)
                     elif kind in OPEN:
                         open_count += 1
+                        if kind in OPEN_SKILL:
+                            if skill != OPEN_SKILL[kind]:
+                                flag('open-response-skill-mismatch', **qloc)
+                            if 'answer' in q:
+                                flag('open-response-has-fixed-key', **qloc)
                         flag('open-response-manual-review', 'review', **qloc)
                     else:
                         flag('unhandled-question-type', **qloc)

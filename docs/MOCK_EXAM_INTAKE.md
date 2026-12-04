@@ -104,3 +104,51 @@ Chỉ chạy sau CI mới xanh, exact checkout, nguồn ngoài repo. Container t
 ### Evidence grouped mock
 Grouped mock source `b871f1cafb774d6aeb21a7d5f5476f4b1a72e023016bc9ccc8682bd0789d3604`: [push #130](https://github.com/phavathag/phanvanthang/actions/runs/47118020142) / [PR #131](https://github.com/phavathag/phanvanthang/actions/runs/47118028706), test jobs 144294203423/144294231276 completed/success; log mock 14/14 và lesson 11/11 mỗi job. Cả push #130 và PR #131 completed/success, 4/4 jobs (144294203423/144294203058/144294231276/144294229541).
 Private mock Python audit NOT RUN; không coi synthetic test là thẩm định đề thi.
+
+## Kiểm định byte nguồn đầy đủ
+2026-12-04 · AI structural audit only · NOT IMPORTED / NOT APPROVED.
+
+### Baseline và sửa lỗi parser
+Exact HEAD `63b75e991fbcce00626dcd537aeec499be798dbcecb5d37c8951133e6476a20b` ([#276](https://github.com/phavathag/phanvanthang/actions/runs/47344782072)/[#277](https://github.com/phavathag/phanvanthang/actions/runs/47344791538): test jobs success, browser in progress lúc kiểm; #274/#275 test/browser PASS). Python kernel 3.13.5 hoạt động, container.exec ClientError. Dùng exact Git blob audit cũ `6503405fd292c60d67fb99c60e611597ec58b25b0f973d9a780ef516e50ddada` (tính Git SHA-256 trên byte copy trước chạy). Chạy CLI `-I -B -S` trên 7 private JSON thật của Project, không đưa nguồn lên GitHub. HSK1 exit2 vì parser đòi writing/4 skills trong khi tệp HSK1 có listening/reading/speaking. Sáu bộ khác parse được. Đây là lỗi support source shape, không phải kết luận đề HSK1 sai.
+
+Sửa [audit](../scripts/audit-hsk-mock.py): LEVEL1_SKILLS chỉ cho level 1, giữ 4 skills cho các nguồn HSK2–6 và GROUPED_SKILLS 5 cho 7–9. Không thêm writing giả, không nới metadata hoặc bỏ kiểm missing/duplicate/score. Kiểm explicit open-response types nói/viết: sai skill hoặc có field answer bị blocking (vẫn manual-review); short_answer chưa xác định skill/semantics nên vẫn manual-only. Chưa kiểm sample/rubric của mọi ordinary open type, không phát triển chấm máy. Giữ kiểm grouped open như trước. Không coi shape nguồn là official specification.
+
+### Kết quả thực chạy trên nguồn private
+Cả 7 nguồn chạy lại bằng mã mới; 7/7 báo cáo JSON hợp lệ, stderr rỗng, SHA-256 report khớp byte đọc và file nguồn không thay đổi. Mỗi nguồn có 3 đề, thống kê nhất quán giữa 3 đề cùng cấp. Dưới đây chỉ là cấu trúc tự khai và phép tính nội bộ; không phải thông số kỳ thi HSK chính thức.
+
+| Nguồn cấp | Câu/đề | Phút/đề | Tổng câu | Open manual | Uniform MCQ groups | Token lặp | Blocking ordering | Exit |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 35 | 40 | 105 | 15 | 1 | 0 | 0 | 0 |
+| 2 | 40 | 50 | 120 | 21 | 5 | 1 | 0 | 0 |
+| 3 | 41 | 60 | 123 | 21 | 6 | 1 | 0 | 0 |
+| 4 | 42 | 70 | 126 | 21 | 7 | 0 | 1 | 1 |
+| 5 | 42 | 80 | 126 | 21 | 1 | 0 | 1 | 1 |
+| 6 | 41 | 90 | 123 | 21 | 4 | 0 | 1 | 1 |
+| 7–9 | 30 | 120 | 90 | 27 | 3 | 0 | 2 | 1 |
+| **Tổng (21 đề)** | — | — | **813** | **147** | **27** | **2** | **5** | — |
+
+21/21 đề có computed_points = 100, khớp cấu trúc khai trong từng nguồn; không xác minh điểm chính thức, không dùng 100 hay pass threshold để chấm HSK. 176 review flags = 147 câu mở + 27 nhóm uniform MCQ + 2 token lặp; không phải 176 câu sai, không cộng nhóm vào số câu. Không phát hiện thêm loại blocking khác trong scope checker. Exit0 chỉ không có blocking được phát hiện, không nghĩa content approved; 4 nguồn exit1 do ordering. Nguồn là 7 file hsk3_hsk1_mock_exams.json đến hsk3_hsk6_mock_exams.json và hsk3_hsk7_9_mock_exams.json trong Project, không commit file/digest nguồn riêng.
+
+### Năm điểm cần cách ly
+Locator 1-based: exam, writing, part, question (thứ tự trong phần, không phải số câu toàn đề hoặc ID). Đọc lại các mục và chạy kiểm tra multiset/substring trên token đã normalize theo checker, không in text hoặc đáp án. Không suy đoán đáp án đúng thay nguồn.
+
+| Cấp | Đề | Phần viết | Câu trong phần | Phân loại kỹ thuật |
+|---|---:|---:|---:|---|
+| HSK4 | 3 | 1 | 5 | Multiset ký tự khớp, mọi token có mặt dưới dạng substring, nhưng không thể ghép toàn bộ token nguyên vẹn thành khóa. |
+| HSK5 | 2 | 1 | 1 | Multiset ký tự khớp nhưng có token không xuất hiện nguyên vẹn trong khóa. |
+| HSK6 | 2 | 1 | 3 | Multiset ký tự khớp nhưng có token không xuất hiện nguyên vẹn trong khóa. |
+| HSK7–9 | 3 | 1 | 1 | Có token dạng placeholder; độ dài và multiset sau normalize không khớp. Cần model khác hoặc bài gốc không dùng placeholder. |
+| HSK7–9 | 3 | 1 | 2 | Multiset ký tự khớp nhưng có token không xuất hiện nguyên vẹn trong khóa. |
+
+Khi biên soạn đề gốc: tách token instance ID (không Set làm mất token lặp), thiết kế ngữ cảnh/ý nghĩa đích và tất cả cách sắp xếp hợp lệ, review khóa và distractors. Không tự cắt token/đổi đáp án nguồn. Uniform-key là rủi ro đoán vị trí, không tự xáo khóa độc lập. Câu mở phải tự đối chiếu mẫu/rubric sau review, không chấm bằng so khớp sample.
+
+### Kiểm thử và việc còn thiếu
+8/8 [regression tests](../tests/hsk-mock-level1-test.py) synthetic thực chạy Python 3.13.5 -I -B -S, gồm HSK1 3 skills, missing/extra/duplicate/score, HSK2 4 skills, open skill/fixed answer, short_answer boundary, CLI privacy/no-write. 14 tests cũ giữ nguyên; chưa chạy lại suite cũ local trên patch. Exact Git blobs mã đã chạy: audit `8ce46ea93f570b4542390c47a116f98b73ff14ef8114729daef0e70edd81ffcb`; tests `24cef3a6611be334f2ecc68c2f00e1913555cf1af26239a2948d9c34c275242b`. Thêm 8 tests vào CI hiện hữu, không tải private source trong CI, CI commit mới pending.
+
+Chạy lại từ root checkout với file local riêng:
+```sh
+python3 tests/hsk-mock-intake-test.py
+python3 tests/hsk-mock-level1-test.py
+python3 scripts/audit-hsk-mock.py --reference /private/hsk3_hsk1_mock_exams.json
+```
+Chỉ giữ output chi tiết local. Chưa đọc lại official PDF/ZIP, chưa đối chiếu cấu trúc/điểm/độ khó/từ vựng, chưa kiểm toàn bộ ngữ nghĩa/Pinyin/audio/rights, không review độc lập. Không nhập ngân hàng đề, không đổi runtime/ID/schema/candidate/Blueprint/dữ liệu learner/main/production, 0đ. Migration BLOCKED. Tiếp theo đối chiếu đề mẫu/đề cương chính thức từng cấp và biên soạn gốc; kiểm CI đúng SHA, tiếp tục physical QA và review HSK1 theo gate hiện hành. Không merge/deploy/import.
