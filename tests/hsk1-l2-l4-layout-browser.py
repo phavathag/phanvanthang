@@ -14,6 +14,7 @@ PINS = {
     4: "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333",
 }
 REVIEW_PIN = "f93913c4e9c722e0b7a0e7c07a471ee332a2247a1cbf8703933a1f092e01a23d"
+L2_CANDIDATE_PIN = "ddd52587f7abe0e43ff375b8ea1c8bd1eacc99f89af891c28fa1404326c6c957"
 LETTERS = "ABCDEF"
 LAYOUTS = ((320, "100%"), (768, "100%"), (320, "200%"))
 
@@ -55,6 +56,51 @@ def project(options, order):
     return [{"displayId": LETTERS[i], **options[ids.index(source)]} for i, source in enumerate(order)]
 
 
+def distractor_projection(item, change):
+    """Only replace A/C text; no answers or feedback in the preview."""
+    assert set(change) == {"slot", "itemId", "sourceAnswerId", "replacements", "feedbackVi"}
+    assert change["slot"] == item["slot"] and change["itemId"] == item["id"]
+    assert change["sourceAnswerId"] == item["answerId"] == "B"
+    assert item["audio"] is None
+    assert [o["id"] for o in item["options"]] == list("ABC")
+    replacements = change["replacements"]
+    assert [o["id"] for o in replacements] == ["A", "C"]
+    for o in replacements:
+        assert set(o) == {"id", "text"}
+        assert set(o["text"]) == {"zh", "pinyin", "referenceIds"}
+        original = next(x for x in item["options"] if x["id"] == o["id"])
+        assert o["text"]["zh"] != original["text"]["zh"]
+    mapped = [next((r for r in replacements if r["id"] == o["id"]), o)
+              for o in item["options"]]
+    assert mapped[1] == item["options"][1]
+    assert len({o["text"]["zh"] for o in mapped}) == 3
+    return project([text_option(o) for o in mapped], "ABC")
+
+
+def check_distractor_negatives(item, change):
+    import copy
+    controls = []
+    bad = copy.deepcopy(change)
+    bad["replacements"][0]["id"] = "B"
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    bad["itemId"] += "-other"
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    bad["replacements"][0]["answerId"] = "B"
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    bad["replacements"][1]["text"] = item["options"][1]["text"]
+    controls.append(bad)
+    for bad in controls:
+        try:
+            distractor_projection(item, bad)
+        except AssertionError:
+            continue
+        raise AssertionError("invalid distractor projection accepted")
+    return len(controls)
+
+
 def load():
     review = json.loads(read_pinned("docs/HSK1_DRAFT_REVIEW_MANIFEST.json", REVIEW_PIN))
     pending(review)
@@ -63,7 +109,18 @@ def load():
     assert revision["identity"] == "preserve-source-option-id"
     overlays = {x["slot"]: x for x in revision["changes"] if x["slot"] in (17, 19)}
     assert set(overlays) == {17, 19}
+    candidate = json.loads(read_pinned(
+        "docs/HSK1_L2_DISTRACTOR_REVISION_CANDIDATE.json", L2_CANDIDATE_PIN))
+    assert candidate["format"] == "pvt-hsk1-l2-distractor-revision-v1"
+    assert candidate["status"] == "candidate-not-applied-to-source"
+    assert candidate["approval"] == "NOT IMPORTED / NOT APPROVED"
+    assert candidate["scope"] == "two-items-distractors-only"
+    assert candidate["sourceBlob"] == PINS[2]
+    assert candidate["gates"] and all(v == "pending" for v in candidate["gates"].values())
+    assert [x["slot"] for x in candidate["changes"]] == [6, 10]
+    distractors = {x["slot"]: x for x in candidate["changes"]}
     views = []
+    candidate_count = negative_count = 0
     for part, pin in PINS.items():
         d = json.loads(read_pinned(f"docs/HSK1_LISTENING_PILOT_0{part}.json", pin))
         pending(d)
@@ -79,6 +136,14 @@ def load():
             order = [o["sourceId"] for o in options]
             assert item["answerId"] in order
             views.append((part, item["id"], project(options, order)))
+            if part == 2 and item.get("slot") in distractors:
+                change = distractors[item["slot"]]
+                proposed = distractor_projection(item, change)
+                assert proposed[1] == project(options, order)[1]
+                assert all(set(o) == {"displayId", "sourceId", "zh", "pinyin"} for o in proposed)
+                views.append((part, item["id"], proposed))
+                candidate_count += 1
+                negative_count += check_distractor_negatives(item, change)
             if item.get("slot") in overlays:
                 change = overlays[item["slot"]]
                 assert part == 4 and change["itemId"] == item["id"]
@@ -88,8 +153,9 @@ def load():
                 assert [x["sourceId"] for x in reordered if x["sourceId"] == item["answerId"]] == [item["answerId"]]
                 assert change["order"].index(item["answerId"]) != order.index(item["answerId"])
                 views.append((part, item["id"], reordered))
-    assert len(views) == 20 and len({item for _, item, _ in views}) == 18
-    assert sum(len(options) for _, _, options in views) == 78
+    assert (candidate_count, negative_count) == (2, 8)
+    assert len(views) == 22 and len({item for _, item, _ in views}) == 18
+    assert sum(len(options) for _, _, options in views) == 84
     sample = [{"sourceId": c, "zh": "x", "pinyin": "x"} for c in "ABC"]
     for opts, order in ((sample, "AAC"), (sample, "AB"), (sample, "ABD"),
                         ([{**sample[0], "answerId": "A"}, *sample[1:]], "ABC")):
@@ -98,7 +164,7 @@ def load():
         except AssertionError:
             continue
         raise AssertionError("invalid projection accepted")
-    print("PASS static: pinned L2/L3/L4 + review, six pinned SVG, 18 items/20 views, 4 negative controls", flush=True)
+    print("PASS static: pinned L2/L3/L4 + review + L2 candidate, six pinned SVG, 18 items/22 variants, 12 negative controls", flush=True)
     return views
 
 
@@ -190,7 +256,7 @@ def run(browser, engine, views):
                 expect(radios.nth(1)).to_be_focused()
                 expect(radios.nth(0)).not_to_be_checked()
                 assert page.locator("input:checked").count() == 1
-        assert (count, choices, images) == (60, 234, 108)
+        assert (count, choices, images) == (66, 252, 108)
         assert not network and not errors
         print(f"PASS {engine}: {count} views/{choices} choices/{images} image decodes, keyboard/reflow; draft QA only", flush=True)
     finally:
