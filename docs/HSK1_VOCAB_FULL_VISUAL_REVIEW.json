@@ -1,0 +1,214 @@
+{
+  "format": "pvt-hsk1-full-visual-review-v1",
+  "status": "public-visual-review-not-approved",
+  "source": {
+    "visualAuditSha256": "952c2feb0290a58ab0303af052ded6dcc9ca16d816630b790cf4eca2493025c5",
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+    "projectBytesMatch": "NOT_VERIFIED",
+    "pageRange": [
+      80,
+      87
+    ],
+    "rowCount": 300,
+    "method": "manual-public-page-images"
+  },
+  "pages": [
+    {
+      "pdfPage": 80,
+      "first": 1,
+      "last": 40,
+      "rows": 40,
+      "pinyinDifferences": 0,
+      "posBlanks": 2,
+      "posDifferences": 0,
+      "rowProjectionSha256": "84232d76748064fd8a9667709161e3c0cdd99da82be507fd319d7fb3f15eb26b"
+    },
+    {
+      "pdfPage": 81,
+      "first": 41,
+      "last": 80,
+      "rows": 40,
+      "pinyinDifferences": 0,
+      "posBlanks": 0,
+      "posDifferences": 3,
+      "rowProjectionSha256": "5880ba20ffa5f5c4cef4af0922509ab05c87fd3572397f79cacd7ba86594583d"
+    },
+    {
+      "pdfPage": 82,
+      "first": 81,
+      "last": 120,
+      "rows": 40,
+      "pinyinDifferences": 0,
+      "posBlanks": 1,
+      "posDifferences": 0,
+      "rowProjectionSha256": "86d8fc1d2741d762eef176b85213b10c24804af2ecc95174e510de38060850c2"
+    },
+    {
+      "pdfPage": 83,
+      "first": 121,
+      "last": 160,
+      "rows": 40,
+      "pinyinDifferences": 0,
+      "posBlanks": 1,
+      "posDifferences": 0,
+      "rowProjectionSha256": "5511881c88584810b1ec7d0afaf7c53d9cd83bf3999f317119f14fe548415ae6"
+    },
+    {
+      "pdfPage": 84,
+      "first": 161,
+      "last": 200,
+      "rows": 40,
+      "pinyinDifferences": 0,
+      "posBlanks": 0,
+      "posDifferences": 0,
+      "rowProjectionSha256": "08b5e91bf02a55efbd61cf7dcaf66529fb20ece7605e4caf407523c44863ea51"
+    },
+    {
+      "pdfPage": 85,
+      "first": 201,
+      "last": 240,
+      "rows": 40,
+      "pinyinDifferences": 1,
+      "posBlanks": 1,
+      "posDifferences": 0,
+      "rowProjectionSha256": "ec88e64572ce53cb2bad0672f7191ecdc05364b3cf4f4c14579efacbab78c760"
+    },
+    {
+      "pdfPage": 86,
+      "first": 241,
+      "last": 280,
+      "rows": 40,
+      "pinyinDifferences": 0,
+      "posBlanks": 0,
+      "posDifferences": 0,
+      "rowProjectionSha256": "c39081d3aaa506b19aa3d6729fe33103652dd1b06e70c81bfeffce6f140790a4"
+    },
+    {
+      "pdfPage": 87,
+      "first": 281,
+      "last": 300,
+      "rows": 20,
+      "pinyinDifferences": 0,
+      "posBlanks": 1,
+      "posDifferences": 0,
+      "rowProjectionSha256": "0cf755ae3fdc96993eeb80f8ea94534488edb1366f441a3b657cc8a81d1f3786"
+    }
+  ],
+  "pinyinDifferences": [
+    218
+  ],
+  "posBlanks": [
+    14,
+    24,
+    120,
+    147,
+    227,
+    300
+  ],
+  "posDifferences": [
+    44,
+    46,
+    55
+  ],
+  "secondaryLevels": [
+    [
+      7,
+      [
+        4
+      ]
+    ],
+    [
+      33,
+      [
+        3
+      ]
+    ],
+    [
+      44,
+      [
+        4
+      ]
+    ],
+    [
+      46,
+      [
+        2
+      ]
+    ],
+    [
+      55,
+      [
+        3
+      ]
+    ],
+    [
+      61,
+      [
+        2
+      ]
+    ],
+    [
+      71,
+      [
+        2,
+        4
+      ]
+    ],
+    [
+      81,
+      [
+        3
+      ]
+    ],
+    [
+      86,
+      [
+        3
+      ]
+    ],
+    [
+      91,
+      [
+        4
+      ]
+    ],
+    [
+      136,
+      [
+        2
+      ]
+    ],
+    [
+      172,
+      [
+        4
+      ]
+    ],
+    [
+      259,
+      [
+        4
+      ]
+    ],
+    [
+      266,
+      [
+        3
+      ]
+    ],
+    [
+      285,
+      [
+        4
+      ]
+    ]
+  ],
+  "numberedSenses": [
+    10,
+    33,
+    78,
+    82,
+    111,
+    218
+  ]
+}

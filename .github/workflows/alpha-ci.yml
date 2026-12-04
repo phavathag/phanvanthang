@@ -79,6 +79,8 @@ jobs:
       - run: node scripts/check-hsk1-grammar-production.mjs --check-isolation
       - run: node --test tests/hsk1-visual-audit-test.mjs
       - run: node scripts/check-hsk1-visual-audit.mjs --check-isolation
+      - run: node --test tests/hsk1-full-visual-review-test.mjs
+      - run: node scripts/check-hsk1-full-visual-review.mjs --check-isolation
       - run: node --test tests/hsk2-grammar-scope-test.mjs
       - run: node scripts/check-hsk2-grammar-scope.mjs
       - run: node --test tests/hsk2-grammar-reverse-test.mjs

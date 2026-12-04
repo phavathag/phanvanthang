@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: rà 300 hàng visual, Pinyin 299/300, POS 291 khớp/6 blank/3 khác, 15 cấp phụ/6 sense; 18+7 JS checks PASS. Migration BLOCKED, tiếp theo rehearsal chỉ đọc, provenance và reset evidence; không nhập/repin runtime.
+
 Checkpoint 2026-12-04: ảnh public PDF80–87, 300/300 identity, 35 conflict text; 14 ô (4 match/6 blank/3 grouped/1 Pinyin), 17 token/16 mẫu grammar cần hiệu chỉnh. 24 synthetic JS PASS; CI chờ. Migration BLOCKED, xác minh provenance/bytes và rà toàn bộ Pinyin/POS, reset evidence sau đổi, giữ learner ID. Không nhập/repin runtime.
 
 Checkpoint 2026-12-04: 9 bài luyện sản sinh (5 nói/4 viết), 18 mẫu/27 tiêu chí tự kiểm, pin parent/draft, 31 hồ sơ mới pending, 33 synthetic JS PASS; chờ CI. Không điểm tự động hoặc import; POS/Pinyin, partial HSK1, independent/rights/audio/device/owner pending.
