@@ -9,34 +9,37 @@ CC-CEDICT Project đối chiếu 15 mục: 看病 78462, 睡觉 78898, 说话 10
 Đọc lại 300 record hsk3_all.json dòng1–303, hash projection khớp crosswalk. Chỉ dùng referenceId/Hanzi/Pinyin; không officialNumber khi migration BLOCKED. Reference ID không phải ID learner/số mục chính thức. Pinyin theo mục từ nguồn, có khoảng cách theo token và dấu câu, không tự gán biến điệu giọng nói; ví dụ ngày/giờ là tình huống giả định. Split là metadata biên tập riêng: start inclusive/end exclusive (index token từ 0), chỉ có ở 看了病; không cấp ID cho cả cụm tách.
 
 ## Bài giảng dự thảo
+
 ### hsk1-grammar-partial-06 — Từ ly hợp trong sinh hoạt (R1-386-06)
 
 **Mục tiêu:** Hiểu tám từ ly hợp trong tình huống sinh hoạt; nhận diện một dạng tách có 了.
 
 **Mẫu:** Dạng liền: 看病/睡觉/...; dạng tách minh họa: 看 + 了 + 病.
 
-Các từ trong nhóm có thành phần động từ và thành phần phía sau liên hệ chặt. Một số cách dùng cho phép chèn thành phần vào giữa; 看病 có mẫu 看了病 trong câu kể việc đi khám đã xảy ra. 上课/下课 đối lập thời điểm vào học/tan học; 上班/下班 đối lập bắt đầu/kết thúc làm việc. 生病 chỉ bị ốm, 看病 trong ngữ cảnh người bệnh là đi khám.
+Các từ trong nhóm có hai thành phần liên hệ chặt, thường có quan hệ động từ – tân ngữ. Một số cách dùng cho phép chèn thành phần vào giữa; 看病 có mẫu 看了病 trong câu kể việc đi khám đã xảy ra. 上课/下课 liên quan vào học hoặc tan học; 上班/下班 liên quan đi làm, bắt đầu ca hoặc tan làm. Giờ bắt đầu/kết thúc trong ví dụ là ngữ cảnh cụ thể, không phải nghĩa duy nhất của từ. 生病 là bị ốm; 看病 có thể là người bệnh đi khám hoặc bác sĩ khám bệnh, tùy chủ thể.
 
-**Lưu ý:** Không bắt buộc tách mọi từ ly hợp khi có 了, không suy mọi động từ hai chữ đều có thể tách hoặc mọi dạng tách đều tự nhiên. Ví dụ liền và tách được phân tích riêng theo tình huống; phân biệt 了 sau cả cụm với 了 chèn giữa, chưa dạy toàn bộ hệ trợ từ. Pinyin của cụm liền theo mục từ dự án; dạng tách có khoảng cách từ.
+**Lưu ý:** Không bắt buộc tách mọi từ ly hợp khi có 了, không suy mọi động từ hai chữ đều có thể tách hoặc mọi dạng tách đều tự nhiên. 了 sau cả cụm và 了 chèn giữa không mặc nhiên tương đương; 看了病 ở ví dụ 2 là một cách kể sự việc, không phải mẫu duy nhất. Pinyin cụm liền theo mục từ dự án; dạng tách có khoảng cách từ.
 
 **Phần còn thiếu:** Đã có ví dụ cho đủ tám mục, một dạng tách minh họa. Còn phải rà khả năng tách và phối hợp trợ từ/thời lượng riêng của từng từ; không gộp các từ ngoài danh sách này vào mục chính thức.
 
 **Ví dụ 1:** 她生病了，想去医院看病。 — Tā shēngbìng le, xiǎng qù yīyuàn kànbìng. — Cô ấy bị ốm rồi, muốn đến bệnh viện khám bệnh.
 
-生病 chỉ tình trạng bị ốm; 看病 là đi khám trong ngữ cảnh này. 
+生病 chỉ tình trạng bị ốm; 看病 là đi khám trong ngữ cảnh này.
 
-Câu nêu tình huống nào?
-- A. Cô ấy muốn đến trường
-- B. Cô ấy bị ốm, muốn đi khám
-- C. Cô ấy đang đi làm
+Trong câu, 生病 và 看病 lần lượt biểu thị điều gì?
 
-Đáp án dự kiến: B. 生病了 nêu tình trạng; 想去医院看病 nêu mong muốn đi khám.
+- A. Đi khám; bị ốm
+- B. Bị ốm; đi khám bệnh
+- C. Bị ốm; đi học
+
+Đáp án dự kiến: B. 生病了 nêu tình trạng bị ốm; 看病 trong tình huống của người bệnh là đi khám.
 
 **Ví dụ 2:** 昨天我去医院看了病。 — Zuótiān wǒ qù yīyuàn kàn le bìng. — Hôm qua tôi đã đến bệnh viện khám bệnh.
 
 看了病 là dạng tách của 看病 trong câu này; 了 nằm giữa 看 và 病. (Span token 4–6: 看 + 了 + 病.)
 
 Trong 看了病, 了 nằm ở vị trí nào?
+
 - A. Giữa 看 và 病
 - B. Trước 看
 - C. Sau 病
@@ -45,9 +48,10 @@ Trong 看了病, 了 nằm ở vị trí nào?
 
 **Ví dụ 3:** 上午八点上课，十点下课。 — Shàngwǔ bā diǎn shàngkè, shí diǎn xiàkè. — Buổi sáng vào học lúc tám giờ, tan học lúc mười giờ.
 
-上课 và 下课 là hai hoạt động có quan hệ với buổi học. 
+上课 và 下课 là hai hoạt động có quan hệ với buổi học.
 
 下课 trong lịch này chỉ sự kiện nào?
+
 - A. Bắt đầu đi làm
 - B. Bắt đầu buổi học
 - C. Kết thúc buổi học
@@ -56,9 +60,10 @@ Trong 看了病, 了 nằm ở vị trí nào?
 
 **Ví dụ 4:** 爸爸七点上班，下午五点下班。 — Bàba qī diǎn shàngbān, xiàwǔ wǔ diǎn xiàbān. — Bố bắt đầu làm việc lúc bảy giờ, tan làm lúc năm giờ chiều.
 
-上班/下班 chỉ thời điểm bắt đầu và kết thúc làm việc trong câu. 
+上班/下班 chỉ thời điểm bắt đầu và kết thúc làm việc trong câu.
 
 Cặp từ chỉ bắt đầu làm việc và tan làm là gì?
+
 - A. 上课、下课
 - B. 上班、下班
 - C. 看病、生病
@@ -67,25 +72,27 @@ Cặp từ chỉ bắt đầu làm việc và tan làm là gì?
 
 **Ví dụ 5:** 妈妈在睡觉。 — Māma zài shuìjiào. — Mẹ đang ngủ.
 
-睡觉 dùng dạng liền trong câu biểu thị hoạt động đang diễn ra. 
+睡觉 dùng dạng liền trong câu biểu thị hoạt động đang diễn ra.
 
-睡觉 biểu thị hoạt động nào?
-- A. Đọc sách
-- B. Ăn cơm
-- C. Ngủ
+Từ ly hợp nào được dùng dạng liền trong 妈妈在睡觉?
 
-Đáp án dự kiến: C. 睡觉 nghĩa là ngủ/đi ngủ tùy ngữ cảnh; 在 ở đây biểu thị đang ngủ.
+- A. 妈妈
+- B. 在
+- C. 睡觉
+
+Đáp án dự kiến: C. 睡觉 là từ ly hợp dùng liền ở đây; 妈妈 là chủ ngữ, 在 biểu thị đang diễn ra.
 
 **Ví dụ 6:** 他们在说话。 — Tāmen zài shuōhuà. — Họ đang nói chuyện.
 
-说话 dùng liền để nêu hành động nói chuyện. 
+说话 dùng liền để nêu hành động nói chuyện.
 
-说话 chỉ hoạt động nào?
-- A. Nói chuyện
-- B. Viết chữ
-- C. Ngủ
+Trong 他们在说话, từ ly hợp nào đứng sau 在?
 
-Đáp án dự kiến: A. 说话 chỉ hành động nói hoặc nói chuyện; không phải viết hay ngủ.
+- A. 说话
+- B. 他们
+- C. 在
+
+Đáp án dự kiến: A. 说话 là từ ly hợp dùng liền; 在 đứng trước để biểu thị hoạt động đang diễn ra.
 
 ### hsk1-grammar-partial-07 — Lượng từ thời gian (R1-386-13)
 
@@ -95,15 +102,16 @@ Cặp từ chỉ bắt đầu làm việc và tan làm là gì?
 
 日/号 trong hai mẫu ngày tháng nêu ngày trong lịch; 日 thường gặp trong văn bản và 号 thường gặp trong giao tiếp, không phải phân chia tuyệt đối. 岁 nêu tuổi. 点/分 trong mẫu giờ giấc nêu mốc giờ/phút; 年/天 có thể đo khoảng thời gian trong ví dụ, cũng có thể dùng trong biểu thức lịch ở ngữ cảnh khác. Dùng 零 khi nêu phút 05 trong mẫu này.
 
-**Lưu ý:** Không thêm 个 vào 三年/两天/六岁 trong các mẫu cơ bản. Phân biệt 九点零五分 là mốc 9:05 với lượng thời gian, không coi mọi 分 là phút vì từ có nhiều nghĩa. Không nói 两点 là cách biểu đạt duy nhất trong mọi ngữ cảnh. Pinyin ví dụ giữ dạng mục từ; mốc ngày giờ đều là tình huống giả định, không phải thông báo lịch thật.
+**Lưu ý:** Không thêm 个 vào 三年/两天/六岁 trong các mẫu cơ bản này. 九点零五分 là mốc 9:05 trên đồng hồ, không phải khoảng thời gian dài 9 giờ 5 phút. Không coi mọi 分 là phút vì từ có nhiều nghĩa. Không nói 两点 là cách biểu đạt duy nhất trong mọi ngữ cảnh. Pinyin ví dụ giữ dạng mục từ; mốc ngày giờ là tình huống giả định.
 
 **Phần còn thiếu:** Đã minh họa đủ 7 mục; còn rà ngày/giờ và cấu trúc thời lượng ở các mục câu tương ứng PDF387–388; không đưa 一刻/差 vào phần này.
 
 **Ví dụ 1:** 我五月三日去医院。 — Wǒ wǔ yuè sān rì qù yīyuàn. — Tôi đi bệnh viện vào ngày 3 tháng 5.
 
-Ví dụ lịch hẹn giả định: 日 đi sau số ngày trong tháng. 
+Ví dụ lịch hẹn giả định: 日 đi sau số ngày trong tháng.
 
 三日 trong mẫu 五月三日 chỉ gì?
+
 - A. Khoảng ba tháng
 - B. Ba giờ
 - C. Ngày mùng ba trong tháng
@@ -112,9 +120,10 @@ Ví dụ lịch hẹn giả định: 日 đi sau số ngày trong tháng.
 
 **Ví dụ 2:** 他六月八号来。 — Tā liù yuè bā hào lái. — Anh ấy đến vào ngày 8 tháng 6.
 
-Ví dụ lịch giả định: 号 chỉ ngày trong tháng. 
+Ví dụ lịch giả định: 号 chỉ ngày trong tháng.
 
 八号 trong câu chỉ gì?
+
 - A. Ngày mùng tám trong tháng
 - B. Tám giờ
 - C. Tám tuổi
@@ -123,9 +132,10 @@ Ví dụ lịch giả định: 号 chỉ ngày trong tháng.
 
 **Ví dụ 3:** 我妹妹今年六岁。 — Wǒ mèimei jīnnián liù suì. — Em gái tôi năm nay sáu tuổi.
 
-六岁 nêu tuổi; 今年 xác định năm đang xét. 
+六岁 nêu tuổi; 今年 xác định năm đang xét.
 
 岁 dùng với số 六 để biểu thị điều gì?
+
 - A. Ngày sinh
 - B. Tuổi
 - C. Số giờ
@@ -134,20 +144,22 @@ Ví dụ lịch giả định: 号 chỉ ngày trong tháng.
 
 **Ví dụ 4:** 上午九点零五分上课。 — Shàngwǔ jiǔ diǎn líng wǔ fēn shàngkè. — Buổi sáng vào học lúc 9 giờ 05 phút.
 
-点 và 分 biểu thị mốc đồng hồ; 零 báo phút 05. 
+点 và 分 biểu thị mốc đồng hồ; 零 báo phút 05.
 
-九点零五分 là mốc thời gian nào?
-- A. 9 giờ 50 phút
-- B. Khoảng 5 giờ
-- C. 9 giờ 05 phút
+Trong 九点零五分, 分 dùng làm đơn vị gì trên đồng hồ?
 
-Đáp án dự kiến: C. 九点 là 9 giờ; 零五分 là 05 phút trên đồng hồ.
+- A. Giờ
+- B. Ngày
+- C. Phút
+
+Đáp án dự kiến: C. 点 xác định giờ, 分 xác định phút; toàn cụm là 9 giờ 05 phút.
 
 **Ví dụ 5:** 我在中国学习了三年。 — Wǒ zài Zhōngguó xuéxí le sān nián. — Tôi đã học ở Trung Quốc ba năm.
 
-三年 chỉ khoảng thời gian học; không tự suy hoạt động đã kết thúc hẳn. 
+三年 chỉ khoảng thời gian học; không tự suy hoạt động đã kết thúc hẳn.
 
 三年 trong câu dùng để biểu thị điều gì?
+
 - A. Ba tuổi
 - B. Khoảng thời gian ba năm
 - C. Năm thứ ba của một lịch
@@ -156,9 +168,10 @@ Ví dụ lịch giả định: 号 chỉ ngày trong tháng.
 
 **Ví dụ 6:** 我想休息两天。 — Wǒ xiǎng xiūxi liǎng tiān. — Tôi muốn nghỉ hai ngày.
 
-两天 chỉ khoảng thời gian muốn nghỉ. 
+两天 chỉ khoảng thời gian muốn nghỉ.
 
 两天 trực tiếp nêu điều gì?
+
 - A. Khoảng thời gian muốn nghỉ
 - B. Hai giờ
 - C. Ngày mùng hai trong tháng
@@ -171,7 +184,7 @@ Ví dụ lịch giả định: 号 chỉ ngày trong tháng.
 
 **Mẫu:** 很/非常 + tính từ hoặc một số động từ tâm lý; 真 + tính từ; 太 + tính từ + 了 trong mẫu cảm thán.
 
-很 thường biểu thị mức độ hoặc giúp câu vị ngữ tính từ tự nhiên, không nhất thiết nhấn mạnh rất trong mọi câu. 非常 nhấn mạnh mức độ; 真 trong ví dụ nêu đánh giá cảm thán chân thực; 太...了 có thể thể hiện mức độ quá cao hoặc cảm thán mạnh tùy tình huống. Các phó từ đứng trước thành phần được bổ nghĩa trong mẫu.
+很 thường biểu thị mức độ hoặc giúp câu vị ngữ tính từ tự nhiên, không nhất thiết nhấn mạnh rất trong mọi câu. 非常 nhấn mạnh mức độ; 真 trong ví dụ nhấn mạnh đánh giá, thường có sắc thái cảm thán; 太...了 có thể thể hiện mức độ quá cao hoặc cảm thán mạnh tùy tình huống. Các phó từ đứng trước thành phần được bổ nghĩa trong mẫu.
 
 **Lưu ý:** Không lập thang cứng buộc 很/真/太/非常 luôn có cùng thứ tự mức độ. 太 không luôn mang ý chê và không bắt buộc có 了 ở mọi cấu trúc. Không mở rộng 最 ở phần HSK1 này. Có thể biến điệu thanh 3 trong lời nói, không thay đổi Pinyin mục từ hoặc tự chấm âm.
 
@@ -179,20 +192,22 @@ Ví dụ lịch giả định: 号 chỉ ngày trong tháng.
 
 **Ví dụ 1:** 今天很热。 — Jīntiān hěn rè. — Hôm nay nóng.
 
-很 đứng trước 热, câu có thể là nhận xét thông thường hoặc nhấn mức độ tùy ngữ cảnh. 
+很 đứng trước 热, câu có thể là nhận xét thông thường hoặc nhấn mức độ tùy ngữ cảnh.
 
 很 trong câu đứng trước từ nào để bổ nghĩa?
+
 - A. 今天
 - B. 热
 - C. Không có từ được bổ nghĩa
 
 Đáp án dự kiến: B. 很 bổ nghĩa cho 热 trong vị ngữ, không bổ nghĩa cho 今天.
 
-**Ví dụ 2:** 这件衣服太贵了！ — Zhè jiàn yīfu tài guì le! — Món quần áo này đắt quá!
+**Ví dụ 2:** 这件衣服太贵了！ — Zhè jiàn yīfu tài guì le! — Chiếc áo này đắt quá!
 
-太...了 biểu thị cảm thán về mức giá cao. 
+太...了 biểu thị cảm thán về mức giá cao.
 
 Người nói trực tiếp bày tỏ nhận xét gì?
+
 - A. Quần áo quá rẻ
 - B. Quần áo đã được mua
 - C. Quần áo đắt quá
@@ -201,9 +216,10 @@ Người nói trực tiếp bày tỏ nhận xét gì?
 
 **Ví dụ 3:** 这个包子真好吃！ — Zhège bāozi zhēn hǎochī! — Cái bánh bao này ngon thật!
 
-真 nhấn mạnh đánh giá của người nói trước 好吃. 
+真 nhấn mạnh đánh giá của người nói trước 好吃.
 
 真 trong câu có tác dụng nào?
+
 - A. Nhấn mạnh lời khen ngon
 - B. Chỉ thời điểm ăn
 - C. Phủ định lời khen
@@ -212,9 +228,10 @@ Người nói trực tiếp bày tỏ nhận xét gì?
 
 **Ví dụ 4:** 我非常喜欢汉语。 — Wǒ fēicháng xǐhuan Hànyǔ. — Tôi rất thích tiếng Trung.
 
-非常 đứng trước 喜欢, một động từ biểu thị tâm lý. 
+非常 đứng trước 喜欢, một động từ biểu thị tâm lý.
 
 非常 bổ nghĩa trực tiếp cho thành phần nào?
+
 - A. 喜欢
 - B. 我
 - C. 汉语
@@ -235,9 +252,10 @@ Người nói trực tiếp bày tỏ nhận xét gì?
 
 **Ví dụ 1:** 他在写汉字。 — Tā zài xiě Hànzì. — Anh ấy đang viết chữ Hán.
 
-在 đứng trước hành động 写汉字. 
+在 đứng trước hành động 写汉字.
 
 在 trong câu này biểu thị gì?
+
 - A. Nơi ở của anh ấy
 - B. Hành động đã kết thúc
 - C. Hành động đang diễn ra
@@ -246,9 +264,10 @@ Người nói trực tiếp bày tỏ nhận xét gì?
 
 **Ví dụ 2:** 姐姐正在做饭。 — Jiějie zhèngzài zuò fàn. — Chị gái đang nấu cơm.
 
-正在 bổ nghĩa thời gian cho hoạt động 做饭. 
+正在 đứng trước 做饭 và biểu thị hành động nấu cơm đang diễn ra.
 
 正在 trong câu cho biết điều gì?
+
 - A. Chị đã nấu xong
 - B. Chị đang nấu cơm
 - C. Chị sẽ không nấu
@@ -263,15 +282,16 @@ Người nói trực tiếp bày tỏ nhận xét gì?
 
 Trong hai tình huống này, 再 biểu thị hành động lặp lại dự kiến hoặc lời đề nghị lặp lại. Khi chưa nghe rõ lời vừa nói, có thể yêu cầu nói lại; khi đã đến một nơi và hẹn quay lại, có thể dùng 再来. Đây là ứng viên cách dạy nghĩa tần suất 再1 theo nhóm đề cương, không thay thế xác minh toàn bộ chỉ số nghĩa.
 
-**Lưu ý:** Không dạy quy tắc tuyệt đối 再 chỉ dùng cho tương lai hoặc gộp mọi nghĩa nối tiếp/trình tự của 再 vào bài này. Không nhầm 再 (lại) với 在 (đang/trong, ở); hai từ đồng âm zài. 一下 trong mẫu giữ Pinyin mục từ yíxià của nguồn.
+**Lưu ý:** Không dạy quy tắc tuyệt đối 再 chỉ dùng cho tương lai hoặc gộp mọi nghĩa nối tiếp/trình tự của 再 vào bài này. Không nhầm 再 (lại) với 在 (đang/trong, ở); hai từ đồng âm zài. 一下 ở lời yêu cầu có tác dụng làm nhẹ giọng, không nhất thiết nêu thời lượng chính xác. Dạng từ điển CC-CEDICT yīxià; nguồn dự án ghi yíxià theo biến điệu. Giữ cách ghi của nguồn trong mẫu, chưa nghiệm thu âm thanh.
 
 **Phần còn thiếu:** Còn rà ranh giới chỉ số 再1 với nghĩa khác trong đề cương và các câu nhiều vế; không đưa 又/常/常常 vào nội dung chấm HSK1 ở lô này.
 
-**Ví dụ 1:** 请再说一下。 — Qǐng zài shuō yíxià. — Xin hãy nói lại một chút.
+**Ví dụ 1:** 请再说一下。 — Qǐng zài shuō yíxià. — Xin nói lại giúp tôi.
 
-Tình huống vừa nghe chưa rõ; 再 nói đến lần nói lại được yêu cầu. 
+Tình huống vừa nghe chưa rõ; 再 biểu thị lặp lại, 一下 làm nhẹ lời yêu cầu.
 
 Trong tình huống vừa nghe chưa rõ, 再 nói đến điều gì?
+
 - A. Đề nghị nói lại
 - B. Đang ở một địa điểm
 - C. Đã nói xong và không nói nữa
@@ -280,14 +300,19 @@ Trong tình huống vừa nghe chưa rõ, 再 nói đến điều gì?
 
 **Ví dụ 2:** 我下午再来。 — Wǒ xiàwǔ zài lái. — Buổi chiều tôi sẽ quay lại.
 
-Tình huống người nói đã đến vào buổi sáng và đang hẹn trở lại; 再 biểu thị lặp lại. 
+Tình huống người nói đã đến vào buổi sáng và đang hẹn trở lại; 再 biểu thị lặp lại.
 
 Trong tình huống đã đến buổi sáng, câu nói dự định gì?
+
 - A. Đã đến buổi chiều
 - B. Quay lại vào buổi chiều
 - C. Không đến nữa
 
 Đáp án dự kiến: B. 下午 đặt mốc hẹn, 再来 nói lần đến tiếp theo trong ngữ cảnh này.
+
+
+## Rà soát biên tập
+Xem [hồ sơ review partial02](HSK1_GRAMMAR_PARTIAL_BATCH_02_REVIEW.md): chỉnh 4 MCQ, 2 bản dịch và diễn giải; giữ Hanzi, Pinyin nguồn, token/split/ID/khóa. Ledger vẫn pending, chưa nhập/duyệt.
 
 ## Kiểm định và giới hạn
 20 ví dụ/20 MCQ nhận biết, 22 target đều có dạng liền, 1 dạng tách bổ sung có span kiểm được, 104 lượt token/71 reference IDs, khóa A/B/C 7/7/6. Không trùng 50 câu trước theo Hanzi bỏ dấu câu/khoảng trắng. Validator lô01 và Pinyin boundaries lô01 được tái dùng; kiểm ID với catalog/gap/production/partial01, scope, split span, token và ranh giới/dấu câu Pinyin, không xác nhận phát âm, nghĩa, ngữ dụng hoặc chất lượng mọi biến thể. 29 JS synthetic assertions + stale private reference reject đã chạy; Node runner/CLI mới chờ CI. Tất cả unit/example/question chưa nghiệm thu. Cần phản biện riêng, ledger fail-closed và bài sản sinh phù hợp; không nhập, không tính điểm HSK.

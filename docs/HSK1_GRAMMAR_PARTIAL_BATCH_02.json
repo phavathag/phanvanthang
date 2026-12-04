@@ -27,8 +27,8 @@
       ],
       "goal": "Hiểu tám từ ly hợp trong tình huống sinh hoạt; nhận diện một dạng tách có 了.",
       "pattern": "Dạng liền: 看病/睡觉/...; dạng tách minh họa: 看 + 了 + 病.",
-      "explanation": "Các từ trong nhóm có thành phần động từ và thành phần phía sau liên hệ chặt. Một số cách dùng cho phép chèn thành phần vào giữa; 看病 có mẫu 看了病 trong câu kể việc đi khám đã xảy ra. 上课/下课 đối lập thời điểm vào học/tan học; 上班/下班 đối lập bắt đầu/kết thúc làm việc. 生病 chỉ bị ốm, 看病 trong ngữ cảnh người bệnh là đi khám.",
-      "pitfall": "Không bắt buộc tách mọi từ ly hợp khi có 了, không suy mọi động từ hai chữ đều có thể tách hoặc mọi dạng tách đều tự nhiên. Ví dụ liền và tách được phân tích riêng theo tình huống; phân biệt 了 sau cả cụm với 了 chèn giữa, chưa dạy toàn bộ hệ trợ từ. Pinyin của cụm liền theo mục từ dự án; dạng tách có khoảng cách từ.",
+      "explanation": "Các từ trong nhóm có hai thành phần liên hệ chặt, thường có quan hệ động từ – tân ngữ. Một số cách dùng cho phép chèn thành phần vào giữa; 看病 có mẫu 看了病 trong câu kể việc đi khám đã xảy ra. 上课/下课 liên quan vào học hoặc tan học; 上班/下班 liên quan đi làm, bắt đầu ca hoặc tan làm. Giờ bắt đầu/kết thúc trong ví dụ là ngữ cảnh cụ thể, không phải nghĩa duy nhất của từ. 生病 là bị ốm; 看病 có thể là người bệnh đi khám hoặc bác sĩ khám bệnh, tùy chủ thể.",
+      "pitfall": "Không bắt buộc tách mọi từ ly hợp khi có 了, không suy mọi động từ hai chữ đều có thể tách hoặc mọi dạng tách đều tự nhiên. 了 sau cả cụm và 了 chèn giữa không mặc nhiên tương đương; 看了病 ở ví dụ 2 là một cách kể sự việc, không phải mẫu duy nhất. Pinyin cụm liền theo mục từ dự án; dạng tách có khoảng cách từ.",
       "remaining": "Đã có ví dụ cho đủ tám mục, một dạng tách minh họa. Còn phải rà khả năng tách và phối hợp trợ từ/thời lượng riêng của từng từ; không gộp các từ ngoài danh sách này vào mục chính thức.",
       "examples": [
         {
@@ -275,14 +275,14 @@
         {
           "id": "hsk1-grammar-partial-06-q-1",
           "exampleId": "hsk1-grammar-partial-06-ex-1",
-          "promptVi": "Câu nêu tình huống nào?",
+          "promptVi": "Trong câu, 生病 và 看病 lần lượt biểu thị điều gì?",
           "optionsVi": [
-            "Cô ấy muốn đến trường",
-            "Cô ấy bị ốm, muốn đi khám",
-            "Cô ấy đang đi làm"
+            "Đi khám; bị ốm",
+            "Bị ốm; đi khám bệnh",
+            "Bị ốm; đi học"
           ],
           "correctIndex": 1,
-          "explanationVi": "生病了 nêu tình trạng; 想去医院看病 nêu mong muốn đi khám."
+          "explanationVi": "生病了 nêu tình trạng bị ốm; 看病 trong tình huống của người bệnh là đi khám."
         },
         {
           "id": "hsk1-grammar-partial-06-q-2",
@@ -323,26 +323,26 @@
         {
           "id": "hsk1-grammar-partial-06-q-5",
           "exampleId": "hsk1-grammar-partial-06-ex-5",
-          "promptVi": "睡觉 biểu thị hoạt động nào?",
+          "promptVi": "Từ ly hợp nào được dùng dạng liền trong 妈妈在睡觉?",
           "optionsVi": [
-            "Đọc sách",
-            "Ăn cơm",
-            "Ngủ"
+            "妈妈",
+            "在",
+            "睡觉"
           ],
           "correctIndex": 2,
-          "explanationVi": "睡觉 nghĩa là ngủ/đi ngủ tùy ngữ cảnh; 在 ở đây biểu thị đang ngủ."
+          "explanationVi": "睡觉 là từ ly hợp dùng liền ở đây; 妈妈 là chủ ngữ, 在 biểu thị đang diễn ra."
         },
         {
           "id": "hsk1-grammar-partial-06-q-6",
           "exampleId": "hsk1-grammar-partial-06-ex-6",
-          "promptVi": "说话 chỉ hoạt động nào?",
+          "promptVi": "Trong 他们在说话, từ ly hợp nào đứng sau 在?",
           "optionsVi": [
-            "Nói chuyện",
-            "Viết chữ",
-            "Ngủ"
+            "说话",
+            "他们",
+            "在"
           ],
           "correctIndex": 0,
-          "explanationVi": "说话 chỉ hành động nói hoặc nói chuyện; không phải viết hay ngủ."
+          "explanationVi": "说话 là từ ly hợp dùng liền; 在 đứng trước để biểu thị hoạt động đang diễn ra."
         }
       ]
     },
@@ -364,7 +364,7 @@
       "goal": "Phân biệt ngày trong lịch, tuổi, giờ/phút trên đồng hồ và khoảng thời gian.",
       "pattern": "Tháng + số + 日/号; số + 岁; số + 点 + số + 分; số + 年/天.",
       "explanation": "日/号 trong hai mẫu ngày tháng nêu ngày trong lịch; 日 thường gặp trong văn bản và 号 thường gặp trong giao tiếp, không phải phân chia tuyệt đối. 岁 nêu tuổi. 点/分 trong mẫu giờ giấc nêu mốc giờ/phút; 年/天 có thể đo khoảng thời gian trong ví dụ, cũng có thể dùng trong biểu thức lịch ở ngữ cảnh khác. Dùng 零 khi nêu phút 05 trong mẫu này.",
-      "pitfall": "Không thêm 个 vào 三年/两天/六岁 trong các mẫu cơ bản. Phân biệt 九点零五分 là mốc 9:05 với lượng thời gian, không coi mọi 分 là phút vì từ có nhiều nghĩa. Không nói 两点 là cách biểu đạt duy nhất trong mọi ngữ cảnh. Pinyin ví dụ giữ dạng mục từ; mốc ngày giờ đều là tình huống giả định, không phải thông báo lịch thật.",
+      "pitfall": "Không thêm 个 vào 三年/两天/六岁 trong các mẫu cơ bản này. 九点零五分 là mốc 9:05 trên đồng hồ, không phải khoảng thời gian dài 9 giờ 5 phút. Không coi mọi 分 là phút vì từ có nhiều nghĩa. Không nói 两点 là cách biểu đạt duy nhất trong mọi ngữ cảnh. Pinyin ví dụ giữ dạng mục từ; mốc ngày giờ là tình huống giả định.",
       "remaining": "Đã minh họa đủ 7 mục; còn rà ngày/giờ và cấu trúc thời lượng ở các mục câu tương ứng PDF387–388; không đưa 一刻/差 vào phần này.",
       "examples": [
         {
@@ -653,14 +653,14 @@
         {
           "id": "hsk1-grammar-partial-07-q-4",
           "exampleId": "hsk1-grammar-partial-07-ex-4",
-          "promptVi": "九点零五分 là mốc thời gian nào?",
+          "promptVi": "Trong 九点零五分, 分 dùng làm đơn vị gì trên đồng hồ?",
           "optionsVi": [
-            "9 giờ 50 phút",
-            "Khoảng 5 giờ",
-            "9 giờ 05 phút"
+            "Giờ",
+            "Ngày",
+            "Phút"
           ],
           "correctIndex": 2,
-          "explanationVi": "九点 là 9 giờ; 零五分 là 05 phút trên đồng hồ."
+          "explanationVi": "点 xác định giờ, 分 xác định phút; toàn cụm là 9 giờ 05 phút."
         },
         {
           "id": "hsk1-grammar-partial-07-q-5",
@@ -702,7 +702,7 @@
       ],
       "goal": "Hiểu tác dụng của bốn phó từ trước vị ngữ trong ngữ cảnh cơ bản.",
       "pattern": "很/非常 + tính từ hoặc một số động từ tâm lý; 真 + tính từ; 太 + tính từ + 了 trong mẫu cảm thán.",
-      "explanation": "很 thường biểu thị mức độ hoặc giúp câu vị ngữ tính từ tự nhiên, không nhất thiết nhấn mạnh rất trong mọi câu. 非常 nhấn mạnh mức độ; 真 trong ví dụ nêu đánh giá cảm thán chân thực; 太...了 có thể thể hiện mức độ quá cao hoặc cảm thán mạnh tùy tình huống. Các phó từ đứng trước thành phần được bổ nghĩa trong mẫu.",
+      "explanation": "很 thường biểu thị mức độ hoặc giúp câu vị ngữ tính từ tự nhiên, không nhất thiết nhấn mạnh rất trong mọi câu. 非常 nhấn mạnh mức độ; 真 trong ví dụ nhấn mạnh đánh giá, thường có sắc thái cảm thán; 太...了 có thể thể hiện mức độ quá cao hoặc cảm thán mạnh tùy tình huống. Các phó từ đứng trước thành phần được bổ nghĩa trong mẫu.",
       "pitfall": "Không lập thang cứng buộc 很/真/太/非常 luôn có cùng thứ tự mức độ. 太 không luôn mang ý chê và không bắt buộc có 了 ở mọi cấu trúc. Không mở rộng 最 ở phần HSK1 này. Có thể biến điệu thanh 3 trong lời nói, không thay đổi Pinyin mục từ hoặc tự chấm âm.",
       "remaining": "Bổ sung bốn phó từ thuộc nhóm; 有（一）点儿 đã có draft riêng, vẫn phải rà kết hợp với vị ngữ, phủ định và ngữ dụng.",
       "examples": [
@@ -735,7 +735,7 @@
           "id": "hsk1-grammar-partial-08-ex-2",
           "hanzi": "这件衣服太贵了！",
           "pinyinStandard": "Zhè jiàn yīfu tài guì le!",
-          "meaningVi": "Món quần áo này đắt quá!",
+          "meaningVi": "Chiếc áo này đắt quá!",
           "analysisVi": "太...了 biểu thị cảm thán về mức giá cao.",
           "tokens": [
             {
@@ -934,7 +934,7 @@
           "hanzi": "姐姐正在做饭。",
           "pinyinStandard": "Jiějie zhèngzài zuò fàn.",
           "meaningVi": "Chị gái đang nấu cơm.",
-          "analysisVi": "正在 bổ nghĩa thời gian cho hoạt động 做饭.",
+          "analysisVi": "正在 đứng trước 做饭 và biểu thị hành động nấu cơm đang diễn ra.",
           "tokens": [
             {
               "hanzi": "姐姐",
@@ -994,15 +994,15 @@
       "goal": "Dùng 再 trước một hành động dự định hoặc được đề nghị thực hiện lại.",
       "pattern": "再 + động từ; mốc thời gian + 再 + động từ.",
       "explanation": "Trong hai tình huống này, 再 biểu thị hành động lặp lại dự kiến hoặc lời đề nghị lặp lại. Khi chưa nghe rõ lời vừa nói, có thể yêu cầu nói lại; khi đã đến một nơi và hẹn quay lại, có thể dùng 再来. Đây là ứng viên cách dạy nghĩa tần suất 再1 theo nhóm đề cương, không thay thế xác minh toàn bộ chỉ số nghĩa.",
-      "pitfall": "Không dạy quy tắc tuyệt đối 再 chỉ dùng cho tương lai hoặc gộp mọi nghĩa nối tiếp/trình tự của 再 vào bài này. Không nhầm 再 (lại) với 在 (đang/trong, ở); hai từ đồng âm zài. 一下 trong mẫu giữ Pinyin mục từ yíxià của nguồn.",
+      "pitfall": "Không dạy quy tắc tuyệt đối 再 chỉ dùng cho tương lai hoặc gộp mọi nghĩa nối tiếp/trình tự của 再 vào bài này. Không nhầm 再 (lại) với 在 (đang/trong, ở); hai từ đồng âm zài. 一下 ở lời yêu cầu có tác dụng làm nhẹ giọng, không nhất thiết nêu thời lượng chính xác. Dạng từ điển CC-CEDICT yīxià; nguồn dự án ghi yíxià theo biến điệu. Giữ cách ghi của nguồn trong mẫu, chưa nghiệm thu âm thanh.",
       "remaining": "Còn rà ranh giới chỉ số 再1 với nghĩa khác trong đề cương và các câu nhiều vế; không đưa 又/常/常常 vào nội dung chấm HSK1 ở lô này.",
       "examples": [
         {
           "id": "hsk1-grammar-partial-10-ex-1",
           "hanzi": "请再说一下。",
           "pinyinStandard": "Qǐng zài shuō yíxià.",
-          "meaningVi": "Xin hãy nói lại một chút.",
-          "analysisVi": "Tình huống vừa nghe chưa rõ; 再 nói đến lần nói lại được yêu cầu.",
+          "meaningVi": "Xin nói lại giúp tôi.",
+          "analysisVi": "Tình huống vừa nghe chưa rõ; 再 biểu thị lặp lại, 一下 làm nhẹ lời yêu cầu.",
           "tokens": [
             {
               "hanzi": "请",
