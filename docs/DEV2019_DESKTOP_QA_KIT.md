@@ -60,3 +60,6 @@ macOS/Linux dùng python3 với đường dẫn thực. Python 3.9+ theo API dù
 - CLI thật chạy hai lần, exit0/stderr trống, cả hai **707912 bytes, SHA-256 `730584d4daa6439486b437c0b7bc5aa04884a9e7ea74b4e25cc0094827d9f694`**, byte-identical. Mỗi lần kiểm cặp thật + blank report và readback. Outer ZIP mới dùng ZIP_STORED nên khác digest/size kit nén cũ; không đổi hai inner ZIP, candidate, fixture.
 - CLI overwrite và sai ZIP exit2; output sai ZIP không được tạo. Exact Git blobs của hai file đã thực chạy: builder `f2adde35cbf77266f3613113eaa426351201b8089e3fccff9ba8a5a3594067cf`, tests `aefd7eee65e2a5cc0974023de3a85cca26d5ee241d77fc833199d6eeaab7e9ce`. Thêm 9 tests vào CI, không tải artifact thật trong CI test mới; CI commit mới chưa xác minh.
 - Không commit ZIP hoặc URL tải tạm. Giữ bản ZIP gốc tại máy owner trước hạn; mọi lần tạo/nghiệm thu phải xác minh lại. Không thay pin để vượt kiểm định. Chưa chạy browser/physical/audio/timing trong lượt này; giữ owner PENDING và HSK1 NOT IMPORTED / NOT APPROVED, migration BLOCKED. Không merge/deploy/import.
+
+## Browser smoke tùy chọn
+[Script opt-in và kết quả thực tế](DEV2019_ARTIFACT_BROWSER.md): exact rebuilt kit được xác minh cặp; Chromium blocked by administrator tại navigation. Không có kết quả UI. Chạy trên máy nghiệm thu được phép; không sửa pin hoặc bypass guard. Physical/audio/timing NOT RUN.

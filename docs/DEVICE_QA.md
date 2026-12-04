@@ -6,6 +6,8 @@
 
 **Tái tạo kit:** [builder offline](DEV2019_DESKTOP_QA_KIT.md#tái-tạo-kit-từ-repository) dùng đúng hai ZIP gốc và 9 source blobs, không cần tệp ChatGPT; 9/9 unit tests và hai lần rebuild thật byte-identical đã PASS. Chỉ tạo output mới ngoài checkout, không tự download, không thay nghiệm thu thiết bị.
 
+**Browser smoke tùy chọn:** [Kiểm thử trên exact rebuilt kit](DEV2019_ARTIFACT_BROWSER.md) có script cho 5 routes/SW scope/6 backup viewer fixtures và outage. Cặp ZIP đã verify, Chromium trong môi trường ChatGPT bị chặn loopback (exit3), UI assertions chưa chạy. Chỉ chạy trên máy được phép, không thay D01–D10 hoặc audio/timing thật.
+
 ## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair PASS (môi trường ChatGPT)
 
 | Thuộc tính | Giá trị |
