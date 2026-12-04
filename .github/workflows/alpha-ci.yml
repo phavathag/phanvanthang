@@ -58,6 +58,7 @@ jobs:
       - run: python3 tests/pwa-release-test.py
       - run: python3 tests/serve-verified-pwa-test.py
       - run: python3 tests/device-qa-report-test.py
+      - run: python3 tests/dev2019-desktop-kit-test.py
       - run: node --test tests/dev2019-source-parity-test.mjs
       - run: python3 tests/pwa-upload-test.py
       - run: python3 tests/ci-upload-test.py

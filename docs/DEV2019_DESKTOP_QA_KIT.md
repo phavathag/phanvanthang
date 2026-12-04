@@ -41,3 +41,22 @@ py -3 scripts/check-device-qa.py --report QA-REPORT-BLANK.json --push dev2019-pu
 Mẫu trống phải exit1, 16 blockers; không coi exit1 là lỗi verifier. Sau test thật thay đường dẫn report; exit0 chỉ records complete, không duyệt release. macOS/Linux dùng python3. Mỗi invocation kiểm pair riêng. Mobile non-localhost/staging vẫn BLOCKED.
 
 Giữ Dev.20.19 candidate, Blueprint, runtime, catalog, schema, learner data, dependency, main/production; 0đ. PR1 native/owner, physical/audio/timing, rights/provenance chưa nghiệm thu. HSK1 chưa có response thực, 32 A/B+10 C fields và 76 supplement records/6 gates pending riêng, 288 audit v1 +14 predicate +30 interrogative +38 pronoun +18 classifier riêng, reverse 30/35/9, 0 định nghĩa chỉ số xác minh, 75 token ID chưa mở rộng. Không đọc lại PDF/từ điển. NOT IMPORTED / NOT APPROVED, migration BLOCKED. Không merge/deploy/import.
+
+## Tái tạo kit từ repository
+2026-12-04 — Baseline `de1aeb90b5a82e8d4d1ae07f7038e3a51b8dbf64f352450f01cb48ccc891f83c`, #270/#271 test jobs PASS, browser đang chạy khi kiểm; #268/#269 test/browser PASS. Bổ sung [builder](../scripts/build-dev2019-desktop-kit.py) và [test suite](../tests/dev2019-desktop-kit-test.py). Không cần tệp ChatGPT; cần hai artifact gốc còn lưu local (mục 1 DEVICE_QA), không tự tải hoặc khôi phục artifact mất/hết hạn.
+
+Từ checkout chứa builder và 9 file exact pin (giữ nguyên bytes/LF, không CRLF conversion), tạo thư mục output **ngoài repo** trước. PowerShell ví dụ:
+
+```powershell
+py -3 scripts/build-dev2019-desktop-kit.py --push C:/PVT-QA/dev2019-push.zip --pr C:/PVT-QA/dev2019-pr.zip --output C:/PVT-QA/desktop-rebuilt.zip
+py -3 tests/dev2019-desktop-kit-test.py
+```
+
+macOS/Linux dùng python3 với đường dẫn thực. Python 3.9+ theo API dùng, đã kiểm trên 3.13.5 Linux kernel; Windows/3.9 chưa chạy. Nếu output có sẵn, chọn tên mới; không ghi đè. Builder đọc bounded input, kiểm 9 Git blob pins và 2 exact ZIP size/digests, chỉ chạy snapshot verifier/checker đã ghim bằng Python -I -B -S trong temp. Tạo blank template và xác minh cặp thật qua checker: exit1 đúng 16 blockers, pair VERIFIED IN THIS INVOCATION, NOT APPROVED. Không tạo report synthetic đầy đủ, không thực hiện physical QA. Kit gồm đúng 15 entries, 14 checksums; fixed ZIP_STORED/time/mode/order, CRC + byte readback trước khi ghi. Exit0 là tạo kit hợp lệ; exit2 fail, không in raw exception hoặc path đối với lỗi xác minh/ghi output. Argument parser có usage chuẩn. Không bảo đảm chống mọi race/I/O dở dang; nếu ghi lỗi, kiểm lại checksum, không dùng tệp dở. Không bảo đảm byte-identical trên mọi OS/Python chưa thử. Không dùng dữ liệu learner, không backend, không dependency mới.
+
+### Kết quả thực chạy
+- Container.exec ClientError, Python kernel 3.13.5 và subprocess -I -B -S hoạt động. Kiểm kit cũ đúng 668063 bytes/digest, dùng 9 file exact pins + hai ZIP gốc từ kit.
+- 9/9 unit tests PASS (source pin, tamper, deterministic ZIP/checksums, inventory, wrong archive, same ZIP, blank boundary, output protection, README).
+- CLI thật chạy hai lần, exit0/stderr trống, cả hai **707912 bytes, SHA-256 `730584d4daa6439486b437c0b7bc5aa04884a9e7ea74b4e25cc0094827d9f694`**, byte-identical. Mỗi lần kiểm cặp thật + blank report và readback. Outer ZIP mới dùng ZIP_STORED nên khác digest/size kit nén cũ; không đổi hai inner ZIP, candidate, fixture.
+- CLI overwrite và sai ZIP exit2; output sai ZIP không được tạo. Exact Git blobs của hai file đã thực chạy: builder `f2adde35cbf77266f3613113eaa426351201b8089e3fccff9ba8a5a3594067cf`, tests `aefd7eee65e2a5cc0974023de3a85cca26d5ee241d77fc833199d6eeaab7e9ce`. Thêm 9 tests vào CI, không tải artifact thật trong CI test mới; CI commit mới chưa xác minh.
+- Không commit ZIP hoặc URL tải tạm. Giữ bản ZIP gốc tại máy owner trước hạn; mọi lần tạo/nghiệm thu phải xác minh lại. Không thay pin để vượt kiểm định. Chưa chạy browser/physical/audio/timing trong lượt này; giữ owner PENDING và HSK1 NOT IMPORTED / NOT APPROVED, migration BLOCKED. Không merge/deploy/import.
