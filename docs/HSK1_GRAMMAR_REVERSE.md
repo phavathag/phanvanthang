@@ -150,3 +150,6 @@ Exact source 7a410f96925867522334a108574594eba83455a80a5c787df5594487b1b2f632, #
 
 ### Rà soát partial02 (2026-12-04)
 [HSK1_GRAMMAR_PARTIAL_BATCH_02_REVIEW](HSK1_GRAMMAR_PARTIAL_BATCH_02_REVIEW.md): rà 5 unit/20 example/20 MCQ, sửa 4 câu hỏi/2 bản dịch, ledger 50 pending, kiểm mirror Markdown/JSON; giữ 10/35 partial có draft, 25 chưa có, reverse 30/35/9 không đổi. Exact JS 29+29 assertions PASS; CI mới chưa xác minh tại thời điểm commit. NOT IMPORTED / NOT APPROVED.
+
+### Bổ sung partial03 (2026-12-04)
+[HSK1_GRAMMAR_PARTIAL_BATCH_03](HSK1_GRAMMAR_PARTIAL_BATCH_03.md): thêm 5 nhóm R1-386-19/22/26/28/31, 12 ví dụ/12 MCQ, token reference-ID-only; quan sát ảnh private PDF386, chưa gán chỉ số nghĩa. Tổng 15/35 partial có draft, 20 chưa có; reverse JSON/trạng thái 30/35/9 không đổi. 25 JS assertions PASS, mirror/Pinyin 12/12, CI mới chờ. NOT IMPORTED / NOT APPROVED.

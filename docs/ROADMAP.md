@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: partial03 5 nhóm/12 ví dụ/12 MCQ, 64 token/42 IDs, source private PDF386 đã đọc ảnh; 25 JS assertions PASS, mirror/Pinyin 12/12. 15/35 partial có draft, 20 chưa có. CI mới chờ; phản biện/ledger và provenance/rights/audio/device/owner pending, không nhập/repin runtime.
+
 Checkpoint 2026-12-04: partial02 review 5 unit/20 example/20 MCQ, sửa 4 câu hỏi/2 bản dịch, 50 record/gate pending, 9 pins. 29+29 exact JS assertions PASS, 20/20 Markdown mirror/Pinyin, private source digest khớp; CI baseline #206/#207 success, CI review mới chờ. Tiếp theo partial03, 25/35 chưa có draft; independent/provenance/rights/audio/device/owner pending, không nhập/repin runtime.
 
 Checkpoint 2026-12-04: partial02 5 nhóm/22 target/20 ví dụ/20 MCQ, 104 token khớp private source, 29 JS assertions PASS; 10/35 partial có lô bổ sung, 25 chưa có. CI chờ; phản biện/ledger, provenance/rights/audio/device/owner pending, không nhập/repin runtime.
