@@ -14,7 +14,8 @@ MAX_ROWS = 20000
 LEVELS = {'1', '2', '3', '4', '5', '6', '7-9'}
 EXERCISE_SKILLS = ('listening', 'reading', 'writing', 'speaking')
 OPTION_LABELS = set('ABCDEF')
-PINYIN_FIELDS = ('title', 'example', 'dialogue', 'grammar_example', 'audio_script')
+PINYIN_FIELDS = ('title', 'example', 'dialogue', 'grammar_example', 'audio_script',
+                 'roleplay_sample')
 PINYIN_OUTCOMES = ('checked_no_shortfall', 'checked_shortfall', 'skipped_hanzi',
                    'skipped_pinyin', 'invalid_pair')
 
@@ -265,7 +266,7 @@ def module_partition(meta, expected_lessons):
     return assignment, expected
 
 
-def check_beginner_exercise(item, skill, kind, loc, flag, offered, used, level):
+def check_beginner_exercise(item, skill, kind, loc, flag, offered, used, level, coverage):
     """Check observed HSK1/2/3 exercise shapes, not linguistic validity or grading."""
     if skill not in EXERCISE_SKILLS:
         flag('unsupported-exercise-skill', **loc)
@@ -333,11 +334,14 @@ def check_beginner_exercise(item, skill, kind, loc, flag, offered, used, level):
             flag('open-exercise-skill-mismatch', **loc)
         if 'answer' in item:
             flag('open-exercise-has-fixed-key', **loc)
-        for field in ('sample_answer_zh', 'sample_answer_pinyin'):
-            value = item.get(field)
-            if not isinstance(value, str) or not value.strip():
-                flag('missing-open-exercise-sample', **loc)
-                break
+        zh, pinyin = item.get('sample_answer_zh'), item.get('sample_answer_pinyin')
+        if any(not isinstance(v, str) or not v.strip() or len(v) > 10000
+               for v in (zh, pinyin)):
+            coverage['roleplay_sample']['invalid_pair'] += 1
+            flag('missing-open-exercise-sample', **loc)
+        else:
+            check_reading_coverage(zh, pinyin, {**loc, 'field': 'roleplay_sample'},
+                                   flag, coverage)
     else:
         flag('exercise-type-unchecked', 'review', **loc)
 
@@ -515,7 +519,7 @@ def audit(lesson_bytes, reference_bytes):
                     exercise_type = word(item.get('type'))
                     if level in ('1', '2', '3'):
                         check_beginner_exercise(item, skill, exercise_type, iloc, flag,
-                                                offered_options, used_options, level)
+                                                offered_options, used_options, level, pinyin_coverage)
                     if ((level == '6' and exercise_type == 'summary_or_essay')
                             or (level == '7-9' and exercise_type == 'academic_commentary')):
                         if skill != 'writing':

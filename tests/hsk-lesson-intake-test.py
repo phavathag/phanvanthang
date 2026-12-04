@@ -259,7 +259,7 @@ class TestLessonIntake(unittest.TestCase):
                          'pair-outcomes-only-not-pronunciation-validation')
         counts = result['pinyin_coverage']
         self.assertEqual(set(counts), {'title', 'example', 'dialogue',
-                                      'grammar_example', 'audio_script'})
+                                      'grammar_example', 'audio_script', 'roleplay_sample'})
         self.assertEqual(counts['dialogue'], {
             'checked_no_shortfall': 1, 'checked_shortfall': 0,
             'skipped_hanzi': 1, 'skipped_pinyin': 1, 'invalid_pair': 1})
@@ -269,6 +269,31 @@ class TestLessonIntake(unittest.TestCase):
         self.assertEqual(counts['grammar_example']['checked_no_shortfall'], 1)
         self.assertEqual(sum(sum(row.values()) for row in counts.values()), 12)
         self.assertEqual(result['summary'], {'review': 2, 'blocking': 2})
+        self.assertNotIn('private-', json.dumps(result))
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+
+    def test_roleplay_sample_pinyin_coverage_and_privacy(self):
+        lessons, ref = fixture()
+        item = lessons['lessons'][0]['exercises'][0]
+        item.pop('answer')
+        item.update(skill='speaking', type='roleplay', prompt='private-prompt',
+                    sample_answer_zh='甲乙丙丁', sample_answer_pinyin='jiǎ yǐ')
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'review': 2})
+        self.assertIn({'code': 'pinyin-coverage-shortfall', 'severity': 'review',
+                       'lesson': 1, 'group': 'exercises', 'item': 1,
+                       'field': 'roleplay_sample', 'minimum_syllables': 4,
+                       'vowel_upper_bound': 3}, result['findings'])
+        self.assertEqual(result['pinyin_coverage']['roleplay_sample']['checked_shortfall'], 1)
+        item['sample_answer_pinyin'] = 'jiǎ yǐ bǐng dīng'
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'review': 1})
+        self.assertEqual(result['pinyin_coverage']['roleplay_sample']['checked_no_shortfall'], 1)
+        item['sample_answer_pinyin'] = ''
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'review': 1, 'blocking': 1})
+        self.assertEqual(result['pinyin_coverage']['roleplay_sample']['invalid_pair'], 1)
+        self.assertIn('missing-open-exercise-sample', {f['code'] for f in result['findings']})
         self.assertNotIn('private-', json.dumps(result))
         self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
 
