@@ -14,6 +14,9 @@ MAX_ROWS = 20000
 LEVELS = {'1', '2', '3', '4', '5', '6', '7-9'}
 EXERCISE_SKILLS = ('listening', 'reading', 'writing', 'speaking')
 OPTION_LABELS = set('ABCDEF')
+PINYIN_FIELDS = ('title', 'example', 'dialogue', 'grammar_example', 'audio_script')
+PINYIN_OUTCOMES = ('checked_no_shortfall', 'checked_shortfall', 'skipped_hanzi',
+                   'skipped_pinyin', 'invalid_pair')
 
 
 def require(ok):
@@ -65,7 +68,7 @@ def reading(value):
     return ''.join(nfc(value).replace('\u2019', "'").replace('\u2018', "'").split())
 
 
-def check_reading_coverage(hanzi, pinyin, loc, flag):
+def check_reading_coverage(hanzi, pinyin, loc, flag, coverage):
     """Conservative lower-bound check for plain Hanzi and alphabetic Pinyin."""
     # Count written Han characters, ignoring punctuation and spaces only.
     # Mixed scripts, digits, symbols and nonstandard transcriptions are skipped.
@@ -73,6 +76,7 @@ def check_reading_coverage(hanzi, pinyin, loc, flag):
              and not unicodedata.category(c).startswith('P')]
     if not chars or any(not ('\u3400' <= c <= '\u4dbf' or '\u4e00' <= c <= '\u9fff')
                         for c in chars):
+        coverage[loc['field']]['skipped_hanzi'] += 1
         return
     # Every written vowel nucleus contributes at most its number of vowel
     # letters to the upper bound on ordinary Pinyin syllables. Syllabic m/n/ng
@@ -80,30 +84,36 @@ def check_reading_coverage(hanzi, pinyin, loc, flag):
     plain = ''.join(c for c in unicodedata.normalize('NFD', pinyin.lower())
                     if unicodedata.category(c) != 'Mn')
     if not re.fullmatch(r"[a-z\s'’‘\-，。！？、,.!?;；:：]+", plain):
+        coverage[loc['field']]['skipped_pinyin'] += 1
         return
     tokens = re.findall(r'[a-z]+', plain)
     if not tokens or any(not re.search(r'[aeiou]', t) for t in tokens):
+        coverage[loc['field']]['skipped_pinyin'] += 1
         return
     # Standalone 儿 may be represented as a suffix r without an extra vowel.
     # Exclude 儿 from this lower-bound heuristic, not from actual Hanzi counts.
     minimum = sum(c != '儿' for c in chars)
     upper = sum(c in 'aeiou' for c in plain)
     if upper < minimum:
+        coverage[loc['field']]['checked_shortfall'] += 1
         flag('pinyin-coverage-shortfall', 'review', **loc,
              minimum_syllables=minimum, vowel_upper_bound=upper)
+    else:
+        coverage[loc['field']]['checked_no_shortfall'] += 1
 
 
-def check_reading_pair(item, zh_key, pinyin_key, loc, flag):
+def check_reading_pair(item, zh_key, pinyin_key, loc, flag, coverage):
     """Validate an observed text/reading pair without exposing source text."""
     zh, pinyin = item.get(zh_key), item.get(pinyin_key)
     if any(not isinstance(v, str) or not v.strip() or len(v) > 10000
            for v in (zh, pinyin)):
+        coverage[loc['field']]['invalid_pair'] += 1
         flag('invalid-pinyin-pair-shape', **loc)
         return
-    check_reading_coverage(zh, pinyin, loc, flag)
+    check_reading_coverage(zh, pinyin, loc, flag, coverage)
 
 
-def check_dialogue_readings(item, loc, flag):
+def check_dialogue_readings(item, loc, flag, coverage):
     # Other dialogue formats remain outside this check.
     if 'lines' not in item:
         return
@@ -116,10 +126,10 @@ def check_dialogue_readings(item, loc, flag):
         if not isinstance(line, dict):
             flag('invalid-dialogue-line-shape', **line_loc)
             continue
-        check_reading_pair(line, 'hanzi', 'pinyin', line_loc, flag)
+        check_reading_pair(line, 'hanzi', 'pinyin', line_loc, flag, coverage)
 
 
-def check_grammar_examples(item, loc, flag):
+def check_grammar_examples(item, loc, flag, coverage):
     """Inspect examples in the observed grammar format, not grammar correctness."""
     if 'examples' not in item:
         return
@@ -133,7 +143,7 @@ def check_grammar_examples(item, loc, flag):
         if not isinstance(example, dict):
             flag('invalid-grammar-example-shape', **eloc)
             continue
-        check_reading_pair(example, 'hanzi', 'pinyin', eloc, flag)
+        check_reading_pair(example, 'hanzi', 'pinyin', eloc, flag, coverage)
         meaning = example.get('meaning_vi')
         if not isinstance(meaning, str) or not meaning.strip() or len(meaning) > 10000:
             flag('invalid-grammar-example-meaning', **eloc)
@@ -358,6 +368,8 @@ def audit(lesson_bytes, reference_bytes):
     expected = {k: number(meta.get('total_' + k), 0)
                 for k in ('dialogues', 'grammar_points', 'exercises')}
     findings, summaries = [], []
+    pinyin_coverage = {field: {outcome: 0 for outcome in PINYIN_OUTCOMES}
+                       for field in PINYIN_FIELDS}
     seen, slugs = set(), set()
     item_ids = set()
     totals = Counter()
@@ -392,7 +404,7 @@ def audit(lesson_bytes, reference_bytes):
         for name in ('title_zh', 'title_pinyin', 'title_vi'):
             word(lesson.get(name))
         check_reading_coverage(lesson['title_zh'], lesson['title_pinyin'],
-                               {**loc, 'field': 'title'}, flag)
+                               {**loc, 'field': 'title'}, flag, pinyin_coverage)
         words = rows(lesson.get('vocabulary'), 500)
         totals['vocabulary_rows'] += len(words)
         if grouped and len(words) != per_lesson:
@@ -434,7 +446,7 @@ def audit(lesson_bytes, reference_bytes):
             word(example.get('pinyin'))
             word(example.get('meaning_vi'))
             check_reading_coverage(sentence, example['pinyin'],
-                                   {**wloc, 'field': 'example'}, flag)
+                                   {**wloc, 'field': 'example'}, flag, pinyin_coverage)
             target = nfc(hanzi)
             if target in sentence:
                 templates[sentence.replace(target, '\0')].append(wi)
@@ -462,15 +474,15 @@ def audit(lesson_bytes, reference_bytes):
                     flag('duplicate-content-id', **iloc)
                 item_ids.add(ident)
                 if kind == 'dialogues':
-                    check_dialogue_readings(item, iloc, flag)
+                    check_dialogue_readings(item, iloc, flag, pinyin_coverage)
                 if kind == 'grammar_points':
-                    check_grammar_examples(item, iloc, flag)
+                    check_grammar_examples(item, iloc, flag, pinyin_coverage)
                 if kind == 'exercises':
                     skill = word(item.get('skill'))
                     if skill == 'listening' and ('audio_script_zh' in item
                                                  or 'audio_script_pinyin' in item):
                         check_reading_pair(item, 'audio_script_zh', 'audio_script_pinyin',
-                                           {**iloc, 'field': 'audio_script'}, flag)
+                                           {**iloc, 'field': 'audio_script'}, flag, pinyin_coverage)
                     exercise_type = word(item.get('type'))
                     if level == '1':
                         check_beginner_exercise(item, skill, exercise_type, iloc, flag,
@@ -530,6 +542,8 @@ def audit(lesson_bytes, reference_bytes):
                          'present_reference_ids': len(seen & reference_ids),
                          'unique_ids': len(seen), 'missing_ids': len(missing),
                          'unexpected_ids': len(unexpected), 'repeated_rows': duplicate_words},
+            'pinyin_coverage_scope': 'pair-outcomes-only-not-pronunciation-validation',
+            'pinyin_coverage': pinyin_coverage,
             'findings': findings,
             'summary': dict(sorted(Counter(f['severity'] for f in findings).items()))}
     if level == '1':

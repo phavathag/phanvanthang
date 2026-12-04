@@ -240,6 +240,38 @@ class TestLessonIntake(unittest.TestCase):
         del lesson['real_world_reading']
         self.assertEqual(report(lessons, ref)['summary'], {})
 
+    def test_pinyin_coverage_reports_checked_skipped_and_invalid_pairs(self):
+        lessons, ref = fixture()
+        lesson = lessons['lessons'][0]
+        lesson.update(title_zh='甲乙丙丁', title_pinyin='jiǎ yǐ')
+        lesson['dialogues'][0]['lines'] = [
+            {'hanzi': '甲乙', 'pinyin': 'jiǎ yǐ'},
+            {'hanzi': '甲乙A', 'pinyin': 'jiǎ yǐ'},
+            {'hanzi': '甲乙', 'pinyin': 'jiǎ2 yǐ'},
+            {'hanzi': '甲', 'pinyin': ' '},
+            None]
+        lesson['grammar_points'][0]['examples'] = [
+            {'hanzi': '花儿', 'pinyin': 'huār', 'meaning_vi': 'private-translation'}]
+        lesson['exercises'][0].update(audio_script_zh='甲乙丙丁',
+                                      audio_script_pinyin='jiǎ yǐ')
+        result = report(lessons, ref)
+        self.assertEqual(result['pinyin_coverage_scope'],
+                         'pair-outcomes-only-not-pronunciation-validation')
+        counts = result['pinyin_coverage']
+        self.assertEqual(set(counts), {'title', 'example', 'dialogue',
+                                      'grammar_example', 'audio_script'})
+        self.assertEqual(counts['dialogue'], {
+            'checked_no_shortfall': 1, 'checked_shortfall': 0,
+            'skipped_hanzi': 1, 'skipped_pinyin': 1, 'invalid_pair': 1})
+        self.assertEqual(counts['example']['skipped_hanzi'], 5)
+        self.assertEqual(counts['title']['checked_shortfall'], 1)
+        self.assertEqual(counts['audio_script']['checked_shortfall'], 1)
+        self.assertEqual(counts['grammar_example']['checked_no_shortfall'], 1)
+        self.assertEqual(sum(sum(row.values()) for row in counts.values()), 12)
+        self.assertEqual(result['summary'], {'review': 2, 'blocking': 2})
+        self.assertNotIn('private-', json.dumps(result))
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+
     def test_valid_coverage_and_report_privacy(self):
         lessons, ref = fixture()
         result = report(lessons, ref)
