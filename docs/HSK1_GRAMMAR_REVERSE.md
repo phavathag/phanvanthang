@@ -180,3 +180,6 @@ Exact source 7a410f96925867522334a108574594eba83455a80a5c787df5594487b1b2f632, #
 
 ### Rà soát partial07 (2026-12-04)
 [HSK1_GRAMMAR_PARTIAL_BATCH_07_REVIEW](HSK1_GRAMMAR_PARTIAL_BATCH_07_REVIEW.md): rà 5 unit/18 example/18 MCQ, sửa 6 prompt/nhiễu và giải thích giá, 2 bản dịch; explicit contextPeriod, 17 regression mới, ledger 46 pending, 14 pins; 63 core + 41 isolated review JS assertions PASS. Giữ 35/35 partial có draft, reverse 30/35/9 không đổi; audit từng tiểu dạng còn mở. NOT IMPORTED / NOT APPROVED.
+
+### Audit tổng hợp partial01–07 (2026-12-04)
+[HSK1_GRAMMAR_PARTIAL_AUDIT](HSK1_GRAMMAR_PARTIAL_AUDIT.md): exact 35 reverse IDs, 109 ví dụ/109 MCQ/554 token, 5 focus-gap/5 sense-index/25 sample-only, 288 pending; 29 core JS assertions PASS, 15 pins, source projection match. Focus-gap chỉ trong unit, chưa kết luận thiếu toàn giáo trình; reverse JSON 30/35/9 không đổi. NOT IMPORTED / NOT APPROVED.

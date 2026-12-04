@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: audit 35 partial, 5 focus-gap/5 sense-index/25 sample-only, 109 ví dụ+109 MCQ, 554 token/161 ID khớp nguồn, 288 pending. 29 core JS assertions PASS, 15 pins, 35 table rows; baseline #228/#229 success, CI mới chờ. Tiếp theo 4 tiểu dạng vị ngữ unit22, rồi rà bốn nhóm từ và chỉ số nghĩa; independent/provenance/rights/audio/device/owner pending, không nhập/repin runtime.
+
 Checkpoint 2026-12-04: partial07 review 5 unit/18 example/18 MCQ, chỉnh prompt/nhiễu 6 câu và giải thích giá, 2 bản dịch; explicit contextPeriod và kiểm canonical numeric options; 63 core + 41 isolated review JS assertions PASS, 14 pin, 46 pending, tổng 288 pending, 35/35 partial có draft. Baseline #226/#227 completed/success, CI mới chờ. Tiếp theo audit tổng hợp từng tiểu dạng; independent/provenance/rights/audio/device/owner pending; không nhập/repin runtime.
 
 Checkpoint 2026-12-04: partial07 5 nhóm còn thiếu, 18 ví dụ/18 MCQ, 14 span, 8 numeric, 88 token/61 ID; ảnh PDF387–388, projection 300 mục khớp. 46 core JS assertions PASS cô lập. 35/35 partial có draft, 0 thiếu draft, không đồng nghĩa nghiệm thu hoặc đủ tiểu dạng; baseline #224/#225 cả hai Node test job success; browser/run tổng hợp chưa xác nhận PASS, CI mới chờ. Tiếp theo review/ledger partial07 rồi audit tổng hợp tiểu dạng; independent/provenance/rights/audio/device/owner pending; không nhập/repin runtime.
