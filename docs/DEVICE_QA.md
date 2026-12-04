@@ -1,8 +1,8 @@
 # Kiểm thử thiết bị thật — bộ PWA QA cục bộ
 
-**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.19 #118/#119 completed/success. Ghim candidate chính đúng source, revision và digest ở mục 1; Dev.20.18 trở về trước là baseline. Verify-pair ngoài runner trước nghiệm thu; actual audio NOT RUN.
+**Chỉ dùng dữ liệu tổng hợp; chưa phải release, migration hoặc phê duyệt.** Dev.20.19 #118/#119 completed/success. Ghim candidate chính đúng source, revision và digest ở mục 1; Dev.20.18 trở về trước là baseline. External verify-pair PASS trong Python kernel ngày 2026-12-04; phải xác minh lại trên máy nghiệm thu. Physical/audio/timing NOT RUN.
 
-## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair pending
+## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair PASS (môi trường ChatGPT)
 
 | Thuộc tính | Giá trị |
 |---|---|
@@ -17,7 +17,7 @@
 | PR ZIP SHA-256 | `90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127` |
 | Inventory | 71 files, 1010528 bytes (69 web files + 2 lockfiles; manifest riêng) |
 
-Hai ZIP 332857 byte mỗi file theo API, expiry 2026-12-17 12:59:52/13:00:26 UTC. CI 4/4 jobs, 8/8 readbacks, cùng manifest revision/inventory; +473 byte so Dev.20.18. API/CI evidence chưa phải external verify-pair. Tải đúng hai artifact; GitHub có thể yêu cầu đăng nhập để tải, không phải tài khoản học. Đặt tên `dev2019-push.zip` và `dev2019-pr.zip`; giữ nguyên ZIP. Tải [source ZIP](https://github.com/phavathag/phanvanthang/archive/bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f.zip), giải nén **source** vào thư mục mới chứa scripts và synthetic fixtures. Đặt hai ZIP artifact tại thư mục gốc source; không giải nén artifact, không npm install.
+Hai ZIP 332857 byte mỗi file theo API, expiry 2026-12-17 12:59:52/13:00:26 UTC. CI 4/4 jobs, 8/8 readbacks, cùng manifest revision/inventory; +473 byte so Dev.20.18. API/CI evidence không thay external verify-pair. **Cập nhật 2026-12-04:** [external verify-pair và HTTP smoke thực](DEV2019_EXTERNAL_VERIFY_PAIR.md) PASS trên hai ZIP thật ngoài runner, exact verifier, 71 files/1010528 bytes, 69 web GET + HEAD/query/8 rejection. Mỗi máy nghiệm thu vẫn phải chạy lại lệnh bên dưới; không đánh dấu physical/audio PASS. Tải đúng hai artifact; GitHub có thể yêu cầu đăng nhập để tải, không phải tài khoản học. Đặt tên `dev2019-push.zip` và `dev2019-pr.zip`; giữ nguyên ZIP. Tải [source ZIP](https://github.com/phavathag/phanvanthang/archive/bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f.zip), giải nén **source** vào thư mục mới chứa scripts và synthetic fixtures. Đặt hai ZIP artifact tại thư mục gốc source; không giải nén artifact, không npm install.
 
 PowerShell tại thư mục gốc:
 
@@ -244,7 +244,7 @@ Launcher chỉ bind IPv4 127.0.0.1 trên port OS chọn. Mở đúng URL /dist-p
 
 ## 2a. Phương án một lệnh — launcher pair mode CI PASS
 
-Launcher source `3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f` đã qua [push #122](https://github.com/phavathag/phanvanthang/actions/runs/47112939209) và [PR #123](https://github.com/phavathag/phanvanthang/actions/runs/47112951117), 4/4 jobs; launcher 10/10 tests trong mỗi test job. Tải [exact tooling source ZIP](https://github.com/phavathag/phanvanthang/archive/3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f.zip), giải nén source riêng, lấy scripts/serve-verified-pwa.py và scripts/pwa-release.py từ **cùng exact tooling checkout đã PASS**, đặt tại thư mục scripts riêng cùng hai ZIP candidate Dev.20.19 nguyên vẹn. Không lấy tùy chọn mới từ source runtime cũ. Phương án hai bước mục 1–2 vẫn dùng được. External verify-pair/physical NOT RUN.
+Launcher source `3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f` đã qua [push #122](https://github.com/phavathag/phanvanthang/actions/runs/47112939209) và [PR #123](https://github.com/phavathag/phanvanthang/actions/runs/47112951117), 4/4 jobs; launcher 10/10 tests trong mỗi test job. Tải [exact tooling source ZIP](https://github.com/phavathag/phanvanthang/archive/3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f.zip), giải nén source riêng, lấy scripts/serve-verified-pwa.py và scripts/pwa-release.py từ **cùng exact tooling checkout đã PASS**, đặt tại thư mục scripts riêng cùng hai ZIP candidate Dev.20.19 nguyên vẹn. Không lấy tùy chọn mới từ source runtime cũ. Phương án hai bước mục 1–2 vẫn dùng được. Cập nhật 2026-12-04: pair launcher chạy HTTP smoke PASS với hai ZIP thật trong Python kernel; physical NOT RUN. Xem [evidence](DEV2019_EXTERNAL_VERIFY_PAIR.md).
 
 ```powershell
 py -3 scripts/serve-verified-pwa.py dev2019-push.zip --compare dev2019-pr.zip --commit bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f --revision 5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841 --archive-sha256 0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c --compare-sha256 90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127
