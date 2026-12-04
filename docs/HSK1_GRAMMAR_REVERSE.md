@@ -141,3 +141,6 @@ Exact source 7a410f96925867522334a108574594eba83455a80a5c787df5594487b1b2f632, #
 
 ### Biên soạn lô gap02 (2026-12-04)
 [HSK1_GRAMMAR_GAP_BATCH_02](HSK1_GRAMMAR_GAP_BATCH_02.md) soạn 4 gap cấu trúc còn lại (PDF387–388), bổ sung phân tích span và ngữ cảnh; tổng hai lô 9/9 có nháp, 18 ví dụ/18 MCQ. Không thay trạng thái reverse reference 30/35/9, không coi đã duyệt. Kiểm phản biện độc lập từng ID và bài sản sinh/rubric trước nhập.
+
+### Bổ sung partial01 (2026-12-04)
+[HSK1_GRAMMAR_PARTIAL_BATCH_01](HSK1_GRAMMAR_PARTIAL_BATCH_01.md) bổ sung 5/35 đơn vị partial PDF386, 14 ví dụ/14 MCQ, token reference ID only (không officialNumber trong khi migration BLOCKED). Không đổi reverse JSON/trạng thái 30/35/9, 30 partial chưa có lô bổ sung; 5 mục đã soạn vẫn cần rà phạm vi còn thiếu, độc lập/ledger/rights/audio/device/owner. NOT IMPORTED / NOT APPROVED.
