@@ -119,6 +119,34 @@ def check_dialogue_readings(item, loc, flag):
         check_reading_pair(line, 'hanzi', 'pinyin', line_loc, flag)
 
 
+def check_grammar_examples(item, loc, flag):
+    """Inspect examples in the observed grammar format, not grammar correctness."""
+    if 'examples' not in item:
+        return
+    examples = item['examples']
+    if not isinstance(examples, list) or not 1 <= len(examples) <= 500:
+        flag('invalid-grammar-examples-shape', **loc)
+        return
+    seen = set()
+    for ordinal, example in enumerate(examples, 1):
+        eloc = {**loc, 'example': ordinal, 'field': 'grammar_example'}
+        if not isinstance(example, dict):
+            flag('invalid-grammar-example-shape', **eloc)
+            continue
+        check_reading_pair(example, 'hanzi', 'pinyin', eloc, flag)
+        meaning = example.get('meaning_vi')
+        if not isinstance(meaning, str) or not meaning.strip() or len(meaning) > 10000:
+            flag('invalid-grammar-example-meaning', **eloc)
+        hanzi = example.get('hanzi')
+        if isinstance(hanzi, str) and hanzi.strip() and len(hanzi) <= 10000:
+            # Exact duplicate after NFC and outer whitespace normalization.
+            # Repetition across different grammar points may be intentional.
+            key = nfc(hanzi).strip()
+            if key in seen:
+                flag('repeated-grammar-example', 'review', **eloc)
+            seen.add(key)
+
+
 def fields(row):
     require(isinstance(row.get('pos'), list) and len(row['pos']) <= 32)
     pos = tuple(word(p) for p in row['pos'])
@@ -392,6 +420,8 @@ def audit(lesson_bytes, reference_bytes):
                 item_ids.add(ident)
                 if kind == 'dialogues':
                     check_dialogue_readings(item, iloc, flag)
+                if kind == 'grammar_points':
+                    check_grammar_examples(item, iloc, flag)
                 if kind == 'exercises':
                     skill = word(item.get('skill'))
                     if skill == 'listening' and ('audio_script_zh' in item

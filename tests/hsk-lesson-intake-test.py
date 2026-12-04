@@ -147,6 +147,51 @@ class TestLessonIntake(unittest.TestCase):
         del item['audio_script_pinyin']
         self.assertEqual(report(lessons, ref)['summary'], {})
 
+    def test_grammar_examples_coverage_and_duplicates_are_review_only(self):
+        lessons, ref = fixture()
+        point = lessons['lessons'][0]['grammar_points'][0]
+        point['examples'] = [
+            {'hanzi': '甲乙丙丁', 'pinyin': 'jiǎ yǐ', 'meaning_vi': 'private-translation'},
+            {'hanzi': ' 甲乙丙丁 ', 'pinyin': 'jiǎ yǐ bǐng dīng', 'meaning_vi': 'private-translation'},
+            {'hanzi': '花儿', 'pinyin': 'huār', 'meaning_vi': 'private-translation'}]
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'review': 2})
+        self.assertEqual(result['findings'], [
+            {'code': 'pinyin-coverage-shortfall', 'severity': 'review', 'lesson': 1,
+             'group': 'grammar_points', 'item': 1, 'example': 1, 'field': 'grammar_example',
+             'minimum_syllables': 4, 'vowel_upper_bound': 3},
+            {'code': 'repeated-grammar-example', 'severity': 'review', 'lesson': 1,
+             'group': 'grammar_points', 'item': 1, 'example': 2, 'field': 'grammar_example'}])
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+        self.assertNotIn('private-', json.dumps(result))
+        point['examples'][0]['pinyin'] = 'jiǎ yǐ bǐng dīng'
+        point['examples'].pop(1)
+        second = copy.deepcopy(point)
+        second['id'] = 'private-other-grammar'
+        lessons['lessons'][0]['grammar_points'].append(second)
+        lessons['metadata']['total_grammar_points'] = 2
+        self.assertEqual(report(lessons, ref)['summary'], {})
+
+    def test_grammar_examples_invalid_shapes_and_optional_formats(self):
+        lessons, ref = fixture()
+        point = lessons['lessons'][0]['grammar_points'][0]
+        for value in (None, [], {}, [None] * 501):
+            with self.subTest(value_type=type(value).__name__):
+                point['examples'] = value
+                result = report(lessons, ref)
+                self.assertEqual(result['summary'], {'blocking': 1})
+                self.assertEqual(result['findings'][0]['code'], 'invalid-grammar-examples-shape')
+        point['examples'] = [None, {'hanzi': '甲', 'meaning_vi': ' '},
+                             {'hanzi': '乙', 'pinyin': 'yǐ', 'meaning_vi': 1}]
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'blocking': 4})
+        self.assertEqual({f['code'] for f in result['findings']},
+                         {'invalid-grammar-example-shape', 'invalid-pinyin-pair-shape',
+                          'invalid-grammar-example-meaning'})
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+        del point['examples']
+        self.assertEqual(report(lessons, ref)['summary'], {})
+
     def test_valid_coverage_and_report_privacy(self):
         lessons, ref = fixture()
         result = report(lessons, ref)
