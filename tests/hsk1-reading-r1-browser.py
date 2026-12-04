@@ -5,6 +5,7 @@ import hashlib
 import html
 import json
 from pathlib import Path
+from xml.etree import ElementTree
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,11 @@ def load():
         assert option["path"] == path
         data = (ROOT / path).read_bytes()
         assert len(data) == option["bytes"] and git_blob(data) == pin == option["gitBlob"]
+        # Source dimensions are authoritative for these exact pinned vectors.
+        svg = ElementTree.fromstring(data)
+        assert svg.tag == "{http://www.w3.org/2000/svg}svg"
+        assert (svg.get("width"), svg.get("height"), svg.get("viewBox")) == ("240", "200", "0 0 240 200")
+        assert (option["width"], option["height"]) == (240, 200)
         sources.append("data:image/svg+xml;base64," + base64.b64encode(data).decode("ascii"))
     return part, sources
 
@@ -74,6 +80,45 @@ label img {{ display: block; width: 120px; max-width: 100%; height: auto; backgr
 </main></body></html>"""
 
 
+def check_image(img, context):
+    # SVG naturalWidth/Height can differ across engines. Require a successful
+    # decode, positive reported dimensions and correct rendered geometry.
+    # Exact intrinsic dimensions are checked against pinned SVG XML in load().
+    info = img.evaluate("""async (i) => {
+        let timer;
+        let decoded = false;
+        try {
+            await Promise.race([
+                i.decode(),
+                new Promise((_, reject) => {
+                    timer = setTimeout(() => reject(new Error('decode timeout')), 5000);
+                })
+            ]);
+            decoded = true;
+        } catch (_) {
+            decoded = false;
+        } finally {
+            clearTimeout(timer);
+        }
+        const r = i.getBoundingClientRect();
+        return {decoded, complete: i.complete, nw: i.naturalWidth,
+                nh: i.naturalHeight, width: r.width, height: r.height};
+    }""")
+    assert info["decoded"] and info["complete"] and info["nw"] > 0 and info["nh"] > 0, f"{context}: decode failed: {info}"
+    assert info["width"] >= 100 and info["height"] > 0, f"{context}: image too small: {info}"
+    assert abs(info["height"] - info["width"] * 200 / 240) <= 1, f"{context}: incorrect rendered aspect ratio: {info}"
+    return info["nw"], info["nh"]
+
+
+def expect_bad_image(img, context, reason):
+    try:
+        check_image(img, context)
+    except AssertionError as error:
+        assert reason in str(error), f"{context}: wrong failure: {error}"
+    else:
+        raise AssertionError(f"{context}: invalid image unexpectedly passed")
+
+
 def run(browser, engine, part, sources):
     context = browser.new_context(viewport={"width": 320, "height": 800}, service_workers="block")
     attempted = []
@@ -84,6 +129,7 @@ def run(browser, engine, part, sources):
     context.route("https://**/*", block_network)
     page = context.new_page()
     errors = []
+    dimensions = set()
     page.on("pageerror", lambda error: errors.append(str(error)))
     try:
         for width in (320, 768):
@@ -100,8 +146,7 @@ def run(browser, engine, part, sources):
                     expect(label).to_be_visible()
                     img = page.locator(f'label:has(input[value="{o["id"]}"]) img')
                     expect(img).to_have_attribute("alt", o["altVi"])
-                    assert img.evaluate("(i) => i.complete && i.naturalWidth === 240 && i.naturalHeight === 200")
-                    assert img.bounding_box()["width"] >= 100
+                    dimensions.add(check_image(img, f"{engine} {width}px {item['id']} option {o['id']}"))
                 assert page.evaluate("() => [...document.querySelectorAll('label')].every(e => e.getBoundingClientRect().height >= 44)")
             # All six images at equal rendered width; distinct raster output, not a semantic recognizer.
             screenshots = [hashlib.sha256(img.screenshot(animations="disabled")).hexdigest()
@@ -119,7 +164,17 @@ def run(browser, engine, part, sources):
         page.evaluate("document.documentElement.style.fontSize = '200%'")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.evaluate("() => [...document.querySelectorAll('label')].every(e => e.getBoundingClientRect().height >= 44)")
+        # Negative controls: distinguish a bad decode from distorted geometry.
+        prompt = part["example"]["prompt"]
+        bad_sources = ["data:image/svg+xml;base64,bm90LWFuLXN2Zw==", *sources[1:]]
+        page.set_content(fixture(part, bad_sources, prompt), wait_until="load")
+        expect_bad_image(page.locator("label img").first, f"{engine} broken SVG", "decode failed")
+        page.set_content(fixture(part, sources, prompt), wait_until="load")
+        distorted = page.locator("label img").first
+        distorted.evaluate("(i) => i.style.height = '25px'")
+        expect_bad_image(distorted, f"{engine} distorted SVG", "incorrect rendered aspect ratio")
         assert not attempted and not errors, "Unexpected network request or page error"
+        print(f"Observed {engine} SVG natural dimensions: {sorted(dimensions)}; negative controls PASS", flush=True)
         print(f"PASS {engine}: 6 prompts x 2 widths, 6 image decodes and distinct screenshots per width, keyboard and 200% text reflow; draft fixture only", flush=True)
     finally:
         context.close()

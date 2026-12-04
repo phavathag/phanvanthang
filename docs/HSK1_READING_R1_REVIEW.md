@@ -45,3 +45,6 @@ Thử mở local mounted `HSK3.0.zip` bằng Python zipfile: BadZipFile. File qu
 ## Gate và bước tiếp theo
 20/20 câu đọc dự thảo +3 demo, 0/20 nghe. 7 R1 gates language/pinyin/visual/accessibility/fullSample/rights/owner pending, 5 gates draft trước giữ nguyên. Dev.20.19 runtime/candidate/catalog/schema/learner data/deps/Blueprint/main/production không đổi, các ledger A/B/C và 21 reference mismatch/5 blockers+176 flags giữ riêng. Physical/audio/timing/owner/PR1 native pending; migration BLOCKED; 0đ. Không merge/deploy/import.
 Tiếp theo kiểm exact CI của browser QA, khởi tạo L1 5 câu + demo (ngữ liệu gốc và SVG mới, ba lựa chọn ảnh theo minh họa đã ghi nhận), tách transcript/answer khỏi UI, audio script-only và gate quyền/giọng cục bộ/thiết bị. Full sample ZIP còn blocker, không phát hành hoặc điểm thi; tiếp tục L2–L4 theo evidence thực.
+
+### Regression trên CI và bản sửa
+CI #292/#293 fail WebKit ở kiểm natural dimensions/complete; xem [R1 SVG CI fix](HSK1_R1_SVG_CI_FIX.md). Kết quả Chromium local bản sửa PASS, WebKit/CI mới pending. Không thay asset hoặc gate.
