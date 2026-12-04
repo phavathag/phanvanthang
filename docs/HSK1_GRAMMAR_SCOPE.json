@@ -1,0 +1,529 @@
+{
+  "format": "pvt-hsk1-grammar-scope-v1",
+  "status": "text-scope-not-approved",
+  "reference": {
+    "version": "2.0.0",
+    "sha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "count": 66
+  },
+  "syllabus": {
+    "pdfPages": [
+      386,
+      394
+    ],
+    "corePages": [
+      386,
+      388
+    ]
+  },
+  "items": [
+    {
+      "id": "HSK1-G01",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        388
+      ]
+    },
+    {
+      "id": "HSK1-G02",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G03",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G04",
+      "disposition": "extension-only",
+      "pdfPages": [
+        392
+      ]
+    },
+    {
+      "id": "HSK1-G05",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389
+      ]
+    },
+    {
+      "id": "HSK1-G06",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G07",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G08",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G09",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G10",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G11",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G12",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G13",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        387,
+        390
+      ]
+    },
+    {
+      "id": "HSK1-G14",
+      "disposition": "split-required",
+      "pdfPages": [
+        387,
+        389
+      ]
+    },
+    {
+      "id": "HSK1-G15",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G16",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G17",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G18",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G19",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G20",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389,
+        390
+      ]
+    },
+    {
+      "id": "HSK1-G21",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G22",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G23",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389
+      ]
+    },
+    {
+      "id": "HSK1-G24",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G25",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        388
+      ]
+    },
+    {
+      "id": "HSK1-G26",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389,
+        392
+      ]
+    },
+    {
+      "id": "HSK1-G27",
+      "disposition": "extension-only",
+      "pdfPages": [
+        389
+      ]
+    },
+    {
+      "id": "HSK1-G28",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G29",
+      "disposition": "extension-only",
+      "pdfPages": [
+        389
+      ]
+    },
+    {
+      "id": "HSK1-G30",
+      "disposition": "extension-only",
+      "pdfPages": [
+        389
+      ]
+    },
+    {
+      "id": "HSK1-G31",
+      "disposition": "extension-only",
+      "pdfPages": [
+        389
+      ]
+    },
+    {
+      "id": "HSK1-G32",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386
+      ]
+    },
+    {
+      "id": "HSK1-G33",
+      "disposition": "extension-only",
+      "pdfPages": [
+        389,
+        390,
+        391,
+        392,
+        394
+      ]
+    },
+    {
+      "id": "HSK1-G34",
+      "disposition": "extension-only",
+      "pdfPages": [
+        389,
+        391
+      ]
+    },
+    {
+      "id": "HSK1-G35",
+      "disposition": "extension-only",
+      "pdfPages": [
+        389,
+        391
+      ]
+    },
+    {
+      "id": "HSK1-G36",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        390
+      ]
+    },
+    {
+      "id": "HSK1-G37",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G38",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        388
+      ]
+    },
+    {
+      "id": "HSK1-G39",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        389
+      ]
+    },
+    {
+      "id": "HSK1-G40",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G41",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G42",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G43",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G44",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G45",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G46",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G47",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G48",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G49",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G50",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G51",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G52",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G53",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G54",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G55",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G56",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G57",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        387,
+        389,
+        390
+      ]
+    },
+    {
+      "id": "HSK1-G58",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        387
+      ]
+    },
+    {
+      "id": "HSK1-G59",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        388
+      ]
+    },
+    {
+      "id": "HSK1-G60",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        386,
+        388
+      ]
+    },
+    {
+      "id": "HSK1-G61",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        388,
+        389
+      ]
+    },
+    {
+      "id": "HSK1-G62",
+      "disposition": "extension-only",
+      "pdfPages": [
+        389,
+        390
+      ]
+    },
+    {
+      "id": "HSK1-G63",
+      "disposition": "core-candidate",
+      "pdfPages": [
+        388
+      ]
+    },
+    {
+      "id": "HSK1-G64",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        388,
+        392
+      ]
+    },
+    {
+      "id": "HSK1-G65",
+      "disposition": "split-required",
+      "pdfPages": [
+        386,
+        388,
+        392
+      ]
+    },
+    {
+      "id": "HSK1-G66",
+      "disposition": "support-only",
+      "pdfPages": []
+    }
+  ]
+}

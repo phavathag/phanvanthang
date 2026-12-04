@@ -88,3 +88,6 @@ Phần §7 là lịch sử phương pháp cũ (206/300). Kết quả text mới 
 
 ## 10. Tiếp nhận HSK2 (2026-12-04)
 Xem [HSK2_GRAMMAR_REFERENCE_INTAKE](HSK2_GRAMMAR_REFERENCE_INTAKE.md). Checker giữ profile HSK1 v1 mặc định; chạy exact core JS trên toàn bộ text HSK1 gốc: 66 điểm/134 ví dụ, 0 blocking/22 review, 29/66 có grammar_ref như baseline. Không đổi draft, ledger hay dữ liệu. HSK2 profile riêng, không coi ID khác là chức năng không trùng hoặc các tag core là official. Node runner mới chưa xác minh. Crosswalk từ vựng HSK1 300/300 text ở §9, 13 POS + 1 Pinyin và kiểm ảnh vẫn pending.
+
+## 11. Scope từng ID nguồn HSK1 (2026-12-04)
+[HSK1_GRAMMAR_SCOPE](HSK1_GRAMMAR_SCOPE.md) và JSON: 44 core-candidate, 12 split-required, 9 extension-only, 1 support-only. Thay thế phạm vi đối chiếu sơ bộ §3 ở mức ID, không thay thế review ngữ nghĩa/ảnh trang hoặc reverse coverage. G04 hậu tố 子 được nêu ở HSK3 PDF392, các từ nguyên khối HSK1 vẫn dùng được sau review; G64 刻 và G65 角/毛 ở HSK3. 20 bài có 4 outside-core-link, 3 split-link, 13 core-candidate-links. Không có approval. Chưa sửa draft/ledger.
