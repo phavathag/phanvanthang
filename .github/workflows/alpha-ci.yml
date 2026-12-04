@@ -59,6 +59,7 @@ jobs:
       - run: python3 tests/serve-verified-pwa-test.py
       - run: python3 tests/device-qa-report-test.py
       - run: python3 tests/dev2019-desktop-kit-test.py
+      - run: python3 tests/dev2019-kit-input-test.py
       - run: python3 -m py_compile tests/dev2019-artifact-browser.py
       - run: python3 tests/dev2019-artifact-browser.py --help
       - run: node --test tests/dev2019-source-parity-test.mjs

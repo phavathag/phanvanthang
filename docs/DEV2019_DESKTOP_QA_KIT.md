@@ -63,3 +63,6 @@ macOS/Linux dùng python3 với đường dẫn thực. Python 3.9+ theo API dù
 
 ## Browser smoke tùy chọn
 [Script opt-in và kết quả thực tế](DEV2019_ARTIFACT_BROWSER.md): exact rebuilt kit được xác minh cặp; Chromium blocked by administrator tại navigation. Không có kết quả UI. Chạy trên máy nghiệm thu được phép; không sửa pin hoặc bypass guard. Physical/audio/timing NOT RUN.
+
+## Cập nhật input browser smoke — 2026-12-04
+[Loader theo thành phần](DEV2019_ARTIFACT_BROWSER.md#kiểm-định-theo-thành-phần) thay giới hạn exact outer kit: cả kit cũ, rebuilt và repacked hợp lệ PASS verify-only trên cặp ZIP thật; 12 pins không đổi. README/evidence trong kit không phải dữ liệu được xác thực, dùng hướng dẫn repo. Builder vẫn giữ deterministic output; không repin, không đổi candidate hoặc coi verify-only là browser/physical PASS.

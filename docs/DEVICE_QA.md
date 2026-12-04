@@ -8,6 +8,8 @@
 
 **Browser smoke tùy chọn:** [Kiểm thử trên exact rebuilt kit](DEV2019_ARTIFACT_BROWSER.md) có script cho 5 routes/SW scope/6 backup viewer fixtures và outage. Cặp ZIP đã verify, Chromium trong môi trường ChatGPT bị chặn loopback (exit3), UI assertions chưa chạy. Chỉ chạy trên máy được phép, không thay D01–D10 hoặc audio/timing thật.
 
+**Cập nhật browser input:** [kiểm định theo 12 thành phần đã ghim](DEV2019_ARTIFACT_BROWSER.md#kiểm-định-theo-thành-phần), hỗ trợ kit cũ/rebuilt/repacked hợp lệ. Dùng `--verify-only` trước browser smoke nếu chưa cài Playwright. Không xác thực README/evidence trong ZIP, xem hướng dẫn tại repo; không thay physical QA.
+
 ## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair PASS (môi trường ChatGPT)
 
 | Thuộc tính | Giá trị |

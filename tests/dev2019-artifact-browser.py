@@ -1,28 +1,20 @@
 #!/usr/bin/env python3
-"""Opt-in browser smoke against the exact rebuilt Dev.20.19 kit; no device approval."""
+"""Opt-in browser smoke against pinned Dev.20.19 components; no device approval."""
 import argparse
-import hashlib
 import importlib.util
-import io
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 import sys
 import tempfile
 from threading import Thread
-import zipfile
 
-KIT_SHA = '730584d4daa6439486b437c0b7bc5aa04884a9e7ea74b4e25cc0094827d9f694'
-KIT_SIZE = 707912
 COMMIT = 'bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f'
 REVISION = '5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841'
 PUSH = '0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c'
 PR = '90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127'
 FIXTURES = ('synthetic-v1.json', 'synthetic-v2.json', 'synthetic-v3.json',
             'reject-unknown-field.json', 'reject-unknown-id.json', 'reject-duplicate-key.json')
-FILES = ('dev2019-push.zip', 'dev2019-pr.zip', 'scripts/pwa-release.py',
-         'scripts/serve-verified-pwa.py', 'scripts/check-device-qa.py',
-         'QA-REPORT-BLANK.json', 'README-VI.md', 'VERIFY_RESULT.txt', 'SHA256SUMS.txt',
-         *('tests/fixtures/device-qa/' + name for name in FIXTURES))
+
 
 
 def require(ok, message):
@@ -31,18 +23,11 @@ def require(ok, message):
 
 
 def load_kit(path, root):
-    require(not path.is_symlink() and path.is_file(), 'Expected regular kit')
-    with path.open('rb') as stream:
-        raw = stream.read(KIT_SIZE + 1)
-    require(len(raw) == KIT_SIZE and hashlib.sha256(raw).hexdigest() == KIT_SHA,
-            'Exact rebuilt kit required')
-    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        require(len(archive.namelist()) == 15 and set(archive.namelist()) == set(FILES)
-                and archive.testzip() is None, 'Wrong kit inventory')
-        for name in FILES:
-            dest = root / name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(archive.read(name))
+    source = Path(__file__).resolve().parents[1] / 'scripts/dev2019-kit-input.py'
+    spec = importlib.util.spec_from_file_location('kit_input', source)
+    kit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(kit)
+    kit.write_snapshot(kit.load_components(path), root)
     spec = importlib.util.spec_from_file_location('launcher', root / 'scripts/serve-verified-pwa.py')
     launcher = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(launcher)
@@ -107,6 +92,7 @@ def smoke(browser, base, root, stop, expect):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--kit', type=Path, required=True)
+    parser.add_argument('--verify-only', action='store_true', help='Verify input and original pair, no browser')
     parser.add_argument('--engine', choices=('chromium', 'webkit'), default='chromium')
     parser.add_argument('--chromium-executable', type=Path)
     args = parser.parse_args(argv)
@@ -125,10 +111,15 @@ def main(argv=None):
     try:
         require(args.engine == 'chromium' or args.chromium_executable is None,
                 'Chromium executable requires chromium engine')
+        require(not args.verify_only or (args.engine == 'chromium' and args.chromium_executable is None),
+                'Verify-only does not accept browser options')
         with tempfile.TemporaryDirectory(prefix='pvt-artifact-smoke-') as directory:
             root = Path(directory)
             launcher, assets = load_kit(args.kit, root)
-            print('PASS exact outer kit and original pair; no release approval', flush=True)
+            print('PASS pinned kit components and original pair; no release approval', flush=True)
+            if args.verify_only:
+                print('PASS input verification only. Browser/physical/audio/timing NOT RUN. NOT APPROVED.')
+                return 0
             try:
                 from playwright.sync_api import sync_playwright, expect, Error
             except ImportError:
