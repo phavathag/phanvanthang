@@ -346,6 +346,54 @@ def check_beginner_exercise(item, skill, kind, loc, flag, offered, used, level, 
         flag('exercise-type-unchecked', 'review', **loc)
 
 
+def check_hsk4_exercise(item, skill, kind, loc, flag):
+    """Check observed HSK4 reference shapes and explicit sample length only."""
+    if skill not in EXERCISE_SKILLS:
+        flag('unsupported-exercise-skill', **loc)
+        return
+    if kind == 'true_false':
+        return  # Shared Boolean check and listening distribution check.
+    if kind not in ('comprehension', 'short_paragraph'):
+        flag('exercise-type-unchecked', 'review', **loc)
+        return
+    flag('open-exercise-manual-review', 'review', **loc)
+    expected_skill = 'reading' if kind == 'comprehension' else 'writing'
+    if skill != expected_skill:
+        flag('open-exercise-skill-mismatch', **loc)
+    sample_field = 'answer' if kind == 'comprehension' else 'sample_answer_zh'
+    prompt, sample = item.get('prompt'), item.get(sample_field)
+    invalid = False
+    for field, value in (('prompt', prompt), (sample_field, sample)):
+        if not isinstance(value, str) or not value.strip() or len(value) > 10000:
+            flag('invalid-open-exercise-text', **loc, field=field)
+            invalid = True
+    if invalid or kind != 'short_paragraph':
+        return
+    prompt = nfc(prompt)
+    match = re.match(
+        r'\s*Viết\s+(?:đoạn ngắn\s+)?([1-9][0-9]?)(?:\s*[-–—]\s*([1-9][0-9]?))?\s*câu\b',
+        prompt)
+    if match is None:
+        match = re.match(
+            r'\s*Tổng ôn HSK 4:\s*Viết 1 đoạn văn ngắn\s*\(([1-9][0-9]?)\s*[-–—]\s*([1-9][0-9]?)\s*câu\)',
+            prompt)
+    if match is None:
+        flag('writing-sample-length-unchecked', 'review', **loc)
+        return
+    minimum = int(match[1])
+    maximum = int(match[2] or match[1])
+    if maximum < minimum:
+        flag('writing-sample-length-unchecked', 'review', **loc)
+        return
+    # Count nonempty segments separated by sentence-ending punctuation,
+    # not linguistic sentences; quotes, abbreviations and omitted punctuation
+    # may affect the result. Never reject an otherwise valid open answer.
+    segments = sum(bool(part.strip()) for part in re.split(r'[。！？!?]+', nfc(sample)))
+    if not minimum <= segments <= maximum:
+        flag('writing-sample-length-review', 'review', **loc,
+             minimum=minimum, maximum=maximum, observed_segments=segments)
+
+
 def check_advanced_writing(item, loc, flag):
     """Check the observed HSK6/7-9 prompt bank convention; never grade writing."""
     flag('advanced-writing-manual-review', 'review', **loc)
@@ -520,6 +568,8 @@ def audit(lesson_bytes, reference_bytes):
                     if level in ('1', '2', '3'):
                         check_beginner_exercise(item, skill, exercise_type, iloc, flag,
                                                 offered_options, used_options, level, pinyin_coverage)
+                    elif level == '4':
+                        check_hsk4_exercise(item, skill, exercise_type, iloc, flag)
                     if ((level == '6' and exercise_type == 'summary_or_essay')
                             or (level == '7-9' and exercise_type == 'academic_commentary')):
                         if skill != 'writing':
@@ -585,6 +635,8 @@ def audit(lesson_bytes, reference_bytes):
         report['exercise_check_scope'] = 'observed-hsk2-exercise-shapes-not-grading'
     elif level == '3':
         report['exercise_check_scope'] = 'observed-hsk3-exercise-shapes-not-grading'
+    elif level == '4':
+        report['exercise_check_scope'] = 'observed-hsk4-exercise-shapes-and-sample-length-not-grading'
     if level in ('6', '7-9'):
         report['writing_check_scope'] = 'observed-bank-contiguous-strings-not-grading'
     if grouped:

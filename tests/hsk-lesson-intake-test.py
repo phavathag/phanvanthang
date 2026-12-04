@@ -581,6 +581,52 @@ class TestLessonIntake(unittest.TestCase):
         self.assertEqual(codes(lessons, ref), {'invalid-boolean-key'})
         self.assertNotIn('private-', json.dumps(report(lessons, ref)))
 
+    def test_hsk4_exercise_shapes_and_explicit_sample_length(self):
+        lessons, ref = fixture()
+        lessons['metadata']['level'] = 4
+        for row in ref['words']:
+            row['level'] = '4' if row['level'] == '1' else '1'
+        ref['meta']['count_by_level'] = {'1': 1, '4': 5}
+        for row in lessons['lessons'][0]['vocabulary']:
+            row['level'] = '4'
+        item = lessons['lessons'][0]['exercises'][0]
+        item.pop('answer')
+        item.update(skill='writing', type='short_paragraph',
+                    prompt='Viết 3–4 câu private-prompt',
+                    sample_answer_zh='甲。乙。')
+        result = report(lessons, ref)
+        self.assertEqual(result['exercise_check_scope'],
+                         'observed-hsk4-exercise-shapes-and-sample-length-not-grading')
+        self.assertEqual(result['summary'], {'review': 2})
+        self.assertIn({'code': 'writing-sample-length-review', 'severity': 'review',
+                       'lesson': 1, 'group': 'exercises', 'item': 1,
+                       'minimum': 3, 'maximum': 4, 'observed_segments': 2},
+                      result['findings'])
+        item['sample_answer_zh'] = '甲。乙！丙？'
+        self.assertEqual(codes(lessons, ref), {'open-exercise-manual-review'})
+        item['prompt'] = 'Viết đoạn ngắn 3-4 câu private-prompt'
+        self.assertEqual(codes(lessons, ref), {'open-exercise-manual-review'})
+        item['prompt'] = 'Viết 2 câu private-prompt'
+        self.assertIn('writing-sample-length-review', codes(lessons, ref))
+        item['prompt'] = 'Tổng ôn HSK 4: Viết 1 đoạn văn ngắn (4–5 câu) private-prompt'
+        item['sample_answer_zh'] = '甲。乙。丙。丁。'
+        self.assertEqual(codes(lessons, ref), {'open-exercise-manual-review'})
+        item['prompt'] = 'private-unknown-length'
+        self.assertIn('writing-sample-length-unchecked', codes(lessons, ref))
+        item['sample_answer_zh'] = ''
+        self.assertIn('invalid-open-exercise-text', codes(lessons, ref))
+        item.update(skill='reading', type='comprehension', prompt='private-question',
+                    answer='private-model')
+        self.assertEqual(codes(lessons, ref), {'open-exercise-manual-review'})
+        item['answer'] = 1
+        self.assertIn('invalid-open-exercise-text', codes(lessons, ref))
+        item['skill'] = 'writing'
+        self.assertIn('open-exercise-skill-mismatch', codes(lessons, ref))
+        item.update(skill='listening', type='true_false', answer=True)
+        self.assertEqual(codes(lessons, ref), set())
+        self.assertNotIn('private-', json.dumps(result))
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+
     def test_beginner_fill_in_bank_count_and_membership(self):
         lessons, ref = fixture()
         item = lessons['lessons'][0]['exercises'][0]
