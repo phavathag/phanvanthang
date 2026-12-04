@@ -106,6 +106,48 @@ class TestLessonIntake(unittest.TestCase):
         lesson.update(title_pinyin='m')
         self.assertNotIn('pinyin-coverage-shortfall', codes(lessons, ref))
 
+    def test_matched_hsk_literal_narrow_exclusion_and_accounting(self):
+        lessons, ref = fixture()
+        lesson = lessons['lessons'][0]
+        lesson.update(title_zh='甲HSK乙丙丁', title_pinyin='jiǎ HSK yǐ')
+        result = report(lessons, ref)
+        self.assertEqual(result['pinyin_coverage']['title']['checked_shortfall'], 1)
+        self.assertEqual(result['pinyin_hsk_literal_pairs_checked']['title'], 1)
+        self.assertIn({'code': 'pinyin-coverage-shortfall', 'severity': 'review',
+                       'lesson': 1, 'field': 'title', 'minimum_syllables': 4,
+                       'vowel_upper_bound': 3}, result['findings'])
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+        self.assertNotIn('private-', json.dumps(result))
+        for zh, py in [('甲HSK乙', 'jiǎ HSK yǐ'),
+                       ('HSK：甲乙，HSK。', 'HSK: jiǎ yǐ, HSK.'),
+                       ('甲HSK乙', 'jiǎ HSK yǐ')]:
+            with self.subTest(zh=zh, py=py):
+                lesson.update(title_zh=zh, title_pinyin=py)
+                result = report(lessons, ref)
+                self.assertEqual(result['summary'], {})
+                self.assertEqual(result['pinyin_hsk_literal_pairs_checked']['title'], 1)
+                self.assertEqual(result['pinyin_coverage']['title']['checked_no_shortfall'], 1)
+        for zh, py in [('甲HSK乙', 'jiǎ yǐ'),
+                       ('甲HSK乙', 'jiǎ HSK HSK yǐ'),
+                       ('甲HSK乙', 'jiǎ hsk yǐ'),
+                       ('甲AHSK乙', 'jiǎ AHSK yǐ'),
+                       ('甲HSK乙', 'jiǎHSK yǐ'),
+                       ('甲HSK乙', 'jiǎ HSKyǐ'),
+                       ('甲HSK4乙', 'jiǎ HSK4 yǐ'),
+                       ('甲HSK乙A', 'jiǎ HSK yǐ A'),
+                       ('HSK', 'HSK')]:
+            with self.subTest(zh=zh, py=py):
+                lesson.update(title_zh=zh, title_pinyin=py)
+                result = report(lessons, ref)
+                self.assertEqual(result['summary'], {})
+                self.assertEqual(result['pinyin_hsk_literal_pairs_checked']['title'], 0)
+                self.assertEqual(result['pinyin_coverage']['title']['skipped_hanzi'], 1)
+        lesson.update(title_zh='甲HSK乙', title_pinyin='jiǎ2 HSK yǐ')
+        result = report(lessons, ref)
+        self.assertEqual(result['pinyin_hsk_literal_pairs_checked']['title'], 0)
+        self.assertEqual(result['pinyin_coverage']['title']['skipped_pinyin'], 1)
+        self.assertEqual(sum(sum(row.values()) for row in result['pinyin_coverage'].values()), 6)
+
     def test_dialogue_and_listening_reading_pairs(self):
         lessons, ref = fixture()
         lesson = lessons['lessons'][0]

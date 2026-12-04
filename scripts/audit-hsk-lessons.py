@@ -69,10 +69,37 @@ def reading(value):
     return ''.join(nfc(value).replace('\u2019', "'").replace('\u2018', "'").split())
 
 
+def exclude_matched_hsk_literal(hanzi, pinyin):
+    """Exclude only equally repeated, bounded, literal uppercase HSK tokens.
+
+    This is not transliteration or alignment of arbitrary mixed-script text.
+    Preserve all other characters, and do not join neighboring vowel groups.
+    """
+    def boundary(c, allow_han):
+        return (c.isspace() or unicodedata.category(c).startswith('P')
+                or (allow_han and ('\u3400' <= c <= '\u4dbf'
+                                   or '\u4e00' <= c <= '\u9fff')))
+
+    def positions(text, allow_han):
+        return [m.start() for m in re.finditer('HSK', text)
+                if (m.start() == 0 or boundary(text[m.start() - 1], allow_han))
+                and (m.end() == len(text) or boundary(text[m.end()], allow_han))]
+
+    zh_positions = positions(hanzi, True)
+    py_positions = positions(pinyin, False)
+    # Reject unbounded occurrences too, rather than partially removing a token.
+    if (not zh_positions or len(zh_positions) != len(py_positions)
+            or len(zh_positions) != hanzi.count('HSK')
+            or len(py_positions) != pinyin.count('HSK')):
+        return hanzi, pinyin, False
+    return hanzi.replace('HSK', ' '), pinyin.replace('HSK', ' '), True
+
+
 def check_reading_coverage(hanzi, pinyin, loc, flag, coverage):
-    """Conservative lower-bound check for plain Hanzi and alphabetic Pinyin."""
+    """Conservative lower-bound check for Hanzi and alphabetic Pinyin."""
+    hanzi, pinyin, adjusted = exclude_matched_hsk_literal(hanzi, pinyin)
     # Count written Han characters, ignoring punctuation and spaces only.
-    # Mixed scripts, digits, symbols and nonstandard transcriptions are skipped.
+    # Other mixed scripts, digits, symbols and nonstandard transcriptions are skipped.
     chars = [c for c in hanzi if not c.isspace()
              and not unicodedata.category(c).startswith('P')]
     if not chars or any(not ('\u3400' <= c <= '\u4dbf' or '\u4e00' <= c <= '\u9fff')
@@ -94,6 +121,8 @@ def check_reading_coverage(hanzi, pinyin, loc, flag, coverage):
     # Standalone 儿 may be represented as a suffix r without an extra vowel.
     # Exclude 儿 from this lower-bound heuristic, not from actual Hanzi counts.
     minimum = sum(c != '儿' for c in chars)
+    if adjusted:
+        coverage[loc['field']]['hsk_literal_checked'] += 1
     upper = sum(c in 'aeiou' for c in plain)
     if upper < minimum:
         coverage[loc['field']]['checked_shortfall'] += 1
@@ -449,7 +478,7 @@ def audit(lesson_bytes, reference_bytes):
     expected = {k: number(meta.get('total_' + k), 0)
                 for k in ('dialogues', 'grammar_points', 'exercises')}
     findings, summaries = [], []
-    pinyin_coverage = {field: {outcome: 0 for outcome in PINYIN_OUTCOMES}
+    pinyin_coverage = {field: {outcome: 0 for outcome in (*PINYIN_OUTCOMES, 'hsk_literal_checked')}
                        for field in PINYIN_FIELDS}
     seen, slugs = set(), set()
     item_ids = set()
@@ -626,7 +655,10 @@ def audit(lesson_bytes, reference_bytes):
                          'unique_ids': len(seen), 'missing_ids': len(missing),
                          'unexpected_ids': len(unexpected), 'repeated_rows': duplicate_words},
             'pinyin_coverage_scope': 'pair-outcomes-only-not-pronunciation-validation',
-            'pinyin_coverage': pinyin_coverage,
+            'pinyin_coverage': {field: {outcome: counts[outcome] for outcome in PINYIN_OUTCOMES}
+                                for field, counts in pinyin_coverage.items()},
+            'pinyin_hsk_literal_pairs_checked': {field: counts['hsk_literal_checked']
+                                                 for field, counts in pinyin_coverage.items()},
             'findings': findings,
             'summary': dict(sorted(Counter(f['severity'] for f in findings).items()))}
     if level == '1':
