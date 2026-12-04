@@ -1,0 +1,402 @@
+{
+  "format": "pvt-hsk1-draft-review-v1",
+  "reviewedOn": "2026-12-05",
+  "baselineSha": "752c78810de53a7a92cae596008199c88e2e7672c0431143a7e36adf8b98b928",
+  "status": "draft",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "scope": "editorial-qa-only",
+  "sourcePins": [
+    {
+      "path": "docs/HSK1_READING_PILOT_01.json",
+      "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+    },
+    {
+      "path": "docs/HSK1_READING_PILOT_02.json",
+      "gitBlob": "8da94e84366a3f3b879fbb3e7648f0ea0ef07a78e4136b75ba74bf940713c468"
+    },
+    {
+      "path": "docs/HSK1_READING_PILOT_03.json",
+      "gitBlob": "4fad866af7227723d50c005e4445a77f0029e094bfcb20d32934da67ecde09be"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_01.json",
+      "gitBlob": "5fe12fff3a1313e8ed3185868f4f9bd80c55f9d2237c9a1b929505456166fabb"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_02.json",
+      "gitBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_03.json",
+      "gitBlob": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_04.json",
+      "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+    },
+    {
+      "path": "docs/HSK1_SOURCE_PROVENANCE.json",
+      "gitBlob": "015ca86385f65a060ad2ac0ea5e17e5e1b0dd99e4e6e6f6bc050b5eedb16ba85"
+    },
+    {
+      "path": "docs/HSK3_EXAM_FORMAT_SNAPSHOT.json",
+      "gitBlob": "91944886f6e90781a3f3e4160fd86899385dcba14e83715b9fa7e8c27bf66774"
+    }
+  ],
+  "review": [
+    {
+      "part": "L1",
+      "state": "ai-text-alt-review-only",
+      "evidence": "docs/HSK1_LISTENING_L1_REVIEW.md",
+      "riskCodes": [
+        "cyclic-key-pattern",
+        "picture-recognition",
+        "unequal-object-scale",
+        "audio-not-accepted"
+      ],
+      "items": [
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-example",
+          "slot": null
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-01",
+          "slot": 1
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-02",
+          "slot": 2
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-03",
+          "slot": 3
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-04",
+          "slot": 4
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-05",
+          "slot": 5
+        }
+      ]
+    },
+    {
+      "part": "L2",
+      "state": "ai-text-alt-review-only",
+      "evidence": "docs/HSK1_LISTENING_L2_REVIEW.md",
+      "riskCodes": [
+        "easy-information-type-distractors",
+        "audio-not-accepted"
+      ],
+      "items": [
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-example",
+          "slot": null
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-06",
+          "slot": 6
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-07",
+          "slot": 7
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-08",
+          "slot": 8
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-09",
+          "slot": 9
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-10",
+          "slot": 10
+        }
+      ]
+    },
+    {
+      "part": "L3",
+      "state": "ai-text-alt-review-only",
+      "evidence": "docs/HSK1_LISTENING_L3_REVIEW.md",
+      "riskCodes": [
+        "keyword-only-matching-risk",
+        "picture-recognition",
+        "shared-bank-elimination",
+        "audio-not-accepted"
+      ],
+      "items": [
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-example",
+          "slot": null
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-11",
+          "slot": 11
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-12",
+          "slot": 12
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-13",
+          "slot": 13
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-14",
+          "slot": 14
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-15",
+          "slot": 15
+        }
+      ]
+    },
+    {
+      "part": "L4",
+      "state": "ai-text-alt-review-only",
+      "evidence": "docs/HSK1_LISTENING_PILOT_04.md",
+      "riskCodes": [
+        "cyclic-key-pattern",
+        "cross-skill-option-overlap",
+        "audio-not-accepted"
+      ],
+      "items": [
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-example",
+          "slot": null
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-16",
+          "slot": 16
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-17",
+          "slot": 17
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-18",
+          "slot": 18
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-19",
+          "slot": 19
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-20",
+          "slot": 20
+        }
+      ]
+    },
+    {
+      "part": "R1",
+      "state": "ai-text-alt-review-only",
+      "evidence": "docs/HSK1_READING_R1_REVIEW.md",
+      "riskCodes": [
+        "picture-recognition",
+        "shared-bank-elimination",
+        "accessibility-not-accepted"
+      ],
+      "items": [
+        {
+          "id": "pvt-hsk1-reading-pilot03-r1-example",
+          "slot": null
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot03-r1-21",
+          "slot": 21
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot03-r1-22",
+          "slot": 22
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot03-r1-23",
+          "slot": 23
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot03-r1-24",
+          "slot": 24
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot03-r1-25",
+          "slot": 25
+        }
+      ]
+    },
+    {
+      "part": "R2",
+      "state": "ai-text-alt-review-only",
+      "evidence": "docs/HSK1_READING_PILOT_01_REVIEW.md",
+      "riskCodes": [
+        "easy-information-type-distractors",
+        "shared-bank-elimination"
+      ],
+      "items": [
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-example",
+          "slot": null
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-26",
+          "slot": 26
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-27",
+          "slot": 27
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-28",
+          "slot": 28
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-29",
+          "slot": 29
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r2-30",
+          "slot": 30
+        }
+      ]
+    },
+    {
+      "part": "R3",
+      "state": "ai-text-alt-review-only",
+      "evidence": "docs/HSK1_READING_PILOT_02.md",
+      "riskCodes": [
+        "shared-bank-elimination",
+        "context-dependent-cloze"
+      ],
+      "items": [
+        {
+          "id": "pvt-hsk1-reading-pilot02-r3-example",
+          "slot": null
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot02-r3-31",
+          "slot": 31
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot02-r3-32",
+          "slot": 32
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot02-r3-33",
+          "slot": 33
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot02-r3-34",
+          "slot": 34
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot02-r3-35",
+          "slot": 35
+        }
+      ]
+    },
+    {
+      "part": "R4",
+      "state": "ai-text-alt-review-only",
+      "evidence": "docs/HSK1_READING_PILOT_01_REVIEW.md",
+      "riskCodes": [
+        "cross-skill-option-overlap",
+        "direct-retrieval-distractors"
+      ],
+      "items": [
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-36",
+          "slot": 36
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-37",
+          "slot": 37
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-38",
+          "slot": 38
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-39",
+          "slot": 39
+        },
+        {
+          "id": "pvt-hsk1-reading-pilot01-r4-40",
+          "slot": 40
+        }
+      ]
+    }
+  ],
+  "choiceOrderRevision": {
+    "status": "candidate-not-applied-to-source",
+    "identity": "preserve-source-option-id",
+    "changes": [
+      {
+        "slot": 4,
+        "itemId": "pvt-hsk1-listening-pilot01-l1-04",
+        "order": [
+          "C",
+          "B",
+          "A"
+        ]
+      },
+      {
+        "slot": 5,
+        "itemId": "pvt-hsk1-listening-pilot01-l1-05",
+        "order": [
+          "C",
+          "B",
+          "A"
+        ]
+      },
+      {
+        "slot": 17,
+        "itemId": "pvt-hsk1-listening-pilot04-l4-17",
+        "order": [
+          "A",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "slot": 19,
+        "itemId": "pvt-hsk1-listening-pilot04-l4-19",
+        "order": [
+          "A",
+          "C",
+          "B"
+        ]
+      }
+    ]
+  },
+  "audioPlan": {
+    "status": "script-queue-only",
+    "voiceMode": "local-mandarin-only",
+    "renderedAudio": false,
+    "remoteFallbackAllowed": false,
+    "playbackCount": null,
+    "timingVerified": false,
+    "deviceVerified": false,
+    "acceptedListeningItems": 0
+  },
+  "sourceBlocker": {
+    "archive": "HSK3.0.zip",
+    "expectedBytes": 395322335,
+    "lastObservedBytes": 213532672,
+    "lastObservation": "2026-12-04",
+    "recheckedThisReview": false,
+    "status": "BLOCKED"
+  },
+  "gates": {
+    "semanticReview": "pending",
+    "pinyinReview": "pending",
+    "visualReview": "pending",
+    "accessibility": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "audioReview": "pending",
+    "deviceQA": "pending",
+    "timing": "pending",
+    "owner": "pending"
+  }
+}

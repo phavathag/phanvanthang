@@ -87,6 +87,8 @@ jobs:
       - run: node scripts/check-hsk1-listening-l3.mjs
       - run: node --test tests/hsk1-listening-l4-test.mjs
       - run: node scripts/check-hsk1-listening-l4.mjs
+      - run: node --test tests/hsk1-draft-review-test.mjs
+      - run: node scripts/check-hsk1-draft-review.mjs
       - run: python3 tests/hsk-lesson-intake-test.py
       - run: node --test tests/hsk-grammar-intake-test.mjs
       - run: node --test tests/hsk1-grammar-scope-test.mjs

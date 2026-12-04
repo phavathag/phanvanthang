@@ -47,3 +47,6 @@ node scripts/check-hsk1-listening-l4.mjs --reference /private/hsk3_all.json
 ## Gate và bước kế tiếp
 Full sample ZIP blocker giữ theo quan sát milestone trước (mounted 213532672 bytes vs expected 395322335, invalid ZIP; không đo lại lượt này). Không thay source pin; cần bản đầy đủ private, verify bytes/hash, kiểm cấu trúc/audio thật và rights. 7 L4 gates + prior gates pending. Dev.20.19 candidate/runtime/catalog/schema/learner data/Blueprint/deps/main/production và ledger A/B/C/21 mismatch/5 blockers+176 flags giữ nguyên; migration BLOCKED; physical/audio/timing/owner/PR1 native pending; 0đ; không merge/deploy/import.
 Tiếp theo exact CI L4 + aggregate; nếu xanh phản biện riêng L4 và toàn đề (semantic/sense/ambiguity/key pattern), chuẩn hóa evidence manifest/QA matrix và lập kế hoạch voice offline hợp lệ; không tự đặt số lần nghe/timing/score, chưa nghiệm thu audio/AT/physical/rights/full sample. Tiếp tục các ledger theo evidence, không phát hành.
+
+### Phản biện và candidate revision sau CI
+#302/#303 exact SHA completed/success, 4/4 jobs; xem [HSK1 aggregate draft review](HSK1_DRAFT_REVIEW.md). L4 đã phản biện text/alt, choice-order candidate L4-17/19 giữ nguyên draft blob và source keys. Không áp dụng runtime; tất cả gate pending.
