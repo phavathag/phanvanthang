@@ -1,0 +1,537 @@
+{
+  "format": "pvt-hsk1-migration-rehearsal-v1",
+  "integrity": "PASS",
+  "migrationStatus": "BLOCKED",
+  "sourceCheck": "NOT_RUN",
+  "projectBytesMatch": "NOT_VERIFIED",
+  "mode": "IN_MEMORY_ONLY",
+  "inputPins": {
+    "legacy": "70bf8c914cefe79628111a38ba673498a55d8eb5dbf7e51effc4a1e56736f759",
+    "visual": "5c4f224d67d1f7a8137b8e7b1985955ded00246068741d681bf35f9c3229f9da",
+    "full": "213122c89f30efb38b2fdbc5d631621e6047133f87e5cd89a340beec8e0369f3",
+    "batch01": "7a0e0e4eacd4606e2a2e20671903e6699ad701bdc38f8af18e1a0904a1793bbf",
+    "batch02": "cfe087f9ad23dfbd4f0f86683abc0431793e80cdb3802e5bd03b7e6e33236bee",
+    "production": "e331b76c979bcc1eef0b49c1c072bc53d14c411bb3bad05bcc1e53a176cdd6ab",
+    "reverse": "c63210955d24c6aa70fd3a398c49a08af211a4ad3ae5ed5d39ce528521c31abf",
+    "catalog": "23bc5664b94ce08bc00522abaa748fbcbace3e763529f6f14f63604895030310",
+    "gapLedger": "7902cb24b69b2ce06fe397abe21bce308d3db866180256ecda674c0301f01368",
+    "productionLedger": "5a632ab46c7023d379c4b3d9b5f054a2f6a885cba57cdea1cdabddbec50fe979",
+    "vocabDoc": "f3f01fb77f3081359295ef944609d90aa263422a15f1d0fa1f89093e96999725",
+    "vocabLedger": "afb1d30a29cd8a82fbb504b77e54f6d6d54887245534186538a61cf46b1e91df",
+    "catalogText": "e40a78b52d0b1d517b6f8746b555012492e5f6184964f2d39579c7e13e6e2eba"
+  },
+  "numberCorrections": [
+    [
+      31,
+      32,
+      31
+    ],
+    [
+      32,
+      31,
+      32
+    ],
+    [
+      34,
+      39,
+      34
+    ],
+    [
+      35,
+      34,
+      35
+    ],
+    [
+      36,
+      35,
+      36
+    ],
+    [
+      37,
+      36,
+      37
+    ],
+    [
+      38,
+      37,
+      38
+    ],
+    [
+      39,
+      38,
+      39
+    ],
+    [
+      53,
+      54,
+      53
+    ],
+    [
+      54,
+      53,
+      54
+    ],
+    [
+      58,
+      59,
+      58
+    ],
+    [
+      59,
+      58,
+      59
+    ],
+    [
+      62,
+      63,
+      62
+    ],
+    [
+      63,
+      62,
+      63
+    ],
+    [
+      128,
+      129,
+      128
+    ],
+    [
+      129,
+      130,
+      129
+    ],
+    [
+      130,
+      128,
+      130
+    ],
+    [
+      201,
+      202,
+      201
+    ],
+    [
+      202,
+      204,
+      202
+    ],
+    [
+      203,
+      201,
+      203
+    ],
+    [
+      204,
+      203,
+      204
+    ],
+    [
+      227,
+      230,
+      227
+    ],
+    [
+      228,
+      227,
+      228
+    ],
+    [
+      229,
+      228,
+      229
+    ],
+    [
+      230,
+      229,
+      230
+    ],
+    [
+      255,
+      259,
+      255
+    ],
+    [
+      256,
+      260,
+      256
+    ],
+    [
+      257,
+      261,
+      257
+    ],
+    [
+      258,
+      255,
+      258
+    ],
+    [
+      259,
+      257,
+      259
+    ],
+    [
+      260,
+      262,
+      260
+    ],
+    [
+      261,
+      256,
+      261
+    ],
+    [
+      262,
+      258,
+      262
+    ],
+    [
+      271,
+      272,
+      271
+    ],
+    [
+      272,
+      271,
+      272
+    ]
+  ],
+  "candidateCrosswalkSha256": "8bf40d68ac1c11a6cf626e20336e10d8c1a853fcdf046ad180af737026e548b0",
+  "tokenPlans": [
+    {
+      "key": "batch01",
+      "tokens": 49,
+      "samples": 10,
+      "affectedSamples": 5,
+      "grammarOnly": 2,
+      "changes": [
+        {
+          "path": [
+            "units",
+            1,
+            "examples",
+            0,
+            "tokens",
+            2,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-gap-02-ex-1",
+          "referenceId": 255,
+          "from": 259,
+          "to": 255
+        },
+        {
+          "path": [
+            "units",
+            2,
+            "examples",
+            1,
+            "tokens",
+            0,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-gap-03-ex-2",
+          "referenceId": 202,
+          "from": 204,
+          "to": 202
+        },
+        {
+          "path": [
+            "units",
+            2,
+            "examples",
+            1,
+            "tokens",
+            1,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-gap-03-ex-2",
+          "referenceId": 129,
+          "from": 130,
+          "to": 129
+        },
+        {
+          "path": [
+            "units",
+            3,
+            "examples",
+            0,
+            "tokens",
+            4,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-gap-04-ex-1",
+          "referenceId": 272,
+          "from": 271,
+          "to": 272
+        },
+        {
+          "path": [
+            "units",
+            3,
+            "examples",
+            1,
+            "tokens",
+            2,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-gap-04-ex-2",
+          "referenceId": 202,
+          "from": 204,
+          "to": 202
+        },
+        {
+          "path": [
+            "units",
+            4,
+            "examples",
+            1,
+            "tokens",
+            2,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-gap-05-ex-2",
+          "referenceId": 271,
+          "from": 272,
+          "to": 271
+        }
+      ]
+    },
+    {
+      "key": "batch02",
+      "tokens": 27,
+      "samples": 8,
+      "affectedSamples": 2,
+      "grammarOnly": 0,
+      "changes": [
+        {
+          "path": [
+            "units",
+            3,
+            "examples",
+            0,
+            "tokens",
+            3,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-gap-09-ex-1",
+          "referenceId": 271,
+          "from": 272,
+          "to": 271
+        },
+        {
+          "path": [
+            "units",
+            3,
+            "examples",
+            1,
+            "tokens",
+            3,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-gap-09-ex-2",
+          "referenceId": 202,
+          "from": 204,
+          "to": 202
+        }
+      ]
+    },
+    {
+      "key": "production",
+      "tokens": 70,
+      "samples": 18,
+      "affectedSamples": 9,
+      "grammarOnly": 2,
+      "changes": [
+        {
+          "path": [
+            "tasks",
+            2,
+            "samples",
+            0,
+            "tokens",
+            5,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-production-03-sample-1",
+          "referenceId": 38,
+          "from": 37,
+          "to": 38
+        },
+        {
+          "path": [
+            "tasks",
+            3,
+            "samples",
+            0,
+            "tokens",
+            4,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-production-04-sample-1",
+          "referenceId": 272,
+          "from": 271,
+          "to": 272
+        },
+        {
+          "path": [
+            "tasks",
+            4,
+            "samples",
+            1,
+            "tokens",
+            2,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-production-05-sample-2",
+          "referenceId": 271,
+          "from": 272,
+          "to": 271
+        },
+        {
+          "path": [
+            "tasks",
+            5,
+            "samples",
+            0,
+            "tokens",
+            0,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-production-06-sample-1",
+          "referenceId": 59,
+          "from": 58,
+          "to": 59
+        },
+        {
+          "path": [
+            "tasks",
+            6,
+            "samples",
+            0,
+            "tokens",
+            0,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-production-07-sample-1",
+          "referenceId": 54,
+          "from": 53,
+          "to": 54
+        },
+        {
+          "path": [
+            "tasks",
+            7,
+            "samples",
+            0,
+            "tokens",
+            2,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-production-08-sample-1",
+          "referenceId": 257,
+          "from": 261,
+          "to": 257
+        },
+        {
+          "path": [
+            "tasks",
+            7,
+            "samples",
+            1,
+            "tokens",
+            5,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-production-08-sample-2",
+          "referenceId": 36,
+          "from": 35,
+          "to": 36
+        },
+        {
+          "path": [
+            "tasks",
+            8,
+            "samples",
+            0,
+            "tokens",
+            0,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-production-09-sample-1",
+          "referenceId": 59,
+          "from": 58,
+          "to": 59
+        },
+        {
+          "path": [
+            "tasks",
+            8,
+            "samples",
+            1,
+            "tokens",
+            3,
+            "officialNumber"
+          ],
+          "sampleId": "hsk1-grammar-production-09-sample-2",
+          "referenceId": 202,
+          "from": 204,
+          "to": 202
+        }
+      ]
+    }
+  ],
+  "parentRevision": {
+    "from": "1faf6af8b632a89dcb32879a98c59bb42567448f065029b05e06582bd0c92cb1",
+    "to": "bc4ef1e926dc21b324203df8c5b1908cabef05b948acf200fce0f28e406dcf58"
+  },
+  "practiceRevision": {
+    "from": "53593ddcc7ab6aea14ae1904f66ac76ae326a9f999cc4045f374736701c3e63d",
+    "to": "a375b1d29ace502dae47030d659473404978688b2e30ab2fcef314b8e8e6038d"
+  },
+  "vocabDraftSha256": {
+    "from": "f3f01fb77f3081359295ef944609d90aa263422a15f1d0fa1f89093e96999725",
+    "to": "ea37c9dd3b6ed08c5d9efac9d9a51ef5b3ecf0392342cc51610c9013ef26cc89"
+  },
+  "vocabDocChanges": [
+    {
+      "from": "**明天: reference ID 129 (dòng 132), mục chính thức 130 (trang in 80/PDF 83); mục chính thức 129 là 明年.**",
+      "to": "**明天: reference ID 129 (dòng 132); theo ảnh bản HSK công khai, số mục 129 (trang in 80/PDF 83), 明年 số mục 128. Chưa xác minh PDF Project giống bản công khai từng byte.**"
+    },
+    {
+      "from": "| 明天 | 129 | 130 | 80 / 83 |",
+      "to": "| 明天 | 129 | 129 | 80 / 83 |"
+    }
+  ],
+  "ledgerResets": [
+    {
+      "key": "gapLedger",
+      "records": 45,
+      "gates": 4,
+      "total": 49,
+      "previousNonPending": 0,
+      "previousEvidenceEntries": 0,
+      "pendingAfter": 49
+    },
+    {
+      "key": "productionLedger",
+      "records": 27,
+      "gates": 4,
+      "total": 31,
+      "previousNonPending": 0,
+      "previousEvidenceEntries": 0,
+      "pendingAfter": 31
+    },
+    {
+      "key": "vocabLedger",
+      "records": 26,
+      "gates": 5,
+      "total": 31,
+      "previousNonPending": 0,
+      "previousEvidenceEntries": 0,
+      "pendingAfter": 31
+    }
+  ],
+  "approval": "NOT IMPORTED / NOT APPROVED"
+}
