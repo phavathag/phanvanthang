@@ -1,0 +1,390 @@
+{
+  "format": "pvt-hsk1-reading-r3-v1",
+  "id": "pvt-hsk1-reading-pilot02",
+  "status": "draft",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "origin": "original-ai-draft",
+  "snapshotBlob": "91944886f6e90781a3f3e4160fd86899385dcba14e83715b9fa7e8c27bf66774",
+  "priorPilotBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173",
+  "scope": "reading-part-3-only",
+  "pinyinMode": "lexical-tones-with-neutral-syllables-not-audio",
+  "sourceEvidence": {
+    "illustration": "https://indopanda.co.id/wp-content/uploads/2026/01/HSK-3.0-HSK-1-Model-Test.pdf",
+    "illustrationPdfPage": 7,
+    "syllabus": "新版HSK考试大纲1219.pdf",
+    "vocabulary": "hsk3_all.json",
+    "fullSampleVerified": false,
+    "rawSourceIdentityVerified": false
+  },
+  "gates": {
+    "languageReview": "pending",
+    "pinyinReview": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "vocabulary": [
+    {
+      "referenceId": 4,
+      "hanzi": "吧",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 6,
+      "hanzi": "百",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 7,
+      "hanzi": "半",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 10,
+      "hanzi": "本",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 23,
+      "hanzi": "穿",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 33,
+      "hanzi": "点",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 65,
+      "hanzi": "贵",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 69,
+      "hanzi": "汉语",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 77,
+      "hanzi": "喝",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 79,
+      "hanzi": "很",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 89,
+      "hanzi": "件",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 94,
+      "hanzi": "今天",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 104,
+      "hanzi": "口",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 105,
+      "hanzi": "块",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 108,
+      "hanzi": "了",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 109,
+      "hanzi": "冷",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 111,
+      "hanzi": "两",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 116,
+      "hanzi": "买",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 122,
+      "hanzi": "没有",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 165,
+      "hanzi": "请",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 167,
+      "hanzi": "去",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 173,
+      "hanzi": "三",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 190,
+      "hanzi": "书",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 191,
+      "hanzi": "书店",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 192,
+      "hanzi": "水",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 206,
+      "hanzi": "太",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 221,
+      "hanzi": "我",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 222,
+      "hanzi": "我们",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 232,
+      "hanzi": "现在",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 233,
+      "hanzi": "想",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 250,
+      "hanzi": "学校",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 254,
+      "hanzi": "一",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 255,
+      "hanzi": "衣服",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 263,
+      "hanzi": "有",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 279,
+      "hanzi": "这",
+      "syllabusPdfPage": 86
+    }
+  ],
+  "part": {
+    "part": 3,
+    "kind": "shared-word-bank-cloze",
+    "instructionVi": "Chọn từ thích hợp trong sáu phương án để điền vào chỗ trống. Ví dụ không tính điểm; năm câu còn lại mỗi câu dùng một phương án khác nhau.",
+    "options": [
+      {
+        "id": "A",
+        "text": {
+          "zh": "贵",
+          "pinyin": "guì",
+          "referenceIds": [
+            65
+          ]
+        }
+      },
+      {
+        "id": "B",
+        "text": {
+          "zh": "买",
+          "pinyin": "mǎi",
+          "referenceIds": [
+            116
+          ]
+        }
+      },
+      {
+        "id": "C",
+        "text": {
+          "zh": "冷",
+          "pinyin": "lěng",
+          "referenceIds": [
+            109
+          ]
+        }
+      },
+      {
+        "id": "D",
+        "text": {
+          "zh": "喝",
+          "pinyin": "hē",
+          "referenceIds": [
+            77
+          ]
+        }
+      },
+      {
+        "id": "E",
+        "text": {
+          "zh": "本",
+          "pinyin": "běn",
+          "referenceIds": [
+            10
+          ]
+        }
+      },
+      {
+        "id": "F",
+        "text": {
+          "zh": "点",
+          "pinyin": "diǎn",
+          "referenceIds": [
+            33
+          ]
+        }
+      }
+    ],
+    "example": {
+      "id": "pvt-hsk1-reading-pilot02-r3-example",
+      "prompt": {
+        "zh": "请□一口水。",
+        "pinyin": "Qǐng □ yī kǒu shuǐ.",
+        "referenceIds": [
+          165,
+          254,
+          104,
+          192
+        ],
+        "blankAfterToken": 1
+      },
+      "answerId": "D",
+      "feedbackVi": "Lời mời uống một ngụm nước: 喝 đi với 水."
+    },
+    "items": [
+      {
+        "id": "pvt-hsk1-reading-pilot02-r3-31",
+        "slot": 31,
+        "prompt": {
+          "zh": "这件衣服三百块，太□了。",
+          "pinyin": "Zhè jiàn yīfu sānbǎi kuài, tài □ le.",
+          "referenceIds": [
+            279,
+            89,
+            255,
+            173,
+            6,
+            105,
+            206,
+            108
+          ],
+          "blankAfterToken": 7
+        },
+        "answerId": "A",
+        "feedbackVi": "Giá 300 tệ là ngữ cảnh đánh giá giá tiền: 太贵了, đắt quá."
+      },
+      {
+        "id": "pvt-hsk1-reading-pilot02-r3-32",
+        "slot": 32,
+        "prompt": {
+          "zh": "今天很□，我穿了两件衣服。",
+          "pinyin": "Jīntiān hěn □, wǒ chuān le liǎng jiàn yīfu.",
+          "referenceIds": [
+            94,
+            79,
+            221,
+            23,
+            108,
+            111,
+            89,
+            255
+          ],
+          "blankAfterToken": 2
+        },
+        "answerId": "C",
+        "feedbackVi": "Câu đang nói về thời tiết; việc mặc hai món quần áo phù hợp với ngữ cảnh lạnh. 很冷 nghĩa là rất lạnh."
+      },
+      {
+        "id": "pvt-hsk1-reading-pilot02-r3-33",
+        "slot": 33,
+        "prompt": {
+          "zh": "我有两□汉语书。",
+          "pinyin": "Wǒ yǒu liǎng □ Hànyǔ shū.",
+          "referenceIds": [
+            221,
+            263,
+            111,
+            69,
+            190
+          ],
+          "blankAfterToken": 3
+        },
+        "answerId": "E",
+        "feedbackVi": "本 là lượng từ thích hợp để đếm sách: 两本汉语书."
+      },
+      {
+        "id": "pvt-hsk1-reading-pilot02-r3-34",
+        "slot": 34,
+        "prompt": {
+          "zh": "我没有汉语书，想去书店□一本。",
+          "pinyin": "Wǒ méiyǒu Hànyǔ shū, xiǎng qù shūdiàn □ yī běn.",
+          "referenceIds": [
+            221,
+            122,
+            69,
+            190,
+            233,
+            167,
+            191,
+            254,
+            10
+          ],
+          "blankAfterToken": 7
+        },
+        "answerId": "B",
+        "feedbackVi": "Đi đến hiệu sách để mua một quyển sách: 买一本. Danh từ 书 được lược vì đã nêu trước đó."
+      },
+      {
+        "id": "pvt-hsk1-reading-pilot02-r3-35",
+        "slot": 35,
+        "prompt": {
+          "zh": "现在三□半，我们去学校吧。",
+          "pinyin": "Xiànzài sān □ bàn, wǒmen qù xuéxiào ba.",
+          "referenceIds": [
+            232,
+            173,
+            7,
+            222,
+            167,
+            250,
+            4
+          ],
+          "blankAfterToken": 2
+        },
+        "answerId": "F",
+        "feedbackVi": "点 là đơn vị giờ; 三点半 nghĩa là 3 giờ 30 phút."
+      }
+    ]
+  }
+}
