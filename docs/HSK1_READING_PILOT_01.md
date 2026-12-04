@@ -37,3 +37,6 @@ node scripts/check-hsk1-reading-pilot.mjs
 ```
 
 Language, Pinyin, full sample, rights, owner đều pending. R1/R3 và 4 phần nghe chưa soạn; chưa audio hoặc hình gốc. Cần review phiên riêng 10 items và demo, kiểm Pinyin/senses, unique meaning, distractors, tiếng Việt, mapping source; xác minh ZIP thật trước làm full exam. Giữ 21 reference exams mismatch, 5 ordering blockers +176 review flags; 32 A/B+10 C fields, 76 supplement records/6 gates và các ledger cũ giữ riêng, không cộng coverage. Dev.20.19 runtime/candidate, catalog/schema/learner data/dependency/Blueprint/main/production giữ nguyên; 0đ. External pair/HTTP smoke PASS từ trước, physical/audio/timing/owner/PR1 native chưa nghiệm thu. Migration BLOCKED. Không merge/deploy/import.
+
+### Phản biện sau baseline CI
+Xem [báo cáo AI review 2026-12-04](HSK1_READING_PILOT_01_REVIEW.md). Giữ exact draft JSON và năm gate pending; không phê duyệt/import.
