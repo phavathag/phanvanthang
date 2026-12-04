@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: 9 bài luyện sản sinh (5 nói/4 viết), 18 mẫu/27 tiêu chí tự kiểm, pin parent/draft, 31 hồ sơ mới pending, 33 synthetic JS PASS; chờ CI. Không điểm tự động hoặc import; POS/Pinyin, partial HSK1, independent/rights/audio/device/owner pending.
+
 Checkpoint 2026-12-04: rà 9 gap HSK1, sửa và đồng bộ hai draft; ledger 45+4 pending, pin 5 JSON, 23 synthetic JS PASS; chờ CI. Tiếp theo rubric/sản sinh, phản biện riêng, POS/Pinyin/hình trang, rights/audio/device/owner. Không nhập/repin runtime.
 
 Checkpoint 2026-12-04: 9/9 gap HSK1 có bản nháp riêng hai lô (18 ví dụ/18 MCQ), lô02 4 mục/8 ví dụ/8 MCQ/16 span, 27/27 token khớp private reference, 25 synthetic JS PASS; chờ Node CI. Không phải nghiệm thu; phản biện từng ID, bổ sung rubric, POS/Pinyin, hình trang, rights/audio/device/owner pending. Không import/repin runtime.
