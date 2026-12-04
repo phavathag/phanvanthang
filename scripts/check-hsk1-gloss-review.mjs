@@ -1,5 +1,6 @@
 // Draft-only local glossary review. Never imports or approves content.
-import {readFileSync,statSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
+import {readLocalReviewJson,runReviewCli} from './local-review-input.mjs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
@@ -54,8 +55,9 @@ export function loadGlossReview(){
  validateFieldPilot(w.data,w.inputs,w.pins);validateFieldMarkdown(w.data,w.markdown);
  return {packet:buildGlossReview(w.data,w.inputs.slice(5).flatMap(x=>x.examples),hash),data:w.data,inputs:w.inputs};
 }
-function readJson(path,max){const s=statSync(path);if(!s.isFile()||s.size>max)throw Error('Invalid input file');return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(path)))}
+function readJson(path,max){return readLocalReviewJson(path,max).data;}
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ process.exitCode=runReviewCli(()=>{
  const args=process.argv.slice(2);if(args.length!==0&&!(args.length===1&&['--phase-a','--phase-b','--template'].includes(args[0]))&&!(args.length===2&&['--check-response','--match-ids'].includes(args[0])))throw Error('Usage: node scripts/check-hsk1-gloss-review.mjs [--phase-a | --phase-b | --template | --check-response path | --match-ids private-source-path]');
  const {packet,data,inputs}=loadGlossReview();let out=packet.report;
  if(args[0]==='--phase-a')out=packet.phaseA;
@@ -68,4 +70,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const checked=verifyFieldReference(data,inputs,rows);out=findExactGlossMatches(data,rows);if(out.matches!==checked.exactFullGlossMatches)throw Error('Gloss comparison count mismatch');
  }
  console.log(JSON.stringify(out,null,2));
+ });
 }

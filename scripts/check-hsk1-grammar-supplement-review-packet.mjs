@@ -1,5 +1,6 @@
 // Local read-only review projections; never import, approve, or verify reviewer independence.
-import {readFileSync,statSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
+import {readLocalReviewJson,runReviewCli} from './local-review-input.mjs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
@@ -65,6 +66,7 @@ export function loadReviewPacket(){
 }
 export function packetFromLoaded(w){return buildReviewPacket(w.manifest,w.data,w.drafts,w.sense,w.base,w.pins,w.editorial);}
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ process.exitCode=runReviewCli(()=>{
  const args=process.argv.slice(2);
  if(args.length!==0&&!(args.length===1&&['--phase-a','--phase-b','--template'].includes(args[0]))&&!(args.length===2&&args[0]==='--check-response'))throw Error('Usage: node scripts/check-hsk1-grammar-supplement-review-packet.mjs [--phase-a | --phase-b | --template | --check-response path]');
  const p=packetFromLoaded(loadReviewPacket());let out=p.report;
@@ -72,9 +74,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(args[0]==='--phase-b')out=p.phaseB;
  if(args[0]==='--template')out=p.template;
  if(args[0]==='--check-response'){
-  const st=statSync(args[1]);if(!st.isFile()||st.size>1000000)throw Error('Invalid response file');
-  const raw=new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(args[1]));
-  out=checkReviewResponse(JSON.parse(raw),p);
+  out=checkReviewResponse(readLocalReviewJson(args[1]).data,p);
  }
  console.log(JSON.stringify(out,null,2));
+ });
 }

@@ -1,5 +1,6 @@
 // Editorial draft overlay only. Validate proposed changes; never apply them.
-import {readFileSync,statSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
+import {readLocalReviewJson,runReviewCli} from './local-review-input.mjs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
@@ -52,10 +53,12 @@ export function loadGlossOverlay(){
  validateGlossOverlay(data,pilot,revision);validateOverlayMarkdown(data,markdown);
  return {data,pilot,revision,overlayRevision,markdown,packet};
 }
-function readResponse(path){const s=statSync(path);if(!s.isFile()||s.size>1000000)throw Error('Invalid response file');const bytes=readFileSync(path);if(bytes.length>1000000)throw Error('Invalid response size');return {data:JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)),digest:createHash('sha256').update(bytes).digest('hex')};}
+function readResponse(path){return readLocalReviewJson(path);}
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ process.exitCode=runReviewCli(()=>{
  const args=process.argv.slice(2);if(args.length!==0&&!(args.length===2&&args[0]==='--phase-c')&&!(args.length===3&&args[0]==='--check-c'))throw Error('Usage: node scripts/check-hsk1-gloss-editorial-overlay.mjs [--phase-c ab-response-path | --check-c ab-response-path c-response-path]');
  const {data,pilot,revision,overlayRevision,packet}=loadGlossOverlay();let out=validateGlossOverlay(data,pilot,revision);
  if(args.length){const ab=readResponse(args[1]),c=buildAdjudication(data,packet,ab.data,overlayRevision,ab.digest);out=args[0]==='--phase-c'?c:checkAdjudication(readResponse(args[2]).data,c);}
  console.log(JSON.stringify(out,null,2));
+ });
 }
