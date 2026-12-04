@@ -65,6 +65,34 @@ def reading(value):
     return ''.join(nfc(value).replace('\u2019', "'").replace('\u2018', "'").split())
 
 
+def check_reading_coverage(hanzi, pinyin, loc, flag):
+    """Conservative lower-bound check for plain Hanzi and alphabetic Pinyin."""
+    # Count written Han characters, ignoring punctuation and spaces only.
+    # Mixed scripts, digits, symbols and nonstandard transcriptions are skipped.
+    chars = [c for c in hanzi if not c.isspace()
+             and not unicodedata.category(c).startswith('P')]
+    if not chars or any(not ('\u3400' <= c <= '\u4dbf' or '\u4e00' <= c <= '\u9fff')
+                        for c in chars):
+        return
+    # Every written vowel nucleus contributes at most its number of vowel
+    # letters to the upper bound on ordinary Pinyin syllables. Syllabic m/n/ng
+    # and erhua need separate human review; skip rather than guess.
+    plain = ''.join(c for c in unicodedata.normalize('NFD', pinyin.lower())
+                    if unicodedata.category(c) != 'Mn')
+    if not re.fullmatch(r"[a-z\s'’‘\-，。！？、,.!?;；:：]+", plain):
+        return
+    tokens = re.findall(r'[a-z]+', plain)
+    if not tokens or any(not re.search(r'[aeiou]', t) for t in tokens):
+        return
+    # Standalone 儿 may be represented as a suffix r without an extra vowel.
+    # Exclude 儿 from this lower-bound heuristic, not from actual Hanzi counts.
+    minimum = sum(c != '儿' for c in chars)
+    upper = sum(c in 'aeiou' for c in plain)
+    if upper < minimum:
+        flag('pinyin-coverage-shortfall', 'review', **loc,
+             minimum_syllables=minimum, vowel_upper_bound=upper)
+
+
 def fields(row):
     require(isinstance(row.get('pos'), list) and len(row['pos']) <= 32)
     pos = tuple(word(p) for p in row['pos'])
@@ -267,6 +295,8 @@ def audit(lesson_bytes, reference_bytes):
         slugs.add(slug)
         for name in ('title_zh', 'title_pinyin', 'title_vi'):
             word(lesson.get(name))
+        check_reading_coverage(lesson['title_zh'], lesson['title_pinyin'],
+                               {**loc, 'field': 'title'}, flag)
         words = rows(lesson.get('vocabulary'), 500)
         totals['vocabulary_rows'] += len(words)
         if grouped and len(words) != per_lesson:
@@ -307,6 +337,8 @@ def audit(lesson_bytes, reference_bytes):
             sentence = nfc(word(example.get('hanzi')))
             word(example.get('pinyin'))
             word(example.get('meaning_vi'))
+            check_reading_coverage(sentence, example['pinyin'],
+                                   {**wloc, 'field': 'example'}, flag)
             target = nfc(hanzi)
             if target in sentence:
                 templates[sentence.replace(target, '\0')].append(wi)

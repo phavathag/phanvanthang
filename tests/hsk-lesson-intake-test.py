@@ -85,6 +85,27 @@ def codes(lessons, ref):
 
 
 class TestLessonIntake(unittest.TestCase):
+    def test_reading_coverage_only_flags_conservative_shortfalls(self):
+        lessons, ref = fixture()
+        lesson = lessons['lessons'][0]
+        lesson.update(title_zh='甲乙丙丁', title_pinyin='jiǎ yǐ')
+        example = lesson['vocabulary'][0]['example']
+        example.update(hanzi='甲乙丙丁。', pinyin='jiǎ yǐ')
+        result = report(lessons, ref)
+        findings = [f for f in result['findings'] if f['code'] == 'pinyin-coverage-shortfall']
+        self.assertEqual(len(findings), 2)
+        self.assertEqual({f['field'] for f in findings}, {'title', 'example'})
+        self.assertTrue(all(f['minimum_syllables'] == 4 and f['vowel_upper_bound'] == 3
+                            and f['severity'] == 'review' for f in findings))
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+        lesson.update(title_zh='花儿', title_pinyin='huār')
+        example.update(hanzi='甲乙A', pinyin='jiǎ')
+        self.assertNotIn('pinyin-coverage-shortfall', codes(lessons, ref))
+        lesson.update(title_zh='甲乙丙丁', title_pinyin='jiǎ yǐ bǐng dīng')
+        self.assertNotIn('pinyin-coverage-shortfall', codes(lessons, ref))
+        lesson.update(title_pinyin='m')
+        self.assertNotIn('pinyin-coverage-shortfall', codes(lessons, ref))
+
     def test_valid_coverage_and_report_privacy(self):
         lessons, ref = fixture()
         result = report(lessons, ref)
