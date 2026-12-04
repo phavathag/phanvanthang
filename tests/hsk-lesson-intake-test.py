@@ -192,6 +192,19 @@ class TestLessonIntake(unittest.TestCase):
         self.assertTrue({'module-metadata-count-mismatch', 'module-unique-word-count-mismatch'}
                         <= codes(lessons, ref))
 
+    def test_beginner_boolean_unknown_skill_is_blocking_and_private(self):
+        lessons, ref = fixture()
+        item = lessons['lessons'][0]['exercises'][0]
+        item.update(skill='private-unsupported-skill', type='true_false', answer=True)
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'blocking': 1})
+        self.assertIn('unsupported-exercise-skill', {f['code'] for f in result['findings']})
+        self.assertNotIn('private-unsupported-skill', json.dumps(result))
+        item['skill'] = 'listening'
+        self.assertEqual(report(lessons, ref)['summary'], {})
+        item['answer'] = 1
+        self.assertIn('invalid-boolean-key', codes(lessons, ref))
+
     def test_beginner_mcq_valid_key_and_duplicate_options(self):
         lessons, ref = fixture()
         item = lessons['lessons'][0]['exercises'][0]

@@ -121,11 +121,11 @@ def module_partition(meta, expected_lessons):
 
 def check_beginner_exercise(item, skill, kind, loc, flag, offered, used):
     """Check the HSK1 reference shape, not linguistic validity or a grading key."""
-    if kind == 'true_false':
-        return  # Boolean keys are checked by the shared path.
     if skill not in EXERCISE_SKILLS:
         flag('unsupported-exercise-skill', **loc)
         return
+    if kind == 'true_false':
+        return  # Boolean keys are checked by the shared path.
     if kind == 'mcq':
         options = item.get('options')
         if (not isinstance(options, dict) or not 2 <= len(options) <= 6
