@@ -118,3 +118,6 @@ Phân loại từng 75 ID nguồn grammar HSK2 v1.0.0, đọc lại đủ 2398 d
 
 ### CI cập nhật (2026-12-04)
 Exact source 4837b933dfe9338b8fe0d29c1c196c949f7d45e4b737fc66857b1ca9975d914a, #182/#183 test jobs 144771724241/144771747381 completed/success; log HSK2 scope Node 2/2 PASS mỗi job, integrity PASS, sourceCheck NOT_RUN, 21/22/28/2/2, NOT IMPORTED / NOT APPROVED. Browser còn chạy lúc kiểm. Reverse HSK1 đã bắt đầu tại [HSK1_GRAMMAR_REVERSE](HSK1_GRAMMAR_REVERSE.md); reverse HSK2 chưa thực hiện.
+
+### Reverse crosswalk (2026-12-04)
+[HSK2_GRAMMAR_REVERSE](HSK2_GRAMMAR_REVERSE.md) ghi 101 unit theo text PDF389–391: 21 direct / 32 partial / 19 transfer / 29 gap. Phân biệt ứng viên từ nguồn HSK2 với chức năng có thể tái biên tập từ HSK1. Không phải official count/approval; chưa sửa draft/ledger/runtime.

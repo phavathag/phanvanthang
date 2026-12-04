@@ -71,6 +71,8 @@ jobs:
       - run: node scripts/check-hsk1-grammar-reverse.mjs
       - run: node --test tests/hsk2-grammar-scope-test.mjs
       - run: node scripts/check-hsk2-grammar-scope.mjs
+      - run: node --test tests/hsk2-grammar-reverse-test.mjs
+      - run: node scripts/check-hsk2-grammar-reverse.mjs
       - run: node --test tests/hsk1-crosswalk-test.mjs
       - run: node scripts/check-hsk1-crosswalk.mjs
       - run: python3 tests/hsk-draft-review-test.py

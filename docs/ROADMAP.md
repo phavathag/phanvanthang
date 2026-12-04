@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: reverse HSK1 74 unit, reverse HSK2 101 unit (21 direct / 32 partial / 19 transfer / 29 gap), phân biệt nguồn chuyển cấp, 18 synthetic JS PASS; chờ Node CI. Không phải official count. Ưu tiên biên soạn gap HSK1 theo lô nhỏ, POS/Pinyin, hình trang, independent review/rights/audio/device/owner. Không import/repin runtime.
+
 Checkpoint 2026-12-04: reverse HSK1 74 unit biên tập (30 direct/35 partial/9 gap), 9 phác thảo gap; 15 synthetic JS PASS, chờ Node CI. Không phải official point count. Reverse HSK2, POS/Pinyin, hình trang, biên soạn và independent review/rights/audio/device/owner vẫn pending. Không import/repin runtime.
 
 Checkpoint 2026-12-04: HSK2 75/75 ID nguồn phân loại (21 core-candidate, 22 split-required, 28 extension-only, 2 prior-review, 2 unresolved), sàng lọc 25 bài theo link, canonical source pin, 25 synthetic JS PASS; chờ Node CI. HSK1 66/66 đã phân loại. Reverse coverage official HSK1/2, POS/Pinyin, hình trang, independent review/rights/audio/device/owner vẫn pending. Không import/repin runtime.
