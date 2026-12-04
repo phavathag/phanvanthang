@@ -156,3 +156,6 @@ Exact source 7a410f96925867522334a108574594eba83455a80a5c787df5594487b1b2f632, #
 
 ### Rà soát partial03 (2026-12-04)
 [HSK1_GRAMMAR_PARTIAL_BATCH_03_REVIEW](HSK1_GRAMMAR_PARTIAL_BATCH_03_REVIEW.md): rà 5 unit/12 example/12 MCQ, sửa 3 câu hỏi/1 bản dịch, ledger 34 pending, 10 pins; 25+29 JS assertions PASS, mirror/Pinyin 12/12. Giữ 15/35 partial có draft, 20 chưa có, reverse 30/35/9 không đổi. NOT IMPORTED / NOT APPROVED.
+
+### Bổ sung partial04 (2026-12-04)
+[HSK1_GRAMMAR_PARTIAL_BATCH_04](HSK1_GRAMMAR_PARTIAL_BATCH_04.md): thêm 5 nhóm cấu trúc cụm PDF387 R1-387-01/02/03/05/06, 12 ví dụ/12 MCQ, 12 span theo token. Quan sát ảnh private và public cùng trang, đối chiếu BLCU; 29 JS assertions PASS, mirror/Pinyin 12/12. Tổng 20/35 partial có draft, 15 chưa có; reverse JSON 30/35/9 không đổi. NOT IMPORTED / NOT APPROVED.
