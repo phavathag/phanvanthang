@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+Checkpoint 2026-12-04: rà 5 partial/14 ví dụ/14 MCQ, sửa 4 câu hỏi và diễn giải, 38 record/gate pending, 8 pins; 22+27 JS assertions PASS, CI chờ. Tiếp theo partial02, độc lập/provenance/rights/audio/device/owner; không nhập/repin runtime.
+
 Checkpoint 2026-12-04: bổ sung 5/35 partial HSK1 (14 ví dụ/14 MCQ), 77 token khớp private source; không officialNumber, 22 synthetic JS PASS, CI chờ. 30 partial chưa có draft bổ sung, phản biện riêng/ledger, provenance, rights/audio/device/owner pending. Không nhập/repin runtime.
 
 Checkpoint 2026-12-04: diễn tập migration HSK1 35 mapping/17 token/16 mẫu, 2 dòng vocab02, 111 record/gate reset trên bản sao; 30 core JS PASS, CI chờ. Không apply; provenance và chuyển validator/schema, independent/rights/audio/device/owner pending; 35 partial HSK1 tiếp theo.

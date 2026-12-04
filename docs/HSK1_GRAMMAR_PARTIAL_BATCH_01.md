@@ -36,12 +36,12 @@ Bệnh viện ở phía nào theo lời người nói?
 
 外边 là nơi chốn đứng sau 在.
 
-Con mèo đang ở đâu?
+外边 trong câu chỉ nơi chốn nào?
 - A. Bên trong
 - B. Bên ngoài
 - C. Trên bàn
 
-Đáp án dự kiến: B. 外边 chỉ phía ngoài.
+Đáp án dự kiến: B. 外边 chỉ bên ngoài; trong câu là nơi con mèo đang ở.
 
 ### hsk1-grammar-partial-02 — Đại từ nghi vấn 哪些 (R1-386-07)
 
@@ -81,9 +81,9 @@ Người nói hỏi về đối tượng nào?
 
 **Mục tiêu:** Phân biệt đại từ số ít/số nhiều theo đối tượng được nhắc tới và dùng 大家 để chỉ mọi người trong nhóm.
 
-**Mẫu:** 她们/它/它们/大家 + vị ngữ; nhắc đối tượng trước khi dùng 它/它们.
+**Mẫu:** 她们/它/它们/大家 + vị ngữ; đối tượng 它/它们 cần rõ từ tình huống hoặc lời nói trước.
 
-她们 chỉ nhóm nữ trong ngữ cảnh; 它 chỉ một động vật hoặc sự vật; 它们 chỉ nhiều động vật hoặc sự vật; 大家 ở đây chỉ mọi người trong nhóm. 他/她/它 và các dạng số nhiều đồng âm trong tiếng Phổ thông nhưng khác chữ và phạm vi tham chiếu.
+她们 chỉ nhóm nữ trong ngữ cảnh; 它 chỉ một động vật hoặc sự vật; 它们 chỉ nhiều động vật hoặc sự vật; 大家 ở đây chỉ mọi người trong nhóm. 他/她/它 và các dạng số nhiều đồng âm trong tiếng Phổ thông nhưng khác chữ và phạm vi tham chiếu. Không bắt buộc phải nhắc lại danh từ trước đại từ nếu tình huống đã làm rõ đối tượng.
 
 **Lưu ý:** Không yêu cầu người học xác định giới tính hay người/vật chỉ dựa vào âm tā/tāmen. Dùng ngữ cảnh khi đọc và nghe; không coi hậu tố 们 chỉ xuất hiện ở đại từ người, vì có 它们. Không suy rằng mọi cách dùng 们 đều giống nhau.
 
@@ -139,7 +139,7 @@ Câu này nói về ai?
 
 **Mẫu:** 这个/那个 + danh từ; 有的/有些 + danh từ + vị ngữ.
 
-这个/那个 dùng để chỉ đối tượng cụ thể theo ngữ cảnh gần/xa hoặc đã xác định. 有的 và 有些 trong các mẫu này chỉ một phần trong một tập hợp; lặp 有的 có thể giới thiệu các nhóm khác nhau. 有些 cũng có cách dùng chỉ mức độ ở ngữ cảnh khác, không phải mục tiêu của bài.
+这个/那个 dùng để chỉ đối tượng cụ thể theo ngữ cảnh gần/xa hoặc đã xác định. 有的 và 有些 trong các mẫu này chỉ một phần trong một tập hợp; lặp 有的 có thể giới thiệu các nhóm hoặc thuộc tính khác nhau, không tự khẳng định nhóm loại trừ nhau hoặc bao phủ hết tập hợp. 有些 cũng có cách dùng chỉ mức độ ở ngữ cảnh khác, không phải mục tiêu của bài.
 
 **Lưu ý:** Không nói 有的 và 有些 luôn thay được nhau ở mọi cấu trúc. Không thêm 个 sau 这个/那个 trong mẫu danh từ thông thường. Không suy rằng 这/那 lúc nào cũng đo khoảng cách vật lý.
 
@@ -149,23 +149,23 @@ Câu này nói về ai?
 
 Hai cụm 有的学生 mô tả các phần trong nhóm học sinh.
 
-Câu cho biết các học sinh uống gì?
+Câu trực tiếp nêu điều gì về đồ uống của các học sinh?
 - A. Tất cả uống trà
 - B. Tất cả uống nước
 - C. Có người uống trà, có người uống nước
 
-Đáp án dự kiến: C. Hai vế 有的...有的... mô tả các nhóm, không khẳng định mọi người uống cùng một thứ.
+Đáp án dự kiến: C. Hai vế nêu có học sinh uống trà và có học sinh uống nước; không suy mọi người uống cùng một thứ, hai nhóm không giao nhau hoặc tất cả đã được kể đến.
 
 **Ví dụ 2:** 有些学生今天上课。 — Yǒuxiē xuéshēng jīntiān shàngkè. — Một số học sinh hôm nay đi học.
 
 有些学生 là một số học sinh trong nhóm.
 
-有些学生 chỉ phạm vi nào?
+Cụm 有些学生 trực tiếp chỉ phạm vi nào, không suy thêm về các học sinh còn lại?
 - A. Một số học sinh
 - B. Tất cả học sinh
 - C. Không có học sinh nào
 
-Đáp án dự kiến: A. 有些 đứng trước 学生 để chỉ một phần của nhóm.
+Đáp án dự kiến: A. 有些 trước 学生 chỉ một phần của nhóm. Câu không cho biết chính xác số người hoặc hoạt động của những người còn lại.
 
 **Ví dụ 3:** 这个杯子很小，那个杯子很大。 — Zhège bēizi hěn xiǎo, nàge bēizi hěn dà. — Cái cốc này rất nhỏ, cái cốc kia rất lớn.
 
@@ -186,7 +186,7 @@ Cái cốc nào được miêu tả là lớn?
 
 家 đếm cơ sở kinh doanh trong mẫu 一家书店; 件 dùng cho quần áo và một số vật/sự việc; 只 (zhī) dùng cho nhiều loại động vật trong phạm vi mẫu con mèo/con chó. Chọn lượng từ theo danh từ và ngữ cảnh, không chỉ theo bản dịch tiếng Việt.
 
-**Lưu ý:** Phân biệt 家 lượng từ với 家 danh từ chỉ nhà/gia đình; 只 đọc zhī khi dùng như lượng từ trong bài, không lẫn nghĩa chỉ (zhǐ). Không khẳng định một lượng từ dùng cho mọi vật hoặc phải có lượng từ rời ở mọi biểu thức số.
+**Lưu ý:** Phân biệt 家 lượng từ với 家 danh từ chỉ nhà/gia đình; 只 đọc zhī khi dùng như lượng từ trong bài, không lẫn nghĩa chỉ (zhǐ). Không khẳng định một lượng từ dùng cho mọi vật hoặc phải có lượng từ rời ở mọi biểu thức số. Pinyin mục từ 一 là yī; trong 一家/一只, cách đọc nối thông thường là yì jiā/yì zhī. Chưa nghe audio thật, không chấm biến điệu.
 
 **Phần còn thiếu:** Bổ sung 3/8 lượng từ chuyên dụng trong nhóm này; 本/个/口/块/元 cần rà chức năng riêng, không dạy 岁/天/年 là danh lượng từ trong mục này.
 
@@ -205,12 +205,12 @@ Cái cốc nào được miêu tả là lớn?
 
 件 là lượng từ đứng giữa 两 và 衣服.
 
-Cô ấy mua bao nhiêu món quần áo?
-- A. Hai món
-- B. Một món
-- C. Ba món
+Trong 两件衣服, lượng từ dùng với 衣服 là gì?
+- A. 件
+- B. 只
+- C. 家
 
-Đáp án dự kiến: A. 两件衣服 nghĩa là hai món quần áo.
+Đáp án dự kiến: A. 件 đứng giữa 两 và 衣服 để đếm hai món quần áo; trong mẫu đã học, 只 dùng cho động vật và 家 dùng cho cơ sở kinh doanh.
 
 **Ví dụ 3:** 我有一只猫。 — Wǒ yǒu yī zhī māo. — Tôi có một con mèo.
 
@@ -238,3 +238,6 @@ Default kiểm cấu trúc, target coverage, reference ID/token consistency, kh�
 
 ## Checkpoint
 Bổ sung draft lô partial01 cho 5/35 đơn vị reverse partial HSK1 PDF386 (in383) R1-386-03/07/08/09/11: 边 (这边/那边/外边), 哪些, 她们/它/它们/大家, 这个/那个/有的/有些, 家/件/只. Đọc lại exact text PDF386 và 2199 dòng grammar HSK1 v2 (G03/05/06/07/08/09/12/40–47/65), đối chiếu từng thiếu hụt; 14 ví dụ/14 MCQ gốc, khóa A/B/C 5/5/4, 15 mục đích token, giải thích phạm vi còn thiếu; không coi 5 partial đã hoàn tất, reverse 30/35/9 giữ nguyên. Hồ sơ này + JSON draft riêng, schema token chỉ referenceId/Hanzi/Pinyin, cấm officialNumber khi migration còn BLOCKED; không gán ID learner hoặc chấm nói. Đọc đủ 300 record private hsk3_all.json dòng1–303, SHA-256 projection khớp pin, 77/77 lượt token và 49 ID khớp private source; không trùng 36 câu grammar gap/production theo Hanzi bỏ dấu câu; không suy tất cả nghĩa đã kiểm. Tra CC-CEDICT 13 mục đích (3 边, 哪些, 4 đại từ nhân xưng, 有的/有些, 家/件/只; chưa tra riêng 这个/那个 trong lượt này) và 汉典 哪些/有的/有些/她们/它们/家/件/只; ghi chú 那边 nàbiān vs nàbian, không chấm phát âm hoặc sửa nguồn. 22/22 synthetic JS assertions + stale private reference reject PASS, exact private source check PASS; Node runner/CLI mới chưa chạy. Rà có mục tiêu 9 Markdown về HSK1/HSK2: vocab02 dòng8 và hàng 明天 trong bảng cần sửa theo rehearsal; 学生 248 và 喂218 không có xung đột số mục theo visual; các checkpoint text là lịch sử, không ghi đè. Chưa quét mọi tài liệu. Baseline `d716dcfd66149833f09f9dcfa2c54a73fb0a25ea3b08de09ae99b9cc3854d1e8` #200/#201 test jobs 144799852765/144799872140 completed/success, log migration Node 3/3 mỗi job, integrity PASS, BLOCKED/NOT_VERIFIED/sourceCheck NOT_RUN; browser còn chạy lúc kiểm. Container ClientError, chưa render PDF Project; không xác nhận bytes public/private. Giữ nguyên migration rehearsal 17 token/16 mẫu/111 record reset giả lập, các pin/ledger thực, catalog/runtime/candidate/Blueprint/learner data/IDs/FSRS/backup/deps/main/production; không merge/deploy/migrate, 0đ. Tiếp theo exact CI; phản biện partial01 theo từng ID và thiết lập ledger riêng, tiếp tục 30 partial chưa có lô bổ sung; rà phần còn thiếu của 5 mục, provenance PDF, quyền/audio/device/owner và các ledger cũ; không nhập. NOT IMPORTED / NOT APPROVED.
+
+### Rà soát biên tập 2026-12-04
+Rà 14 ví dụ/14 MCQ; chỉnh câu hỏi 外边/件, phạm vi tham chiếu đại từ, 有的/有些 và ghi chú biến điệu 一; không đổi ví dụ/ID/khóa. Xem [hồ sơ phản biện riêng](HSK1_GRAMMAR_PARTIAL_BATCH_01_REVIEW.md); tra thêm CC-CEDICT 107968/109860 và Hán Điển cho 这个/那个. Checkpoint trước là lịch sử. NOT IMPORTED / NOT APPROVED.
