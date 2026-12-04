@@ -133,6 +133,8 @@ jobs:
       - run: node scripts/check-hsk1-grammar-supplement-review-packet.mjs
       - run: node --test tests/hsk1-source-provenance-test.mjs
       - run: node scripts/check-hsk1-source-provenance.mjs
+      - run: node --test tests/hsk1-field-provenance-pilot-test.mjs
+      - run: node scripts/check-hsk1-field-provenance-pilot.mjs
       - run: node --test tests/hsk2-grammar-scope-test.mjs
       - run: node scripts/check-hsk2-grammar-scope.mjs
       - run: node --test tests/hsk2-grammar-reverse-test.mjs
