@@ -40,3 +40,6 @@ node scripts/check-hsk1-listening-l3.mjs --reference /private/hsk3_all.json
 Mounted HSK3.0.zip lần này 213532672 bytes, expected pin 395322335, thiếu 181789663; Python zipfile.is_zipfile=false. Không extract/repair/CRC, không kết luận bản gốc hỏng, giữ pin. Full sample BLOCKED, cần bản đầy đủ private.
 8 L3 gates language/pinyin/visual/accessibility/audio/fullSample/rights/owner pending, prior gates giữ nguyên. Dev.20.19 runtime/candidate/catalog/schema/learner data/Blueprint/deps/main/production không đổi. Ledger A/B/C, 21 reference mismatch/5 blockers+176 flags giữ riêng. Physical/audio/timing/owner/PR1 native pending; migration BLOCKED; 0đ. Không merge/deploy/import.
 Tiếp theo exact CI L3, nếu xanh phản biện riêng L3 6 dialogues×6 bank, alt/lexical/sense, rồi soạn L4 script-only (5 câu+demo, đoạn nói/hội thoại theo evidence, câu hỏi nghe và 3 đáp án chữ/Pinyin theo minh họa PDF4). Không tự đặt số lần nghe/timing/score. Giữ audio/rights/full sample gates; không phát hành.
+
+### Phản biện sau CI
+#300/#301 exact SHA completed/success, 4/4 jobs; xem [L3 review](HSK1_LISTENING_L3_REVIEW.md) và [L4 + aggregate QA](HSK1_LISTENING_PILOT_04.md). Giữ exact manifest/assets/keys và gates pending.
