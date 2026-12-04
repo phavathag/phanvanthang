@@ -24,7 +24,7 @@ Trong các ví dụ, 还 thêm một ý vào điều đã nêu. Khi hai vế cù
 
 **Ví dụ 1:** 我想买书，还想买苹果。 — Wǒ xiǎng mǎi shū, hái xiǎng mǎi píngguǒ. — Tôi muốn mua sách, còn muốn mua táo nữa.
 
-还 bổ sung một dự định mua táo sau dự định mua sách.
+还 nêu thêm dự định mua táo bên cạnh dự định mua sách; câu không quy định thứ tự thực hiện hai việc.
 
 还 trong vế thứ hai biểu thị gì?
 - A. Hủy bỏ dự định mua sách
@@ -50,7 +50,7 @@ Quan hệ giữa hai khả năng được nói đến là gì?
 
 **Mẫu:** Chủ ngữ + 在 + cụm thời gian/nơi chốn + động từ.
 
-在 đứng trước cụm thời gian hoặc nơi chốn để xác định lúc hoặc nơi sự việc diễn ra. Trong mẫu hẹn gặp, 在 có thể được lược bỏ khi cụm thời gian đã đủ rõ; trong câu về uống trà, 在家 nêu nơi diễn ra hoạt động.
+在 đứng trước cụm thời gian hoặc nơi chốn để xác định lúc hoặc nơi sự việc diễn ra. Trong mẫu hẹn gặp, có thể nói thời gian mà không cần 在; không suy rằng 在 luôn lược được trong mọi cấu trúc. Trong câu về uống trà, 在家 nêu nơi diễn ra hoạt động.
 
 **Lưu ý:** Không đồng nhất 在 trước cụm thời gian/nơi chốn với phó từ đang đứng trước động từ. Không khẳng định cụm địa điểm luôn luôn phải đứng trước mọi động từ trong mọi kết cấu tiếng Trung.
 
@@ -65,7 +65,7 @@ Quan hệ giữa hai khả năng được nói đến là gì?
 - B. Nơi chốn
 - C. Người được gặp
 
-Đáp án dự kiến: A. 下午三点 là thời điểm hẹn; 在 dẫn thời gian, có thể lược trong câu tương tự.
+Đáp án dự kiến: A. 下午三点 là thời điểm hẹn; 在 dẫn thời gian, không phải phó từ tiếp diễn. Riêng mẫu hẹn gặp này có thể lược 在.
 
 **Ví dụ 2:** 他在家喝茶。 — Tā zài jiā hē chá. — Anh ấy uống trà ở nhà.
 
@@ -88,7 +88,7 @@ Quan hệ giữa hai khả năng được nói đến là gì?
 
 **Lưu ý:** Không dạy rằng mọi định ngữ đều bắt buộc có 的. Cụm thân thuộc hoặc tổ hợp từ cố định có thể không cần 的. Chỉ dạy mẫu có danh từ trung tâm hiện diện; không gộp cụm 的 tỉnh lược vào phạm vi đã kiểm.
 
-**Phần còn thiếu:** Cần đối chiếu chỉ số 的1, điều kiện có/không 的 và những kiểu định ngữ còn lại; chưa dạy tỉnh lược danh từ.
+**Phần còn thiếu:** Cần đối chiếu chỉ số 的1, điều kiện có/không 的 và những kiểu định ngữ còn lại. Ba ví dụ chính gồm định ngữ danh từ/tính từ; đại từ làm định ngữ có xuất hiện ở câu 我的书呢？ của unit 15 nhưng cần mẫu luyện riêng. Chưa dạy tỉnh lược danh từ.
 
 **Ví dụ 1:** 这是妹妹的电脑。 — Zhè shì mèimei de diànnǎo. — Đây là máy tính của em gái.
 
@@ -105,12 +105,12 @@ Quan hệ giữa hai khả năng được nói đến là gì?
 
 学校的 giới thiệu quan hệ giữa trường và giáo viên; không nhất thiết là sở hữu vật chất.
 
-学校的老师 trong câu chỉ ai?
-- A. Giáo viên của trường
-- B. Trường của giáo viên
-- C. Học sinh của trường
+Quan hệ nào được 学校的老师 biểu thị?
+- A. Giáo viên thuộc trường
+- B. Trường thuộc sở hữu của giáo viên
+- C. Học sinh đang học tại trường
 
-Đáp án dự kiến: A. 老师 là người được nói đến, 学校的 xác định quan hệ với trường.
+Đáp án dự kiến: A. 老师 là danh từ trung tâm; 学校的 xác định quan hệ với trường, không nói giáo viên sở hữu trường.
 
 **Ví dụ 3:** 我喜欢漂亮的衣服。 — Wǒ xǐhuan piàoliang de yīfu. — Tôi thích quần áo đẹp.
 
@@ -129,7 +129,7 @@ Quan hệ giữa hai khả năng được nói đến là gì?
 
 **Mẫu:** Câu rủ/đề nghị + 吧.
 
-吧 ở cuối các câu này làm rõ sắc thái đề nghị hoặc lời khuyên, có thể dịch là nhé, đi, nào tùy quan hệ người nói và tình huống. Đây là ứng viên chức năng đề nghị của 吧1; không gán chỉ số dựa riêng từ điển.
+吧 (ba, thanh nhẹ) ở cuối các câu này tạo sắc thái đề nghị, lời mời hoặc lời khuyên, có thể dịch là nhé, đi, nào tùy quan hệ người nói và tình huống. Không suy rằng có 吧 thì giọng điệu luôn nhẹ. Đây là ứng viên chức năng đề nghị của 吧1; không gán chỉ số dựa riêng từ điển.
 
 **Lưu ý:** Không quy định 吧 biểu thị một xác suất chắc chắn cụ thể. Sắc thái còn phụ thuộc ngữ điệu/ngữ cảnh; chưa đưa phỏng đoán và hỏi xác nhận vào phạm vi lô này.
 
@@ -146,9 +146,9 @@ Người nói đang làm gì?
 
 Đáp án dự kiến: A. 我们...吧 ở đây là lời rủ cùng đi, không phải câu hỏi địa điểm.
 
-**Ví dụ 2:** 你喝水吧。 — Nǐ hē shuǐ ba. — Bạn uống nước đi nhé.
+**Ví dụ 2:** 你喝水吧。 — Nǐ hē shuǐ ba. — Mời bạn uống nước.
 
-Trong tình huống mời nước, 吧 biểu thị lời mời hoặc đề nghị nhẹ.
+Trong tình huống mời nước, 吧 biểu thị lời mời hoặc đề nghị; ngữ cảnh tạo sắc thái lịch sự, không phải chỉ riêng 吧.
 
 吧 trong tình huống mời nước thể hiện điều gì?
 - A. Khẳng định người nghe đã uống
@@ -163,7 +163,7 @@ Trong tình huống mời nước, 吧 biểu thị lời mời hoặc đề ngh
 
 **Mẫu:** Chủ đề + 呢？ / Cụm danh từ + 呢？ / Chủ ngữ + 正在 + động từ + 呢。
 
-Trong lời hỏi tiếp, 呢 dựa vào câu vừa nêu để chuyển sang người hoặc chủ đề khác. Khi đang tìm đồ, cụm danh từ + 呢 có thể hỏi đồ đó ở đâu. Ở cuối câu kể hành động đang diễn ra, 呢 có thể nhấn mạnh tình huống hiện thời; 正在 cũng biểu thị tiếp diễn. Ba cách dùng được minh họa, chưa gán từng cách cho chỉ số 呢1/2/3 khi chưa xác minh định nghĩa chính thức.
+Trong lời hỏi tiếp, 呢 dựa vào câu vừa nêu để chuyển sang người hoặc chủ đề khác. Khi đang tìm đồ, cụm danh từ + 呢 có thể hỏi đồ đó ở đâu. Ở cuối câu kể hành động đang diễn ra, 呢 có thể nhấn mạnh tình huống hiện thời; trong ví dụ 3, 正在 trực tiếp biểu thị tiếp diễn. Ba cách dùng được minh họa, chưa gán từng cách cho chỉ số 呢1/2/3 khi chưa xác minh định nghĩa chính thức.
 
 **Lưu ý:** Không suy mọi câu có 呢 đều là câu hỏi hoặc mọi 呢 đều tự biểu thị tiếp diễn. Ngữ cảnh quyết định cách hiểu của câu rút gọn. Không đưa 正 dùng riêng vào mẫu HSK1 này.
 
@@ -173,12 +173,12 @@ Trong lời hỏi tiếp, 呢 dựa vào câu vừa nêu để chuyển sang ng�
 
 Người nói hỏi tiếp mong muốn của người nghe, dựa vào vế trước.
 
-你呢 trong tình huống chọn đồ uống hỏi gì?
-- A. Bạn đang ở đâu
-- B. Bạn muốn uống gì/có muốn uống trà không
-- C. Bạn đã mua trà chưa
+Trong tình huống chọn đồ uống, 你呢 chuyển câu hỏi sang nội dung nào?
+- A. Vị trí của người nghe
+- B. Mong muốn của người nghe về đồ uống
+- C. Việc người nghe đã mua trà
 
-Đáp án dự kiến: B. 呢 chuyển câu hỏi sang người nghe trong ngữ cảnh vừa nói về đồ uống.
+Đáp án dự kiến: B. 呢 chuyển chủ đề sang người nghe dựa vào vế trước; không xác định duy nhất một câu hỏi đầy đủ nếu thiếu thêm ngữ cảnh.
 
 **Ví dụ 2:** 我的书呢？ — Wǒ de shū ne? — Sách của tôi đâu rồi?
 
@@ -195,14 +195,16 @@ Nếu người nói đang tìm sách, câu này hỏi điều gì?
 
 正在 biểu thị tiến trình; 呢 cuối câu nhấn tình huống đang diễn ra.
 
-Câu này nói về tình trạng nào?
-- A. Bố đang nấu cơm
-- B. Bố đã nấu xong
-- C. Bố hỏi ai đang nấu
+Trong câu kể này, 呢 ở cuối câu có thể mang sắc thái gì?
+- A. Nhấn mạnh tình huống đang diễn ra
+- B. Hỏi bố đang ở đâu
+- C. Báo rằng việc nấu cơm đã kết thúc
 
-Đáp án dự kiến: A. 正在做饭 nói hành động đang diễn ra, 呢 ở cuối câu không biến câu kể thành câu hỏi.
+Đáp án dự kiến: A. 正在 trực tiếp biểu thị hành động đang diễn ra; 呢 cuối câu có thể nhấn mạnh tình huống hiện thời, không tự biểu thị hoàn thành hoặc biến câu này thành câu hỏi.
 
 ## Kiểm định và giới hạn
+Xem [hồ sơ rà soát partial03](HSK1_GRAMMAR_PARTIAL_BATCH_03_REVIEW.md): chỉnh 3 câu hỏi, 1 bản dịch và diễn giải; giữ Hanzi, Pinyin nguồn, token/role/ID/khóa. Ledger vẫn pending, chưa nhập/duyệt.
+
 5 nhóm bổ sung, 12 ví dụ/12 MCQ, khóa A/B/C 4/4/4, không trùng 70 mẫu cũ theo Hanzi bỏ dấu câu/khoảng trắng. Lũy kế 15/35 partial có draft bổ sung, 20 chưa có; reverse 30 direct/35 partial/9 gap giữ nguyên. Checker kiểm ID, trường dữ liệu, tham chiếu nguồn, ranh giới Pinyin, role/lexical anchors theo lô, mirror JSON/Markdown; không phải bộ phân tích cú pháp hoặc phê duyệt ngữ nghĩa. Cần phản biện riêng, ledger fail-closed, provenance public/private, rights, audio, device, owner; không nhập, không chấm nói hoặc tính điểm HSK.
 
 ```sh

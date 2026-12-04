@@ -71,7 +71,7 @@
             }
           ],
           "meaningVi": "Tôi muốn mua sách, còn muốn mua táo nữa.",
-          "analysisVi": "还 bổ sung một dự định mua táo sau dự định mua sách.",
+          "analysisVi": "还 nêu thêm dự định mua táo bên cạnh dự định mua sách; câu không quy định thứ tự thực hiện hai việc.",
           "role": "addition"
         },
         {
@@ -162,7 +162,7 @@
       ],
       "goal": "Phân biệt 在 dẫn thời gian và 在 dẫn địa điểm trong các câu cơ bản.",
       "pattern": "Chủ ngữ + 在 + cụm thời gian/nơi chốn + động từ.",
-      "explanation": "在 đứng trước cụm thời gian hoặc nơi chốn để xác định lúc hoặc nơi sự việc diễn ra. Trong mẫu hẹn gặp, 在 có thể được lược bỏ khi cụm thời gian đã đủ rõ; trong câu về uống trà, 在家 nêu nơi diễn ra hoạt động.",
+      "explanation": "在 đứng trước cụm thời gian hoặc nơi chốn để xác định lúc hoặc nơi sự việc diễn ra. Trong mẫu hẹn gặp, có thể nói thời gian mà không cần 在; không suy rằng 在 luôn lược được trong mọi cấu trúc. Trong câu về uống trà, 在家 nêu nơi diễn ra hoạt động.",
       "pitfall": "Không đồng nhất 在 trước cụm thời gian/nơi chốn với phó từ đang đứng trước động từ. Không khẳng định cụm địa điểm luôn luôn phải đứng trước mọi động từ trong mọi kết cấu tiếng Trung.",
       "remaining": "Còn kiểm cấu trúc cụm giới-tân và các vị trí khác của 在; không đồng nhất chức năng động từ chỉ vị trí.",
       "status": "draft",
@@ -254,7 +254,7 @@
             "Người được gặp"
           ],
           "correctIndex": 0,
-          "explanationVi": "下午三点 là thời điểm hẹn; 在 dẫn thời gian, có thể lược trong câu tương tự."
+          "explanationVi": "下午三点 là thời điểm hẹn; 在 dẫn thời gian, không phải phó từ tiếp diễn. Riêng mẫu hẹn gặp này có thể lược 在."
         },
         {
           "id": "hsk1-grammar-partial-12-q-2",
@@ -282,7 +282,7 @@
       "pattern": "Danh từ/đại từ/tính từ làm định ngữ + 的 + danh từ.",
       "explanation": "的 trong các mẫu nối người sở hữu, quan hệ hoặc đặc điểm với danh từ được bổ nghĩa. Không phải mọi 的 đều phải dịch là của: trong 漂亮的衣服, 的 nối đặc điểm với danh từ.",
       "pitfall": "Không dạy rằng mọi định ngữ đều bắt buộc có 的. Cụm thân thuộc hoặc tổ hợp từ cố định có thể không cần 的. Chỉ dạy mẫu có danh từ trung tâm hiện diện; không gộp cụm 的 tỉnh lược vào phạm vi đã kiểm.",
-      "remaining": "Cần đối chiếu chỉ số 的1, điều kiện có/không 的 và những kiểu định ngữ còn lại; chưa dạy tỉnh lược danh từ.",
+      "remaining": "Cần đối chiếu chỉ số 的1, điều kiện có/không 的 và những kiểu định ngữ còn lại. Ba ví dụ chính gồm định ngữ danh từ/tính từ; đại từ làm định ngữ có xuất hiện ở câu 我的书呢？ của unit 15 nhưng cần mẫu luyện riêng. Chưa dạy tỉnh lược danh từ.",
       "status": "draft",
       "examples": [
         {
@@ -407,14 +407,14 @@
         {
           "id": "hsk1-grammar-partial-13-q-2",
           "exampleId": "hsk1-grammar-partial-13-ex-2",
-          "promptVi": "学校的老师 trong câu chỉ ai?",
+          "promptVi": "Quan hệ nào được 学校的老师 biểu thị?",
           "optionsVi": [
-            "Giáo viên của trường",
-            "Trường của giáo viên",
-            "Học sinh của trường"
+            "Giáo viên thuộc trường",
+            "Trường thuộc sở hữu của giáo viên",
+            "Học sinh đang học tại trường"
           ],
           "correctIndex": 0,
-          "explanationVi": "老师 là người được nói đến, 学校的 xác định quan hệ với trường."
+          "explanationVi": "老师 là danh từ trung tâm; 学校的 xác định quan hệ với trường, không nói giáo viên sở hữu trường."
         },
         {
           "id": "hsk1-grammar-partial-13-q-3",
@@ -440,7 +440,7 @@
       ],
       "goal": "Nhận diện lời rủ hoặc đề nghị có 吧 ở cuối câu.",
       "pattern": "Câu rủ/đề nghị + 吧.",
-      "explanation": "吧 ở cuối các câu này làm rõ sắc thái đề nghị hoặc lời khuyên, có thể dịch là nhé, đi, nào tùy quan hệ người nói và tình huống. Đây là ứng viên chức năng đề nghị của 吧1; không gán chỉ số dựa riêng từ điển.",
+      "explanation": "吧 (ba, thanh nhẹ) ở cuối các câu này tạo sắc thái đề nghị, lời mời hoặc lời khuyên, có thể dịch là nhé, đi, nào tùy quan hệ người nói và tình huống. Không suy rằng có 吧 thì giọng điệu luôn nhẹ. Đây là ứng viên chức năng đề nghị của 吧1; không gán chỉ số dựa riêng từ điển.",
       "pitfall": "Không quy định 吧 biểu thị một xác suất chắc chắn cụ thể. Sắc thái còn phụ thuộc ngữ điệu/ngữ cảnh; chưa đưa phỏng đoán và hỏi xác nhận vào phạm vi lô này.",
       "remaining": "Cần xác minh ranh giới 吧1/吧2 và nghe ngữ điệu thật; không chấm nói.",
       "status": "draft",
@@ -501,8 +501,8 @@
               "pinyin": "ba"
             }
           ],
-          "meaningVi": "Bạn uống nước đi nhé.",
-          "analysisVi": "Trong tình huống mời nước, 吧 biểu thị lời mời hoặc đề nghị nhẹ.",
+          "meaningVi": "Mời bạn uống nước.",
+          "analysisVi": "Trong tình huống mời nước, 吧 biểu thị lời mời hoặc đề nghị; ngữ cảnh tạo sắc thái lịch sự, không phải chỉ riêng 吧.",
           "role": "advice"
         }
       ],
@@ -543,7 +543,7 @@
       ],
       "goal": "Phân biệt hỏi tiếp, hỏi về vị trí trong ngữ cảnh tìm đồ và nhấn tình huống đang diễn ra.",
       "pattern": "Chủ đề + 呢？ / Cụm danh từ + 呢？ / Chủ ngữ + 正在 + động từ + 呢。",
-      "explanation": "Trong lời hỏi tiếp, 呢 dựa vào câu vừa nêu để chuyển sang người hoặc chủ đề khác. Khi đang tìm đồ, cụm danh từ + 呢 có thể hỏi đồ đó ở đâu. Ở cuối câu kể hành động đang diễn ra, 呢 có thể nhấn mạnh tình huống hiện thời; 正在 cũng biểu thị tiếp diễn. Ba cách dùng được minh họa, chưa gán từng cách cho chỉ số 呢1/2/3 khi chưa xác minh định nghĩa chính thức.",
+      "explanation": "Trong lời hỏi tiếp, 呢 dựa vào câu vừa nêu để chuyển sang người hoặc chủ đề khác. Khi đang tìm đồ, cụm danh từ + 呢 có thể hỏi đồ đó ở đâu. Ở cuối câu kể hành động đang diễn ra, 呢 có thể nhấn mạnh tình huống hiện thời; trong ví dụ 3, 正在 trực tiếp biểu thị tiếp diễn. Ba cách dùng được minh họa, chưa gán từng cách cho chỉ số 呢1/2/3 khi chưa xác minh định nghĩa chính thức.",
       "pitfall": "Không suy mọi câu có 呢 đều là câu hỏi hoặc mọi 呢 đều tự biểu thị tiếp diễn. Ngữ cảnh quyết định cách hiểu của câu rút gọn. Không đưa 正 dùng riêng vào mẫu HSK1 này.",
       "remaining": "Còn xác minh từng chỉ số nghĩa và các cấu trúc tiếp diễn PDF388; nghe ngữ điệu, luyện sản sinh theo ngữ cảnh.",
       "status": "draft",
@@ -653,14 +653,14 @@
         {
           "id": "hsk1-grammar-partial-15-q-1",
           "exampleId": "hsk1-grammar-partial-15-ex-1",
-          "promptVi": "你呢 trong tình huống chọn đồ uống hỏi gì?",
+          "promptVi": "Trong tình huống chọn đồ uống, 你呢 chuyển câu hỏi sang nội dung nào?",
           "optionsVi": [
-            "Bạn đang ở đâu",
-            "Bạn muốn uống gì/có muốn uống trà không",
-            "Bạn đã mua trà chưa"
+            "Vị trí của người nghe",
+            "Mong muốn của người nghe về đồ uống",
+            "Việc người nghe đã mua trà"
           ],
           "correctIndex": 1,
-          "explanationVi": "呢 chuyển câu hỏi sang người nghe trong ngữ cảnh vừa nói về đồ uống."
+          "explanationVi": "呢 chuyển chủ đề sang người nghe dựa vào vế trước; không xác định duy nhất một câu hỏi đầy đủ nếu thiếu thêm ngữ cảnh."
         },
         {
           "id": "hsk1-grammar-partial-15-q-2",
@@ -677,14 +677,14 @@
         {
           "id": "hsk1-grammar-partial-15-q-3",
           "exampleId": "hsk1-grammar-partial-15-ex-3",
-          "promptVi": "Câu này nói về tình trạng nào?",
+          "promptVi": "Trong câu kể này, 呢 ở cuối câu có thể mang sắc thái gì?",
           "optionsVi": [
-            "Bố đang nấu cơm",
-            "Bố đã nấu xong",
-            "Bố hỏi ai đang nấu"
+            "Nhấn mạnh tình huống đang diễn ra",
+            "Hỏi bố đang ở đâu",
+            "Báo rằng việc nấu cơm đã kết thúc"
           ],
           "correctIndex": 0,
-          "explanationVi": "正在做饭 nói hành động đang diễn ra, 呢 ở cuối câu không biến câu kể thành câu hỏi."
+          "explanationVi": "正在 trực tiếp biểu thị hành động đang diễn ra; 呢 cuối câu có thể nhấn mạnh tình huống hiện thời, không tự biểu thị hoàn thành hoặc biến câu này thành câu hỏi."
         }
       ]
     }
