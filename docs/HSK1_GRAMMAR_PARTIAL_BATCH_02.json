@@ -1,0 +1,1089 @@
+{
+  "format": "pvt-hsk1-grammar-partial-batch-v1",
+  "batch": "02",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "source": {
+    "pdfPage": 386,
+    "grammarReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466"
+  },
+  "units": [
+    {
+      "id": "hsk1-grammar-partial-06",
+      "reverseId": "R1-386-06",
+      "status": "draft",
+      "title": "Từ ly hợp trong sinh hoạt",
+      "focus": "离合词",
+      "targets": [
+        "看病",
+        "睡觉",
+        "说话",
+        "上课",
+        "下课",
+        "上班",
+        "下班",
+        "生病"
+      ],
+      "goal": "Hiểu tám từ ly hợp trong tình huống sinh hoạt; nhận diện một dạng tách có 了.",
+      "pattern": "Dạng liền: 看病/睡觉/...; dạng tách minh họa: 看 + 了 + 病.",
+      "explanation": "Các từ trong nhóm có thành phần động từ và thành phần phía sau liên hệ chặt. Một số cách dùng cho phép chèn thành phần vào giữa; 看病 có mẫu 看了病 trong câu kể việc đi khám đã xảy ra. 上课/下课 đối lập thời điểm vào học/tan học; 上班/下班 đối lập bắt đầu/kết thúc làm việc. 生病 chỉ bị ốm, 看病 trong ngữ cảnh người bệnh là đi khám.",
+      "pitfall": "Không bắt buộc tách mọi từ ly hợp khi có 了, không suy mọi động từ hai chữ đều có thể tách hoặc mọi dạng tách đều tự nhiên. Ví dụ liền và tách được phân tích riêng theo tình huống; phân biệt 了 sau cả cụm với 了 chèn giữa, chưa dạy toàn bộ hệ trợ từ. Pinyin của cụm liền theo mục từ dự án; dạng tách có khoảng cách từ.",
+      "remaining": "Đã có ví dụ cho đủ tám mục, một dạng tách minh họa. Còn phải rà khả năng tách và phối hợp trợ từ/thời lượng riêng của từng từ; không gộp các từ ngoài danh sách này vào mục chính thức.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-06-ex-1",
+          "hanzi": "她生病了，想去医院看病。",
+          "pinyinStandard": "Tā shēngbìng le, xiǎng qù yīyuàn kànbìng.",
+          "meaningVi": "Cô ấy bị ốm rồi, muốn đến bệnh viện khám bệnh.",
+          "analysisVi": "生病 chỉ tình trạng bị ốm; 看病 là đi khám trong ngữ cảnh này.",
+          "tokens": [
+            {
+              "hanzi": "她",
+              "referenceId": 202,
+              "pinyin": "tā"
+            },
+            {
+              "hanzi": "生病",
+              "referenceId": 183,
+              "pinyin": "shēngbìng"
+            },
+            {
+              "hanzi": "了",
+              "referenceId": 108,
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "想",
+              "referenceId": 233,
+              "pinyin": "xiǎng"
+            },
+            {
+              "hanzi": "去",
+              "referenceId": 167,
+              "pinyin": "qù"
+            },
+            {
+              "hanzi": "医院",
+              "referenceId": 257,
+              "pinyin": "yīyuàn"
+            },
+            {
+              "hanzi": "看病",
+              "referenceId": 100,
+              "pinyin": "kànbìng"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-06-ex-2",
+          "hanzi": "昨天我去医院看了病。",
+          "pinyinStandard": "Zuótiān wǒ qù yīyuàn kàn le bìng.",
+          "meaningVi": "Hôm qua tôi đã đến bệnh viện khám bệnh.",
+          "analysisVi": "看了病 là dạng tách của 看病 trong câu này; 了 nằm giữa 看 và 病.",
+          "tokens": [
+            {
+              "hanzi": "昨天",
+              "referenceId": 297,
+              "pinyin": "zuótiān"
+            },
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "去",
+              "referenceId": 167,
+              "pinyin": "qù"
+            },
+            {
+              "hanzi": "医院",
+              "referenceId": 257,
+              "pinyin": "yīyuàn"
+            },
+            {
+              "hanzi": "看",
+              "referenceId": 99,
+              "pinyin": "kàn"
+            },
+            {
+              "hanzi": "了",
+              "referenceId": 108,
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "病",
+              "referenceId": 12,
+              "pinyin": "bìng"
+            }
+          ],
+          "split": {
+            "target": "看病",
+            "start": 4,
+            "end": 7
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-06-ex-3",
+          "hanzi": "上午八点上课，十点下课。",
+          "pinyinStandard": "Shàngwǔ bā diǎn shàngkè, shí diǎn xiàkè.",
+          "meaningVi": "Buổi sáng vào học lúc tám giờ, tan học lúc mười giờ.",
+          "analysisVi": "上课 và 下课 là hai hoạt động có quan hệ với buổi học.",
+          "tokens": [
+            {
+              "hanzi": "上午",
+              "referenceId": 178,
+              "pinyin": "shàngwǔ"
+            },
+            {
+              "hanzi": "八",
+              "referenceId": 2,
+              "pinyin": "bā"
+            },
+            {
+              "hanzi": "点",
+              "referenceId": 33,
+              "pinyin": "diǎn"
+            },
+            {
+              "hanzi": "上课",
+              "referenceId": 177,
+              "pinyin": "shàngkè"
+            },
+            {
+              "hanzi": "十",
+              "referenceId": 184,
+              "pinyin": "shí"
+            },
+            {
+              "hanzi": "点",
+              "referenceId": 33,
+              "pinyin": "diǎn"
+            },
+            {
+              "hanzi": "下课",
+              "referenceId": 229,
+              "pinyin": "xiàkè"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-06-ex-4",
+          "hanzi": "爸爸七点上班，下午五点下班。",
+          "pinyinStandard": "Bàba qī diǎn shàngbān, xiàwǔ wǔ diǎn xiàbān.",
+          "meaningVi": "Bố bắt đầu làm việc lúc bảy giờ, tan làm lúc năm giờ chiều.",
+          "analysisVi": "上班/下班 chỉ thời điểm bắt đầu và kết thúc làm việc trong câu.",
+          "tokens": [
+            {
+              "hanzi": "爸爸",
+              "referenceId": 3,
+              "pinyin": "bàba"
+            },
+            {
+              "hanzi": "七",
+              "referenceId": 160,
+              "pinyin": "qī"
+            },
+            {
+              "hanzi": "点",
+              "referenceId": 33,
+              "pinyin": "diǎn"
+            },
+            {
+              "hanzi": "上班",
+              "referenceId": 176,
+              "pinyin": "shàngbān"
+            },
+            {
+              "hanzi": "下午",
+              "referenceId": 230,
+              "pinyin": "xiàwǔ"
+            },
+            {
+              "hanzi": "五",
+              "referenceId": 223,
+              "pinyin": "wǔ"
+            },
+            {
+              "hanzi": "点",
+              "referenceId": 33,
+              "pinyin": "diǎn"
+            },
+            {
+              "hanzi": "下班",
+              "referenceId": 228,
+              "pinyin": "xiàbān"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-06-ex-5",
+          "hanzi": "妈妈在睡觉。",
+          "pinyinStandard": "Māma zài shuìjiào.",
+          "meaningVi": "Mẹ đang ngủ.",
+          "analysisVi": "睡觉 dùng dạng liền trong câu biểu thị hoạt động đang diễn ra.",
+          "tokens": [
+            {
+              "hanzi": "妈妈",
+              "referenceId": 114,
+              "pinyin": "māma"
+            },
+            {
+              "hanzi": "在",
+              "referenceId": 271,
+              "pinyin": "zài"
+            },
+            {
+              "hanzi": "睡觉",
+              "referenceId": 195,
+              "pinyin": "shuìjiào"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-06-ex-6",
+          "hanzi": "他们在说话。",
+          "pinyinStandard": "Tāmen zài shuōhuà.",
+          "meaningVi": "Họ đang nói chuyện.",
+          "analysisVi": "说话 dùng liền để nêu hành động nói chuyện.",
+          "tokens": [
+            {
+              "hanzi": "他们",
+              "referenceId": 203,
+              "pinyin": "tāmen"
+            },
+            {
+              "hanzi": "在",
+              "referenceId": 271,
+              "pinyin": "zài"
+            },
+            {
+              "hanzi": "说话",
+              "referenceId": 197,
+              "pinyin": "shuōhuà"
+            }
+          ],
+          "split": null
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-06-q-1",
+          "exampleId": "hsk1-grammar-partial-06-ex-1",
+          "promptVi": "Câu nêu tình huống nào?",
+          "optionsVi": [
+            "Cô ấy muốn đến trường",
+            "Cô ấy bị ốm, muốn đi khám",
+            "Cô ấy đang đi làm"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "生病了 nêu tình trạng; 想去医院看病 nêu mong muốn đi khám."
+        },
+        {
+          "id": "hsk1-grammar-partial-06-q-2",
+          "exampleId": "hsk1-grammar-partial-06-ex-2",
+          "promptVi": "Trong 看了病, 了 nằm ở vị trí nào?",
+          "optionsVi": [
+            "Giữa 看 và 病",
+            "Trước 看",
+            "Sau 病"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Chuỗi 看 + 了 + 病 biểu thị một cách dùng tách. Không kết luận mọi dạng 了 sau cụm đều sai."
+        },
+        {
+          "id": "hsk1-grammar-partial-06-q-3",
+          "exampleId": "hsk1-grammar-partial-06-ex-3",
+          "promptVi": "下课 trong lịch này chỉ sự kiện nào?",
+          "optionsVi": [
+            "Bắt đầu đi làm",
+            "Bắt đầu buổi học",
+            "Kết thúc buổi học"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "下课 chỉ lúc kết thúc buổi học; 上课 chỉ vào học."
+        },
+        {
+          "id": "hsk1-grammar-partial-06-q-4",
+          "exampleId": "hsk1-grammar-partial-06-ex-4",
+          "promptVi": "Cặp từ chỉ bắt đầu làm việc và tan làm là gì?",
+          "optionsVi": [
+            "上课、下课",
+            "上班、下班",
+            "看病、生病"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "上班 và 下班 nói về việc làm, không phải buổi học hay bệnh."
+        },
+        {
+          "id": "hsk1-grammar-partial-06-q-5",
+          "exampleId": "hsk1-grammar-partial-06-ex-5",
+          "promptVi": "睡觉 biểu thị hoạt động nào?",
+          "optionsVi": [
+            "Đọc sách",
+            "Ăn cơm",
+            "Ngủ"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "睡觉 nghĩa là ngủ/đi ngủ tùy ngữ cảnh; 在 ở đây biểu thị đang ngủ."
+        },
+        {
+          "id": "hsk1-grammar-partial-06-q-6",
+          "exampleId": "hsk1-grammar-partial-06-ex-6",
+          "promptVi": "说话 chỉ hoạt động nào?",
+          "optionsVi": [
+            "Nói chuyện",
+            "Viết chữ",
+            "Ngủ"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "说话 chỉ hành động nói hoặc nói chuyện; không phải viết hay ngủ."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-07",
+      "reverseId": "R1-386-13",
+      "status": "draft",
+      "title": "Lượng từ thời gian",
+      "focus": "时量词",
+      "targets": [
+        "日",
+        "号",
+        "岁",
+        "点",
+        "分",
+        "年",
+        "天"
+      ],
+      "goal": "Phân biệt ngày trong lịch, tuổi, giờ/phút trên đồng hồ và khoảng thời gian.",
+      "pattern": "Tháng + số + 日/号; số + 岁; số + 点 + số + 分; số + 年/天.",
+      "explanation": "日/号 trong hai mẫu ngày tháng nêu ngày trong lịch; 日 thường gặp trong văn bản và 号 thường gặp trong giao tiếp, không phải phân chia tuyệt đối. 岁 nêu tuổi. 点/分 trong mẫu giờ giấc nêu mốc giờ/phút; 年/天 có thể đo khoảng thời gian trong ví dụ, cũng có thể dùng trong biểu thức lịch ở ngữ cảnh khác. Dùng 零 khi nêu phút 05 trong mẫu này.",
+      "pitfall": "Không thêm 个 vào 三年/两天/六岁 trong các mẫu cơ bản. Phân biệt 九点零五分 là mốc 9:05 với lượng thời gian, không coi mọi 分 là phút vì từ có nhiều nghĩa. Không nói 两点 là cách biểu đạt duy nhất trong mọi ngữ cảnh. Pinyin ví dụ giữ dạng mục từ; mốc ngày giờ đều là tình huống giả định, không phải thông báo lịch thật.",
+      "remaining": "Đã minh họa đủ 7 mục; còn rà ngày/giờ và cấu trúc thời lượng ở các mục câu tương ứng PDF387–388; không đưa 一刻/差 vào phần này.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-07-ex-1",
+          "hanzi": "我五月三日去医院。",
+          "pinyinStandard": "Wǒ wǔ yuè sān rì qù yīyuàn.",
+          "meaningVi": "Tôi đi bệnh viện vào ngày 3 tháng 5.",
+          "analysisVi": "Ví dụ lịch hẹn giả định: 日 đi sau số ngày trong tháng.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "五",
+              "referenceId": 223,
+              "pinyin": "wǔ"
+            },
+            {
+              "hanzi": "月",
+              "referenceId": 269,
+              "pinyin": "yuè"
+            },
+            {
+              "hanzi": "三",
+              "referenceId": 173,
+              "pinyin": "sān"
+            },
+            {
+              "hanzi": "日",
+              "referenceId": 172,
+              "pinyin": "rì"
+            },
+            {
+              "hanzi": "去",
+              "referenceId": 167,
+              "pinyin": "qù"
+            },
+            {
+              "hanzi": "医院",
+              "referenceId": 257,
+              "pinyin": "yīyuàn"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-07-ex-2",
+          "hanzi": "他六月八号来。",
+          "pinyinStandard": "Tā liù yuè bā hào lái.",
+          "meaningVi": "Anh ấy đến vào ngày 8 tháng 6.",
+          "analysisVi": "Ví dụ lịch giả định: 号 chỉ ngày trong tháng.",
+          "tokens": [
+            {
+              "hanzi": "他",
+              "referenceId": 200,
+              "pinyin": "tā"
+            },
+            {
+              "hanzi": "六",
+              "referenceId": 113,
+              "pinyin": "liù"
+            },
+            {
+              "hanzi": "月",
+              "referenceId": 269,
+              "pinyin": "yuè"
+            },
+            {
+              "hanzi": "八",
+              "referenceId": 2,
+              "pinyin": "bā"
+            },
+            {
+              "hanzi": "号",
+              "referenceId": 76,
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "来",
+              "referenceId": 106,
+              "pinyin": "lái"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-07-ex-3",
+          "hanzi": "我妹妹今年六岁。",
+          "pinyinStandard": "Wǒ mèimei jīnnián liù suì.",
+          "meaningVi": "Em gái tôi năm nay sáu tuổi.",
+          "analysisVi": "六岁 nêu tuổi; 今年 xác định năm đang xét.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "妹妹",
+              "referenceId": 123,
+              "pinyin": "mèimei"
+            },
+            {
+              "hanzi": "今年",
+              "referenceId": 93,
+              "pinyin": "jīnnián"
+            },
+            {
+              "hanzi": "六",
+              "referenceId": 113,
+              "pinyin": "liù"
+            },
+            {
+              "hanzi": "岁",
+              "referenceId": 199,
+              "pinyin": "suì"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-07-ex-4",
+          "hanzi": "上午九点零五分上课。",
+          "pinyinStandard": "Shàngwǔ jiǔ diǎn líng wǔ fēn shàngkè.",
+          "meaningVi": "Buổi sáng vào học lúc 9 giờ 05 phút.",
+          "analysisVi": "点 và 分 biểu thị mốc đồng hồ; 零 báo phút 05.",
+          "tokens": [
+            {
+              "hanzi": "上午",
+              "referenceId": 178,
+              "pinyin": "shàngwǔ"
+            },
+            {
+              "hanzi": "九",
+              "referenceId": 95,
+              "pinyin": "jiǔ"
+            },
+            {
+              "hanzi": "点",
+              "referenceId": 33,
+              "pinyin": "diǎn"
+            },
+            {
+              "hanzi": "零",
+              "referenceId": 112,
+              "pinyin": "líng"
+            },
+            {
+              "hanzi": "五",
+              "referenceId": 223,
+              "pinyin": "wǔ"
+            },
+            {
+              "hanzi": "分",
+              "referenceId": 55,
+              "pinyin": "fēn"
+            },
+            {
+              "hanzi": "上课",
+              "referenceId": 177,
+              "pinyin": "shàngkè"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-07-ex-5",
+          "hanzi": "我在中国学习了三年。",
+          "pinyinStandard": "Wǒ zài Zhōngguó xuéxí le sān nián.",
+          "meaningVi": "Tôi đã học ở Trung Quốc ba năm.",
+          "analysisVi": "三年 chỉ khoảng thời gian học; không tự suy hoạt động đã kết thúc hẳn.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "在",
+              "referenceId": 271,
+              "pinyin": "zài"
+            },
+            {
+              "hanzi": "中国",
+              "referenceId": 289,
+              "pinyin": "Zhōngguó"
+            },
+            {
+              "hanzi": "学习",
+              "referenceId": 249,
+              "pinyin": "xuéxí"
+            },
+            {
+              "hanzi": "了",
+              "referenceId": 108,
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "三",
+              "referenceId": 173,
+              "pinyin": "sān"
+            },
+            {
+              "hanzi": "年",
+              "referenceId": 149,
+              "pinyin": "nián"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-07-ex-6",
+          "hanzi": "我想休息两天。",
+          "pinyinStandard": "Wǒ xiǎng xiūxi liǎng tiān.",
+          "meaningVi": "Tôi muốn nghỉ hai ngày.",
+          "analysisVi": "两天 chỉ khoảng thời gian muốn nghỉ.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "想",
+              "referenceId": 233,
+              "pinyin": "xiǎng"
+            },
+            {
+              "hanzi": "休息",
+              "referenceId": 246,
+              "pinyin": "xiūxi"
+            },
+            {
+              "hanzi": "两",
+              "referenceId": 111,
+              "pinyin": "liǎng"
+            },
+            {
+              "hanzi": "天",
+              "referenceId": 207,
+              "pinyin": "tiān"
+            }
+          ],
+          "split": null
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-07-q-1",
+          "exampleId": "hsk1-grammar-partial-07-ex-1",
+          "promptVi": "三日 trong mẫu 五月三日 chỉ gì?",
+          "optionsVi": [
+            "Khoảng ba tháng",
+            "Ba giờ",
+            "Ngày mùng ba trong tháng"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "五月三日 là ngày 3 tháng 5 trong lịch; không phải khoảng ba ngày."
+        },
+        {
+          "id": "hsk1-grammar-partial-07-q-2",
+          "exampleId": "hsk1-grammar-partial-07-ex-2",
+          "promptVi": "八号 trong câu chỉ gì?",
+          "optionsVi": [
+            "Ngày mùng tám trong tháng",
+            "Tám giờ",
+            "Tám tuổi"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "六月八号 là ngày 8 tháng 6; 号 không phải 点 hay 岁."
+        },
+        {
+          "id": "hsk1-grammar-partial-07-q-3",
+          "exampleId": "hsk1-grammar-partial-07-ex-3",
+          "promptVi": "岁 dùng với số 六 để biểu thị điều gì?",
+          "optionsVi": [
+            "Ngày sinh",
+            "Tuổi",
+            "Số giờ"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "六岁 là sáu tuổi, không phải sáu ngày hay sáu giờ."
+        },
+        {
+          "id": "hsk1-grammar-partial-07-q-4",
+          "exampleId": "hsk1-grammar-partial-07-ex-4",
+          "promptVi": "九点零五分 là mốc thời gian nào?",
+          "optionsVi": [
+            "9 giờ 50 phút",
+            "Khoảng 5 giờ",
+            "9 giờ 05 phút"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "九点 là 9 giờ; 零五分 là 05 phút trên đồng hồ."
+        },
+        {
+          "id": "hsk1-grammar-partial-07-q-5",
+          "exampleId": "hsk1-grammar-partial-07-ex-5",
+          "promptVi": "三年 trong câu dùng để biểu thị điều gì?",
+          "optionsVi": [
+            "Ba tuổi",
+            "Khoảng thời gian ba năm",
+            "Năm thứ ba của một lịch"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "三年 là lượng thời gian của hoạt động 学习, không phải tuổi."
+        },
+        {
+          "id": "hsk1-grammar-partial-07-q-6",
+          "exampleId": "hsk1-grammar-partial-07-ex-6",
+          "promptVi": "两天 trực tiếp nêu điều gì?",
+          "optionsVi": [
+            "Khoảng thời gian muốn nghỉ",
+            "Hai giờ",
+            "Ngày mùng hai trong tháng"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "两天 là hai ngày, ở đây đo thời lượng nghỉ."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-08",
+      "reverseId": "R1-386-14",
+      "status": "draft",
+      "title": "Phó từ mức độ cơ bản",
+      "focus": "程度副词",
+      "targets": [
+        "很",
+        "太",
+        "真",
+        "非常"
+      ],
+      "goal": "Hiểu tác dụng của bốn phó từ trước vị ngữ trong ngữ cảnh cơ bản.",
+      "pattern": "很/非常 + tính từ hoặc một số động từ tâm lý; 真 + tính từ; 太 + tính từ + 了 trong mẫu cảm thán.",
+      "explanation": "很 thường biểu thị mức độ hoặc giúp câu vị ngữ tính từ tự nhiên, không nhất thiết nhấn mạnh rất trong mọi câu. 非常 nhấn mạnh mức độ; 真 trong ví dụ nêu đánh giá cảm thán chân thực; 太...了 có thể thể hiện mức độ quá cao hoặc cảm thán mạnh tùy tình huống. Các phó từ đứng trước thành phần được bổ nghĩa trong mẫu.",
+      "pitfall": "Không lập thang cứng buộc 很/真/太/非常 luôn có cùng thứ tự mức độ. 太 không luôn mang ý chê và không bắt buộc có 了 ở mọi cấu trúc. Không mở rộng 最 ở phần HSK1 này. Có thể biến điệu thanh 3 trong lời nói, không thay đổi Pinyin mục từ hoặc tự chấm âm.",
+      "remaining": "Bổ sung bốn phó từ thuộc nhóm; 有（一）点儿 đã có draft riêng, vẫn phải rà kết hợp với vị ngữ, phủ định và ngữ dụng.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-08-ex-1",
+          "hanzi": "今天很热。",
+          "pinyinStandard": "Jīntiān hěn rè.",
+          "meaningVi": "Hôm nay nóng.",
+          "analysisVi": "很 đứng trước 热, câu có thể là nhận xét thông thường hoặc nhấn mức độ tùy ngữ cảnh.",
+          "tokens": [
+            {
+              "hanzi": "今天",
+              "referenceId": 94,
+              "pinyin": "jīntiān"
+            },
+            {
+              "hanzi": "很",
+              "referenceId": 79,
+              "pinyin": "hěn"
+            },
+            {
+              "hanzi": "热",
+              "referenceId": 169,
+              "pinyin": "rè"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-08-ex-2",
+          "hanzi": "这件衣服太贵了！",
+          "pinyinStandard": "Zhè jiàn yīfu tài guì le!",
+          "meaningVi": "Món quần áo này đắt quá!",
+          "analysisVi": "太...了 biểu thị cảm thán về mức giá cao.",
+          "tokens": [
+            {
+              "hanzi": "这",
+              "referenceId": 279,
+              "pinyin": "zhè"
+            },
+            {
+              "hanzi": "件",
+              "referenceId": 89,
+              "pinyin": "jiàn"
+            },
+            {
+              "hanzi": "衣服",
+              "referenceId": 255,
+              "pinyin": "yīfu"
+            },
+            {
+              "hanzi": "太",
+              "referenceId": 206,
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "referenceId": 65,
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "referenceId": 108,
+              "pinyin": "le"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-08-ex-3",
+          "hanzi": "这个包子真好吃！",
+          "pinyinStandard": "Zhège bāozi zhēn hǎochī!",
+          "meaningVi": "Cái bánh bao này ngon thật!",
+          "analysisVi": "真 nhấn mạnh đánh giá của người nói trước 好吃.",
+          "tokens": [
+            {
+              "hanzi": "这个",
+              "referenceId": 281,
+              "pinyin": "zhège"
+            },
+            {
+              "hanzi": "包子",
+              "referenceId": 8,
+              "pinyin": "bāozi"
+            },
+            {
+              "hanzi": "真",
+              "referenceId": 285,
+              "pinyin": "zhēn"
+            },
+            {
+              "hanzi": "好吃",
+              "referenceId": 72,
+              "pinyin": "hǎochī"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-08-ex-4",
+          "hanzi": "我非常喜欢汉语。",
+          "pinyinStandard": "Wǒ fēicháng xǐhuan Hànyǔ.",
+          "meaningVi": "Tôi rất thích tiếng Trung.",
+          "analysisVi": "非常 đứng trước 喜欢, một động từ biểu thị tâm lý.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "非常",
+              "referenceId": 53,
+              "pinyin": "fēicháng"
+            },
+            {
+              "hanzi": "喜欢",
+              "referenceId": 225,
+              "pinyin": "xǐhuan"
+            },
+            {
+              "hanzi": "汉语",
+              "referenceId": 69,
+              "pinyin": "Hànyǔ"
+            }
+          ],
+          "split": null
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-08-q-1",
+          "exampleId": "hsk1-grammar-partial-08-ex-1",
+          "promptVi": "很 trong câu đứng trước từ nào để bổ nghĩa?",
+          "optionsVi": [
+            "今天",
+            "热",
+            "Không có từ được bổ nghĩa"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "很 bổ nghĩa cho 热 trong vị ngữ, không bổ nghĩa cho 今天."
+        },
+        {
+          "id": "hsk1-grammar-partial-08-q-2",
+          "exampleId": "hsk1-grammar-partial-08-ex-2",
+          "promptVi": "Người nói trực tiếp bày tỏ nhận xét gì?",
+          "optionsVi": [
+            "Quần áo quá rẻ",
+            "Quần áo đã được mua",
+            "Quần áo đắt quá"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "太贵了 thể hiện đánh giá mức giá cao; câu không nói đã mua."
+        },
+        {
+          "id": "hsk1-grammar-partial-08-q-3",
+          "exampleId": "hsk1-grammar-partial-08-ex-3",
+          "promptVi": "真 trong câu có tác dụng nào?",
+          "optionsVi": [
+            "Nhấn mạnh lời khen ngon",
+            "Chỉ thời điểm ăn",
+            "Phủ định lời khen"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "真好吃 là lời nhận xét cảm thán, nhấn mạnh sự ngon."
+        },
+        {
+          "id": "hsk1-grammar-partial-08-q-4",
+          "exampleId": "hsk1-grammar-partial-08-ex-4",
+          "promptVi": "非常 bổ nghĩa trực tiếp cho thành phần nào?",
+          "optionsVi": [
+            "喜欢",
+            "我",
+            "汉语"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "非常喜欢 biểu thị mức độ yêu thích, không bổ nghĩa cho danh từ 汉语."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-09",
+      "reverseId": "R1-386-17",
+      "status": "draft",
+      "title": "Phó từ biểu thị đang diễn ra",
+      "focus": "时间副词",
+      "targets": [
+        "在",
+        "正在"
+      ],
+      "goal": "Nhận biết 在 và 正在 trước hành động đang diễn ra.",
+      "pattern": "Chủ ngữ + 在/正在 + động từ (có thể kèm tân ngữ).",
+      "explanation": "在 và 正在 trong mẫu đứng trước vị ngữ chỉ hành động đang diễn ra ở thời điểm được nói tới. 正在 làm rõ tính đang diễn ra. 在 còn có chức năng chỉ nơi chốn khi đứng trước cụm nơi chốn; cần nhìn thành phần theo sau và ngữ cảnh.",
+      "pitfall": "Không đồng nhất mọi 在 với nghĩa đang. Không cần thêm 呢 trong hai câu này; không đưa 正 dùng riêng vào mẫu HSK1 đang kiểm. Không dùng quy tắc tuyệt đối rằng mọi động từ đều đi được với 正在 hoặc mọi trạng thái đều cấm; chọn hành động có ngữ cảnh rõ.",
+      "remaining": "Hai mẫu khẳng định cơ bản; chức năng giới từ 在, phủ định, 在/正在...呢 và 呢 đứng riêng cần rà theo các đơn vị khác.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-09-ex-1",
+          "hanzi": "他在写汉字。",
+          "pinyinStandard": "Tā zài xiě Hànzì.",
+          "meaningVi": "Anh ấy đang viết chữ Hán.",
+          "analysisVi": "在 đứng trước hành động 写汉字.",
+          "tokens": [
+            {
+              "hanzi": "他",
+              "referenceId": 200,
+              "pinyin": "tā"
+            },
+            {
+              "hanzi": "在",
+              "referenceId": 271,
+              "pinyin": "zài"
+            },
+            {
+              "hanzi": "写",
+              "referenceId": 240,
+              "pinyin": "xiě"
+            },
+            {
+              "hanzi": "汉字",
+              "referenceId": 70,
+              "pinyin": "Hànzì"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-09-ex-2",
+          "hanzi": "姐姐正在做饭。",
+          "pinyinStandard": "Jiějie zhèngzài zuò fàn.",
+          "meaningVi": "Chị gái đang nấu cơm.",
+          "analysisVi": "正在 bổ nghĩa thời gian cho hoạt động 做饭.",
+          "tokens": [
+            {
+              "hanzi": "姐姐",
+              "referenceId": 92,
+              "pinyin": "jiějie"
+            },
+            {
+              "hanzi": "正在",
+              "referenceId": 286,
+              "pinyin": "zhèngzài"
+            },
+            {
+              "hanzi": "做饭",
+              "referenceId": 300,
+              "pinyin": "zuò fàn"
+            }
+          ],
+          "split": null
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-09-q-1",
+          "exampleId": "hsk1-grammar-partial-09-ex-1",
+          "promptVi": "在 trong câu này biểu thị gì?",
+          "optionsVi": [
+            "Nơi ở của anh ấy",
+            "Hành động đã kết thúc",
+            "Hành động đang diễn ra"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "在 + 写汉字 chỉ hành động đang viết; câu không nêu địa điểm."
+        },
+        {
+          "id": "hsk1-grammar-partial-09-q-2",
+          "exampleId": "hsk1-grammar-partial-09-ex-2",
+          "promptVi": "正在 trong câu cho biết điều gì?",
+          "optionsVi": [
+            "Chị đã nấu xong",
+            "Chị đang nấu cơm",
+            "Chị sẽ không nấu"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "正在做饭 nói việc nấu cơm đang diễn ra, không khẳng định đã xong."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-10",
+      "reverseId": "R1-386-18",
+      "status": "draft",
+      "title": "Phó từ lặp lại 再",
+      "focus": "频率副词 再1",
+      "targets": [
+        "再"
+      ],
+      "goal": "Dùng 再 trước một hành động dự định hoặc được đề nghị thực hiện lại.",
+      "pattern": "再 + động từ; mốc thời gian + 再 + động từ.",
+      "explanation": "Trong hai tình huống này, 再 biểu thị hành động lặp lại dự kiến hoặc lời đề nghị lặp lại. Khi chưa nghe rõ lời vừa nói, có thể yêu cầu nói lại; khi đã đến một nơi và hẹn quay lại, có thể dùng 再来. Đây là ứng viên cách dạy nghĩa tần suất 再1 theo nhóm đề cương, không thay thế xác minh toàn bộ chỉ số nghĩa.",
+      "pitfall": "Không dạy quy tắc tuyệt đối 再 chỉ dùng cho tương lai hoặc gộp mọi nghĩa nối tiếp/trình tự của 再 vào bài này. Không nhầm 再 (lại) với 在 (đang/trong, ở); hai từ đồng âm zài. 一下 trong mẫu giữ Pinyin mục từ yíxià của nguồn.",
+      "remaining": "Còn rà ranh giới chỉ số 再1 với nghĩa khác trong đề cương và các câu nhiều vế; không đưa 又/常/常常 vào nội dung chấm HSK1 ở lô này.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-10-ex-1",
+          "hanzi": "请再说一下。",
+          "pinyinStandard": "Qǐng zài shuō yíxià.",
+          "meaningVi": "Xin hãy nói lại một chút.",
+          "analysisVi": "Tình huống vừa nghe chưa rõ; 再 nói đến lần nói lại được yêu cầu.",
+          "tokens": [
+            {
+              "hanzi": "请",
+              "referenceId": 165,
+              "pinyin": "qǐng"
+            },
+            {
+              "hanzi": "再",
+              "referenceId": 270,
+              "pinyin": "zài"
+            },
+            {
+              "hanzi": "说",
+              "referenceId": 196,
+              "pinyin": "shuō"
+            },
+            {
+              "hanzi": "一下",
+              "referenceId": 259,
+              "pinyin": "yíxià"
+            }
+          ],
+          "split": null
+        },
+        {
+          "id": "hsk1-grammar-partial-10-ex-2",
+          "hanzi": "我下午再来。",
+          "pinyinStandard": "Wǒ xiàwǔ zài lái.",
+          "meaningVi": "Buổi chiều tôi sẽ quay lại.",
+          "analysisVi": "Tình huống người nói đã đến vào buổi sáng và đang hẹn trở lại; 再 biểu thị lặp lại.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "下午",
+              "referenceId": 230,
+              "pinyin": "xiàwǔ"
+            },
+            {
+              "hanzi": "再",
+              "referenceId": 270,
+              "pinyin": "zài"
+            },
+            {
+              "hanzi": "来",
+              "referenceId": 106,
+              "pinyin": "lái"
+            }
+          ],
+          "split": null
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-10-q-1",
+          "exampleId": "hsk1-grammar-partial-10-ex-1",
+          "promptVi": "Trong tình huống vừa nghe chưa rõ, 再 nói đến điều gì?",
+          "optionsVi": [
+            "Đề nghị nói lại",
+            "Đang ở một địa điểm",
+            "Đã nói xong và không nói nữa"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "再 + 说 biểu thị đề nghị thực hiện lại hành động nói."
+        },
+        {
+          "id": "hsk1-grammar-partial-10-q-2",
+          "exampleId": "hsk1-grammar-partial-10-ex-2",
+          "promptVi": "Trong tình huống đã đến buổi sáng, câu nói dự định gì?",
+          "optionsVi": [
+            "Đã đến buổi chiều",
+            "Quay lại vào buổi chiều",
+            "Không đến nữa"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "下午 đặt mốc hẹn, 再来 nói lần đến tiếp theo trong ngữ cảnh này."
+        }
+      ]
+    }
+  ]
+}

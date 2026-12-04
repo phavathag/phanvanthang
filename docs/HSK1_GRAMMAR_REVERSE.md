@@ -144,3 +144,6 @@ Exact source 7a410f96925867522334a108574594eba83455a80a5c787df5594487b1b2f632, #
 
 ### Bổ sung partial01 (2026-12-04)
 [HSK1_GRAMMAR_PARTIAL_BATCH_01](HSK1_GRAMMAR_PARTIAL_BATCH_01.md) bổ sung 5/35 đơn vị partial PDF386, 14 ví dụ/14 MCQ, token reference ID only (không officialNumber trong khi migration BLOCKED). Không đổi reverse JSON/trạng thái 30/35/9, 30 partial chưa có lô bổ sung; 5 mục đã soạn vẫn cần rà phạm vi còn thiếu, độc lập/ledger/rights/audio/device/owner. NOT IMPORTED / NOT APPROVED.
+
+### Bổ sung partial02 (2026-12-04)
+[HSK1_GRAMMAR_PARTIAL_BATCH_02](HSK1_GRAMMAR_PARTIAL_BATCH_02.md) thêm 5/35 partial PDF386: ly hợp, thời lượng từ, mức độ, 在/正在, 再1; 20 ví dụ/20 MCQ, 22 target, 1 span dạng tách, reference ID only. Tổng 10/35 có draft bổ sung; 25 chưa có, không đóng coverage, reverse JSON 30/35/9 giữ nguyên. Phản biện/ledger/provenance/rights/audio/device/owner pending. NOT IMPORTED / NOT APPROVED.
