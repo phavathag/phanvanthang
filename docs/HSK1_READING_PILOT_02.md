@@ -38,3 +38,6 @@ node scripts/check-hsk1-reading-r3.mjs
 Gate languageReview/pinyinReview/fullSample/rights/owner đều pending. 21 đề reference mismatch, 5 ordering blockers +176 review flags và các ledger HSK1 giữ riêng; không cộng coverage. Dev.20.19 runtime/candidate, catalog/schema/learner data, Blueprint, deps/main/production giữ nguyên, 0đ. Physical/audio/timing/owner/PR1 native pending. Migration BLOCKED. Không merge/deploy/import.
 
 Tiếp theo kiểm exact CI, review riêng R3 (5 câu + demo, mọi option), sau đó thiết kế R1 original text/ảnh có quyền rõ và listening sau khi có evidence format/audio. Không dùng draft làm đề đầy đủ, không vượt release gate.
+
+### Phản biện và lexical audit sau baseline CI
+Xem [R3 review và lexical QA](HSK1_READING_LEXICAL_REVIEW.md). Giữ exact draft blob và 5 pending gates; không nhập hoặc phê duyệt.
