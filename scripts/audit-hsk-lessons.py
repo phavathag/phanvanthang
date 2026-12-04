@@ -147,6 +147,48 @@ def check_grammar_examples(item, loc, flag):
             seen.add(key)
 
 
+def check_reading_passage(lesson, loc, flag):
+    """Validate the observed reading passage and open answer format, not answers."""
+    if 'real_world_reading' not in lesson:
+        return
+    passage = lesson['real_world_reading']
+    rloc = {**loc, 'group': 'real_world_reading'}
+    if not isinstance(passage, dict):
+        flag('invalid-reading-passage-shape', **rloc)
+        return
+    for field in ('type', 'title', 'content_zh'):
+        value = passage.get(field)
+        if not isinstance(value, str) or not value.strip() or len(value) > 10000:
+            flag('invalid-reading-passage-field', **rloc, field=field)
+    questions = passage.get('questions')
+    if not isinstance(questions, list) or not 1 <= len(questions) <= 500:
+        flag('invalid-reading-questions-shape', **rloc)
+        return
+    seen = {}
+    for ordinal, item in enumerate(questions, 1):
+        qloc = {**rloc, 'item': ordinal}
+        if not isinstance(item, dict):
+            flag('invalid-reading-question-shape', **qloc)
+            continue
+        question, answer = item.get('question'), item.get('answer')
+        valid_question = isinstance(question, str) and bool(question.strip()) and len(question) <= 10000
+        valid_answer = isinstance(answer, str) and bool(answer.strip()) and len(answer) <= 10000
+        if not valid_question:
+            flag('invalid-reading-question-text', **qloc)
+        if not valid_answer:
+            flag('invalid-reading-answer-text', **qloc)
+        if valid_question and valid_answer:
+            # Open questions may have multiple acceptable answers.
+            # Never treat a reference answer as an exact-match grading key.
+            key = nfc(question).strip()
+            normalized_answer = nfc(answer).strip()
+            if key in seen:
+                flag('repeated-reading-question', 'review', **qloc)
+                if normalized_answer not in seen[key]:
+                    flag('different-repeated-reading-answer', 'review', **qloc)
+            seen.setdefault(key, set()).add(normalized_answer)
+
+
 def fields(row):
     require(isinstance(row.get('pos'), list) and len(row['pos']) <= 32)
     pos = tuple(word(p) for p in row['pos'])
@@ -403,6 +445,7 @@ def audit(lesson_bytes, reference_bytes):
             if len(positions) >= 5:
                 flag('repeated-example-template', 'review', **loc,
                      words=positions)
+        check_reading_passage(lesson, loc, flag)
         counts = {'vocabulary': len(words)}
         for kind, key in (('dialogues', 'dialogue_id'),
                           ('grammar_points', 'id'), ('exercises', 'id')):

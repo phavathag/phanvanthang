@@ -192,6 +192,54 @@ class TestLessonIntake(unittest.TestCase):
         del point['examples']
         self.assertEqual(report(lessons, ref)['summary'], {})
 
+    def test_reading_passage_open_answers_and_duplicate_questions(self):
+        lessons, ref = fixture()
+        lesson = lessons['lessons'][0]
+        lesson['real_world_reading'] = {
+            'type': 'private-type', 'title': 'private-title', 'content_zh': '甲乙',
+            'questions': [{'question': 'private-question', 'answer': 'private-answer'}]}
+        self.assertEqual(report(lessons, ref)['summary'], {})
+        questions = lesson['real_world_reading']['questions']
+        questions.extend([
+            {'question': ' private-question ', 'answer': 'private-answer'},
+            {'question': 'private-question', 'answer': 'private-alternative'},
+            {'question': 'private-different-question', 'answer': 'private-answer'}])
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'review': 3})
+        self.assertEqual(result['findings'], [
+            {'code': 'repeated-reading-question', 'severity': 'review', 'lesson': 1,
+             'group': 'real_world_reading', 'item': 2},
+            {'code': 'repeated-reading-question', 'severity': 'review', 'lesson': 1,
+             'group': 'real_world_reading', 'item': 3},
+            {'code': 'different-repeated-reading-answer', 'severity': 'review', 'lesson': 1,
+             'group': 'real_world_reading', 'item': 3}])
+        self.assertNotIn('private-', json.dumps(result))
+        self.assertNotIn('甲', json.dumps(result, ensure_ascii=False))
+
+    def test_reading_passage_invalid_shapes_and_optional_format(self):
+        lessons, ref = fixture()
+        lesson = lessons['lessons'][0]
+        for passage in (None, [], 'private-passage'):
+            lesson['real_world_reading'] = passage
+            self.assertEqual(report(lessons, ref)['summary'], {'blocking': 1})
+            self.assertIn('invalid-reading-passage-shape', codes(lessons, ref))
+        lesson['real_world_reading'] = {
+            'type': 'private-type', 'title': 'private-title', 'content_zh': ' ',
+            'questions': [None, {'question': ' ', 'answer': 1}]}
+        result = report(lessons, ref)
+        self.assertEqual(result['summary'], {'blocking': 4})
+        self.assertEqual({f['code'] for f in result['findings']},
+                         {'invalid-reading-passage-field', 'invalid-reading-question-shape',
+                          'invalid-reading-question-text', 'invalid-reading-answer-text'})
+        self.assertNotIn('private-', json.dumps(result))
+        lesson['real_world_reading']['content_zh'] = '甲'
+        for questions in (None, [], {}, [None] * 501):
+            lesson['real_world_reading']['questions'] = questions
+            self.assertEqual(report(lessons, ref)['summary'], {'blocking': 1})
+            self.assertIn('invalid-reading-questions-shape', codes(lessons, ref))
+        del lesson['real_world_reading']
+        self.assertEqual(report(lessons, ref)['summary'], {})
+
     def test_valid_coverage_and_report_privacy(self):
         lessons, ref = fixture()
         result = report(lessons, ref)
