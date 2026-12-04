@@ -464,12 +464,14 @@ class TestLessonIntake(unittest.TestCase):
                      'options': {'A': 'one', 'B': 'two', 'C': 'three'},
                      'answer': 'B' if i < 4 else 'C'} for i in range(5)]
         items.append({'id': 'private-open', 'skill': 'writing', 'type': 'short_answer',
-                      'answer': 'private-answer'})
+                      'prompt': 'private-prompt', 'answer': 'private-answer'})
         lessons['metadata']['total_exercises'] = 6
         result = report(lessons, ref)
         self.assertEqual(result['exercise_check_scope'],
-                         'observed-hsk2-mcq-shape-only-not-grading')
+                         'observed-hsk2-exercise-shapes-not-grading')
         self.assertEqual(result['findings'], [
+            {'code': 'open-exercise-manual-review', 'severity': 'review',
+             'lesson': 1, 'group': 'exercises', 'item': 6},
             {'code': 'unused-exercise-mcq-positions', 'severity': 'review',
              'skill': 'reading', 'count': 5, 'unused_positions': 1}])
         items[0]['answer'] = 'D'
@@ -478,6 +480,44 @@ class TestLessonIntake(unittest.TestCase):
         self.assertIn('duplicate-exercise-option-text', codes(lessons, ref))
         items[0]['options'] = ['one', 'two']
         self.assertIn('invalid-exercise-options', codes(lessons, ref))
+        self.assertNotIn('private-', json.dumps(report(lessons, ref)))
+
+    def test_hsk2_fill_in_observed_prefixes_and_open_answers(self):
+        lessons, ref = fixture()
+        lessons['metadata']['level'] = 2
+        for item in ref['words']:
+            item['level'] = '2' if item['level'] == '1' else '1'
+        ref['meta']['count_by_level'] = {'1': 1, '2': 5}
+        for item in lessons['lessons'][0]['vocabulary']:
+            item['level'] = '2'
+        exercise = lessons['lessons'][0]['exercises'][0]
+        exercise.update(skill='reading', type='fill_in', answer='甲 / 乙')
+        for prefix in ('Điền từ', 'Điền động từ đúng', 'Điền lượng từ đúng',
+                       'Điền bổ ngữ kết quả'):
+            with self.subTest(prefix=prefix):
+                exercise['prompt'] = prefix + ' (甲 / 乙 / 丙): ___ ___'
+                self.assertEqual(codes(lessons, ref), {'fill-in-manual-review'})
+        exercise['answer'] = '甲 / 丁'
+        self.assertIn('fill-in-key-outside-bank', codes(lessons, ref))
+        exercise['answer'] = '甲'
+        self.assertIn('fill-in-key-count-mismatch', codes(lessons, ref))
+        exercise['prompt'] = 'Other convention (甲 / 乙): ___'
+        self.assertIn('fill-in-bank-shape-unchecked', codes(lessons, ref))
+        exercise.update(skill='writing', type='short_answer', prompt='private-prompt',
+                        answer='private-answer')
+        self.assertEqual(codes(lessons, ref), {'open-exercise-manual-review'})
+        exercise['answer'] = ''
+        self.assertIn('invalid-open-exercise-text', codes(lessons, ref))
+        exercise['skill'] = 'reading'
+        self.assertIn('open-exercise-skill-mismatch', codes(lessons, ref))
+        exercise.pop('answer')
+        exercise.update(skill='speaking', type='roleplay', sample_answer_zh='你好',
+                        sample_answer_pinyin='nǐ hǎo')
+        self.assertEqual(codes(lessons, ref), {'open-exercise-manual-review'})
+        exercise['answer'] = 'private-fixed-key'
+        exercise['prompt'] = ''
+        self.assertTrue({'open-exercise-has-fixed-key', 'invalid-open-exercise-text'}
+                        <= codes(lessons, ref))
         self.assertNotIn('private-', json.dumps(report(lessons, ref)))
 
     def test_beginner_fill_in_bank_count_and_membership(self):

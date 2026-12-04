@@ -265,8 +265,8 @@ def module_partition(meta, expected_lessons):
     return assignment, expected
 
 
-def check_beginner_exercise(item, skill, kind, loc, flag, offered, used):
-    """Check observed HSK1 shapes and HSK2 MCQ, not linguistic validity or grading."""
+def check_beginner_exercise(item, skill, kind, loc, flag, offered, used, level):
+    """Check observed HSK1/2 exercise shapes, not linguistic validity or grading."""
     if skill not in EXERCISE_SKILLS:
         flag('unsupported-exercise-skill', **loc)
         return
@@ -296,7 +296,10 @@ def check_beginner_exercise(item, skill, kind, loc, flag, offered, used):
         if not isinstance(prompt, str) or not prompt.strip() or not isinstance(answer, str) or not answer.strip():
             flag('invalid-fill-in-key-shape', **loc)
             return
-        match = re.fullmatch(r'\s*Điền từ thích hợp\s*\(([^()\n\r]+)\)\s*:\s*(.+)', nfc(prompt), re.DOTALL)
+        prefix = (r'Điền từ thích hợp' if level == '1' else
+                  r'(?:Điền từ|Điền động từ đúng|Điền lượng từ đúng|Điền bổ ngữ kết quả)')
+        match = re.fullmatch(r'\s*' + prefix + r'\s*\(([^()\n\r]+)\)\s*:\s*(.+)',
+                             nfc(prompt), re.DOTALL)
         if match is None:
             flag('fill-in-bank-shape-unchecked', 'review', **loc)
             return
@@ -310,8 +313,21 @@ def check_beginner_exercise(item, skill, kind, loc, flag, offered, used):
             flag('fill-in-key-count-mismatch', **loc)
         if any(part not in bank for part in parts):
             flag('fill-in-key-outside-bank', **loc)
+    elif kind == 'short_answer' and level == '2':
+        # The source calls a model answer "answer"; it is not an exact key.
+        flag('open-exercise-manual-review', 'review', **loc)
+        if skill != 'writing':
+            flag('open-exercise-skill-mismatch', **loc)
+        for field in ('prompt', 'answer'):
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip() or len(value) > 10000:
+                flag('invalid-open-exercise-text', **loc, field=field)
     elif kind == 'roleplay':
         flag('open-exercise-manual-review', 'review', **loc)
+        if level == '2':
+            prompt = item.get('prompt')
+            if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 10000:
+                flag('invalid-open-exercise-text', **loc, field='prompt')
         if skill != 'speaking':
             flag('open-exercise-skill-mismatch', **loc)
         if 'answer' in item:
@@ -496,9 +512,9 @@ def audit(lesson_bytes, reference_bytes):
                         check_reading_pair(item, 'audio_script_zh', 'audio_script_pinyin',
                                            {**iloc, 'field': 'audio_script'}, flag, pinyin_coverage)
                     exercise_type = word(item.get('type'))
-                    if level == '1' or (level == '2' and exercise_type == 'mcq'):
+                    if level in ('1', '2'):
                         check_beginner_exercise(item, skill, exercise_type, iloc, flag,
-                                                offered_options, used_options)
+                                                offered_options, used_options, level)
                     if ((level == '6' and exercise_type == 'summary_or_essay')
                             or (level == '7-9' and exercise_type == 'academic_commentary')):
                         if skill != 'writing':
@@ -561,7 +577,7 @@ def audit(lesson_bytes, reference_bytes):
     if level == '1':
         report['exercise_check_scope'] = 'observed-hsk1-reference-shapes-not-grading'
     elif level == '2':
-        report['exercise_check_scope'] = 'observed-hsk2-mcq-shape-only-not-grading'
+        report['exercise_check_scope'] = 'observed-hsk2-exercise-shapes-not-grading'
     if level in ('6', '7-9'):
         report['writing_check_scope'] = 'observed-bank-contiguous-strings-not-grading'
     if grouped:
