@@ -53,9 +53,9 @@ Trong phân tích cấu trúc, cụm chủ–vị có hai phần: phần nêu đ
 
 **Mẫu:** Một từ hoặc cụm không có cấu trúc chủ–vị + ngữ điệu thích hợp.
 
-Một phát ngôn có thể thực hiện chức năng giao tiếp mà không cần cấu tạo thành chủ ngữ và vị ngữ. Ví dụ gọi chú ý vào sự vật bằng một danh từ hoặc đáp lời đồng ý bằng một từ. Cần phân biệt với câu tỉnh lược, nơi ngữ cảnh có thể cho biết thành phần bị lược. Hai mẫu dưới đây chỉ minh họa phát ngôn một từ trong ngữ cảnh đã nêu.
+Một phát ngôn có thể thực hiện chức năng giao tiếp mà không cần cấu tạo thành chủ ngữ và vị ngữ. Trong hai mẫu này, danh từ gọi chú ý vào sự vật và thán từ gọi người khác chú ý được dùng độc lập. Cần phân biệt với câu tỉnh lược, nơi ngữ cảnh có thể cho biết thành phần bị lược.
 
-**Lưu ý:** Không kết luận mọi câu thiếu chủ ngữ hiển ngôn đều là câu phi chủ–vị. Không dùng mẫu 下雨了 để chấm phân loại duy nhất vì các cách phân tích ngữ pháp có thể khác nhau.
+**Lưu ý:** Không kết luận mọi câu thiếu chủ ngữ hiển ngôn đều là câu phi chủ–vị. Lời đáp 好！ hoặc mẫu 下雨了 không được dùng ở đây để chấm phân loại duy nhất; cần xem ngữ cảnh và cách phân tích.
 
 **Ví dụ 1:** 火车！
 - Pinyin standard: Huǒchē!
@@ -72,20 +72,20 @@ Một phát ngôn có thể thực hiện chức năng giao tiếp mà không c�
 
 Đáp án dự kiến: C. 火车 là một danh từ được dùng độc lập với ngữ điệu gọi chú ý.
 
-**Ví dụ 2:** 好！
-- Pinyin standard: Hǎo!
-- Pinyin nói dự kiến: Hǎo!
-- Nghĩa: Được!
-- Phát âm: Ngữ điệu đồng ý là phần giao tiếp, không phải quy tắc chấm thanh.
-- Phân tích: Ngữ cảnh: bạn đề nghị đi ăn và người nghe đáp đồng ý. 好 được dùng độc lập như lời đáp; không bắt buộc người mới học tự thêm một chủ ngữ vào mẫu.
-- Thành phần (nhãn kỹ thuật): utterance = 好
+**Ví dụ 2:** 喂！
+- Pinyin standard: Wèi!
+- Pinyin nói dự kiến: Wèi!
+- Nghĩa: Này!
+- Phát âm: Dùng wèi theo nhãn đề cương và từ điển cho thán từ gọi chú ý trực tiếp; ngữ điệu cần nghe thật. Không chấm biến thể thanh điệu tự động.
+- Phân tích: Ngữ cảnh: gọi một người bạn đang nhìn sang chỗ khác. 喂 là thán từ dùng độc lập để thu hút sự chú ý, không có cấu trúc chủ–vị. Với người lạ hoặc trong tình huống trang trọng, không nên gọi trống không như vậy.
+- Thành phần (nhãn kỹ thuật): utterance = 喂
 
-**Câu 2:** Trong ngữ cảnh đáp lại lời đề nghị, người nghe đang làm gì?
-- A. Đồng ý
+**Câu 2:** Trong tình huống gọi người bạn đang nhìn sang chỗ khác, 喂！ có chức năng gì?
+- A. Gọi người bạn chú ý
 - B. Hỏi giờ
 - C. Giới thiệu tên
 
-Đáp án dự kiến: A. 好 trong lời đáp này thể hiện sự đồng ý.
+Đáp án dự kiến: A. Thán từ 喂 được dùng độc lập để thu hút sự chú ý; câu hỏi kiểm tra chức năng trong ngữ cảnh, không kiểm tra thanh điệu.
 
 ### hsk1-grammar-gap-08 — Câu tồn hiện với 是 (R1-387-26)
 
@@ -95,7 +95,7 @@ Một phát ngôn có thể thực hiện chức năng giao tiếp mà không c�
 
 Mẫu tồn hiện ở đây lấy nơi chốn làm điểm xuất phát để cho biết ở vị trí đó là người, vật hoặc địa điểm nào. 是 giúp xác định đối tượng được giới thiệu; phân biệt với câu 是 chỉ phân loại chủ thể và mẫu 有 nêu sự tồn tại hoặc số lượng.
 
-**Lưu ý:** Không thay 是 bằng 有 trong mọi trường hợp. Không nói hai mẫu chỉ khác ở nghĩa giống nhau; mục đích thông tin và ngữ cảnh có thể khác.
+**Lưu ý:** Không thay 是 bằng 有 trong mọi trường hợp. Hai mẫu có chức năng thông tin khác nhau: 是 xác định đối tượng tại vị trí, 有 giới thiệu sự tồn tại hoặc số lượng; cần xem ngữ cảnh.
 
 **Ví dụ 1:** 这边是学校。
 - Pinyin standard: Zhèbiān shì xuéxiào.
@@ -179,3 +179,6 @@ CLI gọi checker lô01 trước, kiểm đủ 9 gap, không trùng ID/câu gi�
 
 ## Checkpoint
 Soạn 4 gap cấu trúc HSK1 PDF387–388 (in384–385), Hồ sơ này + JSON draft v2, ID 06–09, 8 ví dụ/8 MCQ nghĩa-cấu trúc, 16 span token, khóa A/B/C 3/3/2. Tổng hai lô 9/9 gap đã có nháp, 18 ví dụ/18 MCQ (A/B/C 7/6/5), không phải hoàn thành/duyệt giáo trình. Đọc lại text official PDF387–388, đối chiếu BLCU 现代汉语一 §4/§6 (links hồ sơ); phân biệt cụm chủ–vị và câu có ngữ điệu, phi chủ–vị với tỉnh lược (không chấm 下雨了 một phân loại), nơi chốn+是, hai vế không liên từ. Tra CC-CEDICT dòng 69238 火车, 28897 天气, 102659 读书, 53521 是. Các ví dụ AI gốc; chưa nghe audio, chưa chuyên gia/độc lập review. Đọc đủ 300 record từ private hsk3_all.json dòng1–303, hash projection khớp 7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466, test vector abc/empty. 27/27 token occurrence lô02 khớp private Hanzi/id/Pinyin, 24 ID riêng; kiểm lại 47/49 token lô01 (2 杯 grammar-only), tổng 49 ID từ nguồn, không thay ID learner. Validator v2 kiểm span liên tục/đúng thứ tự/khôi phục cụm và dấu ngắt, đủ cả 9 gap, ID và câu không trùng qua hai lô, catalog isolation, số mục crosswalk và token nhất quán; CLI gọi full validator lô01 và optional private verify cả hai, không tự chấm đúng ngữ pháp. 25/25 synthetic assertions JS thực chạy + private projection stale reject, hai lô source token check PASS trên text private; Node runner/CLI mới chưa chạy. Baseline `47c49e81a7d9f04cc6f65e0c53277f895fb36e1efba7ff4928af86a672e9d05b` #188/#189 test jobs 144778935572/144778952615 completed/success, log batch01 3/3 Node tests mỗi job, integrity PASS sourceCheck NOT_RUN, browser còn chạy lúc kiểm; #186/#187 completed/success. Container ClientError khi thử ls, chưa kiểm render PDF, 13 POS + 1 Pinyin official/rights/audio/physical/owner/independent còn pending. Giữ nguyên lô gap01 JSON, reverse status 30/35/9, draft từ vựng/ledger/catalog/runtime/candidate/Blueprint/schema learner/deps/main/production; không merge/deploy/migrate, 0đ. Tiếp theo exact CI, lập hồ sơ phản biện theo từng ID cho cả 9 mục và sửa lỗi thật có căn cứ, xử lý 13 POS + 1 Pinyin và hình trang, bổ sung bài sản sinh/rubric, rights/audio/device/owner trước import; tiếp tục partial/HSK2 sau HSK1. NOT IMPORTED / NOT APPROVED.
+
+### Rà soát biên tập 2026-12-04
+Xem [HSK1_GRAMMAR_GAP_REVIEW](HSK1_GRAMMAR_GAP_REVIEW.md) và ledger riêng; nội dung JSON/Markdown đã đồng bộ sau sửa, ID/khóa giữ nguyên. Checkpoint cũ là lịch sử. 45 record và 4 gate pending, không thay cho phản biện độc lập. NOT IMPORTED / NOT APPROVED.

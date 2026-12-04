@@ -117,11 +117,11 @@
         {
           "id": "hsk1-grammar-gap-01-q-1",
           "exampleId": "hsk1-grammar-gap-01-ex-1",
-          "promptVi": "Trong câu này, lượng trà được tính bằng đơn vị nào?",
+          "promptVi": "Lượng trà được tính theo đơn vị nào?",
           "optionsVi": [
-            "Một cốc",
-            "Một quyển",
-            "Một ngụm"
+            "Cốc/ly",
+            "Quyển",
+            "Ngụm"
           ],
           "correctIndex": 0,
           "explanationVi": "杯 là lượng từ chỉ đơn vị cốc; 一 chỉ số lượng một."
@@ -247,7 +247,7 @@
             "Hơi đắt"
           ],
           "correctIndex": 2,
-          "explanationVi": "有点儿 trước 贵 làm nhẹ mức độ, không phủ định và không nhấn mạnh mức rất cao."
+          "explanationVi": "有点儿 trước 贵 biểu thị mức độ hơi đắt, không phủ định và không nhấn mạnh mức rất cao."
         },
         {
           "id": "hsk1-grammar-gap-02-q-2",
@@ -514,21 +514,21 @@
         {
           "id": "hsk1-grammar-gap-04-q-1",
           "exampleId": "hsk1-grammar-gap-04-ex-1",
-          "promptVi": "Trong câu này mẹ nói lời tạm biệt với ai?",
+          "promptVi": "Theo lời người kể, mẹ nói lời tạm biệt với ai?",
           "optionsVi": [
-            "Người nói",
+            "Người kể lại câu chuyện",
             "Một người bạn",
             "Bố"
           ],
           "correctIndex": 0,
-          "explanationVi": "对我 chỉ người tiếp nhận lời nói."
+          "explanationVi": "对我 chỉ người tiếp nhận lời nói của mẹ; 我 ở đây là người kể lại câu chuyện."
         },
         {
           "id": "hsk1-grammar-gap-04-q-2",
           "exampleId": "hsk1-grammar-gap-04-ex-2",
           "promptVi": "Đối tượng mà lời mời ngồi hướng tới là ai?",
           "optionsVi": [
-            "Người nói",
+            "Người kể lại câu chuyện",
             "Cô ấy",
             "Tất cả học sinh"
           ],

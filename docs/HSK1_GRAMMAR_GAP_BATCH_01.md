@@ -23,10 +23,10 @@ Bổ sung năm khoảng trống R1-386-12/15/23/24/32 từ [HSK1_GRAMMAR_REVERSE
 - Nghĩa: Tôi uống một cốc trà.
 - Phát âm: 一 đọc yì trước bēi thanh 1.
 
-**Câu 1:** Trong câu này, lượng trà được tính bằng đơn vị nào?
-- A. Một cốc
-- B. Một quyển
-- C. Một ngụm
+**Câu 1:** Lượng trà được tính theo đơn vị nào?
+- A. Cốc/ly
+- B. Quyển
+- C. Ngụm
 
 Đáp án dự kiến: A. 杯 là lượng từ chỉ đơn vị cốc; 一 chỉ số lượng một.
 
@@ -64,7 +64,7 @@ Bổ sung năm khoảng trống R1-386-12/15/23/24/32 từ [HSK1_GRAMMAR_REVERSE
 - B. Rất đắt
 - C. Hơi đắt
 
-Đáp án dự kiến: C. 有点儿 trước 贵 làm nhẹ mức độ, không phủ định và không nhấn mạnh mức rất cao.
+Đáp án dự kiến: C. 有点儿 trước 贵 biểu thị mức độ hơi đắt, không phủ định và không nhấn mạnh mức rất cao.
 
 **Ví dụ 2:** 我今天有点儿忙。
 - Pinyin standard: Wǒ jīntiān yǒudiǎnr máng.
@@ -131,12 +131,12 @@ Trong các mẫu này, 和 dẫn người cùng tham gia hoặc cùng tương t�
 - Nghĩa: Mẹ nói với tôi: “Tạm biệt!”
 - Phát âm: Không đổi số thanh được ghi trong bản đọc đề xuất.
 
-**Câu 1:** Trong câu này mẹ nói lời tạm biệt với ai?
-- A. Người nói
+**Câu 1:** Theo lời người kể, mẹ nói lời tạm biệt với ai?
+- A. Người kể lại câu chuyện
 - B. Một người bạn
 - C. Bố
 
-Đáp án dự kiến: A. 对我 chỉ người tiếp nhận lời nói.
+Đáp án dự kiến: A. 对我 chỉ người tiếp nhận lời nói của mẹ; 我 ở đây là người kể lại câu chuyện.
 
 **Ví dụ 2:** 老师对她说：“请坐。”
 - Pinyin standard: Lǎoshī duì tā shuō: “Qǐng zuò.”
@@ -145,7 +145,7 @@ Trong các mẫu này, 和 dẫn người cùng tham gia hoặc cùng tương t�
 - Phát âm: Không đổi số thanh được ghi trong bản đọc đề xuất.
 
 **Câu 2:** Đối tượng mà lời mời ngồi hướng tới là ai?
-- A. Người nói
+- A. Người kể lại câu chuyện
 - B. Cô ấy
 - C. Tất cả học sinh
 
@@ -203,3 +203,6 @@ Soạn AI draft HSK1 grammar gap batch01 cho 5/9 unit gap PDF386 (in383): 杯, �
 
 ### CI và lô kế tiếp (2026-12-04)
 Exact source 47c49e81a7d9f04cc6f65e0c53277f895fb36e1efba7ff4928af86a672e9d05b, #188/#189 test jobs 144778935572/144778952615 completed/success; log 3/3 Node tests mỗi job, integrity PASS sourceCheck NOT_RUN, PENDING/NOT IMPORTED / NOT APPROVED; browser còn chạy lúc kiểm. [HSK1_GRAMMAR_GAP_BATCH_02](HSK1_GRAMMAR_GAP_BATCH_02.md) bổ sung 4 gap còn lại, checker v2 gọi checker lô01 và kiểm cách ly hai lô. Không sửa JSON, ví dụ hay khóa của lô01, chưa duyệt.
+
+### Rà soát biên tập 2026-12-04
+Xem [HSK1_GRAMMAR_GAP_REVIEW](HSK1_GRAMMAR_GAP_REVIEW.md) và ledger riêng; nội dung JSON/Markdown đã đồng bộ sau sửa, ID/khóa giữ nguyên. Checkpoint cũ là lịch sử. 45 record và 4 gate pending, không thay cho phản biện độc lập. NOT IMPORTED / NOT APPROVED.

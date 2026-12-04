@@ -141,8 +141,8 @@
       "focus": "非主谓句",
       "goal": "Nhận ra phát ngôn độc lập bằng một từ trong ngữ cảnh rõ, không bắt buộc có cấu trúc chủ–vị.",
       "pattern": "Một từ hoặc cụm không có cấu trúc chủ–vị + ngữ điệu thích hợp.",
-      "explanation": "Một phát ngôn có thể thực hiện chức năng giao tiếp mà không cần cấu tạo thành chủ ngữ và vị ngữ. Ví dụ gọi chú ý vào sự vật bằng một danh từ hoặc đáp lời đồng ý bằng một từ. Cần phân biệt với câu tỉnh lược, nơi ngữ cảnh có thể cho biết thành phần bị lược. Hai mẫu dưới đây chỉ minh họa phát ngôn một từ trong ngữ cảnh đã nêu.",
-      "pitfall": "Không kết luận mọi câu thiếu chủ ngữ hiển ngôn đều là câu phi chủ–vị. Không dùng mẫu 下雨了 để chấm phân loại duy nhất vì các cách phân tích ngữ pháp có thể khác nhau.",
+      "explanation": "Một phát ngôn có thể thực hiện chức năng giao tiếp mà không cần cấu tạo thành chủ ngữ và vị ngữ. Trong hai mẫu này, danh từ gọi chú ý vào sự vật và thán từ gọi người khác chú ý được dùng độc lập. Cần phân biệt với câu tỉnh lược, nơi ngữ cảnh có thể cho biết thành phần bị lược.",
+      "pitfall": "Không kết luận mọi câu thiếu chủ ngữ hiển ngôn đều là câu phi chủ–vị. Lời đáp 好！ hoặc mẫu 下雨了 không được dùng ở đây để chấm phân loại duy nhất; cần xem ngữ cảnh và cách phân tích.",
       "examples": [
         {
           "id": "hsk1-grammar-gap-07-ex-1",
@@ -171,17 +171,17 @@
         },
         {
           "id": "hsk1-grammar-gap-07-ex-2",
-          "hanzi": "好！",
-          "pinyinStandard": "Hǎo!",
-          "pinyinSpoken": "Hǎo!",
-          "meaningVi": "Được!",
-          "spokenNote": "Ngữ điệu đồng ý là phần giao tiếp, không phải quy tắc chấm thanh.",
+          "hanzi": "喂！",
+          "pinyinStandard": "Wèi!",
+          "pinyinSpoken": "Wèi!",
+          "meaningVi": "Này!",
+          "spokenNote": "Dùng wèi theo nhãn đề cương và từ điển cho thán từ gọi chú ý trực tiếp; ngữ điệu cần nghe thật. Không chấm biến thể thanh điệu tự động.",
           "tokens": [
             {
-              "hanzi": "好",
-              "referenceId": 71,
-              "officialNumber": 71,
-              "pinyin": "hǎo",
+              "hanzi": "喂",
+              "referenceId": 218,
+              "officialNumber": 218,
+              "pinyin": "wèi",
               "grammarOnly": false
             }
           ],
@@ -192,7 +192,7 @@
               "end": 1
             }
           ],
-          "analysisVi": "Ngữ cảnh: bạn đề nghị đi ăn và người nghe đáp đồng ý. 好 được dùng độc lập như lời đáp; không bắt buộc người mới học tự thêm một chủ ngữ vào mẫu."
+          "analysisVi": "Ngữ cảnh: gọi một người bạn đang nhìn sang chỗ khác. 喂 là thán từ dùng độc lập để thu hút sự chú ý, không có cấu trúc chủ–vị. Với người lạ hoặc trong tình huống trang trọng, không nên gọi trống không như vậy."
         }
       ],
       "questions": [
@@ -211,14 +211,14 @@
         {
           "id": "hsk1-grammar-gap-07-q-2",
           "exampleId": "hsk1-grammar-gap-07-ex-2",
-          "promptVi": "Trong ngữ cảnh đáp lại lời đề nghị, người nghe đang làm gì?",
+          "promptVi": "Trong tình huống gọi người bạn đang nhìn sang chỗ khác, 喂！ có chức năng gì?",
           "optionsVi": [
-            "Đồng ý",
+            "Gọi người bạn chú ý",
             "Hỏi giờ",
             "Giới thiệu tên"
           ],
           "correctIndex": 0,
-          "explanationVi": "好 trong lời đáp này thể hiện sự đồng ý."
+          "explanationVi": "Thán từ 喂 được dùng độc lập để thu hút sự chú ý; câu hỏi kiểm tra chức năng trong ngữ cảnh, không kiểm tra thanh điệu."
         }
       ]
     },
@@ -232,7 +232,7 @@
       "goal": "Dùng hoặc nhận biết mẫu lấy địa điểm làm mốc rồi giới thiệu sự vật/địa điểm ở đó.",
       "pattern": "Cụm chỉ nơi chốn + 是 + danh từ hoặc cụm danh từ.",
       "explanation": "Mẫu tồn hiện ở đây lấy nơi chốn làm điểm xuất phát để cho biết ở vị trí đó là người, vật hoặc địa điểm nào. 是 giúp xác định đối tượng được giới thiệu; phân biệt với câu 是 chỉ phân loại chủ thể và mẫu 有 nêu sự tồn tại hoặc số lượng.",
-      "pitfall": "Không thay 是 bằng 有 trong mọi trường hợp. Không nói hai mẫu chỉ khác ở nghĩa giống nhau; mục đích thông tin và ngữ cảnh có thể khác.",
+      "pitfall": "Không thay 是 bằng 有 trong mọi trường hợp. Hai mẫu có chức năng thông tin khác nhau: 是 xác định đối tượng tại vị trí, 有 giới thiệu sự tồn tại hoặc số lượng; cần xem ngữ cảnh.",
       "examples": [
         {
           "id": "hsk1-grammar-gap-08-ex-1",
