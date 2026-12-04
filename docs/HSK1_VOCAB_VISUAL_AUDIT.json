@@ -1,0 +1,421 @@
+{
+  "format": "pvt-hsk1-visual-crosswalk-audit-v1",
+  "status": "public-visual-candidate-not-approved",
+  "source": {
+    "url": "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf",
+    "edition": "2025-11 / 2026-07",
+    "checkedOn": "2026-12-04",
+    "pdfPages": [
+      80,
+      87
+    ],
+    "printedPages": [
+      77,
+      84
+    ],
+    "count": 300,
+    "projectBytesMatch": "NOT_VERIFIED"
+  },
+  "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+  "legacySnapshotSha256": "f0b4f9ce9c84d1bf54ae290d23904e3280a678d7dd2af22e1d02cbe7f9e8fbf7",
+  "visualMapping": "identity",
+  "visualHeadwordProjectionSha256": "8892d11f92e301260bf1723fcd86c44a39aba7e2e747dba5cd577ee989dac33c",
+  "numberCorrections": [
+    [
+      31,
+      32,
+      31
+    ],
+    [
+      32,
+      31,
+      32
+    ],
+    [
+      34,
+      39,
+      34
+    ],
+    [
+      35,
+      34,
+      35
+    ],
+    [
+      36,
+      35,
+      36
+    ],
+    [
+      37,
+      36,
+      37
+    ],
+    [
+      38,
+      37,
+      38
+    ],
+    [
+      39,
+      38,
+      39
+    ],
+    [
+      53,
+      54,
+      53
+    ],
+    [
+      54,
+      53,
+      54
+    ],
+    [
+      58,
+      59,
+      58
+    ],
+    [
+      59,
+      58,
+      59
+    ],
+    [
+      62,
+      63,
+      62
+    ],
+    [
+      63,
+      62,
+      63
+    ],
+    [
+      128,
+      129,
+      128
+    ],
+    [
+      129,
+      130,
+      129
+    ],
+    [
+      130,
+      128,
+      130
+    ],
+    [
+      201,
+      202,
+      201
+    ],
+    [
+      202,
+      204,
+      202
+    ],
+    [
+      203,
+      201,
+      203
+    ],
+    [
+      204,
+      203,
+      204
+    ],
+    [
+      227,
+      230,
+      227
+    ],
+    [
+      228,
+      227,
+      228
+    ],
+    [
+      229,
+      228,
+      229
+    ],
+    [
+      230,
+      229,
+      230
+    ],
+    [
+      255,
+      259,
+      255
+    ],
+    [
+      256,
+      260,
+      256
+    ],
+    [
+      257,
+      261,
+      257
+    ],
+    [
+      258,
+      255,
+      258
+    ],
+    [
+      259,
+      257,
+      259
+    ],
+    [
+      260,
+      262,
+      260
+    ],
+    [
+      261,
+      256,
+      261
+    ],
+    [
+      262,
+      258,
+      262
+    ],
+    [
+      271,
+      272,
+      271
+    ],
+    [
+      272,
+      271,
+      272
+    ]
+  ],
+  "findings": [
+    {
+      "referenceId": 14,
+      "legacyNumber": 14,
+      "visualNumber": 14,
+      "pdfPage": 80,
+      "field": "pos",
+      "state": "blank",
+      "observed": null
+    },
+    {
+      "referenceId": 15,
+      "legacyNumber": 15,
+      "visualNumber": 15,
+      "pdfPage": 80,
+      "field": "pos",
+      "state": "match",
+      "observed": "副"
+    },
+    {
+      "referenceId": 16,
+      "legacyNumber": 16,
+      "visualNumber": 16,
+      "pdfPage": 80,
+      "field": "pos",
+      "state": "match",
+      "observed": "名"
+    },
+    {
+      "referenceId": 23,
+      "legacyNumber": 23,
+      "visualNumber": 23,
+      "pdfPage": 80,
+      "field": "pos",
+      "state": "match",
+      "observed": "动"
+    },
+    {
+      "referenceId": 24,
+      "legacyNumber": 24,
+      "visualNumber": 24,
+      "pdfPage": 80,
+      "field": "pos",
+      "state": "blank",
+      "observed": null
+    },
+    {
+      "referenceId": 25,
+      "legacyNumber": 25,
+      "visualNumber": 25,
+      "pdfPage": 80,
+      "field": "pos",
+      "state": "match",
+      "observed": "形"
+    },
+    {
+      "referenceId": 44,
+      "legacyNumber": 44,
+      "visualNumber": 44,
+      "pdfPage": 81,
+      "field": "pos",
+      "state": "grouping-difference",
+      "observed": "形、介、（动、量）"
+    },
+    {
+      "referenceId": 46,
+      "legacyNumber": 46,
+      "visualNumber": 46,
+      "pdfPage": 81,
+      "field": "pos",
+      "state": "grouping-difference",
+      "observed": "形、动、代、（数、副）"
+    },
+    {
+      "referenceId": 55,
+      "legacyNumber": 55,
+      "visualNumber": 55,
+      "pdfPage": 81,
+      "field": "pos",
+      "state": "grouping-difference",
+      "observed": "量、（动、名）"
+    },
+    {
+      "referenceId": 120,
+      "legacyNumber": 120,
+      "visualNumber": 120,
+      "pdfPage": 82,
+      "field": "pos",
+      "state": "blank",
+      "observed": null
+    },
+    {
+      "referenceId": 147,
+      "legacyNumber": 147,
+      "visualNumber": 147,
+      "pdfPage": 83,
+      "field": "pos",
+      "state": "blank",
+      "observed": null
+    },
+    {
+      "referenceId": 218,
+      "legacyNumber": 218,
+      "visualNumber": 218,
+      "pdfPage": 85,
+      "field": "pinyin",
+      "state": "official-reading",
+      "observed": "wèi"
+    },
+    {
+      "referenceId": 227,
+      "legacyNumber": 230,
+      "visualNumber": 227,
+      "pdfPage": 85,
+      "field": "pos",
+      "state": "blank",
+      "observed": null
+    },
+    {
+      "referenceId": 300,
+      "legacyNumber": 300,
+      "visualNumber": 300,
+      "pdfPage": 87,
+      "field": "pos",
+      "state": "blank",
+      "observed": null
+    }
+  ],
+  "secondaryLevels": [
+    [
+      7,
+      [
+        4
+      ]
+    ],
+    [
+      33,
+      [
+        3
+      ]
+    ],
+    [
+      44,
+      [
+        4
+      ]
+    ],
+    [
+      46,
+      [
+        2
+      ]
+    ],
+    [
+      55,
+      [
+        3
+      ]
+    ],
+    [
+      61,
+      [
+        2
+      ]
+    ],
+    [
+      71,
+      [
+        2,
+        4
+      ]
+    ],
+    [
+      81,
+      [
+        3
+      ]
+    ],
+    [
+      86,
+      [
+        3
+      ]
+    ],
+    [
+      91,
+      [
+        4
+      ]
+    ],
+    [
+      136,
+      [
+        2
+      ]
+    ],
+    [
+      172,
+      [
+        4
+      ]
+    ],
+    [
+      259,
+      [
+        4
+      ]
+    ],
+    [
+      266,
+      [
+        3
+      ]
+    ],
+    [
+      285,
+      [
+        4
+      ]
+    ]
+  ]
+}

@@ -1,6 +1,8 @@
 # HSK1 vocabulary crosswalk — kiểm định text, không nhập
 2026-12-04 · TEXT CROSSWALK / NOT IMPORTED / NOT APPROVED.
 
+**CẢNH BÁO — snapshot text lịch sử, không dùng làm số mục official hiện hành.** [HSK1_VOCAB_VISUAL_AUDIT](HSK1_VOCAB_VISUAL_AUDIT.md) đọc trực tiếp 8 ảnh bản công khai HSK PDF80–87: 300/300 identity với reference ID, mâu thuẫn 35 ngoại lệ phía dưới; 6 ô POS trống thật, 4 khớp, 3 nhóm dấu ngoặc và 喂 wèi đã đối chiếu. Chưa xác minh bytes/ảnh tệp Project; snapshot JSON giữ nguyên vì pin. Migration BLOCKED; sửa đồng bộ references/ledger sau xác minh nguồn, không đổi ID learner. Các số liệu phía dưới là lịch sử của lần kiểm text, không phải kết luận visual mới.
+
 ## Nguồn và phạm vi
 - Tệp riêng Project HSK `新版HSK考试大纲1219.pdf` (2025-11 发布 / 2026-07 实施 theo hồ sơ trước), đọc text PDF 80–87, trang in 77–84. 7 trang × 40 mục + 20 mục cuối. Trang 87 có thêm HSK2 nhưng checker dừng ở mục 300. Không dùng ID tham khảo để đoán thứ tự chính thức.
 - Tệp riêng `hsk3_all.json` dòng 1–303, 300 record level 1. Giữ riêng ID nguồn, số mục official và ID learner. Không ghi toàn bộ từ, bản dịch, PDF hoặc dữ liệu riêng vào repo. Không thay nguồn. Bản JSON đi kèm chỉ có ánh xạ số, flags và hash projection.
