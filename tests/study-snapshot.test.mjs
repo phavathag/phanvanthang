@@ -1,0 +1,84 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readCatalog,emptyState,planSession,recordAttempt} from '../src/core/learning.ts';
+import {readV3Backup,enrollWord} from '../src/review/state.ts';
+import {RevisionConflict} from '../src/review/storage.ts';
+import {createStudyStore,learningProjection} from '../architecture-preview/src/study-store.ts';
+
+// Synthetic data only. No storage, scheduler invocation or real learner data.
+const catalog=readCatalog({schema:1,sources:[{title:'Fixture',url:'https://example.invalid/'}],lessons:[{
+  id:'fixture',title:'Fixture',objective:'Fixture',status:'source-checked',version:'fixture',passCount:1,
+  words:[{id:'word-a',hanzi:'A',pinyin:'a',meaning:'A',note:'Fixture',source:[0]},
+         {id:'word-b',hanzi:'B',pinyin:'b',meaning:'B',note:'Fixture',source:[0]}],
+  questions:[{id:'question-a',word:'word-a',prompt:'Fixture',options:['A','B'],answer:0,explanation:'Fixture'}]
+}]});
+const now=1000;
+const blank=()=>readV3Backup({app:'phanvanthang',state:emptyState()},catalog);
+function fixture(){
+  const state=enrollWord(catalog,enrollWord(catalog,blank(),'word-a',now),'word-b',now);
+  // Valid synthetic history/card pair, not an FSRS scheduler result.
+  state.cards['word-a']={engine:'fsrs-6',version:'5.4.2',due:2000,last_review:now,stability:1,difficulty:5,
+    elapsed_days:0,scheduled_days:0,learning_steps:0,reps:1,lapses:0,state:1};
+  state.reviewLog.push({wordId:'word-a',engine:'fsrs-6',version:'5.4.2',previousEngine:'legacy-v2',previousDue:now,
+    rating:3,state:0,due:now,review:now,stability:0,difficulty:0,elapsed_days:0,last_elapsed_days:0,
+    scheduled_days:0,learning_steps:0,nextDue:2000});
+  state.attempts.push({lessonId:'fixture',time:now,score:0,total:1,mistakes:['question-a']});
+  return readV3Backup({app:'phanvanthang',state},catalog);
+}
+function assertFrozenTree(value){
+  if(value!==null&&typeof value==='object'){
+    assert.ok(Object.isFrozen(value),'snapshot contains mutable object');
+    for(const child of Object.values(value))assertFrozenTree(child);
+  }
+}
+
+test('snapshot rejects direct mutations of revision, settings, words, cards, quiz history and review history',()=>{
+  const store=createStudyStore(catalog,fixture());
+  const base=store.getSnapshot(),before=structuredClone(base);
+  let notifications=0;store.subscribe(()=>notifications++);
+  for(const mutate of [s=>s.revision=9,s=>s.state.minutes=999,s=>s.state.seen.push('unknown'),
+    s=>s.state.completed.push('fixture'),s=>s.state.cards['word-a'].due=0,s=>delete s.state.cards['word-b'],
+    s=>s.state.attempts[0].score=1,s=>s.state.attempts[0].mistakes.pop(),s=>s.state.reviewLog[0].rating=1,
+    s=>s.state.reviewLog.pop()])assert.throws(()=>mutate(base),TypeError);
+  assertFrozenTree(base);assert.equal(store.getSnapshot(),base);assert.deepEqual(base,before);assert.equal(notifications,0);
+});
+test('every committed snapshot is frozen, stable until next valid commit, and old snapshots stay intact',()=>{
+  const store=createStudyStore(catalog,fixture()),initial=store.getSnapshot(),before=structuredClone(initial);
+  let notifications=0;store.subscribe(()=>{notifications++;assertFrozenTree(store.getSnapshot())});
+  const saved=store.commit(initial,s=>({...s,minutes:25}));const next=store.getSnapshot();
+  assertFrozenTree(next);assert.equal(next.revision,1);assert.equal(next.state.minutes,25);assert.equal(store.getSnapshot(),next);
+  assert.notEqual(next,initial);assert.deepEqual(initial,before);assert.equal(notifications,1);
+  assert.throws(()=>next.state.cards['word-a'].due=0,TypeError);
+  saved.state.minutes=10;saved.state.cards['word-a'].due=9999;
+  assert.equal(next.state.minutes,25);assert.equal(next.state.cards['word-a'].due,2000);
+});
+test('transaction receives a mutable detached copy and preserves assessment data through validation',()=>{
+  const store=createStudyStore(catalog,fixture()),base=store.getSnapshot();
+  let candidate;
+  store.commit(base,s=>{
+    assert.ok(!Object.isFrozen(s));assert.ok(!Object.isFrozen(s.attempts[0].mistakes));
+    const next=recordAttempt(catalog,learningProjection(catalog,s),'fixture',[0],now+1,true).state;
+    candidate={...s,attempts:next.attempts,completed:next.completed};return candidate;
+  });
+  const saved=store.getSnapshot();assert.deepEqual(saved.state.completed,['fixture']);assert.equal(saved.state.attempts.length,2);
+  candidate.completed.length=0;candidate.attempts[0].mistakes.length=0;
+  assert.deepEqual(saved.state.completed,['fixture']);assert.deepEqual(saved.state.attempts[0].mistakes,['question-a']);
+  assertFrozenTree(saved);
+});
+test('invalid and stale commits fail without changing snapshot or notifying',async()=>{
+  const store=createStudyStore(catalog),base=store.getSnapshot();let notifications=0;store.subscribe(()=>notifications++);
+  assert.throws(()=>store.commit(base,s=>({...s,minutes:999})),/Invalid v2 state/);
+  assert.equal(store.getSnapshot(),base);assert.equal(notifications,0);
+  await store.update(base,s=>({...s,pinyin:false}));const next=store.getSnapshot();
+  await assert.rejects(store.update(base,s=>s),RevisionConflict);
+  assert.equal(store.getSnapshot(),next);assert.equal(notifications,1);assertFrozenTree(next);
+});
+test('source input stays mutable and detached; projection and backup serialization preserve state',()=>{
+  const source=fixture(),store=createStudyStore(catalog,source),base=store.getSnapshot();
+  source.seen.length=0;source.cards['word-a'].due=9000;source.reviewLog[0].rating=1;
+  const projection=learningProjection(catalog,base.state);
+  assert.deepEqual(planSession(catalog,projection,now).reviewIds,['word-b']);
+  const backup=JSON.parse(JSON.stringify({app:'phanvanthang',state:base.state}));
+  assert.deepEqual(readV3Backup(backup,catalog),base.state);
+  assert.equal(base.state.cards['word-a'].due,2000);assert.equal(base.state.reviewLog[0].rating,3);assertFrozenTree(base);
+});

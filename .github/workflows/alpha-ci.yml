@@ -224,7 +224,7 @@ jobs:
       - run: node --test tests/alpha.test.mjs tests/preview-release.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
       - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs tests/foundation-expansion.test.mjs
-      - run: node --experimental-strip-types --test tests/backup-preflight.test.mjs tests/checkpoint-validation.test.mjs tests/content-feedback.test.mjs
+      - run: node --experimental-strip-types --test tests/backup-preflight.test.mjs tests/checkpoint-validation.test.mjs tests/content-feedback.test.mjs tests/study-snapshot.test.mjs
       - run: node --experimental-strip-types --test tests/hsk1-append-rehearsal.test.mjs
       - run: npx --yes --package typescript@5.8.3 -c "node scripts/test-fsrs.mjs"
       - name: Verify committed Vitest lockfile

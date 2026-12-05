@@ -1,7 +1,7 @@
 /** Memory-only workspace. Never opens IndexedDB or localStorage. */
-import {emptyState,isUnlocked,type Catalog,type State} from '../../src/core/learning';
-import {readV3Backup,type StateV3} from '../../src/review/state';
-import {RevisionConflict,type Snapshot} from '../../src/review/storage';
+import {emptyState,isUnlocked,type Catalog,type State} from '../../src/core/learning.ts';
+import {readV3Backup,type StateV3} from '../../src/review/state.ts';
+import {RevisionConflict,type Snapshot} from '../../src/review/storage.ts';
 
 export function learningProjection(catalog:Catalog,state:StateV3):State {
   const seen=new Set(state.seen);
@@ -13,9 +13,18 @@ export function learningProjection(catalog:Catalog,state:StateV3):State {
   }
   return {...state,schema:2,cards};
 }
+// Validated snapshots contain only plain JSON data. Freeze once per revision
+// rather than cloning on every getSnapshot() (React needs stable identity).
+function freezeSnapshot<T>(value:T):T {
+  if(value!==null&&typeof value==='object'){
+    for(const child of Object.values(value))freezeSnapshot(child);
+    Object.freeze(value);
+  }
+  return value;
+}
 export function createStudyStore(catalog:Catalog,source?:StateV3) {
   const validated=(state:unknown)=>readV3Backup({app:'phanvanthang',state},catalog);
-  let current:Snapshot={revision:0,state:validated(source??emptyState())};
+  let current:Snapshot=freezeSnapshot({revision:0,state:validated(source??emptyState())});
   let closed=false;
   const listeners=new Set<()=>void>();
   function commit(base:Snapshot,transform:(state:StateV3)=>StateV3):Snapshot {
@@ -23,7 +32,7 @@ export function createStudyStore(catalog:Catalog,source?:StateV3) {
     const candidate=transform(structuredClone(current.state));
     if(candidate.schema!==3)throw Error('Expected V3 state');
     const next=validated(candidate);
-    current={revision:current.revision+1,state:next};
+    current=freezeSnapshot({revision:current.revision+1,state:next});
     for(const notify of listeners)notify();
     return structuredClone(current);
   }
