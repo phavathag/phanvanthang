@@ -44,3 +44,7 @@ Self-test/report may exit 0 only for a valid blocked checkpoint; require-ready i
 Verify exact new CI. Prefer recovering actual evidence: attempt byte-access of exact official ZIP if supported; require complete size/hash before reading; no raw-source upload. If unavailable, prepare a bounded independent review packet with final composed materials and no answer key for reviewer; preserve pending statuses until independent evidence exists. Do not continue UI polishing solely to increase test counts.
 
 Dev.20.19, MASTER BLUEPRINT V1.0 FINAL, source/catalog/runtime/schema/dependencies/learner data/ledger/main/production unchanged. 0đ incremental cost. No merge, deploy, import or migration. All 10 gates pending; PR1 native approval also remains pending.
+
+## Follow-up checkpoint — 2026-12-05
+
+Exact baseline `10e9566e2ceff66830ef86ba13a293c8e094410ed58804ba72658acbb30de588`: [push #358](https://github.com/phavathag/phanvanthang/actions/runs/47489831774) / [PR #359](https://github.com/phavathag/phanvanthang/actions/runs/47489837959), completed/success, 4/4 jobs (test 145579787415/145579805337; browser 145579787187/145579805613). Both test logs verify exact SHA and readiness --self-test step success with draftIdHits 0; not independent human/physical acceptance. Fresh ZIP attempt returned ClientError; no new byte observation. Prepared [L3 independent-review intake](HSK1_L3_INDEPENDENT_REVIEW.md) A/B/C, no completed review or gate promotion. This supersedes only the next-action choice; all pinned blocked-state facts remain unchanged.
