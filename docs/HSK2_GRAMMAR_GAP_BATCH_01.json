@@ -1,0 +1,371 @@
+{
+  "format": "pvt-hsk2-grammar-gap-draft-v1",
+  "status": "ai-authored-draft-not-imported",
+  "scorePolicy": "none",
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "referenceSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "reverseGitBlob": "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe",
+    "numberPolicy": "reference-id-only"
+  },
+  "items": [
+    {
+      "id": "R2-389-08",
+      "target": "自己",
+      "title": "Đại từ phản thân",
+      "rule": "Chỉ chính người hoặc vật được nói đến; trong mẫu chủ ngữ + 自己 + động từ, nhấn mạnh tự làm. Không mặc định mọi 自己 đều quy chiếu chủ ngữ gần nhất.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-389-08-E1",
+          "hanzi": "我自己做饭。",
+          "pinyinReference": "Wǒ zìjǐ zuò fàn.",
+          "vi": "Tôi tự nấu cơm.",
+          "referenceIds": [
+            221,
+            494,
+            300
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Ai nấu cơm?",
+        "choices": [
+          "Người nói tự nấu",
+          "Người nghe nấu",
+          "Người khác nấu"
+        ],
+        "answer": 0,
+        "feedback": "自己 nhấn mạnh người nói tự làm."
+      }
+    },
+    {
+      "id": "R2-389-10",
+      "target": "这样 / 那样",
+      "title": "Chỉ cách thức",
+      "rule": "这样 chỉ cách đang nêu hoặc làm mẫu; 那样 chỉ cách được nhắc hoặc chỉ ra. Có thể dùng trước động từ; không đồng nhất với từ chỉ mức độ 这么/那么.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-389-10-E1",
+          "hanzi": "你这样写。",
+          "pinyinReference": "Nǐ zhèyàng xiě.",
+          "vi": "Bạn viết như thế này.",
+          "referenceIds": [
+            146,
+            489,
+            240
+          ]
+        },
+        {
+          "id": "R2-389-10-E2",
+          "hanzi": "你别那样写。",
+          "pinyinReference": "Nǐ bié nàyàng xiě.",
+          "vi": "Bạn đừng viết như thế kia.",
+          "referenceIds": [
+            146,
+            311,
+            407,
+            240
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Hai ví dụ khác nhau chủ yếu ở đâu?",
+        "choices": [
+          "Số lượng người viết",
+          "Cách thức được chỉ ra và lời yêu cầu",
+          "Thời gian viết"
+        ],
+        "answer": 1,
+        "feedback": "这样/那样 quy chiếu cách thức; 别 tạo lời ngăn cấm ở ví dụ thứ hai."
+      }
+    },
+    {
+      "id": "R2-389-14",
+      "target": "万",
+      "title": "Số từ hàng vạn",
+      "rule": "万 là đơn vị 10.000; một vạn không phải một nghìn. Ghép số trước 万; ví dụ dùng tiền để nhận biết giá trị.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-389-14-E1",
+          "hanzi": "一万元",
+          "pinyinReference": "Yī wàn yuán",
+          "vi": "Mười nghìn nhân dân tệ",
+          "referenceIds": [
+            254,
+            449,
+            268
+          ],
+          "spokenNote": "Trong lời nói thông thường, 一 trước thanh 4 đọc yí: yí wàn yuán."
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Cụm số trên biểu thị bao nhiêu nhân dân tệ?",
+        "choices": [
+          "1.000",
+          "100.000",
+          "10.000"
+        ],
+        "answer": 2,
+        "feedback": "一万 là 10.000."
+      }
+    },
+    {
+      "id": "R2-389-15",
+      "target": "好多",
+      "title": "Số lượng nhiều — chỉ nhận biết",
+      "rule": "好多 chỉ lượng nhiều trong ngữ cảnh này; không phải một số chính xác. PDF grammar HSK2 có mục này nhưng vocabulary HSK3; chỉ tiếp xúc nhận biết, không bắt buộc học từ hoặc chấm điểm.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "recognition-only",
+      "examples": [
+        {
+          "id": "R2-389-15-E1",
+          "hanzi": "好多书",
+          "pinyinReference": "Hǎoduō shū",
+          "vi": "Rất nhiều sách",
+          "referenceIds": [
+            663,
+            190
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Cụm trên cho biết số sách thế nào?",
+        "choices": [
+          "Nhiều, không xác định số chính xác",
+          "Đúng một quyển",
+          "Không có sách"
+        ],
+        "answer": 0,
+        "feedback": "好多 biểu thị số lượng nhiều trong ví dụ; đây là câu tự kiểm tra không điểm."
+      }
+    },
+    {
+      "id": "R2-389-18",
+      "target": "间 / 名",
+      "title": "Lượng từ phòng và người",
+      "rule": "间 (jiān) đếm phòng hoặc gian; 名 (míng) đếm người theo cách gọi thường gặp trong thông báo, thống kê. Không áp dụng hai lượng từ này cho mọi danh từ.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-389-18-E1",
+          "hanzi": "两间教室",
+          "pinyinReference": "Liǎng jiān jiàoshì",
+          "vi": "Hai phòng học",
+          "referenceIds": [
+            111,
+            366,
+            368
+          ]
+        },
+        {
+          "id": "R2-389-18-E2",
+          "hanzi": "三名医生",
+          "pinyinReference": "Sān míng yīshēng",
+          "vi": "Ba bác sĩ",
+          "referenceIds": [
+            173,
+            404,
+            256
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Cách hiểu đúng của hai lượng từ trong ví dụ?",
+        "choices": [
+          "Cả hai đếm phòng",
+          "间 đếm phòng; 名 đếm người",
+          "间 đếm người; 名 đếm phòng"
+        ],
+        "answer": 1,
+        "feedback": "Chọn lượng từ theo danh từ; 名 trong cụm thứ hai đếm bác sĩ."
+      }
+    },
+    {
+      "id": "R2-389-19",
+      "target": "包",
+      "title": "Lượng từ theo gói",
+      "rule": "Khi là lượng từ, 包 đếm vật được đóng thành gói, không ấn định khối lượng. Phân biệt 包 chỉ gói/túi và động từ bao, gói.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-389-19-E1",
+          "hanzi": "一包茶",
+          "pinyinReference": "Yī bāo chá",
+          "vi": "Một gói trà",
+          "referenceIds": [
+            254,
+            307,
+            17
+          ],
+          "spokenNote": "Một cách đọc thông thường: yì bāo chá (一 trước thanh 1)."
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Cụm trên đếm trà theo gì?",
+        "choices": [
+          "Số cốc",
+          "Số lá",
+          "Số gói"
+        ],
+        "answer": 2,
+        "feedback": "包 là đơn vị gói ở ngữ cảnh này; không biết chính xác trọng lượng."
+      }
+    },
+    {
+      "id": "R2-389-43",
+      "target": "跟",
+      "title": "Liên từ nối danh ngữ",
+      "rule": "跟 nối hai danh ngữ đồng đẳng trong mẫu này, có thể thay bằng 和. Không đánh đồng với 跟 làm giới từ dẫn người đi cùng hoặc đối tượng.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-389-43-E1",
+          "hanzi": "哥哥跟妹妹都是老师。",
+          "pinyinReference": "Gēge gēn mèimei dōu shì lǎoshī.",
+          "vi": "Anh trai và em gái đều là giáo viên.",
+          "referenceIds": [
+            59,
+            345,
+            123,
+            41,
+            188,
+            107
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "跟 nối những thành phần nào trong câu?",
+        "choices": [
+          "Hai danh ngữ chỉ người",
+          "Hai mốc thời gian",
+          "Hai động từ nối tiếp"
+        ],
+        "answer": 0,
+        "feedback": "哥哥 và 妹妹 là hai thành phần đồng đẳng; 都 nhấn mạnh cả hai."
+      }
+    },
+    {
+      "id": "R2-389-45",
+      "target": "那",
+      "title": "Liên từ chuyển ý",
+      "rule": "Ở đầu lời đáp, 那 có nghĩa vậy thì, tiếp nối tình huống vừa nêu để đưa ra phương án. Khác 那 đứng trước danh từ chỉ người/vật ở xa.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-389-45-E1",
+          "hanzi": "好，那我们去吃饭。",
+          "pinyinReference": "Hǎo, nà wǒmen qù chī fàn.",
+          "vi": "Được, vậy thì chúng ta đi ăn cơm.",
+          "referenceIds": [
+            71,
+            136,
+            222,
+            167,
+            21,
+            50
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "那 trong lời đáp có chức năng gì?",
+        "choices": [
+          "Chỉ một người ở xa",
+          "Nối với tình huống trước để đề xuất phương án",
+          "Hỏi địa điểm"
+        ],
+        "answer": 1,
+        "feedback": "那 chuyển ý từ lời trước sang quyết định; ví dụ là lời đáp giả định."
+      }
+    },
+    {
+      "id": "R2-390-07",
+      "target": "什么的",
+      "title": "Cụm liệt kê chưa hết",
+      "rule": "Đặt sau một hoặc vài ví dụ để nói còn các thứ tương tự; gần nghĩa vân vân. Không phải câu hỏi 什么 trong cách dùng này.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-07-E1",
+          "hanzi": "我买苹果、水什么的。",
+          "pinyinReference": "Wǒ mǎi píngguǒ, shuǐ shénme de.",
+          "vi": "Tôi mua táo, nước và những thứ tương tự.",
+          "referenceIds": [
+            221,
+            116,
+            159,
+            192,
+            182,
+            30
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Danh sách đồ mua có nhất thiết đầy đủ không?",
+        "choices": [
+          "Chỉ mua nước",
+          "Chỉ mua táo",
+          "Không; còn có thể có những thứ tương tự"
+        ],
+        "answer": 2,
+        "feedback": "什么的 cho biết danh sách chưa liệt kê hết; không suy cụ thể còn mua gì."
+      }
+    },
+    {
+      "id": "R2-391-06",
+      "target": "一……就……",
+      "title": "Câu rút gọn nối tiếp",
+      "rule": "Một việc xảy ra thì việc sau diễn ra ngay hoặc có quan hệ điều kiện-kết quả quen thuộc. Mẫu đơn giản: S + 一 + VP1 + 就 + VP2. Có thể có hai chủ ngữ; không phải lúc nào cũng buộc dùng một chủ ngữ.",
+      "grammarPage": 391,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-391-06-E1",
+          "hanzi": "我一到家就打电话。",
+          "pinyinReference": "Wǒ yī dào jiā jiù dǎ diànhuà.",
+          "vi": "Tôi vừa về đến nhà là gọi điện thoại ngay.",
+          "referenceIds": [
+            221,
+            254,
+            29,
+            86,
+            376,
+            24
+          ],
+          "spokenNote": "一 trước 到 thanh 4 thường đọc yí; đây là ghi chú nói, không phải khóa phát âm."
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Việc gọi điện có quan hệ thế nào với việc về nhà?",
+        "choices": [
+          "Gọi ngay khi về đến nhà",
+          "Gọi trước khi về nhà",
+          "Hai việc không liên quan"
+        ],
+        "answer": 0,
+        "feedback": "一…就… diễn tả hành động sau nối ngay hành động trước trong ngữ cảnh này."
+      }
+    }
+  ]
+}
