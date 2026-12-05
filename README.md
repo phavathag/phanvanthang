@@ -1,9 +1,14 @@
 # PHAN VĂN THẮNG – Nền tảng tự học tiếng Trung
 Website: https://phavathag.github.io/phanvanthang/
 
-Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Bản Alpha 0.1.1 đang được đề xuất trong nhánh phát triển; bản phát hành hiện tại trên main là 0.1.0. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
+Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
-## Vận hành
+## Bắt đầu tại đây (DEV — 2026-12-06)
+- [HANDOFF.md](docs/HANDOFF.md) là checkpoint hiện tại; [PROJECT_STATE](docs/PROJECT_STATE.md) ghi lịch sử. DEV dùng React/TypeScript/Vite, HashRouter, Dexie/Zod, FSRS và PWA; checkpoint thử nghiệm chỉ localhost, không mở kho dữ liệu học cũ.
+- Candidate desktop vẫn là Dev.20.19; [DEVICE_QA](docs/DEVICE_QA.md) và [kit Dev.20.19](docs/DEV2019_DESKTOP_QA_KIT.md) hướng dẫn lấy đúng hai ZIP và tooling. [Kit Dev.20.20](docs/DEV2020_DESKTOP_QA_KIT.md) riêng, không tự nâng candidate. Cần giữ artifact trước hạn, thử trên profile mới với dữ liệu tổng hợp; không deploy, mở LAN, import/migrate hay bỏ guard.
+- CI tự động không phải nghiệm thu thiết bị, âm thanh, phản biện độc lập hoặc phê duyệt. Mọi đề cương và dữ liệu giáo trình dự thảo ngoài runtime tiếp tục khóa.
+
+## Vận hành Alpha (hướng dẫn lịch sử, không áp dụng cho React DEV)
 - Website tĩnh, HTML/CSS/JavaScript, không cần npm install, backend hay API trả phí.
 - GitHub Pages: Deploy from a branch, main, /(root). Giữ nguyên .nojekyll.
 - Kiểm tra logic: Node.js 22, chạy `node --test tests/alpha.test.mjs`.
@@ -13,7 +18,7 @@ Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thi�
 
 Xem [trạng thái](docs/PROJECT_STATE.md), [kế hoạch](docs/ROADMAP.md), [quy tắc nội dung](docs/CONTENT_RULES.md) và [quy tắc AI](AGENTS.md).
 
-## V0.2 Core – nhánh phát triển
+## V0.2 Core – nhánh phát triển (lịch sử, không phải trạng thái HEAD)
 - `content/foundation.json`: bản trích xuất nguyên vẹn của bài nhập môn Alpha; test kiểm tra không lệch nội dung. Alpha hiện vẫn dùng dữ liệu inline.
 - `src/core/learning.ts`: kiểm tra catalog, kế hoạch học theo thời gian, chấm trắc nghiệm, chuyển đổi backup v1 sang mô hình v2 trong bộ nhớ. Chưa ghi đè dữ liệu hay kết nối UI.
 - Kiểm tra: `tsc -p tsconfig.core.json` (TypeScript 5.8.3), `node --experimental-strip-types --test tests/core.test.mjs` (Node.js 22). CI cài TypeScript phiên bản cố định, chỉ dùng khi phát triển.

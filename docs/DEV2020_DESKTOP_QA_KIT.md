@@ -21,7 +21,7 @@ Actual local Python 3.13.5: checked prior report-only kit SHA-256 630f2dd6236c71
 
 ## Rebuild and use
 
-Get exact source including the new builder and original #374/#375 ZIPs. From repo root, in PowerShell (replace paths with actual local paths; output directory must exist outside checkout):
+Get [exact tooling source ZIP](https://github.com/phavathag/phanvanthang/archive/fd2337f35894f42e0cd55245ecdbcc55ff05f1341fb66af004e1e0982f95b290.zip) (all ten input blobs and both builders checked against the Git tree on 2026-12-06), and original #374/#375 ZIPs. Do not substitute the Dev.20.19 pair; keep LF bytes and original digests. From repo root, in PowerShell (replace paths with actual local paths; output directory must exist outside checkout):
 
 ```powershell
 py -3 -I -B -S scripts/build-dev2020-desktop-kit.py --push C:\QA\dev2020-374-push.zip --pr C:\QA\dev2020-375-pr.zip --output C:\QA\dev2020-desktop-qa-kit.zip

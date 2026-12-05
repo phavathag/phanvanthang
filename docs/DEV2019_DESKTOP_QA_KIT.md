@@ -45,7 +45,7 @@ Giữ Dev.20.19 candidate, Blueprint, runtime, catalog, schema, learner data, de
 ## Tái tạo kit từ repository
 2026-12-04 — Baseline `de1aeb90b5a82e8d4d1ae07f7038e3a51b8dbf64f352450f01cb48ccc891f83c`, #270/#271 test jobs PASS, browser đang chạy khi kiểm; #268/#269 test/browser PASS. Bổ sung [builder](../scripts/build-dev2019-desktop-kit.py) và [test suite](../tests/dev2019-desktop-kit-test.py). Không cần tệp ChatGPT; cần hai artifact gốc còn lưu local (mục 1 DEVICE_QA), không tự tải hoặc khôi phục artifact mất/hết hạn.
 
-Từ checkout chứa builder và 9 file exact pin (giữ nguyên bytes/LF, không CRLF conversion), tạo thư mục output **ngoài repo** trước. PowerShell ví dụ:
+Từ [exact tooling source ZIP](https://github.com/phavathag/phanvanthang/archive/fd2337f35894f42e0cd55245ecdbcc55ff05f1341fb66af004e1e0982f95b290.zip) chứa builder và 9 file exact pin (đã kiểm Git tree ngày 2026-12-06; giữ nguyên bytes/LF, không CRLF conversion; không dùng runtime source ZIP bd5690f9 cho tooling), tạo thư mục output **ngoài repo** trước. PowerShell ví dụ:
 
 ```powershell
 py -3 scripts/build-dev2019-desktop-kit.py --push C:/PVT-QA/dev2019-push.zip --pr C:/PVT-QA/dev2019-pr.zip --output C:/PVT-QA/desktop-rebuilt.zip

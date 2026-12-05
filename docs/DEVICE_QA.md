@@ -33,7 +33,7 @@
 | PR ZIP SHA-256 | `90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127` |
 | Inventory | 71 files, 1010528 bytes (69 web files + 2 lockfiles; manifest riêng) |
 
-Hai ZIP 332857 byte mỗi file theo API, expiry 2026-12-17 12:59:52/13:00:26 UTC. CI 4/4 jobs, 8/8 readbacks, cùng manifest revision/inventory; +473 byte so Dev.20.18. API/CI evidence không thay external verify-pair. **Cập nhật 2026-12-04:** [external verify-pair và HTTP smoke thực](DEV2019_EXTERNAL_VERIFY_PAIR.md) PASS trên hai ZIP thật ngoài runner, exact verifier, 71 files/1010528 bytes, 69 web GET + HEAD/query/8 rejection. Mỗi máy nghiệm thu vẫn phải chạy lại lệnh bên dưới; không đánh dấu physical/audio PASS. Tải đúng hai artifact; GitHub có thể yêu cầu đăng nhập để tải, không phải tài khoản học. Đặt tên `dev2019-push.zip` và `dev2019-pr.zip`; giữ nguyên ZIP. Tải [source ZIP](https://github.com/phavathag/phanvanthang/archive/bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f.zip), giải nén **source** vào thư mục mới chứa scripts và synthetic fixtures. Đặt hai ZIP artifact tại thư mục gốc source; không giải nén artifact, không npm install.
+Hai ZIP 332857 byte mỗi file theo API, expiry 2026-12-17 12:59:52/13:00:26 UTC. CI 4/4 jobs, 8/8 readbacks, cùng manifest revision/inventory; +473 byte so Dev.20.18. API/CI evidence không thay external verify-pair. **Cập nhật 2026-12-04:** [external verify-pair và HTTP smoke thực](DEV2019_EXTERNAL_VERIFY_PAIR.md) PASS trên hai ZIP thật ngoài runner, exact verifier, 71 files/1010528 bytes, 69 web GET + HEAD/query/8 rejection. Mỗi máy nghiệm thu vẫn phải chạy lại lệnh bên dưới; không đánh dấu physical/audio PASS. Tải đúng hai artifact; GitHub có thể yêu cầu đăng nhập để tải, không phải tài khoản học. Đặt tên `dev2019-push.zip` và `dev2019-pr.zip`; giữ nguyên ZIP. Tải [exact tooling source ZIP](https://github.com/phavathag/phanvanthang/archive/fd2337f35894f42e0cd55245ecdbcc55ff05f1341fb66af004e1e0982f95b290.zip) (tooling SHA `fd2337f35894f42e0cd55245ecdbcc55ff05f1341fb66af004e1e0982f95b290`), giải nén **source** vào thư mục mới; giữ LF/bytes của scripts và synthetic fixtures. Không dùng runtime source ZIP bd5690f9 làm bộ công cụ hoàn chỉnh: launcher ở đó là bản cũ, chưa có report checker và builders. Candidate runtime SHA ở bảng vẫn giữ nguyên. Đặt hai ZIP artifact nguyên byte tại thư mục gốc tooling nếu theo lệnh bên dưới; nếu dùng builder, đặt output ở thư mục khác ngoài checkout. Không giải nén ZIP artifact, không npm install.
 
 PowerShell tại thư mục gốc:
 
@@ -43,6 +43,17 @@ if ($LASTEXITCODE -ne 0) { throw "Stop: verify-pair failed" }
 ```
 
 Chỉ sang mục 2 khi PASS hai digest, exact source, sealed inventory 71 files/1010528 bytes. Nếu lỗi/hết hạn ghi BLOCKED hoặc FAIL, không reseal/bỏ tham số/trộn candidate. macOS/Linux dùng python3 và dừng khi exit code khác 0. Không repin vì docs-only.
+
+**Kiểm lại metadata 2026-12-06:** cả bốn artifact trong bảng dưới đây có `expired=false`, đúng run, source SHA, digest và kích thước. Đây chỉ là metadata, không phải tải ZIP hay nghiệm thu mới. Lưu cặp Dev.20.19 về máy trước hạn; nếu mất/hết hạn, ghi BLOCKED và xin quyết định owner, không thay pin tự động.
+
+| Bộ | Artifact / run | Bytes | Hết hạn UTC | Giờ Việt Nam (UTC+7) |
+|---|---|---:|---|---|
+| Dev.20.19 push | [15722600659](https://github.com/phavathag/phanvanthang/actions/runs/47110320957/artifacts/15722600659) / #118 | 332857 | 2026-12-17 12:59:52 | 17/12 19:59:52 |
+| Dev.20.19 PR | [15722296037](https://github.com/phavathag/phanvanthang/actions/runs/47110330957/artifacts/15722296037) / #119 | 332857 | 2026-12-17 13:00:26 | 17/12 20:00:26 |
+| Dev.20.20 push | [15930756001](https://github.com/phavathag/phanvanthang/actions/runs/47514901377/artifacts/15930756001) / #374 | 333344 | 2026-12-19 11:36:56 | 19/12 18:36:56 |
+| Dev.20.20 PR | [15929614289](https://github.com/phavathag/phanvanthang/actions/runs/47514904407/artifacts/15929614289) / #375 | 333344 | 2026-12-19 11:37:04 | 19/12 18:37:04 |
+
+Dev.20.20 chỉ là bộ riêng; xem [DEV2020_DESKTOP_QA_KIT](DEV2020_DESKTOP_QA_KIT.md), không trộn với #118/#119.
 
 ## 1.00. Candidate baseline Dev.20.18 — CI PASS, external verify-pair pending
 
@@ -248,7 +259,7 @@ Hai ZIP 330456 bytes mỗi file, đã chạy verify-pair thành công ngoài run
 
 ## 2. Chạy desktop (Windows, macOS, Linux)
 
-Dev.20.19 source chứa bản sửa launcher kiểm raw HTTP request target (#114/#115 completed/success, 6/6 tests mỗi job). Dùng scripts từ exact source mục 1, Python 3.9+ với thư viện chuẩn. Chỉ chạy sau verify-pair PASS.
+Runtime Dev.20.19 có lịch sử sửa kiểm raw HTTP target (#114/#115 PASS). Để nghiệm thu, dùng **exact tooling source mục 1**, Python 3.9+ với thư viện chuẩn. Ưu tiên pair mode mục 2a. Lệnh single ZIP dưới đây chỉ dùng sau khi đã verify-pair PASS; không thay thế gate xác minh hai ZIP.
 
 ```powershell
 py -3 scripts/serve-verified-pwa.py dev2019-push.zip --commit bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f --revision 5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841 --archive-sha256 0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c
@@ -260,7 +271,7 @@ Launcher chỉ bind IPv4 127.0.0.1 trên port OS chọn. Mở đúng URL /dist-p
 
 ## 2a. Phương án một lệnh — launcher pair mode CI PASS
 
-Launcher source `3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f` đã qua [push #122](https://github.com/phavathag/phanvanthang/actions/runs/47112939209) và [PR #123](https://github.com/phavathag/phanvanthang/actions/runs/47112951117), 4/4 jobs; launcher 10/10 tests trong mỗi test job. Tải [exact tooling source ZIP](https://github.com/phavathag/phanvanthang/archive/3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f.zip), giải nén source riêng, lấy scripts/serve-verified-pwa.py và scripts/pwa-release.py từ **cùng exact tooling checkout đã PASS**, đặt tại thư mục scripts riêng cùng hai ZIP candidate Dev.20.19 nguyên vẹn. Không lấy tùy chọn mới từ source runtime cũ. Phương án hai bước mục 1–2 vẫn dùng được. Cập nhật 2026-12-04: pair launcher chạy HTTP smoke PASS với hai ZIP thật trong Python kernel; physical NOT RUN. Xem [evidence](DEV2019_EXTERNAL_VERIFY_PAIR.md).
+Baseline launcher source `3d2b4bac7fe14dd1a8e6d287b17309d6c4dda33c23569bfd23bd5218010a770f` đã qua [push #122](https://github.com/phavathag/phanvanthang/actions/runs/47112939209) và [PR #123](https://github.com/phavathag/phanvanthang/actions/runs/47112951117), 4/4 jobs; launcher 10/10 tests trong mỗi test job. Dùng [exact tooling source ZIP](https://github.com/phavathag/phanvanthang/archive/fd2337f35894f42e0cd55245ecdbcc55ff05f1341fb66af004e1e0982f95b290.zip) ở mục 1, chứa launcher blob `b2c86b8bf54773fc47ff02f003c8110fb5c130c8a06cc3996de42f61347cbac7` và verifier `03ccd10729e32f5d0e69ebeb4e78fd0e7629d93363327285ef660c838ac86ef5` đúng pins của kit; hai ZIP candidate Dev.20.19 nguyên vẹn. Không lấy tùy chọn mới từ source runtime cũ. Phương án hai bước mục 1–2 vẫn dùng được. Cập nhật 2026-12-04: pair launcher chạy HTTP smoke PASS với hai ZIP thật trong Python kernel; physical NOT RUN. Xem [evidence](DEV2019_EXTERNAL_VERIFY_PAIR.md).
 
 ```powershell
 py -3 scripts/serve-verified-pwa.py dev2019-push.zip --compare dev2019-pr.zip --commit bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f --revision 5463d683c90a44597569637daf2ea262d36bcfe2dbad3a46e2a38849ead14841 --archive-sha256 0f8728f8ebc07775ef83529aa12be7d68a0edf1b34b0221c12ddab0618abfa1c --compare-sha256 90666e77bfabd08bab3663f64ce780818a4e844a5564a87fc6c688fd44ed8127
