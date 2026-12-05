@@ -20,6 +20,11 @@ if(report.audioQueueItems!==24||report.spokenSegments!==36||report.renderedAudio
 console.log(JSON.stringify(buildAudioReviewQueue(drafts)));
 """
 
+COMPOSED_NODE_LOADER = """
+import {loadComposedSpeechQueue} from './tests/fixtures/hsk1-composed-speech-queue.mjs';
+console.log(JSON.stringify(loadComposedSpeechQueue()));
+"""
+
 UI = """
 const local={voiceURI:"qa:local",lang:"zh-CN",localService:true};
 const remote={voiceURI:"qa:remote",lang:"zh-CN",localService:false};
@@ -55,17 +60,22 @@ sync();
 """
 
 
-def load():
+def load(queue_kind):
+    assert queue_kind in ("source", "composed")
     raw = (ROOT / "tests/fixtures/hsk1-speech-review-fixture.mjs").read_bytes()
     digest = hashlib.sha256(f"blob {len(raw)}\0".encode() + raw).hexdigest()
     assert digest == FIXTURE_PIN, "speech fixture pin changed"
     source = raw.decode("utf-8")
     assert source.endswith(EXPORT)
-    result = subprocess.run(["node", "--input-type=module", "-e", NODE_LOADER],
+    loader = NODE_LOADER if queue_kind == "source" else COMPOSED_NODE_LOADER
+    result = subprocess.run(["node", "--input-type=module", "-e", loader],
                             cwd=ROOT, check=True, capture_output=True, text=True,
                             encoding="utf-8", timeout=30)
     queue = json.loads(result.stdout)
     assert len(queue) == 24 and sum(len(x["segments"]) for x in queue) == 36
+    assert all(set(x) == {"itemId", "example", "segments"} for x in queue)
+    assert all(set(s) == {"role", "zh"} for x in queue for s in x["segments"])
+    assert sum(x["example"] for x in queue) == 4
     return source.removesuffix(EXPORT), queue
 
 
@@ -88,7 +98,7 @@ button[aria-disabled="true"]{opacity:.65}p{overflow-wrap:anywhere}
 </main><script nonce="pvt-qa">""" + source + "\nconst queue=" + data + ";\n" + UI + "</script></body></html>"
 
 
-def run(browser, engine, source, queue):
+def run(browser, engine, source, queue, queue_kind):
     context = browser.new_context(viewport={"width": 320, "height": 800},
                                   offline=True, service_workers="block")
     network, errors, hides = [], [], []
@@ -206,7 +216,7 @@ def run(browser, engine, source, queue):
                                        "cancel": before["cancel"]+1,
                                        "spoken": before["spoken"]}, f"{engine}: pagehide {hides}"
         assert not network and not errors, f"{engine}: network or page error {network} {errors}"
-        print(f"PASS {engine}: 24 items/36 segments, keyboard/status/reflow, remote refusal, "
+        print(f"PASS {engine} ({queue_kind}): 24 items/36 segments, keyboard/status/reflow, remote refusal, "
               "stale callback, synthetic visibilitychange, blocked cancel recovery and trusted pagehide; fake port only", flush=True)
     finally:
         context.close()
@@ -216,15 +226,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--engine", choices=("chromium", "webkit"), default="chromium")
     parser.add_argument("--executable-path")
+    parser.add_argument("--queue", choices=("source", "composed"), default="source")
     args = parser.parse_args()
-    source, queue = load()
+    source, queue = load(args.queue)
     with sync_playwright() as p:
         opts = {"headless": True}
         if args.executable_path:
             opts["executable_path"] = args.executable_path
         browser = getattr(p, args.engine).launch(**opts)
         try:
-            run(browser, args.engine, source, queue)
+            run(browser, args.engine, source, queue, args.queue)
         finally:
             browser.close()
 

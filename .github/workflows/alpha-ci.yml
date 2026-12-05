@@ -280,6 +280,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/hsk1-reading-r1-browser.py --engine chromium
       - run: python tests/hsk1-speech-review-browser.py --engine chromium
+      - run: python tests/hsk1-speech-review-browser.py --engine chromium --queue composed
       - run: python tests/hsk1-l1-visual-revision-browser.py --engine chromium
       - run: python tests/hsk1-l2-l4-layout-browser.py --engine chromium
       - run: python tests/hsk1-l3-recognition-packet-browser.py --engine chromium --transport native-file
@@ -290,6 +291,7 @@ jobs:
       - run: python -m playwright install --with-deps webkit
       - run: python tests/hsk1-reading-r1-browser.py --engine webkit
       - run: python tests/hsk1-speech-review-browser.py --engine webkit
+      - run: python tests/hsk1-speech-review-browser.py --engine webkit --queue composed
       - run: python tests/hsk1-l1-visual-revision-browser.py --engine webkit
       - run: python tests/hsk1-l2-l4-layout-browser.py --engine webkit
       - run: python tests/hsk1-l3-recognition-packet-browser.py --engine webkit --transport offline-html

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadReview,validateReview,partsOf,reorderChoices,buildAudioReviewQueue} from '../scripts/check-hsk1-draft-review.mjs';
 import {selectLocalVoice,createSpeechReviewFixture,makeFakePort} from './fixtures/hsk1-speech-review-fixture.mjs';
+import {projectComposedSpeechQueue,compareQueues,projectionControls,loadComposedPacket} from './fixtures/hsk1-composed-speech-queue.mjs';
 function fixtureCases(queue,d,m,partsOf,reorderChoices){
  const req=(v,m="assertion")=>{if(!v)throw Error(m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),copy=x=>JSON.parse(JSON.stringify(x));
  const local={voiceURI:"qa:mandarin",lang:"zh_CN",localService:true},remote={voiceURI:"qa:remote",lang:"zh-CN",localService:false},other={voiceURI:"qa:cantonese",lang:"yue-HK",localService:true},alternative={voiceURI:"qa:other-local",lang:"cmn-CN",localService:true};
@@ -49,3 +50,16 @@ const report=validateReview(manifest,drafts,provenance,observed,pins,details,bas
 const queue=buildAudioReviewQueue(drafts);
 for(const [name,run] of fixtureCases(queue,drafts,manifest,partsOf,reorderChoices))test(name,run);
 test('pinned review loader does not authorize audio or scoring',()=>{assert.equal(report.audioQueueItems,24);assert.equal(report.spokenSegments,36);assert.equal(report.renderedAudioFiles,0);assert.equal(report.acceptedListeningItems,0);assert.equal(report.scoringAllowed,false);assert.equal(report.integration,'BLOCKED')});
+
+// Keep the original source cases above. Re-run the state-machine cases against
+// the current composed scripts (the two source-only choice cases remain above).
+const composedPacket=loadComposedPacket(),composedQueue=projectComposedSpeechQueue(composedPacket);
+test('composed projection matches exact 24 item identities and nine revised turns',()=>{
+ assert.deepEqual(compareQueues(queue,composedQueue),{items:24,segments:36,changedItems:5,changedSegments:9,unchangedSegments:27});
+});
+test('composed projection rejects drift and isolates operator metadata',()=>{
+ assert.deepEqual(projectionControls(composedPacket,queue,composedQueue),{rejected:17,isolation:2});
+});
+const composedCases=fixtureCases(composedQueue,drafts,manifest,partsOf,reorderChoices);
+assert.equal(composedCases.length,22);
+for(const [name,run] of composedCases.slice(0,20))test('composed: '+name,run);
