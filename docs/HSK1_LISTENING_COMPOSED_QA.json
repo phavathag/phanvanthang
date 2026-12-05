@@ -1,0 +1,2100 @@
+{
+  "format": "pvt-hsk1-listening-composed-qa-v1",
+  "status": "qa-only-not-applied-to-source",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "scope": "operator-only-listening-review",
+  "sourcePins": [
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_01.json",
+      "gitBlob": "5fe12fff3a1313e8ed3185868f4f9bd80c55f9d2237c9a1b929505456166fabb"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_02.json",
+      "gitBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_03.json",
+      "gitBlob": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_04.json",
+      "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_REVIEW_MANIFEST.json",
+      "gitBlob": "f93913c4e9c722e0b7a0e7c07a471ee332a2247a1cbf8703933a1f092e01a23d"
+    },
+    {
+      "path": "docs/HSK1_L2_DISTRACTOR_REVISION_CANDIDATE.json",
+      "gitBlob": "ddd52587f7abe0e43ff375b8ea1c8bd1eacc99f89af891c28fa1404326c6c957"
+    },
+    {
+      "path": "docs/HSK1_L2_DISTRACTOR_BATCH02.json",
+      "gitBlob": "85d0b7bc21b3fe18f587f14ae8c7bbb902cd9d01b7d3e3ab62014e84da6baa70"
+    },
+    {
+      "path": "docs/HSK1_L2_LENGTH_BALANCE_CANDIDATE.json",
+      "gitBlob": "815abe3412979188f5a54f02cdb2962039d9eac7b0f7c4b05bbb5ab58f8bb270"
+    },
+    {
+      "path": "docs/HSK1_L2_REFERENT_AUDIT_CANDIDATE.json",
+      "gitBlob": "328f7f13e1124b40a00dbb055bf4dd355d3a240a488d6478f4952e3eef27a67f"
+    },
+    {
+      "path": "docs/HSK1_L2_PINYIN_BALANCE_CANDIDATE.json",
+      "gitBlob": "01ba15355492ec3e482d5a7cde468f3ff6f74c512ca57d4b36b33088379609bf"
+    },
+    {
+      "path": "docs/HSK1_L3_COMPOSED_REVIEW.json",
+      "gitBlob": "4773477d882ff3ffeba3b8f923167199444c09c432ea301d88f7046ff9e9cf39"
+    },
+    {
+      "path": "docs/hsk1-listening-l1-revision-candidate/04-a.svg",
+      "gitBlob": "a7c5958f6399267949dcfda40967c379512b72865d4c2c4d49284913234588c6"
+    },
+    {
+      "path": "docs/hsk1-listening-l1-revision-candidate/04-b.svg",
+      "gitBlob": "9605a8196cdde309f24691d799c147ca1cef7ed0294baf36c8b3024d377e47fe"
+    },
+    {
+      "path": "docs/hsk1-listening-l1-revision-candidate/04-c.svg",
+      "gitBlob": "50bfb2b677b9ad384cca5113ebfdba50137cf58eba091e6872dd7bec68b66f68"
+    }
+  ],
+  "gates": {
+    "semanticReview": "pending",
+    "pinyinReview": "pending",
+    "visualReview": "pending",
+    "accessibility": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "audioReview": "pending",
+    "deviceQA": "pending",
+    "timing": "pending",
+    "owner": "pending"
+  },
+  "audioPolicy": {
+    "status": "script-only",
+    "renderedAudio": false,
+    "localVoiceVerified": false,
+    "remoteFallbackAllowed": false,
+    "playbackCount": null,
+    "timingVerified": false
+  },
+  "parts": [
+    {
+      "part": 1,
+      "kind": "per-item-three-picture-choice",
+      "instructionVi": "Nghe và chọn hình phù hợp trong ba phương án. Bản thảo chỉ có kịch bản, chưa phát âm thanh.",
+      "bank": null,
+      "example": {
+        "id": "pvt-hsk1-listening-pilot01-l1-example",
+        "slot": null,
+        "sourceAnswerId": "B",
+        "audio": null,
+        "script": {
+          "zh": "两个杯子",
+          "pinyin": "Liǎng gè bēizi",
+          "referenceIds": [
+            111,
+            60,
+            9
+          ]
+        },
+        "choices": [
+          {
+            "sourceOptionId": "A",
+            "displayId": "A",
+            "option": {
+              "id": "A",
+              "path": "docs/hsk1-listening-l1-assets/example-a.svg",
+              "gitBlob": "1c4d02223161c622813e30258955c3d82f9b3183a1c95a84d209cbf3e3237e5a",
+              "bytes": 447,
+              "width": 240,
+              "height": 200,
+              "origin": "original-ai-vector-code",
+              "rights": "pending-owner-review",
+              "altVi": "Một cái cốc có quai."
+            }
+          },
+          {
+            "sourceOptionId": "B",
+            "displayId": "B",
+            "option": {
+              "id": "B",
+              "path": "docs/hsk1-listening-l1-assets/example-b.svg",
+              "gitBlob": "a5ca7bb836af6a91760c736935176350639ddb84d48b60497f68a5f0f9df2b93",
+              "bytes": 667,
+              "width": 240,
+              "height": 200,
+              "origin": "original-ai-vector-code",
+              "rights": "pending-owner-review",
+              "altVi": "Hai cái cốc có quai."
+            }
+          },
+          {
+            "sourceOptionId": "C",
+            "displayId": "C",
+            "option": {
+              "id": "C",
+              "path": "docs/hsk1-listening-l1-assets/example-c.svg",
+              "gitBlob": "4981eaf95df7e7de7f51c1f97d4c4d63ff0c72ad8257d71227618b7029e928d6",
+              "bytes": 888,
+              "width": 240,
+              "height": 200,
+              "origin": "original-ai-vector-code",
+              "rights": "pending-owner-review",
+              "altVi": "Ba cái cốc có quai."
+            }
+          }
+        ],
+        "correctDisplayId": "B",
+        "feedbackVi": "Hai cái cốc: 两 dùng trước lượng từ 个."
+      },
+      "items": [
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-01",
+          "slot": 1,
+          "sourceAnswerId": "C",
+          "audio": null,
+          "script": {
+            "zh": "电脑",
+            "pinyin": "Diànnǎo",
+            "referenceIds": [
+              36
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "path": "docs/hsk1-listening-l1-assets/01-a.svg",
+                "gitBlob": "8717594fe507387cd5d50653e5949bfb77697180a4117854d242e290f1cf5f37",
+                "bytes": 463,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Một chiếc tivi có chân đế."
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "path": "docs/hsk1-listening-l1-assets/01-b.svg",
+                "gitBlob": "6d61a200760ababf3f0eeb759a0830fd9261d9cd947f3dbca44735a500cfc7ce",
+                "bytes": 427,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Một điện thoại di động."
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "path": "docs/hsk1-listening-l1-assets/01-c.svg",
+                "gitBlob": "3e723da4ba717312447586e38c3b03a6185fea9f29a15913d1ee919b3d5bfe72",
+                "bytes": 590,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Một máy tính để bàn có bàn phím."
+              }
+            }
+          ],
+          "correctDisplayId": "C",
+          "feedbackVi": "电脑 là máy tính; hình có màn hình và bàn phím."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-02",
+          "slot": 2,
+          "sourceAnswerId": "A",
+          "audio": null,
+          "script": {
+            "zh": "四个鸡蛋",
+            "pinyin": "Sì gè jīdàn",
+            "referenceIds": [
+              198,
+              60,
+              84
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "path": "docs/hsk1-listening-l1-assets/02-a.svg",
+                "gitBlob": "c29c30ec9c5432b5d977dc98d695ca043bf8065a56e7ca1e4c1b42dd1fbf30d8",
+                "bytes": 886,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Bốn quả trứng."
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "path": "docs/hsk1-listening-l1-assets/02-b.svg",
+                "gitBlob": "3e09d3002972c672404587e6a2b510d791db25fa67cd0bc4d27c71fdd7852cc2",
+                "bytes": 723,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Ba quả trứng."
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "path": "docs/hsk1-listening-l1-assets/02-c.svg",
+                "gitBlob": "94561f4bac9d0a1f0f58c32ecb1592c12f1ba6d8e965c5a07f5aa991ee84d4c9",
+                "bytes": 1051,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Năm quả trứng."
+              }
+            }
+          ],
+          "correctDisplayId": "A",
+          "feedbackVi": "四 là bốn; 鸡蛋 là trứng gà."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-03",
+          "slot": 3,
+          "sourceAnswerId": "B",
+          "audio": null,
+          "script": {
+            "zh": "六点半",
+            "pinyin": "Liù diǎn bàn",
+            "referenceIds": [
+              113,
+              33,
+              7
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "path": "docs/hsk1-listening-l1-assets/03-a.svg",
+                "gitBlob": "854c9a0ab0d765ba602b333d55326082646916f58f9db87d918321481f0f9fe9",
+                "bytes": 1210,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Đồng hồ kim chỉ sáu giờ đúng."
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "path": "docs/hsk1-listening-l1-assets/03-b.svg",
+                "gitBlob": "ffd277a879c298ce383b26db202bc3e98ec3e73d382f1bc4aabc96b8aa2763ff",
+                "bytes": 1211,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Đồng hồ kim chỉ sáu giờ rưỡi."
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "path": "docs/hsk1-listening-l1-assets/03-c.svg",
+                "gitBlob": "2f106f6d7aa0f695124e1c6662d73a9406f2ed90a9cc9e5238bdbf33abe04ba7",
+                "bytes": 1210,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Đồng hồ kim chỉ bảy giờ rưỡi."
+              }
+            }
+          ],
+          "correctDisplayId": "B",
+          "feedbackVi": "六点半 là sáu giờ rưỡi; kim phút chỉ số sáu, kim giờ ở giữa sáu và bảy."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-04",
+          "slot": 4,
+          "sourceAnswerId": "C",
+          "audio": null,
+          "script": {
+            "zh": "桌子下有一个杯子。",
+            "pinyin": "Zhuōzi xià yǒu yī gè bēizi.",
+            "referenceIds": [
+              295,
+              226,
+              263,
+              254,
+              60,
+              9
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "C",
+              "displayId": "A",
+              "option": {
+                "id": "C",
+                "path": "docs/hsk1-listening-l1-assets/04-c.svg",
+                "gitBlob": "744f445e5a9ca5ec74bb0a67696a07163d93e47590f4c94119416a1e04998419",
+                "bytes": 536,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Một cái cốc ở dưới mặt bàn, giữa hai chân bàn."
+              },
+              "renderAsset": {
+                "path": "docs/hsk1-listening-l1-revision-candidate/04-c.svg",
+                "gitBlob": "50bfb2b677b9ad384cca5113ebfdba50137cf58eba091e6872dd7bec68b66f68",
+                "bytes": 535,
+                "width": 240,
+                "height": 200,
+                "rights": "pending-owner-review"
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "path": "docs/hsk1-listening-l1-assets/04-b.svg",
+                "gitBlob": "56d57f8dee2422c7d8082096a8fa1a9a728566e2ca5327829d67cc3e534a5783",
+                "bytes": 536,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Một cái cốc đặt ngoài hai chân bàn, bên phải."
+              },
+              "renderAsset": {
+                "path": "docs/hsk1-listening-l1-revision-candidate/04-b.svg",
+                "gitBlob": "9605a8196cdde309f24691d799c147ca1cef7ed0294baf36c8b3024d377e47fe",
+                "bytes": 536,
+                "width": 240,
+                "height": 200,
+                "rights": "pending-owner-review"
+              }
+            },
+            {
+              "sourceOptionId": "A",
+              "displayId": "C",
+              "option": {
+                "id": "A",
+                "path": "docs/hsk1-listening-l1-assets/04-a.svg",
+                "gitBlob": "2b3bac8d29cdb2d0d14ce67b1db33683e0c1765175f43a7b7416f652c0d39c70",
+                "bytes": 535,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Một cái cốc trên mặt bàn."
+              },
+              "renderAsset": {
+                "path": "docs/hsk1-listening-l1-revision-candidate/04-a.svg",
+                "gitBlob": "a7c5958f6399267949dcfda40967c379512b72865d4c2c4d49284913234588c6",
+                "bytes": 534,
+                "width": 240,
+                "height": 200,
+                "rights": "pending-owner-review"
+              }
+            }
+          ],
+          "correctDisplayId": "A",
+          "feedbackVi": "桌子下 nghĩa là dưới bàn; 有一个杯子 là có một cái cốc."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot01-l1-05",
+          "slot": 5,
+          "sourceAnswerId": "A",
+          "audio": null,
+          "script": {
+            "zh": "面包",
+            "pinyin": "Miànbāo",
+            "referenceIds": [
+              126
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "C",
+              "displayId": "A",
+              "option": {
+                "id": "C",
+                "path": "docs/hsk1-listening-l1-assets/05-c.svg",
+                "gitBlob": "14e34516b666f3522b74dc41a5837af977c9bf50116c195629cff4258dda712f",
+                "bytes": 880,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Ba chiếc bánh chẻo."
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "path": "docs/hsk1-listening-l1-assets/05-b.svg",
+                "gitBlob": "605011a2e7d23fd907bc27aebe5b0caf89c570cd49b795e1222d1376a3bbeb6f",
+                "bytes": 536,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Một bát cơm trắng."
+              }
+            },
+            {
+              "sourceOptionId": "A",
+              "displayId": "C",
+              "option": {
+                "id": "A",
+                "path": "docs/hsk1-listening-l1-assets/05-a.svg",
+                "gitBlob": "fe676999007b76bd342a188d3767115677d63e6fd753ac3b993612a326a4739b",
+                "bytes": 484,
+                "width": 240,
+                "height": 200,
+                "origin": "original-ai-vector-code",
+                "rights": "pending-owner-review",
+                "altVi": "Một ổ bánh mì."
+              }
+            }
+          ],
+          "correctDisplayId": "C",
+          "feedbackVi": "面包 là bánh mì, khác cơm và bánh chẻo."
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "kind": "per-item-three-text-response-choice",
+      "instructionVi": "Nghe câu hỏi và chọn lời đáp phù hợp trong ba phương án. Bản thảo chỉ có kịch bản, chưa phát âm thanh.",
+      "bank": null,
+      "example": {
+        "id": "pvt-hsk1-listening-pilot02-l2-example",
+        "slot": null,
+        "sourceAnswerId": "A",
+        "audio": null,
+        "script": {
+          "zh": "今天星期几？",
+          "pinyin": "Jīntiān xīngqī jǐ?",
+          "referenceIds": [
+            94,
+            243,
+            85
+          ]
+        },
+        "choices": [
+          {
+            "sourceOptionId": "A",
+            "displayId": "A",
+            "option": {
+              "id": "A",
+              "text": {
+                "zh": "星期五。",
+                "pinyin": "Xīngqīwǔ.",
+                "referenceIds": [
+                  243,
+                  223
+                ]
+              }
+            }
+          },
+          {
+            "sourceOptionId": "B",
+            "displayId": "B",
+            "option": {
+              "id": "B",
+              "text": {
+                "zh": "九点半。",
+                "pinyin": "Jiǔ diǎn bàn.",
+                "referenceIds": [
+                  95,
+                  33,
+                  7
+                ]
+              }
+            }
+          },
+          {
+            "sourceOptionId": "C",
+            "displayId": "C",
+            "option": {
+              "id": "C",
+              "text": {
+                "zh": "在学校。",
+                "pinyin": "Zài xuéxiào.",
+                "referenceIds": [
+                  271,
+                  250
+                ]
+              }
+            }
+          }
+        ],
+        "correctDisplayId": "A",
+        "feedbackVi": "星期几 hỏi thứ trong tuần; 星期五 là thứ Sáu, không phải giờ hay địa điểm."
+      },
+      "items": [
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-06",
+          "slot": 6,
+          "sourceAnswerId": "B",
+          "audio": null,
+          "script": {
+            "zh": "你怎么去医院？",
+            "pinyin": "Nǐ zěnme qù yīyuàn?",
+            "referenceIds": [
+              146,
+              276,
+              167,
+              257
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "医院在这儿。",
+                  "pinyin": "Yīyuàn zài zhèr.",
+                  "referenceIds": [
+                    257,
+                    271,
+                    283
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "我坐车去医院。",
+                  "pinyin": "Wǒ zuò chē qù yīyuàn.",
+                  "referenceIds": [
+                    221,
+                    298,
+                    20,
+                    167,
+                    257
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "我九点去医院。",
+                  "pinyin": "Wǒ jiǔ diǎn qù yīyuàn.",
+                  "referenceIds": [
+                    221,
+                    95,
+                    33,
+                    167,
+                    257
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "B",
+          "feedbackVi": "怎么去 hỏi cách đi. 坐车去 trả lời phương tiện; A nói vị trí bệnh viện, C nói giờ đi, không trực tiếp trả lời cách di chuyển."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-07",
+          "slot": 7,
+          "sourceAnswerId": "A",
+          "audio": null,
+          "script": {
+            "zh": "你认识这个人吗？",
+            "pinyin": "Nǐ rènshi zhège rén ma?",
+            "referenceIds": [
+              146,
+              171,
+              281,
+              170,
+              115
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "不认识这个人。",
+                  "pinyin": "Bù rènshi zhège rén.",
+                  "referenceIds": [
+                    13,
+                    171,
+                    281,
+                    170
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "这个人在学校。",
+                  "pinyin": "Zhège rén zài xuéxiào.",
+                  "referenceIds": [
+                    281,
+                    170,
+                    271,
+                    250
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "这个人有书。",
+                  "pinyin": "Zhège rén yǒu shū.",
+                  "referenceIds": [
+                    281,
+                    170,
+                    263,
+                    190
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "A",
+          "feedbackVi": "认识 hỏi có quen biết người này không. A phủ định trực tiếp; B nêu nơi chốn, C nêu việc có sách. Không suy giới tính từ 这个人."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-08",
+          "slot": 8,
+          "sourceAnswerId": "C",
+          "audio": null,
+          "script": {
+            "zh": "你想买几本书？",
+            "pinyin": "Nǐ xiǎng mǎi jǐ běn shū?",
+            "referenceIds": [
+              146,
+              233,
+              116,
+              85,
+              10,
+              190
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "我想去书店。",
+                  "pinyin": "Wǒ xiǎng qù shūdiàn.",
+                  "referenceIds": [
+                    221,
+                    233,
+                    167,
+                    191
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "那本书三十块。",
+                  "pinyin": "Nà běn shū sānshí kuài.",
+                  "referenceIds": [
+                    136,
+                    10,
+                    190,
+                    173,
+                    184,
+                    105
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "我想买两本。",
+                  "pinyin": "Wǒ xiǎng mǎi liǎng běn.",
+                  "referenceIds": [
+                    221,
+                    233,
+                    116,
+                    111,
+                    10
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "C",
+          "feedbackVi": "几本 hỏi số quyển sách; C trả lời muốn mua hai quyển. A nói nơi định đến, B nói giá tiền."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-09",
+          "slot": 9,
+          "sourceAnswerId": "A",
+          "audio": null,
+          "script": {
+            "zh": "你爸爸什么时候回家？",
+            "pinyin": "Nǐ bàba shénme shíhou huí jiā?",
+            "referenceIds": [
+              146,
+              3,
+              182,
+              185,
+              81,
+              86
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "晚上八点回家。",
+                  "pinyin": "Wǎnshang bā diǎn huí jiā.",
+                  "referenceIds": [
+                    217,
+                    2,
+                    33,
+                    81,
+                    86
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "爸爸今天在医院。",
+                  "pinyin": "Bàba jīntiān zài yīyuàn.",
+                  "referenceIds": [
+                    3,
+                    94,
+                    271,
+                    257
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "他坐车回家。",
+                  "pinyin": "Tā zuò chē huí jiā.",
+                  "referenceIds": [
+                    200,
+                    298,
+                    20,
+                    81,
+                    86
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "A",
+          "feedbackVi": "什么时候回家 hỏi khi nào về nhà. A nêu tám giờ tối; B nói hôm nay bố ở bệnh viện, không cho biết lúc về nhà; C nói phương tiện về nhà."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot02-l2-10",
+          "slot": 10,
+          "sourceAnswerId": "B",
+          "audio": null,
+          "script": {
+            "zh": "那件衣服是谁的？",
+            "pinyin": "Nà jiàn yīfu shì shéi de?",
+            "referenceIds": [
+              136,
+              89,
+              255,
+              188,
+              181,
+              30
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "衣服在椅子上。",
+                  "pinyin": "Yīfu zài yǐzi shàng.",
+                  "referenceIds": [
+                    255,
+                    271,
+                    260,
+                    175
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "衣服是我姐姐的。",
+                  "pinyin": "Yīfu shì wǒ jiějie de.",
+                  "referenceIds": [
+                    255,
+                    188,
+                    221,
+                    92,
+                    30
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "我想买那件衣服。",
+                  "pinyin": "Wǒ xiǎng mǎi nà jiàn yīfu.",
+                  "referenceIds": [
+                    221,
+                    233,
+                    116,
+                    136,
+                    89,
+                    255
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "B",
+          "feedbackVi": "谁的 hỏi sở hữu. 是我姐姐的 trả lời của chị gái tôi; A nói vị trí áo, C nói ý định mua, không xác định chủ sở hữu."
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "kind": "shared-picture-bank-dialogue-matching",
+      "instructionVi": "Nghe hội thoại và chọn hình phù hợp trong sáu phương án. Ví dụ không tính điểm; mỗi hình dùng một lần trong bản thảo này. Chưa phát âm thanh.",
+      "bank": [
+        {
+          "id": "A",
+          "path": "docs/hsk1-listening-l3-assets/a.svg",
+          "gitBlob": "69dd265568018afe3092a30759640baf0b92aa445af0691cb874dcacc525591c",
+          "bytes": 1115,
+          "width": 240,
+          "height": 200,
+          "origin": "original-ai-vector-code",
+          "rights": "pending-owner-review",
+          "altVi": "Hai con chó nhìn sang phải, có tai cụp và mõm."
+        },
+        {
+          "id": "B",
+          "path": "docs/hsk1-listening-l3-assets/b.svg",
+          "gitBlob": "e01cdd328e0401d9c754201f5b018d108f3509b1d2177fcab08f498c8434e465",
+          "bytes": 590,
+          "width": 240,
+          "height": 200,
+          "origin": "original-ai-vector-code",
+          "rights": "pending-owner-review",
+          "altVi": "Một quyển sách đang mở, có các dòng mô phỏng chữ trên hai trang."
+        },
+        {
+          "id": "C",
+          "path": "docs/hsk1-listening-l3-assets/c.svg",
+          "gitBlob": "242c7ee38cc021ee7cf5257369019a6b00042ac7505cbb9625fb9b22fa2177c7",
+          "bytes": 503,
+          "width": 240,
+          "height": 200,
+          "origin": "original-ai-vector-code",
+          "rights": "pending-owner-review",
+          "altVi": "Một đám mây và bảy nét mưa rơi xuống."
+        },
+        {
+          "id": "D",
+          "path": "docs/hsk1-listening-l3-assets/d.svg",
+          "gitBlob": "20e2dccd1626b456308e2d63f4ff7129eca737576ad25c7f872dcf65f0cf92e9",
+          "bytes": 472,
+          "width": 240,
+          "height": 200,
+          "origin": "original-ai-vector-code",
+          "rights": "pending-owner-review",
+          "altVi": "Một điện thoại di động màn hình đứng, có nút và loa."
+        },
+        {
+          "id": "E",
+          "path": "docs/hsk1-listening-l3-assets/e.svg",
+          "gitBlob": "0a3f735c2e67b438ea0881b5874ce68269a83ce0cfe0d55bfc41d34b5b6f7e9f",
+          "bytes": 563,
+          "width": 240,
+          "height": 200,
+          "origin": "original-ai-vector-code",
+          "rights": "pending-owner-review",
+          "altVi": "Một bát cơm với các hạt cơm được minh họa."
+        },
+        {
+          "id": "F",
+          "path": "docs/hsk1-listening-l3-assets/f.svg",
+          "gitBlob": "24be6d217a44143ddd8be0fbcbf931261a82a006f23c0701239f4ad24d2ffcba",
+          "bytes": 472,
+          "width": 240,
+          "height": 200,
+          "origin": "original-ai-vector-code",
+          "rights": "pending-owner-review",
+          "altVi": "Một máy bay nhìn từ trên xuống, có hai cánh và đuôi."
+        }
+      ],
+      "example": {
+        "id": "pvt-hsk1-listening-pilot03-l3-example",
+        "slot": null,
+        "sourceAnswerId": "E",
+        "audio": null,
+        "turns": [
+          {
+            "speaker": "speaker1",
+            "text": {
+              "zh": "你想吃什么？",
+              "pinyin": "Nǐ xiǎng chī shénme?",
+              "referenceIds": [
+                146,
+                233,
+                21,
+                182
+              ]
+            }
+          },
+          {
+            "speaker": "speaker2",
+            "text": {
+              "zh": "我想吃米饭。",
+              "pinyin": "Wǒ xiǎng chī mǐfàn.",
+              "referenceIds": [
+                221,
+                233,
+                21,
+                125
+              ]
+            }
+          }
+        ],
+        "correctDisplayId": "E",
+        "feedbackVi": "Câu hỏi và lời đáp nói về món muốn ăn; 米饭 là cơm, phù hợp hình bát cơm."
+      },
+      "items": [
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-11",
+          "slot": 11,
+          "sourceAnswerId": "D",
+          "audio": null,
+          "turns": [
+            {
+              "speaker": "speaker1",
+              "text": {
+                "zh": "你想买书吗？",
+                "pinyin": "Nǐ xiǎng mǎi shū ma?",
+                "referenceIds": [
+                  146,
+                  233,
+                  116,
+                  190,
+                  115
+                ]
+              }
+            },
+            {
+              "speaker": "speaker2",
+              "text": {
+                "zh": "我想买手机，不想买书。",
+                "pinyin": "Wǒ xiǎng mǎi shǒujī, bù xiǎng mǎi shū.",
+                "referenceIds": [
+                  221,
+                  233,
+                  116,
+                  189,
+                  13,
+                  233,
+                  116,
+                  190
+                ]
+              }
+            }
+          ],
+          "correctDisplayId": "D",
+          "feedbackVi": "Người thứ hai nói muốn mua điện thoại và không muốn mua sách. Chọn hình điện thoại; từ 书 ở cuối thuộc mệnh đề phủ định."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-12",
+          "slot": 12,
+          "sourceAnswerId": "A",
+          "audio": null,
+          "turns": [
+            {
+              "speaker": "speaker1",
+              "text": {
+                "zh": "你家有几只狗？",
+                "pinyin": "Nǐ jiā yǒu jǐ zhī gǒu?",
+                "referenceIds": [
+                  146,
+                  86,
+                  263,
+                  85,
+                  287,
+                  64
+                ]
+              }
+            },
+            {
+              "speaker": "speaker2",
+              "text": {
+                "zh": "我家有两只。",
+                "pinyin": "Wǒ jiā yǒu liǎng zhī.",
+                "referenceIds": [
+                  221,
+                  86,
+                  263,
+                  111,
+                  287
+                ]
+              }
+            }
+          ],
+          "correctDisplayId": "A",
+          "feedbackVi": "几只狗 hỏi số chó trong nhà; 两只 là hai con, lược 狗 vì đã rõ trong câu hỏi. Hình A có hai con chó. Chỉ có một hình chó trong ngân hàng nên chưa tách được năng lực nhận biết số lượng khỏi nhận biết từ khóa."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-13",
+          "slot": 13,
+          "sourceAnswerId": "B",
+          "audio": null,
+          "turns": [
+            {
+              "speaker": "speaker1",
+              "text": {
+                "zh": "你在看手机吗？",
+                "pinyin": "Nǐ zài kàn shǒujī ma?",
+                "referenceIds": [
+                  146,
+                  271,
+                  99,
+                  189,
+                  115
+                ]
+              }
+            },
+            {
+              "speaker": "speaker2",
+              "text": {
+                "zh": "不，我在看书。",
+                "pinyin": "Bù, wǒ zài kàn shū.",
+                "referenceIds": [
+                  13,
+                  221,
+                  271,
+                  99,
+                  190
+                ]
+              }
+            }
+          ],
+          "correctDisplayId": "B",
+          "feedbackVi": "Người thứ hai phủ định đang xem điện thoại, xác nhận đang đọc sách. Hình quyển sách mở là biểu tượng của hoạt động đọc, không phải bằng chứng hoạt động thực tế."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-14",
+          "slot": 14,
+          "sourceAnswerId": "F",
+          "audio": null,
+          "turns": [
+            {
+              "speaker": "speaker1",
+              "text": {
+                "zh": "你坐车回家吗？",
+                "pinyin": "Nǐ zuò chē huí jiā ma?",
+                "referenceIds": [
+                  146,
+                  298,
+                  20,
+                  81,
+                  86,
+                  115
+                ]
+              }
+            },
+            {
+              "speaker": "speaker2",
+              "text": {
+                "zh": "不，我坐飞机回家。",
+                "pinyin": "Bù, wǒ zuò fēijī huí jiā.",
+                "referenceIds": [
+                  13,
+                  221,
+                  298,
+                  54,
+                  81,
+                  86
+                ]
+              }
+            }
+          ],
+          "correctDisplayId": "F",
+          "feedbackVi": "Người thứ hai phủ định đi xe về nhà và nói đi máy bay về nhà. Chọn hình máy bay; không suy điểm xuất phát hoặc khoảng cách. Xe không phải một phương án trong ngân hàng hình."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot03-l3-15",
+          "slot": 15,
+          "sourceAnswerId": "C",
+          "audio": null,
+          "turns": [
+            {
+              "speaker": "speaker1",
+              "text": {
+                "zh": "今天天气怎么样？",
+                "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+                "referenceIds": [
+                  94,
+                  208,
+                  277
+                ]
+              }
+            },
+            {
+              "speaker": "speaker2",
+              "text": {
+                "zh": "下雨了。",
+                "pinyin": "Xiàyǔ le.",
+                "referenceIds": [
+                  227,
+                  108
+                ]
+              }
+            }
+          ],
+          "correctDisplayId": "C",
+          "feedbackVi": "天气怎么样 hỏi thời tiết thế nào; 下雨了 cho biết trời đã mưa/đang mưa trong ngữ cảnh. Hình mây và mưa phù hợp; không suy thời lượng hay mức độ mưa."
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "kind": "per-item-spoken-passage-and-question",
+      "instructionVi": "Nghe đoạn nói và câu hỏi, chọn một trong ba phương án phù hợp. Bản thảo chỉ có kịch bản, chưa phát âm thanh.",
+      "bank": null,
+      "example": {
+        "id": "pvt-hsk1-listening-pilot04-l4-example",
+        "slot": null,
+        "sourceAnswerId": "A",
+        "audio": null,
+        "passage": {
+          "zh": "我哥哥是老师，姐姐是医生。",
+          "pinyin": "Wǒ gēge shì lǎoshī, jiějie shì yīshēng.",
+          "referenceIds": [
+            221,
+            59,
+            188,
+            107,
+            92,
+            188,
+            256
+          ]
+        },
+        "question": {
+          "zh": "说话人的姐姐是做什么的？",
+          "pinyin": "Shuōhuàrén de jiějie shì zuò shénme de?",
+          "referenceIds": [
+            197,
+            170,
+            30,
+            92,
+            188,
+            299,
+            182,
+            30
+          ]
+        },
+        "choices": [
+          {
+            "sourceOptionId": "A",
+            "displayId": "A",
+            "option": {
+              "id": "A",
+              "text": {
+                "zh": "医生",
+                "pinyin": "Yīshēng",
+                "referenceIds": [
+                  256
+                ]
+              }
+            }
+          },
+          {
+            "sourceOptionId": "B",
+            "displayId": "B",
+            "option": {
+              "id": "B",
+              "text": {
+                "zh": "老师",
+                "pinyin": "Lǎoshī",
+                "referenceIds": [
+                  107
+                ]
+              }
+            }
+          },
+          {
+            "sourceOptionId": "C",
+            "displayId": "C",
+            "option": {
+              "id": "C",
+              "text": {
+                "zh": "学生",
+                "pinyin": "Xuéshēng",
+                "referenceIds": [
+                  248
+                ]
+              }
+            }
+          }
+        ],
+        "correctDisplayId": "A",
+        "feedbackVi": "Người nói cho biết anh trai là giáo viên, chị gái là bác sĩ. Câu hỏi hỏi nghề của chị gái, không phải anh trai."
+      },
+      "items": [
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-16",
+          "slot": 16,
+          "sourceAnswerId": "B",
+          "audio": null,
+          "passage": {
+            "zh": "我弟弟七点起床，八点上学。",
+            "pinyin": "Wǒ dìdi qī diǎn qǐchuáng, bā diǎn shàngxué.",
+            "referenceIds": [
+              221,
+              32,
+              160,
+              33,
+              161,
+              2,
+              33,
+              179
+            ]
+          },
+          "question": {
+            "zh": "说话人的弟弟几点上学？",
+            "pinyin": "Shuōhuàrén de dìdi jǐ diǎn shàngxué?",
+            "referenceIds": [
+              197,
+              170,
+              30,
+              32,
+              85,
+              33,
+              179
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "七点",
+                  "pinyin": "Qī diǎn",
+                  "referenceIds": [
+                    160,
+                    33
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "八点",
+                  "pinyin": "Bā diǎn",
+                  "referenceIds": [
+                    2,
+                    33
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "九点",
+                  "pinyin": "Jiǔ diǎn",
+                  "referenceIds": [
+                    95,
+                    33
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "B",
+          "feedbackVi": "Bảy giờ là giờ thức dậy (起床), tám giờ là giờ đi học (上学). Chín giờ không được nêu."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-17",
+          "slot": 17,
+          "sourceAnswerId": "C",
+          "audio": null,
+          "passage": {
+            "zh": "我妈妈喜欢喝茶，爸爸喜欢喝牛奶。",
+            "pinyin": "Wǒ māma xǐhuan hē chá, bàba xǐhuan hē niúnǎi.",
+            "referenceIds": [
+              221,
+              114,
+              225,
+              77,
+              17,
+              3,
+              225,
+              77,
+              151
+            ]
+          },
+          "question": {
+            "zh": "说话人的妈妈喜欢喝什么？",
+            "pinyin": "Shuōhuàrén de māma xǐhuan hē shénme?",
+            "referenceIds": [
+              197,
+              170,
+              30,
+              114,
+              225,
+              77,
+              182
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "牛奶",
+                  "pinyin": "Niúnǎi",
+                  "referenceIds": [
+                    151
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "B",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "茶",
+                  "pinyin": "Chá",
+                  "referenceIds": [
+                    17
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "C",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "水",
+                  "pinyin": "Shuǐ",
+                  "referenceIds": [
+                    192
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "B",
+          "feedbackVi": "Mẹ thích uống trà; bố thích uống sữa bò. Nước không được nêu."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-18",
+          "slot": 18,
+          "sourceAnswerId": "A",
+          "audio": null,
+          "passage": {
+            "zh": "这件衣服三十块，那件衣服五十块。我想买这件。",
+            "pinyin": "Zhè jiàn yīfu sānshí kuài, nà jiàn yīfu wǔshí kuài. Wǒ xiǎng mǎi zhè jiàn.",
+            "referenceIds": [
+              279,
+              89,
+              255,
+              173,
+              184,
+              105,
+              136,
+              89,
+              255,
+              223,
+              184,
+              105,
+              221,
+              233,
+              116,
+              279,
+              89
+            ]
+          },
+          "question": {
+            "zh": "说话人想买的衣服多少钱？",
+            "pinyin": "Shuōhuàrén xiǎng mǎi de yīfu duōshao qián?",
+            "referenceIds": [
+              197,
+              170,
+              233,
+              116,
+              30,
+              255,
+              47,
+              164
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "三十块",
+                  "pinyin": "Sānshí kuài",
+                  "referenceIds": [
+                    173,
+                    184,
+                    105
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "五十块",
+                  "pinyin": "Wǔshí kuài",
+                  "referenceIds": [
+                    223,
+                    184,
+                    105
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "六十块",
+                  "pinyin": "Liùshí kuài",
+                  "referenceIds": [
+                    113,
+                    184,
+                    105
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "A",
+          "feedbackVi": "这件 chỉ chiếc áo/quần đang được nói đến với giá ba mươi tệ. 那件 giá năm mươi tệ; sáu mươi tệ không được nêu."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-19",
+          "slot": 19,
+          "sourceAnswerId": "B",
+          "audio": null,
+          "passage": {
+            "zh": "我星期六去书店，星期天去看电影。",
+            "pinyin": "Wǒ xīngqīliù qù shūdiàn, xīngqītiān qù kàn diànyǐng.",
+            "referenceIds": [
+              221,
+              243,
+              113,
+              167,
+              191,
+              245,
+              167,
+              99,
+              38
+            ]
+          },
+          "question": {
+            "zh": "说话人星期天做什么？",
+            "pinyin": "Shuōhuàrén xīngqītiān zuò shénme?",
+            "referenceIds": [
+              197,
+              170,
+              245,
+              299,
+              182
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "去书店",
+                  "pinyin": "Qù shūdiàn",
+                  "referenceIds": [
+                    167,
+                    191
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "B",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "上课",
+                  "pinyin": "Shàngkè",
+                  "referenceIds": [
+                    177
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "C",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "看电影",
+                  "pinyin": "Kàn diànyǐng",
+                  "referenceIds": [
+                    99,
+                    38
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "C",
+          "feedbackVi": "Thứ Bảy đi hiệu sách; Chủ nhật đi xem phim. Câu hỏi hỏi hoạt động Chủ nhật."
+        },
+        {
+          "id": "pvt-hsk1-listening-pilot04-l4-20",
+          "slot": 20,
+          "sourceAnswerId": "C",
+          "audio": null,
+          "passage": {
+            "zh": "我有三个苹果，妹妹有两个苹果。",
+            "pinyin": "Wǒ yǒu sān gè píngguǒ, mèimei yǒu liǎng gè píngguǒ.",
+            "referenceIds": [
+              221,
+              263,
+              173,
+              60,
+              159,
+              123,
+              263,
+              111,
+              60,
+              159
+            ]
+          },
+          "question": {
+            "zh": "说话人的妹妹有几个苹果？",
+            "pinyin": "Shuōhuàrén de mèimei yǒu jǐ gè píngguǒ?",
+            "referenceIds": [
+              197,
+              170,
+              30,
+              123,
+              263,
+              85,
+              60,
+              159
+            ]
+          },
+          "choices": [
+            {
+              "sourceOptionId": "A",
+              "displayId": "A",
+              "option": {
+                "id": "A",
+                "text": {
+                  "zh": "三个",
+                  "pinyin": "Sān gè",
+                  "referenceIds": [
+                    173,
+                    60
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "B",
+              "displayId": "B",
+              "option": {
+                "id": "B",
+                "text": {
+                  "zh": "四个",
+                  "pinyin": "Sì gè",
+                  "referenceIds": [
+                    198,
+                    60
+                  ]
+                }
+              }
+            },
+            {
+              "sourceOptionId": "C",
+              "displayId": "C",
+              "option": {
+                "id": "C",
+                "text": {
+                  "zh": "两个",
+                  "pinyin": "Liǎng gè",
+                  "referenceIds": [
+                    111,
+                    60
+                  ]
+                }
+              }
+            }
+          ],
+          "correctDisplayId": "C",
+          "feedbackVi": "Người nói có ba quả táo, em gái có hai quả. Câu hỏi hỏi số táo của em gái."
+        }
+      ]
+    }
+  ],
+  "spokenQueue": [
+    {
+      "id": "pvt-hsk1-listening-pilot01-l1-example",
+      "slot": null,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "两个杯子",
+          "pinyin": "Liǎng gè bēizi"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot01-l1-01",
+      "slot": 1,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "电脑",
+          "pinyin": "Diànnǎo"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot01-l1-02",
+      "slot": 2,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "四个鸡蛋",
+          "pinyin": "Sì gè jīdàn"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot01-l1-03",
+      "slot": 3,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "六点半",
+          "pinyin": "Liù diǎn bàn"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot01-l1-04",
+      "slot": 4,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "桌子下有一个杯子。",
+          "pinyin": "Zhuōzi xià yǒu yī gè bēizi."
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot01-l1-05",
+      "slot": 5,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "面包",
+          "pinyin": "Miànbāo"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot02-l2-example",
+      "slot": null,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "今天星期几？",
+          "pinyin": "Jīntiān xīngqī jǐ?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot02-l2-06",
+      "slot": 6,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "你怎么去医院？",
+          "pinyin": "Nǐ zěnme qù yīyuàn?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot02-l2-07",
+      "slot": 7,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "你认识这个人吗？",
+          "pinyin": "Nǐ rènshi zhège rén ma?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot02-l2-08",
+      "slot": 8,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "你想买几本书？",
+          "pinyin": "Nǐ xiǎng mǎi jǐ běn shū?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot02-l2-09",
+      "slot": 9,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "你爸爸什么时候回家？",
+          "pinyin": "Nǐ bàba shénme shíhou huí jiā?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot02-l2-10",
+      "slot": 10,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "那件衣服是谁的？",
+          "pinyin": "Nà jiàn yīfu shì shéi de?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-example",
+      "slot": null,
+      "segments": [
+        {
+          "role": "speaker1",
+          "zh": "你想吃什么？",
+          "pinyin": "Nǐ xiǎng chī shénme?"
+        },
+        {
+          "role": "speaker2",
+          "zh": "我想吃米饭。",
+          "pinyin": "Wǒ xiǎng chī mǐfàn."
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-11",
+      "slot": 11,
+      "segments": [
+        {
+          "role": "speaker1",
+          "zh": "你想买书吗？",
+          "pinyin": "Nǐ xiǎng mǎi shū ma?"
+        },
+        {
+          "role": "speaker2",
+          "zh": "我想买手机，不想买书。",
+          "pinyin": "Wǒ xiǎng mǎi shǒujī, bù xiǎng mǎi shū."
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-12",
+      "slot": 12,
+      "segments": [
+        {
+          "role": "speaker1",
+          "zh": "你家有几只狗？",
+          "pinyin": "Nǐ jiā yǒu jǐ zhī gǒu?"
+        },
+        {
+          "role": "speaker2",
+          "zh": "我家有两只。",
+          "pinyin": "Wǒ jiā yǒu liǎng zhī."
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-13",
+      "slot": 13,
+      "segments": [
+        {
+          "role": "speaker1",
+          "zh": "你在看手机吗？",
+          "pinyin": "Nǐ zài kàn shǒujī ma?"
+        },
+        {
+          "role": "speaker2",
+          "zh": "不，我在看书。",
+          "pinyin": "Bù, wǒ zài kàn shū."
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-14",
+      "slot": 14,
+      "segments": [
+        {
+          "role": "speaker1",
+          "zh": "你坐车回家吗？",
+          "pinyin": "Nǐ zuò chē huí jiā ma?"
+        },
+        {
+          "role": "speaker2",
+          "zh": "不，我坐飞机回家。",
+          "pinyin": "Bù, wǒ zuò fēijī huí jiā."
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-15",
+      "slot": 15,
+      "segments": [
+        {
+          "role": "speaker1",
+          "zh": "今天天气怎么样？",
+          "pinyin": "Jīntiān tiānqì zěnmeyàng?"
+        },
+        {
+          "role": "speaker2",
+          "zh": "下雨了。",
+          "pinyin": "Xiàyǔ le."
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot04-l4-example",
+      "slot": null,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "我哥哥是老师，姐姐是医生。",
+          "pinyin": "Wǒ gēge shì lǎoshī, jiějie shì yīshēng."
+        },
+        {
+          "role": "question",
+          "zh": "说话人的姐姐是做什么的？",
+          "pinyin": "Shuōhuàrén de jiějie shì zuò shénme de?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot04-l4-16",
+      "slot": 16,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "我弟弟七点起床，八点上学。",
+          "pinyin": "Wǒ dìdi qī diǎn qǐchuáng, bā diǎn shàngxué."
+        },
+        {
+          "role": "question",
+          "zh": "说话人的弟弟几点上学？",
+          "pinyin": "Shuōhuàrén de dìdi jǐ diǎn shàngxué?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot04-l4-17",
+      "slot": 17,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "我妈妈喜欢喝茶，爸爸喜欢喝牛奶。",
+          "pinyin": "Wǒ māma xǐhuan hē chá, bàba xǐhuan hē niúnǎi."
+        },
+        {
+          "role": "question",
+          "zh": "说话人的妈妈喜欢喝什么？",
+          "pinyin": "Shuōhuàrén de māma xǐhuan hē shénme?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot04-l4-18",
+      "slot": 18,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "这件衣服三十块，那件衣服五十块。我想买这件。",
+          "pinyin": "Zhè jiàn yīfu sānshí kuài, nà jiàn yīfu wǔshí kuài. Wǒ xiǎng mǎi zhè jiàn."
+        },
+        {
+          "role": "question",
+          "zh": "说话人想买的衣服多少钱？",
+          "pinyin": "Shuōhuàrén xiǎng mǎi de yīfu duōshao qián?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot04-l4-19",
+      "slot": 19,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "我星期六去书店，星期天去看电影。",
+          "pinyin": "Wǒ xīngqīliù qù shūdiàn, xīngqītiān qù kàn diànyǐng."
+        },
+        {
+          "role": "question",
+          "zh": "说话人星期天做什么？",
+          "pinyin": "Shuōhuàrén xīngqītiān zuò shénme?"
+        }
+      ]
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot04-l4-20",
+      "slot": 20,
+      "segments": [
+        {
+          "role": "narration",
+          "zh": "我有三个苹果，妹妹有两个苹果。",
+          "pinyin": "Wǒ yǒu sān gè píngguǒ, mèimei yǒu liǎng gè píngguǒ."
+        },
+        {
+          "role": "question",
+          "zh": "说话人的妹妹有几个苹果？",
+          "pinyin": "Shuōhuàrén de mèimei yǒu jǐ gè píngguǒ?"
+        }
+      ]
+    }
+  ],
+  "diagnostic": {
+    "scoredItems": 20,
+    "demos": 4,
+    "uniqueIds": 24,
+    "textFields": 72,
+    "tokenOccurrences": 317,
+    "referenceIds": 94,
+    "sourceAndCandidateAssetPins": 27,
+    "spokenSegments": 36,
+    "choiceOrderChanges": 4,
+    "perItemDisplayKeys": {
+      "A": 5,
+      "B": 5,
+      "C": 5
+    },
+    "recognition": "NOT RUN",
+    "integration": "BLOCKED"
+  }
+}
