@@ -34,7 +34,7 @@ async function readLegacy(){
     const dbValue=await readLegacyDB(key);
     if(dbValue!==undefined)return {app:'phanvanthang',state:dbValue};
     const raw=localStorage.getItem(key);
-    if(raw!==null)return {app:'phanvanthang',state:JSON.parse(raw)};
+    if(raw!==null)return {app:'phanvanthang',state:runtime.parseStrictText(raw)};
   }
   return {app:'phanvanthang',state:learningCore.emptyState()};
 }

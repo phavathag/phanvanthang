@@ -8,7 +8,7 @@ if(!root)throw Error('Run node scripts/test-fsrs.mjs');
 const upstream=require(path.join(root,'vendor/ts-fsrs/src/index.js'));
 const {reviewDue,FSRS_SETTINGS}=require(path.join(root,'src/review/fsrs-adapter.js'));
 const source=readFileSync(path.join(root,'review-runtime.js'),'utf8');
-const runtime=()=>{const context=vm.createContext({structuredClone,TextDecoder});vm.runInContext(source,context,{timeout:5000});return context.PVTReviewRuntime;};
+const runtime=()=>{const context=vm.createContext({structuredClone,TextDecoder,TextEncoder});vm.runInContext(source,context,{timeout:5000});return context.PVTReviewRuntime;};
 const plain=value=>JSON.parse(JSON.stringify(value));
 const now=Date.parse('2026-12-03T00:00:00Z');
 test('browser bundle runs without Node, require, fetch or network access',()=>{
@@ -41,4 +41,13 @@ test('bundled strict backup boundary rejects duplicate keys and unsupported fiel
   assert.throws(()=>api.parseStrict(Buffer.from(raw.replace('"schema":2','"schema":2,"schema":2'))),/Duplicate JSON key/);
   assert.throws(()=>api.validatePreserved(api.parseStrict(Buffer.from(JSON.stringify({...input,futureField:true}))),catalog));
   assert.throws(()=>api.parseStrict(Buffer.from([0xff])));
+});
+
+test('bundled strict text parser protects localStorage input before conversion',()=>{
+  const api=runtime(),catalog=api.readCatalog(require('../content/foundation.json'));
+  const state={schema:2,seen:[],cards:{},completed:[],attempts:[],pinyin:true,minutes:15};
+  const raw=JSON.stringify({app:'phanvanthang',state});
+  assert.deepEqual(plain(api.validatePreserved(api.parseStrictText(raw),catalog)),plain(api.readV3Backup({app:'phanvanthang',state},catalog)));
+  assert.throws(()=>api.parseStrictText(raw.replace('"minutes":15','"minutes":30,"minutes":15')),/Duplicate JSON key/);
+  assert.throws(()=>api.parseStrictText(raw+' '.repeat(api.MAX_BACKUP_BYTES)),/5 MiB/);
 });

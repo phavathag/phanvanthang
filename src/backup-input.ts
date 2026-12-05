@@ -10,7 +10,18 @@ const envelope=(state:unknown)=>({app:'phanvanthang',state});
 /** JSON.parse discards duplicate keys. Detect decoded equivalents too. */
 export function parseStrict(bytes:Uint8Array):unknown {
   check(bytes.byteLength<=MAX_BACKUP_BYTES,'Input exceeds 5 MiB');
-  const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  return parseJsonWithoutDuplicateKeys(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+}
+
+/** localStorage already contains text. Bound its UTF-8 size, but parse the original
+ * string instead of round-tripping through a decoder (which may alter it). */
+export function parseStrictText(text:string):unknown {
+  check(text.length<=MAX_BACKUP_BYTES,'Input exceeds 5 MiB');
+  check(new TextEncoder().encode(text).byteLength<=MAX_BACKUP_BYTES,'Input exceeds 5 MiB');
+  return parseJsonWithoutDuplicateKeys(text);
+}
+
+function parseJsonWithoutDuplicateKeys(text:string):unknown {
   const data:unknown=JSON.parse(text);
   const stack:(Set<string>|null)[]=[];
   const tokens=/"(?:[^"\\]|\\[\s\S])*"|[{}\[\]]/g;
