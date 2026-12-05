@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 from urllib.parse import unquote_to_bytes
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = "scripts/hsk1-l3-recognition-packet.mjs"
@@ -40,6 +41,10 @@ def load_packets(directory):
         assert opt["rights"] == "pending-owner-review"
         raw = read_pinned(opt["path"], opt["gitBlob"])
         assert len(raw) == opt["bytes"]
+        svg = ET.fromstring(raw)
+        assert svg.tag == "{http://www.w3.org/2000/svg}svg"
+        assert (svg.get("width"), svg.get("height"), svg.get("viewBox")) == ("240", "200", "0 0 240 200")
+        assert (opt["width"], opt["height"]) == (240, 200)
         assets[letter] = raw
     assert list(assets) == list("ABCDEF")
     assert len(set(assets.values())) == 6
@@ -68,7 +73,8 @@ def load_packets(directory):
     return packets
 
 
-def run(browser, engine, packets):
+def run(browser, engine, packets, transport):
+    assert transport in ("native-file", "offline-html")
     context = browser.new_context(viewport={"width": 320, "height": 800},
                                   offline=True, service_workers="block")
     network, errors = [], []
@@ -88,7 +94,17 @@ def run(browser, engine, packets):
         for form, requested_width, path, expected in packets:
             for viewport, font in LAYOUTS:
                 page.set_viewport_size({"width": viewport, "height": 800})
-                page.goto(path.as_uri(), wait_until="load")
+                if transport == "native-file":
+                    page.goto(path.as_uri(), wait_until="load")
+                    assert page.url == path.as_uri()
+                else:
+                    # WebKit's Linux offline file:// navigation failed before DOM
+                    # assertions in both #338/#339. Read the actual CLI output,
+                    # not a re-created document. No fallback on assertion errors.
+                    page.goto("about:blank")
+                    document = path.read_bytes().decode("utf-8", errors="strict")
+                    page.set_content(document, wait_until="load")
+                    assert page.url == "about:blank"
                 page.evaluate("(font) => document.documentElement.style.fontSize = font", font)
                 assert page.locator("html").get_attribute("lang") == "vi"
                 assert page.locator("h1").inner_text() == f"Phiếu nhận diện hình — {form}"
@@ -107,12 +123,19 @@ def run(browser, engine, packets):
                 assert all(url.startswith(PREFIX) for url in urls)
                 assert [unquote_to_bytes(url[len(PREFIX):]) for url in urls] == expected
                 sizes = pics.evaluate_all("""async xs => Promise.all(xs.map(async i => {
-                  await i.decode();
+                  let timer;
+                  try {
+                    await Promise.race([i.decode(), new Promise((_, reject) => {
+                      timer = setTimeout(() => reject(Error('decode timeout')), 5000);
+                    })]);
+                  } finally { clearTimeout(timer); }
                   const b = i.getBoundingClientRect();
                   return {ok:i.complete, nw:i.naturalWidth, nh:i.naturalHeight,
                           w:b.width,h:b.height,left:b.left,right:b.right};
                 }))""")
-                assert all(s["ok"] and s["nw"] == 240 and s["nh"] == 200 for s in sizes)
+                # Intrinsic 240x200 is verified from exact pinned SVG XML above.
+                # WebKit can report layout-dependent natural dimensions for SVG.
+                assert all(s["ok"] and s["nw"] > 0 and s["nh"] > 0 for s in sizes)
                 assert all(abs(s["w"] - requested_width) <= 1
                            and abs(s["h"] - requested_width * 200 / 240) <= 1
                            and s["left"] >= 0 and s["right"] <= viewport for s in sizes), (form, requested_width, viewport, font, sizes)
@@ -125,7 +148,9 @@ def run(browser, engine, packets):
                 images += len(sizes)
         assert (views, images) == (12, 72)
         assert not network and not errors, (network, errors)
-        print(f"PASS {engine}: {views} offline file views/{images} pinned image decodes; 120/160px, neutral labels, reflow; recognition NOT RUN", flush=True)
+        print(f"PASS {engine} ({transport}): {views} offline views/{images} pinned image decodes; 120/160px, neutral labels, reflow; recognition NOT RUN", flush=True)
+        if transport == "offline-html":
+            print("Native file navigation NOT RUN in this mode", flush=True)
     finally:
         context.close()
 
@@ -134,6 +159,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--engine", choices=("chromium", "webkit"), default="chromium")
     parser.add_argument("--static", action="store_true")
+    parser.add_argument("--transport", choices=("native-file", "offline-html"), default="native-file")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="pvt-l3-qa-") as tmp:
         packets = load_packets(Path(tmp))
@@ -143,7 +169,7 @@ def main():
         with sync_playwright() as p:
             browser = getattr(p, args.engine).launch(headless=True)
             try:
-                run(browser, args.engine, packets)
+                run(browser, args.engine, packets, args.transport)
             finally:
                 browser.close()
 

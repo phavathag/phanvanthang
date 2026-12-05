@@ -1,5 +1,7 @@
 # HSK1 L3 — Offline recognition packet browser QA
 
+> Current test commands and exact-SHA failure evidence: [WebKit transport fix](#2026-12-05--webkit-transport-fix). Earlier commands and expected counts below are historical.
+
 2026-12-05 · QA-only · NOT IMPORTED / NOT APPROVED.
 
 ## Verified baseline
@@ -36,3 +38,27 @@ Local execution attempted but container returned ClientError. New Python/CLI/bro
 ## Boundaries
 
 Renderability, geometry and content isolation do not establish human recognition, difficulty, accessibility equivalence or official HSK validity. Independent human recognition remains NOT RUN. Empty alt is deliberate for this visual-only QA exercise; separate nonvisual assessment design remains pending. No runtime import, audio creation, source or SVG changes, score changes, or personal-data collection. 40/40 draft slots + 7 demos, 0 audio/0 listening accepted; ZIP/migration BLOCKED, NOT IMPORTED / NOT APPROVED. Dev.20.19, Blueprint, catalog/schema, learner data, ledger and main/production unchanged. No merge/deploy/import. Incremental budget 0đ.
+
+## 2026-12-05 — WebKit transport fix
+
+### Observed failure (exact baseline)
+
+Commit `3532f5cc3a98eb70f1976a14f8987330de69dab856ef6cceed2b97b2cacda524`: [push #338](https://github.com/phavathag/phanvanthang/actions/runs/47455815459) and [PR #339](https://github.com/phavathag/phanvanthang/actions/runs/47455820937) completed/failure. Both test jobs succeeded; all four L2–L4 layout steps passed (99 views/351 choices/108 decodes per engine). Browser jobs 145468875616 and 145468894428 log the exact verified revision. In both jobs the L3 CLI passed (4 packets/24 panels/5 invalid arguments), Chromium passed 12 offline file views/72 image decodes, then the WebKit CLI also passed. WebKit stopped at the first `Page.goto(file://...)` in offline context with `WebKit encountered an internal error`, before any DOM assertions. This establishes the failed navigation, not the underlying WebKit engine defect or native Safari support.
+
+### Revised harness
+
+Test blob `e7e89377a03cc2508e9d15082ac53c0da5bf1ceda48d657cca481247b8fb846c`. Explicit transport selection: Chromium keeps native local-file navigation; WebKit uses about:blank and set_content with the exact UTF-8 bytes read from the temporary CLI-generated file. Both retain offline context, blocked service workers, denied HTTP(S), pinned source/manifest/assets, byte order, neutral labels, CSP, reflow and rendered 120/160 px geometry. There is no automatic fallback after a test failure. The old WebKit native-file attempt remains a recorded failure; the new offline-html mode does not test native-file navigation.
+
+Intrinsic 240×200 and viewBox 0 0 240 200 are now asserted directly from pinned SVG XML and manifest metadata. The browser must report positive natural dimensions, successfully decode within five seconds and meet rendered width/aspect-ratio assertions. This avoids assuming that WebKit naturalWidth/naturalHeight always equal SVG source dimensions (previous R1 harness already allows engine-dependent natural dimensions). No runtime/source/asset changes.
+
+### Current commands (supersede the initial browser commands above)
+
+```sh
+python tests/hsk1-l3-recognition-packet-browser.py --static
+python tests/hsk1-l3-recognition-packet-browser.py --engine chromium --transport native-file
+python tests/hsk1-l3-recognition-packet-browser.py --engine webkit --transport offline-html
+```
+
+Optional native-file WebKit diagnostic: `--engine webkit --transport native-file`. Do not report it as passed unless independently verified. The new CI runs the two explicit transports above; 12 views/72 image decodes per engine remain expected, not passed until exact-SHA CI succeeds. Local container execution returned ClientError; no local Python/Playwright result is claimed. No new dependencies.
+
+Recognition by people, native WebKit file opening, physical-device/assistive-technology review, audio/timing, source rights and owner approval remain pending. 40/40 draft slots + 7 demos, 0 audio/0 listening accepted, ZIP/migration BLOCKED, NOT IMPORTED / NOT APPROVED. Dev.20.19, Blueprint, catalog, learner data, schema, dependencies, ledger and main/production unchanged. Budget increment 0đ. No merge/deploy/import.
