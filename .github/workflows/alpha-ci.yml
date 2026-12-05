@@ -195,6 +195,7 @@ jobs:
       - run: node scripts/check-hsk2-grammar-reverse.mjs
       - run: node --test tests/hsk1-crosswalk-test.mjs
       - run: node scripts/check-hsk1-crosswalk.mjs
+      - run: node scripts/check-hsk-source-revision.mjs --self-test
       - run: python3 tests/hsk-draft-review-test.py
       - run: python3 scripts/check-hsk-draft-review.py --check-isolation
       - run: python3 scripts/check-hsk-draft-review.py --batch 02 --check-isolation
