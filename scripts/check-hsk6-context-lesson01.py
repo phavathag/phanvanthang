@@ -121,6 +121,84 @@ def reading(rid, dictionary, reference):
     return 'exact'
 
 
+# Pinned headword exceptions are scoped to a single reference ID and dictionary row.
+# Download has an explicitly attested alternate in the gloss, unlike the other two.
+SUPPORT_ROWS = {3230: ('下载', 2080), 3667: ('不耐烦', 2805), 3772: ('尺寸', 35192)}
+ENTRY = re.compile(r'^\S+ (\S+) \[([^\]]+)\] /(.*)$')
+
+
+def support_reading(rid, word, candidates):
+    if rid in SUPPORT_ROWS:
+        head, line_no = SUPPORT_ROWS[rid]
+        require(word['hanzi'] == head)
+        selected = [(py, gloss) for n, py, gloss in candidates if n == line_no]
+        require(len(selected) == 1)
+        py, gloss = selected[0]
+        primary = ''.join(marked(s) for s in py.split())
+        if rid == 3230:
+            require(norm(primary) == norm('xiàzǎi') and norm(word['pinyin']) == norm('xiàzài'))
+            require(re.search(r'(?:^|/)also pr\. \[xia4zai4\](?:/|$)', gloss) is not None)
+            return 'explicit_dictionary_alternate'
+        return reading(rid, primary, word['pinyin'])
+    for _, py, _ in candidates:
+        try:
+            primary = ''.join(marked(s) for s in py.split())
+        except ValueError:
+            continue
+        if norm(primary) == norm(word['pinyin']):
+            return 'exact'
+    raise ValueError('unmatched reference reading')
+
+
+def audit_support_readings(rows, vocab, lines):
+    occurrences = Counter(i for r in rows for i in r['refs'])
+    heads = {vocab[i]['hanzi'] for i in occurrences}
+    index = {h: [] for h in heads}
+    for n, line in enumerate(lines, 1):
+        m = ENTRY.match(line)
+        if m and m[1] in index:
+            index[m[1]].append((n, m[2], m[3]))
+    unique_counts, occurrence_counts = Counter(), Counter()
+    for rid, count in sorted(occurrences.items()):
+        word = vocab[rid]
+        kind = support_reading(rid, word, index[word['hanzi']])
+        unique_counts[kind] += 1
+        occurrence_counts[kind] += count
+    return {'all_reference_readings_checked': len(occurrences),
+            'all_reference_reading_counts': dict(sorted(unique_counts.items())),
+            'all_reference_occurrence_reading_counts': dict(sorted(occurrence_counts.items()))}
+
+
+def support_controls():
+    download = {'hanzi': '下载', 'pinyin': 'xiàzài'}
+    note = 'synthetic/also pr. [xia4zai4]/'
+    require(support_reading(3230, download, [(2080, 'xia4 zai3', note)]) == 'explicit_dictionary_alternate')
+    require(support_reading(3667, {'hanzi': '不耐烦', 'pinyin': 'bú nàifán'}, [(2805, 'bu4 nai4 fan2', '')]) == 'sandhi')
+    require(support_reading(3772, {'hanzi': '尺寸', 'pinyin': 'chǐcùn'}, [(35192, 'chi3 cun5', '')]) == 'neutral_tone_variant')
+    require(support_reading(1, {'hanzi': '好', 'pinyin': 'hǎo'}, [(1, 'hao4', ''), (2, 'hao3', '')]) == 'exact')
+    report = audit_support_readings([{'refs': [1, 1, 2]}], {1: {'hanzi': '好', 'pinyin': 'hǎo'}, 2: {'hanzi': '好', 'pinyin': 'hào'}},
+                                    ['好 好 [hao3] /synthetic/', '好 好 [hao4] /synthetic/'])
+    require(report == {'all_reference_readings_checked': 2, 'all_reference_reading_counts': {'exact': 2},
+                       'all_reference_occurrence_reading_counts': {'exact': 3}})
+    bad = (
+        lambda: support_reading(3230, download, [(2080, 'xia4 zai3', '')]),
+        lambda: support_reading(3230, download, [(2081, 'xia4 zai3', note)]),
+        lambda: support_reading(3230, download, [(2080, 'xia4 zai4', note)]),
+        lambda: support_reading(3230, {'hanzi': '下载', 'pinyin': 'xiàzǎi'}, [(2080, 'xia4 zai3', note)]),
+        lambda: support_reading(3230, {'hanzi': '上载', 'pinyin': 'xiàzài'}, [(2080, 'xia4 zai3', note)]),
+        lambda: support_reading(1, download, [(2080, 'xia4 zai3', note)]),
+        lambda: support_reading(1, {'hanzi': '好', 'pinyin': 'hǎo'}, [(1, 'hao4', '')]),
+        lambda: support_reading(3667, {'hanzi': '不耐烦', 'pinyin': 'bù nàifán'}, [(2805, 'bu4 nai4 fan2', '')]),
+        lambda: support_reading(3772, {'hanzi': '尺寸', 'pinyin': 'chǐcùn'}, [(35192, 'chi3 cun4', '')]),
+        lambda: audit_support_readings([{'refs': [1]}], {1: {'hanzi': '好', 'pinyin': 'hǎo'}}, ['壞 坏 [huai4] /synthetic/']),
+    )
+    for fn in bad:
+        try: fn()
+        except ValueError: continue
+        raise AssertionError('invalid support reading accepted')
+    return {'support_reading_negative_controls': len(bad), 'support_reading_positive_controls': 5}
+
+
 def private(rows, raw):
     require(tuple(map(sha, raw)) == SOURCE_PINS)
     lessons = load(raw[0])['lessons']; words = load(raw[1])['words']; vocab = {w['id']:w for w in words}
@@ -144,7 +222,8 @@ def private(rows, raw):
         counts.update(t['level'] for t in tokens); ids.update(r['refs'])
         if n >= 40:
             last_counts.update(t['level'] for t in tokens); last_ids.update(r['refs'])
-    return {'private_projection_checked': len(rows), 'target_reading_counts': dict(sorted(readings.items())),
+    return {**audit_support_readings(rows, vocab, lines),
+            'private_projection_checked': len(rows), 'target_reading_counts': dict(sorted(readings.items())),
             'distinct_reference_ids': len(ids), 'reference_level_counts': dict(sorted(counts.items())),
             'batch05_distinct_reference_ids': len(last_ids), 'batch05_reference_level_counts': dict(sorted(last_counts.items())),
             'distinct_source_examples': len(originals)}
@@ -184,7 +263,7 @@ def main():
     try:
         raw=[(ROOT/f'docs/HSK6_CONTEXT_EXAMPLES_{i:02d}.json').read_bytes() for i in range(1,6)]
         batches=read_batches(raw); rows, report=shape(batches)
-        report.update(controls(batches,raw)); report['private_projection_checked']=0
+        report.update(controls(batches,raw)); report.update(support_controls()); report['private_projection_checked']=0
         paths=(a.lesson_source,a.vocab,a.cedict)
         if any(paths):
             require(all(paths)); report.update(private(rows,[x.read_bytes() for x in paths]))
