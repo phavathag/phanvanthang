@@ -34,20 +34,29 @@ main.addEventListener('click',async e=>{
     case 'reset':if(confirm('Xóa tiến độ V3? Dữ liệu V1/V2 không bị xóa.')&&await saveChange(()=>fresh())){session=null;review=null;practice=null;render();notify('Đã đặt lại và lưu V3.')}else if(stale)render();break;
   }
 });
+// Only the latest file selection may reach confirmation. Do not cancel a
+// transaction that has already been explicitly confirmed and started.
+let importRequest=0;
 main.addEventListener('change',async e=>{
+  if(e.target.id==='import-file'){
+    const request=++importRequest,file=e.target.files[0],sourceHash=location.hash;
+    e.target.value='';
+    if(!file||!canWrite())return;
+    const baseRevision=snapshot.revision;
+    const isCurrent=()=>request===importRequest&&(location.hash===sourceHash||location.hash==='#main');
+    try{if(file.size>runtime.MAX_BACKUP_BYTES)throw Error('file too large');
+      const bytes=await file.arrayBuffer();
+      if(!isCurrent())return;
+      if(!canWrite()||snapshot.revision!==baseRevision){notify('Tiến độ đã thay đổi khi đọc tệp. Hãy chọn lại bản sao lưu.');return}
+      const data=runtime.parseStrict(new Uint8Array(bytes)),restored=runtime.validatePreserved(data,catalogData);
+      if(confirm('Khôi phục '+restored.seen.length+' mẫu từ đã xem? Tiến độ V3 hiện tại sẽ bị ghi đè.')&&await saveChange(()=>restored)){session=null;review=null;practice=null;render();notify('Đã khôi phục và lưu V3.')}else if(stale)render();
+    }catch{if(isCurrent())notify('Tệp sao lưu không hợp lệ hoặc không đọc được.')}
+    return;
+  }
   if(!canWrite())return;
   if(e.target.id==='minutes'||e.target.id==='pinyin'){
     const key=e.target.id,value=key==='minutes'?Number(e.target.value):e.target.checked;
     await saveChange(s=>({...s,[key]:value}));render();return;
   }
-  if(e.target.id==='import-file'){
-    const file=e.target.files[0];if(!file)return;const baseRevision=snapshot.revision;
-    e.target.value='';
-    try{if(file.size>runtime.MAX_BACKUP_BYTES)throw Error('file too large');
-      const data=runtime.parseStrict(new Uint8Array(await file.arrayBuffer())),restored=runtime.validatePreserved(data,catalogData);
-      if(!canWrite()||snapshot.revision!==baseRevision){notify('Tiến độ đã thay đổi khi đọc tệp. Hãy chọn lại bản sao lưu.');return}
-      if(confirm('Khôi phục '+restored.seen.length+' mẫu từ đã xem? Tiến độ V3 hiện tại sẽ bị ghi đè.')&&await saveChange(()=>restored)){session=null;review=null;practice=null;render();notify('Đã khôi phục và lưu V3.')}else if(stale)render();
-    }catch{notify('Tệp sao lưu không hợp lệ hoặc không đọc được.')}
-  }
 });
-window.addEventListener('hashchange',()=>{if(location.hash==='#main')return;session=null;review=null;practice=null;if('speechSynthesis' in window)speechSynthesis.cancel();render();window.scrollTo(0,0);main.focus({preventScroll:true})});
+window.addEventListener('hashchange',()=>{if(location.hash==='#main')return;importRequest++;session=null;review=null;practice=null;if('speechSynthesis' in window)speechSynthesis.cancel();render();window.scrollTo(0,0);main.focus({preventScroll:true})});
