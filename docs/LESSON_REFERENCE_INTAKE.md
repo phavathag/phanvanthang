@@ -191,3 +191,42 @@ python3 -I -B -S scripts/check-hsk6-title-pinyin.py --reference /private/hsk3_hs
 ```
 
 Only aggregate and per-lesson counts are printed, no full text/path/answers. The checker reads the two explicitly selected local files into memory, compares the exact pins and computes candidate replacements in memory; it does not produce a modified source or importer. Keep private files outside the public repo. New CI runs synthetic mode only. The checker is a narrow reproduction for the pinned source, not a generic Pinyin aligner or independent review. NOT IMPORTED / NOT APPROVED.
+
+## 2026-12-06 — HSK6 title Pinyin candidates batch02 (lessons 16–36)
+
+Exact parent `00fff4a965094e754a45c4bf883aef44f7a433c585d3d522459843c2f2f89c65`: PR #2 draft/open, HEAD matches. [Push #432](https://github.com/phavathag/phanvanthang/actions/runs/47551476648)/[PR #433](https://github.com/phavathag/phanvanthang/actions/runs/47551481467), both test jobs 145771938969/145771955487 completed/success including HSK6 batch01 self-test; browser jobs 145771939231/145771955177 in progress at inspection; #430/#431 four jobs completed/success including accessibility/PWA seal/readback. No fresh external artifact verification. HSK6 title Pinyin batch02: actual private lesson and CEDICT SHA-256 match prior pins. All 21 lessons 16–36 have omission candidates: 44 missing lexical syllables plus 2 missing HSK 6 display labels (32/33, not syllables); preserve four parenthesized ordinal digits (29/30/34/35) and neutral tone 粮食. Lesson 32 repairs partial token liáncí→guānliáncí (one omitted syllable). Exact unique contiguous alignment of 94/94 corrected lexical tokens against selected pinned CEDICT readings, not a tone-count heuristic; title/1050 vocabulary example/21 dialogue fields =1092 proposed repairs, not independent errors. Actual Python 3.13.5 -I -B -S: 4 positive/9 negative self-test controls PASS, two identical real-source reports, 5/5 invalid CLI cases rejected, both input hashes unchanged. Exact tested script Git blob `6c77c4270b9cd0aaa9d784df021281abdf1d0e02e4c67442e63846c8a3c54107` (9797 bytes) matches upload. New synthetic CI step; new CI pending. Batch01 script unchanged; cumulative historical+current 36/36 titles screened, 33 title candidates/70 missing syllables, 2 labels, 1650 example+33 dialogue+33 title=1716 candidate fields. Batch01 counts are prior milestone evidence, not freshly rerun here. No full title, sentence or private source uploaded. Search excerpt Chinese Text Project cross-reference for 粮食 retains liángshi vs liángshí variant; no official scope/meaning/pronunciation approval. Candidate spacing follows retained source tokens, labels and Arabic digits are presentation conventions, not phonetic transcription; no generic aligner, actual source write, or import. Same-session audit only; 关系 from batch01 remains separate. Repeated generic examples, full sentence Pinyin and Vietnamese meaning still require substantive original rewrites and independent review; do not present title audit as complete curriculum. Foundation/HSK1/HSK2 gates, counts and HOLDs unchanged, migration BLOCKED, Dev.20.19 candidate and Dev.20.20 separate kit unchanged. Blueprint/runtime/catalog/schema/deps/learner data/main/production unchanged; 0đ; no merge/deploy/import. Next exact CI, prioritize actual independent review/device/source/rights evidence; if continuing HSK6 editorial work, replace a small batch of generic examples with original contextual examples after lexical-scope checks rather than more title counts.
+
+Exact pinned inputs: HSK6 source SHA-256 `219036b22680c53fc982343e796963a6da74c75cedaf2617612b6e32a7fd796a`; CEDICT SHA-256 `0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c` (MDBG, [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Dictionary line locators are for this exact file, not official/learner IDs. The original full titles are not reproduced.
+
+| Lesson | Candidate term or partial repair | Pinyin | CEDICT line |
+|---:|---|---|---:|
+| 16 | 科学 | kēxué | 81483 |
+| 17 | 公共 | gōnggòng | 11793 |
+| 18 | 作品 | zuòpǐn | 7448 |
+| 19 | 产业 | chǎnyè | 74814 |
+| 20 | 发现 | fāxiàn | 76532 |
+| 21 | 民族 | mínzú | 62017 |
+| 22 | 美学 | měixué | 88176 |
+| 23 | 发展 | fāzhǎn | 76461 |
+| 24 | 保护 | bǎohù | 8228 |
+| 25 | 安全 | ānquán | 32008 |
+| 26 | 社会 | shèhuì | 80537 |
+| 27 | 体育 | tǐyù | 121914 |
+| 28 | 文化 | wénhuà | 51459 |
+| 29/30 | 高级 | gāojí | 122230 |
+| 31 | 描写 / 与 / 情感 | miáoxiě / yǔ / qínggǎn | 48315 / 92534 / 42374 |
+| 32 | 关联词 (only 关 missing) | guānliáncí | 114462 |
+| 33 | 辨析 | biànxī | 107089 |
+| 34/35 | 核心 | héxīn | 57571 |
+| 36 | 实战 | shízhàn | 33498 |
+
+Lesson 25 retains 粮食 liángshi, CEDICT line 84610. [Chinese Text Project dictionary](https://ctext.org/dictionary.pl?char=%E7%B3%A7%E9%A3%9F&if=gb&remap=gb), search excerpt accessed 2026-12-06, presents CC-CEDICT neutral tone alongside the 重編國語辭典 full-tone variant; no claim that either reading is globally invalid. [Han Dian 實戰](https://zdic.net/hans/%E5%AF%A6%E6%88%B0), search excerpt accessed the same date, corroborates shízhàn; the word's contextual pedagogical use still requires review. The new checker aligns complete candidate lexical tokens with contiguous Hanzi substrings via the pinned dictionary (unique alignment), then verifies exact quote-only candidate substitutions are reversible in memory. No claim of Pinyin orthographic, prosodic or semantic validation of every sentence; no blind review.
+
+Run in private local workspace (batch01 remains unchanged):
+
+```sh
+python3 -I -B -S scripts/check-hsk6-title-pinyin-batch02.py --self-test
+python3 -I -B -S scripts/check-hsk6-title-pinyin-batch02.py --reference /private/hsk3_hsk6_complete_36_lessons.json --cedict /private/cedict_1_0_ts_utf-8_mdbg.txt
+```
+
+The report prints only ordinal/count data. Source and proposed full text are not exported. These are editorial candidates with exact source identity, not approved curriculum, and source rights remain unresolved. NOT IMPORTED / NOT APPROVED.
