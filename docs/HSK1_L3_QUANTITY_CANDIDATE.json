@@ -1,0 +1,163 @@
+{
+  "format": "pvt-hsk1-l3-quantity-candidate-v1",
+  "status": "draft-operator-only",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "sourcePins": {
+    "composed": "66b561c53b0269e61bb0e42d7e07b087601c44d20e1fd62b0aa0bbf28ba5cbf2",
+    "dog": "69dd265568018afe3092a30759640baf0b92aa445af0691cb874dcacc525591c",
+    "originalC": "242c7ee38cc021ee7cf5257369019a6b00042ac7505cbb9625fb9b22fa2177c7"
+  },
+  "gates": {
+    "semanticReview": "pending",
+    "pinyinReview": "pending",
+    "visualReview": "pending",
+    "accessibility": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "audioReview": "pending",
+    "deviceQA": "pending",
+    "timing": "pending",
+    "owner": "pending"
+  },
+  "audio": "NOT RUN",
+  "overlay": {
+    "bankC": {
+      "id": "C",
+      "path": "docs/hsk1-listening-l3-quantity-candidate/c.svg",
+      "gitBlob": "5cec33931e479526f69fc56c1400a4348ac911f31510adadec3b66558b3b2c8f",
+      "bytes": 670,
+      "width": 240,
+      "height": 200,
+      "origin": "derived-ai-vector-code",
+      "rights": "pending-owner-review",
+      "altVi": "Một con chó nhìn sang phải, có tai cụp và mõm; cùng kích thước với từng con ở hình A."
+    },
+    "slot12": {
+      "id": "pvt-hsk1-listening-pilot03-l3-12",
+      "feedbackVi": "几只狗 hỏi có bao nhiêu con chó. 两只 là hai con. Cần phân biệt hai con với một con, không chỉ nhận ra từ 狗."
+    },
+    "slot15": {
+      "id": "pvt-hsk1-listening-pilot03-l3-15",
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你家有狗吗？",
+            "pinyin": "Nǐ jiā yǒu gǒu ma?",
+            "referenceIds": [
+              146,
+              86,
+              263,
+              64,
+              115
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "有，我家有一只。",
+            "pinyin": "Yǒu, wǒ jiā yǒu yī zhī.",
+            "referenceIds": [
+              263,
+              221,
+              86,
+              263,
+              254,
+              287
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "Người thứ hai xác nhận có chó và nói 一只 (một con). Cần phân biệt một con với hai con. 一 trong 一只 thường biến điệu thành yì khi nói; Pinyin từ điển ghi yī."
+    }
+  },
+  "diagnostic": {
+    "model": "literal bank-token edges; demo reserved; one-use matching; not psychometric evidence",
+    "before": {
+      "edges": [
+        {
+          "slot": 11,
+          "choices": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "slot": 12,
+          "choices": [
+            "A"
+          ]
+        },
+        {
+          "slot": 13,
+          "choices": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "slot": 14,
+          "choices": [
+            "F"
+          ]
+        },
+        {
+          "slot": 15,
+          "choices": [
+            "C"
+          ]
+        }
+      ],
+      "assignments": 2,
+      "forcedSlots": [
+        12,
+        14,
+        15
+      ]
+    },
+    "after": {
+      "edges": [
+        {
+          "slot": 11,
+          "choices": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "slot": 12,
+          "choices": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "slot": 13,
+          "choices": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "slot": 14,
+          "choices": [
+            "F"
+          ]
+        },
+        {
+          "slot": 15,
+          "choices": [
+            "A",
+            "C"
+          ]
+        }
+      ],
+      "assignments": 4,
+      "forcedSlots": [
+        14
+      ]
+    }
+  },
+  "tradeoff": "removes L3 weather item only in candidate; quantity pair may still permit elimination; slot14 remains forced; independent recognition and semantic review pending"
+}
