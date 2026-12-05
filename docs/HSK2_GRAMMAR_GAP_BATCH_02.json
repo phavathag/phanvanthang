@@ -1,0 +1,375 @@
+{
+  "format": "pvt-hsk2-grammar-gap-draft-v1",
+  "status": "ai-authored-draft-not-imported",
+  "scorePolicy": "none",
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "referenceSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "reverseGitBlob": "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe",
+    "numberPolicy": "reference-id-only",
+    "previousBatchGitBlob": "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c"
+  },
+  "items": [
+    {
+      "id": "R2-390-02",
+      "target": "连谓短语",
+      "title": "Cụm liên động",
+      "rule": "Hai hoặc nhiều cụm động từ có thể cùng nói về một chủ thể và có quan hệ ý nghĩa. Trong hai ví dụ, hành động thứ nhất lần lượt nêu nơi đi để thực hiện mục đích và phương tiện để về nhà. Không coi mọi chuỗi động từ là liên động.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-02-E1",
+          "hanzi": "去商店买书",
+          "pinyinReference": "Qù shāngdiàn mǎi shū",
+          "vi": "Đi đến cửa hàng để mua sách",
+          "referenceIds": [
+            167,
+            174,
+            116,
+            190
+          ]
+        },
+        {
+          "id": "R2-390-02-E2",
+          "hanzi": "坐车回家",
+          "pinyinReference": "Zuò chē huí jiā",
+          "vi": "Đi xe về nhà",
+          "referenceIds": [
+            298,
+            20,
+            81,
+            86
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Trong ví dụ thứ hai, 坐车 biểu thị điều gì đối với 回家?",
+        "choices": [
+          "Cách thức hoặc phương tiện",
+          "Người thực hiện hành động",
+          "Thời điểm bắt đầu"
+        ],
+        "answer": 0,
+        "feedback": "坐车 nêu phương tiện; 回家 nêu đích của hành động."
+      }
+    },
+    {
+      "id": "R2-390-04",
+      "target": "名词性短语",
+      "title": "Cụm có chức năng danh từ",
+      "rule": "Cụm danh từ hoạt động giống danh từ về chức năng cú pháp. Trong hai ví dụ, cụm số từ + lượng từ + danh từ lần lượt làm chủ ngữ và tân ngữ. Không đồng nhất mọi cụm chứa danh từ với cụm danh từ.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-04-E1",
+          "hanzi": "三本书在桌子上。",
+          "pinyinReference": "Sān běn shū zài zhuōzi shàng.",
+          "vi": "Ba quyển sách ở trên bàn.",
+          "referenceIds": [
+            173,
+            10,
+            190,
+            271,
+            295,
+            175
+          ]
+        },
+        {
+          "id": "R2-390-04-E2",
+          "hanzi": "我买两本书。",
+          "pinyinReference": "Wǒ mǎi liǎng běn shū.",
+          "vi": "Tôi mua hai quyển sách.",
+          "referenceIds": [
+            221,
+            116,
+            111,
+            10,
+            190
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Cụm 两本书 trong ví dụ thứ hai làm nhiệm vụ gì?",
+        "choices": [
+          "Chỉ nơi chốn",
+          "Làm tân ngữ của 买",
+          "Làm phó từ chỉ mức độ"
+        ],
+        "answer": 1,
+        "feedback": "两本书 là đối tượng được mua; trong ví dụ đầu, 三本书 là chủ ngữ."
+      }
+    },
+    {
+      "id": "R2-390-05",
+      "target": "动词性短语",
+      "title": "Cụm có chức năng động từ",
+      "rule": "Cụm động từ có chức năng giống động từ, thường nêu hành động hoặc quá trình. Ví dụ 看电影 có trung tâm 看 và tân ngữ 电影; cả cụm đứng sau 喜欢 để nêu hoạt động được yêu thích. Cụm động từ không nhất thiết chỉ làm vị ngữ.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-05-E1",
+          "hanzi": "我喜欢看电影。",
+          "pinyinReference": "Wǒ xǐhuan kàn diànyǐng.",
+          "vi": "Tôi thích xem phim.",
+          "referenceIds": [
+            221,
+            225,
+            99,
+            38
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Cụm nào nêu hoạt động được người nói yêu thích?",
+        "choices": [
+          "电影",
+          "我",
+          "看电影"
+        ],
+        "answer": 2,
+        "feedback": "看电影 là cả hoạt động xem phim, không chỉ riêng danh từ 电影."
+      }
+    },
+    {
+      "id": "R2-390-06",
+      "target": "形容词性短语",
+      "title": "Cụm có chức năng tính từ",
+      "rule": "Cụm tính từ có chức năng giống tính từ, thường mô tả đặc điểm hoặc trạng thái. Trong ví dụ, 很 bổ sung mức độ cho 高兴, cả cụm làm vị ngữ. Không suy rằng 很 luôn biểu thị mức độ rất cao hoặc bắt buộc trong mọi câu.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-06-E1",
+          "hanzi": "她很高兴。",
+          "pinyinReference": "Tā hěn gāoxìng.",
+          "vi": "Cô ấy rất vui.",
+          "referenceIds": [
+            202,
+            79,
+            57
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Cụm nào mô tả trạng thái của 她?",
+        "choices": [
+          "很高兴",
+          "她",
+          "很"
+        ],
+        "answer": 0,
+        "feedback": "很高兴 là cụm tính từ chỉ trạng thái; 很 bổ sung mức độ cho 高兴."
+      }
+    },
+    {
+      "id": "R2-390-08",
+      "target": "还是……吧",
+      "title": "Đề xuất phương án",
+      "rule": "Sau khi cân nhắc tình huống hoặc phương án, 还是 đứng trước hành động được đề xuất; 吧 cuối câu làm mềm lời đề nghị trong mẫu này. Khác 还是 nối hai lựa chọn trong câu hỏi, không có nghĩa cứ gặp 还是 là đang hỏi.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-08-E1",
+          "hanzi": "我们还是坐车吧。",
+          "pinyinReference": "Wǒmen háishi zuò chē ba.",
+          "vi": "Chúng ta nên đi xe thì hơn.",
+          "referenceIds": [
+            222,
+            352,
+            298,
+            20,
+            4
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Khi đang cân nhắc đi bộ hay đi xe, câu trên có chức năng gì?",
+        "choices": [
+          "Hỏi người nghe chọn một trong hai phương án",
+          "Đề xuất đi xe là phương án phù hợp hơn",
+          "Khẳng định đã đi xe xong"
+        ],
+        "answer": 1,
+        "feedback": "还是……吧 đề xuất một cách làm sau khi cân nhắc, không xác nhận hành động đã xảy ra."
+      }
+    },
+    {
+      "id": "R2-390-10",
+      "target": "都……了",
+      "title": "Nhấn mạnh đã đạt một mốc",
+      "rule": "Trong mẫu cố định này, 都 có thể nhấn mạnh rằng thời gian, số lượng hoặc trạng thái đã đạt đến một mốc đáng chú ý; 了 cuối câu liên quan tình huống hiện tại. Ví dụ nhấn mạnh giờ đã đến mười giờ, không có nghĩa 都 đang chỉ tất cả mọi người.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-10-E1",
+          "hanzi": "都十点了。",
+          "pinyinReference": "Dōu shí diǎn le.",
+          "vi": "Đã mười giờ rồi!",
+          "referenceIds": [
+            41,
+            184,
+            33,
+            108
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Trong lời nhắc vì thấy đã muộn, 都 có chức năng gì?",
+        "choices": [
+          "Chỉ toàn bộ mọi người",
+          "Hỏi mấy giờ",
+          "Nhấn mạnh đã đến mốc mười giờ"
+        ],
+        "answer": 2,
+        "feedback": "都 trong mẫu 都……了 nhấn mạnh tình huống đã đạt mốc; không phải nghĩa đều, tất cả trong ngữ cảnh này."
+      }
+    },
+    {
+      "id": "R2-390-11",
+      "target": "受事主语",
+      "title": "Chủ ngữ chịu tác động",
+      "rule": "Trong kiểu câu này, thành phần ở đầu câu chỉ sự vật chịu tác động của hành động, không phải người thực hiện. Ví dụ nói về phần cơm đã được ăn hết mà không nêu người ăn. Không đồng nhất mọi câu chủ ngữ chịu tác động với câu có 被.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-11-E1",
+          "hanzi": "饭吃完了。",
+          "pinyinReference": "Fàn chī wán le.",
+          "vi": "Cơm đã được ăn hết rồi.",
+          "referenceIds": [
+            50,
+            21,
+            448,
+            108
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Nếu đang nói về phần cơm, 饭 có vai trò ngữ nghĩa gì?",
+        "choices": [
+          "Sự vật chịu tác động của việc ăn",
+          "Người thực hiện việc ăn",
+          "Thời gian xảy ra việc ăn"
+        ],
+        "answer": 0,
+        "feedback": "饭 là thứ được ăn, không phải người ăn. 吃完 cho biết kết quả ăn hết."
+      }
+    },
+    {
+      "id": "R2-390-12",
+      "target": "名词性短语作谓语",
+      "title": "Cụm danh từ làm vị ngữ",
+      "rule": "Trong một số kiểu câu khẳng định ngắn, đặc biệt khi nêu ngày tháng hoặc thời gian, cụm danh từ có thể trực tiếp làm vị ngữ mà không cần 是. Điều này không cho phép bỏ 是 tùy ý trong mọi câu có danh từ.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-12-E1",
+          "hanzi": "今天星期三。",
+          "pinyinReference": "Jīntiān xīngqī sān.",
+          "vi": "Hôm nay là thứ Tư.",
+          "referenceIds": [
+            94,
+            243,
+            173
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Thành phần nào làm vị ngữ, cho biết ngày trong tuần?",
+        "choices": [
+          "今天",
+          "星期三",
+          "星期"
+        ],
+        "answer": 1,
+        "feedback": "星期三 là cụm chỉ thứ Tư; toàn cụm làm vị ngữ, không cần thêm 是 trong ví dụ này."
+      }
+    },
+    {
+      "id": "R2-390-21",
+      "target": "主谓谓语句",
+      "title": "Câu chủ–vị làm vị ngữ",
+      "rule": "Vị ngữ của toàn câu có thể là một cụm chủ–vị. Trong ví dụ, 她 là chủ ngữ lớn; 身体很好 là vị ngữ của toàn câu, bên trong có chủ ngữ 身体 và vị ngữ 很好. Chỉ minh họa quan hệ giữa một người và tình trạng cơ thể của người đó.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-390-21-E1",
+          "hanzi": "她身体很好。",
+          "pinyinReference": "Tā shēntǐ hěn hǎo.",
+          "vi": "Sức khỏe của cô ấy rất tốt.",
+          "referenceIds": [
+            202,
+            429,
+            79,
+            71
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Đâu là toàn bộ vị ngữ nói về 她?",
+        "choices": [
+          "她身体",
+          "很好",
+          "身体很好"
+        ],
+        "answer": 2,
+        "feedback": "身体很好 là cụm chủ–vị làm vị ngữ lớn; 很好 chỉ là vị ngữ bên trong cụm này."
+      }
+    },
+    {
+      "id": "R2-391-02",
+      "target": "动词+给+宾语1+宾语2",
+      "title": "Câu hai tân ngữ có 给",
+      "rule": "Với động từ chuyển giao thích hợp, mẫu S + V + 给 + người nhận + vật được chuyển diễn đạt việc chuyển giao. Trong ví dụ, 送给 đứng trước người nhận 我, tiếp theo là 一件衣服. Không gắn 给 sau mọi động từ hoặc đảo tùy ý hai tân ngữ.",
+      "grammarPage": 391,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "examples": [
+        {
+          "id": "R2-391-02-E1",
+          "hanzi": "姐姐送给我一件衣服。",
+          "pinyinReference": "Jiějie sòng gěi wǒ yī jiàn yīfu.",
+          "vi": "Chị gái tặng tôi một món quần áo.",
+          "referenceIds": [
+            92,
+            437,
+            61,
+            221,
+            254,
+            89,
+            255
+          ],
+          "spokenNote": "Trong lời nói thông thường, 一 trước 件 thanh 4 đọc yí: yí jiàn yīfu. Đây là ghi chú biến điệu, không phải phiên âm chuẩn lời nói đầy đủ."
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Trong câu, người nhận và vật được tặng lần lượt là gì?",
+        "choices": [
+          "我 và 一件衣服",
+          "姐姐 và 我",
+          "一件衣服 và 姐姐"
+        ],
+        "answer": 0,
+        "feedback": "我 là người nhận, 一件衣服 là vật được tặng; 姐姐 là chủ thể thực hiện."
+      }
+    }
+  ]
+}
