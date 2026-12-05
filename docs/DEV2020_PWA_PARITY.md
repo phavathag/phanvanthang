@@ -43,3 +43,8 @@ Fresh Project HSK3.0.zip attempt in Python kernel: read 238403584 bytes (gap 156
 
 Exact SHA `21f6a1b23420783865030b73fd9083a2418ec793938294844f6cd1c13c7ce372`: [push #376](https://github.com/phavathag/phanvanthang/actions/runs/47516042370)/[PR #377](https://github.com/phavathag/phanvanthang/actions/runs/47516048315) completed/success, 4/4 jobs (test 145661706112/145661721043; browser 145661705929/145661721360). Both browser jobs passed accessibility/learning and PWA seal/readback; both test jobs passed archive self-test. No new archive byte verification or device acceptance this milestone.
 No new artifact download or cross-commit byte parity claim for #376/#377. Existing exact four-archive evidence and pinned candidate unchanged.
+
+## Follow-up — separate Dev.20.20 desktop report
+
+Exact parent `ac487b9bc23257ad711e4fbf00af7698070a65a63f9bce03d954996351829a20`: [push #378](https://github.com/phavathag/phanvanthang/actions/runs/47517262058) and [PR #379](https://github.com/phavathag/phanvanthang/actions/runs/47517266464) completed/success 4/4 jobs (test 145665506044/145665520082, browser 145665506254/145665519892). Both archive guard self-tests, accessibility/learning and PWA seal/readback steps PASS. No new artifact byte claim for #378/#379.
+[DEV2020_DEVICE_REPORT](DEV2020_DEVICE_REPORT.md) supplies a separately pinned report wrapper, actual pair validation and report-only kit. No candidate switch or new physical evidence.

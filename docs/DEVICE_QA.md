@@ -14,6 +14,8 @@
 
 **Dev.20.20 follow-up:** [cross-commit byte parity and local verification kit](DEV2020_PWA_PARITY.md), #372–#375 PASS, both exact verify-pair CLI calls PASS outside runner, 71/71 resource bytes identical between #368/#369 and #374/#375. Not full desktop kit/physical approval; do not auto-repin Dev.20.19.
 
+**Dev.20.20 report riêng (2026-12-05):** [DEV2020_DEVICE_REPORT](DEV2020_DEVICE_REPORT.md) ghim cặp #374/#375, checker mới đã chạy local với ZIP thật (blank 16 blockers; synthetic complete không approval); không dùng checker/report Dev.20.19 cho bản mới. Candidate chính bên dưới giữ nguyên, chỉ owner chọn candidate; chưa kiểm thiết bị, audio hoặc timing. New CI pending.
+
 ## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair PASS (môi trường ChatGPT)
 
 | Thuộc tính | Giá trị |
