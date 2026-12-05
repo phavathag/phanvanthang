@@ -22,3 +22,7 @@ The two dog options make the numeral necessary when choosing either dog image wi
 ## QA
 
 In-memory exact-source derivation, ASCII SVG geometry extraction (identical dog group, no scaling), enumeration and 5 exact-equality mutation checks executed. Added read-only `node scripts/check-hsk1-l3-quantity-candidate.mjs` to CI. Raw Git blob hashes, Node CLI, browser render and full official sample not run locally; container ClientError. GitHub supplied candidate SVG blob 5cec33931e479526f69fc56c1400a4348ac911f31510adadec3b66558b3b2c8f. No new archive byte observation. All ten gates pending; no release authorization. Dev.20.19 unchanged.
+
+## Follow-up
+
+See [weather-preserving comparison](HSK1_L3_QUANTITY_WEATHER_CANDIDATE.md). Original remains QA baseline; alternatives are mutually exclusive. Explicit weather terms in scored spoken scripts occur only at slot15. C loses them; F retains weather at the cost of vehicle/aircraft terms. Neither accepted.
