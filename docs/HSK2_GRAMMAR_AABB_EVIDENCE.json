@@ -1,0 +1,179 @@
+{
+  "format": "pvt-hsk2-derived-form-evidence-v1",
+  "status": "evidence-candidate-not-imported",
+  "scorePolicy": "none",
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfPage": 389,
+    "printedPage": 386,
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "hsk1ReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "hsk2ReferenceSha256": "36a774da43e4e7204938be1ba7a64803733517cfcc9df195adeacffaa8a2d622",
+    "vocabSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "gitPins": [
+      "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe",
+      "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c",
+      "1bc6ba038a35ccf697cce4959a0aec4266d761d09bb5b864c467ec4ef610cd85",
+      "8e53fc1f696efb3f095287a2fd64bf691601e73c70f5c70e1f220d2d7e455066",
+      "3001d68d5800841d7b64dfea646117173481c9460d64b74ad32cb4e0c0140578",
+      "7f734afc8304ecd10bb308f477f150c2508a753144636976b10fe2082441151a",
+      "9c0a801fe2aca2e1e07d161915dff16904b844065f4fc99c6e8bfbcd46147aa3",
+      "fe9887d55594c55c1279a2c69fb66673c001a5452307ca265826cd9b3a87662f",
+      "670922ba7db6f2202c9847987ce758cdc49bb9a1aea17ea16da5b16764259071"
+    ]
+  },
+  "id": "R2-389-13",
+  "sourceRef": "HSK2-G05",
+  "historicalDisposition": "hold-derived-form-review",
+  "reviewDisposition": "reading-evidence-found-independent-review-pending",
+  "approved": false,
+  "form": {
+    "pattern": "AABB",
+    "baseReferenceId": 57,
+    "baseLevel": "1",
+    "baseHanzi": "高兴",
+    "basePinyin": "gāoxìng",
+    "surfaceHanzi": "高高兴兴",
+    "surfaceLexicalId": null,
+    "candidateOrthography": "gāogāoxìngxìng",
+    "attestedReadings": [
+      {
+        "syllables": [
+          "gāo",
+          "gāo",
+          "xìng",
+          "xìng"
+        ],
+        "sourceKeys": [
+          "cedict-122357",
+          "xinhua-2002"
+        ]
+      },
+      {
+        "syllables": [
+          "gāo",
+          "gao",
+          "xìng",
+          "xìng"
+        ],
+        "sourceKeys": [
+          "moe-tw-68830"
+        ]
+      }
+    ],
+    "pronunciationPolicy": "keep-variants-not-audio-verified-no-mandatory-neutral-tone",
+    "excludedBaseReferenceIds": [
+      636
+    ]
+  },
+  "evidence": [
+    {
+      "key": "project-pdf",
+      "locator": "PDF389 / printed386, 形容词重叠",
+      "finding": "Lists AA and AABB, without a required surface reading for this word."
+    },
+    {
+      "key": "private-grammar",
+      "locator": "HSK2-G05",
+      "finding": "Supplies 高高兴兴 and 干干净净 and asserts a light second A. Do not make the assertion or a blanket degree-adverb prohibition an automatic grading rule."
+    },
+    {
+      "key": "cedict-122357",
+      "locator": "CC-CEDICT pinned file lines 122357 and 122262",
+      "finding": "Surface gao1 gao1 xing4 xing4; base gao1 xing4."
+    },
+    {
+      "key": "xinhua-2002",
+      "url": "https://pinyin.info/readings/xinhua_pinxie_cidian/b05_adjectives.html",
+      "locator": "AABB section, 新华拼写词典, 2002; accessed 2026-12-05",
+      "finding": "Joined spelling gāogāoxìngxìng."
+    },
+    {
+      "key": "moe-tw-68830",
+      "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=68830&la=0&powerMode=0",
+      "locator": "高高興興 entry; accessed 2026-12-05",
+      "finding": "Second-syllable neutral reading attested; not a compulsory mainland pronunciation."
+    },
+    {
+      "key": "gbt-2012",
+      "url": "https://www.htu.edu.cn/yw/2018/1008/c14252a129573/page.htm",
+      "locator": "GB/T 16159-2012 university reproduction, general rule 4; accessed 2026-12-05",
+      "finding": "Joined AABB spelling; not a tone rule."
+    },
+    {
+      "key": "gbt-status",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5645BD8DB9D8D73053AD3A2397E15E74",
+      "locator": "SAMR metadata; accessed 2026-12-05",
+      "finding": "Standard listed current; search excerpt only."
+    }
+  ],
+  "examples": [
+    {
+      "id": "R2-389-13-M1",
+      "hanzi": "孩子高高兴兴地去学校了。",
+      "pinyinCandidate": "Háizi gāogāoxìngxìng de qù xuéxiào le.",
+      "vi": "Đứa trẻ vui vẻ đi đến trường.",
+      "use": "adverbial with 地",
+      "tokens": [
+        {
+          "kind": "lexical",
+          "referenceId": 68
+        },
+        {
+          "kind": "derived",
+          "baseReferenceId": 57,
+          "pattern": "AABB"
+        },
+        {
+          "kind": "lexical",
+          "referenceId": 333
+        },
+        {
+          "kind": "lexical",
+          "referenceId": 167
+        },
+        {
+          "kind": "lexical",
+          "referenceId": 250
+        },
+        {
+          "kind": "lexical",
+          "referenceId": 108
+        }
+      ]
+    },
+    {
+      "id": "R2-389-13-M2",
+      "hanzi": "大家都高高兴兴的。",
+      "pinyinCandidate": "Dàjiā dōu gāogāoxìngxìng de.",
+      "vi": "Mọi người đều rất vui vẻ.",
+      "use": "descriptive predicate with 的",
+      "tokens": [
+        {
+          "kind": "lexical",
+          "referenceId": 26
+        },
+        {
+          "kind": "lexical",
+          "referenceId": 41
+        },
+        {
+          "kind": "derived",
+          "baseReferenceId": 57,
+          "pattern": "AABB"
+        },
+        {
+          "kind": "lexical",
+          "referenceId": 30
+        }
+      ]
+    }
+  ],
+  "pending": [
+    "independent morphology and sentence-context review",
+    "mainland speech/audio and standard-reading policy review",
+    "source-revision authority and distribution rights",
+    "explicit approved derived-token schema before any runtime import"
+  ]
+}
