@@ -41,3 +41,8 @@ py -3 scripts/serve-verified-pwa.py dev2020-374-push.zip --compare dev2020-375-p
 ```
 
 The launcher is not executed this milestone; no full device kit or automatic switch. Do not merge or deploy. Current local private HSK3.0.zip stat 238403584 bytes, smaller than 395322335-byte pin; no rehash or sample access. All HSK1 gates pending; 40/40 draft slots+7 demos, 0 accepted listening/audio, ZIP review and migration BLOCKED. Foundation 05/06 and L3 independent responses not received. Blueprint/runtime/catalog/schema/dependencies/learner data/main/production unchanged, 0đ.
+
+## Follow-up — separate full desktop kit
+
+Exact parent `3a8fa363ff76f11c2278d1b50828f7f8273d15b6dceca11ad6ffcc37bf3f1cdb`: [push #380](https://github.com/phavathag/phanvanthang/actions/runs/47518765657) and [PR #381](https://github.com/phavathag/phanvanthang/actions/runs/47518770778) completed/success 4/4 jobs (test 145670148493/145670165866, browser 145670148316/145670165700). Both test jobs passed dev2020-device-qa-report-test.py; both browser jobs passed accessibility/learning and PWA seal/upload readback. No new artifact byte claim for #380/#381.
+[DEV2020_DESKTOP_QA_KIT](DEV2020_DESKTOP_QA_KIT.md) adds exact launcher, six fixtures, deterministic builder and offline checklist; both actual builds and bounded HTTP smoke PASS. Browser attempt blocked at localhost navigation; no physical approval. Original report-only kit and Dev.20.19 pins unchanged.

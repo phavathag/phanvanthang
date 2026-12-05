@@ -16,6 +16,8 @@
 
 **Dev.20.20 report riêng (2026-12-05):** [DEV2020_DEVICE_REPORT](DEV2020_DEVICE_REPORT.md) ghim cặp #374/#375, checker mới đã chạy local với ZIP thật (blank 16 blockers; synthetic complete không approval); không dùng checker/report Dev.20.19 cho bản mới. Candidate chính bên dưới giữ nguyên, chỉ owner chọn candidate; chưa kiểm thiết bị, audio hoặc timing. New CI pending.
 
+**Dev.20.20 full kit riêng:** [DEV2020_DESKTOP_QA_KIT](DEV2020_DESKTOP_QA_KIT.md) có builder ghim #374/#375, 16 file, 2 builds byte-match, real pair/blank 16 blockers, HTTP localhost smoke PASS. Chromium navigation bị admin policy chặn, UI/physical/audio/timing NOT RUN. Không tự đổi candidate Dev.20.19.
+
 ## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair PASS (môi trường ChatGPT)
 
 | Thuộc tính | Giá trị |
