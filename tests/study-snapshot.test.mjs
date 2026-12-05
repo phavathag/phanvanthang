@@ -82,3 +82,49 @@ test('source input stays mutable and detached; projection and backup serializati
   assert.deepEqual(readV3Backup(backup,catalog),base.state);
   assert.equal(base.state.cards['word-a'].due,2000);assert.equal(base.state.reviewLog[0].rating,3);assertFrozenTree(base);
 });
+
+test('a nested commit cannot overwrite another transaction or leave a partial write',()=>{
+  const store=createStudyStore(catalog,fixture()),base=store.getSnapshot();
+  let notifications=0,innerRan=false;store.subscribe(()=>notifications++);
+  assert.throws(()=>store.commit(base,s=>{
+    store.commit(base,t=>{innerRan=true;return {...t,pinyin:false}});
+    return {...s,minutes:25};
+  }),RevisionConflict);
+  assert.equal(innerRan,false);assert.equal(store.getSnapshot(),base);assert.equal(notifications,0);
+  const saved=store.commit(base,s=>({...s,minutes:25}));
+  assert.equal(saved.revision,1);assert.equal(saved.state.pinyin,true);assert.equal(notifications,1);
+  assert.deepEqual(saved.state.reviewLog,base.state.reviewLog);
+  assert.deepEqual(saved.state.attempts,base.state.attempts);
+});
+test('a caught nested conflict and rejected async update leave exactly one valid outer revision',async()=>{
+  const store=createStudyStore(catalog),base=store.getSnapshot();
+  let notifications=0,pending,innerRan=false;store.subscribe(()=>notifications++);
+  const saved=store.commit(base,s=>{
+    assert.throws(()=>store.commit(base,()=>{innerRan=true;return s}),RevisionConflict);
+    pending=store.update(base,()=>{innerRan=true;return {...s,pinyin:false}});
+    return {...s,minutes:20};
+  });
+  await assert.rejects(pending,RevisionConflict);
+  assert.equal(innerRan,false);assert.equal(notifications,1);assert.equal(saved.revision,1);
+  assert.deepEqual(saved,store.getSnapshot());assert.equal(saved.state.minutes,20);assert.equal(saved.state.pinyin,true);
+});
+test('closing during a transform aborts the pending commit and future writes',async()=>{
+  const store=createStudyStore(catalog,fixture()),base=store.getSnapshot();
+  let notifications=0;store.subscribe(()=>notifications++);
+  assert.throws(()=>store.commit(base,s=>{store.close();return {...s,minutes:25}}),RevisionConflict);
+  assert.equal(store.getSnapshot(),base);assert.equal(notifications,0);
+  await assert.rejects(store.update(base,s=>s),RevisionConflict);
+});
+test('a subscriber follow-up commit cannot change the first commit return value',()=>{
+  const store=createStudyStore(catalog),base=store.getSnapshot();
+  let followup,notifications=0;
+  store.subscribe(()=>{
+    notifications++;
+    if(notifications===1)followup=store.commit(store.getSnapshot(),s=>({...s,pinyin:false}));
+  });
+  const first=store.commit(base,s=>({...s,minutes:25}));
+  assert.equal(notifications,2);assert.equal(first.revision,1);assert.equal(first.state.pinyin,true);
+  assert.equal(followup.revision,2);assert.equal(followup.state.pinyin,false);
+  assert.equal(store.getSnapshot().revision,2);assert.equal(store.getSnapshot().state.minutes,25);
+  first.state.minutes=10;assert.equal(store.getSnapshot().state.minutes,25);
+});

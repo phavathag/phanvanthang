@@ -25,16 +25,25 @@ function freezeSnapshot<T>(value:T):T {
 export function createStudyStore(catalog:Catalog,source?:StateV3) {
   const validated=(state:unknown)=>readV3Backup({app:'phanvanthang',state},catalog);
   let current:Snapshot=freezeSnapshot({revision:0,state:validated(source??emptyState())});
-  let closed=false;
+  let closed=false,committing=false;
   const listeners=new Set<()=>void>();
   function commit(base:Snapshot,transform:(state:StateV3)=>StateV3):Snapshot {
-    if(closed||base.revision!==current.revision)throw new RevisionConflict();
-    const candidate=transform(structuredClone(current.state));
-    if(candidate.schema!==3)throw Error('Expected V3 state');
-    const next=validated(candidate);
-    current=freezeSnapshot({revision:current.revision+1,state:next});
+    if(closed||committing||base.revision!==current.revision)throw new RevisionConflict();
+    // A transform must not reenter the write boundary or commit after close().
+    committing=true;
+    let saved:Snapshot;
+    try{
+      const candidate=transform(structuredClone(current.state));
+      if(candidate.schema!==3)throw Error('Expected V3 state');
+      const next=validated(candidate);
+      if(closed)throw new RevisionConflict();
+      saved=freezeSnapshot({revision:current.revision+1,state:next});
+      current=saved;
+    }finally{committing=false;}
+    // Notify only after publishing. A subscriber may commit a later revision;
+    // return this transaction's detached snapshot, not that later revision.
     for(const notify of listeners)notify();
-    return structuredClone(current);
+    return structuredClone(saved);
   }
   return {
     getSnapshot:()=>current,
