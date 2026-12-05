@@ -1,0 +1,19 @@
+{
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "sourceLesson": 1,
+  "idPolicy": "reference IDs only; project PDF numbers separate; no learner IDs",
+  "examples": [
+    {"referenceId":3700,"pdfNumber":3696,"pdfPage":172,"cedictLine":56232,"target":"材质","hanzi":"这件衣服的材质很柔软。","pinyin":"Zhè jiàn yīfu de cáizhì hěn róuruǎn.","meaningVi":"Chất liệu của bộ quần áo này rất mềm mại.","usageVi":"材质 nói về vật liệu và đặc tính chất liệu của sản phẩm; ở đây nhấn mạnh độ mềm.","refs":[279,89,255,30,3700,79,4718]},
+    {"referenceId":3706,"pdfNumber":3705,"pdfPage":172,"cedictLine":39814,"target":"彩票","hanzi":"他从来不买彩票。","pinyin":"Tā cónglái bù mǎi cǎipiào.","meaningVi":"Anh ấy chưa bao giờ mua vé số.","usageVi":"彩票 là vé xổ số, không phải kết quả xổ số; câu minh họa phủ định thói quen, không khuyến khích mua vé.","refs":[200,1103,13,116,3706]},
+    {"referenceId":3708,"pdfNumber":3708,"pdfPage":172,"cedictLine":61312,"target":"残疾","hanzi":"这家图书馆为残疾人提供阅读服务。","pinyin":"Zhè jiā túshūguǎn wèi cánjírén tígōng yuèdú fúwù.","meaningVi":"Thư viện này cung cấp dịch vụ đọc sách cho người khuyết tật.","usageVi":"残疾 chỉ tình trạng khuyết tật; 残疾人 là cách gọi người khuyết tật. Dùng từ ngữ tôn trọng, không đánh đồng khuyết tật với bệnh tật hay khả năng của một người.","refs":[279,86,863,875,3708,170,1729,1909,632]},
+    {"referenceId":3709,"pdfNumber":3709,"pdfPage":172,"cedictLine":8569,"target":"仓库","hanzi":"货物已经送到了仓库。","pinyin":"Huòwù yǐjīng sòng dào le cāngkù.","meaningVi":"Hàng hóa đã được chuyển đến kho.","usageVi":"送到仓库 chỉ việc đưa hàng đến nơi lưu trữ; 仓库 là danh từ chỉ kho hàng.","refs":[2518,472,437,29,108,3709]},
+    {"referenceId":3715,"pdfNumber":3715,"pdfPage":172,"cedictLine":35628,"target":"层次","hanzi":"这篇文章层次清楚。","pinyin":"Zhè piān wénzhāng céngcì qīngchu.","meaningVi":"Bài viết này có bố cục mạch lạc.","usageVi":"层次清楚 nhấn mạnh trình tự và cấu trúc rõ ràng của các ý; 层次 cũng có thể chỉ cấp bậc, không đồng nghĩa hoàn toàn với 层面.","refs":[279,1554,1778,3715,807]},
+    {"referenceId":3716,"pdfNumber":3716,"pdfPage":172,"cedictLine":35639,"target":"层面","hanzi":"我们从经济层面分析这个问题。","pinyin":"Wǒmen cóng jīngjì céngmiàn fēnxī zhège wèntí.","meaningVi":"Chúng ta phân tích vấn đề này từ góc độ kinh tế.","usageVi":"从经济层面 nhấn mạnh phương diện xem xét; không hàm ý cấp bậc cao hay thấp.","refs":[222,324,1396,3716,2355,281,220]},
+    {"referenceId":3718,"pdfNumber":3718,"pdfPage":172,"cedictLine":36809,"target":"差异","hanzi":"这两个地区的生活习惯存在差异。","pinyin":"Zhè liǎng gè dìqū de shēnghuó xíguàn cúnzài chāyì.","meaningVi":"Thói quen sinh hoạt ở hai khu vực này có sự khác biệt.","usageVi":"存在差异 diễn tả sự khác biệt giữa các đối tượng; không đánh giá bên nào tốt hơn.","refs":[279,111,60,2272,30,829,885,2210,3718]},
+    {"referenceId":3724,"pdfNumber":3726,"pdfPage":173,"cedictLine":91321,"target":"肠","hanzi":"肠是消化系统的一部分。","pinyin":"Cháng shì xiāohuà xìtǒng de yī bùfen.","meaningVi":"Ruột là một bộ phận của hệ tiêu hóa.","usageVi":"肠 chỉ ruột trong cơ thể; đây là câu minh họa kiến thức cơ bản, không phải lời khuyên y tế.","refs":[3724,188,3264,3229,30,254,1052]},
+    {"referenceId":3725,"pdfNumber":3724,"pdfPage":173,"cedictLine":113457,"target":"长短","hanzi":"这两条裤子的长短不同。","pinyin":"Zhè liǎng tiáo kùzi de chángduǎn bù tóng.","meaningVi":"Hai chiếc quần này có độ dài khác nhau.","usageVi":"长短 ở đây là độ dài; trong ngữ cảnh khác có thể nói về ưu khuyết điểm hoặc đúng sai. 长 đọc cháng, không phải zhǎng.","refs":[279,111,443,383,30,3725,541]},
+    {"referenceId":3729,"pdfNumber":3729,"pdfPage":173,"cedictLine":37620,"target":"常温","hanzi":"这种材料在常温下是固体。","pinyin":"Zhè zhǒng cáiliào zài chángwēn xià shì gùtǐ.","meaningVi":"Loại vật liệu này ở nhiệt độ thường là chất rắn.","usageVi":"在常温下 nêu điều kiện nhiệt độ thông thường; không quy định một mức nhiệt cố định cho mọi lĩnh vực. Đây là tình huống minh họa giả định.","refs":[279,984,1061,271,3729,226,188,4083]}
+  ]
+}
