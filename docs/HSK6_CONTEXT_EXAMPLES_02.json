@@ -1,0 +1,19 @@
+{
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "sourceLesson": 1,
+  "idPolicy": "reference IDs only; project PDF numbers separate; no learner IDs",
+  "examples": [
+    {"referenceId":3621,"pdfNumber":3621,"pdfPage":170,"cedictLine":58310,"target":"棒球","hanzi":"他们周末去公园打棒球。","pinyin":"Tāmen zhōumò qù gōngyuán dǎ bàngqiú.","meaningVi":"Cuối tuần họ đến công viên chơi bóng chày.","usageVi":"打棒球 diễn tả chơi môn bóng chày.","refs":[203,986,167,648,327,3621]},
+    {"referenceId":3630,"pdfNumber":3629,"pdfPage":170,"cedictLine":54306,"target":"暴力","hanzi":"暴力不能解决问题。","pinyin":"Bàolì bù néng jiějué wèntí.","meaningVi":"Bạo lực không thể giải quyết vấn đề.","usageVi":"暴力 là danh từ, ở đây chỉ việc sử dụng bạo lực.","refs":[3630,13,145,713,220]},
+    {"referenceId":3632,"pdfNumber":3628,"pdfPage":170,"cedictLine":26233,"target":"报社","hanzi":"他毕业后在一家报社工作。","pinyin":"Tā bìyè hòu zài yī jiā bàoshè gōngzuò.","meaningVi":"Sau khi tốt nghiệp, anh ấy làm việc tại một tòa soạn báo.","usageVi":"一家报社 chỉ một cơ quan báo chí, không phải một tờ báo.","refs":[200,1029,80,271,254,86,3632,63]},
+    {"referenceId":3635,"pdfNumber":3635,"pdfPage":170,"cedictLine":42253,"target":"悲剧","hanzi":"这部电影讲的是一个家庭的悲剧。","pinyin":"Zhè bù diànyǐng jiǎng de shì yī gè jiātíng de bēijù.","meaningVi":"Bộ phim này kể về bi kịch của một gia đình.","usageVi":"家庭的悲剧 chỉ biến cố bi thảm; không bắt buộc chỉ thể loại tác phẩm.","refs":[279,1050,38,703,30,188,254,60,1340,30,3635]},
+    {"referenceId":3637,"pdfNumber":3637,"pdfPage":170,"cedictLine":16364,"target":"北极","hanzi":"北极的冬天非常寒冷。","pinyin":"Běijí de dōngtiān fēicháng hánlěng.","meaningVi":"Mùa đông ở Bắc Cực rất lạnh.","usageVi":"北极 chỉ cực Bắc hoặc vùng Bắc Cực tùy ngữ cảnh; ở đây nói về vùng Bắc Cực.","refs":[3637,30,601,53,1286]},
+    {"referenceId":3638,"pdfNumber":3638,"pdfPage":170,"cedictLine":16412,"target":"北美洲","hanzi":"他在北美洲生活了三年。","pinyin":"Tā zài Běiměizhōu shēnghuó le sān nián.","meaningVi":"Anh ấy đã sống ở Bắc Mỹ ba năm.","usageVi":"北美洲 là tên châu lục, không đồng nghĩa riêng với Hoa Kỳ.","refs":[200,271,3638,829,108,173,149]},
+    {"referenceId":3641,"pdfNumber":3640,"pdfPage":170,"cedictLine":90443,"target":"背心","hanzi":"天气太热，他只穿了一件背心。","pinyin":"Tiānqì tài rè, tā zhǐ chuān le yī jiàn bèixīn.","meaningVi":"Trời quá nóng, anh ấy chỉ mặc một chiếc áo ba lỗ.","usageVi":"一件背心 dùng lượng từ 件; trong ngữ cảnh trời nóng, 背心 chỉ áo không tay.","refs":[208,206,169,200,975,23,108,254,89,3641]},
+    {"referenceId":3646,"pdfNumber":3646,"pdfPage":171,"cedictLine":55965,"target":"本身","hanzi":"这个办法本身没有问题。","pinyin":"Zhè gè bànfǎ běnshēn méiyǒu wèntí.","meaningVi":"Bản thân cách làm này không có vấn đề gì.","usageVi":"本身 nhấn mạnh chính phương pháp, không nhất thiết cả việc thực hiện.","refs":[279,60,511,3646,122,220]},
+    {"referenceId":3647,"pdfNumber":3647,"pdfPage":171,"cedictLine":55876,"target":"本土","hanzi":"这家公司重视本土市场。","pinyin":"Zhè jiā gōngsī zhòngshì běntǔ shìchǎng.","meaningVi":"Công ty này coi trọng thị trường trong nước.","usageVi":"本土市场 là thị trường tại quê hương hoặc quốc gia sở tại theo điểm quy chiếu; ở đây hiểu là thị trường trong nước của công ty.","refs":[279,86,62,1962,3647,1669]},
+    {"referenceId":3650,"pdfNumber":3650,"pdfPage":171,"cedictLine":61777,"target":"比重","hanzi":"在这个家庭的总支出中，食品所占的比重很大。","pinyin":"Zài zhè gè jiātíng de zǒng zhīchū zhōng, shípǐn suǒ zhàn de bǐzhòng hěn dà.","meaningVi":"Trong tổng chi tiêu của gia đình này, thực phẩm chiếm tỷ trọng lớn.","usageVi":"所占的比重 chỉ phần chiếm trong tổng thể; không phải nghĩa tỷ trọng vật lý.","refs":[271,279,60,1340,30,993,5297,981,1661,4854,3468,30,3650,79,25]}
+  ]
+}
