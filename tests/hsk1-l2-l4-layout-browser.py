@@ -17,6 +17,8 @@ REVIEW_PIN = "f93913c4e9c722e0b7a0e7c07a471ee332a2247a1cbf8703933a1f092e01a23d"
 L2_CANDIDATE_PIN = "ddd52587f7abe0e43ff375b8ea1c8bd1eacc99f89af891c28fa1404326c6c957"
 L2_BATCH02_PIN = "85d0b7bc21b3fe18f587f14ae8c7bbb902cd9d01b7d3e3ab62014e84da6baa70"
 L2_BALANCE_PIN = "815abe3412979188f5a54f02cdb2962039d9eac7b0f7c4b05bbb5ab58f8bb270"
+L2_REFERENT_PIN = "328f7f13e1124b40a00dbb055bf4dd355d3a240a488d6478f4952e3eef27a67f"
+L2_PINYIN_PIN = "01ba15355492ec3e482d5a7cde468f3ff6f74c512ca57d4b36b33088379609bf"
 LETTERS = "ABCDEF"
 LAYOUTS = ((320, "100%"), (768, "100%"), (320, "200%"))
 
@@ -154,6 +156,79 @@ def check_balance_negatives(item, distractor, balance):
     return len(controls)
 
 
+def final_l2_projection(item, previous, change, expected_ids):
+    """QA-only final wording; preserve option identity, omit feedback."""
+    field = "replacements" if item["slot"] == 7 else "replacement"
+    assert set(change) == {"slot", "itemId", "sourceAnswerId", field, "feedbackVi"}
+    assert change["slot"] == item["slot"] and change["itemId"] == item["id"]
+    assert change["sourceAnswerId"] == item["answerId"] and item["audio"] is None
+    assert isinstance(change["feedbackVi"], str) and change["feedbackVi"]
+    assert [o["sourceId"] for o in previous] == list("ABC")
+    assert [o["displayId"] for o in previous] == list("ABC")
+    replacements = change[field] if field == "replacements" else [change[field]]
+    assert isinstance(replacements, list)
+    assert [o["id"] for o in replacements] == list(expected_ids)
+    mapped = list(previous)
+    for o in replacements:
+        assert set(o) == {"id", "text"}
+        f = o["text"]
+        assert set(f) == {"zh", "pinyin", "referenceIds"}
+        assert all(isinstance(f[k], str) and f[k] for k in ("zh", "pinyin"))
+        assert isinstance(f["referenceIds"], list) and f["referenceIds"]
+        assert all(type(i) is int and i > 0 for i in f["referenceIds"])
+        i = "ABC".index(o["id"])
+        assert f["zh"] != previous[i]["zh"]
+        mapped[i] = dict(previous[i], zh=f["zh"], pinyin=f["pinyin"])
+    assert len({o["zh"] for o in mapped}) == 3
+    assert [o["sourceId"] for o in mapped] == list("ABC")
+    assert [o["displayId"] for o in mapped] == list("ABC")
+    assert all(set(o) == {"displayId", "sourceId", "zh", "pinyin"} for o in mapped)
+    assert all(o is previous[i] for i, o in enumerate(mapped) if o["sourceId"] not in expected_ids)
+    assert sum(o is not previous[i] for i, o in enumerate(mapped)) == len(expected_ids)
+    return mapped
+
+
+def check_final_l2_negatives(item, previous, change, expected_ids):
+    import copy
+    field = "replacements" if item["slot"] == 7 else "replacement"
+
+    def first(c):
+        return c[field][0] if field == "replacements" else c[field]
+
+    controls = []
+    bad = copy.deepcopy(change)
+    bad["sourceAnswerId"] = next(c for c in "ABC" if c != item["answerId"])
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    bad["itemId"] += "-other"
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    bad["slot"] += 1
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    first(bad)["id"] = next(c for c in "ABC" if c not in expected_ids)
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    first(bad)["text"]["answerId"] = item["answerId"]
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    first(bad)["text"]["zh"] = next(o["zh"] for o in previous if o["sourceId"] not in expected_ids)
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    first(bad)["text"]["zh"] = next(o["zh"] for o in previous if o["sourceId"] == expected_ids[0])
+    controls.append(bad)
+    bad = copy.deepcopy(change)
+    bad["audio"] = "unexpected"
+    controls.append(bad)
+    for bad in controls:
+        try:
+            final_l2_projection(item, previous, bad, expected_ids)
+        except AssertionError:
+            continue
+        raise AssertionError("invalid final L2 projection accepted")
+    return len(controls)
+
+
 def load():
     review = json.loads(read_pinned("docs/HSK1_DRAFT_REVIEW_MANIFEST.json", REVIEW_PIN))
     pending(review)
@@ -189,8 +264,24 @@ def load():
     assert balance["gates"] == candidate["gates"]
     assert [x["slot"] for x in balance["changes"]] == list(range(6, 11))
     balances = {x["slot"]: x for x in balance["changes"]}
+    referent = json.loads(read_pinned("docs/HSK1_L2_REFERENT_AUDIT_CANDIDATE.json", L2_REFERENT_PIN))
+    pinyin = json.loads(read_pinned("docs/HSK1_L2_PINYIN_BALANCE_CANDIDATE.json", L2_PINYIN_PIN))
+    assert referent["format"] == "pvt-hsk1-l2-referent-audit-v1"
+    assert referent["scope"] == "slot7-referent-wording-only"
+    assert pinyin["format"] == "pvt-hsk1-l2-pinyin-balance-v1"
+    assert pinyin["scope"] == "slots8-9-pinyin-letter-balance-only"
+    assert referent["sourcePins"] == [PINS[2], L2_CANDIDATE_PIN, L2_BATCH02_PIN, L2_BALANCE_PIN]
+    assert pinyin["sourcePins"] == [*referent["sourcePins"], L2_REFERENT_PIN]
+    for c in (referent, pinyin):
+        assert c["status"] == candidate["status"] and c["approval"] == candidate["approval"]
+        assert c["gates"] == candidate["gates"]
+    assert [x["slot"] for x in referent["changes"]] == [7]
+    assert [x["slot"] for x in pinyin["changes"]] == [8, 9]
+    final_changes = {x["slot"]: x for x in referent["changes"] + pinyin["changes"]}
+    final_ids = {7: "AC", 8: "C", 9: "B"}
     views = []
     candidate_count = negative_count = balance_count = balance_negatives = 0
+    final_count = final_negatives = 0
     for part, pin in PINS.items():
         d = json.loads(read_pinned(f"docs/HSK1_LISTENING_PILOT_0{part}.json", pin))
         pending(d)
@@ -219,6 +310,13 @@ def load():
                 views.append((part, item["id"], balanced))
                 balance_count += 1
                 balance_negatives += check_balance_negatives(item, change, balances[item["slot"]])
+                if item["slot"] in final_changes:
+                    final_change = final_changes[item["slot"]]
+                    expected_ids = final_ids[item["slot"]]
+                    final = final_l2_projection(item, balanced, final_change, expected_ids)
+                    views.append((part, item["id"], final))
+                    final_count += 1
+                    final_negatives += check_final_l2_negatives(item, balanced, final_change, expected_ids)
             if item.get("slot") in overlays:
                 change = overlays[item["slot"]]
                 assert part == 4 and change["itemId"] == item["id"]
@@ -230,8 +328,9 @@ def load():
                 views.append((part, item["id"], reordered))
     assert (candidate_count, negative_count) == (5, 20)
     assert (balance_count, balance_negatives) == (5, 25)
-    assert len(views) == 30 and len({item for _, item, _ in views}) == 18
-    assert sum(len(options) for _, _, options in views) == 108
+    assert (final_count, final_negatives) == (3, 24)
+    assert len(views) == 33 and len({item for _, item, _ in views}) == 18
+    assert sum(len(options) for _, _, options in views) == 117
     sample = [{"sourceId": c, "zh": "x", "pinyin": "x"} for c in "ABC"]
     for opts, order in ((sample, "AAC"), (sample, "AB"), (sample, "ABD"),
                         ([{**sample[0], "answerId": "A"}, *sample[1:]], "ABC")):
@@ -240,7 +339,7 @@ def load():
         except AssertionError:
             continue
         raise AssertionError("invalid projection accepted")
-    print("PASS static: pinned L2/L3/L4 + review + L2 candidate, six pinned SVG, 18 items/30 variants, 49 negative controls", flush=True)
+    print("PASS static: pinned L2/L3/L4 + review + L2 candidate, six pinned SVG, 18 items/33 variants, 73 negative controls", flush=True)
     return views
 
 
@@ -332,7 +431,7 @@ def run(browser, engine, views):
                 expect(radios.nth(1)).to_be_focused()
                 expect(radios.nth(0)).not_to_be_checked()
                 assert page.locator("input:checked").count() == 1
-        assert (count, choices, images) == (90, 324, 108)
+        assert (count, choices, images) == (99, 351, 108)
         assert not network and not errors
         print(f"PASS {engine}: {count} views/{choices} choices/{images} image decodes, keyboard/reflow; draft QA only", flush=True)
     finally:
