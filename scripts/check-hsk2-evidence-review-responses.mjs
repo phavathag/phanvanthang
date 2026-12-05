@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {join,relative,isAbsolute,sep} from 'node:path';
 import {parseReviewJson} from './local-review-input.mjs';
+import {optionalReviewResponseFile,REVIEW_RESPONSE_MAX_BYTES as maxBytes} from './read-review-response-file.mjs';
 const files=[["docs/HSK2_GRAMMAR_AABB_EVIDENCE.json","8f7bb937d68547a246582cc1c77d2c57e1cd0e1060d7eb489df2528af902b380"],["docs/HSK2_GRAMMAR_INDEXED_SENSE_EVIDENCE.json","5a8f07fd812ce3018877ab2d7e1c2d45c8801e060643cf2f9cf9a9669ccb85fa"],["docs/hsk2-evidence-independent-review/01-sentences.md","8cd20022cfab88083cd0b83e8c68d690473328b4e2f6ff89fe49bb2708256e3a"],["docs/hsk2-evidence-independent-review/02-context-scope.md","882240cbe6786f2e09377603f23165551e66f2ce132ec08bb721ca1884191e05"],["docs/hsk2-evidence-independent-review/03-reconciliation.md","fae708668375e801f65a9cb7ee1bbd192be9539eb8d5367c36781bfa2036fb64"]],code="HSK2-EVIDENCE-REVIEW-20261205-V1";
 function makePlan(m,u,packets,code){
  const req=(v,msg)=>{if(!v)throw Error(msg)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -65,10 +66,9 @@ function selfTest(plan){
 const digest=b=>createHash('sha256').update(b).digest('hex'),blob=b=>createHash('sha256').update('blob '+b.length+'\0').update(b).digest('hex');
 const readRepo=p=>readFileSync(new URL('../'+p,import.meta.url));
 const decode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b);
-const maxBytes=2*1024*1024;
 function inside(root,path){const r=relative(root,path);return r===''||(!isAbsolute(r)&&r!=='..'&&!r.startsWith('..'+sep))}
 function openPrivate(raw){const root=realpathSync(fileURLToPath(new URL('../',import.meta.url))),dir=realpathSync(raw);if(inside(root,dir)||!lstatSync(dir).isDirectory())throw Error('private directory must be outside repository');return dir}
-function optionalFile(dir,name){const p=join(dir,name);let s;try{s=lstatSync(p)}catch(e){if(e?.code==='ENOENT')return null;throw Error('cannot inspect private file')};if(!s.isFile()||s.isSymbolicLink()||s.size===0||s.size>maxBytes)throw Error('private file must be regular, nonempty, and at most 2 MiB');const b=readFileSync(p);if(b.length===0||b.length>maxBytes||b.length!==s.size||!decode(b).trim())throw Error('private file changed, empty or invalid');return b}
+function optionalFile(dir,name){return optionalReviewResponseFile(join(dir,name));}
 function receiptPair(dir,p){const raw=optionalFile(dir,p+'.txt'),rb=optionalFile(dir,p+'.json');if(!raw&&!rb)return null;if(!raw||!rb)throw Error('incomplete phase pair');let receipt;try{receipt=parseReviewJson(rb,maxBytes)}catch{throw Error('invalid receipt JSON')};return {receipt,rawSha:digest(raw),receiptSha:digest(rb)}}
 try{
  const data=files.map(([p,pin])=>{const b=readRepo(p);if(blob(b)!==pin)throw Error('pinned package changed');return b});
