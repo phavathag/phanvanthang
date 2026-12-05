@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
+from assessment_retry_qa import radio_order, retry_with_known_order
 
 ROOT = Path(__file__).resolve().parents[1]
 CAT = json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))
@@ -158,14 +159,20 @@ try:
             expect(page.get_by_role('button',name=SECOND['title'],exact=True)).to_be_enabled()
             after_grade=export_state()
             reset=page.get_by_role('button',name='Làm lại bài trong phiên',exact=True)
-            reset.focus()
-            page.keyboard.press('Enter')
+            retry_order = retry_with_known_order(page, fields, reset, FIRST['id'])
             expect(fields.first.get_by_role('radio').first).to_be_focused()
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             expect(submit).to_be_disabled()
             assert export_state()==after_grade, 'Resetting answers changed recorded attempt'
-            print('PASS',engine,'study assessment progress, jump without answer, result/reset focus, explicit correct answer, backup parity before submit and after reset',flush=True)
+            fields.first.get_by_role('radio').first.focus()
+            first_value = retry_order[0]
+            page.keyboard.press('Space')
+            expect(fields.first.locator(f'input[type=radio][value="{first_value}"]')).to_be_checked()
+            expect(progress).to_have_text(f'Đã trả lời 1/{total} câu.')
+            assert radio_order(fields) == retry_order
+            assert export_state()==after_grade, 'Retry selection wrote progress before submission'
+            print('PASS',engine,'study assessment progress, jump, result/reset focus, known retry seed, keyboard choice and backup parity',flush=True)
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('0 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             expect(notebook.locator('article[data-question-id]')).to_have_count(0)

@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright, expect
+from assessment_retry_qa import radio_order, retry_with_known_order
 
 ROOT = Path(__file__).resolve().parents[1]
 CAT = json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))
@@ -239,8 +240,7 @@ def run(browser, engine, base):
         expect(jump).to_have_count(0)
         expect(page.locator('details.content-feedback a')).to_have_attribute('href', issue)
         reset = page.get_by_role('button',name='Làm lại',exact=True)
-        reset.focus()
-        page.keyboard.press('Enter')
+        retry_order = retry_with_known_order(page, fields, reset, lesson['id'])
         expect(fields.first.get_by_role('radio').first).to_be_focused()
         expect(progress).to_have_text(f'Đã trả lời 0/{len(questions)} câu.')
         expect(page.locator('input[type=radio]:checked')).to_have_count(0)
@@ -249,7 +249,21 @@ def run(browser, engine, base):
         jump.click()
         expect(fields.first.get_by_role('radio').first).to_be_focused()
         screen(page, 'Gia đình và bạn học – bài thử')
-        print('PASS',engine,'read-only assessment count, keyboard jump, result focus, answer and reset focus without selection',flush=True)
+        # Select the first displayed (not canonical-position-zero) choice by keyboard.
+        first_value = retry_order[0]
+        page.keyboard.press('Space')
+        expect(fields.first.locator(f'input[type=radio][value="{first_value}"]')).to_be_checked()
+        expect(progress).to_have_text(f'Đã trả lời 1/{len(questions)} câu.')
+        for i,q in enumerate(questions[1:], start=1):
+            choice = q['answer']
+            fields.nth(i).locator(f'input[type=radio][value="{choice}"]').check()
+        assert radio_order(fields) == retry_order, 'Retry order changed after selecting'
+        submit.focus()
+        page.keyboard.press('Enter')
+        expected_score = len(questions) - int(first_value != questions[0]['answer'])
+        expect(page.get_by_role('heading',name=f'Kết quả: {expected_score}/{len(questions)}',exact=True)).to_be_focused()
+        assert radio_order(fields) == retry_order, 'Retry order changed after grading'
+        print('PASS',engine,'read-only assessment count, keyboard jump, result focus, known retry seed and keyboard canonical grade',flush=True)
         page.goto(base+'#/study')
         screen(page, 'Phiên học thử')
         start = page.get_by_role('button', name='Bắt đầu phiên trống')
