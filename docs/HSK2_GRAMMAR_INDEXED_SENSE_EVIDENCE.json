@@ -1,0 +1,336 @@
+{
+  "format": "pvt-hsk2-indexed-sense-evidence-v1",
+  "status": "evidence-candidate-not-imported",
+  "scorePolicy": "none",
+  "approved": false,
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "hsk1ReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "hsk2ReferenceSha256": "36a774da43e4e7204938be1ba7a64803733517cfcc9df195adeacffaa8a2d622",
+    "vocabSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "gitPins": [
+      "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe",
+      "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c",
+      "1bc6ba038a35ccf697cce4959a0aec4266d761d09bb5b864c467ec4ef610cd85",
+      "8e53fc1f696efb3f095287a2fd64bf691601e73c70f5c70e1f220d2d7e455066",
+      "3001d68d5800841d7b64dfea646117173481c9460d64b74ad32cb4e0c0140578",
+      "7f734afc8304ecd10bb308f477f150c2508a753144636976b10fe2082441151a",
+      "9c0a801fe2aca2e1e07d161915dff16904b844065f4fc99c6e8bfbcd46147aa3",
+      "fe9887d55594c55c1279a2c69fb66673c001a5452307ca265826cd9b3a87662f",
+      "670922ba7db6f2202c9847987ce758cdc49bb9a1aea17ea16da5b16764259071",
+      "8f7bb937d68547a246582cc1c77d2c57e1cd0e1060d7eb489df2528af902b380"
+    ]
+  },
+  "usage": [
+    {
+      "key": "mai112",
+      "url": "https://www.mandarinai.com/zh/grammar/detail/112",
+      "access": "search-excerpt-open-failed",
+      "label": "还²",
+      "level": 2,
+      "finding": "Continuation or unchanged state; affirmative and negative contexts. Not publisher authority."
+    },
+    {
+      "key": "mai236",
+      "url": "https://www.mandarinai.com/zh/grammar/detail/236",
+      "access": "search-excerpt-open-failed",
+      "label": "再²",
+      "level": 3,
+      "finding": "One action after another. Explicit level conflict with Project PDF389."
+    },
+    {
+      "key": "mai120",
+      "url": "https://www.mandarinai.com/zh/grammar/detail/120",
+      "access": "search-excerpt-open-failed",
+      "label": "就¹",
+      "level": 2,
+      "finding": "Condition and consequence; cited 如果/只要/的话 patterns are HSK3 in Project PDF394; 要是 is later. Do not transfer the examples wholesale."
+    },
+    {
+      "key": "mai129",
+      "url": "https://www.mandarinai.com/zh/grammar/detail/129",
+      "access": "search-excerpt-open-failed",
+      "label": "就²",
+      "level": 2,
+      "finding": "Early timing or small quantity relative to expectation. Other lexical meanings and later uses not established by this entry."
+    },
+    {
+      "key": "mai53",
+      "url": "https://www.mandarinai.com/grammar/detail/53",
+      "access": "search-excerpt-open-failed",
+      "label": "呢 (unindexed)",
+      "level": 1,
+      "finding": "Question and continuing-action functions described together; not an explicit 呢⁴ mapping."
+    },
+    {
+      "key": "mai201",
+      "url": "https://www.mandarinai.com/zh/grammar/detail/201",
+      "access": "search-excerpt-open-failed",
+      "label": "用吧提问 (unindexed)",
+      "level": 2,
+      "finding": "Question requests confirmation of a prior guess. Not an explicit 吧² mapping."
+    },
+    {
+      "key": "mai50",
+      "url": "https://www.mandarinai.com/grammar/detail/50",
+      "access": "search-excerpt",
+      "label": "吧¹",
+      "level": 1,
+      "finding": "Imperative/request/suggestion function, useful contrast only."
+    },
+    {
+      "key": "zhang2020",
+      "url": "https://www.shnu.edu.cn/_t12/f7/a5/c26244a718757/page.psp",
+      "access": "opened-html",
+      "label": "张谊生：现代汉语副词的性质、范围与分类",
+      "level": null,
+      "finding": "Adverb classifications overlap; connective function may coexist with other functions. Academic analysis, not HSK index authority."
+    }
+  ],
+  "items": [
+    {
+      "id": "R2-389-24",
+      "label": "还²",
+      "category": "时间副词",
+      "pdfPage": 389,
+      "printedPage": 386,
+      "refs": [
+        "HSK2-G21",
+        "HSK2-G25"
+      ],
+      "lexicalReferenceId": 67,
+      "historicalDisposition": "hold-indexed-sense",
+      "indexAuthority": "UNRESOLVED",
+      "usageSources": [
+        "mai112",
+        "zhang2020"
+      ],
+      "scope": "PDF386 还¹ is connective; PDF389 还² is temporal; PDF392 还³ is degree; extracted PDF395 lists 还⁴ as stance.",
+      "candidate": "Trạng thái hoặc hành động tiếp tục; sự việc chưa đạt mốc cũng là ứng viên.",
+      "boundary": "G25 trộn mức độ khá/tạm được với tiếp diễn; không đưa 还³ vào HSK2. Không gán chỉ số từ thứ tự nghĩa CC-CEDICT; dùng hái ref67, không dùng huán ref678.",
+      "example": {
+        "id": "R2-389-24-U1",
+        "senseIndex": null,
+        "mode": "unindexed-usage-review-only",
+        "contextVi": "Đã đến giờ ngủ; người nói nhận thấy mẹ vẫn đang đọc.",
+        "hanzi": "晚上十点了，妈妈还在看书。",
+        "pinyinReference": "wǎnshang shí diǎn le māma hái zài kàn shū",
+        "vi": "Đã 10 giờ tối rồi mà mẹ vẫn đang đọc sách.",
+        "referenceIds": [
+          217,
+          184,
+          33,
+          108,
+          114,
+          67,
+          271,
+          99,
+          190
+        ]
+      }
+    },
+    {
+      "id": "R2-389-31",
+      "label": "再²",
+      "category": "关联副词",
+      "pdfPage": 389,
+      "printedPage": 386,
+      "refs": [
+        "HSK1-G26",
+        "HSK2-G20"
+      ],
+      "lexicalReferenceId": 270,
+      "historicalDisposition": "hold-indexed-sense",
+      "indexAuthority": "UNRESOLVED",
+      "usageSources": [
+        "mai236",
+        "zhang2020"
+      ],
+      "scope": "PDF386 再¹ is frequency; PDF389 再² is connective; PDF394 lists 先……再/然后…… as HSK3.",
+      "candidate": "Đề nghị thực hiện B sau khi làm A; có thể dùng bổ ngữ kết quả trước 再.",
+      "boundary": "Nguồn ngoài ghi 再² HSK3; không chuyển cấp Project. G20 tập trung lặp lại, 又 ref949 là HSK3; tránh tuyệt đối hóa quá khứ/tương lai. Không dùng 先/然后 trong câu ứng viên.",
+      "example": {
+        "id": "R2-389-31-U1",
+        "senseIndex": null,
+        "mode": "unindexed-usage-review-only",
+        "contextVi": "Người nói muốn bạn ăn xong rồi mới gọi điện.",
+        "hanzi": "你吃完饭再给我打电话。",
+        "pinyinReference": "nǐ chī wán fàn zài gěi wǒ dǎ diànhuà",
+        "vi": "Bạn ăn cơm xong rồi gọi điện cho tôi nhé.",
+        "referenceIds": [
+          146,
+          21,
+          448,
+          50,
+          270,
+          61,
+          221,
+          24
+        ]
+      }
+    },
+    {
+      "id": "R2-389-32",
+      "label": "就¹",
+      "category": "关联副词",
+      "pdfPage": 389,
+      "printedPage": 386,
+      "refs": [
+        "HSK2-G23"
+      ],
+      "lexicalReferenceId": 376,
+      "historicalDisposition": "hold-indexed-sense",
+      "indexAuthority": "UNRESOLVED",
+      "usageSources": [
+        "mai120",
+        "zhang2020"
+      ],
+      "scope": "PDF389 就¹ connective; PDF391 一……就…… HSK2; PDF394 condition/hypothesis patterns HSK3.",
+      "candidate": "Quan hệ giữa hai sự việc; dùng mẫu 一……就…… có căn cứ phạm vi HSK2 làm ứng viên, không coi là định nghĩa chỉ số.",
+      "boundary": "G23 chỉ nêu đánh giá sớm/nhanh/ít. Nguồn mai120 nêu điều kiện; không nhập mẫu cấp3/4 如果、只要、的话、要是. Không nhân đôi bài R2-391-06 hoặc xác định toàn bộ 就¹.",
+      "example": {
+        "id": "R2-389-32-U1",
+        "senseIndex": null,
+        "mode": "unindexed-usage-review-only",
+        "contextVi": "Nhóm đang đợi bạn đến để cùng ăn.",
+        "hanzi": "你一来，我们就吃饭。",
+        "pinyinReference": "nǐ yī lái wǒmen jiù chī fàn",
+        "vi": "Bạn vừa đến là chúng tôi ăn cơm.",
+        "referenceIds": [
+          146,
+          254,
+          106,
+          222,
+          376,
+          21,
+          50
+        ]
+      }
+    },
+    {
+      "id": "R2-389-34",
+      "label": "就²",
+      "category": "语气副词",
+      "pdfPage": 389,
+      "printedPage": 386,
+      "refs": [
+        "HSK2-G23"
+      ],
+      "lexicalReferenceId": 376,
+      "historicalDisposition": "hold-indexed-sense",
+      "indexAuthority": "UNRESOLVED",
+      "usageSources": [
+        "mai129",
+        "zhang2020"
+      ],
+      "scope": "PDF389 就² stance; PDF392 就³ scope and 就⁴ stance; extracted PDF395 lists 就⁵ stance.",
+      "candidate": "Nhấn mạnh sự việc xảy ra sớm hoặc ít thời gian/số lượng hơn mức mong đợi; cần ngữ cảnh so sánh.",
+      "boundary": "Không đánh đồng mọi 就 với sớm/nhanh/dễ; không tuyệt đối vị trí thời gian của mọi nghĩa; không thêm 才 ref544 hoặc 遍 ref527 (HSK3) vào bài bắt buộc.",
+      "example": {
+        "id": "R2-389-34-U1",
+        "senseIndex": null,
+        "mode": "unindexed-usage-review-only",
+        "contextVi": "Dự kiến đến trường lúc 8 giờ; hôm nay thực tế đến lúc 7 giờ.",
+        "hanzi": "今天上午七点我就到学校了。",
+        "pinyinReference": "jīntiān shàngwǔ qī diǎn wǒ jiù dào xuéxiào le",
+        "vi": "Hôm nay mới 7 giờ sáng tôi đã đến trường rồi.",
+        "referenceIds": [
+          94,
+          178,
+          160,
+          33,
+          221,
+          376,
+          29,
+          250,
+          108
+        ]
+      }
+    },
+    {
+      "id": "R2-389-53",
+      "label": "呢⁴",
+      "category": "语气助词",
+      "pdfPage": 389,
+      "printedPage": 386,
+      "refs": [
+        "HSK2-G21"
+      ],
+      "lexicalReferenceId": 144,
+      "historicalDisposition": "hold-indexed-sense",
+      "indexAuthority": "UNRESOLVED",
+      "usageSources": [
+        "mai53"
+      ],
+      "scope": "PDF386 lists 呢¹/²/³; PDF389 lists 呢⁴ without a definition; extracted PDF388 contains progressive patterns with 呢 at HSK1.",
+      "candidate": "Thử xem 呢 trong câu phủ định chưa hoàn tất như một chức năng nhắc lại/nhấn mạnh tình trạng; chưa đủ căn cứ tách chỉ số.",
+      "boundary": "Nguồn mai53 gom hỏi và tiếp diễn, không ghi 呢⁴. G21 cho 呢 tùy chọn; không buộc dùng 呢 trong mọi câu phủ định, không áp đặt 还没……呢 là đối nghĩa duy nhất của 已经.",
+      "example": {
+        "id": "R2-389-53-U1",
+        "senseIndex": null,
+        "mode": "unindexed-usage-review-only",
+        "contextVi": "Bạn hỏi đã đọc xong sách chưa; người nói nhắc rằng vẫn chưa xong.",
+        "hanzi": "我还没有看完这本书呢。",
+        "pinyinReference": "wǒ hái méiyǒu kàn wán zhè běn shū ne",
+        "vi": "Tôi vẫn chưa đọc xong quyển sách này đâu.",
+        "referenceIds": [
+          221,
+          67,
+          122,
+          99,
+          448,
+          279,
+          10,
+          190,
+          144
+        ]
+      }
+    },
+    {
+      "id": "R2-389-54",
+      "label": "吧²",
+      "category": "语气助词",
+      "pdfPage": 389,
+      "printedPage": 386,
+      "refs": [
+        "HSK1-G39"
+      ],
+      "lexicalReferenceId": 4,
+      "historicalDisposition": "hold-indexed-sense",
+      "indexAuthority": "UNRESOLVED",
+      "usageSources": [
+        "mai201",
+        "mai50"
+      ],
+      "scope": "PDF386 lists 吧¹; PDF389 lists 吧²; extracted PDF390 includes 还是……吧 without labeling an index.",
+      "candidate": "Câu hỏi xác nhận suy đoán của người nói; phân biệt chức năng đề nghị theo ngữ cảnh.",
+      "boundary": "Nguồn mai201 không nêu số mũ 2. G39 gộp đề nghị/phỏng đoán; loại tỷ lệ 70–80% và đối lập tuyệt đối với 吗. Không xác nhận chỉ số khi thiếu publisher key.",
+      "example": {
+        "id": "R2-389-54-U1",
+        "senseIndex": null,
+        "mode": "unindexed-usage-review-only",
+        "contextVi": "Thấy người mới đeo thẻ giáo viên; người nói hỏi để xác nhận suy đoán.",
+        "hanzi": "你是新来的老师吧？",
+        "pinyinReference": "nǐ shì xīn lái de lǎoshī ba",
+        "vi": "Bạn là giáo viên mới đến phải không?",
+        "referenceIds": [
+          146,
+          188,
+          242,
+          106,
+          30,
+          107,
+          4
+        ]
+      }
+    }
+  ],
+  "pending": [
+    "publisher-issued index definitions for pinned revision",
+    "separate independent linguistic and contextual review",
+    "source revision authority and rights",
+    "audio and device review before any release"
+  ]
+}
