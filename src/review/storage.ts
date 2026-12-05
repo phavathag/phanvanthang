@@ -30,10 +30,14 @@ export function createReviewStore(catalog: Catalog, backend: AtomicBackend) {
     },
     /** Serialize a full-state update inside one backend transaction, rejecting stale writes. */
     async update(base: Snapshot, transform: (current: StateV3)=>StateV3): Promise<Snapshot> {
-      if(!Number.isSafeInteger(base.revision)||base.revision<0||base.revision>=Number.MAX_SAFE_INTEGER)throw Error('Invalid revision');
+      // Capture the CAS token and first-write state before the backend can yield.
+      // A caller may still hold and mutate the original snapshot while queued.
+      const expectedRevision=base.revision;
+      if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0||expectedRevision>=Number.MAX_SAFE_INTEGER)throw Error('Invalid revision');
+      const initial=expectedRevision===0?readV3Backup(envelope(base.state),catalog):undefined;
       const saved=await backend.change(raw=>{
-        const current=raw===undefined?{revision:0,state:readV3Backup(envelope(base.state),catalog)}:readStored(raw,catalog);
-        if(current.revision!==base.revision)throw new RevisionConflict();
+        const current=raw===undefined?{revision:0,state:initial}:readStored(raw,catalog);
+        if(current.revision!==expectedRevision||current.state===undefined)throw new RevisionConflict();
         const candidate=transform(current.state);
         if(!record(candidate)||candidate.schema!==3)throw Error('Expected V3 state');
         const state=readV3Backup(envelope(candidate),catalog);
