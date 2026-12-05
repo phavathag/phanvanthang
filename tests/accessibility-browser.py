@@ -46,7 +46,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.32' in body
+    assert 'Phiên bản preview: dev.20.33' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -155,8 +155,26 @@ def formative_contract(page):
     expect(textbox).to_have_attribute('maxlength', '200')
     textbox.fill('   ')
     expect(submit).to_be_disabled()
-    textbox.fill('错')
+    # Synthetic composition events exercise the React guard, not a native OS IME.
+    textbox.fill('cuo')
+    expect(submit).to_be_enabled()
+    textbox.dispatch_event('compositionstart', {'data': ''})
+    expect(submit).to_be_disabled()
     textbox.press('Enter')
+    textbox.evaluate('(el) => el.form.requestSubmit()')
+    expect(feedback).to_have_count(0)
+    expect(textbox).to_be_enabled()
+    textbox.fill('错')
+    textbox.dispatch_event('compositionend', {'data': '错'})
+    expect(textbox).to_have_value('错')
+    expect(submit).to_be_enabled()
+    # Even if compositionend precedes the Enter-generated submit, only
+    # intentional activation of the answer button may grade typing.
+    textbox.press('Enter')
+    textbox.evaluate('(el) => el.form.requestSubmit()')
+    expect(feedback).to_have_count(0)
+    submit.focus()
+    page.keyboard.press('Enter')
     expect(feedback).to_contain_text('Chưa đúng.')
     expect(feedback).to_be_focused()
     expect(textbox).to_be_disabled()
@@ -178,7 +196,7 @@ def formative_contract(page):
     expect(start).to_be_visible()
     expect(summary).to_have_text(before_summary)
     expect(revision).to_have_text(before_revision)
-    print('PASS formative practice keyboard, correct/incorrect, focus, retry, route reset and unchanged revision', flush=True)
+    print('PASS formative practice keyboard, synthetic composition guard, explicit typed submit, focus, retry, route reset and unchanged revision', flush=True)
 
 
 def run(browser, engine, base):
