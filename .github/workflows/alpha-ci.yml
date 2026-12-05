@@ -106,6 +106,7 @@ jobs:
       - run: node scripts/check-hsk1-readiness.mjs --self-test
       - run: node scripts/check-hsk1-l3-quantity-candidate.mjs
       - run: node scripts/check-hsk1-l3-quantity-weather-candidate.mjs
+      - run: node --experimental-strip-types scripts/check-foundation-assessment-order.mjs
       - run: node --test tests/hsk1-speech-review-test.mjs
       - run: python3 tests/hsk-lesson-intake-test.py
       - run: node --test tests/hsk-grammar-intake-test.mjs
