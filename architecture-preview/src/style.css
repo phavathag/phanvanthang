@@ -56,3 +56,7 @@ select{font:inherit;min-height:44px;max-width:100%}
 .local-speech select{display:block;width:100%;margin:4px 0 12px}
 .assessment-progress{margin:16px 0}
 .assessment-progress p{margin:0 0 8px}
+
+.formative-practice fieldset{min-width:0}
+.formative-practice .formative-input{display:block;width:100%;min-height:44px;height:auto;padding:8px;font:inherit;margin:4px 0 12px;border:1px solid var(--blue-gray);border-radius:8px}
+.formative-practice form button{margin-block:8px}

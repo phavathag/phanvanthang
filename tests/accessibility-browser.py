@@ -46,7 +46,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.31' in body
+    assert 'Phiên bản preview: dev.20.32' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -120,6 +120,65 @@ def speech_contract(page):
     # Leave a request active so route change exercises cleanup.
     play.click()
     return page.evaluate('window.__pvtSpeechQA.cancels')
+
+
+def formative_contract(page):
+    panel = page.get_by_role('region', name='Luyện tập không ghi điểm')
+    group = page.get_by_role('group', name='Chức năng phiên học')
+    summary = page.get_by_test_id('study-summary')
+    revision = page.locator('p').filter(has_text='Revision phiên ')
+    before_summary, before_revision = summary.inner_text(), revision.inner_text()
+    lesson = CAT['lessons'][0]
+    start = panel.get_by_role('button', name='Bắt đầu luyện tập', exact=True)
+    start.focus()
+    page.keyboard.press('Enter')
+    expect(panel.locator('h4')).to_be_focused()
+    submit = panel.get_by_role('button', name='Kiểm tra đáp án', exact=True)
+    expect(submit).to_be_disabled()
+    hanzi = panel.get_by_test_id('formative-prompt').inner_text()
+    correct = next(w['pinyin'] for w in lesson['words'] if w['hanzi'] == hanzi)
+    radio = panel.get_by_role('radio', name=correct, exact=True)
+    radio.focus()
+    page.keyboard.press('Space')
+    expect(radio).to_be_checked()
+    submit.focus()
+    page.keyboard.press('Enter')
+    feedback = panel.get_by_role('status')
+    expect(feedback).to_contain_text('Đúng.')
+    expect(feedback).to_contain_text(correct)
+    expect(feedback).to_be_focused()
+    expect(radio).to_be_disabled()
+    expect(submit).to_be_disabled()
+    panel.get_by_role('button', name='Câu tiếp theo', exact=True).click()
+    expect(panel.locator('h4')).to_be_focused()
+    textbox = panel.get_by_role('textbox', name='Chữ Hán của bạn')
+    expect(textbox).to_have_attribute('maxlength', '200')
+    textbox.fill('   ')
+    expect(submit).to_be_disabled()
+    textbox.fill('错')
+    textbox.press('Enter')
+    expect(feedback).to_contain_text('Chưa đúng.')
+    expect(feedback).to_be_focused()
+    expect(textbox).to_be_disabled()
+    panel.get_by_role('button', name='Câu tiếp theo', exact=True).click()
+    result = panel.get_by_test_id('formative-summary')
+    expect(result).to_have_text('Hoàn thành lượt luyện: 1/2')
+    expect(result).to_be_focused()
+    screen(page, 'Phiên học thử')
+    panel.get_by_role('button', name='Luyện lại', exact=True).click()
+    expect(feedback).to_have_count(0)
+    expect(panel.locator('input[type=radio]:checked')).to_have_count(0)
+    expect(submit).to_be_disabled()
+    panel.get_by_role('button', name='Kết thúc luyện tập', exact=True).click()
+    expect(start).to_be_focused()
+    start.click()
+    group.get_by_role('button', name='Kế hoạch', exact=True).click()
+    expect(panel).to_have_count(0)
+    group.get_by_role('button', name='Học bài', exact=True).click()
+    expect(start).to_be_visible()
+    expect(summary).to_have_text(before_summary)
+    expect(revision).to_have_text(before_revision)
+    print('PASS formative practice keyboard, correct/incorrect, focus, retry, route reset and unchanged revision', flush=True)
 
 
 def run(browser, engine, base):
@@ -288,6 +347,7 @@ def run(browser, engine, base):
         group.get_by_role('button', name='Học bài').click()
         feedback(page, 'word', 'foundation-01', 'f01-nihao')
         feedback(page, 'question', 'foundation-01', 'q1')
+        formative_contract(page)
         before = page.get_by_test_id('study-summary').inner_text()
         speech = speech_panel(page)
         speech.get_by_label('Từ để nghe').select_option('f01-nihao')

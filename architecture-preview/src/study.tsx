@@ -9,6 +9,7 @@ import {ContentFeedback} from './content-feedback-view';
 import {LocalSpeech} from './local-speech';
 import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questions';
 import {newAssessmentSeed} from './assessment-order';
+import {FormativePractice} from './formative-practice';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -85,6 +86,7 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
       <p><Link to={'/writing/'+w.id}>Luyện viết {w.hanzi}</Link></p>
       <button disabled={state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)} onClick={()=>enroll(w.id)}>{state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)?'Đã học':'Đánh dấu đã học'}</button>
     </article>)}
+    <FormativePractice key={lesson.id} lesson={lesson}/>
     <h3>Kiểm tra cuối bài</h3>
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
     <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))}/>
