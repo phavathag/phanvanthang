@@ -163,18 +163,26 @@ function practiceTasks(lesson, seed) {
     }
     const distinct = (words, key) => words.filter((w, i) => words.findIndex(x => key(x) === key(w)) === i);
     const words = shuffle(lesson.words), tasks = [];
-    const meanings = distinct(distinct(words, w => w.hanzi), w => w.meaning);
+    // Compare display keys conservatively; keep original strings for display/grading.
+    // Bare prompts lack context, so omit conflicting senses/readings rather than
+    // choosing one arbitrary entry. This is not a linguistic synonym detector.
+    const key = (text) => text.trim().normalize('NFC').toLowerCase().replace(/\s+/g, ' ');
+    const hanziKey = (w) => w.hanzi.trim().normalize('NFC');
+    const meaningKey = (w) => key(w.meaning);
+    const readingKey = (w) => key(w.pinyin).replace(/ /g, '');
+    const unambiguous = (w, prompt, answer) => words.every(x => prompt(x) !== prompt(w) || answer(x) === answer(w));
+    const meanings = distinct(distinct(words.filter(w => unambiguous(w, hanziKey, meaningKey)), hanziKey), meaningKey);
     if (meanings.length >= 2) {
         const pairs = meanings.slice(0, Math.min(3, meanings.length)).map(w => ({ hanzi: w.hanzi, meaning: w.meaning }));
         tasks.push({ id: lesson.id + '-match', kind: 'match', pairs, options: shuffle(pairs.map(w => w.meaning)) });
     }
-    const readings = distinct(words, w => w.pinyin);
+    const readings = distinct(words.filter(w => unambiguous(w, hanziKey, readingKey)), readingKey);
     if (readings.length >= 2) {
         const target = readings[0], options = shuffle(readings.slice(0, 3).map(w => w.pinyin));
         tasks.push({ id: target.id + '-pinyin', kind: 'pinyin', prompt: target.hanzi, options, answer: options.indexOf(target.pinyin) });
     }
     // A prompt with multiple written answers is not appropriate for exact typing.
-    const uniqueMeaning = words.find(w => words.filter(x => x.meaning === w.meaning).length === 1);
+    const uniqueMeaning = words.find(w => words.filter(x => meaningKey(x) === meaningKey(w)).length === 1);
     if (uniqueMeaning)
         tasks.push({ id: uniqueMeaning.id + '-type', kind: 'type', prompt: uniqueMeaning.meaning, expected: uniqueMeaning.hanzi });
     const sentence = lesson.practiceSentences?.[0];
@@ -185,7 +193,7 @@ function practiceTasks(lesson, seed) {
         tasks.push({ id: lesson.id + '-' + sentence.id, kind: 'order', prompt: sentence.meaning, tokens, expected: [...sentence.tokens] });
     }
     // Never ask listeners to distinguish homophones solely by sound.
-    const target = meanings.find(w => words.filter(x => x.pinyin === w.pinyin).length === 1);
+    const target = meanings.find(w => words.filter(x => readingKey(x) === readingKey(w)).length === 1);
     if (target && meanings.length >= 2) {
         const options = shuffle([target, ...meanings.filter(w => w.id !== target.id).slice(0, 2)].map(w => w.meaning));
         tasks.push({ id: target.id + '-listen', kind: 'listen', prompt: '', options, answer: options.indexOf(target.meaning), audioWordId: target.id });
