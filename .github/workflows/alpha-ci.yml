@@ -96,6 +96,7 @@ jobs:
       - run: node scripts/check-hsk1-l3-context-revision.mjs
       - run: node scripts/check-hsk1-l3-composed-review.mjs
       - run: node scripts/check-hsk1-listening-composed-qa.mjs
+      - run: node scripts/check-hsk1-learner-preview.mjs --self-test
       - run: node scripts/hsk1-l3-recognition-packet.mjs --self-test
       - run: node --test tests/hsk1-listening-l4-test.mjs
       - run: node scripts/check-hsk1-listening-l4.mjs
