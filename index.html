@@ -182,18 +182,20 @@ function practiceTasks(lesson, seed) {
         tasks.push({ id: target.id + '-pinyin', kind: 'pinyin', prompt: target.hanzi, options, answer: options.indexOf(target.pinyin) });
     }
     // A prompt with multiple written answers is not appropriate for exact typing.
-    const uniqueMeaning = words.find(w => words.filter(x => meaningKey(x) === meaningKey(w)).length === 1);
+    const uniqueMeaning = words.find(w => hanziKey(w).length <= 200 && words.filter(x => meaningKey(x) === meaningKey(w)).length === 1);
     if (uniqueMeaning)
         tasks.push({ id: uniqueMeaning.id + '-type', kind: 'type', prompt: uniqueMeaning.meaning, expected: uniqueMeaning.hanzi });
-    const sentence = lesson.practiceSentences?.[0];
+    // Visually identical tokens cannot be scored as distinct positions.
+    const sentence = lesson.practiceSentences?.find(s => new Set(s.tokens.map(key)).size === s.tokens.length);
     if (sentence) {
         let tokens = shuffle(sentence.tokens);
         if (tokens.every((t, i) => t === sentence.tokens[i]))
             tokens = [...tokens.slice(1), tokens[0]];
         tasks.push({ id: lesson.id + '-' + sentence.id, kind: 'order', prompt: sentence.meaning, tokens, expected: [...sentence.tokens] });
     }
-    // Never ask listeners to distinguish homophones solely by sound.
-    const target = meanings.find(w => words.filter(x => readingKey(x) === readingKey(w)).length === 1);
+    // TTS receives Hanzi, not a selected dictionary reading. Exclude ambiguous
+    // written forms as well as homophones elsewhere in this lesson.
+    const target = meanings.find(w => unambiguous(w, hanziKey, readingKey) && words.filter(x => readingKey(x) === readingKey(w)).length === 1);
     if (target && meanings.length >= 2) {
         const options = shuffle([target, ...meanings.filter(w => w.id !== target.id).slice(0, 2)].map(w => w.meaning));
         tasks.push({ id: target.id + '-listen', kind: 'listen', prompt: '', options, answer: options.indexOf(target.meaning), audioWordId: target.id });
@@ -211,7 +213,7 @@ function gradePractice(task, response) {
     }
     if (task.kind === 'type') {
         requireThat(typeof response === 'string' && response.trim().length > 0 && response.length <= 200, 'Invalid typed answer');
-        return { correct: response.trim().normalize('NFC') === task.expected.normalize('NFC'), expected: task.expected };
+        return { correct: response.trim().normalize('NFC') === task.expected.trim().normalize('NFC'), expected: task.expected };
     }
     requireThat(num(response, 0, task.options.length - 1), 'Invalid choice answer');
     return { correct: response === task.answer, expected: task.options[task.answer] };
