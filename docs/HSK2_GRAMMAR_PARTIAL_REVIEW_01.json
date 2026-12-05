@@ -1,0 +1,437 @@
+{
+  "format": "pvt-hsk2-partial-review-v1",
+  "status": "editorial-candidates-not-imported",
+  "scorePolicy": "none",
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "hsk1ReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "hsk2ReferenceSha256": "36a774da43e4e7204938be1ba7a64803733517cfcc9df195adeacffaa8a2d622",
+    "vocabSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "gitPins": [
+      "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe",
+      "63af8abbaabc2f620c618146326e868cf82da3b021e8da5b4b8d1aef0f14d1bd",
+      "945278a5f54e674c472a8950ce131d49344b1171172d78e3232e6efd9dfa7abf",
+      "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c",
+      "1bc6ba038a35ccf697cce4959a0aec4266d761d09bb5b864c467ec4ef610cd85",
+      "8e53fc1f696efb3f095287a2fd64bf691601e73c70f5c70e1f220d2d7e455066",
+      "3001d68d5800841d7b64dfea646117173481c9460d64b74ad32cb4e0c0140578"
+    ]
+  },
+  "lexicalConflict": {
+    "unit": "R2-389-29",
+    "hanzi": "常",
+    "referenceId": 554,
+    "referenceLevel": 3,
+    "projectPdfVocabularyPage": 93,
+    "projectPdfOfficialNumber": 554,
+    "projectPdfVocabularyLevel": 3,
+    "projectPdfGrammarPage": 389,
+    "projectPdfGrammarLevel": 2,
+    "policy": "recognition-only-if-reviewed",
+    "scorePolicy": "none"
+  },
+  "items": [
+    {
+      "id": "R2-389-06",
+      "page": 389,
+      "refs": [
+        "HSK2-G19"
+      ],
+      "target": "离合词",
+      "action": "candidate",
+      "evidence": "G19 trộn 见面、结婚 (PDF392/HSK3) và 生病、考试 với nhóm từ ly hợp; PDF389 chỉ nêu 帮忙、游泳、跳舞、跑步.",
+      "plan": "Dạy bốn mục được nêu; minh họa cấu trúc tách 帮忙 bằng thành phần xen giữa. Với từ còn lại kiểm tra khả năng tách và vị trí của tân ngữ/thời lượng riêng.",
+      "boundary": "Không chuyển mọi từ trong G19 sang phạm vi bắt buộc HSK2; không buộc mọi bổ ngữ phải đứng giữa hai âm tiết. Các thành tố tách không nhất thiết là mục từ độc lập cùng cấp.",
+      "examples": [
+        {
+          "id": "R2-389-06-P1",
+          "hanzi": "哥哥帮了我一个忙。",
+          "pinyinReference": "Gēge bāng le wǒ yī gè máng.",
+          "vi": "Anh trai đã giúp tôi một việc.",
+          "referenceIds": [
+            59,
+            305,
+            108,
+            221,
+            254,
+            60,
+            118
+          ],
+          "note": "Ví dụ tách 帮忙; nguồn token ghi yī gè, cách đọc thông thường yí gè."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-09",
+      "page": 389,
+      "refs": [
+        "HSK2-G62"
+      ],
+      "target": "那么 / 这么",
+      "action": "candidate",
+      "evidence": "PDF389 xếp hai từ ở 指示代词; G62 chỉ tập trung mẫu so sánh với 没有.",
+      "plan": "Bổ sung chức năng chỉ mức độ theo ngữ cảnh, tách phần so sánh ở R2-390-29.",
+      "boundary": "Không gán một nghĩa duy nhất cho 那么; không buộc có 没有 hoặc một đối tượng so sánh trong mọi cách dùng. Ví dụ 这么/那么 là ứng viên mức độ, không phải mọi nghĩa.",
+      "examples": [
+        {
+          "id": "R2-389-09-P1",
+          "hanzi": "你怎么这么早来？",
+          "pinyinReference": "Nǐ zěnme zhème zǎo lái?",
+          "vi": "Sao bạn đến sớm thế này?",
+          "referenceIds": [
+            146,
+            276,
+            488,
+            273,
+            106
+          ],
+          "note": "Ngữ cảnh người nói thấy người nghe đến sớm hơn dự kiến."
+        },
+        {
+          "id": "R2-389-09-P2",
+          "hanzi": "今天没有那么冷。",
+          "pinyinReference": "Jīntiān méiyǒu nàme lěng.",
+          "vi": "Hôm nay không lạnh đến thế.",
+          "referenceIds": [
+            94,
+            122,
+            406,
+            109
+          ],
+          "note": "Mức lạnh đã được nhắc đến hoặc dự đoán trước đó; không nhất thiết so với một ngày cụ thể."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-16",
+      "page": 389,
+      "refs": [
+        "HSK2-G10"
+      ],
+      "target": "多 — số ước lượng",
+      "action": "candidate",
+      "evidence": "PDF389 xếp 多 trong nhóm số từ; PDF391 phân hai mẫu số + 多 + lượng từ và số + lượng từ + 多. G10 gộp thêm hai số liền kề (PDF394) và 左右 (ref1990 HSK4).",
+      "plan": "Giới thiệu một mẫu đếm trên hai mươi; để điều kiện vị trí của 多 và mẫu lượng đo ở R2-391-12/13.",
+      "boundary": "Không coi quy tắc theo chữ số tận cùng là đầy đủ với mọi loại lượng từ; chưa dạy hai số liền kề hoặc 左右 làm mẫu bắt buộc HSK2.",
+      "examples": [
+        {
+          "id": "R2-389-16-P1",
+          "hanzi": "二十多本书",
+          "pinyinReference": "Èr shí duō běn shū",
+          "vi": "Hơn hai mươi quyển sách",
+          "referenceIds": [
+            49,
+            184,
+            46,
+            10,
+            190
+          ],
+          "note": "Số đếm ước lượng, không xác định số chính xác; Pinyin tham chiếu theo token, chính tả số ghép èrshí."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-17",
+      "page": 389,
+      "refs": [
+        "HSK2-G09"
+      ],
+      "target": "条 / 位",
+      "action": "candidate",
+      "evidence": "PDF389 liệt kê 条、位; G09 gộp thêm 件 và nhóm 张、双、辆 cùng các lượng từ khác. PDF392 liệt kê 张、双、辆.",
+      "plan": "Tách chức năng đếm vật phù hợp của 条 và lượng từ chỉ người lịch sự 位; giữ các lượng từ khác theo phạm vi đã kiểm.",
+      "boundary": "Không cho phép thay thế lượng từ tự do. 位 dùng cho người trong ngữ cảnh phù hợp; không đếm động vật. Không coi cả danh sách G09 là phạm vi HSK2.",
+      "examples": [
+        {
+          "id": "R2-389-17-P1",
+          "hanzi": "两条鱼",
+          "pinyinReference": "Liǎng tiáo yú",
+          "vi": "Hai con cá",
+          "referenceIds": [
+            111,
+            443,
+            483
+          ],
+          "note": "Đi với danh từ cá trong ví dụ cụ thể."
+        },
+        {
+          "id": "R2-389-17-P2",
+          "hanzi": "一位老师",
+          "pinyinReference": "Yī wèi lǎoshī",
+          "vi": "Một vị giáo viên",
+          "referenceIds": [
+            254,
+            453,
+            107
+          ],
+          "note": "位 có sắc thái lịch sự; 一 trước thanh 4 thường đọc yí."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-20",
+      "page": 389,
+      "refs": [
+        "HSK1-G14",
+        "HSK2-G09",
+        "HSK2-G56"
+      ],
+      "target": "次 — động lượng từ",
+      "action": "candidate",
+      "evidence": "PDF389 nêu 次; PDF392 nêu 遍. HSK1-G14 và HSK2-G09/G56 gộp nhiều động lượng từ và quy tắc vị trí tân ngữ.",
+      "plan": "Dạy đếm lần xảy ra và mẫu đại từ người trước số lần; kiểm riêng các kiểu tân ngữ khác.",
+      "boundary": "Không dùng 遍 như từ bắt buộc HSK2 (ref527 HSK3; Project PDF93 số mục 529); không gán cho 次 nghĩa bắt buộc hành động dang dở hoặc quy tắc vị trí tuyệt đối.",
+      "examples": [
+        {
+          "id": "R2-389-20-P1",
+          "hanzi": "我问了他三次。",
+          "pinyinReference": "Wǒ wèn le tā sān cì.",
+          "vi": "Tôi đã hỏi anh ấy ba lần.",
+          "referenceIds": [
+            221,
+            219,
+            108,
+            200,
+            173,
+            323
+          ],
+          "note": "Đại từ 他 trước 三次; một cấu trúc tự nhiên, không suy ra mọi thứ tự khác."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-24",
+      "page": 389,
+      "refs": [
+        "HSK2-G21",
+        "HSK2-G25"
+      ],
+      "target": "还² — phó từ thời gian",
+      "action": "hold-indexed-sense",
+      "evidence": "PDF389 liệt kê 还² trong 时间副词; PDF392 liệt kê 还³ ở 程度副词. G21 có 还没; G25 gộp nghĩa còn và khá/tạm được.",
+      "plan": "Tách ứng viên trạng thái tiếp diễn/chưa xảy ra khỏi nghĩa mức độ. Kiểm đối chiếu 还¹ của cấp 1 và căn cứ đầy đủ cho 还².",
+      "boundary": "Không xác định chỉ số từ ví dụ từ điển; không tạo khóa chấm hoặc gắn toàn bộ G25 vào cấp 2.",
+      "examples": []
+    },
+    {
+      "id": "R2-389-25",
+      "page": 389,
+      "refs": [
+        "HSK2-G21"
+      ],
+      "target": "已经",
+      "action": "candidate",
+      "evidence": "PDF389 liệt kê 已经 ở 时间副词. G21 tập trung cặp 已经……了 / 还没……呢 và ví dụ hai 了.",
+      "plan": "Bổ sung mẫu trạng thái đã có tại thời điểm tham chiếu; đối chiếu mẫu hành động với 了 ở giai đoạn sau.",
+      "boundary": "Không buộc có một hoặc hai 了; không suy 已经 luôn biểu thị hành động hoàn tất.",
+      "examples": [
+        {
+          "id": "R2-389-25-P1",
+          "hanzi": "我已经知道这件事。",
+          "pinyinReference": "Wǒ yǐjīng zhīdào zhè jiàn shì.",
+          "vi": "Tôi đã biết chuyện này rồi.",
+          "referenceIds": [
+            221,
+            472,
+            288,
+            279,
+            89,
+            187
+          ],
+          "note": "Trạng thái biết đã có; không có 了 trong câu ứng viên."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-26",
+      "page": 389,
+      "refs": [
+        "HSK2-G29"
+      ],
+      "target": "有时（候）",
+      "action": "candidate",
+      "evidence": "PDF389 nêu 有时（候）; G29 dùng 有时候 và nhóm 总是/经常. Ref480 有时 cấp2; không tìm thấy mục từ chính xác 有时候 trong tệp tham khảo.",
+      "plan": "Dạy 有时 với nghĩa đôi khi; ghi riêng biến thể 有时候 được đề cương ngữ pháp nêu và CEDICT hỗ trợ, chưa cấp ID từ mới.",
+      "boundary": "Không bịa một ID cho 有时候, không ghép ngầm ID 有 và 时候 để giả thành mục từ đã đối chiếu. Không dùng tỷ lệ tần suất cố định.",
+      "examples": [
+        {
+          "id": "R2-389-26-P1",
+          "hanzi": "我有时在家看书。",
+          "pinyinReference": "Wǒ yǒushí zài jiā kàn shū.",
+          "vi": "Đôi khi tôi đọc sách ở nhà.",
+          "referenceIds": [
+            221,
+            480,
+            271,
+            86,
+            99,
+            190
+          ],
+          "note": "Chỉ minh họa dạng 有时."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-29",
+      "page": 389,
+      "refs": [
+        "HSK1-G26",
+        "HSK2-G29"
+      ],
+      "target": "常 / 经常",
+      "action": "candidate",
+      "evidence": "PDF389 nêu 常、经常; PDF392 nêu 常常、总是. Ref554 常 cấp3; Project PDF93 trực quan mục 554 常 cấp3. Ref374 经常 cấp2.",
+      "plan": "Dạy ví dụ 经常; giữ 常 là ngoại lệ grammar2/vocab3 chỉ nhận biết nếu được duyệt, không bắt buộc học từ hoặc chấm điểm. Xác minh phạm vi từng chức năng.",
+      "boundary": "Không tự đổi cấp từ vựng của 常, không gộp 常常/总是 thành từ bắt buộc cấp2; bỏ các tỷ lệ 70–80%/30–40% không có căn cứ.",
+      "examples": [
+        {
+          "id": "R2-389-29-P1",
+          "hanzi": "她经常去游泳。",
+          "pinyinReference": "Tā jīngcháng qù yóuyǒng.",
+          "vi": "Cô ấy thường đi bơi.",
+          "referenceIds": [
+            202,
+            374,
+            167,
+            478
+          ],
+          "note": "Chỉ dùng 经常; không có từ vượt cấp trong ví dụ."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-31",
+      "page": 389,
+      "refs": [
+        "HSK1-G26",
+        "HSK2-G20"
+      ],
+      "target": "再² — phó từ liên kết",
+      "action": "hold-indexed-sense",
+      "evidence": "PDF389 xếp 再² trong 关联副词. HSK1-G26 và HSK2-G20 tập trung lặp lại, đối chiếu 又 (PDF392/ref949 HSK3). PDF394 có 先……再/然后…… ở câu phức cấp3.",
+      "plan": "Tìm căn cứ phân biệt 再¹/再² và chức năng liên kết, không lấy quy tắc lặp lại thay cho chỉ số; tách các cấu trúc ở cấp3.",
+      "boundary": "Không dùng 又 làm từ bắt buộc cấp2; không coi mọi 再 chỉ tương lai theo lịch hoặc mọi 又 chỉ quá khứ.",
+      "examples": []
+    },
+    {
+      "id": "R2-389-32",
+      "page": 389,
+      "refs": [
+        "HSK2-G23"
+      ],
+      "target": "就¹ — phó từ liên kết",
+      "action": "hold-indexed-sense",
+      "evidence": "PDF389 xếp 就¹ vào 关联副词. G23 dạy sớm/nhanh/ít hơn dự kiến, không giải thích chỉ số. PDF391 nêu 一……就……; PDF392 nêu 就³/就⁴.",
+      "plan": "Đối chiếu chức năng liên kết, đặc biệt mục R2-391-06 đã có bản thảo, nhưng không dùng mẫu này để kết luận toàn bộ nghĩa 就¹.",
+      "boundary": "Chưa tạo ví dụ mang chỉ số 1; giữ các mẫu điều kiện PDF394 ngoài phạm vi đã kiểm, không tuyên bố nghĩa G23 tương đương.",
+      "examples": []
+    },
+    {
+      "id": "R2-389-34",
+      "page": 389,
+      "refs": [
+        "HSK2-G23"
+      ],
+      "target": "就² — phó từ ngữ khí",
+      "action": "hold-indexed-sense",
+      "evidence": "PDF389 xếp 就² vào 语气副词, G23 chỉ giải thích sớm/nhanh/dễ. PDF392 còn có 就³ phạm vi và 就⁴ ngữ khí.",
+      "plan": "Tìm khóa nghĩa chỉ số chính thức; đối chiếu các chức năng hạn định/nhấn mạnh/ngữ khí theo ngữ cảnh trước khi viết bài.",
+      "boundary": "Không lấy một từ điển đa nghĩa làm bản ánh xạ số mũ; không tự coi mọi mẫu 就 chỉ ngữ khí hoặc chỉ thời gian.",
+      "examples": []
+    },
+    {
+      "id": "R2-389-40",
+      "page": 389,
+      "refs": [
+        "HSK2-G59"
+      ],
+      "target": "比 — giới từ dẫn đối tượng",
+      "action": "candidate",
+      "evidence": "PDF389 xếp 比 vào giới từ dẫn đối tượng; G59 gộp câu so sánh hơn với 不比 và phủ định. PDF390 có A比B+形容词; PDF394 có A不比B+形容词 và 更/还.",
+      "plan": "Dạy nhận diện đối tượng so sánh B trong mẫu đơn giản; liên kết R2-390-27/29/30 khi rà nhóm câu.",
+      "boundary": "Không chuyển 不比, 更/还 của cấu trúc PDF394 thành yêu cầu cấp2; không biến quy tắc tránh 很 trong mẫu cơ bản thành cấm tuyệt đối mọi ngữ cảnh.",
+      "examples": [
+        {
+          "id": "R2-389-40-P1",
+          "hanzi": "这本书比那本书贵。",
+          "pinyinReference": "Zhè běn shū bǐ nà běn shū guì.",
+          "vi": "Quyển sách này đắt hơn quyển sách kia.",
+          "referenceIds": [
+            279,
+            10,
+            190,
+            309,
+            136,
+            10,
+            190,
+            65
+          ],
+          "note": "那本书 là đối tượng so sánh; không nêu mức chênh lệch."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-46",
+      "page": 389,
+      "refs": [
+        "HSK2-G68"
+      ],
+      "target": "虽然 — liên từ",
+      "action": "candidate",
+      "evidence": "PDF389 liệt kê 虽然 ở liên từ; PDF391 nêu 虽然……但是……; PDF394 nêu 虽然……可是……. G68 gộp cả hai và yêu cầu dùng đồng thời.",
+      "plan": "Tách mục liên từ khỏi mẫu câu phức; minh họa nhượng bộ có vế tương phản rõ dù không dùng 但是, giữ mẫu cặp chuẩn cho R2-391-04.",
+      "boundary": "Không chấm sai chỉ vì thiếu 但是 khi ngữ cảnh đủ; không dùng 可是 (ref734 HSK3) làm từ bắt buộc HSK2.",
+      "examples": [
+        {
+          "id": "R2-389-46-P1",
+          "hanzi": "虽然今天很冷，我还是想跑步。",
+          "pinyinReference": "Suīrán jīntiān hěn lěng, wǒ háishi xiǎng pǎobù.",
+          "vi": "Tuy hôm nay rất lạnh, tôi vẫn muốn chạy bộ.",
+          "referenceIds": [
+            438,
+            94,
+            79,
+            109,
+            221,
+            352,
+            233,
+            415
+          ],
+          "note": "Ví dụ nhượng bộ, không phải ví dụ cho toàn bộ mẫu cặp chuẩn PDF391."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-53",
+      "page": 389,
+      "refs": [
+        "HSK2-G21"
+      ],
+      "target": "呢⁴ — trợ từ ngữ khí",
+      "action": "hold-indexed-sense",
+      "evidence": "PDF389 nêu 呢⁴; G21 gộp 还没……呢. CEDICT nêu các chức năng hỏi nối tiếp, tình trạng còn tiếp diễn và ngữ khí.",
+      "plan": "Tìm căn cứ phân định các chỉ số 呢 theo đề cương; kiểm ứng viên tình trạng tiếp diễn/chưa hoàn tất.",
+      "boundary": "Không suy 呢⁴ chỉ là 还没……呢, không bắt buộc 呢 trong mọi phủ định; chưa gắn ví dụ với chỉ số.",
+      "examples": []
+    },
+    {
+      "id": "R2-389-57",
+      "page": 389,
+      "refs": [
+        "HSK2-G49",
+        "HSK2-G50",
+        "HSK2-G51",
+        "HSK2-G52",
+        "HSK2-G57"
+      ],
+      "target": "动补短语1",
+      "action": "synthesis-only",
+      "evidence": "PDF389 nêu nhãn 动补短语1; PDF390 phân kết quả, xu hướng, trạng thái và số lượng. G49/50/51/52/57 phân bài theo bổ ngữ; G49/50 có 到、见、清楚、对、干净 ngoài danh sách kết quả1.",
+      "plan": "Tổ chức sơ đồ chức năng và dẫn đến R2-390-14/15/16/17/18/19/20; rà từng nhóm ở lô 02. Phân biệt cụm và thành phần câu, không nhân đôi giáo trình.",
+      "boundary": "Không tuyên bố đã xác minh toàn bộ nghĩa chỉ số 1 hoặc mọi loại bổ ngữ trong G49–57; không tạo ví dụ tổng hợp mơ hồ trước rà phạm vi chi tiết.",
+      "examples": []
+    }
+  ]
+}

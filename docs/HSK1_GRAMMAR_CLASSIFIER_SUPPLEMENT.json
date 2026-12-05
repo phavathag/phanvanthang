@@ -1,0 +1,452 @@
+{
+  "format": "pvt-hsk1-classifier-supplement-v1",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "baselineSha": "e646d40b4324248dfc4e7066a7a142119eda38d9a7ec4f495712d2b062a5a092",
+  "wordAuditBlob": "7ebe9fd5cee91580bd2262c8a1156c62ef60ca250060526014f964168f3b0fb4",
+  "interrogativeBlob": "04c0b5069f06a2ea1cb6026b20378f9a6d396d8872ff037351f9e4c992fa7723",
+  "pronounBlob": "adb2d407308f772a46f20fc7a535737ea5119d74d16ecb34861b0eba2cdcc71f",
+  "baseAuditRevision": "351e9b42fbee584bfb998b5147dde1513497f2e1c92993945e77145d9a7f1889",
+  "pdfPage": 386,
+  "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+  "group": {
+    "unitId": "hsk1-grammar-partial-05",
+    "reverseId": "R1-386-11",
+    "category": "专用名量词",
+    "targets": [
+      "本",
+      "个",
+      "口",
+      "块",
+      "元"
+    ]
+  },
+  "existing": [
+    {
+      "term": "家",
+      "exampleIds": [
+        "hsk1-grammar-partial-05-ex-1"
+      ]
+    },
+    {
+      "term": "件",
+      "exampleIds": [
+        "hsk1-grammar-partial-05-ex-2"
+      ]
+    },
+    {
+      "term": "只",
+      "exampleIds": [
+        "hsk1-grammar-partial-05-ex-3"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "hsk1-grammar-classifier-supplement-01",
+      "status": "pending",
+      "target": "本",
+      "kind": "book",
+      "hanzi": "妹妹有三本书。",
+      "pinyinStandard": "Mèimei yǒu sān běn shū.",
+      "meaningVi": "Em gái có ba quyển sách.",
+      "contextVi": "Người nói giới thiệu số sách em gái mình có.",
+      "explanationVi": "本 đếm sách trong 三本书: số từ 三, lượng từ 本, danh từ 书. Không dạy mọi nghĩa của 本 trong mẫu này.",
+      "tokens": [
+        {
+          "referenceId": 123,
+          "hanzi": "妹妹",
+          "pinyin": "mèimei"
+        },
+        {
+          "referenceId": 263,
+          "hanzi": "有",
+          "pinyin": "yǒu"
+        },
+        {
+          "referenceId": 173,
+          "hanzi": "三",
+          "pinyin": "sān"
+        },
+        {
+          "referenceId": 10,
+          "hanzi": "本",
+          "pinyin": "běn"
+        },
+        {
+          "referenceId": 190,
+          "hanzi": "书",
+          "pinyin": "shū"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-classifier-supplement-01-q",
+        "status": "pending",
+        "promptVi": "本 đang dùng để đếm gì?",
+        "options": [
+          {
+            "kind": "person",
+            "labelVi": "Số người"
+          },
+          {
+            "kind": "book",
+            "labelVi": "Số quyển sách"
+          },
+          {
+            "kind": "money",
+            "labelVi": "Số tiền"
+          }
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "hsk1-grammar-classifier-supplement-02",
+      "status": "pending",
+      "target": "个",
+      "kind": "individual",
+      "hanzi": "爸爸买了三个苹果。",
+      "pinyinStandard": "Bàba mǎi le sān gè píngguǒ.",
+      "meaningVi": "Bố đã mua ba quả táo.",
+      "contextVi": "Người nói kể về số quả táo nguyên mà bố đã mua.",
+      "explanationVi": "个 đếm từng quả táo trong 三个苹果. Đây là lượng từ thông dụng, không thay được mọi lượng từ chuyên dụng. Giữ gè theo nguồn; trong lời nói có thể đọc nhẹ ge.",
+      "tokens": [
+        {
+          "referenceId": 3,
+          "hanzi": "爸爸",
+          "pinyin": "bàba"
+        },
+        {
+          "referenceId": 116,
+          "hanzi": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "referenceId": 108,
+          "hanzi": "了",
+          "pinyin": "le"
+        },
+        {
+          "referenceId": 173,
+          "hanzi": "三",
+          "pinyin": "sān"
+        },
+        {
+          "referenceId": 60,
+          "hanzi": "个",
+          "pinyin": "gè"
+        },
+        {
+          "referenceId": 159,
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ"
+        }
+      ],
+      "targetIndex": 4,
+      "question": {
+        "id": "hsk1-grammar-classifier-supplement-02-q",
+        "status": "pending",
+        "promptVi": "个 đang đếm đơn vị nào?",
+        "options": [
+          {
+            "kind": "individual",
+            "labelVi": "Từng quả táo"
+          },
+          {
+            "kind": "book",
+            "labelVi": "Từng quyển sách"
+          },
+          {
+            "kind": "piece",
+            "labelVi": "Từng miếng táo đã cắt"
+          }
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-classifier-supplement-03",
+      "status": "pending",
+      "target": "口",
+      "kind": "household",
+      "hanzi": "我朋友家有五口人。",
+      "pinyinStandard": "Wǒ péngyou jiā yǒu wǔ kǒu rén.",
+      "meaningVi": "Nhà bạn tôi có năm người.",
+      "contextVi": "Người nói kể về số thành viên trong gia đình người bạn.",
+      "explanationVi": "口 đếm thành viên gia đình trong 五口人, không đếm miệng theo nghĩa đen. 家 ở đây là danh từ. 我朋友 có thể diễn đạt là 我的朋友. Có thể dùng 个 để đếm người trong ngữ cảnh phù hợp; 口 không thay 个 trong mọi tình huống.",
+      "tokens": [
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 156,
+          "hanzi": "朋友",
+          "pinyin": "péngyou"
+        },
+        {
+          "referenceId": 86,
+          "hanzi": "家",
+          "pinyin": "jiā"
+        },
+        {
+          "referenceId": 263,
+          "hanzi": "有",
+          "pinyin": "yǒu"
+        },
+        {
+          "referenceId": 223,
+          "hanzi": "五",
+          "pinyin": "wǔ"
+        },
+        {
+          "referenceId": 104,
+          "hanzi": "口",
+          "pinyin": "kǒu"
+        },
+        {
+          "referenceId": 170,
+          "hanzi": "人",
+          "pinyin": "rén"
+        }
+      ],
+      "targetIndex": 5,
+      "question": {
+        "id": "hsk1-grammar-classifier-supplement-03-q",
+        "status": "pending",
+        "promptVi": "五口人 biểu thị gì?",
+        "options": [
+          {
+            "kind": "piece",
+            "labelVi": "Năm miếng đồ ăn"
+          },
+          {
+            "kind": "money",
+            "labelVi": "Năm tệ"
+          },
+          {
+            "kind": "household",
+            "labelVi": "Năm thành viên gia đình"
+          }
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-classifier-supplement-04",
+      "status": "pending",
+      "target": "块",
+      "kind": "piece",
+      "hanzi": "我想吃一块面包。",
+      "pinyinStandard": "Wǒ xiǎng chī yī kuài miànbāo.",
+      "meaningVi": "Tôi muốn ăn một miếng bánh mì.",
+      "contextVi": "Trên đĩa có bánh mì đã được chia thành các miếng.",
+      "explanationVi": "块 đếm miếng bánh mì trong 一块面包, không có nghĩa tiền. Giữ yī theo dữ liệu nguồn; khi đọc nối trước kuài thanh bốn, 一 thường đọc yí.",
+      "tokens": [
+        {
+          "referenceId": 221,
+          "hanzi": "我",
+          "pinyin": "wǒ"
+        },
+        {
+          "referenceId": 233,
+          "hanzi": "想",
+          "pinyin": "xiǎng"
+        },
+        {
+          "referenceId": 21,
+          "hanzi": "吃",
+          "pinyin": "chī"
+        },
+        {
+          "referenceId": 254,
+          "hanzi": "一",
+          "pinyin": "yī"
+        },
+        {
+          "referenceId": 105,
+          "hanzi": "块",
+          "pinyin": "kuài"
+        },
+        {
+          "referenceId": 126,
+          "hanzi": "面包",
+          "pinyin": "miànbāo"
+        }
+      ],
+      "targetIndex": 4,
+      "question": {
+        "id": "hsk1-grammar-classifier-supplement-04-q",
+        "status": "pending",
+        "promptVi": "一块面包 chỉ gì trong tình huống này?",
+        "options": [
+          {
+            "kind": "piece",
+            "labelVi": "Một miếng bánh mì"
+          },
+          {
+            "kind": "money",
+            "labelVi": "Một tệ tiền bánh"
+          },
+          {
+            "kind": "individual",
+            "labelVi": "Một ổ bánh mì nguyên"
+          }
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-classifier-supplement-05",
+      "status": "pending",
+      "target": "块",
+      "kind": "money-colloquial",
+      "hanzi": "这个面包六块钱。",
+      "pinyinStandard": "Zhège miànbāo liù kuài qián.",
+      "meaningVi": "Cái bánh mì này giá sáu tệ.",
+      "contextVi": "Người bán trả lời giá của chiếc bánh đang được chỉ.",
+      "explanationVi": "块 trong 六块钱 là đơn vị tiền thông dụng trong lời nói; với Nhân dân tệ tương ứng với 元. Không phân tích là sáu miếng bánh. 钱 không bắt buộc có trong mọi cách nói giá.",
+      "tokens": [
+        {
+          "referenceId": 281,
+          "hanzi": "这个",
+          "pinyin": "zhège"
+        },
+        {
+          "referenceId": 126,
+          "hanzi": "面包",
+          "pinyin": "miànbāo"
+        },
+        {
+          "referenceId": 113,
+          "hanzi": "六",
+          "pinyin": "liù"
+        },
+        {
+          "referenceId": 105,
+          "hanzi": "块",
+          "pinyin": "kuài"
+        },
+        {
+          "referenceId": 164,
+          "hanzi": "钱",
+          "pinyin": "qián"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-classifier-supplement-05-q",
+        "status": "pending",
+        "promptVi": "六块钱 cho biết điều gì?",
+        "options": [
+          {
+            "kind": "piece",
+            "labelVi": "Sáu miếng bánh mì"
+          },
+          {
+            "kind": "individual",
+            "labelVi": "Sáu cái bánh mì"
+          },
+          {
+            "kind": "money-colloquial",
+            "labelVi": "Giá sáu tệ"
+          }
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-classifier-supplement-06",
+      "status": "pending",
+      "target": "元",
+      "kind": "money-unit",
+      "hanzi": "那本书十元。",
+      "pinyinStandard": "Nà běn shū shí yuán.",
+      "meaningVi": "Quyển sách kia giá mười tệ.",
+      "contextVi": "Người bán đọc giá ghi trên nhãn sách.",
+      "explanationVi": "元 là đơn vị tiền trong 十元. 块 thường dùng trong lời nói thông thường cho cùng đơn vị tiền này; 元 cũng dùng trong lời nói, không chỉ xuất hiện trên nhãn. 本 trong 那本书 đếm sách, không đếm tiền.",
+      "tokens": [
+        {
+          "referenceId": 136,
+          "hanzi": "那",
+          "pinyin": "nà"
+        },
+        {
+          "referenceId": 10,
+          "hanzi": "本",
+          "pinyin": "běn"
+        },
+        {
+          "referenceId": 190,
+          "hanzi": "书",
+          "pinyin": "shū"
+        },
+        {
+          "referenceId": 184,
+          "hanzi": "十",
+          "pinyin": "shí"
+        },
+        {
+          "referenceId": 268,
+          "hanzi": "元",
+          "pinyin": "yuán"
+        }
+      ],
+      "targetIndex": 4,
+      "question": {
+        "id": "hsk1-grammar-classifier-supplement-06-q",
+        "status": "pending",
+        "promptVi": "十元 chỉ thông tin nào?",
+        "options": [
+          {
+            "kind": "book",
+            "labelVi": "Mười quyển sách"
+          },
+          {
+            "kind": "money-unit",
+            "labelVi": "Giá mười tệ"
+          },
+          {
+            "kind": "time",
+            "labelVi": "Mười giờ"
+          }
+        ],
+        "correctIndex": 1
+      }
+    }
+  ],
+  "pendingGates": [
+    {
+      "id": "independent-content-review",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "syllabus-provenance",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "owner",
+      "status": "pending",
+      "evidence": []
+    }
+  ]
+}

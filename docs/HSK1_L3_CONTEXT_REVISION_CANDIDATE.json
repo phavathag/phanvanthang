@@ -1,0 +1,140 @@
+{
+  "format": "pvt-hsk1-l3-context-revision-v1",
+  "status": "candidate-not-applied-to-source",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "sourcePins": [
+    "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385",
+    "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75",
+    "c7b0d7962c9509ad7a8f62d1364d596f304863423c620b943c7606832318badb",
+    "1f772fe0fae11a10ee13b3746179523a13c4070a4ca94bde252a19238aed3595"
+  ],
+  "scope": "slots12-14-15-dialogue-context-only",
+  "gates": {
+    "language": "pending",
+    "pinyin": "pending",
+    "recognition": "pending",
+    "accessibility": "pending",
+    "audio": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "additionalReferences": [
+    {
+      "referenceId": 208,
+      "hanzi": "天气"
+    },
+    {
+      "referenceId": 277,
+      "hanzi": "怎么样"
+    }
+  ],
+  "changes": [
+    {
+      "slot": 12,
+      "itemId": "pvt-hsk1-listening-pilot03-l3-12",
+      "sourceAnswerId": "A",
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你家有几只狗？",
+            "pinyin": "Nǐ jiā yǒu jǐ zhī gǒu?",
+            "referenceIds": [
+              146,
+              86,
+              263,
+              85,
+              287,
+              64
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "我家有两只。",
+            "pinyin": "Wǒ jiā yǒu liǎng zhī.",
+            "referenceIds": [
+              221,
+              86,
+              263,
+              111,
+              287
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "几只狗 hỏi số chó trong nhà; 两只 là hai con, lược 狗 vì đã rõ trong câu hỏi. Hình A có hai con chó. Chỉ có một hình chó trong ngân hàng nên chưa tách được năng lực nhận biết số lượng khỏi nhận biết từ khóa."
+    },
+    {
+      "slot": 14,
+      "itemId": "pvt-hsk1-listening-pilot03-l3-14",
+      "sourceAnswerId": "F",
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你坐车回家吗？",
+            "pinyin": "Nǐ zuò chē huí jiā ma?",
+            "referenceIds": [
+              146,
+              298,
+              20,
+              81,
+              86,
+              115
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "不，我坐飞机回家。",
+            "pinyin": "Bù, wǒ zuò fēijī huí jiā.",
+            "referenceIds": [
+              13,
+              221,
+              298,
+              54,
+              81,
+              86
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "Người thứ hai phủ định đi xe về nhà và nói đi máy bay về nhà. Chọn hình máy bay; không suy điểm xuất phát hoặc khoảng cách. Xe không phải một phương án trong ngân hàng hình."
+    },
+    {
+      "slot": 15,
+      "itemId": "pvt-hsk1-listening-pilot03-l3-15",
+      "sourceAnswerId": "C",
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "今天天气怎么样？",
+            "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+            "referenceIds": [
+              94,
+              208,
+              277
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "下雨了。",
+            "pinyin": "Xiàyǔ le.",
+            "referenceIds": [
+              227,
+              108
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "天气怎么样 hỏi thời tiết thế nào; 下雨了 cho biết trời đã mưa/đang mưa trong ngữ cảnh. Hình mây và mưa phù hợp; không suy thời lượng hay mức độ mưa."
+    }
+  ]
+}

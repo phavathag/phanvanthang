@@ -1,0 +1,1444 @@
+{
+  "format": "pvt-hsk1-partial-audit-v1",
+  "status": "draft-not-approved",
+  "source": {
+    "pdfPages": [
+      386,
+      387,
+      388
+    ],
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+    "reviewDate": "2026-12-04",
+    "baselineSha": "6bb63fc677d78c4903ce2f9595a4aad3a40772bcfed727c2aedc2241c77a3743"
+  },
+  "pins": {
+    "reverse": "c63210955d24c6aa70fd3a398c49a08af211a4ad3ae5ed5d39ce528521c31abf",
+    "draft01": "432cf669cd077463cacf16b0774b75503dfe0e752b72da9b431433e27f2e8995",
+    "ledger01": "e67670a4a0464e656a7dfad6eac4da682cad77c732b6444916af604b71bd7d96",
+    "draft02": "4b0241fc763a4b20d407b7c8fbd40eb2d959f9a4c42ae12a6a87d399f98942ff",
+    "ledger02": "91838bd9525a563ffb694cc4708347eb995c0ab664d7251fd63afda2409dc35d",
+    "draft03": "122874b9c450d33d8b880904d338c7c3f3d8e377d14381365b33f954d4804be6",
+    "ledger03": "76d833696a5d69b28533689e27357d59d20c95511012b9db13bdbd75ace296fd",
+    "draft04": "d23576e1f02a344fcdf9b94d96d1c0b97115ffd74e2baf7f35028abf59f0a6ba",
+    "ledger04": "243a8cd3acb3208543420e735c4738cf59d0f5e86e8016d245988dc4c71ed959",
+    "draft05": "ac73215778429d94a041c95c09d21fce352116051c146eee1495d78e2315ea77",
+    "ledger05": "7e586ddf8aa075bad214a06f4b848eaad93a5e7def356cebaf39446fbc16d04f",
+    "draft06": "da4fdf47016bd62aa1564f37999ee6a10f57e27e5a201ae7f06569b256a1b28d",
+    "ledger06": "7cff706797b1ce94842dd4053263ff1c45d4713a76ebd43b945a7f0c5c9e08ca",
+    "draft07": "c93c751d53ca303bde3e354e7eada59cc2bb9d16f10f8c7f2c537a680f37b374",
+    "ledger07": "6c496413b939aa2f102e18e54de9dd5a2777a339cb64227289da135402f5c81b"
+  },
+  "revision": "351e9b42fbee584bfb998b5147dde1513497f2e1c92993945e77145d9a7f1889",
+  "inventory": {
+    "reverse": {
+      "direct": 30,
+      "partial": 35,
+      "gap": 9
+    },
+    "totals": {
+      "units": 35,
+      "examples": 109,
+      "questions": 109,
+      "tokens": 554,
+      "distinctReferenceIds": 161,
+      "keyPositions": [
+        37,
+        37,
+        35
+      ],
+      "reviewRecords": 253,
+      "reviewGates": 35,
+      "pending": 288,
+      "needs-fix": 0,
+      "recorded": 0
+    },
+    "batches": [
+      {
+        "batch": "01",
+        "units": 5,
+        "examples": 14,
+        "questions": 14,
+        "tokens": 77,
+        "keyPositions": [
+          5,
+          5,
+          4
+        ],
+        "records": 33,
+        "gates": 5,
+        "pending": 38,
+        "needs-fix": 0,
+        "recorded": 0
+      },
+      {
+        "batch": "02",
+        "units": 5,
+        "examples": 20,
+        "questions": 20,
+        "tokens": 104,
+        "keyPositions": [
+          7,
+          7,
+          6
+        ],
+        "records": 45,
+        "gates": 5,
+        "pending": 50,
+        "needs-fix": 0,
+        "recorded": 0
+      },
+      {
+        "batch": "03",
+        "units": 5,
+        "examples": 12,
+        "questions": 12,
+        "tokens": 64,
+        "keyPositions": [
+          4,
+          4,
+          4
+        ],
+        "records": 29,
+        "gates": 5,
+        "pending": 34,
+        "needs-fix": 0,
+        "recorded": 0
+      },
+      {
+        "batch": "04",
+        "units": 5,
+        "examples": 12,
+        "questions": 12,
+        "tokens": 58,
+        "keyPositions": [
+          4,
+          4,
+          4
+        ],
+        "records": 29,
+        "gates": 5,
+        "pending": 34,
+        "needs-fix": 0,
+        "recorded": 0
+      },
+      {
+        "batch": "05",
+        "units": 5,
+        "examples": 18,
+        "questions": 18,
+        "tokens": 71,
+        "keyPositions": [
+          6,
+          6,
+          6
+        ],
+        "records": 41,
+        "gates": 5,
+        "pending": 46,
+        "needs-fix": 0,
+        "recorded": 0
+      },
+      {
+        "batch": "06",
+        "units": 5,
+        "examples": 15,
+        "questions": 15,
+        "tokens": 92,
+        "keyPositions": [
+          5,
+          5,
+          5
+        ],
+        "records": 35,
+        "gates": 5,
+        "pending": 40,
+        "needs-fix": 0,
+        "recorded": 0
+      },
+      {
+        "batch": "07",
+        "units": 5,
+        "examples": 18,
+        "questions": 18,
+        "tokens": 88,
+        "keyPositions": [
+          6,
+          6,
+          6
+        ],
+        "records": 41,
+        "gates": 5,
+        "pending": 46,
+        "needs-fix": 0,
+        "recorded": 0
+      }
+    ],
+    "classifications": {
+      "focus-gap": 5,
+      "sense-index": 5,
+      "sample-only": 25
+    },
+    "tokenTriplesSha256": "d34e93d3428478afd242ea6d7c3a0d25ba68e77e5923cc0e822dfec482e53ef0"
+  },
+  "rows": [
+    {
+      "unitId": "hsk1-grammar-partial-01",
+      "reverseId": "R1-386-03",
+      "page": 386,
+      "batch": "01",
+      "refs": [
+        "HSK1-G05",
+        "HSK1-G09"
+      ],
+      "focus": "—边",
+      "targets": [
+        "这边",
+        "那边",
+        "外边"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-01-ex-1",
+        "hsk1-grammar-partial-01-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-01-q-1",
+        "hsk1-grammar-partial-01-q-2"
+      ],
+      "remaining": "Chưa rà toàn bộ kết hợp 边 hoặc danh từ phương vị R1-386-04; chỉ bổ sung 3 từ địa điểm.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Hậu tố —边",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-12",
+        "hsk1-grammar-partial-20",
+        "hsk1-grammar-partial-25"
+      ],
+      "recommendation": "Có 这边/那边/外边; đề cương nêu hậu tố, không liệt kê toàn bộ tổ hợp. Rà điều kiện cấu tạo, không bắt buộc mọi tổ hợp suy ra."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "reverseId": "R1-386-07",
+      "page": 386,
+      "batch": "01",
+      "refs": [
+        "HSK1-G40",
+        "HSK1-G41",
+        "HSK1-G42",
+        "HSK1-G43",
+        "HSK1-G44",
+        "HSK1-G45",
+        "HSK1-G46",
+        "HSK1-G47"
+      ],
+      "focus": "哪些",
+      "targets": [
+        "哪些"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-02-ex-1",
+        "hsk1-grammar-partial-02-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-02-q-1",
+        "hsk1-grammar-partial-02-q-2"
+      ],
+      "remaining": "Chỉ bổ sung 哪些; các mục 多/几/多少/哪/哪儿/哪里/什么/谁/怎么/怎么样 và chức năng khác vẫn cần rà riêng.",
+      "classification": "focus-gap",
+      "focusGap": [
+        "多",
+        "多少",
+        "几",
+        "哪",
+        "哪儿",
+        "哪里",
+        "什么",
+        "谁",
+        "怎么",
+        "怎么样"
+      ],
+      "officialScope": "11 từ nghi vấn",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-15"
+      ],
+      "recommendation": "Unit 02 chỉ dạy 哪些. Đối chiếu G40–47 và mẫu hỏi ở các lô khác trước khi soạn thêm; không kết luận các từ này vắng trong toàn bộ giáo trình."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "reverseId": "R1-386-08",
+      "page": 386,
+      "batch": "01",
+      "refs": [
+        "HSK1-G03",
+        "HSK1-G06"
+      ],
+      "focus": "人称代词",
+      "targets": [
+        "她们",
+        "它",
+        "它们",
+        "大家"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-03-ex-1",
+        "hsk1-grammar-partial-03-ex-2",
+        "hsk1-grammar-partial-03-ex-3",
+        "hsk1-grammar-partial-03-ex-4"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-03-q-1",
+        "hsk1-grammar-partial-03-q-2",
+        "hsk1-grammar-partial-03-q-3",
+        "hsk1-grammar-partial-03-q-4"
+      ],
+      "remaining": "Bổ sung bốn mục còn thiếu so với bài G06; chưa thay thế toàn bộ hệ đại từ nhân xưng hoặc rà mọi cách dùng 您/们.",
+      "classification": "focus-gap",
+      "focusGap": [
+        "我",
+        "你",
+        "您",
+        "他",
+        "她",
+        "我们",
+        "你们",
+        "他们"
+      ],
+      "officialScope": "12 đại từ nhân xưng",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-21",
+        "hsk1-grammar-partial-23"
+      ],
+      "recommendation": "Unit 03 tập trung bốn mục bổ sung; các đại từ khác có thể đã xuất hiện hoặc được dạy ở G06. Kiểm chức năng, không đếm sự xuất hiện thành độ phủ."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "reverseId": "R1-386-09",
+      "page": 386,
+      "batch": "01",
+      "refs": [
+        "HSK1-G07",
+        "HSK1-G08",
+        "HSK1-G12"
+      ],
+      "focus": "指示代词",
+      "targets": [
+        "这个",
+        "那个",
+        "有的",
+        "有些"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-04-ex-1",
+        "hsk1-grammar-partial-04-ex-2",
+        "hsk1-grammar-partial-04-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-04-q-1",
+        "hsk1-grammar-partial-04-q-2",
+        "hsk1-grammar-partial-04-q-3"
+      ],
+      "remaining": "Chỉ bổ sung bốn mục và đối chiếu nhóm; 这/那/这儿/那儿/这里/那里/这些/那些 vẫn cần rà riêng.",
+      "classification": "focus-gap",
+      "focusGap": [
+        "这",
+        "那",
+        "这儿",
+        "那儿",
+        "这里",
+        "那里",
+        "这些",
+        "那些"
+      ],
+      "officialScope": "12 đại từ chỉ thị",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-17",
+        "hsk1-grammar-partial-23",
+        "hsk1-grammar-partial-24"
+      ],
+      "recommendation": "Unit 04 tập trung 这个/那个/有的/有些; rà G07/08/12. Từ trong cụm danh từ và từ độc lập cần phân biệt."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "reverseId": "R1-386-11",
+      "page": 386,
+      "batch": "01",
+      "refs": [
+        "HSK1-G12",
+        "HSK1-G65"
+      ],
+      "focus": "专用名量词",
+      "targets": [
+        "家",
+        "件",
+        "只"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-05-ex-1",
+        "hsk1-grammar-partial-05-ex-2",
+        "hsk1-grammar-partial-05-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-05-q-1",
+        "hsk1-grammar-partial-05-q-2",
+        "hsk1-grammar-partial-05-q-3"
+      ],
+      "remaining": "Bổ sung 3/8 lượng từ chuyên dụng trong nhóm này; 本/个/口/块/元 cần rà chức năng riêng, không dạy 岁/天/年 là danh lượng từ trong mục này.",
+      "classification": "focus-gap",
+      "focusGap": [
+        "本",
+        "个",
+        "口",
+        "块",
+        "元"
+      ],
+      "officialScope": "8 danh lượng từ chuyên dụng",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-19",
+        "hsk1-grammar-partial-24",
+        "hsk1-grammar-partial-34"
+      ],
+      "recommendation": "Unit 05 bổ sung 家/件/只. 本 có mẫu ở unit 19; 块/元 có mẫu giá ở unit 34; không coi đã đủ chức năng danh lượng từ; ưu tiên 口 và rà ngữ cảnh."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-06",
+      "reverseId": "R1-386-06",
+      "page": 386,
+      "batch": "02",
+      "refs": [
+        "HSK1-G20"
+      ],
+      "focus": "离合词",
+      "targets": [
+        "看病",
+        "睡觉",
+        "说话",
+        "上课",
+        "下课",
+        "上班",
+        "下班",
+        "生病"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-06-ex-1",
+        "hsk1-grammar-partial-06-ex-2",
+        "hsk1-grammar-partial-06-ex-3",
+        "hsk1-grammar-partial-06-ex-4",
+        "hsk1-grammar-partial-06-ex-5",
+        "hsk1-grammar-partial-06-ex-6"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-06-q-1",
+        "hsk1-grammar-partial-06-q-2",
+        "hsk1-grammar-partial-06-q-3",
+        "hsk1-grammar-partial-06-q-4",
+        "hsk1-grammar-partial-06-q-5",
+        "hsk1-grammar-partial-06-q-6"
+      ],
+      "remaining": "Đã có ví dụ cho đủ tám mục, một dạng tách minh họa. Còn phải rà khả năng tách và phối hợp trợ từ/thời lượng riêng của từng từ; không gộp các từ ngoài danh sách này vào mục chính thức.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "8 từ ly hợp",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-28",
+        "hsk1-grammar-partial-29",
+        "hsk1-grammar-partial-30"
+      ],
+      "recommendation": "Đủ tám từ được minh họa tại unit 06; chỉ một mẫu tách 看了病. Rà khả năng tách từng từ, không khẳng định mọi mẫu tách đều thuộc yêu cầu chính thức."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-07",
+      "reverseId": "R1-386-13",
+      "page": 386,
+      "batch": "02",
+      "refs": [
+        "HSK1-G12",
+        "HSK1-G52",
+        "HSK1-G63",
+        "HSK1-G64"
+      ],
+      "focus": "时量词",
+      "targets": [
+        "日",
+        "号",
+        "岁",
+        "点",
+        "分",
+        "年",
+        "天"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-07-ex-1",
+        "hsk1-grammar-partial-07-ex-2",
+        "hsk1-grammar-partial-07-ex-3",
+        "hsk1-grammar-partial-07-ex-4",
+        "hsk1-grammar-partial-07-ex-5",
+        "hsk1-grammar-partial-07-ex-6"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-07-q-1",
+        "hsk1-grammar-partial-07-q-2",
+        "hsk1-grammar-partial-07-q-3",
+        "hsk1-grammar-partial-07-q-4",
+        "hsk1-grammar-partial-07-q-5",
+        "hsk1-grammar-partial-07-q-6"
+      ],
+      "remaining": "Đã minh họa đủ 7 mục; còn rà ngày/giờ và cấu trúc thời lượng ở các mục câu tương ứng PDF387–388; không đưa 一刻/差 vào phần này.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "7 thời lượng từ",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-22",
+        "hsk1-grammar-partial-35"
+      ],
+      "recommendation": "Đủ 日/号/岁/点/分/年/天; rà chức năng mốc thời gian và thời lượng, không đồng nhất."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-08",
+      "reverseId": "R1-386-14",
+      "page": 386,
+      "batch": "02",
+      "refs": [
+        "HSK1-G23"
+      ],
+      "focus": "程度副词",
+      "targets": [
+        "很",
+        "太",
+        "真",
+        "非常"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-08-ex-1",
+        "hsk1-grammar-partial-08-ex-2",
+        "hsk1-grammar-partial-08-ex-3",
+        "hsk1-grammar-partial-08-ex-4"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-08-q-1",
+        "hsk1-grammar-partial-08-q-2",
+        "hsk1-grammar-partial-08-q-3",
+        "hsk1-grammar-partial-08-q-4"
+      ],
+      "remaining": "Bổ sung bốn phó từ thuộc nhóm; 有（一）点儿 đã có draft riêng, vẫn phải rà kết hợp với vị ngữ, phủ định và ngữ dụng.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Mức độ: 很/太/真/非常 và 有（一）点儿",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-17",
+        "hsk1-grammar-partial-22",
+        "hsk1-grammar-partial-25"
+      ],
+      "recommendation": "Bốn phó từ ở unit 08; 有点儿 có hsk1-grammar-gap-02 (ngoài phạm vi 35 partial). Đối chiếu hai nguồn, chưa đóng mục."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-09",
+      "reverseId": "R1-386-17",
+      "page": 386,
+      "batch": "02",
+      "refs": [
+        "HSK1-G61"
+      ],
+      "focus": "时间副词",
+      "targets": [
+        "在",
+        "正在"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-09-ex-1",
+        "hsk1-grammar-partial-09-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-09-q-1",
+        "hsk1-grammar-partial-09-q-2"
+      ],
+      "remaining": "Hai mẫu khẳng định cơ bản; chức năng giới từ 在, phủ định, 在/正在...呢 và 呢 đứng riêng cần rà theo các đơn vị khác.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Phó từ thời gian 在/正在",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-12",
+        "hsk1-grammar-partial-28",
+        "hsk1-grammar-partial-29",
+        "hsk1-grammar-partial-30"
+      ],
+      "recommendation": "Hai mẫu khẳng định; 在 giới từ ở unit 12; các thể tiếp diễn ở unit 28–30. Thiết kế liên kết học thay vì nhân bản bài."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-10",
+      "reverseId": "R1-386-18",
+      "page": 386,
+      "batch": "02",
+      "refs": [
+        "HSK1-G26"
+      ],
+      "focus": "频率副词 再1",
+      "targets": [
+        "再"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-10-ex-1",
+        "hsk1-grammar-partial-10-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-10-q-1",
+        "hsk1-grammar-partial-10-q-2"
+      ],
+      "remaining": "Còn rà ranh giới chỉ số 再1 với nghĩa khác trong đề cương và các câu nhiều vế; không đưa 又/常/常常 vào nội dung chấm HSK1 ở lô này.",
+      "classification": "sense-index",
+      "focusGap": [],
+      "officialScope": "再1 — tần suất",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-31"
+      ],
+      "recommendation": "Hai mẫu đã có, chưa có chứng cứ gắn chính xác chỉ số nghĩa 1. Không tự đổi nhãn hoặc đưa 又 vào."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-11",
+      "reverseId": "R1-386-19",
+      "page": 386,
+      "batch": "03",
+      "refs": [
+        "HSK1-G26"
+      ],
+      "focus": "关联副词 还1",
+      "targets": [
+        "还"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-11-ex-1",
+        "hsk1-grammar-partial-11-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-11-q-1",
+        "hsk1-grammar-partial-11-q-2"
+      ],
+      "remaining": "Còn xác minh ranh giới chỉ số 还1, liên kết 还/也 và luyện sản sinh theo ngữ cảnh.",
+      "classification": "sense-index",
+      "focusGap": [],
+      "officialScope": "还1 — liên kết",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-26",
+        "hsk1-grammar-partial-27"
+      ],
+      "recommendation": "Mẫu bổ sung ý; unit 27 dạy cấp câu ghép. Cần bảng nghĩa chính thức trước khi gắn 还1; không coi mọi hái như nhau."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-12",
+      "reverseId": "R1-386-22",
+      "page": 386,
+      "batch": "03",
+      "refs": [
+        "HSK1-G28",
+        "HSK1-G49"
+      ],
+      "focus": "介词 在（引出时间、处所）",
+      "targets": [
+        "在"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-12-ex-1",
+        "hsk1-grammar-partial-12-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-12-q-1",
+        "hsk1-grammar-partial-12-q-2"
+      ],
+      "remaining": "Còn kiểm cấu trúc cụm giới-tân và các vị trí khác của 在; không đồng nhất chức năng động từ chỉ vị trí.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "在 dẫn thời gian và nơi chốn",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-09",
+        "hsk1-grammar-partial-20",
+        "hsk1-grammar-partial-25"
+      ],
+      "recommendation": "Có hai chức năng theo đề cương; đối chiếu phân tích cụm ở unit 20/25, không đánh đồng 在 động từ/phó từ."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-13",
+      "reverseId": "R1-386-26",
+      "page": 386,
+      "batch": "03",
+      "refs": [
+        "HSK1-G36"
+      ],
+      "focus": "结构助词 的1",
+      "targets": [
+        "的"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-13-ex-1",
+        "hsk1-grammar-partial-13-ex-2",
+        "hsk1-grammar-partial-13-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-13-q-1",
+        "hsk1-grammar-partial-13-q-2",
+        "hsk1-grammar-partial-13-q-3"
+      ],
+      "remaining": "Cần đối chiếu chỉ số 的1, điều kiện có/không 的 và những kiểu định ngữ còn lại. Ba ví dụ chính gồm định ngữ danh từ/tính từ; đại từ làm định ngữ có xuất hiện ở câu 我的书呢？ của unit 15 nhưng cần mẫu luyện riêng. Chưa dạy tỉnh lược danh từ.",
+      "classification": "sense-index",
+      "focusGap": [],
+      "officialScope": "的1 — trợ từ kết cấu",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-15",
+        "hsk1-grammar-partial-17",
+        "hsk1-grammar-partial-24"
+      ],
+      "recommendation": "Danh từ và tính từ làm định ngữ đã có mẫu; unit 17 có 她的手机, unit 15 có 我的书呢. Cần kiểm chỉ số 的1 và điều kiện lược 的; không mở rộng cụm 的 tỉnh lược."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-14",
+      "reverseId": "R1-386-28",
+      "page": 386,
+      "batch": "03",
+      "refs": [
+        "HSK1-G39"
+      ],
+      "focus": "语气助词 吧1",
+      "targets": [
+        "吧"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-14-ex-1",
+        "hsk1-grammar-partial-14-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-14-q-1",
+        "hsk1-grammar-partial-14-q-2"
+      ],
+      "remaining": "Cần xác minh ranh giới 吧1/吧2 và nghe ngữ điệu thật; không chấm nói.",
+      "classification": "sense-index",
+      "focusGap": [],
+      "officialScope": "吧1 — trợ từ ngữ khí",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-33"
+      ],
+      "recommendation": "Hai lời đề nghị, chưa xác nhận chỉ số 1; đối chiếu cầu khiến và ngữ điệu."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-15",
+      "reverseId": "R1-386-31",
+      "page": 386,
+      "batch": "03",
+      "refs": [
+        "HSK1-G38",
+        "HSK1-G61"
+      ],
+      "focus": "语气助词 呢1/2/3",
+      "targets": [
+        "呢"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-15-ex-1",
+        "hsk1-grammar-partial-15-ex-2",
+        "hsk1-grammar-partial-15-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-15-q-1",
+        "hsk1-grammar-partial-15-q-2",
+        "hsk1-grammar-partial-15-q-3"
+      ],
+      "remaining": "Còn xác minh từng chỉ số nghĩa và các cấu trúc tiếp diễn PDF388; nghe ngữ điệu, luyện sản sinh theo ngữ cảnh.",
+      "classification": "sense-index",
+      "focusGap": [],
+      "officialScope": "呢1/2/3 — trợ từ ngữ khí",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-28",
+        "hsk1-grammar-partial-29",
+        "hsk1-grammar-partial-30"
+      ],
+      "recommendation": "Có hỏi tiếp, hỏi vật/nơi chốn và tiếp diễn; chưa gắn từng số nghĩa; không lấy ba chức năng tương đương ba số nếu thiếu căn cứ."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-16",
+      "reverseId": "R1-387-01",
+      "page": 387,
+      "batch": "04",
+      "refs": [
+        "HSK1-G32"
+      ],
+      "focus": "联合短语",
+      "targets": [
+        "联合短语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-16-ex-1",
+        "hsk1-grammar-partial-16-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-16-q-1",
+        "hsk1-grammar-partial-16-q-2"
+      ],
+      "remaining": "Còn luyện liên hợp không dùng 和 và các kiểu thành phần khác phù hợp cấp.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Cụm liên hợp",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-20",
+        "hsk1-grammar-partial-26",
+        "hsk1-grammar-partial-27"
+      ],
+      "recommendation": "Mẫu 和 nối danh từ; phân biệt 和 giới từ với liên từ, cụm từ với hai vế."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-17",
+      "reverseId": "R1-387-02",
+      "page": 387,
+      "batch": "04",
+      "refs": [
+        "HSK1-G07",
+        "HSK1-G12",
+        "HSK1-G36"
+      ],
+      "focus": "偏正短语",
+      "targets": [
+        "偏正短语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-17-ex-1",
+        "hsk1-grammar-partial-17-ex-2",
+        "hsk1-grammar-partial-17-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-17-q-1",
+        "hsk1-grammar-partial-17-q-2",
+        "hsk1-grammar-partial-17-q-3"
+      ],
+      "remaining": "Còn luyện trạng ngữ bổ nghĩa động từ và điều kiện dùng 的 trong các cấu trúc khác.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Cụm thiên chính",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-13",
+        "hsk1-grammar-partial-24",
+        "hsk1-grammar-partial-25"
+      ],
+      "recommendation": "Có định–trung và trạng–trung; cần mẫu trạng ngữ trước động từ và đối chiếu điều kiện 的."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-18",
+      "reverseId": "R1-387-03",
+      "page": 387,
+      "batch": "04",
+      "refs": [
+        "HSK1-G50"
+      ],
+      "focus": "动宾短语",
+      "targets": [
+        "动宾短语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-18-ex-1",
+        "hsk1-grammar-partial-18-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-18-q-1",
+        "hsk1-grammar-partial-18-q-2"
+      ],
+      "remaining": "Còn luyện tân ngữ đại từ, cụm danh từ và các dạng kết cấu khác.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Cụm động–tân",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-23"
+      ],
+      "recommendation": "Có 看电影/喝牛奶; unit 23 có tân ngữ đại từ và cụm danh từ, cần tái sử dụng bằng tham chiếu bài."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-19",
+      "reverseId": "R1-387-05",
+      "page": 387,
+      "batch": "04",
+      "refs": [
+        "HSK1-G10",
+        "HSK1-G11",
+        "HSK1-G12",
+        "HSK1-G13"
+      ],
+      "focus": "数量短语",
+      "targets": [
+        "数量短语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-19-ex-1",
+        "hsk1-grammar-partial-19-ex-2"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-19-q-1",
+        "hsk1-grammar-partial-19-q-2"
+      ],
+      "remaining": "Còn luyện lượng bất định, cụm số lượng làm thành phần khác và lựa chọn lượng từ trong nhiều ngữ cảnh.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Cụm số lượng",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-05",
+        "hsk1-grammar-partial-22",
+        "hsk1-grammar-partial-23",
+        "hsk1-grammar-partial-24",
+        "hsk1-grammar-partial-34",
+        "hsk1-grammar-partial-35"
+      ],
+      "recommendation": "Hai cụm số lượng có mẫu; chức năng làm chủ/tân/định/vị có các unit liên quan. Không coi lượng bất định là tiểu mục bắt buộc riêng nếu đề cương không nêu."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-20",
+      "reverseId": "R1-387-06",
+      "page": 387,
+      "batch": "04",
+      "refs": [
+        "HSK1-G28",
+        "HSK1-G49"
+      ],
+      "focus": "介宾短语",
+      "targets": [
+        "介宾短语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-20-ex-1",
+        "hsk1-grammar-partial-20-ex-2",
+        "hsk1-grammar-partial-20-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-20-q-1",
+        "hsk1-grammar-partial-20-q-2",
+        "hsk1-grammar-partial-20-q-3"
+      ],
+      "remaining": "Còn luyện 在 dẫn thời gian, giới từ với đại từ và phân biệt chi tiết các chức năng khác của giới từ.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Cụm giới–tân",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-12",
+        "hsk1-grammar-partial-25"
+      ],
+      "recommendation": "在/和/对 đã có mẫu trong unit 20; 在 dẫn thời gian ở unit 12. Cần phân biệt 和 liên từ và giới từ."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-21",
+      "reverseId": "R1-387-08",
+      "page": 387,
+      "batch": "05",
+      "refs": [
+        "HSK1-G06",
+        "HSK1-G50",
+        "HSK1-G52"
+      ],
+      "focus": "主语",
+      "targets": [
+        "主语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-21-ex-1",
+        "hsk1-grammar-partial-21-ex-2",
+        "hsk1-grammar-partial-21-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-21-q-1",
+        "hsk1-grammar-partial-21-q-2",
+        "hsk1-grammar-partial-21-q-3"
+      ],
+      "remaining": "Luyện thêm nhận diện chủ ngữ dài và phân biệt chủ đề/trạng ngữ đầu câu; chỉ giới hạn ba loại được liệt kê trong đề cương HSK1.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Chủ ngữ: danh từ, đại từ, cụm danh từ",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-03",
+        "hsk1-grammar-partial-22",
+        "hsk1-grammar-partial-25"
+      ],
+      "recommendation": "Ba loại có mẫu đích 医生/你们/两只狗. Chủ đề và trạng ngữ đầu câu là bài phân biệt bổ trợ."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-22",
+      "reverseId": "R1-387-09",
+      "page": 387,
+      "batch": "05",
+      "refs": [
+        "HSK1-G50",
+        "HSK1-G51",
+        "HSK1-G52"
+      ],
+      "focus": "谓语",
+      "targets": [
+        "谓语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-22-ex-1",
+        "hsk1-grammar-partial-22-ex-2",
+        "hsk1-grammar-partial-22-ex-3",
+        "hsk1-grammar-partial-22-ex-4"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-22-q-1",
+        "hsk1-grammar-partial-22-q-2",
+        "hsk1-grammar-partial-22-q-3",
+        "hsk1-grammar-partial-22-q-4"
+      ],
+      "remaining": "Đề cương còn liệt kê đại từ, số từ làm vị ngữ; cần mẫu ngữ cảnh xác minh riêng. Chưa bao quát vị ngữ động từ/tính từ đơn độc hoặc các dạng mở rộng.",
+      "classification": "focus-gap",
+      "focusGap": [
+        "代词",
+        "数词",
+        "动词（单独）",
+        "形容词（单独）"
+      ],
+      "officialScope": "Vị ngữ: danh từ/đại từ/số từ/cụm số lượng; động từ/cụm động từ; tính từ/cụm tính từ",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-21",
+        "hsk1-grammar-partial-25",
+        "hsk1-grammar-partial-32"
+      ],
+      "recommendation": "Bốn mẫu đích là 星期天/八岁/买水果/很大. Thiếu mẫu đích cho đại từ, số từ, động từ đơn và tính từ đơn. Rà ngữ cảnh đối thoại, không dùng câu gượng ép; không coi từ trung tâm trong cụm là ví dụ độc lập."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-23",
+      "reverseId": "R1-387-10",
+      "page": 387,
+      "batch": "05",
+      "refs": [
+        "HSK1-G06",
+        "HSK1-G50",
+        "HSK1-G56"
+      ],
+      "focus": "宾语",
+      "targets": [
+        "宾语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-23-ex-1",
+        "hsk1-grammar-partial-23-ex-2",
+        "hsk1-grammar-partial-23-ex-3",
+        "hsk1-grammar-partial-23-ex-4"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-23-q-1",
+        "hsk1-grammar-partial-23-q-2",
+        "hsk1-grammar-partial-23-q-3",
+        "hsk1-grammar-partial-23-q-4"
+      ],
+      "remaining": "Luyện tân ngữ trong câu hỏi, phủ định và các kiểu động từ khác; đối chiếu mục hai tân ngữ riêng.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Tân ngữ: danh từ, đại từ, cụm danh từ",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-18",
+        "hsk1-grammar-partial-19"
+      ],
+      "recommendation": "Đủ ba loại có mẫu đích. Rà thêm câu hỏi/phủ định, liên hệ hai tân ngữ mà không đồng nhất."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-24",
+      "reverseId": "R1-387-11",
+      "page": 387,
+      "batch": "05",
+      "refs": [
+        "HSK1-G07",
+        "HSK1-G12",
+        "HSK1-G36"
+      ],
+      "focus": "定语",
+      "targets": [
+        "定语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-24-ex-1",
+        "hsk1-grammar-partial-24-ex-2",
+        "hsk1-grammar-partial-24-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-24-q-1",
+        "hsk1-grammar-partial-24-q-2",
+        "hsk1-grammar-partial-24-q-3"
+      ],
+      "remaining": "Cần luyện đại từ/chỉ thị, nhiều định ngữ, điều kiện có hoặc không 的; không mở rộng sang mệnh đề định ngữ trong lô này.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Định ngữ: danh từ tính, cụm tính từ, cụm số lượng",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-13",
+        "hsk1-grammar-partial-17",
+        "hsk1-grammar-partial-19"
+      ],
+      "recommendation": "Ba nhóm nêu ở đề cương có mẫu đích 爸爸/很漂亮/两只. Đại từ/chỉ thị và nhiều định ngữ là phần mở rộng/rà thêm."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-25",
+      "reverseId": "R1-387-12",
+      "page": 387,
+      "batch": "05",
+      "refs": [
+        "HSK1-G23",
+        "HSK1-G25",
+        "HSK1-G28",
+        "HSK1-G49"
+      ],
+      "focus": "状语",
+      "targets": [
+        "状语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-25-ex-1",
+        "hsk1-grammar-partial-25-ex-2",
+        "hsk1-grammar-partial-25-ex-3",
+        "hsk1-grammar-partial-25-ex-4"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-25-q-1",
+        "hsk1-grammar-partial-25-q-2",
+        "hsk1-grammar-partial-25-q-3",
+        "hsk1-grammar-partial-25-q-4"
+      ],
+      "remaining": "Luyện vị trí trạng ngữ đầu câu, phối hợp nhiều trạng ngữ và phó từ mức độ trước tính từ; xác minh thêm tính từ làm trạng ngữ khác.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Trạng ngữ: phó từ, tính từ, thời gian, nơi chốn",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-09",
+        "hsk1-grammar-partial-12",
+        "hsk1-grammar-partial-17",
+        "hsk1-grammar-partial-20"
+      ],
+      "recommendation": "Có 不/早/晚上/在饭店; rà từ loại 早 theo ngữ cảnh và chức năng; phân biệt cả cụm với trung tâm."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-26",
+      "reverseId": "R1-388-02",
+      "page": 388,
+      "batch": "06",
+      "refs": [
+        "HSK1-G25"
+      ],
+      "focus": "并列复句：……，也……",
+      "targets": [
+        "……，也……"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-26-ex-1",
+        "hsk1-grammar-partial-26-ex-2",
+        "hsk1-grammar-partial-26-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-26-q-1",
+        "hsk1-grammar-partial-26-q-2",
+        "hsk1-grammar-partial-26-q-3"
+      ],
+      "remaining": "Cần luyện thêm vế phủ định và các tình huống chủ ngữ giống nhau; chưa bao quát toàn bộ quan hệ song song.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Câu ghép song song với 也",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-11",
+        "hsk1-grammar-partial-27"
+      ],
+      "recommendation": "Có 3 câu ghép hai vế; luyện phủ định và cùng chủ ngữ nếu hữu ích, không coi là các dòng riêng của đề cương."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-27",
+      "reverseId": "R1-388-03",
+      "page": 388,
+      "batch": "06",
+      "refs": [
+        "HSK1-G26"
+      ],
+      "focus": "并列复句：……，还……",
+      "targets": [
+        "……，还……"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-27-ex-1",
+        "hsk1-grammar-partial-27-ex-2",
+        "hsk1-grammar-partial-27-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-27-q-1",
+        "hsk1-grammar-partial-27-q-2",
+        "hsk1-grammar-partial-27-q-3"
+      ],
+      "remaining": "Cần luyện thêm chủ ngữ hiển ngôn ở vế sau và các ngữ cảnh phân biệt 也 với 还; chưa gán chỉ số nghĩa.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Câu ghép song song với 还",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-11",
+        "hsk1-grammar-partial-26"
+      ],
+      "recommendation": "Có 3 câu bổ sung ý, chủ ngữ lược ở vế sau; kiểm 还1 ở unit 11 và liên kết chéo."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-28",
+      "reverseId": "R1-388-06",
+      "page": 388,
+      "batch": "06",
+      "refs": [
+        "HSK1-G61"
+      ],
+      "focus": "进行态（1）",
+      "targets": [
+        "……在/正在+动词"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-28-ex-1",
+        "hsk1-grammar-partial-28-ex-2",
+        "hsk1-grammar-partial-28-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-28-q-1",
+        "hsk1-grammar-partial-28-q-2",
+        "hsk1-grammar-partial-28-q-3"
+      ],
+      "remaining": "Chưa luyện phủ định, câu hỏi và thời điểm quy chiếu quá khứ/tương lai; giữ mẫu khẳng định cơ bản.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Tiếp diễn 在/正在 + V",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-09",
+        "hsk1-grammar-partial-29",
+        "hsk1-grammar-partial-30"
+      ],
+      "recommendation": "Có cả 在 và 正在; câu hỏi/phủ định/thời điểm khác là bổ trợ, không tự thêm 正 vào dòng này."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-29",
+      "reverseId": "R1-388-07",
+      "page": 388,
+      "batch": "06",
+      "refs": [
+        "HSK1-G38",
+        "HSK1-G61"
+      ],
+      "focus": "进行态（2）",
+      "targets": [
+        "……在/正在+动词……+呢"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-29-ex-1",
+        "hsk1-grammar-partial-29-ex-2",
+        "hsk1-grammar-partial-29-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-29-q-1",
+        "hsk1-grammar-partial-29-q-2",
+        "hsk1-grammar-partial-29-q-3"
+      ],
+      "remaining": "Cần thêm mẫu hội thoại nhiều lượt, ngữ điệu và audio; phân biệt 呢 hỏi tiếp với 呢 trong lời kể.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Tiếp diễn 在/正在…呢",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-15",
+        "hsk1-grammar-partial-28",
+        "hsk1-grammar-partial-30"
+      ],
+      "recommendation": "Có cả 在…呢 và 正在…呢; cần ngữ điệu và hội thoại, không gán 呢 là luôn câu hỏi."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-30",
+      "reverseId": "R1-388-08",
+      "page": 388,
+      "batch": "06",
+      "refs": [
+        "HSK1-G38",
+        "HSK1-G61"
+      ],
+      "focus": "进行态（3）",
+      "targets": [
+        "……呢"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-30-ex-1",
+        "hsk1-grammar-partial-30-ex-2",
+        "hsk1-grammar-partial-30-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-30-q-1",
+        "hsk1-grammar-partial-30-q-2",
+        "hsk1-grammar-partial-30-q-3"
+      ],
+      "remaining": "Cần luyện đối chiếu với câu hỏi 呢 và các ngữ cảnh khác, xác minh ngữ điệu bằng audio thật.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Tiếp diễn …呢",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-15",
+        "hsk1-grammar-partial-28",
+        "hsk1-grammar-partial-29"
+      ],
+      "recommendation": "Ba câu có ngữ cảnh không dùng 在/正在; đối chiếu chức năng khác của 呢."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-31",
+      "reverseId": "R1-387-13",
+      "page": 387,
+      "batch": "07",
+      "refs": [
+        "HSK1-G14"
+      ],
+      "focus": "数量补语1：动词+动量补语",
+      "targets": [
+        "动词+动量补语"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-31-ex-1",
+        "hsk1-grammar-partial-31-ex-2",
+        "hsk1-grammar-partial-31-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-31-q-1",
+        "hsk1-grammar-partial-31-q-2",
+        "hsk1-grammar-partial-31-q-3"
+      ],
+      "remaining": "Cần đối chiếu phạm vi 次/遍 và các trật tự với tân ngữ trước khi mở rộng. Không tuyên bố bao quát mọi kiểu động lượng.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Bổ ngữ động lượng sau động từ",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-10",
+        "hsk1-grammar-partial-33"
+      ],
+      "recommendation": "Mẫu 一下 và 两回; 次/遍 cần kiểm phạm vi từ vựng trước khi mở rộng, không phải danh sách bắt buộc ghi trong dòng đề cương."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-32",
+      "reverseId": "R1-387-18",
+      "page": 387,
+      "batch": "07",
+      "refs": [
+        "HSK1-G50",
+        "HSK1-G51",
+        "HSK1-G52",
+        "HSK1-G53"
+      ],
+      "focus": "陈述句",
+      "targets": [
+        "陈述句"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-32-ex-1",
+        "hsk1-grammar-partial-32-ex-2",
+        "hsk1-grammar-partial-32-ex-3",
+        "hsk1-grammar-partial-32-ex-4"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-32-q-1",
+        "hsk1-grammar-partial-32-q-2",
+        "hsk1-grammar-partial-32-q-3",
+        "hsk1-grammar-partial-32-q-4"
+      ],
+      "remaining": "Cần thêm lời trần thuật phi chủ–vị và bài phân biệt ngữ điệu với câu hỏi/cầu khiến. Vị ngữ đại từ/số từ độc lập của lô05 vẫn chưa bổ sung.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Câu trần thuật",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-21",
+        "hsk1-grammar-partial-22",
+        "hsk1-grammar-partial-33"
+      ],
+      "recommendation": "Bốn mẫu khẳng định/phủ định và nêu tuổi; hsk1-grammar-gap-07 dạy câu phi chủ–vị ngoài phạm vi audit. Không suy mọi câu phi chủ–vị là trần thuật."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-33",
+      "reverseId": "R1-387-22",
+      "page": 387,
+      "batch": "07",
+      "refs": [
+        "HSK1-G19",
+        "HSK1-G57"
+      ],
+      "focus": "祈使句",
+      "targets": [
+        "祈使句"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-33-ex-1",
+        "hsk1-grammar-partial-33-ex-2",
+        "hsk1-grammar-partial-33-ex-3"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-33-q-1",
+        "hsk1-grammar-partial-33-q-2",
+        "hsk1-grammar-partial-33-q-3"
+      ],
+      "remaining": "Cần thêm ngữ cảnh yêu cầu không có từ đánh dấu và đối chiếu ngữ điệu. Không dạy như mọi lời cầu khiến đều bắt buộc dùng 请/不要/吧.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Câu cầu khiến",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-14",
+        "hsk1-grammar-partial-31",
+        "hsk1-grammar-partial-32"
+      ],
+      "recommendation": "请/不要/吧 có mẫu; ngữ điệu và yêu cầu không dấu hiệu là bổ trợ, tránh gán 别 khi nguồn 300 mục không có."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-34",
+      "reverseId": "R1-388-09",
+      "page": 388,
+      "batch": "07",
+      "refs": [
+        "HSK1-G65"
+      ],
+      "focus": "钱数表示法",
+      "targets": [
+        "钱数表示法"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-34-ex-1",
+        "hsk1-grammar-partial-34-ex-2",
+        "hsk1-grammar-partial-34-ex-3",
+        "hsk1-grammar-partial-34-ex-4"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-34-q-1",
+        "hsk1-grammar-partial-34-q-2",
+        "hsk1-grammar-partial-34-q-3",
+        "hsk1-grammar-partial-34-q-4"
+      ],
+      "remaining": "Chưa luyện đầy đủ 毛/角/分 tiền, số tiền có phần trăm lẻ, đọc giá nhiều chữ số hoặc định dạng tiền chính thức. Cần kiểm từ vượt cấp trước khi mở rộng.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Biểu đạt số tiền",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-05",
+        "hsk1-grammar-partial-19",
+        "hsk1-grammar-partial-35"
+      ],
+      "recommendation": "Bốn bài giá tròn/rút gọn đã kiểm giá trị. Phân biệt 块/元/分; 毛/角 cần kiểm cấp trước khi bổ sung. Không tự dạy mọi dạng giá."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-35",
+      "reverseId": "R1-388-12",
+      "page": 388,
+      "batch": "07",
+      "refs": [
+        "HSK1-G64"
+      ],
+      "focus": "钟点表示法",
+      "targets": [
+        "钟点表示法"
+      ],
+      "exampleIds": [
+        "hsk1-grammar-partial-35-ex-1",
+        "hsk1-grammar-partial-35-ex-2",
+        "hsk1-grammar-partial-35-ex-3",
+        "hsk1-grammar-partial-35-ex-4"
+      ],
+      "questionIds": [
+        "hsk1-grammar-partial-35-q-1",
+        "hsk1-grammar-partial-35-q-2",
+        "hsk1-grammar-partial-35-q-3",
+        "hsk1-grammar-partial-35-q-4"
+      ],
+      "remaining": "Chưa luyện giờ kém, một khắc, 24 giờ, cách đọc rút gọn hoặc chuyển thời điểm qua ngày. Chưa nghiệm thu phát âm.",
+      "classification": "sample-only",
+      "focusGap": [],
+      "officialScope": "Biểu đạt giờ giấc",
+      "relatedUnitIds": [
+        "hsk1-grammar-partial-07",
+        "hsk1-grammar-partial-12",
+        "hsk1-grammar-partial-34"
+      ],
+      "recommendation": "Bốn dạng giờ; cần ngữ cảnh sáng/tối cho giờ trần. Giờ 12 và các dạng khác nằm ngoài parser hẹp, không phải cấm trong ngữ pháp."
+    }
+  ]
+}

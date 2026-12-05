@@ -1,0 +1,94 @@
+{
+  "format": "pvt-hsk1-l3-dialogue-revision-v1",
+  "status": "candidate-not-applied-to-source",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "sourcePins": {
+    "l2": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385",
+    "l3": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75"
+  },
+  "scope": "two-dialogue-contrast-revision-only",
+  "gates": {
+    "language": "pending",
+    "pinyin": "pending",
+    "recognition": "pending",
+    "accessibility": "pending",
+    "audio": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "changes": [
+    {
+      "slot": 11,
+      "itemId": "pvt-hsk1-listening-pilot03-l3-11",
+      "sourceAnswerId": "D",
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你想买书吗？",
+            "pinyin": "Nǐ xiǎng mǎi shū ma?",
+            "referenceIds": [
+              146,
+              233,
+              116,
+              190,
+              115
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "不，我想买手机。",
+            "pinyin": "Bù, wǒ xiǎng mǎi shǒujī.",
+            "referenceIds": [
+              13,
+              221,
+              233,
+              116,
+              189
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "Người thứ hai phủ định việc muốn mua sách và nói muốn mua điện thoại. Hình điện thoại phù hợp nhất; hình sách chỉ xuất hiện trong câu hỏi."
+    },
+    {
+      "slot": 13,
+      "itemId": "pvt-hsk1-listening-pilot03-l3-13",
+      "sourceAnswerId": "B",
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你在看手机吗？",
+            "pinyin": "Nǐ zài kàn shǒujī ma?",
+            "referenceIds": [
+              146,
+              271,
+              99,
+              189,
+              115
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "不，我在看书。",
+            "pinyin": "Bù, wǒ zài kàn shū.",
+            "referenceIds": [
+              13,
+              221,
+              271,
+              99,
+              190
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "Người thứ hai phủ định đang xem điện thoại, xác nhận đang đọc sách. Hình quyển sách mở là biểu tượng của hoạt động đọc, không phải bằng chứng hoạt động thực tế."
+    }
+  ]
+}

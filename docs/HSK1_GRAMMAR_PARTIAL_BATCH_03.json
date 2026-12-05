@@ -1,0 +1,692 @@
+{
+  "format": "pvt-hsk1-grammar-partial-batch-v1",
+  "batch": "03",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "source": {
+    "pdfPage": 386,
+    "grammarReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466"
+  },
+  "units": [
+    {
+      "id": "hsk1-grammar-partial-11",
+      "title": "Phó từ liên kết 还",
+      "focus": "关联副词 还1",
+      "reverseId": "R1-386-19",
+      "targets": [
+        "还"
+      ],
+      "goal": "Nhận biết 还 (hái) khi bổ sung một ý, hoạt động hoặc dự định.",
+      "pattern": "Vế đã nêu, (chủ ngữ) + 还 + vị ngữ bổ sung.",
+      "explanation": "Trong các ví dụ, 还 thêm một ý vào điều đã nêu. Khi hai vế cùng chủ ngữ, vế sau có thể lược chủ ngữ. Đây là ứng viên cách dạy chức năng liên kết 还1 theo nhóm đề cương, không phải xác minh tất cả chỉ số nghĩa.",
+      "pitfall": "Không gán mọi 还 cho nghĩa thêm: 还 có nhiều nghĩa; hái khác huán nghĩa trả lại. Không dạy toàn bộ nghĩa vẫn còn, mức độ hoặc chuyển tiếp của 还 trong mục này. Mẫu hai vế là minh họa, chưa đóng phạm vi câu ghép với 还 ở PDF388.",
+      "remaining": "Còn xác minh ranh giới chỉ số 还1, liên kết 还/也 và luyện sản sinh theo ngữ cảnh.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-11-ex-1",
+          "hanzi": "我想买书，还想买苹果。",
+          "pinyinStandard": "Wǒ xiǎng mǎi shū, hái xiǎng mǎi píngguǒ.",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 233,
+              "hanzi": "想",
+              "pinyin": "xiǎng"
+            },
+            {
+              "referenceId": 116,
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "referenceId": 190,
+              "hanzi": "书",
+              "pinyin": "shū"
+            },
+            {
+              "referenceId": 67,
+              "hanzi": "还",
+              "pinyin": "hái"
+            },
+            {
+              "referenceId": 233,
+              "hanzi": "想",
+              "pinyin": "xiǎng"
+            },
+            {
+              "referenceId": 116,
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "referenceId": 159,
+              "hanzi": "苹果",
+              "pinyin": "píngguǒ"
+            }
+          ],
+          "meaningVi": "Tôi muốn mua sách, còn muốn mua táo nữa.",
+          "analysisVi": "还 nêu thêm dự định mua táo bên cạnh dự định mua sách; câu không quy định thứ tự thực hiện hai việc.",
+          "role": "addition"
+        },
+        {
+          "id": "hsk1-grammar-partial-11-ex-2",
+          "hanzi": "我会写汉字，还会说汉语。",
+          "pinyinStandard": "Wǒ huì xiě Hànzì, hái huì shuō Hànyǔ.",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 82,
+              "hanzi": "会",
+              "pinyin": "huì"
+            },
+            {
+              "referenceId": 240,
+              "hanzi": "写",
+              "pinyin": "xiě"
+            },
+            {
+              "referenceId": 70,
+              "hanzi": "汉字",
+              "pinyin": "Hànzì"
+            },
+            {
+              "referenceId": 67,
+              "hanzi": "还",
+              "pinyin": "hái"
+            },
+            {
+              "referenceId": 82,
+              "hanzi": "会",
+              "pinyin": "huì"
+            },
+            {
+              "referenceId": 196,
+              "hanzi": "说",
+              "pinyin": "shuō"
+            },
+            {
+              "referenceId": 69,
+              "hanzi": "汉语",
+              "pinyin": "Hànyǔ"
+            }
+          ],
+          "meaningVi": "Tôi biết viết chữ Hán, còn biết nói tiếng Trung.",
+          "analysisVi": "还 bổ sung khả năng nói tiếng Trung bên cạnh khả năng viết chữ Hán.",
+          "role": "addition"
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-11-q-1",
+          "exampleId": "hsk1-grammar-partial-11-ex-1",
+          "promptVi": "还 trong vế thứ hai biểu thị gì?",
+          "optionsVi": [
+            "Hủy bỏ dự định mua sách",
+            "Bổ sung dự định mua táo",
+            "Hỏi giá của quả táo"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "还 nối ý bổ sung; không phủ định dự định thứ nhất."
+        },
+        {
+          "id": "hsk1-grammar-partial-11-q-2",
+          "exampleId": "hsk1-grammar-partial-11-ex-2",
+          "promptVi": "Quan hệ giữa hai khả năng được nói đến là gì?",
+          "optionsVi": [
+            "Khả năng thứ hai thay thế khả năng đầu",
+            "Hai khả năng loại trừ nhau",
+            "Khả năng thứ hai được nêu thêm"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "还会说汉语 thêm một khả năng, không loại bỏ 会写汉字."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-12",
+      "title": "Giới từ 在 chỉ thời gian và nơi chốn",
+      "focus": "介词 在（引出时间、处所）",
+      "reverseId": "R1-386-22",
+      "targets": [
+        "在"
+      ],
+      "goal": "Phân biệt 在 dẫn thời gian và 在 dẫn địa điểm trong các câu cơ bản.",
+      "pattern": "Chủ ngữ + 在 + cụm thời gian/nơi chốn + động từ.",
+      "explanation": "在 đứng trước cụm thời gian hoặc nơi chốn để xác định lúc hoặc nơi sự việc diễn ra. Trong mẫu hẹn gặp, có thể nói thời gian mà không cần 在; không suy rằng 在 luôn lược được trong mọi cấu trúc. Trong câu về uống trà, 在家 nêu nơi diễn ra hoạt động.",
+      "pitfall": "Không đồng nhất 在 trước cụm thời gian/nơi chốn với phó từ đang đứng trước động từ. Không khẳng định cụm địa điểm luôn luôn phải đứng trước mọi động từ trong mọi kết cấu tiếng Trung.",
+      "remaining": "Còn kiểm cấu trúc cụm giới-tân và các vị trí khác của 在; không đồng nhất chức năng động từ chỉ vị trí.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-12-ex-1",
+          "hanzi": "我们在下午三点见。",
+          "pinyinStandard": "Wǒmen zài xiàwǔ sān diǎn jiàn.",
+          "tokens": [
+            {
+              "referenceId": 222,
+              "hanzi": "我们",
+              "pinyin": "wǒmen"
+            },
+            {
+              "referenceId": 271,
+              "hanzi": "在",
+              "pinyin": "zài"
+            },
+            {
+              "referenceId": 230,
+              "hanzi": "下午",
+              "pinyin": "xiàwǔ"
+            },
+            {
+              "referenceId": 173,
+              "hanzi": "三",
+              "pinyin": "sān"
+            },
+            {
+              "referenceId": 33,
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            },
+            {
+              "referenceId": 88,
+              "hanzi": "见",
+              "pinyin": "jiàn"
+            }
+          ],
+          "meaningVi": "Chúng ta gặp nhau lúc ba giờ chiều.",
+          "analysisVi": "在下午三点 nêu mốc hẹn giả định; không phải hành động đang diễn ra.",
+          "role": "time"
+        },
+        {
+          "id": "hsk1-grammar-partial-12-ex-2",
+          "hanzi": "他在家喝茶。",
+          "pinyinStandard": "Tā zài jiā hē chá.",
+          "tokens": [
+            {
+              "referenceId": 200,
+              "hanzi": "他",
+              "pinyin": "tā"
+            },
+            {
+              "referenceId": 271,
+              "hanzi": "在",
+              "pinyin": "zài"
+            },
+            {
+              "referenceId": 86,
+              "hanzi": "家",
+              "pinyin": "jiā"
+            },
+            {
+              "referenceId": 77,
+              "hanzi": "喝",
+              "pinyin": "hē"
+            },
+            {
+              "referenceId": 17,
+              "hanzi": "茶",
+              "pinyin": "chá"
+            }
+          ],
+          "meaningVi": "Anh ấy uống trà ở nhà.",
+          "analysisVi": "在家 chỉ nơi diễn ra hành động 喝茶.",
+          "role": "place"
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-12-q-1",
+          "exampleId": "hsk1-grammar-partial-12-ex-1",
+          "promptVi": "在 trong 在下午三点 dẫn thành phần nào?",
+          "optionsVi": [
+            "Thời gian",
+            "Nơi chốn",
+            "Người được gặp"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "下午三点 là thời điểm hẹn; 在 dẫn thời gian, không phải phó từ tiếp diễn. Riêng mẫu hẹn gặp này có thể lược 在."
+        },
+        {
+          "id": "hsk1-grammar-partial-12-q-2",
+          "exampleId": "hsk1-grammar-partial-12-ex-2",
+          "promptVi": "在家 trả lời cho câu hỏi nào về hành động uống trà?",
+          "optionsVi": [
+            "Khi nào?",
+            "Ở đâu?",
+            "Uống gì?"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "在家 nêu nơi chốn; 茶 mới là thứ được uống."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-13",
+      "title": "Trợ từ kết cấu 的",
+      "focus": "结构助词 的1",
+      "reverseId": "R1-386-26",
+      "targets": [
+        "的"
+      ],
+      "goal": "Nhận diện 的 nối thành phần bổ nghĩa với danh từ trung tâm.",
+      "pattern": "Danh từ/đại từ/tính từ làm định ngữ + 的 + danh từ.",
+      "explanation": "的 trong các mẫu nối người sở hữu, quan hệ hoặc đặc điểm với danh từ được bổ nghĩa. Không phải mọi 的 đều phải dịch là của: trong 漂亮的衣服, 的 nối đặc điểm với danh từ.",
+      "pitfall": "Không dạy rằng mọi định ngữ đều bắt buộc có 的. Cụm thân thuộc hoặc tổ hợp từ cố định có thể không cần 的. Chỉ dạy mẫu có danh từ trung tâm hiện diện; không gộp cụm 的 tỉnh lược vào phạm vi đã kiểm.",
+      "remaining": "Cần đối chiếu chỉ số 的1, điều kiện có/không 的 và những kiểu định ngữ còn lại. Ba ví dụ chính gồm định ngữ danh từ/tính từ; đại từ làm định ngữ có xuất hiện ở câu 我的书呢？ của unit 15 nhưng cần mẫu luyện riêng. Chưa dạy tỉnh lược danh từ.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-13-ex-1",
+          "hanzi": "这是妹妹的电脑。",
+          "pinyinStandard": "Zhè shì mèimei de diànnǎo.",
+          "tokens": [
+            {
+              "referenceId": 279,
+              "hanzi": "这",
+              "pinyin": "zhè"
+            },
+            {
+              "referenceId": 188,
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "referenceId": 123,
+              "hanzi": "妹妹",
+              "pinyin": "mèimei"
+            },
+            {
+              "referenceId": 30,
+              "hanzi": "的",
+              "pinyin": "de"
+            },
+            {
+              "referenceId": 36,
+              "hanzi": "电脑",
+              "pinyin": "diànnǎo"
+            }
+          ],
+          "meaningVi": "Đây là máy tính của em gái.",
+          "analysisVi": "妹妹的 bổ nghĩa cho 电脑 và biểu thị quan hệ sở hữu trong câu.",
+          "role": "possession"
+        },
+        {
+          "id": "hsk1-grammar-partial-13-ex-2",
+          "hanzi": "学校的老师很好。",
+          "pinyinStandard": "Xuéxiào de lǎoshī hěn hǎo.",
+          "tokens": [
+            {
+              "referenceId": 250,
+              "hanzi": "学校",
+              "pinyin": "xuéxiào"
+            },
+            {
+              "referenceId": 30,
+              "hanzi": "的",
+              "pinyin": "de"
+            },
+            {
+              "referenceId": 107,
+              "hanzi": "老师",
+              "pinyin": "lǎoshī"
+            },
+            {
+              "referenceId": 79,
+              "hanzi": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "referenceId": 71,
+              "hanzi": "好",
+              "pinyin": "hǎo"
+            }
+          ],
+          "meaningVi": "Giáo viên của trường rất tốt.",
+          "analysisVi": "学校的 giới thiệu quan hệ giữa trường và giáo viên; không nhất thiết là sở hữu vật chất.",
+          "role": "relation"
+        },
+        {
+          "id": "hsk1-grammar-partial-13-ex-3",
+          "hanzi": "我喜欢漂亮的衣服。",
+          "pinyinStandard": "Wǒ xǐhuan piàoliang de yīfu.",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 225,
+              "hanzi": "喜欢",
+              "pinyin": "xǐhuan"
+            },
+            {
+              "referenceId": 158,
+              "hanzi": "漂亮",
+              "pinyin": "piàoliang"
+            },
+            {
+              "referenceId": 30,
+              "hanzi": "的",
+              "pinyin": "de"
+            },
+            {
+              "referenceId": 255,
+              "hanzi": "衣服",
+              "pinyin": "yīfu"
+            }
+          ],
+          "meaningVi": "Tôi thích quần áo đẹp.",
+          "analysisVi": "漂亮 bổ nghĩa cho 衣服 qua trợ từ 的.",
+          "role": "attribute"
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-13-q-1",
+          "exampleId": "hsk1-grammar-partial-13-ex-1",
+          "promptVi": "妹妹的 bổ nghĩa cho danh từ nào?",
+          "optionsVi": [
+            "妹妹",
+            "这",
+            "电脑"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "电脑 là danh từ trung tâm; 妹妹的 nói máy tính của ai."
+        },
+        {
+          "id": "hsk1-grammar-partial-13-q-2",
+          "exampleId": "hsk1-grammar-partial-13-ex-2",
+          "promptVi": "Quan hệ nào được 学校的老师 biểu thị?",
+          "optionsVi": [
+            "Giáo viên thuộc trường",
+            "Trường thuộc sở hữu của giáo viên",
+            "Học sinh đang học tại trường"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "老师 là danh từ trung tâm; 学校的 xác định quan hệ với trường, không nói giáo viên sở hữu trường."
+        },
+        {
+          "id": "hsk1-grammar-partial-13-q-3",
+          "exampleId": "hsk1-grammar-partial-13-ex-3",
+          "promptVi": "漂亮 trong 漂亮的衣服 mô tả điều gì?",
+          "optionsVi": [
+            "Người nói",
+            "Quần áo",
+            "Hành động thích"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "漂亮 là đặc điểm của 衣服; 的 nối định ngữ với danh từ."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-14",
+      "title": "Trợ từ ngữ khí 吧 trong đề nghị",
+      "focus": "语气助词 吧1",
+      "reverseId": "R1-386-28",
+      "targets": [
+        "吧"
+      ],
+      "goal": "Nhận diện lời rủ hoặc đề nghị có 吧 ở cuối câu.",
+      "pattern": "Câu rủ/đề nghị + 吧.",
+      "explanation": "吧 (ba, thanh nhẹ) ở cuối các câu này tạo sắc thái đề nghị, lời mời hoặc lời khuyên, có thể dịch là nhé, đi, nào tùy quan hệ người nói và tình huống. Không suy rằng có 吧 thì giọng điệu luôn nhẹ. Đây là ứng viên chức năng đề nghị của 吧1; không gán chỉ số dựa riêng từ điển.",
+      "pitfall": "Không quy định 吧 biểu thị một xác suất chắc chắn cụ thể. Sắc thái còn phụ thuộc ngữ điệu/ngữ cảnh; chưa đưa phỏng đoán và hỏi xác nhận vào phạm vi lô này.",
+      "remaining": "Cần xác minh ranh giới 吧1/吧2 và nghe ngữ điệu thật; không chấm nói.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-14-ex-1",
+          "hanzi": "我们去书店吧！",
+          "pinyinStandard": "Wǒmen qù shūdiàn ba!",
+          "tokens": [
+            {
+              "referenceId": 222,
+              "hanzi": "我们",
+              "pinyin": "wǒmen"
+            },
+            {
+              "referenceId": 167,
+              "hanzi": "去",
+              "pinyin": "qù"
+            },
+            {
+              "referenceId": 191,
+              "hanzi": "书店",
+              "pinyin": "shūdiàn"
+            },
+            {
+              "referenceId": 4,
+              "hanzi": "吧",
+              "pinyin": "ba"
+            }
+          ],
+          "meaningVi": "Chúng ta đến hiệu sách nhé!",
+          "analysisVi": "吧 cuối câu rủ người nghe cùng đến hiệu sách.",
+          "role": "invitation"
+        },
+        {
+          "id": "hsk1-grammar-partial-14-ex-2",
+          "hanzi": "你喝水吧。",
+          "pinyinStandard": "Nǐ hē shuǐ ba.",
+          "tokens": [
+            {
+              "referenceId": 146,
+              "hanzi": "你",
+              "pinyin": "nǐ"
+            },
+            {
+              "referenceId": 77,
+              "hanzi": "喝",
+              "pinyin": "hē"
+            },
+            {
+              "referenceId": 192,
+              "hanzi": "水",
+              "pinyin": "shuǐ"
+            },
+            {
+              "referenceId": 4,
+              "hanzi": "吧",
+              "pinyin": "ba"
+            }
+          ],
+          "meaningVi": "Mời bạn uống nước.",
+          "analysisVi": "Trong tình huống mời nước, 吧 biểu thị lời mời hoặc đề nghị; ngữ cảnh tạo sắc thái lịch sự, không phải chỉ riêng 吧.",
+          "role": "advice"
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-14-q-1",
+          "exampleId": "hsk1-grammar-partial-14-ex-1",
+          "promptVi": "Người nói đang làm gì?",
+          "optionsVi": [
+            "Rủ cùng đến hiệu sách",
+            "Hỏi hiệu sách ở đâu",
+            "Thông báo đã đến hiệu sách"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "我们...吧 ở đây là lời rủ cùng đi, không phải câu hỏi địa điểm."
+        },
+        {
+          "id": "hsk1-grammar-partial-14-q-2",
+          "exampleId": "hsk1-grammar-partial-14-ex-2",
+          "promptVi": "吧 trong tình huống mời nước thể hiện điều gì?",
+          "optionsVi": [
+            "Khẳng định người nghe đã uống",
+            "Hỏi người nghe đang uống gì",
+            "Đề nghị người nghe uống nước"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "喝水吧 là lời đề nghị; câu không xác nhận hành động đã xảy ra."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-15",
+      "title": "Trợ từ ngữ khí 呢 theo ngữ cảnh",
+      "focus": "语气助词 呢1/2/3",
+      "reverseId": "R1-386-31",
+      "targets": [
+        "呢"
+      ],
+      "goal": "Phân biệt hỏi tiếp, hỏi về vị trí trong ngữ cảnh tìm đồ và nhấn tình huống đang diễn ra.",
+      "pattern": "Chủ đề + 呢？ / Cụm danh từ + 呢？ / Chủ ngữ + 正在 + động từ + 呢。",
+      "explanation": "Trong lời hỏi tiếp, 呢 dựa vào câu vừa nêu để chuyển sang người hoặc chủ đề khác. Khi đang tìm đồ, cụm danh từ + 呢 có thể hỏi đồ đó ở đâu. Ở cuối câu kể hành động đang diễn ra, 呢 có thể nhấn mạnh tình huống hiện thời; trong ví dụ 3, 正在 trực tiếp biểu thị tiếp diễn. Ba cách dùng được minh họa, chưa gán từng cách cho chỉ số 呢1/2/3 khi chưa xác minh định nghĩa chính thức.",
+      "pitfall": "Không suy mọi câu có 呢 đều là câu hỏi hoặc mọi 呢 đều tự biểu thị tiếp diễn. Ngữ cảnh quyết định cách hiểu của câu rút gọn. Không đưa 正 dùng riêng vào mẫu HSK1 này.",
+      "remaining": "Còn xác minh từng chỉ số nghĩa và các cấu trúc tiếp diễn PDF388; nghe ngữ điệu, luyện sản sinh theo ngữ cảnh.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-15-ex-1",
+          "hanzi": "我想喝茶，你呢？",
+          "pinyinStandard": "Wǒ xiǎng hē chá, nǐ ne?",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 233,
+              "hanzi": "想",
+              "pinyin": "xiǎng"
+            },
+            {
+              "referenceId": 77,
+              "hanzi": "喝",
+              "pinyin": "hē"
+            },
+            {
+              "referenceId": 17,
+              "hanzi": "茶",
+              "pinyin": "chá"
+            },
+            {
+              "referenceId": 146,
+              "hanzi": "你",
+              "pinyin": "nǐ"
+            },
+            {
+              "referenceId": 144,
+              "hanzi": "呢",
+              "pinyin": "ne"
+            }
+          ],
+          "meaningVi": "Tôi muốn uống trà, còn bạn thì sao?",
+          "analysisVi": "Người nói hỏi tiếp mong muốn của người nghe, dựa vào vế trước.",
+          "role": "followup"
+        },
+        {
+          "id": "hsk1-grammar-partial-15-ex-2",
+          "hanzi": "我的书呢？",
+          "pinyinStandard": "Wǒ de shū ne?",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 30,
+              "hanzi": "的",
+              "pinyin": "de"
+            },
+            {
+              "referenceId": 190,
+              "hanzi": "书",
+              "pinyin": "shū"
+            },
+            {
+              "referenceId": 144,
+              "hanzi": "呢",
+              "pinyin": "ne"
+            }
+          ],
+          "meaningVi": "Sách của tôi đâu rồi?",
+          "analysisVi": "Trong tình huống đang tìm sách, 呢 giúp hỏi về vị trí của sách.",
+          "role": "where"
+        },
+        {
+          "id": "hsk1-grammar-partial-15-ex-3",
+          "hanzi": "爸爸正在做饭呢。",
+          "pinyinStandard": "Bàba zhèngzài zuò fàn ne.",
+          "tokens": [
+            {
+              "referenceId": 3,
+              "hanzi": "爸爸",
+              "pinyin": "bàba"
+            },
+            {
+              "referenceId": 286,
+              "hanzi": "正在",
+              "pinyin": "zhèngzài"
+            },
+            {
+              "referenceId": 300,
+              "hanzi": "做饭",
+              "pinyin": "zuò fàn"
+            },
+            {
+              "referenceId": 144,
+              "hanzi": "呢",
+              "pinyin": "ne"
+            }
+          ],
+          "meaningVi": "Bố đang nấu cơm đấy.",
+          "analysisVi": "正在 biểu thị tiến trình; 呢 cuối câu nhấn tình huống đang diễn ra.",
+          "role": "ongoing"
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-15-q-1",
+          "exampleId": "hsk1-grammar-partial-15-ex-1",
+          "promptVi": "Trong tình huống chọn đồ uống, 你呢 chuyển câu hỏi sang nội dung nào?",
+          "optionsVi": [
+            "Vị trí của người nghe",
+            "Mong muốn của người nghe về đồ uống",
+            "Việc người nghe đã mua trà"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "呢 chuyển chủ đề sang người nghe dựa vào vế trước; không xác định duy nhất một câu hỏi đầy đủ nếu thiếu thêm ngữ cảnh."
+        },
+        {
+          "id": "hsk1-grammar-partial-15-q-2",
+          "exampleId": "hsk1-grammar-partial-15-ex-2",
+          "promptVi": "Nếu người nói đang tìm sách, câu này hỏi điều gì?",
+          "optionsVi": [
+            "Sách của ai",
+            "Sách có đẹp không",
+            "Sách đang ở đâu"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "我的书呢？ trong ngữ cảnh tìm đồ là câu hỏi về vị trí, không phải mọi cụm + 呢 đều có nghĩa này."
+        },
+        {
+          "id": "hsk1-grammar-partial-15-q-3",
+          "exampleId": "hsk1-grammar-partial-15-ex-3",
+          "promptVi": "Trong câu kể này, 呢 ở cuối câu có thể mang sắc thái gì?",
+          "optionsVi": [
+            "Nhấn mạnh tình huống đang diễn ra",
+            "Hỏi bố đang ở đâu",
+            "Báo rằng việc nấu cơm đã kết thúc"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "正在 trực tiếp biểu thị hành động đang diễn ra; 呢 cuối câu có thể nhấn mạnh tình huống hiện thời, không tự biểu thị hoàn thành hoặc biến câu này thành câu hỏi."
+        }
+      ]
+    }
+  ]
+}

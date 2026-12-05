@@ -1,0 +1,1038 @@
+{
+  "format": "pvt-hsk1-word-class-audit-v1",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "baselineSha": "967d1e0f245d4d6002116264247fbb2ff50d4ac0541237d97a628be3abd6ff73",
+  "baseAuditRevision": "351e9b42fbee584bfb998b5147dde1513497f2e1c92993945e77145d9a7f1889",
+  "source": {
+    "pdfPage": 386,
+    "printedPage": 383,
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "grammarSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466"
+  },
+  "pins": {
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_01.json": "919a1e8a42e79296d1d19f0d30043d91db1968364d6897d22d700c94eb956593",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_02.json": "54e1a644d2f5e88f2e25bfc2eafc4e899f4ed56a33732b5053650f44f97a2722",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_03.json": "abc9842c167ca7ca29ab135a4c26faa702f491e27a65bc2f62abe87dd0966675",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_04.json": "78bb54986f56bfee83615a6944054bbec8e3cf55eea2e90cb631f9f33b4f988b",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_05.json": "0aaa3d0e915f9cb207de57b5c76a94c3887dce19cc83f25e5f76bdc1dbc79ffe",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_06.json": "d73e1ed70455907008a555ad2809e50683eb85f6ac758e899350ec635599a1d0",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_07.json": "666c594bd55795e7765b072226111531b2a2e84ceba728a1bcd907d4c61e024e",
+    "docs/HSK1_GRAMMAR_PREDICATE_SUPPLEMENT.json": "ac7ec19b35faa60e5d12f76de672150b170aae305b78c49138f34696f8445b18",
+    "docs/HSK1_GRAMMAR_PARTIAL_AUDIT.json": "d7ffe2db21c6a31293e78e07da1b18ea1e2d8621aa774ec527a0e66e27fe62ab",
+    "docs/HSK1_GRAMMAR_GAP_BATCH_01.json": "2ad415bd3444634d826366e680a3722ab09cd42efd0c3747e296862f381bcf70",
+    "docs/HSK1_GRAMMAR_GAP_BATCH_02.json": "11b3f1099e0c26a7920944d643fd11fb7af4607d5a731d656e412b756f3dd3c6",
+    "docs/HSK1_GRAMMAR_PRODUCTION.json": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+  },
+  "groups": [
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "terms": [
+        "多",
+        "多少",
+        "几",
+        "哪",
+        "哪儿",
+        "哪里",
+        "哪些",
+        "什么",
+        "谁",
+        "怎么",
+        "怎么样"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "terms": [
+        "我",
+        "你",
+        "您",
+        "他",
+        "她",
+        "我们",
+        "你们",
+        "他们",
+        "她们",
+        "它",
+        "它们",
+        "大家"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "terms": [
+        "这",
+        "那",
+        "这儿",
+        "那儿",
+        "这里",
+        "那里",
+        "这些",
+        "那些",
+        "有的",
+        "这个",
+        "那个",
+        "有些"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "category": "专用名量词",
+      "terms": [
+        "本",
+        "个",
+        "家",
+        "口",
+        "块",
+        "件",
+        "只",
+        "元"
+      ]
+    }
+  ],
+  "inventory": {
+    "terms": 43,
+    "inUnit": 12,
+    "notInUnit": 31,
+    "referenceExample": 18,
+    "referenceExplained": 13,
+    "referenceNotExplicit": 12,
+    "withExactToken": 28,
+    "withoutExactToken": 15,
+    "corpus": {
+      "partial": 109,
+      "predicate": 4,
+      "gap": 18,
+      "production": 18
+    }
+  },
+  "rows": [
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "多",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 46,
+      "pinyin": "duō",
+      "grammarRefs": [
+        "HSK1-G47"
+      ],
+      "sourceEvidence": "example",
+      "note": "Hỏi mức độ/tuổi; phân loại theo đề cương là đại từ nghi vấn, không sao chép nhãn phó từ của G47; tránh giới hạn cứng ở tính từ mang nghĩa tích cực.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "多少",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 47,
+      "pinyin": "duōshao",
+      "grammarRefs": [
+        "HSK1-G44"
+      ],
+      "sourceEvidence": "example",
+      "note": "Hỏi số lượng hoặc giá; không quy định chỉ dùng cho số lớn.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "几",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 85,
+      "pinyin": "jǐ",
+      "grammarRefs": [
+        "HSK1-G44"
+      ],
+      "sourceEvidence": "example",
+      "note": "Hỏi số lượng; thường kỳ vọng số nhỏ, không giới hạn tuyệt đối dưới 10.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "哪",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 131,
+      "pinyin": "nǎ",
+      "grammarRefs": [
+        "HSK1-G42"
+      ],
+      "sourceEvidence": "example",
+      "note": "Hỏi chọn đối tượng; phân biệt 哪 và 那, không biến mẫu có lượng từ thành quy tắc mọi ngữ cảnh.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "哪儿",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 134,
+      "pinyin": "nǎr",
+      "grammarRefs": [
+        "HSK1-G43"
+      ],
+      "sourceEvidence": "example",
+      "note": "Hỏi nơi chốn, không áp đặt duy nhất một vị trí trạng ngữ.",
+      "gapIds": [],
+      "productionIds": [
+        "hsk1-grammar-production-05-sample-2"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "哪里",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 133,
+      "pinyin": "nǎlǐ",
+      "grammarRefs": [
+        "HSK1-G43"
+      ],
+      "sourceEvidence": "explained",
+      "note": "Có công thức và giải thích chung với 哪儿; cần mẫu riêng cho 哪里.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "哪些",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-02-ex-1",
+        "hsk1-grammar-partial-02-ex-2"
+      ],
+      "predicateIds": [],
+      "referenceId": 135,
+      "pinyin": "nǎxiē",
+      "grammarRefs": [
+        "HSK1-G42"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "G42 là bài liên quan, không dạy riêng 哪些; unit02 có hai ví dụ đích.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "什么",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 182,
+      "pinyin": "shénme",
+      "grammarRefs": [
+        "HSK1-G41"
+      ],
+      "sourceEvidence": "example",
+      "note": "Hỏi sự vật/nội dung; xét chức năng độc lập và định ngữ.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "谁",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 181,
+      "pinyin": "shéi/shuí",
+      "grammarRefs": [
+        "HSK1-G40"
+      ],
+      "sourceEvidence": "example",
+      "note": "Hỏi người hoặc sở hữu; nguồn ghi shéi/shuí, CC-CEDICT có cả hai, không gọi shuí là đọc cổ duy nhất.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "怎么",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 276,
+      "pinyin": "zěnme",
+      "grammarRefs": [
+        "HSK1-G45"
+      ],
+      "sourceEvidence": "example",
+      "note": "Phân biệt cách thức và nguyên nhân theo ngữ cảnh; không khẳng định luôn đứng ngay trước động từ.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-02",
+      "category": "疑问代词",
+      "term": "怎么样",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [
+        "hsk1-grammar-predicate-supplement-01"
+      ],
+      "referenceId": 277,
+      "pinyin": "zěnmeyàng",
+      "grammarRefs": [
+        "HSK1-G46"
+      ],
+      "sourceEvidence": "example",
+      "note": "Hỏi tình trạng/đánh giá; overlay vị ngữ có mẫu đích; không khẳng định luôn ở cuối câu.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "我",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-03-ex-2",
+        "hsk1-grammar-partial-03-ex-3",
+        "hsk1-grammar-partial-05-ex-3",
+        "hsk1-grammar-partial-06-ex-2",
+        "hsk1-grammar-partial-07-ex-1",
+        "hsk1-grammar-partial-07-ex-3",
+        "hsk1-grammar-partial-07-ex-5",
+        "hsk1-grammar-partial-07-ex-6",
+        "hsk1-grammar-partial-08-ex-4",
+        "hsk1-grammar-partial-10-ex-2",
+        "hsk1-grammar-partial-11-ex-1",
+        "hsk1-grammar-partial-11-ex-2",
+        "hsk1-grammar-partial-13-ex-3",
+        "hsk1-grammar-partial-15-ex-1",
+        "hsk1-grammar-partial-15-ex-2",
+        "hsk1-grammar-partial-16-ex-2",
+        "hsk1-grammar-partial-19-ex-1",
+        "hsk1-grammar-partial-23-ex-1",
+        "hsk1-grammar-partial-23-ex-4",
+        "hsk1-grammar-partial-24-ex-2",
+        "hsk1-grammar-partial-25-ex-3",
+        "hsk1-grammar-partial-27-ex-1",
+        "hsk1-grammar-partial-29-ex-3",
+        "hsk1-grammar-partial-31-ex-1",
+        "hsk1-grammar-partial-31-ex-3",
+        "hsk1-grammar-partial-32-ex-1",
+        "hsk1-grammar-partial-35-ex-1"
+      ],
+      "predicateIds": [
+        "hsk1-grammar-predicate-supplement-03"
+      ],
+      "referenceId": 221,
+      "pinyin": "wǒ",
+      "grammarRefs": [
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "explained",
+      "note": "Đại từ ngôi một số ít; G06 liệt kê và nêu chức năng, chưa có ví dụ đích riêng trong G06.",
+      "gapIds": [
+        "hsk1-grammar-gap-01-ex-1",
+        "hsk1-grammar-gap-01-ex-2",
+        "hsk1-grammar-gap-02-ex-2",
+        "hsk1-grammar-gap-03-ex-1",
+        "hsk1-grammar-gap-03-ex-2",
+        "hsk1-grammar-gap-04-ex-1",
+        "hsk1-grammar-gap-08-ex-2",
+        "hsk1-grammar-gap-09-ex-2"
+      ],
+      "productionIds": [
+        "hsk1-grammar-production-01-sample-1",
+        "hsk1-grammar-production-01-sample-2",
+        "hsk1-grammar-production-03-sample-1",
+        "hsk1-grammar-production-03-sample-2",
+        "hsk1-grammar-production-04-sample-1",
+        "hsk1-grammar-production-08-sample-2",
+        "hsk1-grammar-production-09-sample-2"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "你",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-02-ex-1",
+        "hsk1-grammar-partial-02-ex-2",
+        "hsk1-grammar-partial-14-ex-2",
+        "hsk1-grammar-partial-15-ex-1",
+        "hsk1-grammar-partial-25-ex-2",
+        "hsk1-grammar-partial-31-ex-2",
+        "hsk1-grammar-partial-33-ex-3"
+      ],
+      "predicateIds": [],
+      "referenceId": 146,
+      "pinyin": "nǐ",
+      "grammarRefs": [
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "explained",
+      "note": "Ngôi hai số ít; phân biệt sắc thái 您; không suy mọi trường hợp đều suồng sã.",
+      "gapIds": [
+        "hsk1-grammar-gap-05-ex-2"
+      ],
+      "productionIds": [
+        "hsk1-grammar-production-05-sample-2"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "您",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 150,
+      "pinyin": "nín",
+      "grammarRefs": [
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "example",
+      "note": "Xưng hô lịch sự; ví dụ nguồn có cả 贵姓, cần kiểm cấp từ và xây mẫu riêng.",
+      "gapIds": [
+        "hsk1-grammar-gap-05-ex-1"
+      ],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "他",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-07-ex-2",
+        "hsk1-grammar-partial-09-ex-1",
+        "hsk1-grammar-partial-12-ex-2",
+        "hsk1-grammar-partial-19-ex-2",
+        "hsk1-grammar-partial-23-ex-2",
+        "hsk1-grammar-partial-25-ex-1",
+        "hsk1-grammar-partial-27-ex-3",
+        "hsk1-grammar-partial-32-ex-3",
+        "hsk1-grammar-partial-32-ex-4"
+      ],
+      "predicateIds": [],
+      "referenceId": 200,
+      "pinyin": "tā",
+      "grammarRefs": [
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "explained",
+      "note": "Ngôi ba; có mẫu khác làm tân ngữ, cần giữ phân biệt vai và phạm vi tham chiếu.",
+      "gapIds": [],
+      "productionIds": [
+        "hsk1-grammar-production-04-sample-2"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "她",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-05-ex-2",
+        "hsk1-grammar-partial-06-ex-1",
+        "hsk1-grammar-partial-17-ex-2",
+        "hsk1-grammar-partial-23-ex-3",
+        "hsk1-grammar-partial-24-ex-3",
+        "hsk1-grammar-partial-29-ex-1",
+        "hsk1-grammar-partial-32-ex-2"
+      ],
+      "predicateIds": [],
+      "referenceId": 202,
+      "pinyin": "tā",
+      "grammarRefs": [
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "explained",
+      "note": "Ngôi ba nữ; âm tā không đủ để xác định chữ.",
+      "gapIds": [
+        "hsk1-grammar-gap-03-ex-2",
+        "hsk1-grammar-gap-04-ex-2",
+        "hsk1-grammar-gap-09-ex-2"
+      ],
+      "productionIds": [
+        "hsk1-grammar-production-09-sample-2"
+      ]
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "我们",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-12-ex-1",
+        "hsk1-grammar-partial-14-ex-1",
+        "hsk1-grammar-partial-18-ex-2",
+        "hsk1-grammar-partial-28-ex-2",
+        "hsk1-grammar-partial-35-ex-4"
+      ],
+      "predicateIds": [],
+      "referenceId": 222,
+      "pinyin": "wǒmen",
+      "grammarRefs": [
+        "HSK1-G03",
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "explained",
+      "note": "Ngôi một số nhiều; không suy luôn bao gồm người nghe.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "你们",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-21-ex-2"
+      ],
+      "predicateIds": [
+        "hsk1-grammar-predicate-supplement-01"
+      ],
+      "referenceId": 148,
+      "pinyin": "nǐmen",
+      "grammarRefs": [
+        "HSK1-G03",
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "explained",
+      "note": "Ngôi hai số nhiều; mẫu chủ ngữ ở unit21 và sở hữu trong overlay.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "他们",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-06-ex-6",
+        "hsk1-grammar-partial-17-ex-3",
+        "hsk1-grammar-partial-30-ex-3"
+      ],
+      "predicateIds": [],
+      "referenceId": 203,
+      "pinyin": "tāmen",
+      "grammarRefs": [
+        "HSK1-G03",
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "explained",
+      "note": "Ngôi ba số nhiều; không chỉ nhóm toàn nam trong mọi ngữ cảnh.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "她们",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-03-ex-1"
+      ],
+      "predicateIds": [],
+      "referenceId": 205,
+      "pinyin": "tāmen",
+      "grammarRefs": [
+        "HSK1-G03",
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "Unit03 dạy 她们; phân biệt chữ/ngữ cảnh, không dùng câu nghe đồng âm để ép chọn.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "它",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-03-ex-2"
+      ],
+      "predicateIds": [],
+      "referenceId": 201,
+      "pinyin": "tā",
+      "grammarRefs": [
+        "HSK1-G03",
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "Unit03 dạy 它; G03 không bao quát đại từ sự vật/động vật.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "它们",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-03-ex-3"
+      ],
+      "predicateIds": [],
+      "referenceId": 204,
+      "pinyin": "tāmen",
+      "grammarRefs": [
+        "HSK1-G03",
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "Unit03 dạy 它们; lưu ý 们 có trong đại từ này, không sao chép quy tắc chỉ dùng cho người.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-03",
+      "category": "人称代词",
+      "term": "大家",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-03-ex-4"
+      ],
+      "predicateIds": [],
+      "referenceId": 26,
+      "pinyin": "dàjiā",
+      "grammarRefs": [
+        "HSK1-G06"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "Unit03 dạy 大家 trong nghĩa mọi người; không gộp nghĩa danh từ chuyên gia.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "这",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-03-ex-2",
+        "hsk1-grammar-partial-08-ex-2",
+        "hsk1-grammar-partial-13-ex-1",
+        "hsk1-grammar-partial-23-ex-4",
+        "hsk1-grammar-partial-26-ex-3",
+        "hsk1-grammar-partial-31-ex-1",
+        "hsk1-grammar-partial-34-ex-2",
+        "hsk1-grammar-partial-34-ex-4"
+      ],
+      "predicateIds": [],
+      "referenceId": 279,
+      "pinyin": "zhè",
+      "grammarRefs": [
+        "HSK1-G07"
+      ],
+      "sourceEvidence": "example",
+      "note": "Chỉ gần/đối tượng đã xác định; phân biệt dùng độc lập với bổ nghĩa; không buộc mọi mẫu 这+N có lượng từ.",
+      "gapIds": [
+        "hsk1-grammar-gap-02-ex-1"
+      ],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "那",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-26-ex-3"
+      ],
+      "predicateIds": [],
+      "referenceId": 136,
+      "pinyin": "nà",
+      "grammarRefs": [
+        "HSK1-G07"
+      ],
+      "sourceEvidence": "example",
+      "note": "Chỉ xa/đã xác định; phân biệt 那 với 哪; phạm vi không chỉ khoảng cách vật lý.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "这儿",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 283,
+      "pinyin": "zhèr",
+      "grammarRefs": [
+        "HSK1-G08"
+      ],
+      "sourceEvidence": "example",
+      "note": "Chỉ nơi chốn gần, có âm cuốn lưỡi; không bắt buộc mọi vị trí dùng như nhau.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "那儿",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 140,
+      "pinyin": "nàr",
+      "grammarRefs": [
+        "HSK1-G08"
+      ],
+      "sourceEvidence": "example",
+      "note": "Chỉ nơi chốn xa; G08 có mẫu nơi ở/chỗ người khác.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "这里",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 282,
+      "pinyin": "zhèlǐ",
+      "grammarRefs": [
+        "HSK1-G08"
+      ],
+      "sourceEvidence": "explained",
+      "note": "G08 có công thức chung; cần mẫu riêng 这里.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "那里",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 139,
+      "pinyin": "nàlǐ",
+      "grammarRefs": [
+        "HSK1-G08"
+      ],
+      "sourceEvidence": "explained",
+      "note": "G08 có công thức chung; cần mẫu riêng 那里; nguồn nàlǐ, CC-CEDICT na4 li5, để mở về biến thể/đọc.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "这些",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 284,
+      "pinyin": "zhèxiē",
+      "grammarRefs": [
+        "HSK1-G12"
+      ],
+      "sourceEvidence": "example",
+      "note": "Có mẫu chỉ tập hợp gần; giữ token 这些 riêng, không tách thành 这 + 些 nếu đối chiếu ID.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "那些",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 141,
+      "pinyin": "nàxiē",
+      "grammarRefs": [
+        "HSK1-G12"
+      ],
+      "sourceEvidence": "explained",
+      "note": "Có giải thích 些 và liệt kê 那些; cần ví dụ đích, không đồng nhất 些 với 个.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "有的",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-04-ex-1"
+      ],
+      "predicateIds": [],
+      "referenceId": 264,
+      "pinyin": "yǒude",
+      "grammarRefs": [
+        "HSK1-G07",
+        "HSK1-G08",
+        "HSK1-G12"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "Unit04 đã dạy một phần tập hợp; không suy phân nhóm loại trừ/bao trọn.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "这个",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-04-ex-3",
+        "hsk1-grammar-partial-08-ex-3",
+        "hsk1-grammar-partial-34-ex-1"
+      ],
+      "predicateIds": [],
+      "referenceId": 281,
+      "pinyin": "zhège",
+      "grammarRefs": [
+        "HSK1-G07"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "G07 dạy 这 + lượng từ nhưng không dạy 这个 như mục đích riêng; unit04 có mẫu định ngữ.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "那个",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-04-ex-3",
+        "hsk1-grammar-partial-34-ex-3"
+      ],
+      "predicateIds": [],
+      "referenceId": 138,
+      "pinyin": "nàge",
+      "grammarRefs": [
+        "HSK1-G07"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "G07 dạy 那 + lượng từ nhưng không dạy 那个 như mục đích riêng; unit04 có mẫu định ngữ.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-04",
+      "category": "指示代词",
+      "term": "有些",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-04-ex-2"
+      ],
+      "predicateIds": [],
+      "referenceId": 266,
+      "pinyin": "yǒuxiē",
+      "grammarRefs": [
+        "HSK1-G07",
+        "HSK1-G08",
+        "HSK1-G12"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "Unit04 dạy nghĩa chỉ một số; chưa đồng nhất với phó từ mức độ.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "category": "专用名量词",
+      "term": "本",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-19-ex-2",
+        "hsk1-grammar-partial-23-ex-4",
+        "hsk1-grammar-partial-26-ex-3",
+        "hsk1-grammar-partial-31-ex-1",
+        "hsk1-grammar-partial-34-ex-2"
+      ],
+      "predicateIds": [],
+      "referenceId": 10,
+      "pinyin": "běn",
+      "grammarRefs": [
+        "HSK1-G07",
+        "HSK1-G12",
+        "HSK1-G42"
+      ],
+      "sourceEvidence": "example",
+      "note": "G07/G42 có 本 dùng với sách; G12 giải thích lượng từ. Unit19 có cụm số lượng.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "category": "专用名量词",
+      "term": "个",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-23-ex-3",
+        "hsk1-grammar-partial-27-ex-3"
+      ],
+      "predicateIds": [],
+      "referenceId": 60,
+      "pinyin": "gè",
+      "grammarRefs": [
+        "HSK1-G12"
+      ],
+      "sourceEvidence": "explained",
+      "note": "G12 giải thích lượng từ chung; source gè, có thể đọc nhẹ trong lời nói; không dùng thay mọi lượng từ.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "category": "专用名量词",
+      "term": "家",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-05-ex-1",
+        "hsk1-grammar-partial-12-ex-2",
+        "hsk1-grammar-partial-35-ex-2"
+      ],
+      "predicateIds": [],
+      "referenceId": 86,
+      "pinyin": "jiā",
+      "grammarRefs": [
+        "HSK1-G12",
+        "HSK1-G65"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "G12 có 家 trong 我家 là danh từ, không phải mẫu lượng từ; unit05 dạy cơ sở kinh doanh.",
+      "gapIds": [
+        "hsk1-grammar-gap-05-ex-2",
+        "hsk1-grammar-gap-09-ex-1"
+      ],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "category": "专用名量词",
+      "term": "口",
+      "inUnitTargets": false,
+      "partialIds": [],
+      "predicateIds": [],
+      "referenceId": 104,
+      "pinyin": "kǒu",
+      "grammarRefs": [
+        "HSK1-G12",
+        "HSK1-G44"
+      ],
+      "sourceEvidence": "example",
+      "note": "Có mẫu đếm thành viên gia đình; không suy 口 dùng cho mọi người trong mọi ngữ cảnh.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "category": "专用名量词",
+      "term": "块",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-34-ex-1",
+        "hsk1-grammar-partial-34-ex-3"
+      ],
+      "predicateIds": [],
+      "referenceId": 105,
+      "pinyin": "kuài",
+      "grammarRefs": [
+        "HSK1-G12",
+        "HSK1-G65"
+      ],
+      "sourceEvidence": "example",
+      "note": "G65 có mẫu đơn vị tiền; chưa có mẫu đếm miếng/khối trong các G này; tách hai nghĩa trước bổ sung.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "category": "专用名量词",
+      "term": "件",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-05-ex-2",
+        "hsk1-grammar-partial-08-ex-2",
+        "hsk1-grammar-partial-19-ex-1",
+        "hsk1-grammar-partial-34-ex-4"
+      ],
+      "predicateIds": [],
+      "referenceId": 89,
+      "pinyin": "jiàn",
+      "grammarRefs": [
+        "HSK1-G12",
+        "HSK1-G65"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "Unit05 có mẫu đếm quần áo; không suy 只/家 thay được 件.",
+      "gapIds": [
+        "hsk1-grammar-gap-02-ex-1"
+      ],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "category": "专用名量词",
+      "term": "只",
+      "inUnitTargets": true,
+      "partialIds": [
+        "hsk1-grammar-partial-03-ex-3",
+        "hsk1-grammar-partial-05-ex-3",
+        "hsk1-grammar-partial-21-ex-3",
+        "hsk1-grammar-partial-24-ex-3"
+      ],
+      "predicateIds": [],
+      "referenceId": 287,
+      "pinyin": "zhī",
+      "grammarRefs": [
+        "HSK1-G12",
+        "HSK1-G65"
+      ],
+      "sourceEvidence": "not-explicit",
+      "note": "Unit05 có mẫu đếm mèo; phân biệt zhī với zhǐ.",
+      "gapIds": [],
+      "productionIds": []
+    },
+    {
+      "unitId": "hsk1-grammar-partial-05",
+      "category": "专用名量词",
+      "term": "元",
+      "inUnitTargets": false,
+      "partialIds": [
+        "hsk1-grammar-partial-34-ex-2",
+        "hsk1-grammar-partial-34-ex-4"
+      ],
+      "predicateIds": [],
+      "referenceId": 268,
+      "pinyin": "yuán",
+      "grammarRefs": [
+        "HSK1-G65"
+      ],
+      "sourceEvidence": "explained",
+      "note": "G65 có công thức tiền 元 nhưng ví dụ dùng 块; unit34 có mẫu giá 元; tránh cấm tuyệt đối 元钱.",
+      "gapIds": [],
+      "productionIds": []
+    }
+  ],
+  "approval": "NOT IMPORTED / NOT APPROVED"
+}

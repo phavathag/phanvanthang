@@ -1,0 +1,548 @@
+{
+  "format": "pvt-hsk1-grammar-gap-batch-v2",
+  "batch": "02",
+  "status": "draft-not-approved",
+  "source": {
+    "pdfPages": [
+      387,
+      388
+    ],
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+    "grammarReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5"
+  },
+  "units": [
+    {
+      "id": "hsk1-grammar-gap-06",
+      "reverseId": "R1-387-04",
+      "page": 387,
+      "status": "draft",
+      "title": "Cụm chủ–vị",
+      "focus": "主谓短语",
+      "goal": "Tách được thành phần nêu đối tượng và thành phần nói về đối tượng trong cụm chủ–vị đơn giản.",
+      "pattern": "Chủ ngữ (danh từ/đại từ) + vị ngữ (động từ/cụm động từ hoặc tính từ/cụm tính từ).",
+      "explanation": "Trong phân tích cấu trúc, cụm chủ–vị có hai phần: phần nêu đối tượng và phần nhận xét hoặc kể hành động của đối tượng. Một cụm như vậy có thể được dùng thành câu khi có ngữ điệu câu và ngữ cảnh giao tiếp. Bài chỉ nhận diện cấu trúc cơ bản, không dạy các chức năng cú pháp lồng ghép cấp cao.",
+      "pitfall": "Không coi việc có hoặc không có dấu chấm là tiêu chí duy nhất để phân biệt cụm và câu; không đồng nhất cụm chủ–vị với cụm động–tân.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-gap-06-ex-1",
+          "hanzi": "天气很冷",
+          "pinyinStandard": "tiānqì hěn lěng",
+          "pinyinSpoken": "tiānqì hén lěng",
+          "meaningVi": "Thời tiết rất lạnh.",
+          "spokenNote": "很 trước 冷 trong cùng cụm hai thanh 3 có thể đọc hén.",
+          "tokens": [
+            {
+              "hanzi": "天气",
+              "referenceId": 208,
+              "officialNumber": 208,
+              "pinyin": "tiānqì",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "很",
+              "referenceId": 79,
+              "officialNumber": 79,
+              "pinyin": "hěn",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "冷",
+              "referenceId": 109,
+              "officialNumber": 109,
+              "pinyin": "lěng",
+              "grammarOnly": false
+            }
+          ],
+          "segments": [
+            {
+              "role": "subject",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "role": "predicate",
+              "start": 1,
+              "end": 3
+            }
+          ],
+          "analysisVi": "Xét như đơn vị cấu trúc: 天气 là chủ ngữ; 很冷 nhận xét về thời tiết. Có thể dùng thành câu khi thêm ngữ điệu thích hợp."
+        },
+        {
+          "id": "hsk1-grammar-gap-06-ex-2",
+          "hanzi": "妹妹读书",
+          "pinyinStandard": "mèimei dúshū",
+          "pinyinSpoken": "mèimei dúshū",
+          "meaningVi": "Em gái đọc sách.",
+          "spokenNote": "Giữ thanh theo cách ghi nguồn; không mô phỏng ngữ điệu câu.",
+          "tokens": [
+            {
+              "hanzi": "妹妹",
+              "referenceId": 123,
+              "officialNumber": 123,
+              "pinyin": "mèimei",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "读书",
+              "referenceId": 43,
+              "officialNumber": 43,
+              "pinyin": "dúshū",
+              "grammarOnly": false
+            }
+          ],
+          "segments": [
+            {
+              "role": "subject",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "role": "predicate",
+              "start": 1,
+              "end": 2
+            }
+          ],
+          "analysisVi": "妹妹 nêu người; 读书 nêu hoạt động. Trong bài, 读书 là một token từ vựng và cả phần vị ngữ."
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-gap-06-q-1",
+          "exampleId": "hsk1-grammar-gap-06-ex-1",
+          "promptVi": "Thành phần được nhận xét trong cụm này là gì?",
+          "optionsVi": [
+            "Thời tiết",
+            "Người nói",
+            "Cái áo"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "天气 là chủ ngữ của cụm, còn 很冷 là vị ngữ."
+        },
+        {
+          "id": "hsk1-grammar-gap-06-q-2",
+          "exampleId": "hsk1-grammar-gap-06-ex-2",
+          "promptVi": "Vị ngữ cho biết em gái làm gì?",
+          "optionsVi": [
+            "Uống trà",
+            "Đọc sách",
+            "Đi làm"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "读书 là hoạt động của 妹妹 trong cụm này."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-gap-07",
+      "reverseId": "R1-387-17",
+      "page": 387,
+      "status": "draft",
+      "title": "Câu phi chủ–vị",
+      "focus": "非主谓句",
+      "goal": "Nhận ra phát ngôn độc lập bằng một từ trong ngữ cảnh rõ, không bắt buộc có cấu trúc chủ–vị.",
+      "pattern": "Một từ hoặc cụm không có cấu trúc chủ–vị + ngữ điệu thích hợp.",
+      "explanation": "Một phát ngôn có thể thực hiện chức năng giao tiếp mà không cần cấu tạo thành chủ ngữ và vị ngữ. Trong hai mẫu này, danh từ gọi chú ý vào sự vật và thán từ gọi người khác chú ý được dùng độc lập. Cần phân biệt với câu tỉnh lược, nơi ngữ cảnh có thể cho biết thành phần bị lược.",
+      "pitfall": "Không kết luận mọi câu thiếu chủ ngữ hiển ngôn đều là câu phi chủ–vị. Lời đáp 好！ hoặc mẫu 下雨了 không được dùng ở đây để chấm phân loại duy nhất; cần xem ngữ cảnh và cách phân tích.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-gap-07-ex-1",
+          "hanzi": "火车！",
+          "pinyinStandard": "Huǒchē!",
+          "pinyinSpoken": "Huǒchē!",
+          "meaningVi": "Tàu hỏa kìa!",
+          "spokenNote": "Ngữ điệu gọi chú ý cần luyện nghe riêng.",
+          "tokens": [
+            {
+              "hanzi": "火车",
+              "referenceId": 83,
+              "officialNumber": 83,
+              "pinyin": "huǒchē",
+              "grammarOnly": false
+            }
+          ],
+          "segments": [
+            {
+              "role": "utterance",
+              "start": 0,
+              "end": 1
+            }
+          ],
+          "analysisVi": "Ngữ cảnh: thấy tàu hỏa đang đến và gọi bạn nhìn. Phát ngôn chỉ gồm danh từ 火车, không có một cặp chủ ngữ–vị ngữ hiển ngôn."
+        },
+        {
+          "id": "hsk1-grammar-gap-07-ex-2",
+          "hanzi": "喂！",
+          "pinyinStandard": "Wèi!",
+          "pinyinSpoken": "Wèi!",
+          "meaningVi": "Này!",
+          "spokenNote": "Dùng wèi theo nhãn đề cương và từ điển cho thán từ gọi chú ý trực tiếp; ngữ điệu cần nghe thật. Không chấm biến thể thanh điệu tự động.",
+          "tokens": [
+            {
+              "hanzi": "喂",
+              "referenceId": 218,
+              "officialNumber": 218,
+              "pinyin": "wèi",
+              "grammarOnly": false
+            }
+          ],
+          "segments": [
+            {
+              "role": "utterance",
+              "start": 0,
+              "end": 1
+            }
+          ],
+          "analysisVi": "Ngữ cảnh: gọi một người bạn đang nhìn sang chỗ khác. 喂 là thán từ dùng độc lập để thu hút sự chú ý, không có cấu trúc chủ–vị. Với người lạ hoặc trong tình huống trang trọng, không nên gọi trống không như vậy."
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-gap-07-q-1",
+          "exampleId": "hsk1-grammar-gap-07-ex-1",
+          "promptVi": "Trong ngữ cảnh gọi bạn chú ý, phát ngôn này gồm thành phần nào?",
+          "optionsVi": [
+            "Một cặp chủ ngữ và vị ngữ",
+            "Hai vế có liên từ",
+            "Một danh từ chỉ sự vật"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "火车 là một danh từ được dùng độc lập với ngữ điệu gọi chú ý."
+        },
+        {
+          "id": "hsk1-grammar-gap-07-q-2",
+          "exampleId": "hsk1-grammar-gap-07-ex-2",
+          "promptVi": "Trong tình huống gọi người bạn đang nhìn sang chỗ khác, 喂！ có chức năng gì?",
+          "optionsVi": [
+            "Gọi người bạn chú ý",
+            "Hỏi giờ",
+            "Giới thiệu tên"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Thán từ 喂 được dùng độc lập để thu hút sự chú ý; câu hỏi kiểm tra chức năng trong ngữ cảnh, không kiểm tra thanh điệu."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-gap-08",
+      "reverseId": "R1-387-26",
+      "page": 387,
+      "status": "draft",
+      "title": "Câu tồn hiện với 是",
+      "focus": "存现句",
+      "goal": "Dùng hoặc nhận biết mẫu lấy địa điểm làm mốc rồi giới thiệu sự vật/địa điểm ở đó.",
+      "pattern": "Cụm chỉ nơi chốn + 是 + danh từ hoặc cụm danh từ.",
+      "explanation": "Mẫu tồn hiện ở đây lấy nơi chốn làm điểm xuất phát để cho biết ở vị trí đó là người, vật hoặc địa điểm nào. 是 giúp xác định đối tượng được giới thiệu; phân biệt với câu 是 chỉ phân loại chủ thể và mẫu 有 nêu sự tồn tại hoặc số lượng.",
+      "pitfall": "Không thay 是 bằng 有 trong mọi trường hợp. Hai mẫu có chức năng thông tin khác nhau: 是 xác định đối tượng tại vị trí, 有 giới thiệu sự tồn tại hoặc số lượng; cần xem ngữ cảnh.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-gap-08-ex-1",
+          "hanzi": "这边是学校。",
+          "pinyinStandard": "Zhèbiān shì xuéxiào.",
+          "pinyinSpoken": "Zhèbiān shì xuéxiào.",
+          "meaningVi": "Phía bên này là trường học.",
+          "spokenNote": "Dùng cách ghi 这边 của nguồn; biến thể phát âm cần nghe thật.",
+          "tokens": [
+            {
+              "hanzi": "这边",
+              "referenceId": 280,
+              "officialNumber": 280,
+              "pinyin": "zhèbiān",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "是",
+              "referenceId": 188,
+              "officialNumber": 188,
+              "pinyin": "shì",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "学校",
+              "referenceId": 250,
+              "officialNumber": 250,
+              "pinyin": "xuéxiào",
+              "grammarOnly": false
+            }
+          ],
+          "segments": [
+            {
+              "role": "location",
+              "start": 0,
+              "end": 1
+            },
+            {
+              "role": "copula",
+              "start": 1,
+              "end": 2
+            },
+            {
+              "role": "entity",
+              "start": 2,
+              "end": 3
+            }
+          ],
+          "analysisVi": "这边 là mốc nơi chốn, 是 giới thiệu 学校 ở vị trí đó. Ngữ cảnh: chỉ đường trên một sơ đồ."
+        },
+        {
+          "id": "hsk1-grammar-gap-08-ex-2",
+          "hanzi": "桌子上是我的书。",
+          "pinyinStandard": "Zhuōzi shàng shì wǒ de shū.",
+          "pinyinSpoken": "Zhuōzi shàng shì wǒ de shū.",
+          "meaningVi": "Trên bàn là sách của tôi.",
+          "spokenNote": "Không đổi thanh trong bản đọc đề xuất.",
+          "tokens": [
+            {
+              "hanzi": "桌子",
+              "referenceId": 295,
+              "officialNumber": 295,
+              "pinyin": "zhuōzi",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "上",
+              "referenceId": 175,
+              "officialNumber": 175,
+              "pinyin": "shàng",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "是",
+              "referenceId": 188,
+              "officialNumber": 188,
+              "pinyin": "shì",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "的",
+              "referenceId": 30,
+              "officialNumber": 30,
+              "pinyin": "de",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "书",
+              "referenceId": 190,
+              "officialNumber": 190,
+              "pinyin": "shū",
+              "grammarOnly": false
+            }
+          ],
+          "segments": [
+            {
+              "role": "location",
+              "start": 0,
+              "end": 2
+            },
+            {
+              "role": "copula",
+              "start": 2,
+              "end": 3
+            },
+            {
+              "role": "entity",
+              "start": 3,
+              "end": 6
+            }
+          ],
+          "analysisVi": "Ngữ cảnh: giới thiệu đồ vật ở các vị trí khác nhau. 桌子上 xác định nơi chốn; 我的书 là đối tượng được xác định ở đó."
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-gap-08-q-1",
+          "exampleId": "hsk1-grammar-gap-08-ex-1",
+          "promptVi": "Người nói giới thiệu địa điểm nào ở phía bên này?",
+          "optionsVi": [
+            "Bệnh viện",
+            "Trường học",
+            "Hiệu sách"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "学校 là địa điểm được xác định sau 是."
+        },
+        {
+          "id": "hsk1-grammar-gap-08-q-2",
+          "exampleId": "hsk1-grammar-gap-08-ex-2",
+          "promptVi": "Đâu là mốc nơi chốn trong lời giới thiệu?",
+          "optionsVi": [
+            "Ở trường",
+            "Dưới ghế",
+            "Trên bàn"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "桌子上 là cụm chỉ vị trí; phần sau 是 nêu vật ở đó."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-gap-09",
+      "reverseId": "R1-388-01",
+      "page": 388,
+      "status": "draft",
+      "title": "Câu phức không dùng từ nối",
+      "focus": "不用关联词语的复句",
+      "goal": "Nhận ra hai vế có quan hệ ý nghĩa rõ dù không có liên từ hiển ngôn.",
+      "pattern": "Vế 1，vế 2。 Hai vế liên quan về ý nghĩa nhưng không làm thành phần cú pháp của nhau.",
+      "explanation": "Có thể đặt các vế cạnh nhau để thể hiện quan hệ như song song hoặc đối chiếu mà không nhất thiết dùng từ nối. Trong hai mẫu này, mỗi vế đều có đối tượng và nội dung riêng; ngữ cảnh cho thấy chúng cùng mô tả một tình huống. Dấu phẩy giúp phân đoạn khi viết, nhưng không tự nó chứng minh câu là câu phức.",
+      "pitfall": "Không coi mọi câu có dấu phẩy là câu phức; không buộc thêm từ nối vào mọi câu. Chỉ kiểm nhận diện nghĩa và phân đoạn của hai mẫu, chưa chấm mọi quan hệ giữa các vế.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-gap-09-ex-1",
+          "hanzi": "爸爸上班，妈妈在家。",
+          "pinyinStandard": "Bàba shàngbān, māma zài jiā.",
+          "pinyinSpoken": "Bàba shàngbān, māma zài jiā.",
+          "meaningVi": "Bố đi làm, mẹ ở nhà.",
+          "spokenNote": "Giữ thanh theo nguồn; có khoảng ngắt giữa hai vế.",
+          "tokens": [
+            {
+              "hanzi": "爸爸",
+              "referenceId": 3,
+              "officialNumber": 3,
+              "pinyin": "bàba",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "上班",
+              "referenceId": 176,
+              "officialNumber": 176,
+              "pinyin": "shàngbān",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "妈妈",
+              "referenceId": 114,
+              "officialNumber": 114,
+              "pinyin": "māma",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "在",
+              "referenceId": 271,
+              "officialNumber": 272,
+              "pinyin": "zài",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "家",
+              "referenceId": 86,
+              "officialNumber": 86,
+              "pinyin": "jiā",
+              "grammarOnly": false
+            }
+          ],
+          "segments": [
+            {
+              "role": "clause1",
+              "start": 0,
+              "end": 2
+            },
+            {
+              "role": "clause2",
+              "start": 2,
+              "end": 5
+            }
+          ],
+          "analysisVi": "Vế 1 nói về bố; vế 2 nói về mẹ. Hai vế đặt cạnh nhau để mô tả tình huống gia đình, không có từ nối."
+        },
+        {
+          "id": "hsk1-grammar-gap-09-ex-2",
+          "hanzi": "我喝茶，她喝牛奶。",
+          "pinyinStandard": "Wǒ hē chá, tā hē niúnǎi.",
+          "pinyinSpoken": "Wǒ hē chá, tā hē niúnǎi.",
+          "meaningVi": "Tôi uống trà, cô ấy uống sữa.",
+          "spokenNote": "Giữ thanh theo nguồn; ngắt nhẹ giữa hai vế.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "喝",
+              "referenceId": 77,
+              "officialNumber": 77,
+              "pinyin": "hē",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "茶",
+              "referenceId": 17,
+              "officialNumber": 17,
+              "pinyin": "chá",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "她",
+              "referenceId": 202,
+              "officialNumber": 204,
+              "pinyin": "tā",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "喝",
+              "referenceId": 77,
+              "officialNumber": 77,
+              "pinyin": "hē",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "牛奶",
+              "referenceId": 151,
+              "officialNumber": 151,
+              "pinyin": "niúnǎi",
+              "grammarOnly": false
+            }
+          ],
+          "segments": [
+            {
+              "role": "clause1",
+              "start": 0,
+              "end": 3
+            },
+            {
+              "role": "clause2",
+              "start": 3,
+              "end": 6
+            }
+          ],
+          "analysisVi": "Hai vế mô tả đồ uống của hai người trong cùng tình huống. 她喝牛奶 có cấu trúc chủ–vị riêng, không phải tân ngữ của vế trước."
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-gap-09-q-1",
+          "exampleId": "hsk1-grammar-gap-09-ex-1",
+          "promptVi": "Hai vế lần lượt nói về ai?",
+          "optionsVi": [
+            "Bố rồi mẹ",
+            "Mẹ rồi bố",
+            "Hai người bạn"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "爸爸 mở đầu vế thứ nhất; 妈妈 mở đầu vế thứ hai."
+        },
+        {
+          "id": "hsk1-grammar-gap-09-q-2",
+          "exampleId": "hsk1-grammar-gap-09-ex-2",
+          "promptVi": "Vế thứ hai cho biết điều gì?",
+          "optionsVi": [
+            "Tôi uống sữa",
+            "Cô ấy uống sữa",
+            "Cô ấy uống trà"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Vế thứ hai là 她喝牛奶."
+        }
+      ]
+    }
+  ]
+}

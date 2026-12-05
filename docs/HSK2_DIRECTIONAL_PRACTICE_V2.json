@@ -1,0 +1,516 @@
+{
+  "format": "pvt-hsk2-directional-formative-v2",
+  "status": "same-session-candidate-not-imported",
+  "reviewType": "same-session-ai",
+  "priorExposure": true,
+  "approved": false,
+  "scorePolicy": "none",
+  "scope": "physical-direction-only",
+  "source": {
+    "version": "v1",
+    "gitPins": [
+      {
+        "path": "docs/HSK2_DIRECTIONAL_PRACTICE.json",
+        "sha": "bfc541b4c80075da6fb62854a447897c323a4fb55374164ca950afcaf7a1f1e8"
+      },
+      {
+        "path": "docs/HSK2_DIRECTIONAL_PRACTICE_LEARNER.md",
+        "sha": "455b36ecdce7f28abf0a5cb3338c3229ecd9f9f3d227f5da477ee55304a8fcc1"
+      },
+      {
+        "path": "docs/HSK2_DIRECTIONAL_PRACTICE_ANSWERS.md",
+        "sha": "678186f35425992a323259cc97b62bda521f820e30db4558d94f20f2a8311336"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_PARTIAL_REVIEW_02.json",
+        "sha": "9c0a801fe2aca2e1e07d161915dff16904b844065f4fc99c6e8bfbcd46147aa3"
+      },
+      {
+        "path": "docs/HSK2_DIRECTIONAL_SUPPLEMENT.json",
+        "sha": "2bd4f655c3e254ec01aa38d7530c561182113fa456738123704742a1b9224dc5"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_REVERSE.json",
+        "sha": "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe"
+      }
+    ],
+    "scopeRevision": "project-pdf-d8b66465",
+    "scopePage": 390,
+    "scopePrintedPage": 387
+  },
+  "layout": {
+    "kind": "fixed-reproducible-interleaved-edition",
+    "seed": 20261206,
+    "attempt": 10,
+    "originalPositions": [
+      12,
+      3,
+      17,
+      9,
+      8,
+      15,
+      1,
+      20,
+      6,
+      11,
+      14,
+      4,
+      18,
+      7,
+      10,
+      21,
+      5,
+      13,
+      2,
+      16,
+      19
+    ],
+    "notRandomizedAssessment": true
+  },
+  "revisionNotes": [
+    {
+      "id": "R2-390-15-F02",
+      "fields": [
+        "contextVi"
+      ],
+      "reason": "Nêu rõ người nói ở lại và vật rời khỏi điểm quy chiếu."
+    },
+    {
+      "id": "R2-390-16-F08",
+      "fields": [
+        "contextVi"
+      ],
+      "reason": "Phân biệt quay về nơi đã biết với chỉ đi qua."
+    },
+    {
+      "id": "R2-390-17-F09",
+      "fields": [
+        "feedback"
+      ],
+      "reason": "Lời giải cũ chưa nêu rõ hướng ra xa của 去."
+    },
+    {
+      "id": "R2-390-17-F11",
+      "fields": [
+        "feedback"
+      ],
+      "reason": "Giới hạn cách giải thích 过 vào tình huống cụ thể."
+    },
+    {
+      "id": "R2-390-17-F12",
+      "fields": [
+        "contextVi"
+      ],
+      "reason": "Khắc phục việc vị trí ban đầu của người nghe chưa được nêu; tách tình huống khỏi 过来."
+    },
+    {
+      "id": "R2-390-17-F17",
+      "fields": [
+        "contextVi"
+      ],
+      "reason": "Mô tả tư thế và hướng vận động tích cực, bỏ lời loại trừ đáp án quá trực tiếp."
+    }
+  ],
+  "instructions": "Chọn một trong hai bổ ngữ theo tình huống và góc nhìn đã cho; đây là bài tự luyện nhận biết không tính điểm. Không suy rộng thành quy tắc cho mọi ngữ cảnh.",
+  "items": [
+    {
+      "id": "R2-390-17-F12",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-P2",
+      "sourceKind": "historical",
+      "contextVi": "Người nói và người nghe đang đứng cùng một bên đường. Người nói chỉ một vị trí ở bên kia đường và mời người nghe đi sang vị trí đó; người nói vẫn đứng nguyên. Giữ góc nhìn tại chỗ người nói.",
+      "stem": "请你走___。",
+      "choices": [
+        "过去",
+        "过来"
+      ],
+      "choiceReferenceIds": [
+        350,
+        348
+      ],
+      "answer": 0,
+      "feedback": "过 chỉ chuyển sang phía bên kia, 去 hướng ra xa điểm quy chiếu. 过来 hướng về điểm quy chiếu. 过去 ở đây không phải danh từ chỉ quá khứ.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-16-F03",
+      "unit": "R2-390-16",
+      "sourceExampleId": "R2-390-16-T01",
+      "sourceKind": "supplement",
+      "contextVi": "Anh ấy đi bộ từ tầng dưới lên tầng trên của cùng tòa nhà.",
+      "stem": "他走___楼了。",
+      "choices": [
+        "下",
+        "上"
+      ],
+      "choiceReferenceIds": [
+        226,
+        175
+      ],
+      "answer": 1,
+      "feedback": "上 biểu thị chuyển động lên cao; 下 biểu thị chuyển động xuống thấp.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F17",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T07",
+      "sourceKind": "supplement",
+      "contextVi": "Đứa trẻ ban đầu nằm ngửa trên giường. Sau đó đứa trẻ nâng thân trên lên thành tư thế ngồi trên giường.",
+      "stem": "孩子坐___了。",
+      "choices": [
+        "起来",
+        "下来"
+      ],
+      "choiceReferenceIds": [
+        418,
+        458
+      ],
+      "answer": 0,
+      "feedback": "坐起来 diễn tả nâng thân người từ tư thế nằm thành tư thế ngồi; không phải chuyển động xuống. Không hiểu 起来 trong mọi trường hợp là hướng về người nói.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F09",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-P1",
+      "sourceKind": "historical",
+      "contextVi": "Người nói đứng ngoài phòng, anh trai chạy từ trong phòng ra phía người nói. Giữ góc nhìn của người nói.",
+      "stem": "哥哥跑___了。",
+      "choices": [
+        "出来",
+        "出去"
+      ],
+      "choiceReferenceIds": [
+        318,
+        320
+      ],
+      "answer": 0,
+      "feedback": "出 chỉ từ trong ra ngoài; 来 chỉ hướng về điểm quy chiếu đã chọn. 出去 cũng chỉ đi ra ngoài nhưng hướng ra xa điểm quy chiếu. Trong tình huống đã cho, chọn 出来.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-16-F08",
+      "unit": "R2-390-16",
+      "sourceExampleId": "R2-390-16-P2",
+      "sourceKind": "historical",
+      "contextVi": "Cô ấy đã rời trường đi nơi khác. Nay cô ấy chạy trở lại trường và dừng ở đó; trường là điểm đến chứ không phải mốc đi ngang qua.",
+      "stem": "她跑___学校了。",
+      "choices": [
+        "回",
+        "过"
+      ],
+      "choiceReferenceIds": [
+        81,
+        347
+      ],
+      "answer": 0,
+      "feedback": "回 biểu thị trở lại một nơi đã biết; 过 chỉ đi qua mốc trong cách dùng đang đối chiếu.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F15",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T05",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói ở trong lớp, giáo viên từ ngoài lớp bước vào phía người nói. Giữ góc nhìn của người nói.",
+      "stem": "老师走___了。",
+      "choices": [
+        "进去",
+        "进来"
+      ],
+      "choiceReferenceIds": [
+        373,
+        372
+      ],
+      "answer": 1,
+      "feedback": "进 là vào trong, 来 hướng về điểm quy chiếu. 进去 hướng ra xa điểm đó.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-15-F01",
+      "unit": "R2-390-15",
+      "sourceExampleId": "R2-390-15-P1",
+      "sourceKind": "historical",
+      "contextVi": "Người nói đang ở nhà. Anh ấy mang sách từ nơi khác đến giao tại nhà người nói. Giữ góc nhìn của người nói.",
+      "stem": "他送___一本书。",
+      "choices": [
+        "来",
+        "去"
+      ],
+      "choiceReferenceIds": [
+        106,
+        167
+      ],
+      "answer": 0,
+      "feedback": "来 bổ sung hướng mang vật tới điểm nhận được chọn; 去 thể hiện hướng rời xa điểm quy chiếu.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F20",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T10",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói ở tầng dưới, em trai chạy từ tầng trên xuống phía người nói. Giữ góc nhìn của người nói.",
+      "stem": "弟弟跑___了。",
+      "choices": [
+        "下来",
+        "下去"
+      ],
+      "choiceReferenceIds": [
+        458,
+        460
+      ],
+      "answer": 0,
+      "feedback": "下 chỉ xuống thấp, 来 hướng về điểm quy chiếu. 下去 hướng ra xa điểm đó.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-16-F06",
+      "unit": "R2-390-16",
+      "sourceExampleId": "R2-390-16-T03",
+      "sourceKind": "supplement",
+      "contextVi": "Đứa trẻ ở trong phòng, chạy qua cửa ra ngoài phòng.",
+      "stem": "孩子跑___房间了。",
+      "choices": [
+        "出",
+        "进"
+      ],
+      "choiceReferenceIds": [
+        316,
+        370
+      ],
+      "answer": 0,
+      "feedback": "出 chỉ chuyển động từ trong ra ngoài phòng; 进 chỉ hướng ngược lại.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F11",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T02",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói đứng bên này, mời người nghe ở phía bên kia đi sang chỗ mình. Giữ góc nhìn của người nói.",
+      "stem": "请你走___。",
+      "choices": [
+        "过去",
+        "过来"
+      ],
+      "choiceReferenceIds": [
+        350,
+        348
+      ],
+      "answer": 1,
+      "feedback": "Trong tình huống này, 过 chỉ chuyển từ phía bên kia sang phía người nói, 来 thể hiện hướng về điểm quy chiếu. 过去 dùng cho hướng sang phía xa trong cặp đang xét.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F14",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T04",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói ở lại nơi gặp mặt, chị gái đi bộ trở về nhà ở nơi khác. Giữ góc nhìn của người nói.",
+      "stem": "姐姐走___了。",
+      "choices": [
+        "回来",
+        "回去"
+      ],
+      "choiceReferenceIds": [
+        361,
+        362
+      ],
+      "answer": 1,
+      "feedback": "回 là trở lại, 去 hướng ra xa điểm quy chiếu. 回来 hướng về điểm đó.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-16-F04",
+      "unit": "R2-390-16",
+      "sourceExampleId": "R2-390-16-T02",
+      "sourceKind": "supplement",
+      "contextVi": "Cô ấy đi bộ từ tầng trên xuống tầng dưới của cùng tòa nhà.",
+      "stem": "她走___楼了。",
+      "choices": [
+        "下",
+        "上"
+      ],
+      "choiceReferenceIds": [
+        226,
+        175
+      ],
+      "answer": 0,
+      "feedback": "下 biểu thị chuyển động xuống thấp; 上 biểu thị chuyển động lên cao.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F18",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T08",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói ở tầng trên, người nghe ở tầng dưới; người nói mời người nghe đi lên phía mình. Giữ góc nhìn của người nói.",
+      "stem": "你走___吧。",
+      "choices": [
+        "上去",
+        "上来"
+      ],
+      "choiceReferenceIds": [
+        427,
+        425
+      ],
+      "answer": 1,
+      "feedback": "上 chỉ lên cao, 来 hướng về điểm quy chiếu. 上去 hướng ra xa điểm đó.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-16-F07",
+      "unit": "R2-390-16",
+      "sourceExampleId": "R2-390-16-T04",
+      "sourceKind": "supplement",
+      "contextVi": "Anh ấy đi bộ ngang qua cổng trường trên đường đi tiếp, không quay trở lại cổng trường.",
+      "stem": "他走___了学校门口。",
+      "choices": [
+        "回",
+        "过"
+      ],
+      "choiceReferenceIds": [
+        81,
+        347
+      ],
+      "answer": 1,
+      "feedback": "过 (guò, ref347) biểu thị đi ngang qua mốc không gian; 回 chỉ trở lại nơi đã biết. Không dùng trợ từ kinh nghiệm guo ref351.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F10",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T01",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói đứng trong phòng, cô ấy chạy từ trong phòng ra ngoài, rời xa người nói. Giữ góc nhìn của người nói.",
+      "stem": "她跑___了。",
+      "choices": [
+        "出去",
+        "出来"
+      ],
+      "choiceReferenceIds": [
+        320,
+        318
+      ],
+      "answer": 0,
+      "feedback": "出 là ra ngoài, 去 là hướng ra xa điểm quy chiếu. 出来 hướng về điểm quy chiếu.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F21",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T11",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói ở tầng trên, anh ấy đi xuống tầng dưới, xa người nói. Giữ góc nhìn của người nói.",
+      "stem": "他走___了。",
+      "choices": [
+        "下去",
+        "下来"
+      ],
+      "choiceReferenceIds": [
+        460,
+        458
+      ],
+      "answer": 0,
+      "feedback": "下 chỉ xuống thấp, 去 hướng ra xa điểm quy chiếu. 下来 hướng về điểm đó.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-16-F05",
+      "unit": "R2-390-16",
+      "sourceExampleId": "R2-390-16-P1",
+      "sourceKind": "historical",
+      "contextVi": "Anh ấy ở ngoài lớp, bước qua cửa vào bên trong lớp.",
+      "stem": "他走___教室了。",
+      "choices": [
+        "出",
+        "进"
+      ],
+      "choiceReferenceIds": [
+        316,
+        370
+      ],
+      "answer": 1,
+      "feedback": "进 chỉ chuyển động từ ngoài vào trong lớp; 出 chỉ hướng ngược lại.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F13",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T03",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói ở nhà, bố đi bộ từ nơi khác trở về nhà, phía người nói. Giữ góc nhìn của người nói.",
+      "stem": "爸爸走___了。",
+      "choices": [
+        "回来",
+        "回去"
+      ],
+      "choiceReferenceIds": [
+        361,
+        362
+      ],
+      "answer": 0,
+      "feedback": "回 là trở lại, 来 hướng về điểm quy chiếu. 回去 hướng ra xa điểm đó.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-15-F02",
+      "unit": "R2-390-15",
+      "sourceExampleId": "R2-390-15-P2",
+      "sourceKind": "historical",
+      "contextVi": "Người nói đang ở nhà và trao một món đồ cho người nghe. Người nói muốn người nghe mang món đồ đó sang một nơi khác để xem; người nói vẫn ở nhà. Giữ điểm quy chiếu tại nơi trao đồ.",
+      "stem": "你拿___看吧。",
+      "choices": [
+        "来",
+        "去"
+      ],
+      "choiceReferenceIds": [
+        106,
+        167
+      ],
+      "answer": 1,
+      "feedback": "去 bổ sung hướng mang vật sang nơi khác để xem; 来 không phù hợp với điểm quy chiếu đã nêu.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F16",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T06",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói ở ngoài phòng, đứa trẻ chạy từ ngoài vào trong phòng, xa người nói. Giữ góc nhìn của người nói.",
+      "stem": "孩子跑___了。",
+      "choices": [
+        "进来",
+        "进去"
+      ],
+      "choiceReferenceIds": [
+        372,
+        373
+      ],
+      "answer": 1,
+      "feedback": "进 là vào trong, 去 hướng ra xa điểm quy chiếu. 进来 hướng về điểm đó.",
+      "mode": "formative-only-no-score"
+    },
+    {
+      "id": "R2-390-17-F19",
+      "unit": "R2-390-17",
+      "sourceExampleId": "R2-390-17-T09",
+      "sourceKind": "supplement",
+      "contextVi": "Người nói ở tầng dưới, em gái đi lên tầng trên, xa người nói. Giữ góc nhìn của người nói.",
+      "stem": "妹妹走___了。",
+      "choices": [
+        "上来",
+        "上去"
+      ],
+      "choiceReferenceIds": [
+        425,
+        427
+      ],
+      "answer": 1,
+      "feedback": "上 chỉ lên cao, 去 hướng ra xa điểm quy chiếu. 上来 hướng về điểm đó.",
+      "mode": "formative-only-no-score"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "format": "pvt-hsk1-l2-length-balance-v1",
+  "status": "candidate-not-applied-to-source",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "sourcePins": [
+    "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385",
+    "ddd52587f7abe0e43ff375b8ea1c8bd1eacc99f89af891c28fa1404326c6c957",
+    "85d0b7bc21b3fe18f587f14ae8c7bbb902cd9d01b7d3e3ab62014e84da6baa70"
+  ],
+  "scope": "correct-response-wording-only",
+  "gates": {
+    "language": "pending",
+    "pinyin": "pending",
+    "difficulty": "pending",
+    "accessibility": "pending",
+    "audio": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "changes": [
+    {
+      "slot": 6,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-06",
+      "answerId": "B",
+      "text": {
+        "zh": "我坐车去医院。",
+        "pinyin": "Wǒ zuò chē qù yīyuàn.",
+        "referenceIds": [
+          221,
+          298,
+          20,
+          167,
+          257
+        ]
+      }
+    },
+    {
+      "slot": 7,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-07",
+      "answerId": "A",
+      "text": {
+        "zh": "我不认识他。",
+        "pinyin": "Wǒ bù rènshi tā.",
+        "referenceIds": [
+          221,
+          13,
+          171,
+          200
+        ]
+      }
+    },
+    {
+      "slot": 8,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-08",
+      "answerId": "C",
+      "text": {
+        "zh": "我想买两本书。",
+        "pinyin": "Wǒ xiǎng mǎi liǎng běn shū.",
+        "referenceIds": [
+          221,
+          233,
+          116,
+          111,
+          10,
+          190
+        ]
+      }
+    },
+    {
+      "slot": 9,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-09",
+      "answerId": "A",
+      "text": {
+        "zh": "晚上八点回家。",
+        "pinyin": "Wǎnshang bā diǎn huí jiā.",
+        "referenceIds": [
+          217,
+          2,
+          33,
+          81,
+          86
+        ]
+      }
+    },
+    {
+      "slot": 10,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-10",
+      "answerId": "B",
+      "text": {
+        "zh": "衣服是我姐姐的。",
+        "pinyin": "Yīfu shì wǒ jiějie de.",
+        "referenceIds": [
+          255,
+          188,
+          221,
+          92,
+          30
+        ]
+      }
+    }
+  ]
+}

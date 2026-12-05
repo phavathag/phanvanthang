@@ -1,0 +1,581 @@
+{
+  "format": "pvt-dev2019-source-parity-v1",
+  "candidateCommit": "bd5690f953054e71bcec79bb420efb2410510edc0abdea2209fc70479f4c626f",
+  "candidateTree": "585afc259d201ae54c4095cfc15ff4638c982fae83ee98d6fb454a60c1795a75",
+  "scope": "tracked-source-plus-six-build-scripts",
+  "entries": [
+    {
+      "path": ".nojekyll",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5739035bedeba9615f3406b3f5e3e7881d440616941f5b5918eab90f14428019"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "350ddecd8ca27245fdaf74d9dbc1a97ee25a422109a9ba8acc45c962e3a09475"
+    },
+    {
+      "path": "architecture-preview/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffde7e49b00739f3805b3865cbf8e2edb22b824dba0c67d45f5e95141268ab9d"
+    },
+    {
+      "path": "architecture-preview/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8218a507629defeda1dc0787ec095e1823c084c8f33e3d660c2a7f3c2a4f0ab"
+    },
+    {
+      "path": "architecture-preview/data-layer/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6230f17e96cb7624f3a5ec1972a04c419efc5b74ccbcf8f9ff128b9669a65914"
+    },
+    {
+      "path": "architecture-preview/data-layer/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfd5eba23a62a0550b6985688787bc916644c62a878f8dd3db55dd54da5886e6"
+    },
+    {
+      "path": "architecture-preview/data-layer/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5850dbd64bb54d96c870decffd77c505c11c010e3164e5b8f17b5314ace26208"
+    },
+    {
+      "path": "architecture-preview/data-layer/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa8ada5386192e994cee9e7daa73fbcf6940df485603192beb959356685cf0ba"
+    },
+    {
+      "path": "architecture-preview/data-layer/src/backend.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dc0793c8b0cb20f973c9aec5f636070991ccabeb5f6caea2ef413c88c185fa4"
+    },
+    {
+      "path": "architecture-preview/data-layer/src/qa.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c3aaf5830489354c59b739a2f96c16e4673a923756abad1450fe223ad134b78"
+    },
+    {
+      "path": "architecture-preview/data-layer/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12efb0ee6218bb216a9668b4658e914b781b57b2eebd8ab80c99fffa3464d46a"
+    },
+    {
+      "path": "architecture-preview/data-layer/vite.config.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "112e1035c3bf60e94545b953a0635242b18472cd377e9d74ea249dc5f7b5b702"
+    },
+    {
+      "path": "architecture-preview/hanzi/NOTICE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5eb23ec7e4afc5db5fc8916c58f2be686f02fbee01c37d13bfba9bdab59df24"
+    },
+    {
+      "path": "architecture-preview/hanzi/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8757a3b248efa9e81dbb8045ac68ecfff18bcfa788d926789ba5aaa2d5b430cf"
+    },
+    {
+      "path": "architecture-preview/hanzi/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f89042820e6b4dcbbaa1d6063ed123acc17ba2c7d5059b8ed2e3c4630649279f"
+    },
+    {
+      "path": "architecture-preview/hanzi/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21b6de3140a7aaa44e57ee416abcaddada0c5c9f3c7e124dfc2aeb3a909b817f"
+    },
+    {
+      "path": "architecture-preview/hanzi/practice.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f97dda2f9661ad6f107f5988f25c8bdfc5170d21f899f39ef1998b2d22ab263"
+    },
+    {
+      "path": "architecture-preview/hanzi/practice.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "357a7ae28c794d214a84b979f07017e3ee4903a8ea5caeaca3c6700b4b73cf84"
+    },
+    {
+      "path": "architecture-preview/hanzi/practice.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a559156bca3db42e6f52c629829537ab19d8ee0358bb828d6d2f4390ca9d6b66"
+    },
+    {
+      "path": "architecture-preview/hanzi/prepare.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c126cb66ddddb0ebe8fcd9810e058c94954f9f380265aa5a25732b2db0b6ba33"
+    },
+    {
+      "path": "architecture-preview/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9700798bb5f97ffca08e56b4165c939bceb6cae880211e8f2d7fc361e7b4a81e"
+    },
+    {
+      "path": "architecture-preview/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "624e961cd5cd2afe11e8ec1b4cde3e6ddc390a9e6c025fd4199551766d48b2d1"
+    },
+    {
+      "path": "architecture-preview/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d97a92b867a87b68ba6892aa72b1045d69fffebbc124cbccfb228a37af1d6bb"
+    },
+    {
+      "path": "architecture-preview/pwa/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16ee773fc0c95c6604c21773dff3493e57396b3d00e4b9430a3086b24d6471c2"
+    },
+    {
+      "path": "architecture-preview/pwa/build.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba0e26f23ff0ffe8a01ad37ab612d51ddf2523647ea0d3e76e17302b689928e2"
+    },
+    {
+      "path": "architecture-preview/pwa/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8ee1349d2f9a8476735c343f2a0cc6924fc88b1f881fdfc57a3ce37a411ae5e"
+    },
+    {
+      "path": "architecture-preview/pwa/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6ffb343e7016ded2d08ad0d9cf8a9284f964497f6218dcc44a0e74bb514be58"
+    },
+    {
+      "path": "architecture-preview/scripts/prepare-fsrs.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d758d6c6ebe860b0618fe945ce9532d252a34bf09b4ad4aa436e26642125588"
+    },
+    {
+      "path": "architecture-preview/src/assessment-questions.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "409f099b1eac64861ab84a2e33627bcb405d76e6e6e51fa202f5af5e64422780"
+    },
+    {
+      "path": "architecture-preview/src/checkpoint-validation.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35fd2d209865ed4f83d6c0a6994324552edac44879e6c58f1a94b985317296a4"
+    },
+    {
+      "path": "architecture-preview/src/checkpoint.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21e0fa463ff48cf7c5ce1b4fc23926b19591f6dc47662a2e33cd94f55e5d5d19"
+    },
+    {
+      "path": "architecture-preview/src/content-feedback-view.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c2e0b2cad3e25625a054771f38732df61f8afde770a4e6f210638423d14d9f5"
+    },
+    {
+      "path": "architecture-preview/src/content-feedback.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec70466a0555eb16e594a619a814456d4a664baa3a34aa4fb1ede28a0d0bbac1"
+    },
+    {
+      "path": "architecture-preview/src/local-speech.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d92b6d4d0dce72e3600628df2fa9b304d3031ca840bcfca393558c1dc2408de3"
+    },
+    {
+      "path": "architecture-preview/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70945cb91cd93d4ae1287b827fbdcf68aeeac36b84926c76ab50b563f36abf3e"
+    },
+    {
+      "path": "architecture-preview/src/pwa-status.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6831b6d8ec214be4720e51dbfd6746cac70dc5dffd871d28bc4360c26288ce3d"
+    },
+    {
+      "path": "architecture-preview/src/runtime.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "436bc81957b8d4cca5412007069bb74284846c10f757e77b1ee9fe449fef1502"
+    },
+    {
+      "path": "architecture-preview/src/study-store.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9023925a3dc32e29a94575395b7e36f123c3aab862475e9120eea881231817cd"
+    },
+    {
+      "path": "architecture-preview/src/study.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53c2c4b32c3441b41a7289a3042ff00135efe25ef7204f2f4bba4ef7ff7fa537"
+    },
+    {
+      "path": "architecture-preview/src/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d8d86182d4a3774ce014478bada5228d54586938065517be849526a2c4ba3ec"
+    },
+    {
+      "path": "architecture-preview/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0250064f5e5ba49158070773f3f6aaa89f5bef476b66ffd9f93d52e036c60b5"
+    },
+    {
+      "path": "architecture-preview/unit-tests/.npmrc",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e3b3ebb841620961b991c9365462947f2c876918ae1484146d40a0008913bca"
+    },
+    {
+      "path": "architecture-preview/unit-tests/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae1669f1abe4d7df19e651c8474e6a2b4660772f0f8f98802383b70a22f5e522"
+    },
+    {
+      "path": "architecture-preview/unit-tests/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d0f9831251bf3d9f13baec2252c0b141b9fe9e72cfd7d577864dbd3fd96fc4c"
+    },
+    {
+      "path": "architecture-preview/unit-tests/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d929b6bc2690ac707042559b80cfd235d4950fcaf0e07c5afe7eddc83e2dd229"
+    },
+    {
+      "path": "architecture-preview/unit-tests/review-session.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f8bb5efb542f86cc04ec177c06467387d4893d83d5edaec2a4a34138d8cd82b"
+    },
+    {
+      "path": "architecture-preview/unit-tests/vitest.config.mts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2ea850f68c0a75f8508bfd74c924a11e24697b1fd0d23143773e06498ced951"
+    },
+    {
+      "path": "architecture-preview/unit-tests/workspace.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a841118523912c717b285a95da8254a95938c949b4bdf7d1cb38f47b06ed371"
+    },
+    {
+      "path": "architecture-preview/vite.config.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8812256b931d9faa58b88a785946956407c91a0b138ef5be940f4e273f65803"
+    },
+    {
+      "path": "assets/app-icon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "804a0ef588fd9bbefef9bef757f1a42348e4fc10a3cd2a0b17dbf546ca1786d8"
+    },
+    {
+      "path": "content/foundation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529"
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56520af85ca5588b4f05cc170f216bfaba4c9921b9a623583b444fefe7c1fd46"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01d077d7ab0305d4401ca8fecd203b8d433fc1f6cac2dd21dcc32de97acd91bd"
+    },
+    {
+      "path": "scripts/build-v3-preview.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce738f7fdd47f0a6be3e072945285fd0a2e1bf570ccc1af6cf6c43acbdd329c4"
+    },
+    {
+      "path": "scripts/fsrs-bundle.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f36edbb96091b0b5ba32aa4a3bf4abe2bb3d366e3b8c0d7af82290fe5166a21f"
+    },
+    {
+      "path": "scripts/preview-release.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d494b73fa760e123aaa6ace85f32923224f373c3fb71698f016c8e92f086bd6a"
+    },
+    {
+      "path": "scripts/pwa-release.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03ccd10729e32f5d0e69ebeb4e78fd0e7629d93363327285ef660c838ac86ef5"
+    },
+    {
+      "path": "scripts/sync-core.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97a79d86472b2fdbcdeaf47b774da90223dfa293a242e400751bcb1f0144733e"
+    },
+    {
+      "path": "scripts/verify-architecture-lock.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe40cd20c1526629608381bf8dd5fa350d4638a10db9d9d8eeb497346db170fe"
+    },
+    {
+      "path": "src/backup-input.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "611466c1da4ccefd73355a15e760593888791590ee4f09aee7627cb9a4b13fe6"
+    },
+    {
+      "path": "src/core/learning.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92518140ee6f0f70372a9dbaf82441888bee16449107cf3ab4c17d508b7097d4"
+    },
+    {
+      "path": "src/preview/bootstrap.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16e9246229b308aad304350d885818f595615e25b789d879b20ac576f0c45f08"
+    },
+    {
+      "path": "src/preview/events.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f046af633b30669f1c354be85a11feea509cc5ba3658f4ea024f6109cc0196f1"
+    },
+    {
+      "path": "src/review/fsrs-adapter.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14a9c6bbf0407f5bf18b89b704c597aa3df1bc62f517f7259e1ee9df103a2d39"
+    },
+    {
+      "path": "src/review/model.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bfab9daa34a05a819f7586d02ae911169e96ed6ee6c9426a0bd6c6bf482a986"
+    },
+    {
+      "path": "src/review/panel.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e487d0e13307d3d7a37d04201206398fde5181bcb92c4d7c3d36fdb8e3f40244"
+    },
+    {
+      "path": "src/review/session.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "443772f1e8b7cb790342b24a7398e50ddd628e3bce31c01bbf31b4bd0f433753"
+    },
+    {
+      "path": "src/review/state.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94027aa12c3a6e4a926b7f812d6435697aae686d0d768911c512e0f183fa8a06"
+    },
+    {
+      "path": "src/review/storage.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cc6ad6473b9aaba68f591d76b08b530557e94d5a647ae4879fcd53d8c0c4766"
+    },
+    {
+      "path": "src/review/v8-error.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39c1eb8329c38d23d03d3762bd1aa3b8048f634edf9edb6cfb0bdd0b4d9f3588"
+    },
+    {
+      "path": "sw.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82577f846c5c635935714a1a698c633b219cc5e7ab5bc27c81b73bdfcd8e2b59"
+    },
+    {
+      "path": "tsconfig.core.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5093f7c4a81a84c375048853760394212be8f635bc849ac517b10935a6c38f66"
+    },
+    {
+      "path": "tsconfig.fsrs.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16e14da73c2c80140e11cd44a3ac1f438374479eec1e8311bac874cf1bf31cff"
+    },
+    {
+      "path": "vendor/ts-fsrs/LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48b8c6d11b22bc36c7b36427b1ac4b7bd5e92f21cb20b512dc23e4245c5e1bd2"
+    },
+    {
+      "path": "vendor/ts-fsrs/UPSTREAM.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d0af7565b5071e7176f9beaed91b22ec69e12b934bb5843370c162ff907307b"
+    },
+    {
+      "path": "vendor/ts-fsrs/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "934f03cad32ff4dcf6f38142be2df01c3d5f01785f471209d85c095bafbc43b2"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/abstract_scheduler.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ba6af05f96cd03c155714c24a3f493722bc1a95e2ed96a54b532d1e76fddd8c"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/alea.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d4aa61a9de4f8f83c7089521dc30ba7c0a8a5a73bb493a7643a2bca285262b"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/algorithm.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6213595fa20fef63b51a5d651b235b4e691ce7adea8e059f197c4b8cb8b601a"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/constant.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53dc485a21afdf17e7aca05f8c0ce09f5140898cd59b6a92834b888c28319b07"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/convert.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71bf174fdc117148bac81e011e2f9d57a6d09b91d950b271523c8d2567caa214"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/default.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88d4367fa978e0df16e61423c7b9ae64fbe22bc776cac37f5a460aff5e09c91b"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/error.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a96d771a5df4458bea393ad98ba93be8a6451b5158d0de3dbda6f733c71e09c"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/fsrs.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3a2c0e1be0b905941cb9af8db8da5f9504f9208b11060a176df00ab6e686921"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/help.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3605cb2a5618314df958c5bc1fa3bc5453f535cdab855b41d041744a603f49e"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/impl/basic_scheduler.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a1b594614e6a395e9917bd84ec2ef2a1ebfe7c273b5c3e8bd5dd10a12532c2f"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/impl/long_term_scheduler.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef56ac6123c5f7780b8ffac20032e4020b9ce72aeb8caa52c791ec8ddf4019ba"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a4de06436e68081dc9b331038bdbb1098f8826a8dbb0ea5d8421f1023f5c50b"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/models.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c51323ca84e9b4e2fe91caf2a424910e3e97d822ee5ca0b12948eb03a9b7d47e"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/reschedule.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b5f114e6f8d1b7a80250f73557c16d6094af1475bdf2f4fae528686d08f52c9"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/strategies/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf1fedda643514f96e3e7aa2e155eb18b8c82ff9860426a44e30281722105440"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/strategies/learning_steps.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09cc99ea4cfc0643b0b1e6ac3c4e5c8bb53da55cdfaa4d3386f3e7ded9fbefe5"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/strategies/seed.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f57cdd102f0889e5108a46f3b00887cd883be238301142012a40be6426d5d03"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/strategies/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1b3defdd1960160a79cd402872852444472209584b39eb7620909a49eaaa837"
+    },
+    {
+      "path": "vendor/ts-fsrs/src/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "030bc64303b07bdad579d174cc2508eb1c33592dd81877d14e5a16bb5bd297ae"
+    }
+  ],
+  "approval": "NOT APPROVED",
+  "externalVerifyPair": "NOT VERIFIED",
+  "physicalQA": "NOT RUN"
+}

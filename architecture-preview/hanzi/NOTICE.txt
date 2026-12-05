@@ -1,0 +1,6 @@
+PHAN VAN THANG - Foundation stroke practice, Dev.19
+Hanzi Writer 3.7.3: https://github.com/chanind/hanzi-writer (MIT; upstream license retained in MIT.txt).
+Hanzi Writer Data 2.0.1: https://github.com/chanind/hanzi-writer-data
+Source: Make Me a Hanzi, https://github.com/skishore/makemeahanzi, derived from Arphic fonts, copyright (C) 1999 Arphic Technology Co., Ltd.
+Glyph JSON files are unmodified copies selected from hanzi-writer-data 2.0.1; filenames use Unicode hexadecimal code points. The index records original glyph hashes, sizes and stroke counts. The complete unaltered ARPHICPL.TXT accompanies the subset. Recipients may redistribute under that license; no warranty. The practice application is independent of the glyph data.
+Rebuild: install the pinned package here, then node prepare.mjs. No runtime CDN.

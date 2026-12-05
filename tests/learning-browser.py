@@ -1,0 +1,307 @@
+"""Real DEV.17 React study workspace on both engines; storage forbidden."""
+import json
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright, expect
+from assessment_retry_qa import radio_order, retry_with_known_order
+
+ROOT = Path(__file__).resolve().parents[1]
+CAT = json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))
+FIRST = CAT['lessons'][0]
+SECOND = CAT['lessons'][1]
+server = ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=ROOT))
+Thread(target=server.serve_forever,daemon=True).start()
+base = f'http://127.0.0.1:{server.server_port}/architecture-preview/dist/'
+try:
+    with sync_playwright() as p:
+        for engine in ('chromium','webkit'):
+            browser=getattr(p,engine).launch()
+            context=browser.new_context(viewport={'width':375,'height':812},accept_downloads=True)
+            context.add_init_script("""for(const name of ['indexedDB','localStorage','sessionStorage']){
+                Object.defineProperty(window,name,{get(){throw Error(name+' forbidden')}});
+            }""")
+            # Synthetic local speech. No real audio, no microphone, no remote voice.
+            context.add_init_script("""(() => {
+                const qa={voices:[{lang:'zh-CN',localService:false,name:'remote'},
+                    {lang:'cmn-Hans-CN',localService:true,name:'local Mandarin'}],
+                    calls:[],cancels:0,last:null};
+                window.__pvtReviewSpeechQA=qa;
+                class Utterance {constructor(text){this.text=text;this.voice=null;this.lang='';this.rate=1}}
+                Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,writable:true,value:Utterance});
+                Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+                    getVoices:()=>qa.voices.slice(),
+                    speak(u){qa.last=u;qa.calls.push({text:u.text,lang:u.lang,voice:u.voice?.name,
+                        local:u.voice?.localService,rate:u.rate})},
+                    cancel(){qa.cancels++;qa.last?.onerror?.()}
+                }});
+            })()""")
+            page=context.new_page()
+            errors=[]
+            requests=[]
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            page.on('request',lambda r:requests.append(r.url))
+            page.goto(base+'#/study')
+            page.get_by_role('button',name='Bắt đầu phiên trống').click()
+            expect(page.get_by_text('15 phút · 0 thẻ ôn · 6 từ mới',exact=True)).to_be_visible()
+            # Empty review is a result, not a fabricated card or review event.
+            page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+            for mode in ('Ôn đến hạn','Luyện tự do'):
+                start_review=page.get_by_role('button',name=mode,exact=True)
+                start_review.focus()
+                page.keyboard.press('Enter')
+                empty=page.get_by_role('region',name='Thẻ ôn').get_by_text('Không có thẻ phù hợp.',exact=True)
+                expect(empty).to_be_focused()
+                expect(page.get_by_role('button',name='Hiện đáp án',exact=True)).to_have_count(0)
+            expect(page.get_by_test_id('study-summary')).to_contain_text('0 lượt ôn FSRS')
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            page.get_by_role('button',name='Học bài được đề xuất').click()
+            expect(page.get_by_role('button',name=SECOND['title']+' · Đang khóa',exact=True)).to_be_disabled()
+            for _ in FIRST['words']:
+                page.get_by_role('button',name='Đánh dấu đã học',exact=True).first.click()
+            expect(page.get_by_test_id('study-summary')).to_contain_text('Đã gặp 6 mẫu từ')
+            def answer(correct):
+                for i,q in enumerate(FIRST['questions']):
+                    choice=q['answer'] if correct else (q['answer']+1)%len(q['options'])
+                    page.locator('fieldset').nth(i).locator(f'input[type=radio][value="{choice}"]').check()
+                grade_button=page.get_by_role('button',name='Ghi kết quả bài thử',exact=True)
+                grade_button.focus()
+                page.keyboard.press('Enter')
+            def export_state():
+                with page.expect_download() as pending:
+                    page.get_by_role('button',name='Tải JSON phiên học').click()
+                download=pending.value
+                assert download.suggested_filename=='pvt-study-v3.json'
+                return json.loads(Path(download.path()).read_text(encoding='utf-8'))
+            # Navigation and selection are UI-only until explicit submission.
+            progress=page.get_by_test_id('assessment-progress')
+            jump=page.get_by_role('button',name='Tới câu chưa trả lời',exact=True)
+            submit=page.get_by_role('button',name='Ghi kết quả bài thử',exact=True)
+            fields=page.locator('fieldset')
+            total=len(FIRST['questions'])
+            before_answers=export_state()
+            def option_snapshot():
+                return fields.locator('input[type=radio]').evaluate_all('(nodes) => nodes.map(n => [n.value,n.parentElement.innerText])')
+            initial_order=option_snapshot()
+            expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
+            expect(submit).to_be_disabled()
+            for i in (0,2):
+                q=FIRST['questions'][i]
+                choice=(q['answer']+1)%len(q['options'])
+                fields.nth(i).locator(f'input[type=radio][value="{choice}"]').check()
+            expect(progress).to_have_text(f'Đã trả lời 2/{total} câu.')
+            jump.focus()
+            page.keyboard.press('Enter')
+            expect(fields.nth(1).get_by_role('radio').first).to_be_focused()
+            expect(page.locator('input[type=radio]:checked')).to_have_count(2)
+            expect(submit).to_be_disabled()
+            expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
+            assert export_state()==before_answers, 'Assessment navigation or choices changed backup before submission'
+            assert option_snapshot()==initial_order, 'Choice order changed during selection or export'
+            answer(False)
+            assert option_snapshot()==initial_order, 'Grading changed display order'
+            expect(progress).to_have_count(0)
+            expect(jump).to_have_count(0)
+            expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(total)
+            for i,q in enumerate(FIRST['questions']):
+                expect(fields.nth(i).get_by_text('Đáp án đúng: '+q['options'][q['answer']],exact=True)).to_be_visible()
+            expect(fields.first.get_by_role('radio').first).to_be_disabled()
+            result_status=page.get_by_text('Kết quả phiên: 0/6 · Chưa hoàn thành bài',exact=True)
+            expect(result_status).to_be_visible()
+            expect(result_status).to_have_attribute('tabindex','-1')
+            expect(result_status).to_be_focused()
+            page.get_by_role('button',name='Lỗi sai',exact=True).click()
+            expect(page.get_by_text('6 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
+            notebook=page.get_by_role('region',name='Sổ tay lỗi sai')
+            cards=notebook.locator('article[data-question-id]')
+            expect(cards).to_have_count(len(FIRST['questions']))
+            before=export_state()
+            before_summary=page.get_by_test_id('study-summary').inner_text()
+            # Each card hides the marked answer and explanation until explicitly opened.
+            for i,q in enumerate(FIRST['questions']):
+                mistake=cards.nth(i)
+                expect(mistake).to_have_attribute('data-question-id',q['id'])
+                expect(mistake.get_by_text(q['prompt'],exact=True)).to_be_visible()
+                expect(mistake.locator('ol li')).to_have_text(q['options'])
+                expect(mistake.get_by_role('button',name='Hiện đáp án và giải thích')).to_have_attribute('aria-expanded','false')
+                expect(mistake.get_by_text('Đáp án: '+q['options'][q['answer']],exact=True)).to_have_count(0)
+                expect(mistake.get_by_text(q['explanation'],exact=True)).to_have_count(0)
+            first=cards.first
+            q=FIRST['questions'][0]
+            reveal=first.get_by_role('button',name='Hiện đáp án và giải thích',exact=True)
+            reveal.focus()
+            page.keyboard.press('Enter')
+            hide=first.get_by_role('button',name='Ẩn đáp án và giải thích',exact=True)
+            expect(hide).to_have_attribute('aria-expanded','true')
+            expect(hide).to_be_focused()
+            expect(first.get_by_text('Đáp án: '+q['options'][q['answer']],exact=True)).to_be_visible()
+            expect(first.get_by_text(q['explanation'],exact=True)).to_be_visible()
+            expect(cards.nth(1).get_by_role('button',name='Hiện đáp án và giải thích')).to_have_attribute('aria-expanded','false')
+            hide.click()
+            expect(reveal).to_have_attribute('aria-expanded','false')
+            expect(first.get_by_text('Đáp án: '+q['options'][q['answer']],exact=True)).to_have_count(0)
+            reveal.click()
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            page.get_by_role('button',name='Lỗi sai',exact=True).click()
+            expect(reveal).to_have_attribute('aria-expanded','false')
+            expect(first.get_by_text('Đáp án: '+q['options'][q['answer']],exact=True)).to_have_count(0)
+            expect(page.get_by_test_id('study-summary')).to_have_text(before_summary)
+            assert export_state()==before, 'Mistake recall changed progress'
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mistake notebook mobile overflow'
+            page.get_by_role('button',name='Luyện lại bài').first.click()
+            answer(True)
+            result_status=page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)
+            expect(result_status).to_be_visible()
+            expect(result_status).to_have_attribute('tabindex','-1')
+            expect(result_status).to_be_focused()
+            expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
+            expect(page.get_by_role('button',name=SECOND['title'],exact=True)).to_be_enabled()
+            after_grade=export_state()
+            reset=page.get_by_role('button',name='Làm lại bài trong phiên',exact=True)
+            retry_order = retry_with_known_order(page, fields, reset, FIRST['id'])
+            expect(fields.first.get_by_role('radio').first).to_be_focused()
+            expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
+            expect(page.locator('input[type=radio]:checked')).to_have_count(0)
+            expect(submit).to_be_disabled()
+            assert export_state()==after_grade, 'Resetting answers changed recorded attempt'
+            fields.first.get_by_role('radio').first.focus()
+            first_value = retry_order[0]
+            page.keyboard.press('Space')
+            expect(fields.first.locator(f'input[type=radio][value="{first_value}"]')).to_be_checked()
+            expect(progress).to_have_text(f'Đã trả lời 1/{total} câu.')
+            assert radio_order(fields) == retry_order
+            assert export_state()==after_grade, 'Retry selection wrote progress before submission'
+            print('PASS',engine,'study assessment progress, jump, result/reset focus, known retry seed, keyboard choice and backup parity',flush=True)
+            page.get_by_role('button',name='Lỗi sai',exact=True).click()
+            expect(page.get_by_text('0 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
+            expect(notebook.locator('article[data-question-id]')).to_have_count(0)
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(page.get_by_text('15 phút · 6 thẻ ôn · 6 từ mới',exact=True)).to_be_visible()
+            page.get_by_role('button',name='Ôn trước',exact=True).click()
+            page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
+            card=page.get_by_role('region',name='Thẻ ôn')
+            show=card.get_by_role('button',name='Hiện đáp án',exact=True)
+            answer_group=card.get_by_role('group',name='Đáp án thẻ ôn',exact=True)
+            expect(show).to_be_visible()
+            expect(show).to_be_focused()
+            expect(answer_group).to_have_count(0)
+            expect(card.get_by_role('button',name='Quên')).to_have_count(0)
+            # Speech must not expose hints before explicit reveal in either mode.
+            speech=card.get_by_role('region',name='Nghe từ vựng')
+            page.set_viewport_size({'width':320,'height':812})
+            expect(speech).to_have_count(0)
+            assert page.evaluate('window.__pvtReviewSpeechQA.calls.length')==0
+            def hear_review(rate=1):
+                expect(speech).to_be_visible()
+                select=speech.get_by_label('Từ để nghe')
+                expect(select.locator('option')).to_have_count(1)
+                selected=select.input_value()
+                word=next(w for w in FIRST['words'] if w['id']==selected)
+                expect(card.locator('.hanzi')).to_have_text(word['hanzi'])
+                button=speech.get_by_role('button',name='Nghe mẫu' if rate==1 else 'Nghe chậm',exact=True)
+                button.focus()
+                page.keyboard.press('Enter')
+                expect(speech.get_by_role('status')).to_contain_text('Đã yêu cầu phát')
+                expect(button).to_be_focused()
+                assert page.evaluate('window.__pvtReviewSpeechQA.calls.at(-1)')=={
+                    'text':word['hanzi'],'lang':'cmn-Hans-CN','voice':'local Mandarin','local':True,'rate':rate}
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Review speech mobile overflow'
+                assert all(b.bounding_box()['height']>=44 for b in speech.get_by_role('button').all())
+            for n,label in enumerate(['Quên','Khó','Tốt','Dễ','Tốt','Dễ']):
+                expect(speech).to_have_count(0)
+                expect(show).to_be_focused()
+                expect(answer_group).to_have_count(0)
+                page.keyboard.press('Enter')
+                expect(answer_group).to_be_focused()
+                expect(answer_group).to_have_attribute('tabindex','-1')
+                if n==0:
+                    audio_before=export_state()
+                    audio_summary=page.get_by_test_id('study-summary').inner_text()
+                    hear_review()
+                    hear_review(0.75)
+                    expect(page.get_by_test_id('study-summary')).to_have_text(audio_summary)
+                    assert export_state()==audio_before, 'Due-card speech changed progress before rating'
+                    cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
+                rating_button=card.get_by_role('button',name=label,exact=False)
+                rating_button.focus()
+                page.keyboard.press('Enter')
+                expect(speech).to_have_count(0)
+                if n<5:
+                    expect(show).to_be_focused()
+                    expect(answer_group).to_have_count(0)
+                if n==0:
+                    assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Rating did not cancel speech'
+            expect(card.get_by_text('Đã hoàn thành phiên ôn.',exact=True)).to_be_focused()
+            expect(page.get_by_test_id('study-summary')).to_contain_text('6 lượt ôn FSRS')
+            saved=export_state()
+            state=saved['state']
+            assert state['schema']==3 and len(state['reviewLog'])==6
+            assert [x['rating'] for x in state['reviewLog']]==[1,2,3,4,3,4]
+            assert len(state['attempts'])==2 and state['completed']==[FIRST['id']]
+            assert all(c['engine']=='fsrs-6' and c['version']=='5.4.2' for c in state['cards'].values())
+            # Actual bundled runtime must validate the exported state.
+            assert page.evaluate("""({saved,catalog})=>{
+                const api=globalThis.PVTReviewRuntime;
+                const copy=api.readV3Backup(saved,api.readCatalog(catalog));
+                return JSON.stringify(copy)===JSON.stringify(saved.state);
+            }""",{'saved':saved,'catalog':CAT})
+            page.get_by_role('button',name='Luyện tự do',exact=True).click()
+            expect(speech).to_have_count(0)
+            expect(show).to_be_focused()
+            page.keyboard.press('Enter')
+            expect(answer_group).to_be_focused()
+            # Reject remote-only voices; still allow the user to learn and advance.
+            page.evaluate("() => { window.__pvtReviewSpeechQA.voices=[{lang:'zh-CN',localService:false,name:'remote'}]; }")
+            calls=page.evaluate('window.__pvtReviewSpeechQA.calls.length')
+            speech.get_by_role('button',name='Nghe mẫu',exact=True).click()
+            expect(speech.get_by_role('status')).to_contain_text('Không dùng giọng từ xa')
+            assert page.evaluate('window.__pvtReviewSpeechQA.calls.length')==calls
+            page.evaluate("() => { window.__pvtReviewSpeechQA.voices.push({lang:'cmn-Hans-CN',localService:true,name:'local Mandarin'}); }")
+            hear_review()
+            first_review_word=speech.get_by_label('Từ để nghe').input_value()
+            cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
+            free_next=card.get_by_role('button',name='Thẻ tiếp theo',exact=True)
+            free_next.focus()
+            page.keyboard.press('Enter')
+            expect(show).to_be_focused()
+            expect(speech).to_have_count(0)
+            assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Free advance did not cancel speech'
+            page.keyboard.press('Enter')
+            expect(answer_group).to_be_focused()
+            assert speech.get_by_label('Từ để nghe').input_value()!=first_review_word
+            hear_review()
+            cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(speech).to_have_count(0)
+            assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Leaving review did not cancel speech'
+            assert export_state()==saved, 'Free practice or speech changed progress'
+            page.set_viewport_size({'width':375,'height':812})
+            print('PASS',engine,'review focus on empty/start/reveal/rating/advance/completion, local speech only after reveal, current catalog word, keyboard, normal/slow, cancellation, backup parity, remote refusal and 320px reflow; actual audio NOT RUN',flush=True)
+            page.get_by_role('link',name='Về Hôm nay (giữ phiên trong bộ nhớ)').click()
+            page.get_by_role('link',name='Tiếp tục phiên học',exact=True).click()
+            expect(page.get_by_test_id('study-summary')).to_contain_text('6 lượt ôn FSRS')
+            page.once('dialog',lambda d:d.accept())
+            page.get_by_role('button',name='Kết thúc phiên học').click()
+            expect(page.get_by_role('button',name='Bắt đầu phiên trống')).to_be_visible()
+            page.get_by_role('link',name='Chọn bản sao lưu').click()
+            page.get_by_label('Chọn tệp JSON').set_input_files({'name':'synthetic-v3.json','mimeType':'application/json','buffer':json.dumps(saved).encode()})
+            expect(page.get_by_text('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.',exact=True)).to_be_visible()
+            page.get_by_role('link',name='Mở phiên học thử',exact=True).click()
+            page.get_by_role('button',name='Học thử từ bản sao').click()
+            page.get_by_role('button',name='Cài đặt',exact=True).click()
+            page.get_by_label('Phút mỗi buổi').select_option('30')
+            changed=export_state()
+            assert changed['state']['minutes']==30 and changed['state']['reviewLog']==state['reviewLog']
+            page.get_by_role('navigation').get_by_role('link',name='Hôm nay',exact=True).click()
+            expect(page.get_by_text('Đã gặp 6 mẫu từ · 1 bài hoàn thành · 15 phút/buổi.',exact=True)).to_be_visible()
+            page.get_by_role('link',name='Tiếp tục phiên học',exact=True).click()
+            page.once('dialog',lambda d:d.accept())
+            page.get_by_role('button',name='Kết thúc phiên học').click()
+            assert not errors,errors
+            assert all(u.startswith(base) or u.startswith('blob:'+base.split('/architecture-preview/')[0]) for u in requests),requests
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mobile overflow'
+            print('PASS',engine,'planner, enrollment, unlock, assessment, mistake recall with explicit reveal and backup parity, four FSRS ratings, free review, export/import, copy isolation and storage forbidden',flush=True)
+            context.close();browser.close()
+finally:
+    server.shutdown();server.server_close()

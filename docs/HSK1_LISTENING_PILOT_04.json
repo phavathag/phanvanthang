@@ -1,0 +1,731 @@
+{
+  "format": "pvt-hsk1-listening-l4-v1",
+  "id": "pvt-hsk1-listening-pilot04",
+  "status": "draft",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "origin": "original-ai-draft",
+  "scope": "listening-part-4-script-only",
+  "snapshotBlob": "91944886f6e90781a3f3e4160fd86899385dcba14e83715b9fa7e8c27bf66774",
+  "priorL3Blob": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75",
+  "sourceEvidence": {
+    "illustration": "https://indopanda.co.id/wp-content/uploads/2026/01/HSK-3.0-HSK-1-Model-Test.pdf",
+    "illustrationPdfPage": 4,
+    "syllabus": "新版HSK考试大纲1219.pdf",
+    "vocabulary": "hsk3_all.json",
+    "fullSampleVerified": false,
+    "rawSourceIdentityVerified": false
+  },
+  "audioPolicy": {
+    "status": "script-only",
+    "renderedAudio": false,
+    "localVoiceVerified": false,
+    "remoteFallbackAllowed": false,
+    "playbackCount": null,
+    "timingVerified": false
+  },
+  "gates": {
+    "languageReview": "pending",
+    "pinyinReview": "pending",
+    "accessibility": "pending",
+    "audioReview": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "vocabulary": [
+    {
+      "referenceId": 2,
+      "hanzi": "八",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 3,
+      "hanzi": "爸爸",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 17,
+      "hanzi": "茶",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 30,
+      "hanzi": "的",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 32,
+      "hanzi": "弟弟",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 33,
+      "hanzi": "点",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 38,
+      "hanzi": "电影",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 47,
+      "hanzi": "多少",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 59,
+      "hanzi": "哥哥",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 60,
+      "hanzi": "个",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 77,
+      "hanzi": "喝",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 85,
+      "hanzi": "几",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 89,
+      "hanzi": "件",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 92,
+      "hanzi": "姐姐",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 95,
+      "hanzi": "九",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 99,
+      "hanzi": "看",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 105,
+      "hanzi": "块",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 107,
+      "hanzi": "老师",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 111,
+      "hanzi": "两",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 113,
+      "hanzi": "六",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 114,
+      "hanzi": "妈妈",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 116,
+      "hanzi": "买",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 123,
+      "hanzi": "妹妹",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 136,
+      "hanzi": "那",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 151,
+      "hanzi": "牛奶",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 159,
+      "hanzi": "苹果",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 160,
+      "hanzi": "七",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 161,
+      "hanzi": "起床",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 164,
+      "hanzi": "钱",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 167,
+      "hanzi": "去",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 170,
+      "hanzi": "人",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 173,
+      "hanzi": "三",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 177,
+      "hanzi": "上课",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 179,
+      "hanzi": "上学",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 182,
+      "hanzi": "什么",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 184,
+      "hanzi": "十",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 188,
+      "hanzi": "是",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 191,
+      "hanzi": "书店",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 192,
+      "hanzi": "水",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 197,
+      "hanzi": "说话",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 198,
+      "hanzi": "四",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 221,
+      "hanzi": "我",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 223,
+      "hanzi": "五",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 225,
+      "hanzi": "喜欢",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 233,
+      "hanzi": "想",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 243,
+      "hanzi": "星期",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 245,
+      "hanzi": "星期天",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 248,
+      "hanzi": "学生",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 255,
+      "hanzi": "衣服",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 256,
+      "hanzi": "医生",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 263,
+      "hanzi": "有",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 279,
+      "hanzi": "这",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 299,
+      "hanzi": "做",
+      "syllabusPdfPage": 87
+    }
+  ],
+  "part": {
+    "part": 4,
+    "kind": "per-item-spoken-passage-and-question",
+    "instructionVi": "Nghe đoạn nói và câu hỏi, chọn một trong ba phương án phù hợp. Bản thảo chỉ có kịch bản, chưa phát âm thanh.",
+    "example": {
+      "id": "pvt-hsk1-listening-pilot04-l4-example",
+      "passage": {
+        "zh": "我哥哥是老师，姐姐是医生。",
+        "pinyin": "Wǒ gēge shì lǎoshī, jiějie shì yīshēng.",
+        "referenceIds": [
+          221,
+          59,
+          188,
+          107,
+          92,
+          188,
+          256
+        ]
+      },
+      "question": {
+        "zh": "说话人的姐姐是做什么的？",
+        "pinyin": "Shuōhuàrén de jiějie shì zuò shénme de?",
+        "referenceIds": [
+          197,
+          170,
+          30,
+          92,
+          188,
+          299,
+          182,
+          30
+        ]
+      },
+      "audio": null,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "zh": "医生",
+            "pinyin": "Yīshēng",
+            "referenceIds": [
+              256
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "text": {
+            "zh": "老师",
+            "pinyin": "Lǎoshī",
+            "referenceIds": [
+              107
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "text": {
+            "zh": "学生",
+            "pinyin": "Xuéshēng",
+            "referenceIds": [
+              248
+            ]
+          }
+        }
+      ],
+      "answerId": "A",
+      "feedbackVi": "Người nói cho biết anh trai là giáo viên, chị gái là bác sĩ. Câu hỏi hỏi nghề của chị gái, không phải anh trai."
+    },
+    "items": [
+      {
+        "id": "pvt-hsk1-listening-pilot04-l4-16",
+        "slot": 16,
+        "passage": {
+          "zh": "我弟弟七点起床，八点上学。",
+          "pinyin": "Wǒ dìdi qī diǎn qǐchuáng, bā diǎn shàngxué.",
+          "referenceIds": [
+            221,
+            32,
+            160,
+            33,
+            161,
+            2,
+            33,
+            179
+          ]
+        },
+        "question": {
+          "zh": "说话人的弟弟几点上学？",
+          "pinyin": "Shuōhuàrén de dìdi jǐ diǎn shàngxué?",
+          "referenceIds": [
+            197,
+            170,
+            30,
+            32,
+            85,
+            33,
+            179
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "七点",
+              "pinyin": "Qī diǎn",
+              "referenceIds": [
+                160,
+                33
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "八点",
+              "pinyin": "Bā diǎn",
+              "referenceIds": [
+                2,
+                33
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "九点",
+              "pinyin": "Jiǔ diǎn",
+              "referenceIds": [
+                95,
+                33
+              ]
+            }
+          }
+        ],
+        "answerId": "B",
+        "feedbackVi": "Bảy giờ là giờ thức dậy (起床), tám giờ là giờ đi học (上学). Chín giờ không được nêu."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot04-l4-17",
+        "slot": 17,
+        "passage": {
+          "zh": "我妈妈喜欢喝茶，爸爸喜欢喝牛奶。",
+          "pinyin": "Wǒ māma xǐhuan hē chá, bàba xǐhuan hē niúnǎi.",
+          "referenceIds": [
+            221,
+            114,
+            225,
+            77,
+            17,
+            3,
+            225,
+            77,
+            151
+          ]
+        },
+        "question": {
+          "zh": "说话人的妈妈喜欢喝什么？",
+          "pinyin": "Shuōhuàrén de māma xǐhuan hē shénme?",
+          "referenceIds": [
+            197,
+            170,
+            30,
+            114,
+            225,
+            77,
+            182
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "牛奶",
+              "pinyin": "Niúnǎi",
+              "referenceIds": [
+                151
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "水",
+              "pinyin": "Shuǐ",
+              "referenceIds": [
+                192
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "茶",
+              "pinyin": "Chá",
+              "referenceIds": [
+                17
+              ]
+            }
+          }
+        ],
+        "answerId": "C",
+        "feedbackVi": "Mẹ thích uống trà; bố thích uống sữa bò. Nước không được nêu."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot04-l4-18",
+        "slot": 18,
+        "passage": {
+          "zh": "这件衣服三十块，那件衣服五十块。我想买这件。",
+          "pinyin": "Zhè jiàn yīfu sānshí kuài, nà jiàn yīfu wǔshí kuài. Wǒ xiǎng mǎi zhè jiàn.",
+          "referenceIds": [
+            279,
+            89,
+            255,
+            173,
+            184,
+            105,
+            136,
+            89,
+            255,
+            223,
+            184,
+            105,
+            221,
+            233,
+            116,
+            279,
+            89
+          ]
+        },
+        "question": {
+          "zh": "说话人想买的衣服多少钱？",
+          "pinyin": "Shuōhuàrén xiǎng mǎi de yīfu duōshao qián?",
+          "referenceIds": [
+            197,
+            170,
+            233,
+            116,
+            30,
+            255,
+            47,
+            164
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "三十块",
+              "pinyin": "Sānshí kuài",
+              "referenceIds": [
+                173,
+                184,
+                105
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "五十块",
+              "pinyin": "Wǔshí kuài",
+              "referenceIds": [
+                223,
+                184,
+                105
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "六十块",
+              "pinyin": "Liùshí kuài",
+              "referenceIds": [
+                113,
+                184,
+                105
+              ]
+            }
+          }
+        ],
+        "answerId": "A",
+        "feedbackVi": "这件 chỉ chiếc áo/quần đang được nói đến với giá ba mươi tệ. 那件 giá năm mươi tệ; sáu mươi tệ không được nêu."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot04-l4-19",
+        "slot": 19,
+        "passage": {
+          "zh": "我星期六去书店，星期天去看电影。",
+          "pinyin": "Wǒ xīngqīliù qù shūdiàn, xīngqītiān qù kàn diànyǐng.",
+          "referenceIds": [
+            221,
+            243,
+            113,
+            167,
+            191,
+            245,
+            167,
+            99,
+            38
+          ]
+        },
+        "question": {
+          "zh": "说话人星期天做什么？",
+          "pinyin": "Shuōhuàrén xīngqītiān zuò shénme?",
+          "referenceIds": [
+            197,
+            170,
+            245,
+            299,
+            182
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "去书店",
+              "pinyin": "Qù shūdiàn",
+              "referenceIds": [
+                167,
+                191
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "看电影",
+              "pinyin": "Kàn diànyǐng",
+              "referenceIds": [
+                99,
+                38
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "上课",
+              "pinyin": "Shàngkè",
+              "referenceIds": [
+                177
+              ]
+            }
+          }
+        ],
+        "answerId": "B",
+        "feedbackVi": "Thứ Bảy đi hiệu sách; Chủ nhật đi xem phim. Câu hỏi hỏi hoạt động Chủ nhật."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot04-l4-20",
+        "slot": 20,
+        "passage": {
+          "zh": "我有三个苹果，妹妹有两个苹果。",
+          "pinyin": "Wǒ yǒu sān gè píngguǒ, mèimei yǒu liǎng gè píngguǒ.",
+          "referenceIds": [
+            221,
+            263,
+            173,
+            60,
+            159,
+            123,
+            263,
+            111,
+            60,
+            159
+          ]
+        },
+        "question": {
+          "zh": "说话人的妹妹有几个苹果？",
+          "pinyin": "Shuōhuàrén de mèimei yǒu jǐ gè píngguǒ?",
+          "referenceIds": [
+            197,
+            170,
+            30,
+            123,
+            263,
+            85,
+            60,
+            159
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "三个",
+              "pinyin": "Sān gè",
+              "referenceIds": [
+                173,
+                60
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "四个",
+              "pinyin": "Sì gè",
+              "referenceIds": [
+                198,
+                60
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "两个",
+              "pinyin": "Liǎng gè",
+              "referenceIds": [
+                111,
+                60
+              ]
+            }
+          }
+        ],
+        "answerId": "C",
+        "feedbackVi": "Người nói có ba quả táo, em gái có hai quả. Câu hỏi hỏi số táo của em gái."
+      }
+    ]
+  }
+}

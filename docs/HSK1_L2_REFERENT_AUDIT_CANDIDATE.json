@@ -1,0 +1,58 @@
+{
+  "format": "pvt-hsk1-l2-referent-audit-v1",
+  "status": "candidate-not-applied-to-source",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "sourcePins": [
+    "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385",
+    "ddd52587f7abe0e43ff375b8ea1c8bd1eacc99f89af891c28fa1404326c6c957",
+    "85d0b7bc21b3fe18f587f14ae8c7bbb902cd9d01b7d3e3ab62014e84da6baa70",
+    "815abe3412979188f5a54f02cdb2962039d9eac7b0f7c4b05bbb5ab58f8bb270"
+  ],
+  "scope": "slot7-referent-wording-only",
+  "gates": {
+    "language": "pending",
+    "pinyin": "pending",
+    "difficulty": "pending",
+    "accessibility": "pending",
+    "audio": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "changes": [
+    {
+      "slot": 7,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-07",
+      "sourceAnswerId": "A",
+      "replacements": [
+        {
+          "id": "A",
+          "text": {
+            "zh": "不认识这个人。",
+            "pinyin": "Bù rènshi zhège rén.",
+            "referenceIds": [
+              13,
+              171,
+              281,
+              170
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "text": {
+            "zh": "这个人有书。",
+            "pinyin": "Zhège rén yǒu shū.",
+            "referenceIds": [
+              281,
+              170,
+              263,
+              190
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "认识 hỏi có quen biết người này không. A phủ định trực tiếp; B nêu nơi chốn, C nêu việc có sách. Không suy giới tính từ 这个人."
+    }
+  ]
+}

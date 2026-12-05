@@ -1,0 +1,20 @@
+# HSK1 — phản biện nghĩa theo ngữ cảnh, gói hai giai đoạn
+2026-12-04 · AI DRAFT / NOT IMPORTED / NOT APPROVED
+
+## Baseline và đối chiếu
+Exact HEAD `ae899548111d46feaba2f53be472f1ba8993341a0eb83c8d53d88df35b54ce0f`: [Push #254](https://github.com/phavathag/phanvanthang/actions/runs/47328287520) và [PR #255](https://github.com/phavathag/phanvanthang/actions/runs/47328295418) completed/success. Đọc 300 record level 1 qua Files (dòng 4–303), đối chiếu 178/178 token ID/Hanzi/Pinyin và 12/12 mục pilot; 2/16 gloss trùng toàn chuỗi sau NFC/trim/whitespace/lowercase: 46:2 (多, quantity-description), 277:1 (怎么样, evaluation-question). Không xuất nghĩa nguồn hoặc upload file. Đọc 4 supplement và 17 liên kết. Hai mục phù hợp ngữ cảnh câu đã có (很多书 mô tả lượng sách; 怎么样 hỏi nhận xét trường/sách). Nhận xét AI cùng phiên, không phải phản biện độc lập, không chứng minh quyền hay đạo văn. Không ép thay nghĩa thông dụng để tránh trùng. Không tính lại raw PDF/projection SHA từ Files; chỉ so text, không tuyên bố public/private identity. Không thêm mục từ hoặc thay nguồn.
+
+## Gói review
+Ghim exact Git blob SHA-256 pilot `4ce09c1c41aa7ae864f0a20a5303032e3bf3a71606344e2e62f88147e8e89983`; loader xác minh blob, validateFieldPilot + Markdown mirror và tạo bản sao đọc-only từ 4 supplement đã ghim. 16 sense ID cục bộ dạng referenceId:thứ-tự-trong-pilot, không phải sense-index official hoặc ID runtime. Phase A chỉ từ đích và câu Hán + ID, không Pinyin, loại chức năng, nghĩa, đáp án, bản dịch, giải thích hoặc nguồn; thiếu ngữ cảnh có thể gây mơ hồ (ghi nhận thay vì đoán). Phase B hiển thị nghĩa/cách dùng dự thảo, ngữ cảnh gốc và locator để phản biện. Các câu theo original pilot, không áp overlay editorial. Repo public và người review có thể đã biết đáp án, nên tách giai đoạn chỉ giảm thiên lệch, không đảm bảo blind hay độc lập. Template local 16 record, hai trường A/B; A ghi lời giải riêng + ghi chú + bằng chứng, B retain/needs-fix/uncertain + ghi chú + bằng chứng; kiểm thứ tự ID/revision, shape, ghi A trước khi ghi B, không xác minh thời điểm thực hiện, nội dung evidence hoặc độc lập. Báo counts và ID unresolved, không in lời review/evidence. Dù đủ 16/16 mỗi giai đoạn, migration BLOCKED và rights pending. 32 trường A/B không cộng vào 76 record supplement hoặc audit ledger.
+
+## Chạy local, không commit output/response
+```sh
+node --test tests/hsk1-gloss-review-test.mjs
+node scripts/check-hsk1-gloss-review.mjs
+node scripts/check-hsk1-gloss-review.mjs --phase-a > /private/gloss-a.json
+node scripts/check-hsk1-gloss-review.mjs --phase-b > /private/gloss-b.json
+node scripts/check-hsk1-gloss-review.mjs --template > /private/gloss-response.json
+node scripts/check-hsk1-gloss-review.mjs --check-response /private/gloss-response.json
+node scripts/check-hsk1-gloss-review.mjs --match-ids /private/hsk3_all.json
+```
+Dùng thư mục local ngoài repo do người vận hành tạo; mở B sau khi hoàn thành A trong phiên riêng, không đưa dữ liệu private hoặc response lên GitHub. --match-ids kiểm projection hash và verifyFieldReference trước khi báo số và sense ID, không in raw gloss. So trùng toàn chuỗi không kiểm đạo văn, phái sinh hay cấp phép. Core JS đã chạy 21/21 checks trên pilot và 4 supplement exact Git blobs, synthetic rows/response; không chạy Node loader/CLI local (container ClientError), không phải browser/audio test. Thêm 21 Node test cases + CLI vào CI; CI commit mới chưa xác minh. Không thay runtime, catalog, ID/schema, learner data, dependencies, Blueprint, main, production. Giữ 76 record review supplement/6 gate pending; 288 audit v1 +14 predicate +30 interrogative +38 pronoun +18 classifier riêng, 0 định nghĩa chỉ số xác minh, reverse 30/35/9, 12/87 token ID có pilot, 75 còn lại, không đóng coverage. Dev.20.19 candidate giữ nguyên, 0đ. Tiếp theo kiểm CI đúng SHA, thực hiện review A/B riêng cho cả 16 sense và supplement 76 record, xử lý hai trường hợp trùng theo nguồn/quyền; chưa mở rộng 75 ID trước khi review pilot. Audio/device/owner/provenance/rights pending. Không merge/deploy/import.

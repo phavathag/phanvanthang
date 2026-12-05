@@ -1,0 +1,949 @@
+{
+  "format": "pvt-hsk1-grammar-partial-batch-v1",
+  "batch": "05",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "source": {
+    "pdfPage": 387,
+    "grammarReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466"
+  },
+  "units": [
+    {
+      "id": "hsk1-grammar-partial-21",
+      "title": "Chủ ngữ",
+      "focus": "主语",
+      "reverseId": "R1-387-08",
+      "targets": [
+        "主语"
+      ],
+      "goal": "Nhận diện danh từ, đại từ và cụm danh từ làm chủ ngữ trong câu đơn.",
+      "pattern": "Danh từ / đại từ / cụm danh từ + vị ngữ.",
+      "explanation": "Chủ ngữ là thành phần được vị ngữ nói đến trong câu chủ–vị. Trong các mẫu, 医生 là danh từ, 你们 là đại từ, 两只狗 là cụm danh từ; vị ngữ nêu trạng thái hoặc hoạt động của chúng. Phân biệt toàn bộ chủ ngữ với từ trung tâm bên trong chủ ngữ; không đồng nhất chủ ngữ ngữ pháp với mọi chủ đề giao tiếp.",
+      "pitfall": "Không đồng nhất chủ ngữ với người chủ động thực hiện hành động: 两只狗 được miêu tả về kích thước. Không suy mọi câu bắt buộc có chủ ngữ hiển ngôn hoặc mọi từ đứng đầu câu đều là chủ ngữ.",
+      "remaining": "Luyện thêm nhận diện chủ ngữ dài và phân biệt chủ đề/trạng ngữ đầu câu; chỉ giới hạn ba loại được liệt kê trong đề cương HSK1.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-21-ex-1",
+          "hanzi": "医生很忙。",
+          "pinyinStandard": "Yīshēng hěn máng.",
+          "meaningVi": "Bác sĩ bận.",
+          "analysisVi": "医生 là chủ ngữ, 很忙 là vị ngữ miêu tả.",
+          "role": "noun-subject",
+          "tokens": [
+            {
+              "referenceId": 256,
+              "hanzi": "医生",
+              "pinyin": "yīshēng"
+            },
+            {
+              "referenceId": 79,
+              "hanzi": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "referenceId": 118,
+              "hanzi": "忙",
+              "pinyin": "máng"
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 1,
+            "hanzi": "医生"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-21-ex-2",
+          "hanzi": "你们学习汉语。",
+          "pinyinStandard": "Nǐmen xuéxí Hànyǔ.",
+          "meaningVi": "Các bạn học tiếng Trung.",
+          "analysisVi": "你们 làm chủ ngữ; 学习汉语 là vị ngữ.",
+          "role": "pronoun-subject",
+          "tokens": [
+            {
+              "referenceId": 148,
+              "hanzi": "你们",
+              "pinyin": "nǐmen"
+            },
+            {
+              "referenceId": 249,
+              "hanzi": "学习",
+              "pinyin": "xuéxí"
+            },
+            {
+              "referenceId": 69,
+              "hanzi": "汉语",
+              "pinyin": "Hànyǔ"
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 1,
+            "hanzi": "你们"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-21-ex-3",
+          "hanzi": "两只狗很小。",
+          "pinyinStandard": "Liǎng zhī gǒu hěn xiǎo.",
+          "meaningVi": "Hai con chó rất nhỏ.",
+          "analysisVi": "Cả 两只狗 là chủ ngữ; 狗 là danh từ trung tâm, 两只 nêu số lượng.",
+          "role": "noun-phrase-subject",
+          "tokens": [
+            {
+              "referenceId": 111,
+              "hanzi": "两",
+              "pinyin": "liǎng"
+            },
+            {
+              "referenceId": 287,
+              "hanzi": "只",
+              "pinyin": "zhī"
+            },
+            {
+              "referenceId": 64,
+              "hanzi": "狗",
+              "pinyin": "gǒu"
+            },
+            {
+              "referenceId": 79,
+              "hanzi": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "referenceId": 234,
+              "hanzi": "小",
+              "pinyin": "xiǎo"
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 3,
+            "hanzi": "两只狗"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-21-q-1",
+          "exampleId": "hsk1-grammar-partial-21-ex-1",
+          "promptVi": "Chủ ngữ của 医生很忙 là gì?",
+          "optionsVi": [
+            "很忙",
+            "医生",
+            "忙"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "医生 là đối tượng được miêu tả; 很忙 nêu trạng thái."
+        },
+        {
+          "id": "hsk1-grammar-partial-21-q-2",
+          "exampleId": "hsk1-grammar-partial-21-ex-2",
+          "promptVi": "Trong 你们学习汉语, thành phần nào làm chủ ngữ?",
+          "optionsVi": [
+            "汉语",
+            "学习",
+            "你们"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "你们 là đại từ làm chủ ngữ; 学习汉语 là vị ngữ, trong đó 汉语 là tân ngữ."
+        },
+        {
+          "id": "hsk1-grammar-partial-21-q-3",
+          "exampleId": "hsk1-grammar-partial-21-ex-3",
+          "promptVi": "Toàn bộ chủ ngữ của câu là phần nào?",
+          "optionsVi": [
+            "两只狗",
+            "两只",
+            "狗很小"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Hai con chó là đối tượng được miêu tả; không chỉ lấy riêng 狗 hay 两只."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-22",
+      "title": "Vị ngữ",
+      "focus": "谓语",
+      "reverseId": "R1-387-09",
+      "targets": [
+        "谓语"
+      ],
+      "goal": "Nhận diện vị ngữ danh từ, cụm số lượng, cụm động từ và cụm tính từ trong những ngữ cảnh cơ bản.",
+      "pattern": "Chủ ngữ + vị ngữ (danh từ/cụm số lượng trong ngữ cảnh phù hợp; hoặc động từ/cụm động từ, tính từ/cụm tính từ).",
+      "explanation": "Vị ngữ nêu hoạt động, trạng thái hoặc thông tin về chủ ngữ. Trong ngữ cảnh hỏi về ngày thứ hoặc tuổi, tiếng Trung có thể dùng danh từ chỉ ngày thứ hoặc cụm số lượng trực tiếp làm vị ngữ. 买水果 và 很大 lần lượt là cụm động từ và cụm tính từ làm vị ngữ. Ở mức phân tích này, xét cả cụm vị ngữ, không chỉ từ trung tâm.",
+      "pitfall": "Không tự thêm 是 vào mọi câu miêu tả tính từ; không suy mọi danh từ có thể trực tiếp làm vị ngữ trong mọi ngữ cảnh. 很 có thể ít nhấn mạnh mức độ trong nhận xét thông thường. Không biến mẫu khẳng định thành quy tắc phủ định tuyệt đối.",
+      "remaining": "Đề cương còn liệt kê đại từ, số từ làm vị ngữ; cần mẫu ngữ cảnh xác minh riêng. Chưa bao quát vị ngữ động từ/tính từ đơn độc hoặc các dạng mở rộng.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-22-ex-1",
+          "hanzi": "明天星期天。",
+          "pinyinStandard": "Míngtiān xīngqītiān.",
+          "meaningVi": "Ngày mai là Chủ nhật.",
+          "analysisVi": "Trong tình huống giả định hỏi ngày thứ, 星期天 là danh từ làm vị ngữ, không có 是.",
+          "role": "noun-predicate",
+          "tokens": [
+            {
+              "referenceId": 129,
+              "hanzi": "明天",
+              "pinyin": "míngtiān"
+            },
+            {
+              "referenceId": 245,
+              "hanzi": "星期天",
+              "pinyin": "xīngqītiān"
+            }
+          ],
+          "span": {
+            "start": 1,
+            "end": 2,
+            "hanzi": "星期天"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-22-ex-2",
+          "hanzi": "妹妹八岁。",
+          "pinyinStandard": "Mèimei bā suì.",
+          "meaningVi": "Em gái tám tuổi.",
+          "analysisVi": "八岁 là cụm số lượng nêu tuổi, trực tiếp làm vị ngữ.",
+          "role": "quantity-predicate",
+          "tokens": [
+            {
+              "referenceId": 123,
+              "hanzi": "妹妹",
+              "pinyin": "mèimei"
+            },
+            {
+              "referenceId": 2,
+              "hanzi": "八",
+              "pinyin": "bā"
+            },
+            {
+              "referenceId": 199,
+              "hanzi": "岁",
+              "pinyin": "suì"
+            }
+          ],
+          "span": {
+            "start": 1,
+            "end": 3,
+            "hanzi": "八岁"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-22-ex-3",
+          "hanzi": "哥哥买水果。",
+          "pinyinStandard": "Gēge mǎi shuǐguǒ.",
+          "meaningVi": "Anh trai mua trái cây.",
+          "analysisVi": "买水果 là vị ngữ; 买 là động từ và 水果 là tân ngữ của 买.",
+          "role": "verb-phrase-predicate",
+          "tokens": [
+            {
+              "referenceId": 59,
+              "hanzi": "哥哥",
+              "pinyin": "gēge"
+            },
+            {
+              "referenceId": 116,
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "referenceId": 193,
+              "hanzi": "水果",
+              "pinyin": "shuǐguǒ"
+            }
+          ],
+          "span": {
+            "start": 1,
+            "end": 3,
+            "hanzi": "买水果"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-22-ex-4",
+          "hanzi": "房间很大。",
+          "pinyinStandard": "Fángjiān hěn dà.",
+          "meaningVi": "Căn phòng rất rộng.",
+          "analysisVi": "很大 là cả cụm tính từ làm vị ngữ; 大 là trung tâm, 很 là trạng ngữ chỉ mức độ. Trong nhận xét trung tính, 很 không nhất thiết phải dịch là rất.",
+          "role": "adjective-phrase-predicate",
+          "tokens": [
+            {
+              "referenceId": 52,
+              "hanzi": "房间",
+              "pinyin": "fángjiān"
+            },
+            {
+              "referenceId": 79,
+              "hanzi": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "referenceId": 25,
+              "hanzi": "大",
+              "pinyin": "dà"
+            }
+          ],
+          "span": {
+            "start": 1,
+            "end": 3,
+            "hanzi": "很大"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-22-q-1",
+          "exampleId": "hsk1-grammar-partial-22-ex-1",
+          "promptVi": "Trong ngữ cảnh hỏi ngày mai là thứ mấy, vị ngữ của 明天星期天 là phần nào?",
+          "optionsVi": [
+            "明天",
+            "星期天",
+            "明天星期天"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "星期天 là vị ngữ danh từ trong ngữ cảnh lịch giả định; 明天 là đối tượng được nói đến. Không phải thông báo lịch thực tế."
+        },
+        {
+          "id": "hsk1-grammar-partial-22-q-2",
+          "exampleId": "hsk1-grammar-partial-22-ex-2",
+          "promptVi": "Vị ngữ của 妹妹八岁 là phần nào?",
+          "optionsVi": [
+            "妹妹",
+            "岁",
+            "八岁"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "八 là số từ, 岁 là lượng từ chỉ tuổi; cả 八岁 nêu tuổi."
+        },
+        {
+          "id": "hsk1-grammar-partial-22-q-3",
+          "exampleId": "hsk1-grammar-partial-22-ex-3",
+          "promptVi": "Toàn bộ vị ngữ (gồm động từ và tân ngữ) là gì?",
+          "optionsVi": [
+            "买水果",
+            "水果",
+            "哥哥"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "买水果 nêu hoạt động của 哥哥; 水果 nằm bên trong vị ngữ."
+        },
+        {
+          "id": "hsk1-grammar-partial-22-q-4",
+          "exampleId": "hsk1-grammar-partial-22-ex-4",
+          "promptVi": "Trong 房间很大, toàn bộ vị ngữ là phần nào?",
+          "optionsVi": [
+            "房间",
+            "很大",
+            "房间很"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "很大 là cả vị ngữ miêu tả 房间, không chỉ riêng 大; 很 có thể nhấn mức độ hoặc ít nhấn mạnh trong nhận xét thông thường."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-23",
+      "title": "Tân ngữ",
+      "focus": "宾语",
+      "reverseId": "R1-387-10",
+      "targets": [
+        "宾语"
+      ],
+      "goal": "Nhận diện danh từ, đại từ và cụm danh từ làm tân ngữ do động từ chi phối.",
+      "pattern": "Chủ ngữ + động từ (+ trợ từ thể trong mẫu) + tân ngữ.",
+      "explanation": "Tân ngữ có quan hệ với động từ chi phối. Trong các mẫu, 饺子 là danh từ, 他 là đại từ, 三个苹果 và 这本书 là cụm danh từ. Toàn cụm có thể làm tân ngữ dù bên trong gồm nhiều từ.",
+      "pitfall": "Không suy mọi từ đứng sau động từ đều là tân ngữ; có thể là bổ ngữ hoặc trợ từ. Không coi tân ngữ nhất thiết là vật bị tác động vật lý. Phạm vi này chưa dạy phân tích câu hai tân ngữ.",
+      "remaining": "Luyện tân ngữ trong câu hỏi, phủ định và các kiểu động từ khác; đối chiếu mục hai tân ngữ riêng.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-23-ex-1",
+          "hanzi": "我吃饺子。",
+          "pinyinStandard": "Wǒ chī jiǎozi.",
+          "meaningVi": "Tôi ăn sủi cảo.",
+          "analysisVi": "饺子 là danh từ làm tân ngữ của 吃.",
+          "role": "noun-object",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 21,
+              "hanzi": "吃",
+              "pinyin": "chī"
+            },
+            {
+              "referenceId": 90,
+              "hanzi": "饺子",
+              "pinyin": "jiǎozi"
+            }
+          ],
+          "span": {
+            "start": 2,
+            "end": 3,
+            "hanzi": "饺子"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-23-ex-2",
+          "hanzi": "老师认识他。",
+          "pinyinStandard": "Lǎoshī rènshi tā.",
+          "meaningVi": "Giáo viên quen biết anh ấy.",
+          "analysisVi": "他 là đại từ làm tân ngữ của 认识; không phải chủ ngữ của câu.",
+          "role": "pronoun-object",
+          "tokens": [
+            {
+              "referenceId": 107,
+              "hanzi": "老师",
+              "pinyin": "lǎoshī"
+            },
+            {
+              "referenceId": 171,
+              "hanzi": "认识",
+              "pinyin": "rènshi"
+            },
+            {
+              "referenceId": 200,
+              "hanzi": "他",
+              "pinyin": "tā"
+            }
+          ],
+          "span": {
+            "start": 2,
+            "end": 3,
+            "hanzi": "他"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-23-ex-3",
+          "hanzi": "她买了三个苹果。",
+          "pinyinStandard": "Tā mǎi le sān gè píngguǒ.",
+          "meaningVi": "Cô ấy đã mua ba quả táo.",
+          "analysisVi": "三个苹果 là cả cụm danh từ làm tân ngữ; 了 là trợ từ thể gắn với 买 trong câu.",
+          "role": "noun-phrase-object",
+          "tokens": [
+            {
+              "referenceId": 202,
+              "hanzi": "她",
+              "pinyin": "tā"
+            },
+            {
+              "referenceId": 116,
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "referenceId": 108,
+              "hanzi": "了",
+              "pinyin": "le"
+            },
+            {
+              "referenceId": 173,
+              "hanzi": "三",
+              "pinyin": "sān"
+            },
+            {
+              "referenceId": 60,
+              "hanzi": "个",
+              "pinyin": "gè"
+            },
+            {
+              "referenceId": 159,
+              "hanzi": "苹果",
+              "pinyin": "píngguǒ"
+            }
+          ],
+          "span": {
+            "start": 3,
+            "end": 6,
+            "hanzi": "三个苹果"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-23-ex-4",
+          "hanzi": "我喜欢这本书。",
+          "pinyinStandard": "Wǒ xǐhuan zhè běn shū.",
+          "meaningVi": "Tôi thích quyển sách này.",
+          "analysisVi": "这本书 là cụm danh từ làm tân ngữ của 喜欢.",
+          "role": "noun-phrase-object",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 225,
+              "hanzi": "喜欢",
+              "pinyin": "xǐhuan"
+            },
+            {
+              "referenceId": 279,
+              "hanzi": "这",
+              "pinyin": "zhè"
+            },
+            {
+              "referenceId": 10,
+              "hanzi": "本",
+              "pinyin": "běn"
+            },
+            {
+              "referenceId": 190,
+              "hanzi": "书",
+              "pinyin": "shū"
+            }
+          ],
+          "span": {
+            "start": 2,
+            "end": 5,
+            "hanzi": "这本书"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-23-q-1",
+          "exampleId": "hsk1-grammar-partial-23-ex-1",
+          "promptVi": "Trong 我吃饺子, thành phần nào làm tân ngữ của 吃?",
+          "optionsVi": [
+            "我",
+            "吃",
+            "饺子"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "饺子 là danh từ chỉ món ăn, làm tân ngữ của 吃."
+        },
+        {
+          "id": "hsk1-grammar-partial-23-q-2",
+          "exampleId": "hsk1-grammar-partial-23-ex-2",
+          "promptVi": "Trong câu, 认识 chi phối tân ngữ nào?",
+          "optionsVi": [
+            "他",
+            "老师",
+            "认识"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "他 chỉ người mà giáo viên quen biết."
+        },
+        {
+          "id": "hsk1-grammar-partial-23-q-3",
+          "exampleId": "hsk1-grammar-partial-23-ex-3",
+          "promptVi": "Trong 她买了三个苹果, toàn bộ tân ngữ của 买 là gì?",
+          "optionsVi": [
+            "苹果",
+            "三个苹果",
+            "三个"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "三个苹果 là cả cụm danh từ làm tân ngữ; 苹果 chỉ là từ trung tâm, 三个 nêu số lượng; 了 là trợ từ thể."
+        },
+        {
+          "id": "hsk1-grammar-partial-23-q-4",
+          "exampleId": "hsk1-grammar-partial-23-ex-4",
+          "promptVi": "Phần nào là toàn bộ tân ngữ của 喜欢?",
+          "optionsVi": [
+            "我喜欢",
+            "这本",
+            "这本书"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "这本书 chỉ đối tượng được yêu thích; 这本 bổ nghĩa cho 书."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-24",
+      "title": "Định ngữ",
+      "focus": "定语",
+      "reverseId": "R1-387-11",
+      "targets": [
+        "定语"
+      ],
+      "goal": "Nhận diện định ngữ danh từ, cụm tính từ và cụm số lượng bổ nghĩa cho danh từ trung tâm.",
+      "pattern": "Định ngữ + (的, tùy cấu trúc) + danh từ trung tâm.",
+      "explanation": "Định ngữ làm rõ quan hệ, đặc điểm hoặc số lượng của danh từ. 爸爸 là thành phần danh từ, 很漂亮 là cụm tính từ, 两只 là cụm số lượng. 的 nối hai thành phần trong hai mẫu đầu; mẫu số lượng không có 的.",
+      "pitfall": "Không coi 的 là phần từ vựng của danh từ trung tâm hoặc thêm 的 máy móc sau lượng từ. Để thống nhất quy ước đánh dấu trong lô, span chỉ phần từ/cụm từ bổ nghĩa trước 的; khi phân tích cả định ngữ có thể biểu diễn kèm dấu hiệu 的. Không đánh đồng hai quy ước.",
+      "remaining": "Cần luyện đại từ/chỉ thị, nhiều định ngữ, điều kiện có hoặc không 的; không mở rộng sang mệnh đề định ngữ trong lô này.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-24-ex-1",
+          "hanzi": "爸爸的手机很好看。",
+          "pinyinStandard": "Bàba de shǒujī hěn hǎokàn.",
+          "meaningVi": "Điện thoại của bố rất đẹp.",
+          "analysisVi": "爸爸 là danh từ chỉ người sở hữu; 爸爸的 bổ nghĩa cho 手机. Span chọn thành phần 爸爸 trước 的.",
+          "role": "nominal-attribute",
+          "tokens": [
+            {
+              "referenceId": 3,
+              "hanzi": "爸爸",
+              "pinyin": "bàba"
+            },
+            {
+              "referenceId": 30,
+              "hanzi": "的",
+              "pinyin": "de"
+            },
+            {
+              "referenceId": 189,
+              "hanzi": "手机",
+              "pinyin": "shǒujī"
+            },
+            {
+              "referenceId": 79,
+              "hanzi": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "referenceId": 73,
+              "hanzi": "好看",
+              "pinyin": "hǎokàn"
+            }
+          ],
+          "span": {
+            "start": 0,
+            "end": 1,
+            "hanzi": "爸爸"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-24-ex-2",
+          "hanzi": "我喜欢很漂亮的衣服。",
+          "pinyinStandard": "Wǒ xǐhuan hěn piàoliang de yīfu.",
+          "meaningVi": "Tôi thích quần áo rất đẹp.",
+          "analysisVi": "很漂亮 là cụm tính từ bổ nghĩa cho 衣服 qua 的; không làm vị ngữ của cả câu.",
+          "role": "adjective-phrase-attribute",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 225,
+              "hanzi": "喜欢",
+              "pinyin": "xǐhuan"
+            },
+            {
+              "referenceId": 79,
+              "hanzi": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "referenceId": 158,
+              "hanzi": "漂亮",
+              "pinyin": "piàoliang"
+            },
+            {
+              "referenceId": 30,
+              "hanzi": "的",
+              "pinyin": "de"
+            },
+            {
+              "referenceId": 255,
+              "hanzi": "衣服",
+              "pinyin": "yīfu"
+            }
+          ],
+          "span": {
+            "start": 2,
+            "end": 4,
+            "hanzi": "很漂亮"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-24-ex-3",
+          "hanzi": "她有两只狗。",
+          "pinyinStandard": "Tā yǒu liǎng zhī gǒu.",
+          "meaningVi": "Cô ấy có hai con chó.",
+          "analysisVi": "两只 là cụm số lượng làm định ngữ cho 狗; không có 的.",
+          "role": "quantity-attribute",
+          "tokens": [
+            {
+              "referenceId": 202,
+              "hanzi": "她",
+              "pinyin": "tā"
+            },
+            {
+              "referenceId": 263,
+              "hanzi": "有",
+              "pinyin": "yǒu"
+            },
+            {
+              "referenceId": 111,
+              "hanzi": "两",
+              "pinyin": "liǎng"
+            },
+            {
+              "referenceId": 287,
+              "hanzi": "只",
+              "pinyin": "zhī"
+            },
+            {
+              "referenceId": 64,
+              "hanzi": "狗",
+              "pinyin": "gǒu"
+            }
+          ],
+          "span": {
+            "start": 2,
+            "end": 4,
+            "hanzi": "两只"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-24-q-1",
+          "exampleId": "hsk1-grammar-partial-24-ex-1",
+          "promptVi": "Trong 爸爸的手机, danh từ nào đứng trước 的 và bổ nghĩa cho 手机?",
+          "optionsVi": [
+            "爸爸",
+            "手机",
+            "好看"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "爸爸 là thành phần danh từ bổ nghĩa cho 手机 qua 的; theo quy ước của bài, span chỉ 爸爸, không gồm dấu hiệu 的."
+        },
+        {
+          "id": "hsk1-grammar-partial-24-q-2",
+          "exampleId": "hsk1-grammar-partial-24-ex-2",
+          "promptVi": "Cụm tính từ nào bổ nghĩa cho 衣服?",
+          "optionsVi": [
+            "我喜欢",
+            "很漂亮",
+            "漂亮的衣服"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "很漂亮 là thành phần nêu đặc điểm; 衣服 là danh từ trung tâm."
+        },
+        {
+          "id": "hsk1-grammar-partial-24-q-3",
+          "exampleId": "hsk1-grammar-partial-24-ex-3",
+          "promptVi": "Cụm số lượng làm định ngữ là gì?",
+          "optionsVi": [
+            "她有",
+            "两只狗",
+            "两只"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "两 chỉ số lượng, 只 là lượng từ; cả 两只 bổ nghĩa cho 狗."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-25",
+      "title": "Trạng ngữ",
+      "focus": "状语",
+      "reverseId": "R1-387-12",
+      "targets": [
+        "状语"
+      ],
+      "goal": "Nhận diện trạng ngữ phủ định, tính từ chỉ sớm, từ chỉ thời gian và cụm chỉ nơi chốn trong mẫu cơ bản.",
+      "pattern": "Chủ ngữ + trạng ngữ + động từ/cụm động từ (cũng có mẫu trạng ngữ bổ nghĩa tính từ).",
+      "explanation": "Trạng ngữ bổ nghĩa cho động từ, tính từ hoặc cụm trung tâm trong các mẫu này. 不 biểu thị phủ định, 早 nêu việc đến sớm, 晚上 chỉ thời gian và 在饭店 chỉ nơi làm việc. Một câu có thể có nhiều trạng ngữ, như 明天 và 早. Từ loại và chức năng cú pháp là hai khái niệm khác nhau; ở đây 早 được xếp vào tính từ theo từ vựng nguồn và dùng làm trạng ngữ.",
+      "pitfall": "Không đồng nhất 早 trong 早来 với danh từ chỉ buổi sáng; không chuyển 不 ra sau 喝 trong mẫu này. Không coi thời gian/nơi chốn luôn phải đứng ở một vị trí cố định hoặc mọi tính từ đều có thể làm trạng ngữ không cần 地.",
+      "remaining": "Luyện vị trí trạng ngữ đầu câu, phối hợp nhiều trạng ngữ và phó từ mức độ trước tính từ; xác minh thêm tính từ làm trạng ngữ khác.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-25-ex-1",
+          "hanzi": "他不喝牛奶。",
+          "pinyinStandard": "Tā bù hē niúnǎi.",
+          "meaningVi": "Anh ấy không uống sữa bò.",
+          "analysisVi": "不 là phó từ làm trạng ngữ phủ định trước 喝.",
+          "role": "adverb-adverbial",
+          "tokens": [
+            {
+              "referenceId": 200,
+              "hanzi": "他",
+              "pinyin": "tā"
+            },
+            {
+              "referenceId": 13,
+              "hanzi": "不",
+              "pinyin": "bù"
+            },
+            {
+              "referenceId": 77,
+              "hanzi": "喝",
+              "pinyin": "hē"
+            },
+            {
+              "referenceId": 151,
+              "hanzi": "牛奶",
+              "pinyin": "niúnǎi"
+            }
+          ],
+          "span": {
+            "start": 1,
+            "end": 2,
+            "hanzi": "不"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-25-ex-2",
+          "hanzi": "你明天早来。",
+          "pinyinStandard": "Nǐ míngtiān zǎo lái.",
+          "meaningVi": "Ngày mai bạn đến sớm nhé.",
+          "analysisVi": "Trong lời dặn giả định, 明天 chỉ ngày và 早 bổ nghĩa cho 来, nêu việc đến sớm. Cả hai là trạng ngữ theo phân tích đang dùng; span chỉ 早 vì câu hỏi nhắm vào thành phần này.",
+          "role": "adjective-adverbial",
+          "tokens": [
+            {
+              "referenceId": 146,
+              "hanzi": "你",
+              "pinyin": "nǐ"
+            },
+            {
+              "referenceId": 129,
+              "hanzi": "明天",
+              "pinyin": "míngtiān"
+            },
+            {
+              "referenceId": 273,
+              "hanzi": "早",
+              "pinyin": "zǎo"
+            },
+            {
+              "referenceId": 106,
+              "hanzi": "来",
+              "pinyin": "lái"
+            }
+          ],
+          "span": {
+            "start": 2,
+            "end": 3,
+            "hanzi": "早"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-25-ex-3",
+          "hanzi": "我晚上看电视。",
+          "pinyinStandard": "Wǒ wǎnshang kàn diànshì.",
+          "meaningVi": "Tôi xem tivi vào buổi tối.",
+          "analysisVi": "晚上 là từ chỉ thời gian làm trạng ngữ cho 看电视.",
+          "role": "time-adverbial",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 217,
+              "hanzi": "晚上",
+              "pinyin": "wǎnshang"
+            },
+            {
+              "referenceId": 99,
+              "hanzi": "看",
+              "pinyin": "kàn"
+            },
+            {
+              "referenceId": 37,
+              "hanzi": "电视",
+              "pinyin": "diànshì"
+            }
+          ],
+          "span": {
+            "start": 1,
+            "end": 2,
+            "hanzi": "晚上"
+          }
+        },
+        {
+          "id": "hsk1-grammar-partial-25-ex-4",
+          "hanzi": "妈妈在饭店工作。",
+          "pinyinStandard": "Māma zài fàndiàn gōngzuò.",
+          "meaningVi": "Mẹ làm việc ở nhà hàng.",
+          "analysisVi": "在饭店 là cụm giới–tân làm trạng ngữ nơi chốn; 工作 là động từ trung tâm. Cả 在饭店工作 là vị ngữ của 妈妈 trong cách phân tích đang dùng.",
+          "role": "place-adverbial",
+          "tokens": [
+            {
+              "referenceId": 114,
+              "hanzi": "妈妈",
+              "pinyin": "māma"
+            },
+            {
+              "referenceId": 271,
+              "hanzi": "在",
+              "pinyin": "zài"
+            },
+            {
+              "referenceId": 51,
+              "hanzi": "饭店",
+              "pinyin": "fàndiàn"
+            },
+            {
+              "referenceId": 63,
+              "hanzi": "工作",
+              "pinyin": "gōngzuò"
+            }
+          ],
+          "span": {
+            "start": 1,
+            "end": 3,
+            "hanzi": "在饭店"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-25-q-1",
+          "exampleId": "hsk1-grammar-partial-25-ex-1",
+          "promptVi": "Từ nào làm trạng ngữ phủ định?",
+          "optionsVi": [
+            "不",
+            "喝",
+            "牛奶"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "不 phủ định hoạt động 喝牛奶; không phải tân ngữ."
+        },
+        {
+          "id": "hsk1-grammar-partial-25-q-2",
+          "exampleId": "hsk1-grammar-partial-25-ex-2",
+          "promptVi": "Trong 你明天早来, thành phần nào làm trạng ngữ chỉ việc đến sớm, không phải ngày đến?",
+          "optionsVi": [
+            "明天",
+            "早",
+            "来"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "早 bổ nghĩa cho 来 và nêu việc đến sớm; 明天 cũng là trạng ngữ nhưng chỉ ngày. 来 là động từ trung tâm."
+        },
+        {
+          "id": "hsk1-grammar-partial-25-q-3",
+          "exampleId": "hsk1-grammar-partial-25-ex-3",
+          "promptVi": "Trạng ngữ nêu thời gian xem tivi là gì?",
+          "optionsVi": [
+            "我",
+            "电视",
+            "晚上"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "晚上 cho biết lúc diễn ra hoạt động; 电视 là tân ngữ."
+        },
+        {
+          "id": "hsk1-grammar-partial-25-q-4",
+          "exampleId": "hsk1-grammar-partial-25-ex-4",
+          "promptVi": "Cụm nào làm trạng ngữ chỉ nơi chốn?",
+          "optionsVi": [
+            "在饭店",
+            "饭店工作",
+            "妈妈"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "在 dẫn địa điểm 饭店; cả 在饭店 bổ nghĩa cho 工作. Phân biệt cụm trạng ngữ với cả vị ngữ 在饭店工作."
+        }
+      ]
+    }
+  ]
+}

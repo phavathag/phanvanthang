@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+src/generated/
+public/licenses/ts-fsrs.txt
+public/licenses/dexie.txt
+public/licenses/zod.txt
+dist-pwa/
+pwa/.public/
+dist-pwa-update/
+pwa-release.json
+public/hanzi/
+unit-tests/coverage/

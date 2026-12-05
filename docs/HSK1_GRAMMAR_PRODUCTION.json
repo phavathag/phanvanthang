@@ -1,0 +1,892 @@
+{
+  "format": "pvt-hsk1-grammar-production-v1",
+  "status": "draft-not-approved",
+  "parentRevision": "1faf6af8b632a89dcb32879a98c59bb42567448f065029b05e06582bd0c92cb1",
+  "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+  "answerPolicy": "illustrative-not-exhaustive",
+  "assessmentPolicy": "manual-self-check-only",
+  "selfCheckStates": [
+    "met",
+    "try-again",
+    "not-checked"
+  ],
+  "tasks": [
+    {
+      "id": "hsk1-grammar-production-01",
+      "unitId": "hsk1-grammar-gap-01",
+      "mode": "speaking",
+      "promptVi": "Đóng vai khách gọi đồ uống. Tự chọn một hoặc ba cốc nước/trà, nói mình muốn gọi gì.",
+      "hintVi": "我要 + số từ + 杯 + đồ uống.",
+      "feedbackVi": "Tự nói trước, sau đó đổi số lượng hoặc đồ uống và nói lại. Không bắt buộc dùng đúng câu mẫu.",
+      "pronunciationNoteVi": "Dạng từ điển 一 là yī; trong 一杯 thường đọc yì bēi. Chưa nghe mẫu audio; tự luyện theo audio đã kiểm khi có.",
+      "criteria": [
+        {
+          "id": "meaning",
+          "descriptionVi": "Nêu được đồ uống và số cốc phù hợp lựa chọn."
+        },
+        {
+          "id": "target",
+          "descriptionVi": "Dùng số từ + 杯 + tên đồ uống; không dùng 杯子 thay lượng từ trong mẫu này."
+        },
+        {
+          "id": "clarity",
+          "descriptionVi": "Người nghe có thể hiểu món và số lượng; chưa tự kết luận đúng thanh điệu."
+        }
+      ],
+      "samples": [
+        {
+          "id": "hsk1-grammar-production-01-sample-1",
+          "hanzi": "我要一杯水。",
+          "pinyinStandard": "Wǒ yào yī bēi shuǐ.",
+          "meaningVi": "Tôi muốn một cốc nước.",
+          "analysisVi": "一杯水 là cụm số lượng và đồ uống.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "要",
+              "referenceId": 252,
+              "officialNumber": 252,
+              "pinyin": "yào",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "一",
+              "referenceId": 254,
+              "officialNumber": 254,
+              "pinyin": "yī",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "杯",
+              "referenceId": null,
+              "officialNumber": null,
+              "pinyin": "bēi",
+              "grammarOnly": true
+            },
+            {
+              "hanzi": "水",
+              "referenceId": 192,
+              "officialNumber": 192,
+              "pinyin": "shuǐ",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-production-01-sample-2",
+          "hanzi": "我要三杯茶。",
+          "pinyinStandard": "Wǒ yào sān bēi chá.",
+          "meaningVi": "Tôi muốn ba cốc trà.",
+          "analysisVi": "三杯茶 cho biết ba cốc trà.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "要",
+              "referenceId": 252,
+              "officialNumber": 252,
+              "pinyin": "yào",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "三",
+              "referenceId": 173,
+              "officialNumber": 173,
+              "pinyin": "sān",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "杯",
+              "referenceId": null,
+              "officialNumber": null,
+              "pinyin": "bēi",
+              "grammarOnly": true
+            },
+            {
+              "hanzi": "茶",
+              "referenceId": 17,
+              "officialNumber": 17,
+              "pinyin": "chá",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-production-02",
+      "unitId": "hsk1-grammar-gap-02",
+      "mode": "speaking",
+      "promptVi": "Nhìn thời tiết hôm nay hoặc tưởng tượng một ngày hơi nóng/hơi lạnh. Nói một câu thể hiện mức độ nhẹ.",
+      "hintVi": "今天 + 有点儿 + tính từ chỉ thời tiết.",
+      "feedbackVi": "Thay nóng bằng lạnh hoặc ngược lại. Tự kiểm xem mình muốn nói hơi hay rất.",
+      "pronunciationNoteVi": "有点儿 có hai âm tiết thanh 3 theo dạng từ điển; cách đọc liên tục và ngữ điệu cần đối chiếu audio thật.",
+      "criteria": [
+        {
+          "id": "meaning",
+          "descriptionVi": "Diễn đạt hơi nóng hoặc hơi lạnh."
+        },
+        {
+          "id": "target",
+          "descriptionVi": "Đặt 有点儿 trước tính từ, không nhầm với lượng từ."
+        },
+        {
+          "id": "clarity",
+          "descriptionVi": "Câu có ngữ cảnh rõ; không biến tự kiểm thành chấm phát âm."
+        }
+      ],
+      "samples": [
+        {
+          "id": "hsk1-grammar-production-02-sample-1",
+          "hanzi": "今天有点儿热。",
+          "pinyinStandard": "Jīntiān yǒudiǎnr rè.",
+          "meaningVi": "Hôm nay hơi nóng.",
+          "analysisVi": "有点儿 đứng trước 热.",
+          "tokens": [
+            {
+              "hanzi": "今天",
+              "referenceId": 94,
+              "officialNumber": 94,
+              "pinyin": "jīntiān",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "有点儿",
+              "referenceId": 265,
+              "officialNumber": 265,
+              "pinyin": "yǒudiǎnr",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "热",
+              "referenceId": 169,
+              "officialNumber": 169,
+              "pinyin": "rè",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-production-02-sample-2",
+          "hanzi": "今天有点儿冷。",
+          "pinyinStandard": "Jīntiān yǒudiǎnr lěng.",
+          "meaningVi": "Hôm nay hơi lạnh.",
+          "analysisVi": "有点儿 đứng trước 冷.",
+          "tokens": [
+            {
+              "hanzi": "今天",
+              "referenceId": 94,
+              "officialNumber": 94,
+              "pinyin": "jīntiān",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "有点儿",
+              "referenceId": 265,
+              "officialNumber": 265,
+              "pinyin": "yǒudiǎnr",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "冷",
+              "referenceId": 109,
+              "officialNumber": 109,
+              "pinyin": "lěng",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-production-03",
+      "unitId": "hsk1-grammar-gap-03",
+      "mode": "speaking",
+      "promptVi": "Nói một hoạt động bạn muốn làm cùng một người: xem phim với bạn hoặc đến trường với chị gái.",
+      "hintVi": "我想 + 和 + người + hoạt động.",
+      "feedbackVi": "Đổi người đi cùng hoặc hoạt động rồi nói lại; nếu dùng cách nói khác, kiểm đúng mục tiêu người cùng tham gia.",
+      "pronunciationNoteVi": "我想 có thể có biến điệu thanh 3 tùy nhóm ngữ điệu; dạng Pinyin dưới đây là dạng từ điển.",
+      "criteria": [
+        {
+          "id": "meaning",
+          "descriptionVi": "Nêu rõ người cùng tham gia và hoạt động."
+        },
+        {
+          "id": "target",
+          "descriptionVi": "Dùng 和 dẫn người cùng tham gia sau 我想."
+        },
+        {
+          "id": "clarity",
+          "descriptionVi": "Người nghe hiểu được kế hoạch; không đòi một thứ tự duy nhất ngoài mục tiêu mẫu."
+        }
+      ],
+      "samples": [
+        {
+          "id": "hsk1-grammar-production-03-sample-1",
+          "hanzi": "我想和朋友看电影。",
+          "pinyinStandard": "Wǒ xiǎng hé péngyou kàn diànyǐng.",
+          "meaningVi": "Tôi muốn xem phim với bạn.",
+          "analysisVi": "和朋友 nêu người cùng xem phim.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "想",
+              "referenceId": 233,
+              "officialNumber": 233,
+              "pinyin": "xiǎng",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "和",
+              "referenceId": 78,
+              "officialNumber": 78,
+              "pinyin": "hé",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "朋友",
+              "referenceId": 156,
+              "officialNumber": 156,
+              "pinyin": "péngyou",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "看",
+              "referenceId": 99,
+              "officialNumber": 99,
+              "pinyin": "kàn",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "电影",
+              "referenceId": 38,
+              "officialNumber": 37,
+              "pinyin": "diànyǐng",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-production-03-sample-2",
+          "hanzi": "我想和姐姐去学校。",
+          "pinyinStandard": "Wǒ xiǎng hé jiějie qù xuéxiào.",
+          "meaningVi": "Tôi muốn đến trường cùng chị gái.",
+          "analysisVi": "和姐姐 nêu người đi cùng.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "想",
+              "referenceId": 233,
+              "officialNumber": 233,
+              "pinyin": "xiǎng",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "和",
+              "referenceId": 78,
+              "officialNumber": 78,
+              "pinyin": "hé",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "姐姐",
+              "referenceId": 92,
+              "officialNumber": 92,
+              "pinyin": "jiějie",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "去",
+              "referenceId": 167,
+              "officialNumber": 167,
+              "pinyin": "qù",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "学校",
+              "referenceId": 250,
+              "officialNumber": 250,
+              "pinyin": "xuéxiào",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-production-04",
+      "unitId": "hsk1-grammar-gap-04",
+      "mode": "writing",
+      "promptVi": "Viết một câu kể lại lời chào hoặc tạm biệt của bố hay thầy/cô với một người cụ thể.",
+      "hintVi": "Người nói + 对 + người tiếp nhận + 说 + lời nói.",
+      "feedbackVi": "Gạch dưới cụm 对 + người tiếp nhận. Tự kiểm vai trò của người kể và người nói trong lời dẫn.",
+      "pronunciationNoteVi": null,
+      "criteria": [
+        {
+          "id": "meaning",
+          "descriptionVi": "Xác định đúng ai nói với ai và nội dung lời nói."
+        },
+        {
+          "id": "target",
+          "descriptionVi": "Dùng 对 trước người tiếp nhận và 说 trước lời dẫn."
+        },
+        {
+          "id": "clarity",
+          "descriptionVi": "Viết chữ rõ; dấu hai chấm/dấu ngoặc giúp phân biệt lời trực tiếp, không trừ điểm tự động vì kiểu dấu."
+        }
+      ],
+      "samples": [
+        {
+          "id": "hsk1-grammar-production-04-sample-1",
+          "hanzi": "爸爸对我说：“再见！”",
+          "pinyinStandard": "Bàba duì wǒ shuō: “Zàijiàn!”",
+          "meaningVi": "Bố nói với tôi: “Tạm biệt!”",
+          "analysisVi": "对我 hướng tới người kể câu chuyện.",
+          "tokens": [
+            {
+              "hanzi": "爸爸",
+              "referenceId": 3,
+              "officialNumber": 3,
+              "pinyin": "bàba",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "对",
+              "referenceId": 44,
+              "officialNumber": 44,
+              "pinyin": "duì",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "说",
+              "referenceId": 196,
+              "officialNumber": 196,
+              "pinyin": "shuō",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "再见",
+              "referenceId": 272,
+              "officialNumber": 271,
+              "pinyin": "zàijiàn",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-production-04-sample-2",
+          "hanzi": "老师对他说：“你好！”",
+          "pinyinStandard": "Lǎoshī duì tā shuō: “Nǐ hǎo!”",
+          "meaningVi": "Thầy/cô nói với anh ấy: “Xin chào!”",
+          "analysisVi": "对他 hướng tới người được chào.",
+          "tokens": [
+            {
+              "hanzi": "老师",
+              "referenceId": 107,
+              "officialNumber": 107,
+              "pinyin": "lǎoshī",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "对",
+              "referenceId": 44,
+              "officialNumber": 44,
+              "pinyin": "duì",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "他",
+              "referenceId": 200,
+              "officialNumber": 200,
+              "pinyin": "tā",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "说",
+              "referenceId": 196,
+              "officialNumber": 196,
+              "pinyin": "shuō",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "你好",
+              "referenceId": 147,
+              "officialNumber": 147,
+              "pinyin": "nǐ hǎo",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-production-05",
+      "unitId": "hsk1-grammar-gap-05",
+      "mode": "speaking",
+      "promptVi": "Giả lập cuộc gọi cho bạn: mở lời bằng 喂, sau đó chào hoặc hỏi bạn đang ở đâu.",
+      "hintVi": "喂 + ngắt nhẹ + lời chào/câu hỏi.",
+      "feedbackVi": "Tập hai tình huống. Không bắt buộc một biến thể thanh điệu của 喂 khi nghe điện thoại.",
+      "pronunciationNoteVi": "Nhãn từ điển theo đề cương wèi; CC-CEDICT ghi thêm wéi cho lời mở đầu điện thoại. Chưa nghiệm thu âm thanh.",
+      "criteria": [
+        {
+          "id": "meaning",
+          "descriptionVi": "Mở lời phù hợp ngữ cảnh điện thoại."
+        },
+        {
+          "id": "target",
+          "descriptionVi": "Dùng 喂 trước lời chào hoặc câu hỏi."
+        },
+        {
+          "id": "clarity",
+          "descriptionVi": "Nội dung sau lời mở đầu có thể hiểu được; không tự chấm thanh điệu hoặc ngữ điệu."
+        }
+      ],
+      "samples": [
+        {
+          "id": "hsk1-grammar-production-05-sample-1",
+          "hanzi": "喂，你好！",
+          "pinyinStandard": "Wèi, nǐ hǎo!",
+          "meaningVi": "A lô, xin chào!",
+          "analysisVi": "喂 mở đầu; 你好 là lời chào.",
+          "tokens": [
+            {
+              "hanzi": "喂",
+              "referenceId": 218,
+              "officialNumber": 218,
+              "pinyin": "wèi",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "你好",
+              "referenceId": 147,
+              "officialNumber": 147,
+              "pinyin": "nǐ hǎo",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-production-05-sample-2",
+          "hanzi": "喂，你在哪儿？",
+          "pinyinStandard": "Wèi, nǐ zài nǎr?",
+          "meaningVi": "A lô, bạn đang ở đâu?",
+          "analysisVi": "喂 mở đầu; 你在哪儿 hỏi nơi chốn.",
+          "tokens": [
+            {
+              "hanzi": "喂",
+              "referenceId": 218,
+              "officialNumber": 218,
+              "pinyin": "wèi",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "你",
+              "referenceId": 146,
+              "officialNumber": 146,
+              "pinyin": "nǐ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "在",
+              "referenceId": 271,
+              "officialNumber": 272,
+              "pinyin": "zài",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "哪儿",
+              "referenceId": 134,
+              "officialNumber": 134,
+              "pinyin": "nǎr",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-production-06",
+      "unitId": "hsk1-grammar-gap-06",
+      "mode": "writing",
+      "promptVi": "Viết một cụm nói về anh hoặc chị và hoạt động/trạng thái của họ. Đánh dấu ranh giới chủ ngữ và vị ngữ trong bản nháp.",
+      "hintVi": "Người/vật + hoạt động hoặc nhận xét.",
+      "feedbackVi": "Tự giải thích phần nào nêu đối tượng, phần nào nói về đối tượng. Không dựa chỉ vào dấu câu để phân biệt cụm với câu.",
+      "pronunciationNoteVi": null,
+      "criteria": [
+        {
+          "id": "meaning",
+          "descriptionVi": "Có một đối tượng được nêu rõ."
+        },
+        {
+          "id": "target",
+          "descriptionVi": "Có vị ngữ nhận xét hoặc nêu hoạt động của đối tượng ấy."
+        },
+        {
+          "id": "clarity",
+          "descriptionVi": "Đánh dấu được ranh giới hai thành phần và giải thích; dấu phân đoạn chỉ là chú thích học tập."
+        }
+      ],
+      "samples": [
+        {
+          "id": "hsk1-grammar-production-06-sample-1",
+          "hanzi": "哥哥很忙",
+          "pinyinStandard": "gēge hěn máng",
+          "meaningVi": "Anh trai rất bận.",
+          "analysisVi": "哥哥 | 很忙: chủ ngữ và vị ngữ.",
+          "tokens": [
+            {
+              "hanzi": "哥哥",
+              "referenceId": 59,
+              "officialNumber": 58,
+              "pinyin": "gēge",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "很",
+              "referenceId": 79,
+              "officialNumber": 79,
+              "pinyin": "hěn",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "忙",
+              "referenceId": 118,
+              "officialNumber": 118,
+              "pinyin": "máng",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-production-06-sample-2",
+          "hanzi": "姐姐学习",
+          "pinyinStandard": "jiějie xuéxí",
+          "meaningVi": "Chị gái học tập.",
+          "analysisVi": "姐姐 | 学习: chủ ngữ và vị ngữ.",
+          "tokens": [
+            {
+              "hanzi": "姐姐",
+              "referenceId": 92,
+              "officialNumber": 92,
+              "pinyin": "jiějie",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "学习",
+              "referenceId": 249,
+              "officialNumber": 249,
+              "pinyin": "xuéxí",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-production-07",
+      "unitId": "hsk1-grammar-gap-07",
+      "mode": "speaking",
+      "promptVi": "Tưởng tượng đang nhìn thấy máy bay hoặc xe và muốn gọi bạn chú ý. Dùng một danh từ độc lập với ngữ điệu phù hợp.",
+      "hintVi": "Tên sự vật + ngữ điệu gọi chú ý.",
+      "feedbackVi": "Giải thích vì sao trong tình huống này chỉ một từ đã đủ làm lời gọi. Đây là tình huống luyện tập giả lập.",
+      "pronunciationNoteVi": "Ngữ điệu gọi chú ý là một phần của phát ngôn; cần người nghe hoặc audio thực tế để phản hồi.",
+      "criteria": [
+        {
+          "id": "meaning",
+          "descriptionVi": "Chọn danh từ đúng sự vật trong tình huống."
+        },
+        {
+          "id": "target",
+          "descriptionVi": "Dùng từ đó như một phát ngôn độc lập, không cần tự thêm chủ ngữ/vị ngữ."
+        },
+        {
+          "id": "clarity",
+          "descriptionVi": "Ngữ cảnh thể hiện mục đích gọi chú ý; không suy mọi câu lược chủ ngữ là phi chủ–vị."
+        }
+      ],
+      "samples": [
+        {
+          "id": "hsk1-grammar-production-07-sample-1",
+          "hanzi": "飞机！",
+          "pinyinStandard": "Fēijī!",
+          "meaningVi": "Máy bay kìa!",
+          "analysisVi": "Danh từ 飞机 dùng độc lập trong tình huống gọi chú ý.",
+          "tokens": [
+            {
+              "hanzi": "飞机",
+              "referenceId": 54,
+              "officialNumber": 53,
+              "pinyin": "fēijī",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-production-07-sample-2",
+          "hanzi": "车！",
+          "pinyinStandard": "Chē!",
+          "meaningVi": "Xe kìa!",
+          "analysisVi": "Danh từ 车 dùng độc lập trong tình huống gọi chú ý.",
+          "tokens": [
+            {
+              "hanzi": "车",
+              "referenceId": 20,
+              "officialNumber": 20,
+              "pinyin": "chē",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-production-08",
+      "unitId": "hsk1-grammar-gap-08",
+      "mode": "writing",
+      "promptVi": "Tưởng tượng đang giới thiệu sơ đồ có bệnh viện phía bên kia hoặc đồ vật trên bàn. Viết một câu xác định vật/địa điểm ở vị trí đó.",
+      "hintVi": "Nơi chốn + 是 + vật hoặc địa điểm.",
+      "feedbackVi": "Đánh dấu mốc nơi chốn và đối tượng được xác định. Phân biệt với mẫu 有 giới thiệu sự tồn tại.",
+      "pronunciationNoteVi": null,
+      "criteria": [
+        {
+          "id": "meaning",
+          "descriptionVi": "Có mốc nơi chốn và đối tượng phù hợp."
+        },
+        {
+          "id": "target",
+          "descriptionVi": "Dùng 是 để xác định đối tượng tại vị trí đó theo mẫu."
+        },
+        {
+          "id": "clarity",
+          "descriptionVi": "Câu viết rõ nghĩa; giải thích được mốc nơi chốn và đối tượng, không thay 是/有 máy móc."
+        }
+      ],
+      "samples": [
+        {
+          "id": "hsk1-grammar-production-08-sample-1",
+          "hanzi": "那边是医院。",
+          "pinyinStandard": "Nàbiān shì yīyuàn.",
+          "meaningVi": "Phía bên kia là bệnh viện.",
+          "analysisVi": "那边 là mốc; 医院 là địa điểm được xác định.",
+          "tokens": [
+            {
+              "hanzi": "那边",
+              "referenceId": 137,
+              "officialNumber": 137,
+              "pinyin": "nàbiān",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "是",
+              "referenceId": 188,
+              "officialNumber": 188,
+              "pinyin": "shì",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "医院",
+              "referenceId": 257,
+              "officialNumber": 261,
+              "pinyin": "yīyuàn",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-production-08-sample-2",
+          "hanzi": "桌子上是我的电脑。",
+          "pinyinStandard": "Zhuōzi shàng shì wǒ de diànnǎo.",
+          "meaningVi": "Trên bàn là máy tính của tôi.",
+          "analysisVi": "桌子上 là mốc; 我的电脑 là đối tượng.",
+          "tokens": [
+            {
+              "hanzi": "桌子",
+              "referenceId": 295,
+              "officialNumber": 295,
+              "pinyin": "zhuōzi",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "上",
+              "referenceId": 175,
+              "officialNumber": 175,
+              "pinyin": "shàng",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "是",
+              "referenceId": 188,
+              "officialNumber": 188,
+              "pinyin": "shì",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "的",
+              "referenceId": 30,
+              "officialNumber": 30,
+              "pinyin": "de",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "电脑",
+              "referenceId": 36,
+              "officialNumber": 35,
+              "pinyin": "diànnǎo",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-production-09",
+      "unitId": "hsk1-grammar-gap-09",
+      "mode": "writing",
+      "promptVi": "Viết hai vế song song về hai người trong một tình huống gia đình hoặc đồ uống. Không dùng từ nối hiển ngôn.",
+      "hintVi": "Vế 1，vế 2。",
+      "feedbackVi": "Đọc lại từng vế riêng, rồi nêu mối liên hệ giữa chúng. Có thể dùng nhiều câu khác miễn cùng tình huống.",
+      "pronunciationNoteVi": null,
+      "criteria": [
+        {
+          "id": "meaning",
+          "descriptionVi": "Hai vế đều nêu thông tin phù hợp một tình huống."
+        },
+        {
+          "id": "target",
+          "descriptionVi": "Mỗi vế có cấu trúc riêng và không cần từ nối; không làm thành phần cú pháp của nhau."
+        },
+        {
+          "id": "clarity",
+          "descriptionVi": "Dùng dấu ngắt hợp lý và giải thích quan hệ song song/đối chiếu; không dựa chỉ vào dấu phẩy."
+        }
+      ],
+      "samples": [
+        {
+          "id": "hsk1-grammar-production-09-sample-1",
+          "hanzi": "哥哥上班，姐姐学习。",
+          "pinyinStandard": "Gēge shàngbān, jiějie xuéxí.",
+          "meaningVi": "Anh trai đi làm, chị gái học tập.",
+          "analysisVi": "Hai vế song song về hoạt động của hai người.",
+          "tokens": [
+            {
+              "hanzi": "哥哥",
+              "referenceId": 59,
+              "officialNumber": 58,
+              "pinyin": "gēge",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "上班",
+              "referenceId": 176,
+              "officialNumber": 176,
+              "pinyin": "shàngbān",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "姐姐",
+              "referenceId": 92,
+              "officialNumber": 92,
+              "pinyin": "jiějie",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "学习",
+              "referenceId": 249,
+              "officialNumber": 249,
+              "pinyin": "xuéxí",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-production-09-sample-2",
+          "hanzi": "我喝水，她喝茶。",
+          "pinyinStandard": "Wǒ hē shuǐ, tā hē chá.",
+          "meaningVi": "Tôi uống nước, cô ấy uống trà.",
+          "analysisVi": "Hai vế cùng tình huống đồ uống.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "喝",
+              "referenceId": 77,
+              "officialNumber": 77,
+              "pinyin": "hē",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "水",
+              "referenceId": 192,
+              "officialNumber": 192,
+              "pinyin": "shuǐ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "她",
+              "referenceId": 202,
+              "officialNumber": 204,
+              "pinyin": "tā",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "喝",
+              "referenceId": 77,
+              "officialNumber": 77,
+              "pinyin": "hē",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "茶",
+              "referenceId": 17,
+              "officialNumber": 17,
+              "pinyin": "chá",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

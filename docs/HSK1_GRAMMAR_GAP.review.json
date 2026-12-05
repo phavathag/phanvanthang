@@ -1,0 +1,355 @@
+{
+  "format": "pvt-hsk1-grammar-review-v1",
+  "releaseState": "draft-not-approved",
+  "pins": {
+    "batch01": "7a0e0e4eacd4606e2a2e20671903e6699ad701bdc38f8af18e1a0904a1793bbf",
+    "batch02": "cfe087f9ad23dfbd4f0f86683abc0431793e80cdb3802e5bd03b7e6e33236bee",
+    "reverse": "c63210955d24c6aa70fd3a398c49a08af211a4ad3ae5ed5d39ce528521c31abf",
+    "crosswalk": "70bf8c914cefe79628111a38ba673498a55d8eb5dbf7e51effc4a1e56736f759",
+    "catalog": "23bc5664b94ce08bc00522abaa748fbcbace3e763529f6f14f63604895030310"
+  },
+  "revision": "1faf6af8b632a89dcb32879a98c59bb42567448f065029b05e06582bd0c92cb1",
+  "records": [
+    {
+      "id": "hsk1-grammar-gap-01",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-01-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-01-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-01-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-01-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-02",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-02-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-02-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-02-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-02-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-03",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-03-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-03-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-03-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-03-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-04",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-04-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-04-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-04-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-04-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-05",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-05-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-05-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-05-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-05-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-06",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-06-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-06-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-06-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-06-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-07",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-07-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-07-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-07-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-07-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-08",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-08-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-08-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-08-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-08-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-09",
+      "kind": "unit",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-09-ex-1",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-09-ex-2",
+      "kind": "example",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-09-q-1",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-gap-09-q-2",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "owner",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    }
+  ]
+}

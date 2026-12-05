@@ -1,0 +1,419 @@
+{
+  "format": "pvt-hsk1-field-provenance-pilot-v1",
+  "status": "draft-not-approved",
+  "baselineSha": "8e49160ce638fd7b61f4e668072c673dac975b98a7644877c86a9614fb9b29df",
+  "ordinalPolicy": "reference-id-only",
+  "pins": {
+    "docs/HSK1_SOURCE_PROVENANCE.json": "015ca86385f65a060ad2ac0ea5e17e5e1b0dd99e4e6e6f6bc050b5eedb16ba85",
+    "docs/HSK1_GRAMMAR_WORD_CLASS_AUDIT.json": "7ebe9fd5cee91580bd2262c8a1156c62ef60ca250060526014f964168f3b0fb4",
+    "docs/HSK1_VOCAB_CROSSWALK.json": "240851e815139371ac068efc67db924689103a24b2120da68cdb6e14ad1199aa",
+    "docs/HSK1_VOCAB_FULL_VISUAL_REVIEW.json": "8124ab46f01d815971a4e7e3a217471062a9826432da35ddecb3b91c05b273cd",
+    "docs/HSK1_GRAMMAR_SUPPLEMENT_REVIEW_PACKET.json": "6af378c873211843eab1ad87edddacdb5810b606e91d16d99c9c041a9c79b1a9",
+    "docs/HSK1_GRAMMAR_PREDICATE_SUPPLEMENT.json": "ac7ec19b35faa60e5d12f76de672150b170aae305b78c49138f34696f8445b18",
+    "docs/HSK1_GRAMMAR_INTERROGATIVE_SUPPLEMENT.json": "04c0b5069f06a2ea1cb6026b20378f9a6d396d8872ff037351f9e4c992fa7723",
+    "docs/HSK1_GRAMMAR_PRONOUN_SUPPLEMENT.json": "adb2d407308f772a46f20fc7a535737ea5119d74d16ecb34861b0eba2cdcc71f",
+    "docs/HSK1_GRAMMAR_CLASSIFIER_SUPPLEMENT.json": "4730f28d7580f7dfd1ebe152885b26150b3d1937194c9badc061f453c65ce8b8"
+  },
+  "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+  "fields": [
+    {
+      "field": "referenceId",
+      "policy": "reference-only",
+      "noteVi": "Giữ ID nguồn để đối chiếu; không dùng làm số thứ tự chính thức hoặc cấp ID runtime."
+    },
+    {
+      "field": "hanzi",
+      "policy": "source-checked-pending-rights",
+      "noteVi": "Giữ chữ Hán đúng token đã ghim; phạm vi cấp dựa trên đề cương, chưa xác minh quyền của tập hợp dữ liệu."
+    },
+    {
+      "field": "pinyin",
+      "policy": "source-reading-preserved",
+      "noteVi": "Giữ Pinyin nguồn trong bản ghi; đối chiếu cách đọc theo ngữ cảnh, tách biến điệu/audio."
+    },
+    {
+      "field": "pos",
+      "policy": "contextual-authoring-only",
+      "noteVi": "Không nhập nguyên mảng POS tiếng Việt nguồn; dùng chức năng trong câu đã kiểm, tách nhãn ngữ pháp khỏi phân loại từ điển."
+    },
+    {
+      "field": "meaningVi",
+      "policy": "reauthor-contextual-draft",
+      "noteVi": "Tự viết lời giải nghĩa theo chức năng và câu gốc của dự án, tra từ điển; không lấy bản dịch tham chiếu làm nội dung xuất."
+    },
+    {
+      "field": "token",
+      "policy": "immutable-reference",
+      "noteVi": "Chỉ đọc token/referenceId/Hanzi/Pinyin; không tạo, sửa, đánh lại số hoặc thay nguồn đã ghim."
+    },
+    {
+      "field": "example-and-question",
+      "policy": "authored-review-pending",
+      "noteVi": "Liên kết ví dụ/MCQ dự án theo ID; không sao chép bài tập nguồn, không tuyên bố đã nghiệm thu."
+    }
+  ],
+  "inventory": {
+    "sourceWords": 300,
+    "examples": 38,
+    "questions": 38,
+    "tokens": 178,
+    "distinctReferenceIds": 87,
+    "pilotWords": 12,
+    "contextualSenses": 16,
+    "linkedExamples": 17,
+    "remainingTokenIds": 75,
+    "remainingSourceWords": 288
+  },
+  "rows": [
+    {
+      "referenceId": 46,
+      "hanzi": "多",
+      "pinyin": "duō",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        27366
+      ],
+      "webUrl": "https://zdic.net/hans/%E5%A4%9A",
+      "readingOrPosNote": "POS-difference-in-visual-review",
+      "senses": [
+        {
+          "kind": "degree-question",
+          "glossVi": "bao nhiêu tuổi, mức độ đến đâu",
+          "usageVi": "Đứng trước từ chỉ đặc điểm để hỏi mức độ; trong 多大 đang hỏi tuổi, không phải lượng đồ vật.",
+          "exampleIds": [
+            "hsk1-grammar-interrogative-supplement-01"
+          ]
+        },
+        {
+          "kind": "quantity-description",
+          "glossVi": "nhiều",
+          "usageVi": "Trong 很多书, mô tả số sách lớn, không có chức năng hỏi.",
+          "exampleIds": [
+            "hsk1-grammar-pronoun-supplement-13"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 47,
+      "hanzi": "多少",
+      "pinyin": "duōshao",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        27436
+      ],
+      "webUrl": "https://zdic.net/hans/%E5%A4%9A%E5%B0%91",
+      "readingOrPosNote": "reading-variant-note",
+      "senses": [
+        {
+          "kind": "price-question",
+          "glossVi": "giá bao nhiêu",
+          "usageVi": "Đi với 钱 để hỏi giá trong tình huống mua bán.",
+          "exampleIds": [
+            "hsk1-grammar-interrogative-supplement-02"
+          ]
+        },
+        {
+          "kind": "quantity-question",
+          "glossVi": "có bao nhiêu",
+          "usageVi": "Đặt trước danh từ chỉ đối tượng cần đếm; không giới hạn câu hỏi vào số lớn.",
+          "exampleIds": [
+            "hsk1-grammar-interrogative-supplement-03"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 85,
+      "hanzi": "几",
+      "pinyin": "jǐ",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        38273
+      ],
+      "webUrl": "https://zdic.net/hans/%E5%87%A0",
+      "readingOrPosNote": "context-only",
+      "senses": [
+        {
+          "kind": "count-question",
+          "glossVi": "mấy, bao nhiêu đơn vị",
+          "usageVi": "Hỏi số lượng chưa biết; trong 几个苹果 hỏi số quả. Không đặt ngưỡng cứng dưới mười.",
+          "exampleIds": [
+            "hsk1-grammar-interrogative-supplement-04"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 104,
+      "hanzi": "口",
+      "pinyin": "kǒu",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        18775
+      ],
+      "webUrl": "https://zdic.net/hans/%E5%8F%A3",
+      "readingOrPosNote": "context-only",
+      "senses": [
+        {
+          "kind": "household-count",
+          "glossVi": "người (khi đếm thành viên một gia đình)",
+          "usageVi": "Trong 五口人, 口 là lượng từ; không dịch theo nghĩa bộ phận cơ thể. Đây không phải toàn bộ nghĩa của 口.",
+          "exampleIds": [
+            "hsk1-grammar-classifier-supplement-03"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 105,
+      "hanzi": "块",
+      "pinyin": "kuài",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        26303
+      ],
+      "webUrl": "https://zdic.net/hans/%E5%9D%97",
+      "readingOrPosNote": "context-only",
+      "senses": [
+        {
+          "kind": "piece-count",
+          "glossVi": "miếng, khối",
+          "usageVi": "Đếm một phần vật đã chia; câu đang nói đến một miếng bánh mì.",
+          "exampleIds": [
+            "hsk1-grammar-classifier-supplement-04"
+          ]
+        },
+        {
+          "kind": "currency-count",
+          "glossVi": "tệ (cách nói thông thường về giá tiền)",
+          "usageVi": "Trong 六块钱, đơn vị tiền là Nhân dân tệ theo ngữ cảnh, không đếm miếng bánh.",
+          "exampleIds": [
+            "hsk1-grammar-classifier-supplement-05"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 133,
+      "hanzi": "哪里",
+      "pinyin": "nǎlǐ",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        21871,
+        21872
+      ],
+      "webUrl": "https://zdic.net/hans/%E5%93%AA%E9%87%8C",
+      "readingOrPosNote": "context-only",
+      "senses": [
+        {
+          "kind": "place-question",
+          "glossVi": "ở đâu, nơi nào",
+          "usageVi": "Dùng để hỏi địa điểm; ở đây là nơi một người đang sống.",
+          "exampleIds": [
+            "hsk1-grammar-interrogative-supplement-07"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 134,
+      "hanzi": "哪儿",
+      "pinyin": "nǎr",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        21863
+      ],
+      "webUrl": "https://zdic.net/hans/%E5%93%AA%E5%84%BF",
+      "readingOrPosNote": "erhua-note",
+      "senses": [
+        {
+          "kind": "place-question-erhua",
+          "glossVi": "đâu, chỗ nào",
+          "usageVi": "Hỏi địa điểm làm việc trong câu; đọc nǎr với âm cuốn lưỡi, không tách 儿 thành âm tiết độc lập.",
+          "exampleIds": [
+            "hsk1-grammar-interrogative-supplement-06"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 139,
+      "hanzi": "那里",
+      "pinyin": "nàlǐ",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        109889,
+        109890
+      ],
+      "webUrl": "https://zdic.net/hans/%E9%82%A3%E9%87%8C",
+      "readingOrPosNote": "reading-variant-note",
+      "senses": [
+        {
+          "kind": "place-demonstrative",
+          "glossVi": "ở đó, nơi ấy",
+          "usageVi": "Chỉ nơi đã xác định trong lời nói; nàlǐ theo nguồn, na4 li5 trong CC-CEDICT, chờ kiểm âm thanh.",
+          "exampleIds": [
+            "hsk1-grammar-pronoun-supplement-14"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 150,
+      "hanzi": "您",
+      "pinyin": "nín",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        42245
+      ],
+      "webUrl": "https://zdic.net/hans/%E6%82%A8",
+      "readingOrPosNote": "context-only",
+      "senses": [
+        {
+          "kind": "courteous-address",
+          "glossVi": "ông, bà, anh, chị hoặc quý khách tùy quan hệ",
+          "usageVi": "Cách gọi người nghe với sắc thái kính trọng; ở câu phục vụ khách dịch quý khách, không gán một đại từ Việt cố định.",
+          "exampleIds": [
+            "hsk1-grammar-pronoun-supplement-03"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 181,
+      "hanzi": "谁",
+      "pinyin": "shéi/shuí",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        101738
+      ],
+      "webUrl": "https://zdic.net/hans/%E8%B0%81",
+      "readingOrPosNote": "reading-variant-note",
+      "senses": [
+        {
+          "kind": "person-question",
+          "glossVi": "ai, người nào",
+          "usageVi": "Hỏi danh tính người được nói đến; shéi và shuí là hai cách đọc của một chữ, không tạo hai ID.",
+          "exampleIds": [
+            "hsk1-grammar-interrogative-supplement-09"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 276,
+      "hanzi": "怎么",
+      "pinyin": "zěnme",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        41484
+      ],
+      "webUrl": "https://zdic.net/hans/%E6%80%8E%E4%B9%88",
+      "readingOrPosNote": "context-only",
+      "senses": [
+        {
+          "kind": "manner-question",
+          "glossVi": "bằng cách nào",
+          "usageVi": "Câu hỏi đi đến trường muốn biết cách di chuyển theo ngữ cảnh đã nêu.",
+          "exampleIds": [
+            "hsk1-grammar-interrogative-supplement-10"
+          ]
+        },
+        {
+          "kind": "reason-question",
+          "glossVi": "vì sao, tại sao",
+          "usageVi": "Câu không uống trà hỏi lý do từ chối theo ngữ cảnh; không gán mọi 怎么 trước 不 cho nghĩa này.",
+          "exampleIds": [
+            "hsk1-grammar-interrogative-supplement-11"
+          ]
+        }
+      ]
+    },
+    {
+      "referenceId": 277,
+      "hanzi": "怎么样",
+      "pinyin": "zěnmeyàng",
+      "level": "1",
+      "status": "pending",
+      "meaningOrigin": "ai-contextual-authoring-not-independent",
+      "rights": "pending",
+      "cedictLines": [
+        41489
+      ],
+      "webUrl": "https://zdic.net/hans/%E6%80%8E%E4%B9%88%E6%A0%B7",
+      "readingOrPosNote": "context-only",
+      "senses": [
+        {
+          "kind": "evaluation-question",
+          "glossVi": "thế nào, ra sao",
+          "usageVi": "Mời người nghe nhận xét trường hoặc sách; không mặc định hỏi giá, số lượng hoặc phương tiện.",
+          "exampleIds": [
+            "hsk1-grammar-predicate-supplement-01",
+            "hsk1-grammar-interrogative-supplement-12"
+          ]
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "independent-content-review",
+      "status": "pending"
+    },
+    {
+      "id": "syllabus-provenance",
+      "status": "pending"
+    },
+    {
+      "id": "rights",
+      "status": "pending"
+    },
+    {
+      "id": "audio",
+      "status": "pending"
+    },
+    {
+      "id": "device-qa",
+      "status": "pending"
+    },
+    {
+      "id": "owner",
+      "status": "pending"
+    }
+  ],
+  "approval": "NOT IMPORTED / NOT APPROVED"
+}

@@ -1,0 +1,87 @@
+/** Local isolated build registration. No force-update or automatic reload. */
+import {useEffect,useState} from 'react';
+declare const __PVT_PWA_BUILD_ID__:string;
+type Status='preparing'|'ready'|'waiting'|'error'|'unsupported';
+const messages:Record<Status,string>={
+  preparing:'Đang chuẩn bị Service Worker. Cần kết nối lần đầu.',
+  ready:'Service Worker đang điều khiển bản thử nghiệm. Có thể kiểm tra ngoại tuyến; bộ nhớ đệm vẫn có thể bị trình duyệt xóa.',
+  waiting:'Có bản cập nhật đang chờ. Hãy lưu và xuất JSON, đóng mọi tab preview rồi mở lại. Không tự tải lại phiên đang học.',
+  error:'Chưa thiết lập được Service Worker. Giữ bản sao JSON; không coi ứng dụng đã sẵn sàng ngoại tuyến.',
+  unsupported:'PWA thử nghiệm chỉ bật trên localhost, trong đường dẫn riêng /dist-pwa/.'
+};
+export function PwaStatus(){
+  const [status,setStatus]=useState<Status>('preparing');
+  const [checking,setChecking]=useState(false);
+  const [checkMessage,setCheckMessage]=useState('');
+  async function checkUpdate(){
+    if(checking||status!=='ready')return;
+    setChecking(true);setCheckMessage('');
+    try{
+      const scope=new URL('./',location.href);
+      const worker=new URL('pvt-architecture-sw.js',scope).href;
+      const reg=await navigator.serviceWorker.getRegistration(scope.href);
+      if(reg?.scope!==scope.href||reg.active?.scriptURL!==worker)throw Error('Unexpected registration');
+      await reg.update();
+      setCheckMessage('Đã kiểm tra. Nếu có phiên bản mới, Service Worker sẽ chuẩn bị bản cập nhật.');
+    }catch{setCheckMessage('Không kiểm tra được cập nhật. Bản hiện tại không bị buộc tải lại.')}
+    finally{setChecking(false)}
+  }
+  useEffect(()=>{
+    const scope=new URL('./',location.href);
+    if(!isSecureContext||!['localhost','127.0.0.1'].includes(location.hostname)||
+      !scope.pathname.endsWith('/dist-pwa/')||!['', 'index.html'].includes(location.pathname.slice(scope.pathname.length))||
+      !('serviceWorker' in navigator)){
+      setStatus('unsupported');return;
+    }
+    const worker=new URL('pvt-architecture-sw.js',scope).href;
+    const sw=navigator.serviceWorker;
+    let cancelled=false;
+    let registration:ServiceWorkerRegistration|undefined;
+    let observed:ServiceWorker|null=null;
+    const refresh=()=>{
+      if(cancelled)return;
+      if(registration?.waiting){setStatus('waiting');return}
+      if(sw.controller?.scriptURL===worker){setStatus('ready');return}
+      if(observed?.state==='redundant'){setStatus('error');return}
+      setStatus('preparing');
+    };
+    function observe(){
+      observed?.removeEventListener('statechange',refresh);
+      observed=registration?.installing??registration?.waiting??registration?.active??null;
+      observed?.addEventListener('statechange',refresh);
+      refresh();
+    }
+    sw.addEventListener('controllerchange',refresh);
+    void (async()=>{
+      try{
+        const existing=await sw.getRegistration(scope.href);
+        if(cancelled)return;
+        if(existing && (existing.scope!==scope.href||
+          ![existing.installing,existing.waiting,existing.active].some(w=>w?.scriptURL===worker))){
+          throw Error('Unexpected service worker registration');
+        }
+        if(sw.controller&&sw.controller.scriptURL!==worker)throw Error('Unexpected controlling worker');
+        const next=existing??await sw.register(worker,{scope:scope.href,updateViaCache:'none'});
+        if(cancelled)return;
+        if(next.scope!==scope.href)throw Error('Unexpected service worker scope');
+        registration=next;
+        registration.addEventListener('updatefound',observe);
+        observe();
+      }catch{
+        if(!cancelled)setStatus('error');
+      }
+    })();
+    return ()=>{
+      cancelled=true;
+      sw.removeEventListener('controllerchange',refresh);
+      registration?.removeEventListener('updatefound',observe);
+      observed?.removeEventListener('statechange',refresh);
+    };
+  },[]);
+  return <aside className="notice">
+    <p data-testid="pwa-build-id">PWA build: {__PVT_PWA_BUILD_ID__}</p>
+    <p aria-live="polite" data-testid="pwa-state">{messages[status]}</p>
+    {status==='ready'&&<button disabled={checking} onClick={()=>void checkUpdate()}>Kiểm tra cập nhật</button>}
+    {checkMessage&&<p role="status">{checkMessage}</p>}
+  </aside>;
+}

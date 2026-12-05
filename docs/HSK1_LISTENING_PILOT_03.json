@@ -1,0 +1,464 @@
+{
+  "format": "pvt-hsk1-listening-l3-v1",
+  "id": "pvt-hsk1-listening-pilot03",
+  "status": "draft",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "origin": "original-ai-draft",
+  "scope": "listening-part-3-script-only",
+  "snapshotBlob": "91944886f6e90781a3f3e4160fd86899385dcba14e83715b9fa7e8c27bf66774",
+  "priorL2Blob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385",
+  "sourceEvidence": {
+    "illustration": "https://indopanda.co.id/wp-content/uploads/2026/01/HSK-3.0-HSK-1-Model-Test.pdf",
+    "illustrationPdfPages": [
+      3,
+      4
+    ],
+    "syllabus": "新版HSK考试大纲1219.pdf",
+    "vocabulary": "hsk3_all.json",
+    "fullSampleVerified": false,
+    "rawSourceIdentityVerified": false
+  },
+  "audioPolicy": {
+    "status": "script-only",
+    "renderedAudio": false,
+    "localVoiceVerified": false,
+    "remoteFallbackAllowed": false,
+    "playbackCount": null,
+    "timingVerified": false
+  },
+  "gates": {
+    "languageReview": "pending",
+    "pinyinReview": "pending",
+    "visualReview": "pending",
+    "accessibility": "pending",
+    "audioReview": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "vocabulary": [
+    {
+      "referenceId": 21,
+      "hanzi": "吃",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 30,
+      "hanzi": "的",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 44,
+      "hanzi": "对",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 54,
+      "hanzi": "飞机",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 64,
+      "hanzi": "狗",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 85,
+      "hanzi": "几",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 94,
+      "hanzi": "今天",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 99,
+      "hanzi": "看",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 108,
+      "hanzi": "了",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 111,
+      "hanzi": "两",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 115,
+      "hanzi": "吗",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 125,
+      "hanzi": "米饭",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 146,
+      "hanzi": "你",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 167,
+      "hanzi": "去",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 182,
+      "hanzi": "什么",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 188,
+      "hanzi": "是",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 189,
+      "hanzi": "手机",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 190,
+      "hanzi": "书",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 221,
+      "hanzi": "我",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 227,
+      "hanzi": "下雨",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 232,
+      "hanzi": "现在",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 233,
+      "hanzi": "想",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 263,
+      "hanzi": "有",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 279,
+      "hanzi": "这",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 287,
+      "hanzi": "只",
+      "syllabusPdfPage": 87
+    },
+    {
+      "referenceId": 298,
+      "hanzi": "坐",
+      "syllabusPdfPage": 87
+    },
+    {
+      "referenceId": 299,
+      "hanzi": "做",
+      "syllabusPdfPage": 87
+    }
+  ],
+  "part": {
+    "part": 3,
+    "kind": "shared-picture-bank-dialogue-matching",
+    "instructionVi": "Nghe hội thoại và chọn hình phù hợp trong sáu phương án. Ví dụ không tính điểm; mỗi hình dùng một lần trong bản thảo này. Chưa phát âm thanh.",
+    "options": [
+      {
+        "id": "A",
+        "path": "docs/hsk1-listening-l3-assets/a.svg",
+        "gitBlob": "69dd265568018afe3092a30759640baf0b92aa445af0691cb874dcacc525591c",
+        "bytes": 1115,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Hai con chó nhìn sang phải, có tai cụp và mõm."
+      },
+      {
+        "id": "B",
+        "path": "docs/hsk1-listening-l3-assets/b.svg",
+        "gitBlob": "e01cdd328e0401d9c754201f5b018d108f3509b1d2177fcab08f498c8434e465",
+        "bytes": 590,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Một quyển sách đang mở, có các dòng mô phỏng chữ trên hai trang."
+      },
+      {
+        "id": "C",
+        "path": "docs/hsk1-listening-l3-assets/c.svg",
+        "gitBlob": "242c7ee38cc021ee7cf5257369019a6b00042ac7505cbb9625fb9b22fa2177c7",
+        "bytes": 503,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Một đám mây và bảy nét mưa rơi xuống."
+      },
+      {
+        "id": "D",
+        "path": "docs/hsk1-listening-l3-assets/d.svg",
+        "gitBlob": "20e2dccd1626b456308e2d63f4ff7129eca737576ad25c7f872dcf65f0cf92e9",
+        "bytes": 472,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Một điện thoại di động màn hình đứng, có nút và loa."
+      },
+      {
+        "id": "E",
+        "path": "docs/hsk1-listening-l3-assets/e.svg",
+        "gitBlob": "0a3f735c2e67b438ea0881b5874ce68269a83ce0cfe0d55bfc41d34b5b6f7e9f",
+        "bytes": 563,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Một bát cơm với các hạt cơm được minh họa."
+      },
+      {
+        "id": "F",
+        "path": "docs/hsk1-listening-l3-assets/f.svg",
+        "gitBlob": "24be6d217a44143ddd8be0fbcbf931261a82a006f23c0701239f4ad24d2ffcba",
+        "bytes": 472,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Một máy bay nhìn từ trên xuống, có hai cánh và đuôi."
+      }
+    ],
+    "example": {
+      "id": "pvt-hsk1-listening-pilot03-l3-example",
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你想吃什么？",
+            "pinyin": "Nǐ xiǎng chī shénme?",
+            "referenceIds": [
+              146,
+              233,
+              21,
+              182
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "我想吃米饭。",
+            "pinyin": "Wǒ xiǎng chī mǐfàn.",
+            "referenceIds": [
+              221,
+              233,
+              21,
+              125
+            ]
+          }
+        }
+      ],
+      "audio": null,
+      "answerId": "E",
+      "feedbackVi": "Câu hỏi và lời đáp nói về món muốn ăn; 米饭 là cơm, phù hợp hình bát cơm."
+    },
+    "items": [
+      {
+        "id": "pvt-hsk1-listening-pilot03-l3-11",
+        "slot": 11,
+        "turns": [
+          {
+            "speaker": "speaker1",
+            "text": {
+              "zh": "这是你的手机吗？",
+              "pinyin": "Zhè shì nǐ de shǒujī ma?",
+              "referenceIds": [
+                279,
+                188,
+                146,
+                30,
+                189,
+                115
+              ]
+            }
+          },
+          {
+            "speaker": "speaker2",
+            "text": {
+              "zh": "是我的。",
+              "pinyin": "Shì wǒ de.",
+              "referenceIds": [
+                188,
+                221,
+                30
+              ]
+            }
+          }
+        ],
+        "audio": null,
+        "answerId": "D",
+        "feedbackVi": "手机 là điện thoại di động; 是我的 xác nhận đồ vật thuộc về người trả lời. Hình chỉ thể hiện đồ vật, không xác nhận quyền sở hữu."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot03-l3-12",
+        "slot": 12,
+        "turns": [
+          {
+            "speaker": "speaker1",
+            "text": {
+              "zh": "你有几只狗？",
+              "pinyin": "Nǐ yǒu jǐ zhī gǒu?",
+              "referenceIds": [
+                146,
+                263,
+                85,
+                287,
+                64
+              ]
+            }
+          },
+          {
+            "speaker": "speaker2",
+            "text": {
+              "zh": "我有两只狗。",
+              "pinyin": "Wǒ yǒu liǎng zhī gǒu.",
+              "referenceIds": [
+                221,
+                263,
+                111,
+                287,
+                64
+              ]
+            }
+          }
+        ],
+        "audio": null,
+        "answerId": "A",
+        "feedbackVi": "两只狗 nghĩa là hai con chó; chọn hình có hai con chó."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot03-l3-13",
+        "slot": 13,
+        "turns": [
+          {
+            "speaker": "speaker1",
+            "text": {
+              "zh": "你现在想做什么？",
+              "pinyin": "Nǐ xiànzài xiǎng zuò shénme?",
+              "referenceIds": [
+                146,
+                232,
+                233,
+                299,
+                182
+              ]
+            }
+          },
+          {
+            "speaker": "speaker2",
+            "text": {
+              "zh": "我想看书。",
+              "pinyin": "Wǒ xiǎng kàn shū.",
+              "referenceIds": [
+                221,
+                233,
+                99,
+                190
+              ]
+            }
+          }
+        ],
+        "audio": null,
+        "answerId": "B",
+        "feedbackVi": "看书 là đọc sách trong ngữ cảnh này; hình quyển sách mở minh họa hoạt động, không xác nhận người nói đã đọc."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot03-l3-14",
+        "slot": 14,
+        "turns": [
+          {
+            "speaker": "speaker1",
+            "text": {
+              "zh": "你坐飞机去吗？",
+              "pinyin": "Nǐ zuò fēijī qù ma?",
+              "referenceIds": [
+                146,
+                298,
+                54,
+                167,
+                115
+              ]
+            }
+          },
+          {
+            "speaker": "speaker2",
+            "text": {
+              "zh": "对，我坐飞机去。",
+              "pinyin": "Duì, wǒ zuò fēijī qù.",
+              "referenceIds": [
+                44,
+                221,
+                298,
+                54,
+                167
+              ]
+            }
+          }
+        ],
+        "audio": null,
+        "answerId": "F",
+        "feedbackVi": "坐飞机 là đi bằng máy bay; 对 xác nhận câu hỏi. Hội thoại không nêu nơi đến."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot03-l3-15",
+        "slot": 15,
+        "turns": [
+          {
+            "speaker": "speaker1",
+            "text": {
+              "zh": "今天下雨了吗？",
+              "pinyin": "Jīntiān xiàyǔ le ma?",
+              "referenceIds": [
+                94,
+                227,
+                108,
+                115
+              ]
+            }
+          },
+          {
+            "speaker": "speaker2",
+            "text": {
+              "zh": "下雨了。",
+              "pinyin": "Xiàyǔ le.",
+              "referenceIds": [
+                227,
+                108
+              ]
+            }
+          }
+        ],
+        "audio": null,
+        "answerId": "C",
+        "feedbackVi": "下雨了 nghĩa là trời mưa rồi trong ngữ cảnh; chọn hình mây và mưa, không suy thời lượng hoặc mức độ mưa."
+      }
+    ]
+  }
+}

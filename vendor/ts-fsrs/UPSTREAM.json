@@ -1,0 +1,94 @@
+{
+  "repository": "https://github.com/open-spaced-repetition/ts-fsrs",
+  "tag": "v5.4.2",
+  "commit": "bb71e35a2f5af5a5ac6cce9ef7c41ad24855721d",
+  "version": "5.4.2",
+  "algorithm": "FSRS-6",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "ba030f520ac6576497f8d43424108f9f4eaf05d6"
+    },
+    {
+      "path": "package.json",
+      "sha": "e58da3fb466d88ef2ab4758d1395a3c2679467a0"
+    },
+    {
+      "path": "src/abstract_scheduler.ts",
+      "sha": "e4f2eb6164c719cf376cfbb03c14300fad2ca0bb"
+    },
+    {
+      "path": "src/alea.ts",
+      "sha": "4aca2380ea84b50394a9532a44b3f1d0edc1aa01"
+    },
+    {
+      "path": "src/algorithm.ts",
+      "sha": "ca0dc66d3caf3ab81974848a752bdcfb396d368a"
+    },
+    {
+      "path": "src/constant.ts",
+      "sha": "1407c68cf242deae080a685dedee8e10c991cc50"
+    },
+    {
+      "path": "src/convert.ts",
+      "sha": "2138d8ae42a16a11c92e35f5338326a81dd41412"
+    },
+    {
+      "path": "src/default.ts",
+      "sha": "380194d0031cb7bb8dc4127324a37abf2b900e7c"
+    },
+    {
+      "path": "src/error.ts",
+      "sha": "fea4e7014a3f15c999615c6efc9e8585a2e8b108"
+    },
+    {
+      "path": "src/fsrs.ts",
+      "sha": "01dfde53c8e851ebbdb2150b49867ff3e46990d7"
+    },
+    {
+      "path": "src/help.ts",
+      "sha": "184ade672038432601efe46e5c7163f9a980e022"
+    },
+    {
+      "path": "src/impl/basic_scheduler.ts",
+      "sha": "69b908cd22adf9e523133f00cb298b970328c996"
+    },
+    {
+      "path": "src/impl/long_term_scheduler.ts",
+      "sha": "4d7435cc12904045579f4a1ffb65d73602432a01"
+    },
+    {
+      "path": "src/index.ts",
+      "sha": "2f6d8bf882b9d57be4e97e1aecf040c547441c83"
+    },
+    {
+      "path": "src/models.ts",
+      "sha": "f295ba47f4ebef269604b2f628b0006b741cae61"
+    },
+    {
+      "path": "src/reschedule.ts",
+      "sha": "dc9d77ca485b959c35cb83fa4854c6941286b793"
+    },
+    {
+      "path": "src/strategies/index.ts",
+      "sha": "01e86c2bf6d2c1409c5fb970f7adff4ffc61a84a"
+    },
+    {
+      "path": "src/strategies/learning_steps.ts",
+      "sha": "5d32afd266f9fdba63ed95f6741636f807d3934c"
+    },
+    {
+      "path": "src/strategies/seed.ts",
+      "sha": "03b631a72db0844c5e32f3c9cced239a3734ea0a"
+    },
+    {
+      "path": "src/strategies/types.ts",
+      "sha": "ac7c5b5f49d09c7fdbe1b29d257c79b204c6ce2c"
+    },
+    {
+      "path": "src/types.ts",
+      "sha": "179df570204ef6bd87dc9071eb1c505ef55a1241"
+    }
+  ]
+}

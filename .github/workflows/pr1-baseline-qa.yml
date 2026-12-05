@@ -1,0 +1,58 @@
+name: PR 1 baseline source QA
+on:
+  push:
+    branches: [feature/core-learning-020]
+    paths: ['.github/workflows/pr1-baseline-qa.yml']
+permissions:
+  contents: read
+jobs:
+  pr1-baseline:
+    if: github.repository == 'phavathag/phanvanthang'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      EXPECTED_PR1_SHA: '52e558789c63beed4f201d5885b46ac0d85c2dcc45c64c876ba550f331966fb0'
+    steps:
+      - name: Checkout and verify the pinned PR 1 source on an isolated runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          target="$RUNNER_TEMP/pvt-pr1-baseline"
+          mkdir "$target"
+          cd "$target"
+          git init --quiet --object-format=sha256 .
+          git config --local core.autocrlf false
+          git remote add origin https://github.com/phavathag/phanvanthang.git
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin refs/heads/feature/alpha-offline-qa
+          actual="$(git rev-parse --verify FETCH_HEAD)"
+          test "$actual" = "$EXPECTED_PR1_SHA"
+          git checkout --quiet --detach "$actual"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_PR1_SHA"
+          test "$(git rev-parse --show-object-format)" = sha256
+          echo "Verified PR1 source revision $actual (sha256); workflow head $GITHUB_SHA is separate"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run original PR1 Node regression suite
+        working-directory: ${{ runner.temp }}/pvt-pr1-baseline
+        run: node --test tests/alpha.test.mjs
+      - name: Install pinned browser tooling
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Run original PR1 browser smoke in full HTTP mode
+        working-directory: ${{ runner.temp }}/pvt-pr1-baseline
+        run: python tests/browser_smoke.py
+      - name: Confirm exact source and unchanged tracked files after tests
+        working-directory: ${{ runner.temp }}/pvt-pr1-baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_PR1_SHA"
+          git diff --exit-code HEAD --
+          echo "PASS PR1 baseline source QA $EXPECTED_PR1_SHA; no branch or deployment writes"
