@@ -128,3 +128,69 @@ test('a subscriber follow-up commit cannot change the first commit return value'
   assert.equal(store.getSnapshot().revision,2);assert.equal(store.getSnapshot().state.minutes,25);
   first.state.minutes=10;assert.equal(store.getSnapshot().state.minutes,25);
 });
+
+test('a throwing subscriber does not fail a saved sync or async write or starve other subscribers',async()=>{
+  const store=createStudyStore(catalog,fixture()),base=store.getSnapshot();
+  const observed=[],diagnostics=[];const original=console.error;
+  console.error=(...args)=>diagnostics.push(args);
+  try{
+    store.subscribe(()=>{throw Error('private-fixture-marker')});
+    store.subscribe(()=>observed.push(store.getSnapshot().revision));
+    const first=store.commit(base,s=>({...s,minutes:25}));
+    const second=await store.update(store.getSnapshot(),s=>({...s,pinyin:false}));
+    assert.equal(first.revision,1);assert.equal(second.revision,2);
+    assert.deepEqual(observed,[1,2]);assert.equal(diagnostics.length,2);
+    assert.ok(!JSON.stringify(diagnostics).includes('private-fixture-marker'));
+    assert.deepEqual(second.state.reviewLog,base.state.reviewLog);
+    assert.deepEqual(second.state.attempts,base.state.attempts);
+  }finally{console.error=original;}
+});
+test('subscription changes during notification do not extend the current pass',()=>{
+  const store=createStudyStore(catalog),events=[];let added=false,remove;
+  store.subscribe(()=>{
+    events.push('first');
+    if(!added){added=true;remove();store.subscribe(()=>events.push('new'));}
+  });
+  remove=store.subscribe(()=>events.push('removed'));
+  store.subscribe(()=>events.push('last'));
+  store.commit(store.getSnapshot(),s=>({...s,minutes:25}));
+  assert.deepEqual(events,['first','last']);
+  store.commit(store.getSnapshot(),s=>({...s,pinyin:false}));
+  assert.deepEqual(events,['first','last','first','last','new']);
+});
+test('subscriber commits request another pass without recursive notification',()=>{
+  const store=createStudyStore(catalog),events=[];let depth=0,maxDepth=0,followup;
+  store.subscribe(()=>{
+    depth++;maxDepth=Math.max(maxDepth,depth);
+    try{
+      const base=store.getSnapshot();events.push('A'+base.revision);
+      if(base.revision===1)followup=store.commit(base,s=>({...s,pinyin:false}));
+    }finally{depth--;}
+  });
+  store.subscribe(()=>events.push('B'+store.getSnapshot().revision));
+  const first=store.commit(store.getSnapshot(),s=>({...s,minutes:25}));
+  assert.equal(maxDepth,1);assert.deepEqual(events,['A1','B2','A2','B2']);
+  assert.equal(first.revision,1);assert.equal(followup.revision,2);
+  assert.equal(store.getSnapshot().state.pinyin,false);
+});
+test('close during notification stops remaining callbacks and pending passes',()=>{
+  const store=createStudyStore(catalog),events=[];
+  store.subscribe(()=>{
+    const base=store.getSnapshot();events.push(base.revision);
+    if(base.revision===1){store.commit(base,s=>({...s,pinyin:false}));store.close();}
+  });
+  store.subscribe(()=>events.push('unexpected'));
+  const first=store.commit(store.getSnapshot(),s=>({...s,minutes:25}));
+  assert.deepEqual(events,[1]);assert.equal(first.revision,1);assert.equal(store.getSnapshot().revision,2);
+  assert.throws(()=>store.commit(store.getSnapshot(),s=>s),RevisionConflict);
+});
+test('a failing diagnostic sink cannot convert a committed write into a failed write',()=>{
+  const store=createStudyStore(catalog),original=console.error;let observed=0;
+  console.error=()=>{throw Error('diagnostic unavailable')};
+  try{
+    store.subscribe(()=>{throw Error('subscriber unavailable')});
+    store.subscribe(()=>observed++);
+    const saved=store.commit(store.getSnapshot(),s=>({...s,minutes:25}));
+    assert.equal(saved.revision,1);assert.equal(observed,1);assert.equal(store.getSnapshot().state.minutes,25);
+  }finally{console.error=original;}
+});

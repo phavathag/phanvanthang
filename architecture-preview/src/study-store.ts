@@ -27,6 +27,29 @@ export function createStudyStore(catalog:Catalog,source?:StateV3) {
   let current:Snapshot=freezeSnapshot({revision:0,state:validated(source??emptyState())});
   let closed=false,committing=false;
   const listeners=new Set<()=>void>();
+  let notifying=false,pendingNotification=false;
+  function notifySubscribers(){
+    pendingNotification=true;
+    if(notifying)return;
+    notifying=true;
+    try{
+      // External-store notifications invalidate snapshots, not individual revisions.
+      // Coalesce nested writes into another pass instead of recursive delivery.
+      while(pendingNotification&&!closed){
+        pendingNotification=false;
+        for(const notify of [...listeners]){
+          if(closed)break;
+          if(!listeners.has(notify))continue;
+          try{notify();}
+          catch{
+            // A published write must never appear to fail because of a subscriber.
+            // Do not log exception details, which could contain learner data.
+            try{console.error('Study store subscriber notification failed');}catch{/* diagnostic only */}
+          }
+        }
+      }
+    }finally{notifying=false;pendingNotification=false;}
+  }
   function commit(base:Snapshot,transform:(state:StateV3)=>StateV3):Snapshot {
     if(closed||committing||base.revision!==current.revision)throw new RevisionConflict();
     // A transform must not reenter the write boundary or commit after close().
@@ -42,7 +65,7 @@ export function createStudyStore(catalog:Catalog,source?:StateV3) {
     }finally{committing=false;}
     // Notify only after publishing. A subscriber may commit a later revision;
     // return this transaction's detached snapshot, not that later revision.
-    for(const notify of listeners)notify();
+    notifySubscribers();
     return structuredClone(saved);
   }
   return {
