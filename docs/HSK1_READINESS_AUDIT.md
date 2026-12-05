@@ -48,3 +48,7 @@ Dev.20.19, MASTER BLUEPRINT V1.0 FINAL, source/catalog/runtime/schema/dependenci
 ## Follow-up checkpoint — 2026-12-05
 
 Exact baseline `10e9566e2ceff66830ef86ba13a293c8e094410ed58804ba72658acbb30de588`: [push #358](https://github.com/phavathag/phanvanthang/actions/runs/47489831774) / [PR #359](https://github.com/phavathag/phanvanthang/actions/runs/47489837959), completed/success, 4/4 jobs (test 145579787415/145579805337; browser 145579787187/145579805613). Both test logs verify exact SHA and readiness --self-test step success with draftIdHits 0; not independent human/physical acceptance. Fresh ZIP attempt returned ClientError; no new byte observation. Prepared [L3 independent-review intake](HSK1_L3_INDEPENDENT_REVIEW.md) A/B/C, no completed review or gate promotion. This supersedes only the next-action choice; all pinned blocked-state facts remain unchanged.
+
+## Follow-up — intermittent archive access, 2026-12-05
+
+See [exact snapshot evidence and local guard](HSK_SAMPLE_ARCHIVE_ACCESS.md): full raw byte count/hash and all ZIP CRC checks observed once, subsequent file access partial and blocked. The pinned blocker in the original audit is historical, not latest size; no gate or readiness JSON changed. No sample page/audio analysis or rights clearance.

@@ -36,3 +36,8 @@ if ($LASTEXITCODE -ne 0) { throw "Stop: verify-pair failed" }
 ```
 
 Use python3 on macOS/Linux, stop on any nonzero exit. Do not substitute Dev.20.19 or newer docs HEAD digest/revision; do not reseal, mix artifacts, extract unverified archive, or expose LAN. Do not use Dev.20.19-specific report/kit pins for Dev.20.20. Owner decision and separate exact report/physical acceptance required. Historical candidate remains unchanged. Pending: new retry QA CI, desktop verify-pair invocation, native/physical D01-D10, audio/timing, independent Foundation 05/06 and HSK1 review, PR1 native and owner approval. HSK1 40/40 draft slots+7 demos; 10 pending gates, ZIP/migration BLOCKED, NOT IMPORTED / NOT APPROVED. No merge/deploy/import; no learner data; 0đ.
+
+## Follow-up — retry QA repair CI
+
+Exact SHA `6cf9543e1a3e8df5bc3b81dc9737f6502bca40f4634fec5f57353cd014944a95`: [push #372](https://github.com/phavathag/phanvanthang/actions/runs/47514429985)/[PR #373](https://github.com/phavathag/phanvanthang/actions/runs/47514433602), test jobs 145656682208/145656693983 completed/success; both browser jobs 145656682088/145656693668 accessibility-browser and learning-browser steps completed/success (scripts run both Chromium/WebKit), remaining browser/PWA stages still in progress at last check. No overall PASS or fresh artifact claim. #370/#371 failure history retained.
+The prior #368/#369 artifact pair and Dev.20.19 pinned candidate remain unchanged. No desktop/physical approval.
