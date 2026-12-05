@@ -29,3 +29,8 @@ On macOS/Linux use python3 and a local path. Actual `python -S` executed on exac
 ## Next action
 
 When the exact ZIP is stable and the verification command exits 0, privately review HSK1 sample and answer PDFs first (render + visual check, page provenance) and MP3 separately. Compare official structure to pinned draft without reproducing sample content or assuming rights; record any discrepancy, no new gate approval without evidence. If unavailable, do not repeatedly claim recovery or partial-byte success. Continue device QA and independent content review while blocked.
+
+## Follow-up — 2026-12-05
+
+Fresh Project HSK3.0.zip attempt in Python kernel: read 238403584 bytes (gap 156918751), SHA-256 a2bcfe923e80a91ffe298a74cdc3a2944686abaed31a249635f789f664daab0d; size/hash mismatch, no ZIP open or member analysis. Container ClientError. Complete snapshot observation and pin retained, no current source acceptance.
+#374/#375 synthetic guard self-test PASS in both exact test jobs. No gate promotion. Full snapshot pin unchanged.

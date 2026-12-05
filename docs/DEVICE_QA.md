@@ -12,6 +12,8 @@
 
 **Dev.20.20 riêng (2026-12-05):** [Cặp artifact CI đã kiểm byte và sửa lỗi retry QA](DEV2020_PWA_PAIR.md). Không thay candidate chính Dev.20.19, không dùng report/kit ghim Dev.20.19 cho Dev.20.20. #368/#369 runtime PASS, #370/#371 QA red đã sửa harness, new CI pending. Dev.20.20 desktop/physical/audio NOT RUN, NOT APPROVED.
 
+**Dev.20.20 follow-up:** [cross-commit byte parity and local verification kit](DEV2020_PWA_PARITY.md), #372–#375 PASS, both exact verify-pair CLI calls PASS outside runner, 71/71 resource bytes identical between #368/#369 and #374/#375. Not full desktop kit/physical approval; do not auto-repin Dev.20.19.
+
 ## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair PASS (môi trường ChatGPT)
 
 | Thuộc tính | Giá trị |
