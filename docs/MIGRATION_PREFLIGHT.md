@@ -25,6 +25,27 @@ node --experimental-strip-types --test tests/backup-preflight.test.mjs
 Không có --require-earlier thì earlierCatalog blocked vẫn có thể exit 0; phải đọc trạng thái. Báo cáo gồm schema nguồn/đích, counts seen/completed/attempts/cards/legacy/FSRS/reviews, roundTrip, earlierCatalog, downGrade not-performed, originalRequiredForRollback true, activationApproved false và SHA-256 ba input. SHA-256 chỉ để đối chiếu byte, không chứng minh nguồn gốc, không phải chữ ký. Không in IDs, giá trị cá nhân hoặc lỗi chứa path/input. Giữ báo cáo riêng. 
 Validator hiện có kiểm các invariants documented; preflight thêm strict state parity. V1 chuyển completed bool thành lesson IDs và attempts bổ sung lessonId/total, giữ due/stage; V2->V3 legacy-v2 cards, reviewLog rỗng; V3 giữ mọi field được hỗ trợ. Không tự sinh FSRS. Không cho phép field lạ bị validator bỏ qua. State order khác canonical có thể bị từ chối bảo thủ. Envelope app/state/exportedAt tùy chọn; timestamp là metadata, không được đưa vào state; không tạo backup mới. Strict JSON scanner chạy sau JSON.parse, so key đã decode, giới hạn bytes; không phải parser số precision tùy ý. Regular file/no-follow trên platform hỗ trợ; symlink test Linux. Không cam kết chống mọi thay đổi đồng thời; đọc bounded và kiểm size/mtime. Earlier-catalog chỉ kiểm cùng validator hiện tại, không xác nhận nghĩa/câu hỏi đã thay đổi, tương thích app cũ hoặc merge.
 
+## Dev.20.28 — Đối chiếu hai bản sao lưu, không tự chọn nguồn
+
+Nếu có hai bản JSON đã xuất từ các phiên khác nhau (ví dụ IndexedDB và localStorage), giữ cả hai file gốc. Mã Alpha cho thấy chế độ localStorage có thể được chọn khi mở IDB thất bại; lúc IDB có lại, app ưu tiên IDB. Hai bản có thể khác nhau nhưng đều hợp lệ. Không có bằng chứng bản nào mới hơn chỉ từ schema, số lượng từ/thẻ hoặc exportedAt. Không thay runtime precedence và không mở kho cũ để thu thập dữ liệu ngầm.
+
+Chỉ chạy trên các bản sao cục bộ đã có, cùng target catalog:
+
+```sh
+node --experimental-strip-types scripts/backup-preflight.mjs --backup /path/to/copy-a.json --compare-backup /path/to/copy-b.json
+node --experimental-strip-types --test tests/backup-compare.test.mjs
+```
+
+Cả hai file qua strict bounded read (tối đa 5 MiB mỗi file), parse và validatePreserved. So toàn bộ state sau conversion V3 documented; thứ tự object keys không quan trọng, thứ tự arrays vẫn có ý nghĩa. Kết quả thêm comparison.sourceSchema, comparison.backupSha256, comparison.relation, comparison.differingSections (chỉ tên nhóm seen/cards/completed/attempts/pinyin/minutes/reviewLog) và comparison.selection = not-performed. Không in ID, dữ liệu field hay đường dẫn. Không ghi file.
+
+| Exit | Ý nghĩa khi có --compare-backup |
+|---|---|
+| 0 | same-converted-state, và gate earlier của primary nếu yêu cầu đã đạt |
+| 1 | different-converted-state hoặc earlier gate primary không đạt |
+| 2 | Một input không đọc được/không hợp lệ; không xuất báo cáo so sánh |
+
+`--earlier-catalog` / `--require-earlier` vẫn chỉ kiểm primary như trước; cần kiểm riêng từng backup nếu có yêu cầu rollback. Khi không dùng --compare-backup, báo cáo/exit cũ giữ nguyên. State giống nhau không chứng minh file giống nhau, tính xác thực, nguồn mới nhất, tương thích app cũ hoặc quyền migration. State khác nhau không chứng minh file bị hỏng. Đây không phải snapshot atomic giữa hai app đang chạy. Giữ cả hai bản gốc, dừng việc chọn/gộp/khôi phục cho đến khi có policy được chủ dự án duyệt. Giữ report và digest riêng trên máy, không commit lên repo.
+
 ## Bước 3 — Đề xuất migration/activation cần owner phê duyệt (chưa triển khai)
 1. Chốt exact integrated SHA/manifest, đối chiếu PR1/PR2, kiểm CI và physical QA trên staging origin riêng. Xác định old/new database, scope, SW và API storage; giữ guard localhost hiện có tới khi thiết kế được duyệt.
 2. Dùng synthetic backups V1/V2/V3 hợp lệ, invalid, unknown IDs, extra fields, history chain bị hỏng. Kiểm preflight source và target. Tạo destination versioned riêng chỉ khi người học xác nhận rõ; không đọc/ghi old DB ngầm, không tự import, không xóa tiến độ.

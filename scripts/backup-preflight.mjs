@@ -55,19 +55,33 @@ export function inspectBackup(input,catalog,earlierCatalog){
   };
 }
 
+/** Compare canonical V3 states, never infer recency or select a source.
+ * Only fixed section names are reported; no IDs or values leave memory. */
+function compareBackups(primary,secondary,catalog){
+  const a=validatePreserved(primary,catalog),b=validatePreserved(secondary,catalog);
+  const differingSections=['seen','cards','completed','attempts','pinyin','minutes','reviewLog']
+    .filter(key=>!isDeepStrictEqual(a[key],b[key]));
+  return {sourceSchema:secondary.state.schema,
+    relation:isDeepStrictEqual(a,b)?'same-converted-state':'different-converted-state',
+    differingSections,selection:'not-performed'};
+}
+
 export function main(argv=process.argv.slice(2)){
   try{
     const {values}=parseArgs({args:argv,options:{backup:{type:'string'},catalog:{type:'string'},
-      'earlier-catalog':{type:'string'},'require-earlier':{type:'boolean'}},strict:true});
+      'earlier-catalog':{type:'string'},'require-earlier':{type:'boolean'},'compare-backup':{type:'string'}},strict:true});
     check(values.backup,'Specify --backup');
     check(!values['require-earlier']||values['earlier-catalog'],'Specify --earlier-catalog with --require-earlier');
     const raw=readBounded(values.backup);
     const cat=readBounded(values.catalog??fileURLToPath(new URL('../content/foundation.json',import.meta.url)));
     const earlier=values['earlier-catalog']?readBounded(values['earlier-catalog']):null;
-    const report=inspectBackup(parseStrict(raw),readCatalog(parseStrict(cat)),earlier?readCatalog(parseStrict(earlier)):undefined);
+    const input=parseStrict(raw),catalog=readCatalog(parseStrict(cat));
+    const report=inspectBackup(input,catalog,earlier?readCatalog(parseStrict(earlier)):undefined);
+    const other=values['compare-backup']!==undefined?readBounded(values['compare-backup']):null;
+    const comparison=other===null?null:{...compareBackups(input,parseStrict(other),catalog),backupSha256:hash(other)};
     console.log(JSON.stringify({...report,backupSha256:hash(raw),catalogSha256:hash(cat),
-      earlierCatalogSha256:earlier?hash(earlier):null},null,2));
-    return values['require-earlier']&&report.earlierCatalog!=='compatible'?1:0;
+      earlierCatalogSha256:earlier?hash(earlier):null,...(comparison?{comparison}:{})},null,2));
+    return (values['require-earlier']&&report.earlierCatalog!=='compatible')||comparison?.relation==='different-converted-state'?1:0;
   }catch{
     // Error messages can contain input content/paths. Never echo private data.
     console.error('Backup preflight failed: invalid, unsupported, changed or unreadable input. Original files were not written.');
