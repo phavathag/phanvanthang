@@ -104,7 +104,10 @@ def retry_with_known_order(page, fields, reset, lesson_id):
     seed = 1 if before == first else 0
     expected = second if seed else first
     assert before != expected
-    original = page.evaluate_handle('Math.random')
+    # Playwright treats a bare function expression as a function to invoke.
+    # Preserve the callable inside an object rather than saving its return value.
+    assert page.evaluate('typeof Math.random') == 'function', 'Random source already corrupted'
+    original = page.evaluate_handle('() => ({ random: Math.random })')
     try:
         page.evaluate('(seed) => { Math.random = () => seed / 4294967296 }', seed)
         reset.focus()
@@ -112,7 +115,13 @@ def retry_with_known_order(page, fields, reset, lesson_id):
         expect(fields.first.get_by_role('radio').first).to_be_focused()
         assert radio_order(fields) == expected, 'Explicit retry did not apply the expected new seed/order'
     finally:
-        page.evaluate('(original) => { Math.random = original }', original)
-        original.dispose()
+        try:
+            restored = page.evaluate("""(original) => {
+                Math.random = original.random;
+                return typeof Math.random === 'function' && Math.random === original.random;
+            }""", original)
+            assert restored, 'Retry QA failed to restore the exact random function'
+        finally:
+            original.dispose()
     expect(fields.locator('input[type=radio]:checked')).to_have_count(0)
     return expected

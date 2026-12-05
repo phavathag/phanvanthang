@@ -10,6 +10,8 @@
 
 **Cập nhật browser input:** [kiểm định theo 12 thành phần đã ghim](DEV2019_ARTIFACT_BROWSER.md#kiểm-định-theo-thành-phần), hỗ trợ kit cũ/rebuilt/repacked hợp lệ. Dùng `--verify-only` trước browser smoke nếu chưa cài Playwright. Không xác thực README/evidence trong ZIP, xem hướng dẫn tại repo; không thay physical QA.
 
+**Dev.20.20 riêng (2026-12-05):** [Cặp artifact CI đã kiểm byte và sửa lỗi retry QA](DEV2020_PWA_PAIR.md). Không thay candidate chính Dev.20.19, không dùng report/kit ghim Dev.20.19 cho Dev.20.20. #368/#369 runtime PASS, #370/#371 QA red đã sửa harness, new CI pending. Dev.20.20 desktop/physical/audio NOT RUN, NOT APPROVED.
+
 ## 1. Candidate chính Dev.20.19 — CI PASS, external verify-pair PASS (môi trường ChatGPT)
 
 | Thuộc tính | Giá trị |
