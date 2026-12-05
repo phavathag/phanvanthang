@@ -1,4 +1,5 @@
 import {useEffect,useRef} from 'react';
+import {optionOrder,canonicalIndex} from './assessment-order';
 import type {Lesson,gradeLesson} from '../../src/core/learning';
 
 type AssessmentGrade=ReturnType<typeof gradeLesson>;
@@ -13,9 +14,9 @@ export function useAssessmentResultFocus<T extends HTMLElement>(result:Assessmen
 }
 
 /** Shared, memory-only question UI. Only the caller can grade or commit. */
-export function AssessmentQuestions({lesson,answers,result,onAnswer,namePrefix=''}:{
+export function AssessmentQuestions({lesson,answers,result,onAnswer,seed,namePrefix=''}:{
   lesson:Lesson;answers:Record<string,number>;result:ReturnType<typeof gradeLesson>|null;
-  onAnswer:(id:string,index:number)=>void;namePrefix?:string
+  onAnswer:(id:string,index:number)=>void;seed:number;namePrefix?:string
 }) {
   const fields=useRef<(HTMLFieldSetElement|null)[]>([]);
   const wasGraded=useRef(false);
@@ -35,9 +36,9 @@ export function AssessmentQuestions({lesson,answers,result,onAnswer,namePrefix='
   return <>
     {lesson.questions.map((q,i)=><fieldset className="panel" key={q.id} ref={el=>{fields.current[i]=el}} disabled={result!==null}>
       <legend>{i+1}. {q.prompt}</legend>
-      {q.options.map((option,n)=><label className="option" key={n}>
-        <input type="radio" name={namePrefix+q.id} value={n} checked={answers[q.id]===n} onChange={()=>onAnswer(q.id,n)}/>
-        <span>{option}</span>
+      {optionOrder(lesson.id,q.id,q.options.length,seed).map((n,displayIndex,order)=><label className="option" key={n}>
+        <input type="radio" name={namePrefix+q.id} value={n} checked={answers[q.id]===n} onChange={()=>onAnswer(q.id,canonicalIndex(order,displayIndex))}/>
+        <span>{q.options[n]}</span>
       </label>)}
       {result&&<>
         <p>{result.mistakes.includes(q.id)?'Chưa đúng. ':'Đúng. '}{q.explanation}</p>

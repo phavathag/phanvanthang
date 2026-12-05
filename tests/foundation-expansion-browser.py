@@ -70,7 +70,8 @@ def contract(browser,old_catalog):
             expect(page.get_by_role('heading',name=lesson['title'],exact=True)).to_be_visible()
             assert backup(page)==before,'Continuing an incomplete assessment changed learner state'
             for i,q in enumerate(lesson['questions']):
-                page.locator('fieldset').nth(i).get_by_role('radio').nth(q['answer']).check()
+                choice=q['answer']
+                page.locator('fieldset').nth(i).locator(f'input[type=radio][value="{choice}"]').check()
             page.get_by_role('button',name='Ghi kết quả bài thử').click()
             expect(page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)).to_be_visible()
             group.get_by_role('button',name='Kế hoạch',exact=True).click()

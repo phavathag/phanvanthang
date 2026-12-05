@@ -45,7 +45,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.19' in body
+    assert 'Phiên bản preview: dev.20.20' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -202,6 +202,12 @@ def run(browser, engine, base):
         submit = page.get_by_role('button', name='Chấm bài', exact=True)
         expect(progress).to_have_text(f'Đã trả lời 0/{len(questions)} câu.')
         expect(submit).to_be_disabled()
+        def option_snapshot():
+            return fields.locator('input[type=radio]').evaluate_all('(nodes) => nodes.map(n => [n.value,n.parentElement.innerText])')
+        initial_order = option_snapshot()
+        for i,q in enumerate(questions):
+            rows = fields.nth(i).locator('input[type=radio]').evaluate_all('(nodes) => nodes.map(n => [Number(n.value),n.parentElement.innerText.trim()])')
+            assert sorted(rows) == [list(pair) for pair in enumerate(q['options'])], 'Displayed labels do not match canonical values'
         page.get_by_role('radio').first.check()
         expect(page.locator('details.content-feedback a')).to_have_attribute('href', issue)
         expect(progress).to_have_text(f'Đã trả lời 1/{len(questions)} câu.')
@@ -213,7 +219,8 @@ def run(browser, engine, base):
         expect(submit).to_be_disabled()
         for i,q in enumerate(questions):
             choice = (q['answer']+1)%len(q['options']) if i==0 else q['answer']
-            fields.nth(i).get_by_role('radio').nth(choice).check()
+            fields.nth(i).locator(f'input[type=radio][value="{choice}"]').check()
+        assert option_snapshot()==initial_order, 'Choice order changed within attempt'
         expect(progress).to_have_text(f'Đã trả lời {len(questions)}/{len(questions)} câu.')
         expect(jump).to_be_disabled()
         expect(submit).to_be_enabled()
@@ -224,6 +231,7 @@ def run(browser, engine, base):
         expect(result_heading).to_be_visible()
         expect(result_heading).to_have_attribute('tabindex','-1')
         expect(result_heading).to_be_focused()
+        assert option_snapshot()==initial_order, 'Grading changed displayed order'
         expect(fields.first.get_by_text('Đáp án đúng: '+questions[0]['options'][questions[0]['answer']],exact=True)).to_be_visible()
         expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(1)
         expect(fields.first.get_by_role('radio').first).to_be_disabled()

@@ -13,6 +13,7 @@ import {PwaStatus} from './pwa-status';
 import {ContentFeedback} from './content-feedback-view';
 import {LocalSpeech} from './local-speech';
 import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questions';
+import {newAssessmentSeed} from './assessment-order';
 import {PREVIEW_BUILD_ID} from './content-feedback';
 import './style.css';
 
@@ -124,16 +125,17 @@ function AssessmentList() {
 }
 
 function Quiz({lesson}: {lesson: Lesson}) {
+  const [seed,setSeed]=useState(()=>newAssessmentSeed());
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<ReturnType<typeof gradeLesson> | null>(null);
   const resultFocus=useAssessmentResultFocus<HTMLHeadingElement>(result);
   return <>
     <Link to="/assessment">← Kiểm tra</Link><h1>{lesson.title} – bài thử</h1>
     <p>Không lưu tiến độ. Bạn có thể làm lại bất cứ lúc nào.</p>
-    <AssessmentQuestions lesson={lesson} answers={answers} result={result} onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))}/>
+    <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))}/>
     {result ? <section className="panel" role="status"><h2 tabIndex={-1} ref={resultFocus}>Kết quả: {result.score}/{result.total}</h2>
       <p>{result.passed?'Đạt ngưỡng bài thử.':'Cần luyện thêm.'} Không ghi vào dữ liệu học.</p>
-      <button onClick={()=>{setAnswers({});setResult(null)}}>Làm lại</button>
+      <button onClick={()=>{setSeed(newAssessmentSeed(seed));setAnswers({});setResult(null)}}>Làm lại</button>
     </section> : <button className="primary" disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={()=>setResult(gradeLesson(lesson,lesson.questions.map(q=>answers[q.id])))}>Chấm bài</button>}
     <ContentFeedback lesson={lesson} kind="question"/>
   </>;

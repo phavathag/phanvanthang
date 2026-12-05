@@ -39,7 +39,7 @@ try:
             page.get_by_role('link', name='Làm bài thử').click()
             expect(page.get_by_role('button', name='Chấm bài')).to_be_disabled()
             for i, answer in enumerate([1,0,2,0,1,2]):
-                page.locator('fieldset').nth(i).get_by_role('radio').nth(answer).check()
+                page.locator('fieldset').nth(i).locator(f'input[type=radio][value="{answer}"]').check()
             page.get_by_role('button', name='Chấm bài').click()
             expect(page.get_by_role('heading', name='Kết quả: 6/6')).to_be_visible()
             page.get_by_role('button', name='Làm lại').click()

@@ -63,7 +63,7 @@ try:
             def answer(correct):
                 for i,q in enumerate(FIRST['questions']):
                     choice=q['answer'] if correct else (q['answer']+1)%len(q['options'])
-                    page.locator('fieldset').nth(i).get_by_role('radio').nth(choice).check()
+                    page.locator('fieldset').nth(i).locator(f'input[type=radio][value="{choice}"]').check()
                 grade_button=page.get_by_role('button',name='Ghi kết quả bài thử',exact=True)
                 grade_button.focus()
                 page.keyboard.press('Enter')
@@ -80,11 +80,15 @@ try:
             fields=page.locator('fieldset')
             total=len(FIRST['questions'])
             before_answers=export_state()
+            def option_snapshot():
+                return fields.locator('input[type=radio]').evaluate_all('(nodes) => nodes.map(n => [n.value,n.parentElement.innerText])')
+            initial_order=option_snapshot()
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(submit).to_be_disabled()
             for i in (0,2):
                 q=FIRST['questions'][i]
-                fields.nth(i).get_by_role('radio').nth((q['answer']+1)%len(q['options'])).check()
+                choice=(q['answer']+1)%len(q['options'])
+                fields.nth(i).locator(f'input[type=radio][value="{choice}"]').check()
             expect(progress).to_have_text(f'Đã trả lời 2/{total} câu.')
             jump.focus()
             page.keyboard.press('Enter')
@@ -93,7 +97,9 @@ try:
             expect(submit).to_be_disabled()
             expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
             assert export_state()==before_answers, 'Assessment navigation or choices changed backup before submission'
+            assert option_snapshot()==initial_order, 'Choice order changed during selection or export'
             answer(False)
+            assert option_snapshot()==initial_order, 'Grading changed display order'
             expect(progress).to_have_count(0)
             expect(jump).to_have_count(0)
             expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(total)

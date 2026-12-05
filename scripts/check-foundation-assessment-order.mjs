@@ -1,26 +1,12 @@
-// Isolated QA-only candidate, not imported into any learner runtime.
+// Verify the actual Dev.20.20 assessment-order implementation; no approval.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {readCatalog,gradeLesson} from '../src/core/learning.ts';
-function optionOrder(lessonId,questionId,count,seed){
- const validId=x=>typeof x==="string"&&/^[a-z][a-z0-9-]*$/.test(x);
- if(!validId(lessonId)||!validId(questionId)||!Number.isSafeInteger(count)||count<2||count>64||!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error("invalid order input");
- // Non-cryptographic deterministic shuffle; caller must hold one seed for an attempt.
- let state=(2166136261^seed)>>>0;
- for(const c of `${lessonId}/${questionId}`)state=Math.imul(state^c.charCodeAt(0),16777619)>>>0;
- const next=()=>{state=(state+0x6D2B79F5)>>>0;let t=state;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};
- const order=Array.from({length:count},(_,i)=>i);
- for(let i=count-1;i>0;i--){let j=Math.floor(next()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
- return order;
-}
-function canonicalIndex(order,displayIndex){
- if(!Array.isArray(order)||order.length<2||order.length>64||new Set(order).size!==order.length||!Array.from(order).every(n=>Number.isInteger(n)&&n>=0&&n<order.length)||!Number.isInteger(displayIndex)||displayIndex<0||displayIndex>=order.length)throw Error("invalid display mapping");
- return order[displayIndex];
-}
+import {optionOrder,canonicalIndex,newAssessmentSeed} from '../architecture-preview/src/assessment-order.ts';
 function exercise(catalog,ui,grade){
  const req=(ok,m)=>{if(!ok)throw Error(m)},eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
  req(catalog.schema===1&&catalog.lessons.length===6&&catalog.lessons.every(l=>l.questions.length===6&&l.questions.every(q=>q.options.length===3)),"baseline changed");
- req(ui.includes('q.options.map((option,n)')&&ui.includes('onAnswer(q.id,n)')&&ui.includes('q.options[q.answer]'),"pinned display contract changed");
+ req(ui.includes('optionOrder(lesson.id,q.id,q.options.length,seed)')&&ui.includes('onAnswer(q.id,canonicalIndex(order,displayIndex))')&&ui.includes('q.options[q.answer]'),"display contract changed");
  const canonical=catalog.lessons.map(l=>({lessonId:l.id,answerPositions:l.questions.map(q=>q.answer)}));
  req(canonical.every(l=>eq(l.answerPositions,[1,0,2,0,1,2])),"answer-position baseline changed");
  const copy=JSON.stringify(catalog), coverage=new Map(), signatures=new Map(catalog.lessons.map(l=>[l.id,new Set()]));
@@ -58,10 +44,20 @@ function exercise(catalog,ui,grade){
  req(copy===JSON.stringify(catalog),"catalog mutated");
  return {canonical,seedCount:128,questionPermutations:permutations,choiceMappings:mappings,gradeComparisons:grades,questionsWithAllPositions:coverage.size,seedsWithDifferentLessonSignatures:distinctAcrossLessons,distinctSignaturesByLesson:[...signatures].map(([id,set])=>({id,count:set.size})),invalidRejected:rejected};
 }
-const pins={"catalog":"d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529","ui":"409f099b1eac64861ab84a2e33627bcb405d76e6e6e51fa202f5af5e64422780"};
+const pins={"catalog":"d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529"};
 const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const hash=b=>createHash('sha256').update('blob '+b.length+'\0').update(b).digest('hex');
 const catalogBytes=read("content/foundation.json"),uiBytes=read("architecture-preview/src/assessment-questions.tsx");
-if(hash(catalogBytes)!==pins.catalog||hash(uiBytes)!==pins.ui)throw Error('stale QA baseline; review candidate before repinning');
+if(hash(catalogBytes)!==pins.catalog)throw Error('stale catalog; review assessment inventory before repinning');
+for(const path of ['architecture-preview/src/main.tsx','architecture-preview/src/study.tsx']){
+ const source=read(path).toString('utf8');
+ if(!source.includes('useState(()=>newAssessmentSeed())')||!source.includes('seed={seed}')||!source.includes('setSeed(newAssessmentSeed(seed))'))throw Error('missing seed lifecycle: '+path);
+}
+const assert=ok=>{if(!ok)throw Error('seed lifecycle control failed')};
+assert(newAssessmentSeed(undefined,()=>0)===0);
+assert(newAssessmentSeed(0,()=>0)===1);
+assert(newAssessmentSeed(0xffffffff,()=>0xffffffff/4294967296)===0);
+assert(newAssessmentSeed(0,()=>0.5)===2147483648);
+for(const invalid of [()=>newAssessmentSeed(-1),()=>newAssessmentSeed(0,()=>1),()=>newAssessmentSeed(0,()=>NaN)]){let rejected=false;try{invalid()}catch{rejected=true}assert(rejected)}
 const result=exercise(readCatalog(JSON.parse(catalogBytes.toString('utf8'))),uiBytes.toString('utf8'),gradeLesson);
-console.log('Foundation assessment order candidate PASS (QA only)',JSON.stringify(result));
+console.log('Foundation assessment order runtime PASS (no release approval)',JSON.stringify(result));
