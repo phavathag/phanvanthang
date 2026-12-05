@@ -6,7 +6,7 @@ Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thi�
 ## Bắt đầu tại đây (DEV — 2026-12-06)
 - [HANDOFF.md](docs/HANDOFF.md) là checkpoint hiện tại; [PROJECT_STATE](docs/PROJECT_STATE.md) ghi lịch sử. DEV dùng React/TypeScript/Vite, HashRouter, Dexie/Zod, FSRS và PWA; checkpoint thử nghiệm chỉ localhost, không mở kho dữ liệu học cũ.
 - Candidate desktop vẫn là Dev.20.19; [DEVICE_QA](docs/DEVICE_QA.md) và [kit Dev.20.19](docs/DEV2019_DESKTOP_QA_KIT.md) hướng dẫn lấy đúng hai ZIP và tooling. [Kit Dev.20.20](docs/DEV2020_DESKTOP_QA_KIT.md) riêng, không tự nâng candidate. Cần giữ artifact trước hạn, thử trên profile mới với dữ liệu tổng hợp; không deploy, mở LAN, import/migrate hay bỏ guard.
-- Working tree DEV tiếp theo gắn build ID `dev.20.24` (chưa nghiệm thu): bảo vệ snapshot RAM và giao dịch, chốt revision/state đầu vào trước lưu bất đồng bộ. Không thay bộ ZIP/manifest Dev.20.19 hoặc Dev.20.20. Kiểm thử `node --experimental-strip-types --test tests/review-cas.test.mjs tests/study-snapshot.test.mjs`.
+- Working tree DEV tiếp theo gắn build ID `dev.20.25` (chưa nghiệm thu): bảo vệ snapshot RAM và giao dịch, chốt revision/state trước lưu bất đồng bộ, từ chối dữ liệu lưu trữ V3 không được hỗ trợ thay vì bỏ trường lạ. Không thay bộ ZIP/manifest Dev.20.19 hoặc Dev.20.20. Kiểm thử `node --experimental-strip-types --test tests/review-cas.test.mjs tests/study-snapshot.test.mjs`.
 - CI tự động không phải nghiệm thu thiết bị, âm thanh, phản biện độc lập hoặc phê duyệt. Mọi đề cương và dữ liệu giáo trình dự thảo ngoài runtime tiếp tục khóa.
 
 ## Vận hành Alpha (hướng dẫn lịch sử, không áp dụng cho React DEV)

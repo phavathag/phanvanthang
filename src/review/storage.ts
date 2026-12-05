@@ -1,6 +1,7 @@
 /** V3 atomic persistence boundary. Never write to the V1/V2 databases. */
 import type { Catalog } from '../core/learning.ts';
-import { readV3Backup, type StateV3 } from './state.ts';
+import type { StateV3 } from './state.ts';
+import { validatePreserved } from '../backup-input.ts';
 export const V3_DATABASE = 'pvt-learning-v3';
 const STORE = 'data';
 const KEY = 'state';
@@ -15,10 +16,11 @@ export class RevisionConflict extends Error {
   constructor() { super('Stored progress changed in another session. Reload before saving.'); this.name = 'RevisionConflict'; }
 }
 const envelope = (state: unknown) => ({app:'phanvanthang',state});
-const record = (x: unknown): x is Record<string, unknown> => !!x && typeof x==='object' && !Array.isArray(x);
+const record = (x: unknown): x is Record<string, unknown> => x!==null && typeof x==='object' && Object.getPrototypeOf(x)===Object.prototype;
+// Reject unsupported fields before the schema projection can discard them.
 function readStored(raw: unknown, catalog: Catalog): Snapshot {
-  if(!record(raw)||raw.format!=='pvt-review-v3'||typeof raw.revision!=='number'||!Number.isSafeInteger(raw.revision)||raw.revision<1||!record(raw.state)||raw.state.schema!==3)throw Error('Invalid stored V3 snapshot');
-  return {revision:raw.revision,state:readV3Backup(envelope(raw.state),catalog)};
+  if(!record(raw)||Object.keys(raw).length!==3||!Object.hasOwn(raw,'format')||!Object.hasOwn(raw,'revision')||!Object.hasOwn(raw,'state')||raw.format!=='pvt-review-v3'||typeof raw.revision!=='number'||!Number.isSafeInteger(raw.revision)||raw.revision<1||!record(raw.state)||raw.state.schema!==3)throw Error('Invalid stored V3 snapshot');
+  return {revision:raw.revision,state:validatePreserved(envelope(raw.state),catalog)};
 }
 export function createReviewStore(catalog: Catalog, backend: AtomicBackend) {
   return {
@@ -26,7 +28,7 @@ export function createReviewStore(catalog: Catalog, backend: AtomicBackend) {
     async load(readLegacy: () => Promise<unknown>): Promise<Snapshot> {
       const raw=await backend.read();
       if(raw!==undefined)return readStored(raw,catalog);
-      return {revision:0,state:readV3Backup(await readLegacy(),catalog)};
+      return {revision:0,state:validatePreserved(await readLegacy(),catalog)};
     },
     /** Serialize a full-state update inside one backend transaction, rejecting stale writes. */
     async update(base: Snapshot, transform: (current: StateV3)=>StateV3): Promise<Snapshot> {
@@ -34,20 +36,20 @@ export function createReviewStore(catalog: Catalog, backend: AtomicBackend) {
       // A caller may still hold and mutate the original snapshot while queued.
       const expectedRevision=base.revision;
       if(!Number.isSafeInteger(expectedRevision)||expectedRevision<0||expectedRevision>=Number.MAX_SAFE_INTEGER)throw Error('Invalid revision');
-      const initial=expectedRevision===0?readV3Backup(envelope(base.state),catalog):undefined;
+      const initial=expectedRevision===0?validatePreserved(envelope(base.state),catalog):undefined;
       const saved=await backend.change(raw=>{
         const current=raw===undefined?{revision:0,state:initial}:readStored(raw,catalog);
         if(current.revision!==expectedRevision||current.state===undefined)throw new RevisionConflict();
         const candidate=transform(current.state);
         if(!record(candidate)||candidate.schema!==3)throw Error('Expected V3 state');
-        const state=readV3Backup(envelope(candidate),catalog);
+        const state=validatePreserved(envelope(candidate),catalog);
         return {format:'pvt-review-v3',revision:current.revision+1,state};
       });
       return readStored(saved,catalog);
     },
     /** Explicit restoration is a CAS write, not an unconditional overwrite. */
     async restore(base: Snapshot, backup: unknown): Promise<Snapshot> {
-      const state=readV3Backup(backup,catalog);
+      const state=validatePreserved(backup,catalog);
       return this.update(base,()=>state);
     },
     close(){backend.close();}
