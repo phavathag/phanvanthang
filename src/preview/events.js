@@ -42,11 +42,12 @@ main.addEventListener('change',async e=>{
   }
   if(e.target.id==='import-file'){
     const file=e.target.files[0];if(!file)return;const baseRevision=snapshot.revision;
-    try{if(file.size>5*1024*1024)throw Error('file too large');const data=JSON.parse(await file.text()),restored=runtime.readV3Backup(data,catalogData);
-      if(snapshot.revision!==baseRevision){notify('Tiến độ đã thay đổi khi đọc tệp. Hãy chọn lại bản sao lưu.');return}
+    e.target.value='';
+    try{if(file.size>runtime.MAX_BACKUP_BYTES)throw Error('file too large');
+      const data=runtime.parseStrict(new Uint8Array(await file.arrayBuffer())),restored=runtime.validatePreserved(data,catalogData);
+      if(!canWrite()||snapshot.revision!==baseRevision){notify('Tiến độ đã thay đổi khi đọc tệp. Hãy chọn lại bản sao lưu.');return}
       if(confirm('Khôi phục '+restored.seen.length+' mẫu từ đã xem? Tiến độ V3 hiện tại sẽ bị ghi đè.')&&await saveChange(()=>restored)){session=null;review=null;practice=null;render();notify('Đã khôi phục và lưu V3.')}else if(stale)render();
     }catch{notify('Tệp sao lưu không hợp lệ hoặc không đọc được.')}
-    finally{if($('#import-file'))$('#import-file').value=''}
   }
 });
 window.addEventListener('hashchange',()=>{if(location.hash==='#main')return;session=null;review=null;practice=null;if('speechSynthesis' in window)speechSynthesis.cancel();render();window.scrollTo(0,0);main.focus({preventScroll:true})});

@@ -60,7 +60,26 @@ def run(page,context,out,url,server=None,engine='chromium'):
     with page.expect_download() as d:page.locator('[data-action=backup]').click()
     exported=json.loads(d.value.path().read_text());assert exported['state']==saved()['state'] and exported['state']['schema']==3
     print('PASS profile and exported V3 backup')
-    page.on('dialog',lambda d:d.accept());page.locator('[data-action=reset]').click();expect(page.locator('#notice')).to_contain_text('Đã đặt lại');assert not saved()['state']['seen']
+    dialogs=[]
+    def accept_dialog(dialog):
+        dialogs.append(dialog.message)
+        dialog.accept()
+    page.on('dialog',accept_dialog);page.locator('[data-action=reset]').click();expect(page.locator('#notice')).to_contain_text('Đã đặt lại');assert not saved()['state']['seen']
+    before_invalid=saved()
+    before_dialogs=len(dialogs)
+    raw=json.dumps(exported).encode()
+    invalid_inputs=[
+        raw.replace(b'"schema": 3',b'"schema": 3,"schema": 3',1),
+        json.dumps({**exported,'futureField':True}).encode(),
+        b'{"app":"phanvanthang","state":'+json.dumps(exported['state']).encode()+b',"exportedAt":"'+bytes([255])+b'"}'
+    ]
+    assert invalid_inputs[0]!=raw
+    for invalid in invalid_inputs:
+        page.locator('#notice').evaluate("el=>el.textContent=''")
+        page.locator('#import-file').set_input_files({'name':'invalid.json','mimeType':'application/json','buffer':invalid})
+        expect(page.locator('#notice')).to_contain_text('Tệp sao lưu không hợp lệ')
+        assert saved()==before_invalid and len(dialogs)==before_dialogs
+    print('PASS strict import rejects invalid bytes before confirmation or write')
     page.locator('#import-file').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':json.dumps(exported).encode()});expect(page.locator('#notice')).to_contain_text('Đã khôi phục');assert saved()['state']==exported['state']
     print('PASS reset and JSON restore')
     if url:

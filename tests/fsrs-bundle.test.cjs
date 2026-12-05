@@ -8,7 +8,7 @@ if(!root)throw Error('Run node scripts/test-fsrs.mjs');
 const upstream=require(path.join(root,'vendor/ts-fsrs/src/index.js'));
 const {reviewDue,FSRS_SETTINGS}=require(path.join(root,'src/review/fsrs-adapter.js'));
 const source=readFileSync(path.join(root,'review-runtime.js'),'utf8');
-const runtime=()=>{const context=vm.createContext({structuredClone});vm.runInContext(source,context,{timeout:5000});return context.PVTReviewRuntime;};
+const runtime=()=>{const context=vm.createContext({structuredClone,TextDecoder});vm.runInContext(source,context,{timeout:5000});return context.PVTReviewRuntime;};
 const plain=value=>JSON.parse(JSON.stringify(value));
 const now=Date.parse('2026-12-03T00:00:00Z');
 test('browser bundle runs without Node, require, fetch or network access',()=>{
@@ -30,4 +30,15 @@ test('bundled review workflow restores V3 data with actual FSRS across successiv
     at=state.cards[id].due;
   }
   assert.equal(state.reviewLog.length,7);assert.equal(api.reviewStats(state,at).fsrs,1);
+});
+
+test('bundled strict backup boundary rejects duplicate keys and unsupported fields',()=>{
+  const api=runtime(),catalog=api.readCatalog(require('../content/foundation.json'));
+  const input={app:'phanvanthang',state:{schema:2,seen:[],cards:{},completed:[],attempts:[],pinyin:true,minutes:15}};
+  const raw=JSON.stringify(input),parsed=api.parseStrict(Buffer.from(raw));
+  assert.equal(api.MAX_BACKUP_BYTES,5*1024*1024);
+  assert.deepEqual(plain(api.validatePreserved(parsed,catalog)),plain(api.readV3Backup(input,catalog)));
+  assert.throws(()=>api.parseStrict(Buffer.from(raw.replace('"schema":2','"schema":2,"schema":2'))),/Duplicate JSON key/);
+  assert.throws(()=>api.validatePreserved(api.parseStrict(Buffer.from(JSON.stringify({...input,futureField:true}))),catalog));
+  assert.throws(()=>api.parseStrict(Buffer.from([0xff])));
 });
