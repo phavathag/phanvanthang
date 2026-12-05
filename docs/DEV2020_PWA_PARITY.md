@@ -38,3 +38,8 @@ Created `dev2020-pwa-parity-kit.zip` in ChatGPT environment (not committed), 130
 ## Source and release boundaries
 
 Fresh Project HSK3.0.zip attempt in Python kernel: read 238403584 bytes (gap 156918751), SHA-256 a2bcfe923e80a91ffe298a74cdc3a2944686abaed31a249635f789f664daab0d; size/hash mismatch, no ZIP open or member analysis. Container ClientError. Complete snapshot observation and pin retained, no current source acceptance. Source guard is green on #374/#375 but private archive is not in CI. HSK1 fullSample/rights and all ten gates still pending, 40/40 draft slots+7 demos, 0 accepted listening/audio, migration BLOCKED. Foundation 05/06 independent review and L3 A/B/C pending. No source/catalog/runtime/schema/dependencies/Blueprint/learner data changes; no merge/deploy/import; 0đ.
+
+## Follow-up — CI #376/#377
+
+Exact SHA `21f6a1b23420783865030b73fd9083a2418ec793938294844f6cd1c13c7ce372`: [push #376](https://github.com/phavathag/phanvanthang/actions/runs/47516042370)/[PR #377](https://github.com/phavathag/phanvanthang/actions/runs/47516048315) completed/success, 4/4 jobs (test 145661706112/145661721043; browser 145661705929/145661721360). Both browser jobs passed accessibility/learning and PWA seal/readback; both test jobs passed archive self-test. No new archive byte verification or device acceptance this milestone.
+No new artifact download or cross-commit byte parity claim for #376/#377. Existing exact four-archive evidence and pinned candidate unchanged.
