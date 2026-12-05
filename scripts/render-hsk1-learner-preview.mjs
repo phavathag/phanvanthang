@@ -100,4 +100,34 @@ function rendererTests(preview,images){
  ]){const m=new Map(images);mutate(m);reject(()=>renderPreview(preview,m))}
  return {parts:8,items:47,choices:93,images:30,visibleReadingFields:28,negativeControls:rejected,deterministic:true};
 }
-try{const args=process.argv.slice(2);if(args.length!==1||!['--html','--self-test'].includes(args[0]))throw Error('usage: --html or --self-test');const {preview,images}=loadRenderInputs();if(args[0]==='--self-test')console.log(JSON.stringify(rendererTests(preview,images),null,2));else process.stdout.write(renderPreview(preview,images));}catch(e){console.error('FAIL: '+e.message);process.exitCode=2;}
+function renderNavigation(preview,images){
+ const html=renderPreview(preview,images);
+ const sections=Array.from({length:8},(_,n)=>({id:"part-"+(n<4?"l":"r")+(n%4+1),label:(n<4?"Nghe":"Đọc")+" "+(n%4+1),first:n*5+1,last:n*5+5}));
+ const change=(s,a,b)=>{if(s.split(a).length!==2)throw Error("navigation markup mismatch");return s.replace(a,b)};
+ const menu='<nav class="review-nav" aria-label="Mục lục kiểm định"><h2 id="review-menu" tabindex="-1">Mục lục kiểm định</h2><ul class="review-links">'+sections.map(s=>'<li><a class="review-link" href="#'+s.id+'">'+s.label+' · Câu '+s.first+'–'+s.last+'</a></li>').join("")+'</ul></nav>';
+ let result=change(html,"</style>",'.review-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:8px;list-style:none;padding:0;margin:8px 0}.review-link{display:flex;align-items:center;min-height:44px;padding:8px 12px;color:#285c43;background:#eef5ea;border:1px solid #7fb77e;border-radius:8px;font-weight:600;text-decoration:underline;overflow-wrap:anywhere}.review-link:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #285c43;outline-offset:3px}h2[id]{scroll-margin-top:12px}.return-link{margin:12px 0 0}</style>');
+ const notice='Ví dụ chưa hiển thị lời giải.</p>';
+ result=change(result,notice,notice+menu);
+ for(const [n,s] of sections.entries()){
+  const title=(n<4?"Nghe":"Đọc")+" · Phần "+(n%4+1);
+  result=change(result,'<h2>'+title+'</h2>','<h2 id="'+s.id+'" tabindex="-1">'+title+'</h2>');
+ }
+ const back='<p class="return-link"><a class="review-link" href="#review-menu">Về mục lục</a></p>';
+ const count=result.split("</section>").length-1;if(count!==8)throw Error("section count");
+ return result.replaceAll("</section>",back+"</section>");
+}
+function navigationTests(preview,images){
+ const html=renderNavigation(preview,images),base=renderPreview(preview,images);
+ const assert=(v,m)=>{if(!v)throw Error("navigation test: "+m)};
+ const links=[...html.matchAll(/<a class="review-link" href="#([^"]+)">([^<]+)<\/a>/g)];
+ const ids=[...html.matchAll(/<h2 id="([^"]+)" tabindex="-1">/g)].map(m=>m[1]);
+ const expected=Array.from({length:8},(_,n)=>"part-"+(n<4?"l":"r")+(n%4+1));
+ assert(html===renderNavigation(preview,images)&&links.length===16&&JSON.stringify(ids)===JSON.stringify(["review-menu",...expected]),"determinism/targets");
+ assert(JSON.stringify(links.slice(0,8).map(m=>m[1]))===JSON.stringify(expected)&&links.slice(8).every(m=>m[1]==="review-menu"),"fragment order");
+ assert(links.slice(0,8).every((m,n)=>m[2]===(n<4?"Nghe":"Đọc")+" "+(n%4+1)+" · Câu "+(n*5+1)+"–"+(n*5+5)),"link names");
+ const stripped=html.replace(/\.review-links\{[\s\S]*?\.return-link\{margin:12px 0 0\}/,"").replace(/<nav class="review-nav"[\s\S]*?<\/nav>/,"").replace(/<h2 id="part-[lr][1-4]" tabindex="-1">/g,"<h2>").replaceAll('<p class="return-link"><a class="review-link" href="#review-menu">Về mục lục</a></p>',"");
+ assert(stripped===base,"non-navigation content unchanged");
+ assert(!/answerId|sourceOptionId|feedbackVi|referenceIds|gitBlob|itemId|imageToken|pinyin|<script|<input|<button|<form|https?:\/\/|docs\//i.test(html),"operator/active content");
+ return {links:16,targets:9,contentUnchanged:true,deterministic:true};
+}
+try{const args=process.argv.slice(2);if(args.length!==1||!['--html','--navigation-html','--self-test'].includes(args[0]))throw Error('usage: --html, --navigation-html or --self-test');const {preview,images}=loadRenderInputs();if(args[0]==='--self-test')console.log(JSON.stringify({...rendererTests(preview,images),navigation:navigationTests(preview,images)},null,2));else process.stdout.write(args[0]==='--navigation-html'?renderNavigation(preview,images):renderPreview(preview,images));}catch(e){console.error('FAIL: '+e.message);process.exitCode=2;}

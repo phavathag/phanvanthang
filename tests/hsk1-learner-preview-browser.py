@@ -1,6 +1,7 @@
 """QA-only: render the real HSK1 layout preview in offline browser contexts."""
 import argparse
 import hashlib
+from html.parser import HTMLParser
 import json
 import subprocess
 import tempfile
@@ -29,8 +30,131 @@ def cli(path, *args):
     return subprocess.run(["node", path, *args], cwd=ROOT, capture_output=True, timeout=30)
 
 
+PART_IDS = [f"part-{letter}{n}" for letter in ("l", "r") for n in range(1, 5)]
+TARGETS = ["review-menu", *PART_IDS]
+
+
+class MarkupAudit(HTMLParser):
+    """Strict contract for these generated documents, not a general sanitizer."""
+    allowed = {
+        "html": {"lang"}, "head": set(), "meta": {"charset", "name", "content", "http-equiv"},
+        "title": set(), "style": set(), "body": set(), "main": set(), "h1": set(),
+        "h2": {"id", "tabindex"}, "h3": set(), "p": {"class", "lang"}, "section": {"class"},
+        "article": {"class"}, "ul": {"class"}, "li": {"class"}, "span": {"class", "lang"},
+        "img": {"alt", "width", "height", "src"}, "nav": {"class", "aria-label"},
+        "a": {"class", "href"},
+    }
+    voids = {"meta", "img"}
+    classes = {
+        "section": {"part listening", "part reading"},
+        "article": {"item", "item demo"},
+        "p": {"notice", "instruction", "listen-note", "shared-note", "visible prompt",
+              "visible passage", "visible question", "return-link"},
+        "ul": {"choices", "choices bank", "review-links"},
+        "li": {"choice", "choice picture"}, "span": {"choice-label", "choice-text"},
+        "nav": {"review-nav"}, "a": {"review-link"},
+    }
+
+    def __init__(self, navigation):
+        super().__init__(convert_charrefs=True)
+        self.navigation = navigation
+        self.stack = []
+        self.ids, self.links = [], []
+        self.declarations = 0
+
+    def handle_decl(self, decl):
+        assert decl.lower() == "doctype html"
+        self.declarations += 1
+
+    def handle_comment(self, data):
+        raise AssertionError("HTML comments not allowed")
+
+    def handle_pi(self, data):
+        raise AssertionError("processing instruction not allowed")
+
+    def handle_startendtag(self, tag, attrs):
+        raise AssertionError("unexpected self-closing tag")
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        assert tag in self.allowed and len(a) == len(attrs) and set(a) <= self.allowed[tag], (tag, list(a))
+        assert all(v is not None for v in a.values())
+        if "class" in a:
+            assert a["class"] in self.classes.get(tag, set())
+        if "lang" in a:
+            assert a["lang"] == ("vi" if tag == "html" else "zh-Hans")
+        if tag == "meta":
+            assert a in ({"charset": "utf-8"}, {"name": "viewport", "content": "width=device-width,initial-scale=1"},
+                         {"http-equiv": "Content-Security-Policy", "content": POLICY})
+        if tag == "img":
+            assert set(a) == {"alt", "width", "height", "src"}
+            assert a["alt"] in [f"Hình {c}" for c in "ABCDEF"]
+            assert a["width"] == "240" and a["height"] == "200" and a["src"].startswith(PREFIX)
+        if tag == "nav":
+            assert self.navigation and a == {"class": "review-nav", "aria-label": "Mục lục kiểm định"}
+        if tag == "h2" and a:
+            assert self.navigation and set(a) == {"id", "tabindex"} and a["tabindex"] == "-1" and a["id"] in TARGETS
+            self.ids.append(a["id"])
+        if tag == "a":
+            assert self.navigation and a.get("class") == "review-link" and a.get("href") in ["#" + x for x in TARGETS]
+            self.links.append(a["href"])
+        if tag not in self.voids:
+            self.stack.append(tag)
+
+    def handle_endtag(self, tag):
+        assert self.stack and self.stack.pop() == tag, tag
+
+    def finish(self):
+        self.close()
+        assert not self.stack and self.declarations == 1
+        assert self.ids == (TARGETS if self.navigation else [])
+        assert self.links == (["#" + x for x in PART_IDS] + ["#review-menu"] * 8 if self.navigation else [])
+
+
+def audit_markup(document, navigation=False):
+    parser = MarkupAudit(navigation)
+    parser.feed(document)
+    parser.finish()
+
+
+def navigation_payload(base, directory):
+    result = cli(SCRIPT, "--navigation-html")
+    assert result.returncode == 0 and not result.stderr
+    document = result.stdout.decode("utf-8", errors="strict")
+    audit_markup(document, True)
+    # Independent round trip: navigation is the only difference in the HTML.
+    import re
+    stripped = re.sub(r'\.review-links\{.*?\.return-link\{margin:12px 0 0\}', "", document, count=1)
+    stripped = re.sub(r'<nav class="review-nav".*?</nav>', "", stripped, count=1)
+    stripped = re.sub(r'<h2 id="part-[lr][1-4]" tabindex="-1">', "<h2>", stripped)
+    stripped = stripped.replace('<p class="return-link"><a class="review-link" href="#review-menu">Về mục lục</a></p>', "")
+    assert stripped == base
+    # Reject hidden payloads, arbitrary attributes, active tags and bad fragments.
+    mutants = (
+        document.replace("<main>", '<main hidden>'),
+        document.replace("<main>", '<main data-answer="A">'),
+        document.replace("<main>", '<main><!--operator-->'),
+        document.replace("<main>", '<main><script>1</script>'),
+        document.replace('href="#part-l1"', 'href="https://example.com"'),
+        document.replace('href="#part-l1"', 'href="#part-l2"'),
+        document.replace('id="part-l1"', 'id="part-l2"'),
+        document.replace('aria-label="Mục lục kiểm định"', 'aria-label="Đáp án A"'),
+    )
+    for invalid in mutants:
+        assert invalid != document
+        try:
+            audit_markup(invalid, True)
+        except AssertionError:
+            continue
+        raise AssertionError("markup mutation accepted")
+    path = directory / "navigation.html"
+    path.write_bytes(result.stdout)
+    print("PASS navigation payload: 16 links/9 targets; exact base round trip; 8 markup mutations rejected", flush=True)
+    return path
+
+
 def load(directory):
-    read_pinned(SCRIPT, "e3e12c79d52e8f6fb895a9cf4a9661d52d5a193e758d915b0bdfd36786e0a92c")
+    read_pinned(SCRIPT, "5b8587b9e5476e54b18fe286c5eb8df48fee552d530f4a70131a31cd3c822ef4")
     read_pinned("scripts/check-hsk1-learner-preview.mjs", "76dfe7235bc901023fc8640036db9c389c0b16073ad01eede1ec2b2d013cd741")
     listening, reading = [json.loads(read_pinned(*p)) for p in PINS]
     # Independently derive image order from the original pinned operator sources.
@@ -60,13 +184,15 @@ def load(directory):
                  "pvt-hsk1-listening-", "pvt-hsk1-reading-", "spokenQueue", "altVi")
     assert not any(s.lower() in document.lower() for s in forbidden)
     assert cli(SCRIPT, "--html").stdout == html.stdout
+    audit_markup(document)
+    navigation = navigation_payload(document, directory)
     for args in ((), ("--bad",), ("--html", "extra"), ("--self-test", "extra")):
         result = cli(SCRIPT, *args)
         assert result.returncode == 2 and not result.stdout and result.stderr.startswith(b"FAIL:")
     path = directory / "preview.html"
     path.write_bytes(html.stdout)
     print("PASS CLI: exact preview and 30 source image pins; deterministic HTML; 4 invalid arguments", flush=True)
-    return path, preview, expected_images
+    return path, preview, expected_images, navigation
 
 
 def choices_match(locator, expected):
@@ -167,6 +293,59 @@ def run(browser, engine, transport, path, preview, expected_images):
         context.close()
 
 
+def run_navigation(browser, engine, transport, path):
+    context = browser.new_context(viewport={"width": 320, "height": 800}, offline=True, service_workers="block")
+    requests, errors = [], []
+    def blocked(route):
+        requests.append(route.request.url)
+        route.abort()
+    context.route("http://**/*", blocked)
+    context.route("https://**/*", blocked)
+    page = context.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda r: requests.append(r.url) if r.url.startswith(("http:", "https:")) else None)
+    jumps = 0
+    try:
+        for width, font in LAYOUTS:
+            page.set_viewport_size({"width": width, "height": 800})
+            if transport == "native-file":
+                page.goto(path.as_uri(), wait_until="load")
+            else:
+                page.goto("about:blank")
+                page.set_content(path.read_bytes().decode("utf-8", errors="strict"), wait_until="load")
+            origin = page.url
+            page.evaluate("(font) => document.documentElement.style.fontSize = font", font)
+            assert page.locator("nav.review-nav").count() == 1
+            assert page.locator("a").count() == 16
+            assert page.locator("[id]").evaluate_all("(xs)=>xs.map(x=>x.id)") == TARGETS
+            assert page.locator("[tabindex]").count() == 9
+            assert page.locator("script, input, button, form, select, textarea, audio, video, iframe, object, embed, [contenteditable], [aria-checked], [aria-selected]").count() == 0
+            assert page.locator("a").evaluate_all("(xs)=>xs.every(x=>x.getBoundingClientRect().height>=44)")
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            for n, target in enumerate(PART_IDS):
+                link = page.locator("nav a").nth(n)
+                label = ("Nghe " if n < 4 else "Đọc ") + f"{n % 4 + 1} · Câu {n * 5 + 1}–{n * 5 + 5}"
+                assert link.inner_text() == label and link.get_attribute("href") == "#" + target
+                # Explicitly focus then activate with keyboard. This does not claim
+                # native Safari's OS-level Tab navigation preferences were tested.
+                link.focus()
+                assert link.evaluate("(x)=>document.activeElement===x")
+                link.press("Enter")
+                page.wait_for_function("(id)=>location.hash==='#'+id", arg=target, timeout=5000)
+                assert page.url.split("#")[0] == origin.split("#")[0]
+                page.wait_for_function("(id)=>{const b=document.getElementById(id).getBoundingClientRect();return b.top>=0 && b.top<innerHeight;}", arg=target, timeout=5000)
+                back = page.locator(".part").nth(n).locator(".return-link a")
+                assert back.inner_text() == "Về mục lục" and back.get_attribute("href") == "#review-menu"
+                back.click()
+                page.wait_for_function("location.hash==='#review-menu'", timeout=5000)
+                page.wait_for_function("()=>{const b=document.getElementById('review-menu').getBoundingClientRect();return b.top>=0 && b.top<innerHeight;}", timeout=5000)
+                jumps += 2
+        assert jumps == 48 and not requests and not errors, (jumps, requests, errors)
+        print(f"PASS {engine} ({transport}): 48 internal navigation jumps/3 layouts; no exam controls or network", flush=True)
+    finally:
+        context.close()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--engine", choices=("chromium", "webkit"), default="chromium")
@@ -174,7 +353,7 @@ def main():
     parser.add_argument("--static", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="pvt-preview-qa-") as tmp:
-        path, preview, images = load(Path(tmp))
+        path, preview, images, navigation = load(Path(tmp))
         if args.static:
             return
         from playwright.sync_api import sync_playwright
@@ -182,6 +361,7 @@ def main():
             browser = getattr(p, args.engine).launch(headless=True)
             try:
                 run(browser, args.engine, args.transport, path, preview, images)
+                run_navigation(browser, args.engine, args.transport, navigation)
             finally:
                 browser.close()
 
