@@ -98,7 +98,11 @@ def contract(browser,base):
         assert raw(a,DB)['state']==before
         expect(a.get_by_test_id('global-save-state')).to_contain_text('Đã lưu tiến độ.')
         a.get_by_role('link',name='Về Hôm nay (giữ phiên trong bộ nhớ)').click()
-        a.get_by_role('link',name='Kiểm tra trạng thái lưu',exact=True).click()
+        expect(a).to_have_url(base+'#/')
+        expect(a.get_by_role('heading',level=1,name='Hôm nay',exact=True)).to_be_visible()
+        expect(a.locator('#main')).to_be_focused()
+        a.get_by_role('link',name='Kiểm tra trạng thái lưu',exact=True).press('Enter')
+        expect(a).to_have_url(url)
         expect(a.get_by_role('heading',name='Lưu tiến độ trên thiết bị',exact=True)).to_be_focused()
         assert a.url==url and export_state(a)==before and raw(a,DB)['state']==before
         a.reload()

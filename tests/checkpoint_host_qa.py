@@ -100,11 +100,15 @@ def nonlocal_contract(browser, root, export_state, minutes, end):
         changed = 30 if before['minutes'] != 30 else 25
         minutes(page, changed)
         ram_only()
-        # Leave the study route, then return via the separate status link.
+        # RouteFocus runs after the router commits the new screen. Wait for
+        # that focus before pressing the status link, rather than racing it.
         page.get_by_role('link', name='Về Hôm nay (giữ phiên trong bộ nhớ)', exact=True).click()
+        expect(page).to_have_url(ORIGIN + PREFIX + '#/')
+        expect(page.get_by_role('heading', level=1, name='Hôm nay', exact=True)).to_be_visible()
+        expect(page.locator('#main')).to_be_focused()
         ram_only()
-        link.focus()
-        page.keyboard.press('Enter')
+        link.press('Enter')
+        expect(page).to_have_url(url)
         expect(page.get_by_role('heading', level=1, name='Phiên học thử', exact=True)).to_be_visible()
         expect(page.get_by_role('heading', name='Sao lưu phiên thử', exact=True)).to_be_focused()
         assert page.url == url
