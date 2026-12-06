@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
+from checkpoint_host_qa import nonlocal_contract
 
 ROOT=Path(__file__).resolve().parents[1]
 DB='pvt-study-preview-v3'
@@ -267,6 +268,7 @@ try:
             try:
                 contract(browser,base)
                 print('PASS',engine,'explicit Dexie checkpoint, FSRS reload, stale/fresh write rejection, RAM recovery, corrupt fail closed, legacy unchanged',flush=True)
+                nonlocal_contract(browser,ROOT,export_state,minutes,end)
                 autosave_contract(browser,base)
                 print('PASS',engine,'autosave opt-in, cross-route save, off/reload, conflict and corrupt pause, retained RAM and FSRS',flush=True)
             finally:browser.close()
