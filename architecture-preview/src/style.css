@@ -70,3 +70,11 @@ select{font:inherit;min-height:44px;max-width:100%}
 [data-lesson-heading]{scroll-margin-block-start:12px}
 .lesson-return{background:transparent;color:var(--primary);border:1px solid var(--primary);margin-block:8px}
 @media(max-width:480px){.lesson-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-jump button{min-width:0;padding-inline:8px}}
+
+/* Review status and rating controls remain in document flow. */
+.review-mode{font-weight:600;color:var(--primary);margin:0 0 8px}
+.review-progress p{margin:0 0 4px}
+.review-progress progress{display:block;width:100%;height:12px;accent-color:var(--primary)}
+.review-stop{background:transparent;color:var(--primary);border:1px solid var(--primary);margin-block:8px}
+.review-stop:disabled{background:#d4dad6;color:#424c45}
+@media(max-width:480px){.review-ratings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.review-ratings button{min-width:0;padding-inline:8px}}

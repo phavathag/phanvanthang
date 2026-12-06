@@ -54,6 +54,8 @@ try:
                 empty=page.get_by_role('region',name='Thẻ ôn').get_by_text('Không có thẻ phù hợp.',exact=True)
                 expect(empty).to_be_focused()
                 expect(page.get_by_role('button',name='Hiện đáp án',exact=True)).to_have_count(0)
+                expect(page.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/0 thẻ.')
+                expect(page.get_by_role('progressbar',name='Tiến độ lượt ôn')).to_have_count(0)
             expect(page.get_by_test_id('study-summary')).to_contain_text('0 lượt ôn FSRS')
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
             page.get_by_role('button',name='Học bài được đề xuất').click()
@@ -208,7 +210,23 @@ try:
                     'text':word['hanzi'],'lang':'cmn-Hans-CN','voice':'local Mandarin','local':True,'rate':rate}
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Review speech mobile overflow'
                 assert all(b.bounding_box()['height']>=44 for b in speech.get_by_role('button').all())
+            progress_bar=card.get_by_role('progressbar',name='Tiến độ lượt ôn')
+            stop_review=card.get_by_role('button',name='Kết thúc lượt ôn',exact=True)
+            expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+            expect(progress_bar).to_have_attribute('max','6')
+            before_stop=export_state()
+            show.click()
+            expect(answer_group).to_be_focused()
+            stop_review.focus()
+            page.keyboard.press('Enter')
+            expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
+            expect(card.get_by_test_id('review-outcome')).to_contain_text('Đã ghi 0 lượt đánh giá vào phiên thử')
+            expect(answer_group).to_have_count(0)
+            assert export_state()==before_stop, 'Stopping an unrated due card changed progress'
+            page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
             for n,label in enumerate(['Quên','Khó','Tốt','Dễ','Tốt','Dễ']):
+                expect(card.get_by_test_id('review-progress')).to_have_text(f'Đã hoàn tất {n}/6 thẻ.')
+                expect(progress_bar).to_have_attribute('value',str(n))
                 expect(speech).to_have_count(0)
                 expect(show).to_be_focused()
                 expect(answer_group).to_have_count(0)
@@ -223,7 +241,11 @@ try:
                     expect(page.get_by_test_id('study-summary')).to_have_text(audio_summary)
                     assert export_state()==audio_before, 'Due-card speech changed progress before rating'
                     cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
-                rating_button=card.get_by_role('button',name=label,exact=False)
+                ratings=card.get_by_role('group',name='Đánh giá mức nhớ')
+                expect(ratings.get_by_role('button')).to_have_count(4)
+                assert ratings.evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length") == 2
+                assert all(b.bounding_box()['height']>=44 for b in ratings.get_by_role('button').all())
+                rating_button=ratings.get_by_role('button',name=label,exact=False)
                 rating_button.focus()
                 page.keyboard.press('Enter')
                 expect(speech).to_have_count(0)
@@ -233,6 +255,9 @@ try:
                 if n==0:
                     assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Rating did not cancel speech'
             expect(card.get_by_text('Đã hoàn thành phiên ôn.',exact=True)).to_be_focused()
+            expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 6/6 thẻ.')
+            expect(progress_bar).to_have_attribute('value','6')
+            expect(card.get_by_test_id('review-outcome')).to_contain_text('Đã ghi 6 lượt đánh giá vào phiên thử')
             expect(page.get_by_test_id('study-summary')).to_contain_text('6 lượt ôn FSRS')
             saved=export_state()
             state=saved['state']
@@ -272,9 +297,22 @@ try:
             assert speech.get_by_label('Từ để nghe').input_value()!=first_review_word
             hear_review()
             cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
+            expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 1/6 thẻ.')
+            stop_review.click()
+            expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
+            expect(card.get_by_test_id('review-outcome')).to_have_text('Đã hoàn tất 1 thẻ luyện tự do. Không thay đổi lịch ôn.')
+            expect(speech).to_have_count(0)
+            assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Stopping review did not cancel speech'
+            assert export_state()==saved, 'Stopping free review changed progress'
+            page.get_by_role('button',name='Luyện tự do',exact=True).click()
+            expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+            show.click()
+            hear_review()
+            cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
             expect(speech).to_have_count(0)
             assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Leaving review did not cancel speech'
+            print('PASS',engine,'review progress/empty/complete, stop without rating, free-stop audio cleanup, restart and mobile rating grid',flush=True)
             assert export_state()==saved, 'Free practice or speech changed progress'
             # Foundation 02 is the only current lesson with a practice sentence.
             # Use the existing unlocked synthetic lesson, not a fabricated catalog.

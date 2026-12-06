@@ -12,6 +12,7 @@ import {newAssessmentSeed} from './assessment-order';
 import {FormativePractice} from './formative-practice';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading} from './lesson-navigation';
+import {reviewProgress,reviewOutcome} from './review-presentation';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -121,6 +122,7 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
   const [view,setView]=useState<ReviewView|null>(null);
   const [choices,setChoices]=useState<{rating:Rating;due:number}[]>([]);
   const [busy,setBusy]=useState(false);
+  const [stopped,setStopped]=useState(false);
   const pending=useRef(false);
   const [error,setError]=useState('');
   const cardRef=useRef<HTMLElement>(null);
@@ -132,14 +134,19 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
     if(!focusRequested.current||busy||!view)return;
     focusRequested.current=false;
     // Do not steal focus from another control while an async rating completes.
-    const target=view.done?doneFocus.current:view.revealed?answerFocus.current:nextFocus.current;
+    const target=stopped||view.done?doneFocus.current:view.revealed?answerFocus.current:nextFocus.current;
     target?.focus();
-  },[view,busy]);
+  },[view,busy,stopped]);
   function start(mode:'due'|'free'){
     if(pending.current)return;
-    setError('');setChoices([]);
-    try{const next=createSession(catalog,store.getSnapshot(),store,mode);setSession(next);focusRequested.current=true;setView(next.view())}
+    setError('');
+    try{const next=createSession(catalog,store.getSnapshot(),store,mode);const initial=next.view();setChoices([]);setStopped(false);setSession(next);focusRequested.current=true;setView(initial)}
     catch{setError('Không thể mở phiên ôn. Kiểm tra dữ liệu và đồng hồ thiết bị.')}
+  }
+  function stop(){
+    if(pending.current||busy||!view||view.done||stopped)return;
+    // Keep the completed results visible; abandoning the current card is not a rating.
+    setSession(null);setChoices([]);setStopped(true);setError('');focusRequested.current=true;
   }
   function reveal(){
     if(!session||pending.current)return;
@@ -164,26 +171,37 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
   }
   // The review view deliberately hides the answer until reveal. Resolve the
   // speech text from the validated catalog, never from learner-supplied text.
-  const speechWord=view?.revealed&&!view.done&&!busy
+  const speechWord=view?.revealed&&!view.done&&!stopped&&!busy
     ?catalog.lessons.flatMap(l=>l.words).find(w=>w.id===view.word?.id)
     :undefined;
+  const progress=view?reviewProgress(view):null;
   return <section className="panel">
     <h2>Smart Review · FSRS-6</h2>
-    <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch.</p>
+    <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch. Bắt đầu lượt mới sẽ thay lượt hiện tại; các đánh giá đã ghi vẫn được giữ.</p>
     <div className="study-actions"><button disabled={busy} onClick={()=>start('due')}>Ôn đến hạn</button><button disabled={busy} onClick={()=>start('free')}>Luyện tự do</button></div>
     {view&&<section className="review-card" aria-label="Thẻ ôn" ref={cardRef}>
-      {view.done?<p role="status" tabIndex={-1} ref={doneFocus}>{view.total===0?'Không có thẻ phù hợp.':'Đã hoàn thành phiên ôn.'}</p>:<>
+      <p className="review-mode">{view.mode==='due'?'Ôn đến hạn · FSRS-6':'Luyện tự do · Không đổi lịch'}</p>
+      {progress&&<div className="review-progress">
+        <p data-testid="review-progress">{progress.text}</p>
+        {progress.total>0&&<progress aria-label="Tiến độ lượt ôn" max={progress.total} value={progress.completed}/>}
+      </div>}
+      {view.done||stopped?<><p role="status" tabIndex={-1} ref={doneFocus}>{stopped?'Đã kết thúc lượt ôn.':view.total===0?'Không có thẻ phù hợp.':'Đã hoàn thành phiên ôn.'}</p><p data-testid="review-outcome">{reviewOutcome(view)}</p></>:<>
         <p>Thẻ {view.index+1}/{view.total}</p>
         <div className="hanzi" lang="zh-Hans">{view.word?.hanzi}</div>
         {!view.revealed?<button ref={nextFocus} disabled={busy||view.conflict} onClick={reveal}>Hiện đáp án</button>:<>
           <div role="group" aria-label="Đáp án thẻ ôn" tabIndex={-1} ref={answerFocus}>
             <p className="pinyin" lang="zh-Latn-pinyin">{view.word?.pinyin}</p><p><strong>{view.word?.meaning}</strong></p><p>{view.word?.note}</p>
           </div>
+          {view.mode==='free'?<button onClick={nextFree}>Thẻ tiếp theo</button>:<>
+            <p>Chọn mức nhớ: Quên (không nhớ), Khó (nhớ nhưng khó), Tốt (nhớ được), Dễ (nhớ dễ dàng). Thời điểm dưới mỗi nút là dự kiến; FSRS tính lại khi đánh giá.</p>
+            <div className="study-actions review-ratings" role="group" aria-label="Đánh giá mức nhớ">
+              {ratings.map(([rating,label])=><button key={rating} disabled={busy||view.conflict||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}
+            </div>
+          </>}
           {speechWord&&<LocalSpeech key={speechWord.id} words={[speechWord]}/>}
-          {view.mode==='free'?<button onClick={nextFree}>Thẻ tiếp theo</button>:<div className="study-actions">
-            {ratings.map(([rating,label])=><button key={rating} disabled={busy||view.conflict||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}
-          </div>}
         </>}
+        {view.conflict&&<p>Tiến độ phiên đã thay đổi. Hãy kết thúc lượt này và bắt đầu lượt ôn mới.</p>}
+        <button className="review-stop" type="button" disabled={busy} onClick={stop}>Kết thúc lượt ôn</button>
         {busy&&<p role="status">Đang ghi vào phiên...</p>}
       </>}
     </section>}
