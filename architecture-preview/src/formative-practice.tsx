@@ -39,7 +39,8 @@ export class FormativePractice extends React.Component<{lesson:Lesson},UIState>{
     const task=round?.tasks[round.index];
     return <section className="panel formative-practice" aria-label="Luyện tập không ghi điểm">
       <h3>Luyện tập không ghi điểm</h3>
-      <p>Luyện ghép chữ Hán với nghĩa, Pinyin, gõ chữ Hán và sắp xếp câu theo mẫu khi có dữ liệu. Kết quả chỉ dùng tự luyện, không ghi vào tiến độ, điểm kiểm tra hay lịch FSRS. Chưa có luyện nghe trong phần React này.</p>
+      <p>Luyện ghép chữ Hán với nghĩa, Pinyin, gõ chữ Hán và sắp xếp câu theo mẫu khi có dữ liệu. Kết quả chỉ dùng tự luyện, không ghi vào tiến độ, điểm kiểm tra hay lịch FSRS. Luyện nghe nằm ở khu vực riêng.</p>
+      {!this.props.lesson.practiceSentences?.length&&<p>Bài này chưa có câu mẫu sắp xếp.</p>}
       {!round?<button type="button" ref={this.captureFocus} onClick={this.start}>Bắt đầu luyện tập</button>:!task?<>
         <h4 tabIndex={-1} ref={this.captureFocus} data-testid="formative-summary">{round.tasks.length?`Hoàn thành lượt luyện: ${round.correct}/${round.tasks.length}`:'Không có câu luyện phù hợp trong bài này.'}</h4>
         <button type="button" onClick={this.start}>Luyện lại</button>

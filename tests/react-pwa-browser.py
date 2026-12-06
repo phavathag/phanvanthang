@@ -11,6 +11,7 @@ from preview_http import PreviewHandler, stop_origin
 ROOT=Path(__file__).resolve().parents[1]
 DIST=ROOT/'architecture-preview/dist-pwa'
 WORKER='pvt-architecture-sw.js'
+FIRST_LESSON=json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))['lessons'][0]
 EXPECTED={
     p.relative_to(DIST).as_posix():{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
     for p in DIST.rglob('*') if p.is_file() and p.name!=WORKER
@@ -42,12 +43,96 @@ def backup(page):
         page.get_by_role('button',name='Tải JSON phiên học').click()
     return json.loads(Path(pending.value.path()).read_text(encoding='utf-8'))
 
+def offline_practice(page,saved):
+    # Called only after the real HTTP origin is stopped and the SW controls the page.
+    before=page.get_by_test_id('study-summary').inner_text()
+    revision=page.locator('p').filter(has_text='Revision phiên ').inner_text()
+    checkpoint=page.get_by_test_id('checkpoint-state').inner_text()
+    page.get_by_role('button',name='Học bài',exact=True).click()
+    panel=page.get_by_role('region',name='Luyện tập không ghi điểm')
+    expect(panel.get_by_text('Bài này chưa có câu mẫu sắp xếp.',exact=True)).to_be_visible()
+    panel.get_by_role('button',name='Bắt đầu luyện tập',exact=True).click()
+    check=panel.get_by_role('button',name='Kiểm tra đáp án',exact=True)
+    advance=panel.get_by_role('button',name='Câu tiếp theo',exact=True)
+    feedback=panel.get_by_role('status')
+    rows=panel.locator('.formative-match-row')
+    expect(rows).to_have_count(3)
+    for row in rows.all():
+        word=next(w for w in FIRST_LESSON['words'] if w['hanzi']==row.locator('span').inner_text())
+        row.get_by_role('combobox').select_option(label=word['meaning'])
+    check.click()
+    expect(feedback).to_contain_text('Đúng.')
+    advance.click()
+    prompt=panel.get_by_test_id('formative-prompt').inner_text()
+    correct=next(w['pinyin'] for w in FIRST_LESSON['words'] if w['hanzi']==prompt)
+    panel.get_by_role('radio',name=correct,exact=True).check()
+    check.click()
+    expect(feedback).to_contain_text('Đúng.')
+    advance.click()
+    prompt=panel.get_by_test_id('formative-prompt').inner_text()
+    correct=next(w['hanzi'] for w in FIRST_LESSON['words'] if w['meaning']==prompt)
+    panel.get_by_role('textbox',name='Chữ Hán của bạn').fill(correct)
+    check.click()
+    expect(feedback).to_contain_text('Đúng.')
+    advance.click()
+    expect(panel.get_by_test_id('formative-summary')).to_have_text('Hoàn thành lượt luyện: 3/3')
+    panel.get_by_role('button',name='Kết thúc luyện tập',exact=True).click()
+    listening=page.get_by_role('region',name='Luyện nghe không ghi điểm')
+    start=listening.get_by_role('button',name='Bắt đầu luyện nghe',exact=True)
+    retry=listening.get_by_role('button',name='Luyện nghe lại',exact=True)
+    play=listening.get_by_role('button',name='Nghe câu hỏi',exact=True)
+    check=listening.get_by_role('button',name='Kiểm tra câu nghe',exact=True)
+    result=listening.get_by_test_id('listening-result')
+    playback=listening.get_by_test_id('listening-playback')
+    start.click()
+    expect(check).to_be_disabled()
+    assert page.evaluate('window.__pvtOfflineSpeech.calls.length')==0
+    play.click()
+    expect(playback).to_contain_text('Không dùng giọng từ xa')
+    expect(check).to_be_disabled()
+    assert page.evaluate('window.__pvtOfflineSpeech.calls.length')==0
+    listening.get_by_role('button',name='Bỏ qua câu nghe',exact=True).click()
+    expect(result).to_contain_text('Không tính sai')
+    retry.click()
+    page.evaluate("() => { window.__pvtOfflineSpeech.voices=[{lang:'zh-CN',localService:true,name:'synthetic Mandarin'}]; }")
+    play.click()
+    expect(check).to_be_disabled()
+    audio=page.evaluate('window.__pvtOfflineSpeech.calls.at(-1)')
+    assert audio['local'] is True and audio['rate']==1
+    word=next(w for w in FIRST_LESSON['words'] if w['hanzi']==audio['text'])
+    page.evaluate('window.__pvtOfflineSpeech.last.onend()')
+    listening.get_by_role('radio',name=word['meaning'],exact=True).check()
+    check.click()
+    expect(result).to_contain_text('Đúng.')
+    expect(result).to_contain_text(word['hanzi'])
+    listening.get_by_role('button',name='Kết thúc luyện nghe',exact=True).click()
+    expect(start).to_be_visible()
+    expect(page.get_by_test_id('study-summary')).to_have_text(before)
+    expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision)
+    expect(page.get_by_test_id('checkpoint-state')).to_have_text(checkpoint)
+    assert backup(page)==saved, 'Offline formative/listening changed persisted-study projection'
+    assert page.evaluate('navigator.serviceWorker.controller !== null')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    print('PASS offline formative 3/3, mocked listening remote refusal/skip/completion, unchanged revision/checkpoint/backup; actual audio NOT RUN',flush=True)
+
+
 def contract(browser,engine):
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(PreviewHandler,directory=ROOT))
     Thread(target=server.serve_forever,daemon=True).start()
     origin=f'http://127.0.0.1:{server.server_port}'
     base=origin+'/architecture-preview/dist-pwa/'
     context=browser.new_context(viewport={'width':375,'height':812},accept_downloads=True)
+    context.add_init_script("""(() => {
+        const qa={voices:[{lang:'zh-CN',localService:false,name:'remote'}],calls:[],last:null};
+        window.__pvtOfflineSpeech=qa;
+        class Utterance {constructor(text){this.text=text;this.voice=null;this.lang='';this.rate=1}}
+        Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,writable:true,value:Utterance});
+        Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+            getVoices:()=>qa.voices.slice(),
+            speak(u){qa.last=u;qa.calls.push({text:u.text,local:u.voice?.localService,rate:u.rate})},
+            cancel(){qa.last?.onerror?.()}
+        }});
+    })()""")
     stopped=False
     try:
         page=context.new_page()
@@ -108,6 +193,7 @@ def contract(browser,engine):
         original=backup(page)
         assert original['state']['schema']==3 and len(original['state']['reviewLog'])==1
         page.get_by_label('Tự động lưu trong phiên này').check()
+        offline_practice(page,original)
         page.get_by_role('button',name='Cài đặt',exact=True).click()
         page.get_by_label('Phút mỗi buổi').select_option('25')
         expect(page.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 2 · Phiên đã được lưu',timeout=15000)
