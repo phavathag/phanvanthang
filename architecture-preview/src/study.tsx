@@ -18,6 +18,7 @@ import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
 import {reviewStartBlocked,reviewRoundStale} from './review-controls';
+import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -55,15 +56,6 @@ export function StudyGuard({store,savedLocalRevision,available,enabled,busy,erro
     }}>Kiểm tra trạng thái lưu</Link>
   </aside>;
 }
-function exportBackup(state:StateV3) {
-  const blob=new Blob([JSON.stringify({app:'phanvanthang',state},null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download='pvt-study-v3.json';
-  document.body.appendChild(a);a.click();a.remove();
-  window.setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
 function StudyLesson({catalog,store,base,lesson,active}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson;active:boolean}) {
   const lessonRoot=useRef<HTMLElement>(null);
   const headingPrefix=useId();
@@ -285,6 +277,12 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const lesson=catalog.lessons.find(l=>l.id===lessonId);
   const mistakes=mistakeNotebook(catalog,progress);
   const [error,setError]=useState('');
+  const [backupResult,setBackupResult]=useState<{revision:number;outcome:BackupRequestOutcome}|null>(null);
+  const backupOutcome=backupResult?.revision===base.revision?backupResult.outcome:null;
+  function exportBackup(){
+    const outcome=requestStudyBackup(state);
+    setBackupResult({revision:base.revision,outcome});
+  }
   function settings(patch:Partial<Pick<StateV3,'minutes'|'pinyin'>>){
     setError('');try{store.commit(base,s=>({...s,...patch}))}catch{setError('Không cập nhật được phiên.')}
   }
@@ -332,6 +330,8 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
         {checkpoint.error&&<p role="alert">{checkpoint.error}</p>}
       </>:<p>Chỉ khả dụng trong preview localhost. Hãy dùng JSON để lưu phiên.</p>}
     </section>
-    <section className="panel"><h2 id="study-backup-heading" tabIndex={-1} data-lesson-heading="">Sao lưu phiên thử</h2><p>Revision phiên {base.revision}. Tệp V3 có lịch sử ôn thật của phiên, có thể kiểm tra bằng trình xem bản sao.</p><div className="study-actions"><button onClick={()=>exportBackup(state)}>Tải JSON phiên học</button><button disabled={checkpoint.busy} onClick={end}>Kết thúc phiên học</button></div><p><Link to="/">Về Hôm nay (giữ phiên trong bộ nhớ)</Link></p></section>
+    <section className="panel"><h2 id="study-backup-heading" tabIndex={-1} data-lesson-heading="">Sao lưu phiên thử</h2><p>Revision phiên {base.revision}. Tệp V3 có lịch sử ôn thật của phiên, có thể kiểm tra bằng trình xem bản sao.</p><div className="study-actions"><button type="button" aria-describedby="study-backup-status" onClick={exportBackup}>Tải JSON phiên học</button><button disabled={checkpoint.busy} onClick={end}>Kết thúc phiên học</button></div>
+      <p id="study-backup-status" role="status" aria-atomic="true" data-testid="study-backup-status">{backupOutcome==='requested'?'Đã gửi yêu cầu tải JSON. Hãy kiểm tra tệp đã tải; yêu cầu này không xác nhận đã lưu tiến độ.':backupOutcome==='failed'?'Chưa gửi được yêu cầu tải JSON. Dữ liệu phiên vẫn còn; hãy kiểm tra trình duyệt và thử lại khi sẵn sàng.':''}</p>
+      <p><Link to="/">Về Hôm nay (giữ phiên trong bộ nhớ)</Link></p></section>
   </>;
 }

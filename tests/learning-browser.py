@@ -118,6 +118,8 @@ try:
                     assert delta[key]==1, f'Expected one {key}: {delta}'
                 for key in ('jsonCreateErrors','backupAnchorErrors'):
                     assert delta[key]==0, f'Unexpected {key}: {delta}'
+                expect(page.get_by_test_id('study-backup-status')).to_contain_text('Đã gửi yêu cầu tải JSON.')
+                expect(page.get_by_test_id('study-backup-status')).to_contain_text('không xác nhận đã lưu tiến độ')
                 return data
             # Navigation and selection are UI-only until explicit submission.
             progress=page.get_by_test_id('assessment-progress')
@@ -126,6 +128,39 @@ try:
             fields=page.locator('fieldset')
             total=len(FIRST['questions'])
             before_answers=export_state()
+            backup_status=page.get_by_test_id('study-backup-status')
+            backup_button=page.get_by_role('button',name='Tải JSON phiên học',exact=True)
+            expect(backup_status).to_have_attribute('role','status')
+            expect(backup_status).to_have_attribute('aria-atomic','true')
+            expect(backup_button).to_have_attribute('aria-describedby','study-backup-status')
+            for failure in ('url','click'):
+                errors_before=len(errors)
+                revision_before=page.get_by_test_id('global-save-state').inner_text()
+                page.evaluate("""failure=>{
+                    const create=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;
+                    window.__pvtRestoreBackupFailureQA=()=>{
+                        URL.createObjectURL=create;HTMLAnchorElement.prototype.click=click;
+                        delete window.__pvtRestoreBackupFailureQA;
+                    };
+                    if(failure==='url')URL.createObjectURL=()=>{throw Error('synthetic backup failure')};
+                    else HTMLAnchorElement.prototype.click=function(...args){
+                        if(this.download==='pvt-study-v3.json')throw Error('synthetic backup failure');
+                        return Reflect.apply(click,this,args);
+                    };
+                }""",failure)
+                try:
+                    backup_button.focus()
+                    page.keyboard.press('Enter')
+                    expect(backup_status).to_contain_text('Chưa gửi được yêu cầu tải JSON.')
+                    expect(backup_status).not_to_contain_text('synthetic backup failure')
+                    expect(backup_button).to_be_focused()
+                    expect(page.locator('a[download="pvt-study-v3.json"]')).to_have_count(0)
+                    expect(page.get_by_test_id('global-save-state')).to_have_text(revision_before)
+                    assert len(errors)==errors_before
+                finally:
+                    page.evaluate('window.__pvtRestoreBackupFailureQA()')
+                assert export_state()==before_answers,'Backup failure or explicit recovery changed learner data'
+            print('PASS',engine,'backup request failure feedback, anchor cleanup, explicit real-file recovery and parity',flush=True)
             def option_snapshot():
                 return fields.locator('input[type=radio]').evaluate_all('(nodes) => nodes.map(n => [n.value,n.parentElement.innerText])')
             initial_order=option_snapshot()
@@ -185,6 +220,7 @@ try:
             expect(result_status).to_be_visible()
             expect(result_status).to_have_attribute('tabindex','-1')
             expect(result_status).to_be_focused()
+            expect(backup_status).to_have_text('')
             first_grade=export_state()
             assert len(first_grade['state']['attempts'])==len(before_answers['state']['attempts'])+1, 'Double activation recorded duplicate attempts'
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
