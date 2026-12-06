@@ -206,7 +206,14 @@ function SmartReview({catalog,store,active,baseRevision}:{catalog:Catalog;store:
       focusRequested.current=active===document.body||!!cardRef.current?.contains(active);
       setView(next);setChoices([]);
     }
-    catch{setView(session.view());setError('Chưa ghi được đánh giá. Không tự chuyển sang thẻ tiếp theo.')}
+    catch{
+      // The previous prediction may no longer be valid (for example, clock rollback).
+      // A failed rating must not leave old predictions available for another write.
+      setChoices([]);setView(session.view());
+      const active=document.activeElement;
+      focusRequested.current=active===document.body||!!cardRef.current?.contains(active);
+      setError('Chưa ghi được đánh giá. Không tự chuyển sang thẻ tiếp theo. Nếu lượt ôn còn hợp lệ, hãy thử lại dự báo lịch ôn.');
+    }
     finally{pending.current=false;setBusy(false)}
   }
   function nextFree(){

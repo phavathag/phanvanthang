@@ -394,6 +394,40 @@ try:
                 expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
                 expect(page.get_by_test_id('study-summary')).to_have_text(summary_before)
                 expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
+                # Fail the write after a successful prediction, not during preview.
+                expect(prediction_ratings.locator('small')).to_have_count(4)
+                page.evaluate('window.__pvtReviewPredictionClock.offset=-86400000')
+                prediction_ratings.nth(2).focus()
+                page.keyboard.press('Enter')
+                expect(page.get_by_role('alert')).to_contain_text('Chưa ghi được đánh giá')
+                expect(answer_group).to_be_focused()
+                expect(retry_prediction).to_be_enabled()
+                expect(prediction_ratings.locator('small')).to_have_count(0)
+                for button in prediction_ratings.all():
+                    expect(button).to_be_disabled()
+                    button.evaluate('(el)=>el.click()')
+                expect(card.locator('.hanzi')).to_have_text(current_before)
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+                expect(page.get_by_test_id('study-summary')).to_have_text(summary_before)
+                expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
+                retry_prediction.click()
+                expect(page.get_by_role('alert')).to_contain_text('Không thể dự báo lịch ôn')
+                expect(prediction_ratings.locator('small')).to_have_count(0)
+                for button in prediction_ratings.all():
+                    expect(button).to_be_disabled()
+                page.evaluate('window.__pvtReviewPredictionClock.offset=0')
+                retry_prediction.focus()
+                page.keyboard.press('Enter')
+                expect(retry_prediction).to_have_count(0)
+                expect(answer_group).to_be_focused()
+                expect(page.get_by_role('alert')).to_have_count(0)
+                expect(prediction_ratings.locator('small')).to_have_count(4)
+                for button in prediction_ratings.all():
+                    expect(button).to_be_enabled()
+                expect(card.locator('.hanzi')).to_have_text(current_before)
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+                expect(page.get_by_test_id('study-summary')).to_have_text(summary_before)
+                expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
             finally:
                 page.evaluate("""() => {
                     const clock=window.__pvtReviewPredictionClock;
@@ -401,6 +435,7 @@ try:
                 }""")
             assert export_state()==before_stop, 'Prediction failure/retry changed learner state'
             print('PASS',engine,'review prediction clock rollback, blocked ratings, same-card retry, focus and backup parity',flush=True)
+            print('PASS',engine,'review rating failure invalidates predictions, blocks repeat and recovers same card with backup parity',flush=True)
             expect_modes(True)
             current=card.locator('.hanzi').inner_text()
             # Native disabled buttons must not restart or switch the active round.
