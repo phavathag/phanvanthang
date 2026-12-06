@@ -9,6 +9,7 @@ import {ContentFeedback} from './content-feedback-view';
 import {LocalSpeech} from './local-speech';
 import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questions';
 import {newAssessmentSeed} from './assessment-order';
+import {createAssessmentSubmission} from './assessment-submission';
 import {FormativePractice} from './formative-practice';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
@@ -60,19 +61,22 @@ function exportBackup(state:StateV3) {
   window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson}) {
+function StudyLesson({catalog,store,base,lesson,active}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson;active:boolean}) {
   const lessonRoot=useRef<HTMLElement>(null);
   const headingPrefix=useId();
   const headings={top:headingPrefix+'-top',words:headingPrefix+'-words',practice:headingPrefix+'-practice',listen:headingPrefix+'-listen',assessment:headingPrefix+'-assessment'};
   const jump=(id:string)=>focusLessonHeading(lessonRoot.current,id);
   const returnTop=()=>jump(headings.top);
   const [seed,setSeed]=useState(()=>newAssessmentSeed());
+  const [submission]=useState(createAssessmentSubmission);
   const [answers,setAnswers]=useState<Record<string,number>>({});
   const [result,setResult]=useState<ReturnType<typeof gradeLesson>|null>(null);
   const resultFocus=useAssessmentResultFocus<HTMLParagraphElement>(result);
   const [error,setError]=useState('');
   const state=base.state;
   const progress=learningProjection(catalog,state);
+  // Retain only assessment state; leave DOM, speech, IME and practice children unmounted.
+  if(!active)return null;
   if(!isUnlocked(catalog,progress,lesson.id))return <p role="alert">Bài học đang khóa.</p>;
   function enroll(id:string) {
     setError('');
@@ -80,16 +84,26 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
     catch{setError('Không cập nhật được phiên. Hãy thử lại.')}
   }
   function submit(){
+    if(!active||result!==null||!submission.canEdit()||lesson.questions.some(q=>answers[q.id]===undefined))return;
     setError('');
     try{
-      const picks=lesson.questions.map(q=>answers[q.id]);
-      const grade=gradeLesson(lesson,picks);
-      store.commit(base,s=>{
-        const next=recordAttempt(catalog,learningProjection(catalog,s),lesson.id,picks,Date.now(),true).state;
-        return {...s,attempts:next.attempts,completed:next.completed};
+      const written=submission.run(()=>{
+        const picks=lesson.questions.map(q=>answers[q.id]);
+        const grade=gradeLesson(lesson,picks);
+        store.commit(base,s=>{
+          const next=recordAttempt(catalog,learningProjection(catalog,s),lesson.id,picks,Date.now(),true).state;
+          return {...s,attempts:next.attempts,completed:next.completed};
+        });
+        return grade;
       });
-      setResult(grade);
+      if(written.ok)setResult(written.result);
     }catch{setError('Không ghi được bài kiểm tra vào phiên. Hãy thử lại.')}
+  }
+  function retryAssessment(){
+    if(!active||result===null)return;
+    const next=newAssessmentSeed(seed);
+    if(!submission.reset())return;
+    setError('');setSeed(next);setResult(null);setAnswers({});
   }
   return <section className="panel" ref={lessonRoot} aria-labelledby={headings.top} data-testid="study-lesson">
     <h2 id={headings.top} tabIndex={-1} data-lesson-heading="">{lesson.title}</h2>
@@ -117,8 +131,9 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
     <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần luyện nghe" onClick={returnTop}>Về đầu bài</button>
     <h3 id={headings.assessment} tabIndex={-1} data-lesson-heading="">Kiểm tra cuối bài</h3>
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
-    <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))}/>
-    {result?<><p role="status" tabIndex={-1} ref={resultFocus}>Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={()=>{setSeed(newAssessmentSeed(seed));setResult(null);setAnswers({})}}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
+    <p data-testid="assessment-draft-help">Bản nháp kiểm tra giữ trong RAM khi chuyển chức năng trong cùng phiên học và cùng bài. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp; JSON không chứa đáp án chưa ghi. Luyện tập và luyện nghe bắt đầu lại khi rời khu vực học.</p>
+    <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>{if(active&&submission.canEdit())setAnswers(old=>({...old,[id]:n}))}}/>
+    {result?<><p role="status" tabIndex={-1} ref={resultFocus}>Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={retryAssessment}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
     {error&&<p role="alert">{error}</p>}
     <ContentFeedback lesson={lesson} kind="word"/>
     <ContentFeedback lesson={lesson} kind="question"/>
@@ -254,6 +269,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
   const [tab,setTab]=useState<'plan'|'learn'|'review'|'mistakes'|'settings'>('plan');
   const [lessonId,setLessonId]=useState(catalog.lessons[0].id);
+  const [lessonAttempt,setLessonAttempt]=useState(0);
   const state=base.state;
   const progress=learningProjection(catalog,state);
   const plan=planSession(catalog,progress,Date.now());
@@ -292,13 +308,13 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
     </section>}
     {tab==='learn'&&<>
       <section className="panel"><h2>Lộ trình phiên học</h2>{catalog.lessons.map(l=><p key={l.id}><button disabled={!isUnlocked(catalog,progress,l.id)} onClick={()=>setLessonId(l.id)}>{l.title}{state.completed.includes(l.id)?' · Hoàn thành':!isUnlocked(catalog,progress,l.id)?' · Đang khóa':''}</button></p>)}</section>
-      {lesson&&<StudyLesson key={lesson.id} catalog={catalog} store={store} base={base} lesson={lesson}/>}
     </>}
+    {lesson&&<StudyLesson key={lesson.id+':'+lessonAttempt} catalog={catalog} store={store} base={base} lesson={lesson} active={tab==='learn'}/>}
     <SmartReview catalog={catalog} store={store} active={tab==='review'} baseRevision={base.revision}/>
     {tab==='mistakes'&&<section className="panel" aria-label="Sổ tay lỗi sai"><h2>Sổ tay lỗi sai</h2>
       <p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>
       {mistakes.length>0&&<p>Thử nhớ đáp án trước khi mở giải thích. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}
-      {mistakes.map(({lessonId,lessonTitle,question})=><MistakePractice key={question.id} lessonTitle={lessonTitle} question={question} retry={()=>{setLessonId(lessonId);setTab('learn')}}/>)}
+      {mistakes.map(({lessonId,lessonTitle,question})=><MistakePractice key={question.id} lessonTitle={lessonTitle} question={question} retry={()=>{setLessonId(lessonId);setLessonAttempt(n=>n+1);setTab('learn')}}/>)}
     </section>}
     {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
     <section className="panel" aria-label="Lưu tiến độ"><h2 id="study-save-heading" tabIndex={-1} data-lesson-heading="">Lưu tiến độ trên thiết bị</h2>
