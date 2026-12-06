@@ -78,3 +78,7 @@ select{font:inherit;min-height:44px;max-width:100%}
 .review-stop{background:transparent;color:var(--primary);border:1px solid var(--primary);margin-block:8px}
 .review-stop:disabled{background:#d4dad6;color:#424c45}
 @media(max-width:480px){.review-ratings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.review-ratings button{min-width:0;padding-inline:8px}}
+
+.save-notice p{margin:0 0 4px}
+.save-status-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(max-width:480px){.save-jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.save-jump button{min-width:0;padding-inline:8px}}

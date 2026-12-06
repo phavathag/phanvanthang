@@ -11,7 +11,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const stage=fileURLToPath(new URL('./.public/',import.meta.url));
 const variant=process.env.PVT_PWA_QA_UPDATE;
 if(variant!==undefined&&variant!=='1')throw Error('Unknown PWA QA variant');
-const buildId=variant==='1'?'dev.20.41-update-qa':'dev.20.41';
+const buildId=variant==='1'?'dev.20.42-update-qa':'dev.20.42';
 const output=join(root,variant==='1'?'dist-pwa-update':'dist-pwa');
 execFileSync('npm',['run','prebuild'],{cwd:root,stdio:'inherit'});
 execFileSync('npm',['run','typecheck'],{cwd:root,stdio:'inherit'});

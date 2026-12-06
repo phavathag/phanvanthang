@@ -299,7 +299,7 @@ function App() {
     <aside className="notice">Bản thử nghiệm độc lập · Tự động lưu chỉ khi được bật · Chưa phải bản phát hành.</aside>
     {import.meta.env.MODE==='pwa'&&<PwaStatus/>}
     <nav aria-label="Điều hướng chính">{navigation.map(([url,label])=><NavLink key={url} to={url} end={url==='/'}>{label}</NavLink>)}</nav>
-    {study&&<StudyGuard store={study} savedLocalRevision={checkpoint.localRevision} enabled={autoSave} busy={checkpointBusy} error={checkpointError} save={saveAutomatically}/>}
+    {study&&<StudyGuard store={study} savedLocalRevision={checkpoint.localRevision} available={localCheckpoint} enabled={autoSave} busy={checkpointBusy} error={checkpointError} save={saveAutomatically}/>}
     <RouteFocus/>
     <main id="main" tabIndex={-1} aria-label="Nội dung chính">
       <Routes>

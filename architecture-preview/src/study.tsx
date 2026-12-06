@@ -20,8 +20,8 @@ const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
 /** Mounted above Routes, so navigating between screens never cancels an
  * opted-in save. Timers are cancelled on new revisions, disable or unmount.
  * A failed write disables autosave in App; there is no retry/rebase loop. */
-export function StudyGuard({store,savedLocalRevision,enabled,busy,error,save}:{
-  store:StudyStore;savedLocalRevision:number|null;enabled:boolean;busy:boolean;error:string;save:()=>Promise<void>
+export function StudyGuard({store,savedLocalRevision,available,enabled,busy,error,save}:{
+  store:StudyStore;savedLocalRevision:number|null;available:boolean;enabled:boolean;busy:boolean;error:string;save:()=>Promise<void>
 }) {
   const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
   const dirty=savedLocalRevision!==base.revision;
@@ -32,14 +32,16 @@ export function StudyGuard({store,savedLocalRevision,enabled,busy,error,save}:{
     return ()=>window.removeEventListener('beforeunload',warn);
   },[dirty,busy]);
   useEffect(()=>{
-    if(!enabled||busy||!dirty||error)return;
+    if(!available||!enabled||busy||!dirty||error)return;
     const timer=window.setTimeout(()=>void save(),1000);
     return ()=>window.clearTimeout(timer);
-  },[enabled,busy,dirty,error,base.revision,save]);
-  return <aside className="notice" data-testid="global-save-state" aria-live="polite">
-    {error?'Lưu lỗi — phiên trong bộ nhớ vẫn còn.':busy?'Đang lưu tiến độ...':dirty?'Có thay đổi chưa lưu.':'Đã lưu tiến độ.'}
-    {' · '}{enabled?'Tự động lưu bật.':'Tự động lưu tắt.'}{' '}
-    <Link to="/study">Kiểm tra trạng thái lưu</Link>
+  },[available,enabled,busy,dirty,error,base.revision,save]);
+  return <aside className="notice save-notice" aria-label="Trạng thái lưu phiên">
+    <p data-testid="global-save-state" role="status" aria-atomic="true">
+      {!available?'Chỉ lưu trong bộ nhớ — hãy tải JSON dự phòng.':error?'Lưu lỗi — phiên trong bộ nhớ vẫn còn.':busy?'Đang lưu tiến độ...':savedLocalRevision===null?'Phiên chưa được lưu trên thiết bị.':dirty?'Có thay đổi chưa lưu.':'Đã lưu tiến độ.'}
+      {' · '}{available?(enabled?'Tự động lưu bật.':'Tự động lưu tắt.'):'Không hỗ trợ lưu thiết bị tại địa chỉ này.'}
+    </p>
+    <Link className="save-status-link" to="/study">Kiểm tra trạng thái lưu</Link>
   </aside>;
 }
 function exportBackup(state:StateV3) {
@@ -250,6 +252,10 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
     <h1>Phiên học thử</h1>
     <p className="notice">Thay đổi nằm trong bộ nhớ đến khi lưu thành công. Hãy kiểm tra trạng thái lưu và tải JSON trước khi thoát. Không thay đổi kho học cũ hay bản sao gốc.</p>
     <p data-testid="study-summary">Đã gặp {state.seen.length} mẫu từ · {state.completed.length} bài hoàn thành · {stats.reviews} lượt ôn FSRS</p>
+    <div className="study-actions save-jump" role="group" aria-label="Đi nhanh tới lưu và sao lưu">
+      <button type="button" onClick={()=>focusLessonHeading(document.getElementById('main'),'study-save-heading')}>Đến lưu tiến độ</button>
+      <button type="button" onClick={()=>focusLessonHeading(document.getElementById('main'),'study-backup-heading')}>Đến sao lưu JSON</button>
+    </div>
     <div className="study-actions" role="group" aria-label="Chức năng phiên học">
       {([['plan','Kế hoạch'],['learn','Học bài'],['review','Ôn FSRS'],['mistakes','Lỗi sai'],['settings','Cài đặt']] as const).map(([key,label])=><button key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}
     </div>
@@ -275,7 +281,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       {mistakes.map(({lessonId,lessonTitle,question})=><MistakePractice key={question.id} lessonTitle={lessonTitle} question={question} retry={()=>{setLessonId(lessonId);setTab('learn')}}/>)}
     </section>}
     {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
-    <section className="panel" aria-label="Lưu tiến độ"><h2>Lưu tiến độ trên thiết bị</h2>
+    <section className="panel" aria-label="Lưu tiến độ"><h2 id="study-save-heading" tabIndex={-1} data-lesson-heading="">Lưu tiến độ trên thiết bị</h2>
       <p>Kho IndexedDB thử nghiệm riêng, không đồng bộ với Alpha/V3 cũ. Bản lưu có thể bị trình duyệt xóa; luôn giữ JSON dự phòng.</p>
       {checkpoint.available?<><p data-testid="checkpoint-state">{checkpoint.revision>0?'Revision đã lưu: '+checkpoint.revision:'Chưa lưu trên thiết bị'} · {checkpoint.localRevision===base.revision?'Phiên đã được lưu':'Có dữ liệu phiên chưa lưu'}</p>
         <button disabled={checkpoint.busy||checkpoint.localRevision===base.revision} onClick={()=>void checkpoint.save()}>Lưu tiến độ trên thiết bị</button>
@@ -286,6 +292,6 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
         {checkpoint.error&&<p role="alert">{checkpoint.error}</p>}
       </>:<p>Chỉ khả dụng trong preview localhost. Hãy dùng JSON để lưu phiên.</p>}
     </section>
-    <section className="panel"><h2>Sao lưu phiên thử</h2><p>Revision phiên {base.revision}. Tệp V3 có lịch sử ôn thật của phiên, có thể kiểm tra bằng trình xem bản sao.</p><div className="study-actions"><button onClick={()=>exportBackup(state)}>Tải JSON phiên học</button><button disabled={checkpoint.busy} onClick={end}>Kết thúc phiên học</button></div><p><Link to="/">Về Hôm nay (giữ phiên trong bộ nhớ)</Link></p></section>
+    <section className="panel"><h2 id="study-backup-heading" tabIndex={-1} data-lesson-heading="">Sao lưu phiên thử</h2><p>Revision phiên {base.revision}. Tệp V3 có lịch sử ôn thật của phiên, có thể kiểm tra bằng trình xem bản sao.</p><div className="study-actions"><button onClick={()=>exportBackup(state)}>Tải JSON phiên học</button><button disabled={checkpoint.busy} onClick={end}>Kết thúc phiên học</button></div><p><Link to="/">Về Hôm nay (giữ phiên trong bộ nhớ)</Link></p></section>
   </>;
 }

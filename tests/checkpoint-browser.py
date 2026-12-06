@@ -64,6 +64,13 @@ def contract(browser,base):
         # Opening an empty checkpoint does not create a state snapshot.
         assert raw(a,DB) is None
         a.get_by_role('button',name='Bắt đầu phiên trống').click()
+        expect(a.get_by_test_id('global-save-state')).to_contain_text('Phiên chưa được lưu trên thiết bị.')
+        url=a.url
+        a.get_by_role('button',name='Đến lưu tiến độ',exact=True).click()
+        expect(a.get_by_role('heading',name='Lưu tiến độ trên thiết bị',exact=True)).to_be_focused()
+        a.get_by_role('button',name='Đến sao lưu JSON',exact=True).click()
+        expect(a.get_by_role('heading',name='Sao lưu phiên thử',exact=True)).to_be_focused()
+        assert a.url==url and raw(a,DB) is None
         a.get_by_role('button',name='Học bài được đề xuất').click()
         a.get_by_role('button',name='Đánh dấu đã học',exact=True).first.click()
         a.get_by_role('button',name='Ôn FSRS',exact=True).click()
@@ -77,6 +84,7 @@ def contract(browser,base):
         save(a)
         expect(a.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 1 · Phiên đã được lưu')
         assert raw(a,DB)['state']==before
+        expect(a.get_by_test_id('global-save-state')).to_contain_text('Đã lưu tiến độ.')
         a.reload()
         resume(a)
         assert export_state(a)==before,'Checkpoint reload lost data'
@@ -84,6 +92,7 @@ def contract(browser,base):
         resume(b)
         minutes(a,25)
         expect(a.get_by_test_id('checkpoint-state')).to_contain_text('Có dữ liệu phiên chưa lưu')
+        expect(a.get_by_test_id('global-save-state')).to_contain_text('Có thay đổi chưa lưu.')
         save(a)
         winner=raw(a,DB)
         assert winner['revision']==2 and winner['state']['minutes']==25
