@@ -47,6 +47,15 @@ try:
             expect(page.get_by_text('15 phút · 0 thẻ ôn · 6 từ mới',exact=True)).to_be_visible()
             # Empty review is a result, not a fabricated card or review event.
             page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+            modes=page.get_by_role('group',name='Bắt đầu lượt ôn',exact=True)
+            def expect_modes(blocked):
+                buttons=modes.get_by_role('button')
+                expect(buttons).to_have_count(2)
+                for button in buttons.all():
+                    if blocked: expect(button).to_be_disabled()
+                    else: expect(button).to_be_enabled()
+                expect(page.get_by_test_id('review-mode-help')).to_contain_text('Hãy hoàn tất hoặc kết thúc' if blocked else 'Chọn chế độ')
+            expect_modes(False)
             for mode in ('Ôn đến hạn','Luyện tự do'):
                 start_review=page.get_by_role('button',name=mode,exact=True)
                 start_review.focus()
@@ -56,6 +65,7 @@ try:
                 expect(page.get_by_role('button',name='Hiện đáp án',exact=True)).to_have_count(0)
                 expect(page.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/0 thẻ.')
                 expect(page.get_by_role('progressbar',name='Tiến độ lượt ôn')).to_have_count(0)
+                expect_modes(False)
             expect(page.get_by_test_id('study-summary')).to_contain_text('0 lượt ôn FSRS')
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
             page.get_by_role('button',name='Học bài được đề xuất').click()
@@ -215,14 +225,25 @@ try:
             expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
             expect(progress_bar).to_have_attribute('max','6')
             before_stop=export_state()
+            expect_modes(True)
             show.click()
             expect(answer_group).to_be_focused()
+            expect_modes(True)
+            current=card.locator('.hanzi').inner_text()
+            # Native disabled buttons must not restart or switch the active round.
+            for button in modes.get_by_role('button').all():
+                button.evaluate('(el)=>el.click()')
+            expect(card.locator('.hanzi')).to_have_text(current)
+            expect(answer_group).to_be_visible()
+            expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+            assert export_state()==before_stop, 'Blocked mode switch changed review state'
             stop_review.focus()
             page.keyboard.press('Enter')
             expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
             expect(card.get_by_test_id('review-outcome')).to_contain_text('Đã ghi 0 lượt đánh giá vào phiên thử')
             expect(answer_group).to_have_count(0)
             assert export_state()==before_stop, 'Stopping an unrated due card changed progress'
+            expect_modes(False)
             page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
             for n,label in enumerate(['Quên','Khó','Tốt','Dễ','Tốt','Dễ']):
                 expect(card.get_by_test_id('review-progress')).to_have_text(f'Đã hoàn tất {n}/6 thẻ.')
@@ -255,6 +276,7 @@ try:
                 if n==0:
                     assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Rating did not cancel speech'
             expect(card.get_by_text('Đã hoàn thành phiên ôn.',exact=True)).to_be_focused()
+            expect_modes(False)
             expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 6/6 thẻ.')
             expect(progress_bar).to_have_attribute('value','6')
             expect(card.get_by_test_id('review-outcome')).to_contain_text('Đã ghi 6 lượt đánh giá vào phiên thử')
@@ -298,7 +320,14 @@ try:
             hear_review()
             cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
             expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 1/6 thẻ.')
+            expect_modes(True)
+            for button in modes.get_by_role('button').all():
+                button.evaluate('(el)=>el.click()')
+            expect(answer_group).to_be_visible()
+            expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 1/6 thẻ.')
+            assert export_state()==saved, 'Blocked free-mode switch changed progress'
             stop_review.click()
+            expect_modes(False)
             expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
             expect(card.get_by_test_id('review-outcome')).to_have_text('Đã hoàn tất 1 thẻ luyện tự do. Không thay đổi lịch ôn.')
             expect(speech).to_have_count(0)

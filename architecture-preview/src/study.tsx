@@ -13,6 +13,7 @@ import {FormativePractice} from './formative-practice';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
+import {reviewStartBlocked} from './review-controls';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -138,6 +139,8 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
   const nextFocus=useRef<HTMLButtonElement>(null);
   const doneFocus=useRef<HTMLParagraphElement>(null);
   const focusRequested=useRef(false);
+  const modeHelpId=useId();
+  const startBlocked=reviewStartBlocked(view,stopped,busy);
   useEffect(()=>{
     if(!focusRequested.current||busy||!view)return;
     focusRequested.current=false;
@@ -146,7 +149,7 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
     target?.focus();
   },[view,busy,stopped]);
   function start(mode:'due'|'free'){
-    if(pending.current)return;
+    if(pending.current||startBlocked)return;
     setError('');
     try{const next=createSession(catalog,store.getSnapshot(),store,mode);const initial=next.view();setChoices([]);setStopped(false);setSession(next);focusRequested.current=true;setView(initial)}
     catch{setError('Không thể mở phiên ôn. Kiểm tra dữ liệu và đồng hồ thiết bị.')}
@@ -185,8 +188,9 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
   const progress=view?reviewProgress(view):null;
   return <section className="panel">
     <h2>Smart Review · FSRS-6</h2>
-    <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch. Bắt đầu lượt mới sẽ thay lượt hiện tại; các đánh giá đã ghi vẫn được giữ.</p>
-    <div className="study-actions"><button disabled={busy} onClick={()=>start('due')}>Ôn đến hạn</button><button disabled={busy} onClick={()=>start('free')}>Luyện tự do</button></div>
+    <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch. Các đánh giá đã ghi vẫn được giữ khi kết thúc lượt.</p>
+    <p id={modeHelpId} data-testid="review-mode-help">{startBlocked?'Hãy hoàn tất hoặc kết thúc lượt ôn hiện tại trước khi bắt đầu lượt mới.':'Chọn chế độ để bắt đầu lượt ôn.'}</p>
+    <div className="study-actions" role="group" aria-label="Bắt đầu lượt ôn" aria-describedby={modeHelpId}><button disabled={startBlocked} onClick={()=>start('due')}>Ôn đến hạn</button><button disabled={startBlocked} onClick={()=>start('free')}>Luyện tự do</button></div>
     {view&&<section className="review-card" aria-label="Thẻ ôn" ref={cardRef}>
       <p className="review-mode">{view.mode==='due'?'Ôn đến hạn · FSRS-6':'Luyện tự do · Không đổi lịch'}</p>
       {progress&&<div className="review-progress">
