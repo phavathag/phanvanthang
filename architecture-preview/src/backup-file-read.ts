@@ -10,3 +10,30 @@ export async function readBackupFileBytes(file:Pick<File,'size'|'arrayBuffer'>,m
   if(buffer.byteLength!==size)throw Error('Backup file size mismatch');
   return {kind:'read',bytes:new Uint8Array(buffer)};
 }
+
+export type BackupPreviewOutcome<T>={kind:'ready';preview:T}|{kind:'oversize'}|{kind:'invalid'};
+/** Cancel only the pending result, not the underlying native File read. */
+export function createBackupPreviewReader(){
+  let generation=0;
+  let pending=false;
+  function cancel():boolean {
+    if(!pending)return false;
+    generation++;pending=false;return true;
+  }
+  async function open<T>(file:Pick<File,'size'|'arrayBuffer'>,maxBytes:number,validate:(bytes:Uint8Array)=>T,publish:(outcome:BackupPreviewOutcome<T>)=>void):Promise<void> {
+    const id=++generation;
+    pending=true;
+    let outcome:BackupPreviewOutcome<T>;
+    try{
+      const result=await readBackupFileBytes(file,maxBytes);
+      if(id!==generation)return;
+      outcome=result.kind==='oversize'?result:{kind:'ready',preview:validate(result.bytes)};
+    }catch{
+      outcome={kind:'invalid'};
+    }
+    if(id!==generation)return;
+    pending=false;
+    publish(outcome);
+  }
+  return {open,cancel};
+}

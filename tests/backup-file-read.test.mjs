@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBackupFileBytes} from '../architecture-preview/src/backup-file-read.ts';
+import {readBackupFileBytes,createBackupPreviewReader} from '../architecture-preview/src/backup-file-read.ts';
 import {requestStudyBackup} from '../architecture-preview/src/study-backup.ts';
 
 const limit=5*1024*1024;
@@ -67,4 +67,59 @@ test('exported native Blob can be read as a File after compaction; oversize expo
     release();assert.equal(releases,1);
     console.log(`Export/read byte boundary: ${count} synthetic rows, ${blob.size} bytes, ${result.kind}, ${h.reads()} file reads.`);
   }
+});
+
+function heldFile(text){
+  const bytes=new TextEncoder().encode(text);
+  let resolve,reject,reads=0;
+  const promise=new Promise((yes,no)=>{resolve=yes;reject=no});
+  return {file:{size:bytes.byteLength,arrayBuffer(){reads++;return promise}},
+    resolve:()=>resolve(bytes.buffer),reject:()=>reject(Error('synthetic private read error')),reads:()=>reads};
+}
+const jsonFile=value=>new File([JSON.stringify(value)],'synthetic.json');
+const validate=bytes=>JSON.parse(new TextDecoder().decode(bytes));
+test('cancelling a pending preview ignores late success or failure before validation and publication',async()=>{
+  for(const action of ['resolve','reject']){
+    const reader=createBackupPreviewReader(),held=heldFile('{"new":true}'),published=[];
+    let validated=0;
+    const task=reader.open(held.file,limit,bytes=>{validated++;return validate(bytes)},value=>published.push(value));
+    assert.equal(held.reads(),1);
+    assert.equal(reader.cancel(),true);assert.equal(reader.cancel(),false);
+    held[action]();await task;
+    assert.equal(validated,0);assert.deepEqual(published,[]);
+    await reader.open(jsonFile({current:true}),limit,validate,value=>published.push(value));
+    assert.deepEqual(published,[{kind:'ready',preview:{current:true}}]);assert.equal(reader.cancel(),false);
+  }
+});
+test('a new preview request cannot be overwritten or finished by a stale read',async()=>{
+  for(const cancelOld of [false,true])for(const action of ['resolve','reject'])for(const oldFirst of [false,true]){
+    const reader=createBackupPreviewReader(),old=heldFile('{"old":true}'),next=heldFile('{"new":true}'),published=[];
+    let oldValidated=0;
+    const validateOld=bytes=>{oldValidated++;return validate(bytes)};
+    const a=reader.open(old.file,limit,validateOld,value=>published.push(value));
+    if(cancelOld)assert.equal(reader.cancel(),true);
+    const b=reader.open(next.file,limit,validate,value=>published.push(value));
+    if(oldFirst){old[action]();await a;assert.deepEqual(published,[]);next.resolve();await b;}
+    else{next.resolve();await b;old[action]();await a;}
+    assert.equal(oldValidated,0);
+    assert.deepEqual(published,[{kind:'ready',preview:{new:true}}]);assert.equal(reader.cancel(),false);
+  }
+});
+test('latest oversize and invalid outcomes are distinct, with no leaked error details',async()=>{
+  const reader=createBackupPreviewReader(),published=[];
+  const output=value=>published.push(value);
+  const oversized=tracked(new File([new Uint8Array(limit+1)],'private.json'));
+  await reader.open(oversized.file,limit,()=>assert.fail('oversize was validated'),output);
+  assert.equal(oversized.reads(),0);
+  const failure=heldFile('{}');const read=reader.open(failure.file,limit,validate,output);failure.reject();await read;
+  await reader.open(jsonFile({bad:true}),limit,()=>{throw Error('private validation detail')},output);
+  assert.deepEqual(published,[{kind:'oversize'},{kind:'invalid'},{kind:'invalid'}]);
+  assert.equal(reader.cancel(),false);
+});
+test('a cancellation during validation also prevents publication; a new read can recover',async()=>{
+  const reader=createBackupPreviewReader(),published=[];
+  await reader.open(jsonFile({old:true}),limit,bytes=>{assert.equal(reader.cancel(),true);return validate(bytes)},value=>published.push(value));
+  assert.deepEqual(published,[]);
+  await reader.open(jsonFile({new:true}),limit,validate,value=>published.push(value));
+  assert.deepEqual(published,[{kind:'ready',preview:{new:true}}]);
 });

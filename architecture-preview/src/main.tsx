@@ -5,7 +5,7 @@ import rawCatalog from '../../content/foundation.json';
 import { gradeLesson, readCatalog, type Lesson } from '../../src/core/learning';
 import { reviewStats, type StateV3 } from '../../src/review/state';
 import { MAX_BACKUP_BYTES, parseStrict, validatePreserved } from '../../src/backup-input';
-import { readBackupFileBytes } from './backup-file-read';
+import { createBackupPreviewReader } from './backup-file-read';
 import logo from '../../assets/app-icon.svg';
 import {createStudyStore,type StudyStore} from './study-store';
 import {StudyGuard,StudyHub} from './study';
@@ -183,21 +183,27 @@ type PreviewControls = {
   error: string;
   open: (file: File) => Promise<void>;
   clear: () => void;
+  cancel: () => void;
 };
 
-function Profile({preview,busy,message,error,open,clear}: PreviewControls) {
+function Profile({preview,busy,message,error,open,clear,cancel}: PreviewControls) {
+  const fileInput=useRef<HTMLInputElement>(null);
+  const focusAfterCancel=useRef(false);
+  useEffect(()=>{
+    if(!busy&&focusAfterCancel.current){focusAfterCancel.current=false;fileInput.current?.focus()}
+  },[busy]);
   return <><h1>Cá nhân</h1><section className="panel"><h2>{PREVIEW_BUILD_ID.toUpperCase()} Architecture Preview</h2>
     <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. {import.meta.env.MODE==='pwa'?'PWA thử nghiệm: xem trạng thái Service Worker.':'Bản build này không đăng ký PWA.'}</p>
     </section>
     <section className="panel"><h2>Xem bản sao lưu JSON</h2>
       <p>Chọn bản sao V1, V2 hoặc V3 tối đa 5 MiB. Chỉ đọc trong bộ nhớ; từ chối JSON lỗi, khóa trùng hoặc dữ liệu không được hỗ trợ. Không tải lên mạng, không tự phục hồi vào kho học. Reload sẽ xóa bản xem.</p>
       <label htmlFor="backup-file">Chọn tệp JSON</label>
-      <input id="backup-file" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{
+      <input ref={fileInput} id="backup-file" type="file" accept=".json,application/json" disabled={busy} onChange={e=>{
         const file=e.currentTarget.files?.[0];
         e.currentTarget.value='';
         if(file)void open(file);
       }}/>
-      {busy && <p role="status">Đang kiểm tra tệp...</p>}
+      {busy && <><p role="status">Đang kiểm tra tệp...</p><p><button type="button" onClick={()=>{focusAfterCancel.current=true;cancel()}}>Hủy kiểm tra tệp</button></p><p>Hủy chỉ bỏ qua kết quả đang chờ; trình duyệt có thể vẫn đang đọc tệp. Không xóa bản xem trước.</p></>}
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
       {preview && <><p>Đã gặp {preview.seen.length} mẫu từ · {preview.reviewLog.length} lượt ôn FSRS.</p><Link to="/review">Xem lịch ôn</Link></>}
@@ -279,28 +285,27 @@ function App() {
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState('');
   const [error,setError]=useState('');
-  const request=useRef(0);
+  const [reader]=useState(createBackupPreviewReader);
   async function open(file: File) {
-    const id=++request.current;
     setBusy(true);setError('');setMessage('');
-    try {
-      const result=await readBackupFileBytes(file,MAX_BACKUP_BYTES);
-      if(id!==request.current)return;
-      if(result.kind==='oversize'){
+    await reader.open(file,MAX_BACKUP_BYTES,bytes=>validatePreserved(parseStrict(bytes),catalog),outcome=>{
+      setBusy(false);
+      if(outcome.kind==='oversize'){
         setError('Tệp quá 5 MiB, vượt giới hạn của trình xem bản sao hiện tại. Chưa kiểm tra nội dung; hãy giữ nguyên tệp gốc. Bản xem trước (nếu có) được giữ nguyên.');
-        return;
+      }else if(outcome.kind==='invalid'){
+        setError('Tệp không hợp lệ, có dữ liệu không được hỗ trợ hoặc không đọc được. Hãy giữ bản gốc. Bản xem trước (nếu có) được giữ nguyên.');
+      }else{
+        setPreview(outcome.preview);
+        setMessage('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.');
       }
-      const state=validatePreserved(parseStrict(result.bytes),catalog);
-      setPreview(state);
-      setMessage('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.');
-    } catch {
-      if(id===request.current)setError('Tệp không hợp lệ, có dữ liệu không được hỗ trợ hoặc không đọc được. Hãy giữ bản gốc. Bản xem trước (nếu có) được giữ nguyên.');
-    } finally {
-      if(id===request.current)setBusy(false);
-    }
+    });
+  }
+  function cancelOpen(){
+    if(!reader.cancel())return;
+    setBusy(false);setError('');setMessage('Đã hủy kiểm tra tệp. Bản xem trước (nếu có) được giữ nguyên.');
   }
   function clear() {
-    request.current++;setPreview(null);setBusy(false);setMessage('');setError('');
+    reader.cancel();setPreview(null);setBusy(false);setMessage('');setError('');
   }
   return <>
     <button type="button" className="skip-to-main" onClick={focusMain}>Bỏ qua điều hướng, tới nội dung chính</button>
@@ -319,7 +324,7 @@ function App() {
         <Route path="/review" element={<><Review preview={preview}/><section className="panel"><h2>Ôn tương tác</h2><Link to="/study">Ôn FSRS trong phiên học thử</Link></section></>}/>
         <Route path="/assessment" element={<AssessmentList/>}/>
         <Route path="/assessment/:lessonId" element={<QuizRoute/>}/>
-        <Route path="/profile" element={<><Profile preview={preview} busy={busy} message={message} error={error} open={open} clear={clear}/><section className="panel"><h2>Phiên học thử</h2><Link to="/study">{study?"Tiếp tục phiên học":"Mở phiên học thử"}</Link></section></>}/>
+        <Route path="/profile" element={<><Profile preview={preview} busy={busy} message={message} error={error} open={open} clear={clear} cancel={cancelOpen}/><section className="panel"><h2>Phiên học thử</h2><Link to="/study">{study?"Tiếp tục phiên học":"Mở phiên học thử"}</Link></section></>}/>
         <Route path="/study" element={study?<StudyHub catalog={catalog} store={study} end={endStudy} checkpoint={{available:localCheckpoint,busy:checkpointBusy,revision:checkpoint.revision,localRevision:checkpoint.localRevision,message:checkpointMessage,error:checkpointError,save:checkpointStudy,autoSave,toggleAutoSave}}/>:<><h1>Phiên học thử</h1><section className="panel"><p>Chỉ học trong bộ nhớ cho đến khi chủ động lưu vào kho thử nghiệm. Không truy cập kho học cũ. Hãy tải JSON dự phòng.</p><div className="study-actions"><button disabled={checkpointBusy} onClick={()=>startStudy()}>Bắt đầu phiên trống</button>{preview&&<button disabled={checkpointBusy} onClick={()=>startStudy(preview)}>Học thử từ bản sao</button>}{localCheckpoint&&<button disabled={checkpointBusy} onClick={()=>void resumeCheckpoint()}>Mở tiến độ đã lưu</button>}</div>{!localCheckpoint&&<p>Lưu trên thiết bị chỉ khả dụng trong preview localhost.</p>}{checkpointBusy&&<p role="status">Đang mở kho thử nghiệm...</p>}{checkpointMessage&&<p role="status">{checkpointMessage}</p>}{checkpointError&&<p role="alert">{checkpointError}</p>}</section><Link to="/profile">Chọn bản sao lưu</Link></>}/>
         <Route path="*" element={<NotFound/>}/>
       </Routes>

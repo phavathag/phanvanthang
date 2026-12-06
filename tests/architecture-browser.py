@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
+from backup_preview_cancel_qa import backup_preview_cancel_contract
 
 ROOT = Path(__file__).resolve().parents[1]
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=ROOT))
@@ -138,6 +139,7 @@ try:
                     window.__pvtBackupFileReadQA.restore();delete window.__pvtBackupFileReadQA;
                 }""")
             print('PASS',engine,'inclusive 5 MiB V3 file, oversize no read, distinct message, retained preview and valid recovery',flush=True)
+            backup_preview_cancel_contract(page,field,{'app':'phanvanthang','state':{**common,'schema':2,'completed':[]}},v3)
             page.get_by_role('link',name='Xem lịch ôn',exact=True).click()
             expect(page.get_by_text('Thẻ FSRS: 1 · Thẻ cũ: 0 · Lượt ôn: 1',exact=True)).to_be_visible()
             page.get_by_role('navigation').get_by_role('link',name='Hôm nay',exact=True).click()
