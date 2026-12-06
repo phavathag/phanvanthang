@@ -4,7 +4,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright, expect, Error as PlaywrightError, TimeoutError as PlaywrightTimeoutError
 from assessment_retry_qa import radio_order, retry_with_known_order
 from review_round_boundary_qa import review_round_boundary_contract
 from formative_route_boundary_qa import formative_route_boundary_contract
@@ -40,6 +40,7 @@ try:
                     cancel(){qa.cancels++;qa.last?.onerror?.()}
                 }});
             })()""")
+            context.add_init_script(path=ROOT/'tests/study-download-probe.js')
             page=context.new_page()
             errors=[]
             requests=[]
@@ -87,11 +88,37 @@ try:
                     grade_button.focus()
                     page.keyboard.press('Enter')
             def export_state():
-                with page.expect_download() as pending:
-                    page.get_by_role('button',name='Tải JSON phiên học').click()
+                before=page.evaluate('window.__pvtStudyDownloadQA()')
+                errors_before=len(errors)
+                phase='button-click'
+                try:
+                    with page.expect_download() as pending:
+                        page.get_by_role('button',name='Tải JSON phiên học').click()
+                        phase='download-event'
+                except PlaywrightTimeoutError as exc:
+                    delta=None
+                    if not page.is_closed():
+                        try:
+                            after=page.evaluate('window.__pvtStudyDownloadQA()')
+                            delta={key:after[key]-value for key,value in before.items()}
+                        except PlaywrightError:
+                            pass
+                    # No retry or in-memory fallback: require a real browser download.
+                    # Diagnostics contain only counters and test metadata, not JSON or blob URLs.
+                    diagnostic={'engine':engine,'phase':phase,'pageClosed':page.is_closed(),
+                                'delta':delta,'pageErrors':len(errors)-errors_before}
+                    raise AssertionError('Study backup download timeout: '+json.dumps(diagnostic,sort_keys=True)) from exc
                 download=pending.value
                 assert download.suggested_filename=='pvt-study-v3.json'
-                return json.loads(Path(download.path()).read_text(encoding='utf-8'))
+                data=json.loads(Path(download.path()).read_text(encoding='utf-8'))
+                after=page.evaluate('window.__pvtStudyDownloadQA()')
+                delta={key:after[key]-value for key,value in before.items()}
+                for key in ('buttonClicks','trustedButtonClicks','jsonCreateCalls','jsonCreates',
+                            'backupAnchorCalls','backupAnchorReturns'):
+                    assert delta[key]==1, f'Expected one {key}: {delta}'
+                for key in ('jsonCreateErrors','backupAnchorErrors'):
+                    assert delta[key]==0, f'Unexpected {key}: {delta}'
+                return data
             # Navigation and selection are UI-only until explicit submission.
             progress=page.get_by_test_id('assessment-progress')
             jump=page.get_by_role('button',name='Tới câu chưa trả lời',exact=True)
