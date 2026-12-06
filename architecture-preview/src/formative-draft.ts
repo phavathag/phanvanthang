@@ -12,3 +12,9 @@ export function parkFormativeDraft<Round>(state:FormativeUIState<Round>):Formati
   // A still-open IME composition belongs to the removed input, not the draft.
   return {...draft,typed:compositionBase??draft.typed};
 }
+
+/** Clear only the selected Pinyin choice of the current, unresolved round. */
+export function clearFormativePinyinChoice<Round extends {tasks:readonly {kind:string}[];index:number;feedback:unknown}>(state:FormativeUIState<Round>,round:Round):FormativeUIState<Round>|null{
+  if(state.round!==round||round.feedback!==null||round.tasks[round.index]?.kind!=='pinyin'||state.choice===null||state.compositionBase!==null)return null;
+  return {...state,choice:null,error:''};
+}

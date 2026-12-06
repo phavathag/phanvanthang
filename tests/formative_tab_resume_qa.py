@@ -26,6 +26,28 @@ def selected_pinyin_resume(page, panel, radio, submit):
     expect(panel.locator('input[type=radio]:checked')).to_have_count(1)
     expect(submit).to_be_enabled()
     expect(panel.get_by_role('status')).to_have_count(0)
+    clear = panel.get_by_role('button', name='Bỏ chọn Pinyin', exact=True)
+    expect(clear).to_be_enabled()
+    clear.focus()
+    page.keyboard.press('Enter')
+    expect(panel.get_by_role('radio').first).to_be_focused()
+    expect(clear).to_be_disabled()
+    expect(panel.locator('input[type=radio]:checked')).to_have_count(0)
+    expect(submit).to_be_disabled()
+    expect(panel.get_by_role('status')).to_have_count(0)
+    switch_formative_tabs(page, panel)
+    expect(panel.get_by_test_id('formative-prompt')).to_have_text(prompt)
+    assert panel.get_by_role('radio').evaluate_all(
+        '(nodes) => nodes.map(n => [n.value, n.parentElement.innerText])') == options
+    expect(panel.locator('input[type=radio]:checked')).to_have_count(0)
+    expect(clear).to_be_disabled()
+    expect(submit).to_be_disabled()
+    expect(panel.get_by_role('status')).to_have_count(0)
+    radio.focus()
+    page.keyboard.press('Space')
+    expect(radio).to_be_checked()
+    expect(submit).to_be_enabled()
+    expect(clear).to_be_enabled()
 
 
 def finalized_typing_resume(page, panel, textbox, submit):

@@ -3,7 +3,7 @@ import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
 import {answerFormative,appendOrder,chooseMatch,matchReady,nextFormative,orderReady,startFormative,skipFormative,revealSkippedFormative,formativeSummary,type FormativeRound} from './formative-round';
 
-import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,type FormativeDraft,type FormativeUIState} from './formative-draft';
+import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,clearFormativePinyinChoice,type FormativeDraft,type FormativeUIState} from './formative-draft';
 
 type UIState=FormativeUIState<FormativeRound>;
 type Props={lesson:Lesson;headingId?:string;draft:{current:FormativeDraft<FormativeRound>}};
@@ -34,6 +34,12 @@ export class FormativePractice extends React.Component<Props,UIState>{
       try{return {...old,round:answerFormative(round,response),error:''};}
       catch{return {...old,error:'Hãy nhập hoặc chọn một đáp án hợp lệ.'};}
     });
+  }
+  private clearPinyin(round:FormativeRound,button:HTMLButtonElement){
+    if(!clearFormativePinyinChoice(this.state,round))return;
+    // Return keyboard focus before clearing disables the button.
+    button.closest('fieldset')?.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)')?.focus();
+    this.setState(old=>clearFormativePinyinChoice(old,round));
   }
   private skip(round:FormativeRound){
     this.setState(old=>{
@@ -88,6 +94,7 @@ export class FormativePractice extends React.Component<Props,UIState>{
           </fieldset>:task.kind==='pinyin'?<fieldset disabled={!!round.feedback}>
             <legend>Chọn một đáp án</legend>
             {task.options.map((option,i)=><label className="option" key={i}><input type="radio" name="formative-pinyin" value={i} checked={choice===i} onChange={()=>this.setState(old=>old.round===round&&!round.feedback?{...old,choice:i,error:''}:null)}/><span lang="zh-Latn-pinyin">{option}</span></label>)}
+            {!round.feedback&&<button type="button" disabled={choice===null} onClick={e=>this.clearPinyin(round,e.currentTarget)}>Bỏ chọn Pinyin</button>}
           </fieldset>:<><p>Chọn chữ bằng bộ gõ, sau đó dùng nút Kiểm tra đáp án.</p><label>Chữ Hán của bạn <input className="formative-input" type="text" lang="zh-Hans" value={typed} maxLength={200} disabled={!!round.feedback} autoComplete="off" spellCheck={false} onCompositionStart={()=>this.setState(old=>old.round===round&&!round.feedback?{...old,compositionBase:old.compositionBase??old.typed,error:''}:null)} onCompositionEnd={e=>{const value=e.currentTarget.value;this.setState(old=>old.round===round&&!round.feedback?{...old,compositionBase:null,typed:value,error:''}:null)}} onChange={e=>{const value=e.target.value;this.setState(old=>old.round===round&&!round.feedback?{...old,typed:value,error:''}:null)}}/></label></>}
           <button type={task.kind==='type'?'button':'submit'} onClick={task.kind==='type'?()=>this.submit(round):undefined} disabled={!!round.feedback||(task.kind==='match'?!matchReady(task,matching):task.kind==='order'?!orderReady(task,ordering):task.kind==='pinyin'?choice===null:composing||!typed.trim())}>Kiểm tra đáp án</button>
         </form>
