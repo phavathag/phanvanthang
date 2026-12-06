@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare level-3 reference readings with exact simplified CC-CEDICT headwords."""
+"""Compare level-3 or level-4 reference readings with exact simplified CC-CEDICT headwords."""
 from collections import Counter, defaultdict
 import hashlib
 import json
@@ -14,6 +14,7 @@ PINS = (
     ('hsk3_all.json', 1510941, '87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1'),
     ('cedict_1_0_ts_utf-8_mdbg.txt', 9884470, '0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c'),
 )
+LEVEL_COUNTS = {'3': 500, '4': 1000}
 ROW = re.compile(r'^\S+ (\S+) \[([^\]]+)\] /')
 SYLLABLE = re.compile(r'([a-z]+)([1-5])\Z')
 MARKS = ('', '\u0304', '\u0301', '\u030c', '\u0300', '')
@@ -55,14 +56,16 @@ def cedict_reading(text):
     return flat(''.join(out)) if out else None
 
 
-def audit(rows, dictionary):
+def audit(rows, dictionary, level='3'):
+    if not isinstance(level, str) or level not in LEVEL_COUNTS:
+        raise ValueError('Unsupported reference level')
     ids = set()
     selected = []
     for row in rows:
         if not isinstance(row, dict) or type(row.get('id')) is not int or row['id'] <= 0 or row['id'] in ids:
             raise ValueError('Invalid reference row or ID')
         ids.add(row['id'])
-        if row.get('level') != '3':
+        if row.get('level') != level:
             continue
         if not all(isinstance(row.get(k), str) and row[k].strip() for k in ('hanzi', 'pinyin')):
             raise ValueError('Invalid selected reading')
@@ -98,7 +101,7 @@ def audit(rows, dictionary):
         report.append({'referenceId': row['id'], 'status': status,
                        'dictionaryLines': [n for n, _ in candidates],
                        'distinctSupportedReadings': len(supported)})
-    return {'scope': 'REFERENCE LEVEL 3 READING ONLY / NOT APPROVED',
+    return {'scope': f'REFERENCE LEVEL {level} READING ONLY / NOT APPROVED',
             'approved': False, 'officialScopeVerified': False,
             'selectedRows': len(selected), 'distinctHeadwords': len(keys),
             'dictionaryRows': count, 'statusCounts': dict(sorted(Counter(r['status'] for r in report).items())),
@@ -119,8 +122,12 @@ def pinned_read(root, pin):
 
 
 def main(args):
-    if len(args) != 1:
-        print('Usage: audit-hsk3-reading.py PRIVATE_DIRECTORY', file=sys.stderr)
+    if len(args) == 1:
+        level = '3'
+    elif len(args) == 3 and args[1] == '--level' and args[2] in LEVEL_COUNTS:
+        level = args[2]
+    else:
+        print('Usage: audit-hsk3-reading.py PRIVATE_DIRECTORY [--level 3|4]', file=sys.stderr)
         return 2
     try:
         root = Path(args[0]).resolve(strict=True)
@@ -128,8 +135,8 @@ def main(args):
         if not root.is_dir() or root == repo or repo in root.parents:
             raise ValueError('Private source directory required')
         source = json.loads(pinned_read(root, PINS[0]))
-        result = audit(source['words'], pinned_read(root, PINS[1]))
-        if result['selectedRows'] != 500 or result['dictionaryRows'] != 125498:
+        result = audit(source['words'], pinned_read(root, PINS[1]), level)
+        if result['selectedRows'] != LEVEL_COUNTS[level] or result['dictionaryRows'] != 125498:
             raise ValueError('Unexpected pinned source size')
     except (OSError, ValueError, RuntimeError, KeyError, TypeError):
         print('Invalid or changed private source snapshot; no report produced.', file=sys.stderr)

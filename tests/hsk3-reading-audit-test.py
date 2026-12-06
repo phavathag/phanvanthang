@@ -99,5 +99,45 @@ class ReadingAuditTests(unittest.TestCase):
             self.assertNotIn(str(root), run.stderr)
 
 
+    def test_level4_selection_preserves_default_level3_report(self):
+        rows = [row(1, 'A', 'ma'), row(2, 'A', 'ma', '4'),
+                row(3, 'B', 'ma', '4'), row(4, 'C', 'ma', '4'),
+                row(5, 'D', 'ma', '5')]
+        dictionary = '\n'.join([entry('A', 'ma5'), entry('B', 'ma5'),
+                                entry('B', 'ma1'), entry('C', 'unknown')])
+        self.assertEqual(mod.audit(rows, dictionary), mod.audit(rows, dictionary, '3'))
+        report = mod.audit(rows, dictionary, '4')
+        self.assertEqual(report['scope'], 'REFERENCE LEVEL 4 READING ONLY / NOT APPROVED')
+        self.assertEqual([r['referenceId'] for r in report['rows']], [2, 3, 4])
+        self.assertEqual(report['statusCounts'], {'MATCH_SINGLE_READING': 1,
+            'MATCH_MULTIPLE_OR_UNSUPPORTED': 1, 'UNCOMPARABLE_CANDIDATE': 1})
+        self.assertFalse(report['approved'])
+        self.assertFalse(report['officialScopeVerified'])
+        self.assertNotIn('unknown', json.dumps(report))
+        with self.assertRaises(ValueError):
+            mod.audit(rows + [row(2, 'E', 'ma', '5')], dictionary, '4')
+        with self.assertRaises(ValueError):
+            mod.audit([rows[0]], dictionary, '4')
+        for level in ('2', '5', '7-9', 4, None, []):
+            with self.assertRaises(ValueError):
+                mod.audit(rows, dictionary, level)
+
+    def test_level_option_rejects_unsupported_or_malformed_arguments(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw) / 'private-name'
+            root.mkdir()
+            for args in (['--level', '5'], ['--level'], ['--level', '4', 'extra'], ['--other', '4']):
+                run = subprocess.run([sys.executable, '-I', '-B', '-S', str(SCRIPT), str(root), *args],
+                                     capture_output=True, text=True)
+                self.assertEqual(run.returncode, 2)
+                self.assertEqual(run.stdout, '')
+                self.assertNotIn(str(root), run.stderr)
+            run = subprocess.run([sys.executable, '-I', '-B', '-S', str(SCRIPT), str(root), '--level', '4'],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 2)
+            self.assertEqual(run.stdout, '')
+            self.assertNotIn(str(root), run.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()
