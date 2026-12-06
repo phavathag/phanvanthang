@@ -1,4 +1,4 @@
-// Verify the actual Dev.20.20 assessment-order implementation; no approval.
+// Verify the assessment-order implementation and guarded retry lifecycle; no approval.
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {readCatalog,gradeLesson} from '../src/core/learning.ts';
@@ -49,10 +49,33 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url));
 const hash=b=>createHash('sha256').update('blob '+b.length+'\0').update(b).digest('hex');
 const catalogBytes=read("content/foundation.json"),uiBytes=read("architecture-preview/src/assessment-questions.tsx");
 if(hash(catalogBytes)!==pins.catalog)throw Error('stale catalog; review assessment inventory before repinning');
+function assertSeedLifecycle(path,source){
+ const common=source.includes('useState(()=>newAssessmentSeed())')&&source.includes('seed={seed}');
+ const retry=path==='architecture-preview/src/main.tsx'
+  ?source.includes('setSeed(newAssessmentSeed(seed))')
+  :path==='architecture-preview/src/study.tsx'&&/function retryAssessment\(\)\s*\{\s*if\(!active\|\|result===null\)return;\s*const next=newAssessmentSeed\(seed\);\s*if\(!submission\.reset\(\)\)return;\s*setError\(''\);setSeed\(next\);setResult\(null\);setAnswers\(\{\}\);\s*\}/.test(source);
+ if(!common||!retry)throw Error('missing seed lifecycle: '+path);
+}
+function verifyLifecycleGuard(path,source){
+ assertSeedLifecycle(path,source);
+ const required=['useState(()=>newAssessmentSeed())','seed={seed}'];
+ if(path==='architecture-preview/src/main.tsx')required.push('setSeed(newAssessmentSeed(seed))');
+ else required.push('if(!active||result===null)return;','const next=newAssessmentSeed(seed);','if(!submission.reset())return;','setSeed(next);','setResult(null);setAnswers({});');
+ for(const token of required){
+  const mutated=source.replaceAll(token,'');
+  if(mutated===source)throw Error('seed lifecycle mutation fixture missing: '+path+' '+token);
+  let rejected=false;
+  try{assertSeedLifecycle(path,mutated)}catch{rejected=true;}
+  if(!rejected)throw Error('seed lifecycle guard accepted missing operation: '+path+' '+token);
+ }
+ return required.length;
+}
+let lifecycleMutationsRejected=0;
 for(const path of ['architecture-preview/src/main.tsx','architecture-preview/src/study.tsx']){
  const source=read(path).toString('utf8');
- if(!source.includes('useState(()=>newAssessmentSeed())')||!source.includes('seed={seed}')||!source.includes('setSeed(newAssessmentSeed(seed))'))throw Error('missing seed lifecycle: '+path);
+ lifecycleMutationsRejected+=verifyLifecycleGuard(path,source);
 }
+console.log('Assessment seed lifecycle guard PASS',JSON.stringify({sources:2,mutationsRejected:lifecycleMutationsRejected}));
 const assert=ok=>{if(!ok)throw Error('seed lifecycle control failed')};
 assert(newAssessmentSeed(undefined,()=>0)===0);
 assert(newAssessmentSeed(0,()=>0)===1);
