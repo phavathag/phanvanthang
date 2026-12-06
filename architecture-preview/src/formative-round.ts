@@ -1,17 +1,17 @@
 import {gradePractice,practiceTasks,type Lesson,type PracticeTask} from '../../src/core/learning.ts';
 
-// The first React practice pilot intentionally exposes only Pinyin and typing.
+// React formative practice exposes matching, Pinyin and typing.
 // Listening needs its own gated audio lifecycle; no result is persisted here.
-export type FormativeTask = (Extract<PracticeTask,{kind:'pinyin'|'listen'}>&{kind:'pinyin'}) | Extract<PracticeTask,{kind:'type'}>;
+export type FormativeTask = (Extract<PracticeTask,{kind:'pinyin'|'listen'}>&{kind:'pinyin'}) | Extract<PracticeTask,{kind:'type'|'match'}>;
 export type FormativeRound = {
   seed:number;tasks:readonly FormativeTask[];index:number;correct:number;
   feedback:ReturnType<typeof gradePractice>|null;
 };
 export function startFormative(lesson:Lesson,seed:number):FormativeRound {
-  const tasks=practiceTasks(lesson,seed).filter((task):task is FormativeTask=>task.kind==='pinyin'||task.kind==='type');
+  const tasks=practiceTasks(lesson,seed).filter((task):task is FormativeTask=>task.kind==='match'||task.kind==='pinyin'||task.kind==='type');
   return {seed,tasks,index:0,correct:0,feedback:null};
 }
-export function answerFormative(round:FormativeRound,response:number|string):FormativeRound {
+export function answerFormative(round:FormativeRound,response:number|string|number[]):FormativeRound {
   const task=round.tasks[round.index];
   if(!task||round.feedback)return round;
   const feedback=gradePractice(task,response);
@@ -20,4 +20,15 @@ export function answerFormative(round:FormativeRound,response:number|string):For
 export function nextFormative(round:FormativeRound):FormativeRound {
   if(!round.feedback||round.index>=round.tasks.length)return round;
   return {...round,index:round.index+1,feedback:null};
+}
+
+// Sparse draft choices belong only to the current question. A meaning may be
+// used once; clearing a row makes that choice available again.
+export function chooseMatch(task:Extract<FormativeTask,{kind:'match'}>,draft:readonly number[],row:number,value:number):number[] {
+  if(!Number.isInteger(row)||row<0||row>=task.pairs.length||!Number.isInteger(value)||value< -1||value>=task.options.length)return [...draft];
+  if(value!==-1&&draft.some((x,i)=>i!==row&&x===value))return [...draft];
+  return Array.from({length:task.pairs.length},(_,i)=>i===row?value:draft[i]??-1);
+}
+export function matchReady(task:Extract<FormativeTask,{kind:'match'}>,draft:readonly number[]):boolean {
+  return draft.length===task.pairs.length&&new Set(draft).size===draft.length&&Array.from(draft).every(x=>Number.isInteger(x)&&x>=0&&x<task.options.length);
 }

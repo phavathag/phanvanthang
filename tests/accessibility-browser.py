@@ -46,7 +46,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.33' in body
+    assert 'Phiên bản preview: dev.20.34' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -135,6 +135,40 @@ def formative_contract(page):
     expect(panel.locator('h4')).to_be_focused()
     submit = panel.get_by_role('button', name='Kiểm tra đáp án', exact=True)
     expect(submit).to_be_disabled()
+    # Matching is one formative activity; it uses the same catalog and grader.
+    expect(panel.locator('h4')).to_have_text('Ghép chữ Hán với nghĩa')
+    rows = panel.locator('.formative-match-row')
+    expect(rows).to_have_count(3)
+    selects = panel.get_by_role('combobox')
+    expect(selects).to_have_count(3)
+    meanings = [next(w['meaning'] for w in lesson['words'] if w['hanzi'] == row.locator('span').inner_text()) for row in rows.all()]
+    first = selects.nth(0)
+    first.focus()
+    expect(first).to_be_focused()
+    first.select_option(label=meanings[0])
+    # A selected meaning must be disabled on every other row.
+    chosen = first.input_value()
+    option = selects.nth(1).locator(f'option[value="{chosen}"]')
+    assert option.evaluate('(el) => el.disabled')
+    expect(submit).to_be_disabled()
+    first.select_option(value='-1')
+    assert not option.evaluate('(el) => el.disabled')
+    for i, meaning in enumerate(meanings):
+        selects.nth(i).select_option(label=meaning)
+        assert selects.nth(i).bounding_box()['height'] >= 44
+    screen(page, 'Phiên học thử')
+    expect(submit).to_be_enabled()
+    submit.focus()
+    page.keyboard.press('Enter')
+    expect(panel.get_by_role('status')).to_contain_text('Đúng.')
+    expect(panel.get_by_role('status')).to_be_focused()
+    for i, meaning in enumerate(meanings):
+        expect(selects.nth(i)).to_be_disabled()
+        expect(panel.get_by_role('status')).to_contain_text(meaning)
+    expect(submit).to_be_disabled()
+    panel.get_by_role('button', name='Câu tiếp theo', exact=True).click()
+    expect(panel.locator('h4')).to_be_focused()
+    expect(selects).to_have_count(0)
     hanzi = panel.get_by_test_id('formative-prompt').inner_text()
     correct = next(w['pinyin'] for w in lesson['words'] if w['hanzi'] == hanzi)
     radio = panel.get_by_role('radio', name=correct, exact=True)
@@ -180,13 +214,22 @@ def formative_contract(page):
     expect(textbox).to_be_disabled()
     panel.get_by_role('button', name='Câu tiếp theo', exact=True).click()
     result = panel.get_by_test_id('formative-summary')
-    expect(result).to_have_text('Hoàn thành lượt luyện: 1/2')
+    expect(result).to_have_text('Hoàn thành lượt luyện: 2/3')
     expect(result).to_be_focused()
     screen(page, 'Phiên học thử')
     panel.get_by_role('button', name='Luyện lại', exact=True).click()
     expect(feedback).to_have_count(0)
-    expect(panel.locator('input[type=radio]:checked')).to_have_count(0)
+    expect(selects).to_have_count(3)
+    for select in selects.all():
+        expect(select).to_have_value('-1')
     expect(submit).to_be_disabled()
+    # A complete but wrong permutation must grade incorrectly, without persisting it.
+    meanings = [next(w['meaning'] for w in lesson['words'] if w['hanzi'] == row.locator('span').inner_text()) for row in rows.all()]
+    for i in range(len(meanings)):
+        selects.nth(i).select_option(label=meanings[(i + 1) % len(meanings)])
+    submit.click()
+    expect(feedback).to_contain_text('Chưa đúng.')
+    expect(feedback).to_be_focused()
     panel.get_by_role('button', name='Kết thúc luyện tập', exact=True).click()
     expect(start).to_be_focused()
     start.click()
@@ -196,7 +239,7 @@ def formative_contract(page):
     expect(start).to_be_visible()
     expect(summary).to_have_text(before_summary)
     expect(revision).to_have_text(before_revision)
-    print('PASS formative practice keyboard, synthetic composition guard, explicit typed submit, focus, retry, route reset and unchanged revision', flush=True)
+    print('PASS formative matching correct/wrong, unique options, reset, keyboard/focus, synthetic composition guard and unchanged revision', flush=True)
 
 
 def run(browser, engine, base):
