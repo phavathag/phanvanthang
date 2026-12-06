@@ -237,12 +237,41 @@ try:
             expect(answer_group).to_be_visible()
             expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
             assert export_state()==before_stop, 'Blocked mode switch changed review state'
+            # Switching between StudyHub functions preserves the revealed due card.
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(card).to_have_count(0)
+            page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+            expect(card.locator('.hanzi')).to_have_text(current)
+            expect(answer_group).to_be_visible()
+            expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+            expect(card.get_by_test_id('review-round-conflict')).to_have_count(0)
+            expect_modes(True)
+            assert export_state()==before_stop, 'Tab round resume changed state'
             stop_review.focus()
             page.keyboard.press('Enter')
             expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
             expect(card.get_by_test_id('review-outcome')).to_contain_text('Đã ghi 0 lượt đánh giá vào phiên thử')
             expect(answer_group).to_have_count(0)
             assert export_state()==before_stop, 'Stopping an unrated due card changed progress'
+            expect_modes(False)
+            page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
+            show.click()
+            # Even if settings are reverted, a changed RAM revision invalidates the old round.
+            page.get_by_role('button',name='Cài đặt',exact=True).click()
+            page.get_by_label('Phút mỗi buổi').select_option('20')
+            page.get_by_label('Phút mỗi buổi').select_option('15')
+            page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+            expect(card.get_by_test_id('review-round-conflict')).to_be_visible()
+            expect(answer_group).to_be_visible()
+            expect_modes(True)
+            blocked_ratings=card.get_by_role('group',name='Đánh giá mức nhớ').get_by_role('button')
+            expect(blocked_ratings).to_have_count(4)
+            for button in blocked_ratings.all():
+                expect(button).to_be_disabled()
+                button.evaluate('(el)=>el.click()')
+            expect(speech).to_have_count(0)
+            assert export_state()==before_stop, 'Stale round changed FSRS state'
+            stop_review.click()
             expect_modes(False)
             page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
             for n,label in enumerate(['Quên','Khó','Tốt','Dễ','Tốt','Dễ']):
@@ -326,6 +355,22 @@ try:
             expect(answer_group).to_be_visible()
             expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 1/6 thẻ.')
             assert export_state()==saved, 'Blocked free-mode switch changed progress'
+            remembered=card.locator('.hanzi').inner_text()
+            audio_calls=page.evaluate('window.__pvtReviewSpeechQA.calls.length')
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(card).to_have_count(0)
+            expect(speech).to_have_count(0)
+            assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1
+            page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+            expect(card.locator('.hanzi')).to_have_text(remembered)
+            expect(answer_group).to_be_visible()
+            expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 1/6 thẻ.')
+            expect(card.get_by_test_id('review-round-conflict')).to_have_count(0)
+            expect_modes(True)
+            assert page.evaluate('window.__pvtReviewSpeechQA.calls.length')==audio_calls, 'Resuming round auto-played speech'
+            assert export_state()==saved
+            hear_review()
+            cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
             stop_review.click()
             expect_modes(False)
             expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()

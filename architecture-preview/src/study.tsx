@@ -13,7 +13,7 @@ import {FormativePractice} from './formative-practice';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
-import {reviewStartBlocked} from './review-controls';
+import {reviewStartBlocked,reviewRoundStale} from './review-controls';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -126,12 +126,13 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
   </section>;
 }
 
-function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
+function SmartReview({catalog,store,active,baseRevision}:{catalog:Catalog;store:StudyStore;active:boolean;baseRevision:number}) {
   const [session,setSession]=useState<ReturnType<typeof createSession>|null>(null);
   const [view,setView]=useState<ReviewView|null>(null);
   const [choices,setChoices]=useState<{rating:Rating;due:number}[]>([]);
   const [busy,setBusy]=useState(false);
   const [stopped,setStopped]=useState(false);
+  const [roundRevision,setRoundRevision]=useState<number|null>(null);
   const pending=useRef(false);
   const [error,setError]=useState('');
   const cardRef=useRef<HTMLElement>(null);
@@ -141,34 +142,40 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
   const focusRequested=useRef(false);
   const modeHelpId=useId();
   const startBlocked=reviewStartBlocked(view,stopped,busy);
+  const stale=reviewRoundStale(view,stopped,busy,roundRevision,baseRevision);
+  const unavailable=!!view?.conflict||stale;
+  const changed=()=>reviewRoundStale(view,stopped,busy,roundRevision,store.getSnapshot().revision);
   useEffect(()=>{
+    if(!active){focusRequested.current=false;return;}
     if(!focusRequested.current||busy||!view)return;
     focusRequested.current=false;
     // Do not steal focus from another control while an async rating completes.
     const target=stopped||view.done?doneFocus.current:view.revealed?answerFocus.current:nextFocus.current;
     target?.focus();
-  },[view,busy,stopped]);
+  },[view,busy,stopped,active]);
   function start(mode:'due'|'free'){
-    if(pending.current||startBlocked)return;
+    if(!active||pending.current||startBlocked)return;
     setError('');
-    try{const next=createSession(catalog,store.getSnapshot(),store,mode);const initial=next.view();setChoices([]);setStopped(false);setSession(next);focusRequested.current=true;setView(initial)}
+    try{const initialSnapshot=store.getSnapshot();const next=createSession(catalog,initialSnapshot,store,mode);const initial=next.view();setRoundRevision(initialSnapshot.revision);setChoices([]);setStopped(false);setSession(next);focusRequested.current=true;setView(initial)}
     catch{setError('Không thể mở phiên ôn. Kiểm tra dữ liệu và đồng hồ thiết bị.')}
   }
   function stop(){
-    if(pending.current||busy||!view||view.done||stopped)return;
+    if(!active||pending.current||busy||!view||view.done||stopped)return;
     // Keep the completed results visible; abandoning the current card is not a rating.
     setSession(null);setChoices([]);setStopped(true);setError('');focusRequested.current=true;
   }
   function reveal(){
-    if(!session||pending.current)return;
+    if(!active||!session||pending.current||unavailable||changed())return;
     try{const next=session.reveal();focusRequested.current=true;setView(next);setChoices(next.mode==='due'?session.preview():[])}
     catch{setError('Không thể mở đáp án hoặc dự báo lịch ôn.')}
   }
   async function rate(rating:Rating){
-    if(!session||pending.current)return;
+    if(!active||!session||pending.current||unavailable||changed())return;
     pending.current=true;setBusy(true);setError('');
     try{
       const next=await session.rate(rating);
+      // Bind to the transaction's own snapshot, not a later store revision.
+      setRoundRevision(session.snapshot().revision);
       const active=document.activeElement;
       focusRequested.current=active===document.body||!!cardRef.current?.contains(active);
       setView(next);setChoices([]);
@@ -177,18 +184,21 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
     finally{pending.current=false;setBusy(false)}
   }
   function nextFree(){
+    if(!active||pending.current||unavailable||changed())return;
     try{if(session){const next=session.nextFree();focusRequested.current=true;setView(next)}}
     catch{setError('Hãy xem đáp án trước khi tiếp tục.')}
   }
   // The review view deliberately hides the answer until reveal. Resolve the
   // speech text from the validated catalog, never from learner-supplied text.
-  const speechWord=view?.revealed&&!view.done&&!stopped&&!busy
+  const speechWord=active&&view?.revealed&&!view.done&&!stopped&&!busy&&!unavailable
     ?catalog.lessons.flatMap(l=>l.words).find(w=>w.id===view.word?.id)
     :undefined;
   const progress=view?reviewProgress(view):null;
+  // Retain only round state within the mounted StudyHub. Unmount speech and all controls while away.
+  if(!active)return null;
   return <section className="panel">
     <h2>Smart Review · FSRS-6</h2>
-    <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch. Các đánh giá đã ghi vẫn được giữ khi kết thúc lượt.</p>
+    <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch. Chuyển chức năng trong phiên này giữ lượt ôn trong RAM; nếu tiến độ thay đổi, cần kết thúc lượt cũ. Rời màn hình Phiên học thử hoặc tải lại trang không khôi phục lượt ôn. Các đánh giá đã ghi vẫn được giữ khi kết thúc lượt.</p>
     <p id={modeHelpId} data-testid="review-mode-help">{startBlocked?'Hãy hoàn tất hoặc kết thúc lượt ôn hiện tại trước khi bắt đầu lượt mới.':'Chọn chế độ để bắt đầu lượt ôn.'}</p>
     <div className="study-actions" role="group" aria-label="Bắt đầu lượt ôn" aria-describedby={modeHelpId}><button disabled={startBlocked} onClick={()=>start('due')}>Ôn đến hạn</button><button disabled={startBlocked} onClick={()=>start('free')}>Luyện tự do</button></div>
     {view&&<section className="review-card" aria-label="Thẻ ôn" ref={cardRef}>
@@ -200,19 +210,19 @@ function SmartReview({catalog,store}:{catalog:Catalog;store:StudyStore}) {
       {view.done||stopped?<><p role="status" tabIndex={-1} ref={doneFocus}>{stopped?'Đã kết thúc lượt ôn.':view.total===0?'Không có thẻ phù hợp.':'Đã hoàn thành phiên ôn.'}</p><p data-testid="review-outcome">{reviewOutcome(view)}</p></>:<>
         <p>Thẻ {view.index+1}/{view.total}</p>
         <div className="hanzi" lang="zh-Hans">{view.word?.hanzi}</div>
-        {!view.revealed?<button ref={nextFocus} disabled={busy||view.conflict} onClick={reveal}>Hiện đáp án</button>:<>
+        {!view.revealed?<button ref={nextFocus} disabled={busy||unavailable} onClick={reveal}>Hiện đáp án</button>:<>
           <div role="group" aria-label="Đáp án thẻ ôn" tabIndex={-1} ref={answerFocus}>
             <p className="pinyin" lang="zh-Latn-pinyin">{view.word?.pinyin}</p><p><strong>{view.word?.meaning}</strong></p><p>{view.word?.note}</p>
           </div>
-          {view.mode==='free'?<button onClick={nextFree}>Thẻ tiếp theo</button>:<>
+          {view.mode==='free'?<button disabled={busy||unavailable} onClick={nextFree}>Thẻ tiếp theo</button>:<>
             <p>Chọn mức nhớ: Quên (không nhớ), Khó (nhớ nhưng khó), Tốt (nhớ được), Dễ (nhớ dễ dàng). Thời điểm dưới mỗi nút là dự kiến; FSRS tính lại khi đánh giá.</p>
             <div className="study-actions review-ratings" role="group" aria-label="Đánh giá mức nhớ">
-              {ratings.map(([rating,label])=><button key={rating} disabled={busy||view.conflict||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}
+              {ratings.map(([rating,label])=><button key={rating} disabled={busy||unavailable||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}
             </div>
           </>}
           {speechWord&&<LocalSpeech key={speechWord.id} words={[speechWord]}/>}
         </>}
-        {view.conflict&&<p>Tiến độ phiên đã thay đổi. Hãy kết thúc lượt này và bắt đầu lượt ôn mới.</p>}
+        {unavailable&&<p role="status" data-testid="review-round-conflict">Tiến độ phiên đã thay đổi. Hãy kết thúc lượt này và bắt đầu lượt ôn mới.</p>}
         <button className="review-stop" type="button" disabled={busy} onClick={stop}>Kết thúc lượt ôn</button>
         {busy&&<p role="status">Đang ghi vào phiên...</p>}
       </>}
@@ -284,7 +294,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       <section className="panel"><h2>Lộ trình phiên học</h2>{catalog.lessons.map(l=><p key={l.id}><button disabled={!isUnlocked(catalog,progress,l.id)} onClick={()=>setLessonId(l.id)}>{l.title}{state.completed.includes(l.id)?' · Hoàn thành':!isUnlocked(catalog,progress,l.id)?' · Đang khóa':''}</button></p>)}</section>
       {lesson&&<StudyLesson key={lesson.id} catalog={catalog} store={store} base={base} lesson={lesson}/>}
     </>}
-    {tab==='review'&&<SmartReview catalog={catalog} store={store}/>}
+    <SmartReview catalog={catalog} store={store} active={tab==='review'} baseRevision={base.revision}/>
     {tab==='mistakes'&&<section className="panel" aria-label="Sổ tay lỗi sai"><h2>Sổ tay lỗi sai</h2>
       <p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>
       {mistakes.length>0&&<p>Thử nhớ đáp án trước khi mở giải thích. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}

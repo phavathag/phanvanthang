@@ -10,6 +10,7 @@ export type ReviewView = {
 };
 type ReviewSession = {
   view():ReviewView;
+  snapshot():Snapshot;
   reveal():ReviewView;
   preview():{rating:Rating;due:number}[];
   nextFree():ReviewView;
