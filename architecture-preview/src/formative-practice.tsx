@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
-import {answerFormative,appendOrder,chooseMatch,matchReady,nextFormative,orderReady,startFormative,skipFormative,revealSkippedFormative,formativeSummary,type FormativeRound} from './formative-round';
+import {answerFormative,editFormativeOrdering,chooseMatch,matchReady,nextFormative,orderReady,startFormative,skipFormative,revealSkippedFormative,formativeSummary,type FormativeRound} from './formative-round';
 
 import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,clearFormativePinyinChoice,clearFormativeMatching,clearFormativeTyped,type FormativeDraft,type FormativeUIState} from './formative-draft';
 
@@ -96,11 +96,11 @@ export class FormativePractice extends React.Component<Props,UIState>{
             <p>Đây là bài luyện theo câu mẫu trong bài học, không đánh giá mọi cách diễn đạt có thể đúng.</p>
             <p aria-live="polite" data-testid="formative-order-draft">Đã chọn {ordering.length}/{task.tokens.length}: <span lang="zh-Hans">{ordering.map(i=>task.tokens[i]).join(' ')}</span></p>
             <div className="formative-order-tokens">
-              {task.tokens.map((token,i)=><button type="button" key={i} lang="zh-Hans" aria-disabled={ordering.includes(i)} onClick={()=>this.setState(old=>old.round===round&&!round.feedback?{...old,ordering:appendOrder(task,old.ordering,i),error:''}:null)}>{token}</button>)}
+              {task.tokens.map((token,i)=><button type="button" key={i} lang="zh-Hans" aria-disabled={ordering.includes(i)} onClick={()=>this.setState(old=>editFormativeOrdering(old,round,{kind:'append',index:i}))}>{token}</button>)}
             </div>
             <div className="study-actions">
-              <button type="button" aria-disabled={!ordering.length} onClick={()=>this.setState(old=>old.round===round&&!round.feedback&&old.ordering.length?{...old,ordering:old.ordering.slice(0,-1),error:''}:null)}>Bỏ từ cuối</button>
-              <button type="button" aria-disabled={!ordering.length} onClick={()=>this.setState(old=>old.round===round&&!round.feedback&&old.ordering.length?{...old,ordering:[],error:''}:null)}>Xóa thứ tự</button>
+              <button type="button" aria-disabled={!ordering.length} onClick={()=>this.setState(old=>editFormativeOrdering(old,round,{kind:'undo'}))}>Bỏ từ cuối</button>
+              <button type="button" aria-disabled={!ordering.length} onClick={()=>this.setState(old=>editFormativeOrdering(old,round,{kind:'clear'}))}>Xóa thứ tự</button>
             </div>
           </fieldset>:task.kind==='pinyin'?<fieldset disabled={!!round.feedback}>
             <legend>Chọn một đáp án</legend>

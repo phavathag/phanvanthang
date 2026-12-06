@@ -1,4 +1,5 @@
 import {gradePractice,practiceTasks,type Lesson,type PracticeTask} from '../../src/core/learning.ts';
+import type {FormativeUIState} from './formative-draft.ts';
 
 // React formative practice exposes matching, Pinyin, typing and sentence ordering.
 // Listening needs its own gated audio lifecycle; no result is persisted here.
@@ -64,4 +65,20 @@ export function appendOrder(task:Extract<FormativeTask,{kind:'order'}>,draft:rea
 }
 export function orderReady(task:Extract<FormativeTask,{kind:'order'}>,draft:readonly number[]):boolean {
   return draft.length===task.tokens.length&&orderDraftValid(task,draft);
+}
+
+export type FormativeOrderAction={kind:'append';index:number}|{kind:'undo'}|{kind:'clear'};
+/** Edit only the unresolved sentence draft. Unavailable controls are true no-ops. */
+export function editFormativeOrdering(state:FormativeUIState<FormativeRound>,round:FormativeRound,action:FormativeOrderAction):FormativeUIState<FormativeRound>|null {
+  const task=round.tasks[round.index];
+  if(state.round!==round||round.feedback!==null||state.compositionBase!==null||task?.kind!=='order'||!orderDraftValid(task,state.ordering))return null;
+  let ordering:number[];
+  if(action.kind==='append'){
+    ordering=appendOrder(task,state.ordering,action.index);
+    if(ordering.length!==state.ordering.length+1)return null;
+  }else if(action.kind==='undo'||action.kind==='clear'){
+    if(!state.ordering.length)return null;
+    ordering=action.kind==='undo'?state.ordering.slice(0,-1):[];
+  }else return null;
+  return {...state,ordering,error:''};
 }

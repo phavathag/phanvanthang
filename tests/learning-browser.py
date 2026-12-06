@@ -495,6 +495,18 @@ try:
                 assert sorted(buttons.all_inner_texts())==sorted(words)
                 assert buttons.all_inner_texts()!=words
             begin_order(start)
+            undo_order=formative.get_by_role('button',name='Bỏ từ cuối',exact=True)
+            clear_order=formative.get_by_role('button',name='Xóa thứ tự',exact=True)
+            empty_order=buttons.all_inner_texts()
+            for control in (undo_order,clear_order):
+                expect(control).to_have_attribute('aria-disabled','true')
+                control.focus()
+                page.keyboard.press('Enter')
+                expect(control).to_be_focused()
+                expect(draft).to_contain_text(f'Đã chọn 0/{len(words)}')
+                expect(check).to_be_disabled()
+                expect(outcome).to_have_count(0)
+            assert buttons.all_inner_texts()==empty_order
             first=formative.get_by_role('button',name=words[0],exact=True)
             first.focus()
             page.keyboard.press('Enter')
@@ -519,8 +531,27 @@ try:
             expect(draft).to_contain_text(f'Đã chọn 0/{len(words)}')
             first.click()
             formative.get_by_role('button',name=words[1],exact=True).click()
-            formative.get_by_role('button',name='Xóa thứ tự').click()
+            clear_order.focus()
+            page.keyboard.press('Enter')
+            expect(clear_order).to_be_focused()
             expect(draft).to_contain_text(f'Đã chọn 0/{len(words)}')
+            expect(clear_order).to_have_attribute('aria-disabled','true')
+            expect(undo_order).to_have_attribute('aria-disabled','true')
+            check.evaluate('(el) => el.form.requestSubmit()')
+            expect(outcome).to_have_count(0)
+            expect(check).to_be_disabled()
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(formative).to_have_count(0)
+            learn.focus()
+            page.keyboard.press('Enter')
+            expect(learn).to_be_focused()
+            expect(draft).to_contain_text(f'Đã chọn 0/{len(words)}')
+            expect(check).to_be_disabled()
+            expect(outcome).to_have_count(0)
+            assert buttons.all_inner_texts()==token_order
+            for button in buttons.all():
+                expect(button).to_have_attribute('aria-disabled','false')
+            assert export_state()==order_before
             for word in reversed(words):
                 formative.get_by_role('button',name=word,exact=True).click()
             expect(check).to_be_enabled()
