@@ -316,6 +316,13 @@ try:
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
             expect(page.get_by_text('15 phút · 6 thẻ ôn · 6 từ mới',exact=True)).to_be_visible()
             page.get_by_role('button',name='Ôn trước',exact=True).click()
+            # Session captures Date.now at start. Inject a reversible clock offset
+            # only for this round; no change to learner state or scheduler.
+            page.evaluate("""() => {
+                const native=Date.now,clock={offset:0,restore(){Date.now=native}};
+                window.__pvtReviewPredictionClock=clock;
+                Date.now=()=>native()+clock.offset;
+            }""")
             page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
             card=page.get_by_role('region',name='Thẻ ôn')
             show=card.get_by_role('button',name='Hiện đáp án',exact=True)
@@ -351,8 +358,49 @@ try:
             expect(progress_bar).to_have_attribute('max','6')
             before_stop=export_state()
             expect_modes(True)
-            show.click()
-            expect(answer_group).to_be_focused()
+            current_before=card.locator('.hanzi').inner_text()
+            revision_before=page.locator('p').filter(has_text='Revision phiên ').inner_text()
+            summary_before=page.get_by_test_id('study-summary').inner_text()
+            retry_prediction=card.get_by_role('button',name='Thử lại dự báo lịch ôn',exact=True)
+            prediction_ratings=card.get_by_role('group',name='Đánh giá mức nhớ').get_by_role('button')
+            try:
+                page.evaluate('window.__pvtReviewPredictionClock.offset=-86400000')
+                show.click()
+                expect(answer_group).to_be_focused()
+                expect(retry_prediction).to_be_enabled()
+                expect(page.get_by_role('alert')).to_contain_text('Không thể dự báo lịch ôn')
+                expect(prediction_ratings).to_have_count(4)
+                for button in prediction_ratings.all():
+                    expect(button).to_be_disabled()
+                    button.evaluate('(el)=>el.click()')
+                retry_prediction.click()
+                expect(retry_prediction).to_be_enabled()
+                expect(page.get_by_role('alert')).to_contain_text('Chưa ghi đánh giá')
+                for button in prediction_ratings.all():
+                    expect(button).to_be_disabled()
+                expect(card.locator('.hanzi')).to_have_text(current_before)
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+                expect(page.get_by_test_id('study-summary')).to_have_text(summary_before)
+                expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
+                page.evaluate('window.__pvtReviewPredictionClock.offset=0')
+                retry_prediction.focus()
+                page.keyboard.press('Enter')
+                expect(retry_prediction).to_have_count(0)
+                expect(answer_group).to_be_focused()
+                expect(page.get_by_role('alert')).to_have_count(0)
+                for button in prediction_ratings.all():
+                    expect(button).to_be_enabled()
+                expect(card.locator('.hanzi')).to_have_text(current_before)
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+                expect(page.get_by_test_id('study-summary')).to_have_text(summary_before)
+                expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
+            finally:
+                page.evaluate("""() => {
+                    const clock=window.__pvtReviewPredictionClock;
+                    clock.offset=0;clock.restore();delete window.__pvtReviewPredictionClock;
+                }""")
+            assert export_state()==before_stop, 'Prediction failure/retry changed learner state'
+            print('PASS',engine,'review prediction clock rollback, blocked ratings, same-card retry, focus and backup parity',flush=True)
             expect_modes(True)
             current=card.locator('.hanzi').inner_text()
             # Native disabled buttons must not restart or switch the active round.

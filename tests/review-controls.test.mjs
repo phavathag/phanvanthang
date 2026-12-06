@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {reviewStartBlocked,reviewRoundStale} from '../architecture-preview/src/review-controls.ts';
+import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from '../architecture-preview/src/review-controls.ts';
 
 test('initial and completed rounds permit starting either mode',()=>{
   assert.equal(reviewStartBlocked(null,false,false),false);
@@ -39,4 +39,31 @@ test('initial, stopped and completed rounds are not blocked by an old revision',
   assert.equal(reviewRoundStale(null,false,false,null,7),false);
   assert.equal(reviewRoundStale({done:false},true,false,5,7),false);
   assert.equal(reviewRoundStale({done:true},false,false,5,7),false);
+});
+
+test('predictions require a current revealed due card with no busy, conflict or stale state',()=>{
+  let cases=0,allowed=0;
+  assert.equal(reviewPredictionAllowed(null,false,false,false),false);
+  for(const mode of ['due','free'])for(const done of [false,true])for(const revealed of [false,true])for(const conflict of [false,true])for(const stopped of [false,true])for(const busy of [false,true])for(const stale of [false,true]){
+    const view={mode,done,revealed,conflict},before=structuredClone(view);
+    const expected=mode==='due'&&!done&&revealed&&!conflict&&!stopped&&!busy&&!stale;
+    assert.equal(reviewPredictionAllowed(view,stopped,busy,stale),expected);
+    assert.deepEqual(view,before);cases++;if(expected)allowed++;
+  }
+  assert.equal(cases,128);assert.equal(allowed,1);
+});
+test('four distinct valid predictions are copied without reordering or mutating the source',()=>{
+  const input=Object.freeze([Object.freeze({rating:4,due:8640000000000000}),Object.freeze({rating:1,due:0}),Object.freeze({rating:3,due:1000}),Object.freeze({rating:2,due:1000})]);
+  const result=readReviewPredictions(input);
+  assert.deepEqual(result,input);assert.notEqual(result,input);assert.notEqual(result[0],input[0]);
+  result[0].due=1;assert.equal(input[0].due,8640000000000000);
+});
+test('malformed prediction sets fail closed rather than enabling a partial or invalid rating',()=>{
+  const good=()=>[1,2,3,4].map(rating=>({rating,due:1000}));
+  const invalid=[null,{},[],good().slice(0,3),[...good(),{rating:4,due:1000}],new Array(4)];
+  for(const rating of [0,5,1.5,'1',null,undefined]){const input=good();input[0].rating=rating;invalid.push(input);}
+  for(const due of [-1,1.5,NaN,Infinity,8640000000000001,'1000',null,undefined]){const input=good();input[0].due=due;invalid.push(input);}
+  const duplicate=good();duplicate[3].rating=1;invalid.push(duplicate);
+  for(const input of invalid)assert.throws(()=>readReviewPredictions(input));
+  assert.equal(invalid.length,21);
 });

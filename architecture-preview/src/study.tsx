@@ -17,7 +17,7 @@ import type {FormativeRound} from './formative-round';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
-import {reviewStartBlocked,reviewRoundStale} from './review-controls';
+import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
 import {MAX_BACKUP_BYTES} from '../../src/backup-input';
 
@@ -156,6 +156,7 @@ function SmartReview({catalog,store,active,baseRevision}:{catalog:Catalog;store:
   const startBlocked=reviewStartBlocked(view,stopped,busy);
   const stale=reviewRoundStale(view,stopped,busy,roundRevision,baseRevision);
   const unavailable=!!view?.conflict||stale;
+  const predictionAllowed=reviewPredictionAllowed(view,stopped,busy,stale);
   const changed=()=>reviewRoundStale(view,stopped,busy,roundRevision,store.getSnapshot().revision);
   useEffect(()=>{
     if(!active){focusRequested.current=false;return;}
@@ -176,13 +177,26 @@ function SmartReview({catalog,store,active,baseRevision}:{catalog:Catalog;store:
     // Keep the completed results visible; abandoning the current card is not a rating.
     setSession(null);setChoices([]);setStopped(true);setError('');focusRequested.current=true;
   }
+  function loadPredictions(current:NonNullable<typeof session>):boolean {
+    setChoices([]);
+    try{setChoices(readReviewPredictions(current.preview()));return true}
+    catch{setError('Không thể dự báo lịch ôn. Hãy kiểm tra đồng hồ thiết bị rồi thử lại. Chưa ghi đánh giá.');return false}
+  }
   function reveal(){
-    if(!active||!session||pending.current||unavailable||changed())return;
-    try{const next=session.reveal();focusRequested.current=true;setView(next);setChoices(next.mode==='due'?session.preview():[])}
-    catch{setError('Không thể mở đáp án hoặc dự báo lịch ôn.')}
+    if(!active||!session||pending.current||unavailable||changed()||!view||view.done||view.revealed||stopped)return;
+    setError('');setChoices([]);
+    try{
+      const next=session.reveal();focusRequested.current=true;setView(next);
+      if(next.mode==='due')loadPredictions(session);
+    }catch{setError('Không thể mở đáp án.')}
+  }
+  function retryPredictions(){
+    if(!active||!session||pending.current||!predictionAllowed||changed()||choices.length!==0)return;
+    setError('');
+    if(loadPredictions(session))answerFocus.current?.focus();
   }
   async function rate(rating:Rating){
-    if(!active||!session||pending.current||unavailable||changed())return;
+    if(!active||!session||pending.current||!predictionAllowed||changed()||choices.length!==4||!choices.some(c=>c.rating===rating))return;
     pending.current=true;setBusy(true);setError('');
     try{
       const next=await session.rate(rating);
@@ -229,8 +243,9 @@ function SmartReview({catalog,store,active,baseRevision}:{catalog:Catalog;store:
           {view.mode==='free'?<button disabled={busy||unavailable} onClick={nextFree}>Thẻ tiếp theo</button>:<>
             <p>Chọn mức nhớ: Quên (không nhớ), Khó (nhớ nhưng khó), Tốt (nhớ được), Dễ (nhớ dễ dàng). Thời điểm dưới mỗi nút là dự kiến; FSRS tính lại khi đánh giá.</p>
             <div className="study-actions review-ratings" role="group" aria-label="Đánh giá mức nhớ">
-              {ratings.map(([rating,label])=><button key={rating} disabled={busy||unavailable||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}
+              {ratings.map(([rating,label])=><button key={rating} disabled={!predictionAllowed||choices.length!==4} onClick={()=>void rate(rating)}>{label}{choices.find(c=>c.rating===rating)&&<small>{date(choices.find(c=>c.rating===rating)!.due)}</small>}</button>)}
             </div>
+            {predictionAllowed&&choices.length===0&&<button type="button" onClick={retryPredictions}>Thử lại dự báo lịch ôn</button>}
           </>}
           {speechWord&&<LocalSpeech key={speechWord.id} words={[speechWord]}/>}
         </>}
