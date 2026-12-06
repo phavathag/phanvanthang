@@ -47,3 +47,6 @@ Số PDF 1-based; số trang in trong ngoặc. Chỉ dùng với đúng digest P
 - 8 số mục khác là đối chiếu reference ↔ pinned Project PDF, chưa so public revision. **Không cộng vào 50 disputed HSK1/2 public-versus-Project rows** trong [HSK_SOURCE_REVISION_CONFLICT](HSK_SOURCE_REVISION_CONFLICT.md). Không đổi pin hoặc ID, không gắn official scope cho toàn bộ 500 mục.
 
 Không thêm dependency/runtime, không chạy browser/device/native/audio/IME mới trong milestone docs-only. Git ls-remote thực tế fail DNS; dùng GitHub connector để đọc và commit tài liệu. Kiểm tra CI theo SHA riêng; synthetic tests từ milestone trước không thay thế visual review này.
+
+## Separate follow-up — multi-reading matches (2026-12-06)
+[Batch 01](HSK3_MULTIPLE_READING_REVIEW_BATCH_01.md) reviews 15 of the distinct 37 multi-reading matches, proposes four unimplemented meaning clarifications, leaves 22 pending. It does not resolve the meaning/audio/rights/authority gates of these 19 differences or change their recorded numbers.

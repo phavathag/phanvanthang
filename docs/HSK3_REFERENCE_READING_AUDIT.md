@@ -39,3 +39,6 @@ Local Python 3.13.5: 6/6 synthetic unittest PASS, không skip, CLI chạy 2 lầ
 
 ## Follow-up — Project syllabus evidence (2026-12-06)
 Xem [HSK3_READING_SOURCE_RECONCILIATION](HSK3_READING_SOURCE_RECONCILIATION.md): 19/19 NFC Pinyin matches with exact pinned Project PDF, verified rendered rows across 8 pages. 8 reference-to-Project number differences, not public-versus-Project conflicts. Không thay kết quả audit CC-CEDICT hoặc coi 19 mục đã duyệt; 37 multiple readings vẫn cần sense review.
+
+## Follow-up — multiple-reading batch 01 (2026-12-06)
+[HSK3_MULTIPLE_READING_REVIEW_BATCH_01](HSK3_MULTIPLE_READING_REVIEW_BATCH_01.md): first 15 of 37 multiple matches, 15/15 pinned Project reading/number/POS/base level match, four draft scope/meaning clarifications, eleven retain in narrow reviewed scope, 22 remaining. No additional IDs counted toward the 500 and no approval/import. The separate 19 differences retain their prior reconciliation and open review requirements.
