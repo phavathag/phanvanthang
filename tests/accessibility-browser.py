@@ -46,7 +46,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.35' in body
+    assert 'Phiên bản preview: dev.20.36' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -98,7 +98,11 @@ def speech_contract(page):
     assert page.evaluate('window.__pvtSpeechQA.calls') == [
         {'text':hanzi,'lang':'zh-CN','voice':'local Mandarin','local':True,'rate':1}
     ]
+    page.evaluate('() => { window.__pvtSpeechQA.old = window.__pvtSpeechQA.last; }')
     slow.click()
+    page.evaluate('() => { window.__pvtSpeechQA.old.onend(); window.__pvtSpeechQA.old.onerror(); }')
+    expect(stop).to_be_enabled()
+    expect(status).to_contain_text('Đã yêu cầu phát giọng cục bộ')
     assert page.evaluate('window.__pvtSpeechQA.calls[1]') == {
         'text':hanzi,'lang':'zh-CN','voice':'local Mandarin','local':True,'rate':0.75}
     assert page.evaluate('window.__pvtSpeechQA.cancels') == 1
@@ -117,6 +121,20 @@ def speech_contract(page):
     expect(status).to_contain_text('Không chuyển sang giọng từ xa')
     expect(stop).to_be_disabled()
     assert page.evaluate('window.__pvtSpeechQA.calls.length') == 4
+    # Failed native cancellation must block replay and leave stop available.
+    play.click()
+    page.evaluate('() => { window.__pvtSpeechQA.failCancel = true; }')
+    stop.click()
+    expect(stop).to_be_enabled()
+    expect(status).to_contain_text('Không dừng được')
+    slow.click()
+    expect(status).to_contain_text('Không phát được')
+    expect(stop).to_be_enabled()
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == 5
+    page.evaluate('() => { window.__pvtSpeechQA.failCancel = false; }')
+    stop.click()
+    expect(stop).to_be_disabled()
+    expect(status).to_contain_text('Đã dừng')
     # Leave a request active so route change exercises cleanup.
     play.click()
     return page.evaluate('window.__pvtSpeechQA.cancels')
@@ -252,14 +270,14 @@ def run(browser, engine, base):
         class Utterance {
             constructor(text){this.text=text;this.voice=null;this.lang='';this.rate=1}
         }
-        const qa={voices:[],calls:[],cancels:0,last:null,Constructor:Utterance};
+        const qa={voices:[],calls:[],cancels:0,last:null,failCancel:false,Constructor:Utterance};
         window.__pvtSpeechQA=qa;
         Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,writable:true,value:Utterance});
         Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
             getVoices:()=>qa.voices.slice(),
             speak(u){qa.last=u;qa.calls.push({text:u.text,lang:u.lang,voice:u.voice?.name,
                 local:u.voice?.localService,rate:u.rate})},
-            cancel(){qa.cancels++;qa.last?.onerror?.()}
+            cancel(){qa.cancels++;if(qa.failCancel)throw Error('synthetic cancel failure');qa.last?.onerror?.()}
         }});
     })()""")
     try:
