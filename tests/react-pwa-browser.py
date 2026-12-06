@@ -8,6 +8,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from preview_http import PreviewHandler, stop_origin
 from pwa_foreign_qa import foreign_worker_contract
+from pwa_draft_qa import start_unsubmitted_drafts, park_drafts, resume_drafts, assert_unsubmitted_drafts, assert_restored_without_drafts
 
 ROOT=Path(__file__).resolve().parents[1]
 DIST=ROOT/'architecture-preview/dist-pwa'
@@ -213,6 +214,11 @@ def contract(browser,engine):
         assert original['state']['schema']==3 and len(original['state']['reviewLog'])==1
         page.get_by_label('Tự động lưu trong phiên này').check()
         offline_practice(page,original)
+        draft=start_unsubmitted_drafts(page)
+        park_drafts(page)
+        resume_drafts(page,draft)
+        expect(page.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 1 · Phiên đã được lưu')
+        assert backup(page)==original, 'Offline unfinished drafts entered backup'
         page.get_by_role('button',name='Cài đặt',exact=True).click()
         page.get_by_label('Phút mỗi buổi').select_option('25')
         expect(page.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 2 · Phiên đã được lưu',timeout=15000)
@@ -224,12 +230,14 @@ def contract(browser,engine):
         page.get_by_role('button',name='Mở tiến độ đã lưu',exact=True).click()
         expect(page.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 2 · Phiên đã được lưu')
         assert backup(page)==updated
+        assert_restored_without_drafts(page)
+        assert backup(page)==updated, 'Opening lesson after reload changed persisted progress'
         expect(page.get_by_label('Tự động lưu trong phiên này')).not_to_be_checked()
         assert page.evaluate('navigator.serviceWorker.controller !== null')
         assert page.evaluate("""async()=>await (await (await caches.open('pvt-unrelated-qa')).match('/unrelated-sentinel')).text()==='keep'""")
         assert not errors,errors
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-        print('PASS',engine,'origin refused; offline new URL, learning, real FSRS, lazy Dexie, autosave, reload and backup parity',flush=True)
+        print('PASS',engine,'origin refused; offline learning, unfinished draft tab resume, draft-free restore, real FSRS, lazy Dexie, autosave and backup parity',flush=True)
     finally:
         context.close()
         if not stopped:

@@ -11,6 +11,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from preview_http import PreviewHandler, stop_origin
 from preview_build_id_qa import expected_preview_build_id
+from pwa_draft_qa import start_unsubmitted_drafts, park_drafts, resume_drafts, assert_unsubmitted_drafts, assert_restored_without_drafts
 
 ROOT=Path(__file__).resolve().parents[1]
 PREVIEW_BUILD_ID=expected_preview_build_id(ROOT)
@@ -67,6 +68,9 @@ def contract(browser,engine):
             page.get_by_role('region',name='Thẻ ôn').get_by_role('button',name='Tốt',exact=False).click()
             expect(page.get_by_test_id('study-summary')).to_contain_text('1 lượt ôn FSRS')
             before=backup(page)
+            draft=start_unsubmitted_drafts(page)
+            assert backup(page)==before, 'Unfinished drafts entered backup before update'
+            park_drafts(page)
             page.evaluate("""()=>{window.qaControllerChanges=0;window.qaOldController=navigator.serviceWorker.controller;
                 navigator.serviceWorker.addEventListener('controllerchange',()=>window.qaControllerChanges++);}""")
             # The first version remains open with unsaved data when the new one is served.
@@ -80,6 +84,8 @@ def contract(browser,engine):
             }""",base)
             expect(page.get_by_test_id('pwa-build-id')).to_have_text(f'PWA build: {PREVIEW_BUILD_ID}')
             assert backup(page)==before,'Update lost unsaved RAM data'
+            resume_drafts(page,draft)
+            assert backup(page)==before, 'Resuming drafts during update changed committed progress'
             # A second controlled tab must still load the old shell while the new worker waits.
             sibling=new_page()
             sibling.goto(base+'#/profile')
@@ -88,6 +94,7 @@ def contract(browser,engine):
             page.get_by_role('button',name='Lưu tiến độ trên thiết bị',exact=True).click()
             expect(page.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 1 · Phiên đã được lưu')
             assert backup(page)==before
+            assert_unsubmitted_drafts(page,draft)
             page.close()
             # Closing only one of two tabs must not activate the new worker.
             assert sibling.evaluate("""async base=>!!(await navigator.serviceWorker.getRegistration(base)).waiting""",base)
@@ -106,6 +113,8 @@ def contract(browser,engine):
             new.get_by_role('button',name='Mở tiến độ đã lưu').click()
             expect(new.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 1 · Phiên đã được lưu')
             assert backup(new)==before,'Persisted V3 state changed across update'
+            assert_restored_without_drafts(new)
+            assert backup(new)==before, 'Opening restored lesson changed persisted progress'
             actual=new.evaluate("""async base=>{
                 const names=(await caches.keys()).filter(n=>n.startsWith('pvt-react-preview-'));
                 if(names.length!==1)throw Error('Wrong precache count');
@@ -121,7 +130,7 @@ def contract(browser,engine):
             assert actual==EXPECTED,'New cache differs from generated build or old entries retained'
             assert observer.evaluate("""async()=>await (await (await caches.open('unrelated-pvt-update-qa')).match('/sentinel')).text()==='preserve'""")
             assert not errors,errors
-            print('PASS',engine,'two-version waiting update, no forced reload, all tabs close, offline new build, SHA-256 precache, V3/FSRS unchanged',flush=True)
+            print('PASS',engine,'two-version waiting update, retained unfinished drafts, draft-free restore, no forced reload, all tabs close, offline new build, SHA-256 precache, V3/FSRS unchanged',flush=True)
         finally:
             context.close()
             if not stopped:
