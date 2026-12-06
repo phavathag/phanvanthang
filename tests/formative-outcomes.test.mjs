@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gradePractice} from '../src/core/learning.ts';
-import {startFormative,answerFormative,skipFormative,nextFormative,formativeSummary} from '../architecture-preview/src/formative-round.ts';
+import {startFormative,answerFormative,skipFormative,revealSkippedFormative,nextFormative,formativeSummary} from '../architecture-preview/src/formative-round.ts';
 import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft} from '../architecture-preview/src/formative-draft.ts';
 
 const catalog=JSON.parse(readFileSync(new URL('../content/foundation.json',import.meta.url),'utf8'));
@@ -47,6 +47,7 @@ function checkAllPaths(initial,kinds){
     assert.equal(round.tasks,initial.tasks);
     assert.equal(round.seed,initial.seed);
     assert.equal(nextFormative(round),round);
+    assert.equal(revealSkippedFormative(round),round);
     const task=round.tasks[round.index];
     if(!task){
       assert.equal(round.index,total);
@@ -67,8 +68,19 @@ function checkAllPaths(initial,kinds){
       assert.equal(resolved.index,round.index);
       assert.equal(resolved.correct,c);
       assert.equal(resolved.skipped,s);
-      if(outcome==='skip')assert.deepEqual(resolved.feedback,{skipped:true});
-      else assert.deepEqual(resolved.feedback,gradePractice(task,outcome==='correct'?right:bad));
+      if(outcome==='skip'){
+        assert.deepEqual(resolved.feedback,{skipped:true});
+        const revealed=deepFreeze(revealSkippedFormative(remount(resolved)));
+        assert.deepEqual(revealed.feedback,{skipped:true,reference:gradePractice(task,right).expected});
+        assert.deepEqual({...revealed,feedback:resolved.feedback},resolved);
+        assert.equal(revealSkippedFormative(revealed),revealed);
+        assert.equal(skipFormative(revealed),revealed);
+        assert.equal(answerFormative(revealed,null),revealed);
+        assert.deepEqual(nextFormative(remount(revealed)),nextFormative(resolved));
+      }else{
+        assert.deepEqual(resolved.feedback,gradePractice(task,outcome==='correct'?right:bad));
+        assert.equal(revealSkippedFormative(resolved),resolved);
+      }
       assert.equal(skipFormative(resolved),resolved);
       assert.equal(answerFormative(resolved,null),resolved);
       const next=nextFormative(remount(resolved));

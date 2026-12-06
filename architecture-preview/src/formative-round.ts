@@ -5,7 +5,7 @@ import {gradePractice,practiceTasks,type Lesson,type PracticeTask} from '../../s
 export type FormativeTask = (Extract<PracticeTask,{kind:'pinyin'|'listen'}>&{kind:'pinyin'}) | Extract<PracticeTask,{kind:'type'|'match'|'order'}>;
 export type FormativeRound = {
   seed:number;tasks:readonly FormativeTask[];index:number;correct:number;skipped:number;
-  feedback:ReturnType<typeof gradePractice>|{skipped:true}|null;
+  feedback:ReturnType<typeof gradePractice>|{skipped:true;reference?:string}|null;
 };
 export function startFormative(lesson:Lesson,seed:number):FormativeRound {
   const tasks=practiceTasks(lesson,seed).filter((task):task is FormativeTask=>task.kind==='match'||task.kind==='pinyin'||task.kind==='type'||task.kind==='order');
@@ -20,6 +20,14 @@ export function answerFormative(round:FormativeRound,response:number|string|numb
 export function skipFormative(round:FormativeRound):FormativeRound {
   if(!round.tasks[round.index]||round.feedback)return round;
   return {...round,feedback:{skipped:true},skipped:round.skipped+1};
+}
+/** A skipped question may reveal its canonical reference without grading. */
+export function revealSkippedFormative(round:FormativeRound):FormativeRound {
+  const task=round.tasks[round.index],feedback=round.feedback;
+  if(!task||!feedback||!('skipped' in feedback)||feedback.reference!==undefined)return round;
+  const reference=task.kind==='match'?task.pairs.map(p=>p.hanzi+' = '+p.meaning).join('; '):
+    task.kind==='order'?task.expected.join(''):task.kind==='type'?task.expected:task.options[task.answer];
+  return {...round,feedback:{skipped:true,reference}};
 }
 export function nextFormative(round:FormativeRound):FormativeRound {
   if(!round.feedback||round.index>=round.tasks.length)return round;

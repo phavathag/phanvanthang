@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
-import {answerFormative,appendOrder,chooseMatch,matchReady,nextFormative,orderReady,startFormative,skipFormative,formativeSummary,type FormativeRound} from './formative-round';
+import {answerFormative,appendOrder,chooseMatch,matchReady,nextFormative,orderReady,startFormative,skipFormative,revealSkippedFormative,formativeSummary,type FormativeRound} from './formative-round';
 
 import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,type FormativeDraft,type FormativeUIState} from './formative-draft';
 
@@ -42,6 +42,13 @@ export class FormativePractice extends React.Component<Props,UIState>{
       return skipped===round?null:{...empty(),round:skipped};
     });
   }
+  private revealSkipped(round:FormativeRound){
+    this.setState(old=>{
+      if(old.round!==round)return null;
+      const revealed=revealSkippedFormative(round);
+      return revealed===round?null:{...old,round:revealed};
+    });
+  }
   private advance(round:FormativeRound){
     this.setState(old=>old.round===round&&round.feedback?{...empty(),round:nextFormative(round)}:null);
   }
@@ -51,7 +58,7 @@ export class FormativePractice extends React.Component<Props,UIState>{
     const task=round?.tasks[round.index];
     return <section className="panel formative-practice" aria-label="Luyện tập không ghi điểm">
       <h3 id={this.props.headingId} tabIndex={-1} data-lesson-heading="">Luyện tập không ghi điểm</h3>
-      <p>Luyện ghép chữ Hán với nghĩa, Pinyin, gõ chữ Hán và sắp xếp câu theo mẫu khi có dữ liệu. Kết quả chỉ dùng tự luyện, không ghi vào tiến độ, điểm kiểm tra hay lịch FSRS. Luyện nghe nằm ở khu vực riêng. Nếu chưa biết đáp án, bạn có thể bỏ qua câu; câu bỏ qua được thống kê riêng, không tính sai.</p>
+      <p>Luyện ghép chữ Hán với nghĩa, Pinyin, gõ chữ Hán và sắp xếp câu theo mẫu khi có dữ liệu. Kết quả chỉ dùng tự luyện, không ghi vào tiến độ, điểm kiểm tra hay lịch FSRS. Luyện nghe nằm ở khu vực riêng. Nếu chưa biết đáp án, bạn có thể bỏ qua câu; câu bỏ qua được thống kê riêng, không tính sai. Bạn có thể xem đáp án mẫu sau khi bỏ qua hoặc chuyển ngay sang câu tiếp theo.</p>
       <p>Bản nháp luyện tập giữ trong RAM khi chuyển chức năng cùng bài; phần đang ghép chữ bằng bộ gõ chưa xác nhận sẽ không được giữ. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp.</p>
       {!this.props.lesson.practiceSentences?.length&&<p>Bài này chưa có câu mẫu sắp xếp.</p>}
       {!round?<button type="button" ref={this.captureFocus} onClick={this.start}>Bắt đầu luyện tập</button>:!task?<>
@@ -86,7 +93,12 @@ export class FormativePractice extends React.Component<Props,UIState>{
         </form>
         {!round.feedback&&<button type="button" disabled={composing} onClick={()=>this.skip(round)}>Bỏ qua câu luyện tập</button>}
         {error&&<p role="alert">{error}</p>}
-        {round.feedback&&<>{'skipped' in round.feedback?<p role="status" tabIndex={-1} ref={this.captureFocus}>Đã bỏ qua. Không tính là câu sai.</p>:task.kind==='match'?<div role="status" tabIndex={-1} ref={this.captureFocus}><p>{round.feedback.correct?'Đúng.':'Chưa đúng.'} Đáp án:</p><ul>{task.pairs.map((pair,i)=><li key={i}><span lang="zh-Hans">{pair.hanzi}</span> = <span lang="vi">{pair.meaning}</span> ({task.options[matching[i]]===pair.meaning?'Đúng':'Chưa đúng'})</li>)}</ul></div>:task.kind==='order'?<div role="status" tabIndex={-1} ref={this.captureFocus}><p>{round.feedback.correct?'Khớp mẫu.':'Chưa khớp mẫu.'} Câu mẫu: <span lang="zh-Hans">{round.feedback.expected}</span></p><p>{this.props.lesson.practiceSentences?.find(s=>`${this.props.lesson.id}-${s.id}`===task.id)?.explanation}</p></div>:<p role="status" tabIndex={-1} ref={this.captureFocus}>{round.feedback.correct?'Đúng.':'Chưa đúng.'} Đáp án: <span lang={task.kind==='pinyin'?'zh-Latn-pinyin':'zh-Hans'}>{round.feedback.expected}</span></p>}<button type="button" onClick={()=>this.advance(round)}>Câu tiếp theo</button></>}
+        {round.feedback&&<>{'skipped' in round.feedback?<div role="status" tabIndex={-1} ref={this.captureFocus}>
+          <p>Đã bỏ qua. Không tính là câu sai.</p>
+          {round.feedback.reference!==undefined&&<div data-testid="formative-skip-reference">
+            {task.kind==='match'?<><p>Đáp án mẫu:</p><ul>{task.pairs.map((pair,i)=><li key={i}><span lang="zh-Hans">{pair.hanzi}</span> = <span lang="vi">{pair.meaning}</span></li>)}</ul></>:task.kind==='order'?<><p>Câu mẫu: <span lang="zh-Hans">{round.feedback.reference}</span></p><p>{this.props.lesson.practiceSentences?.find(s=>`${this.props.lesson.id}-${s.id}`===task.id)?.explanation}</p></>:<p>Đáp án mẫu: <span lang={task.kind==='pinyin'?'zh-Latn-pinyin':'zh-Hans'}>{round.feedback.reference}</span></p>}
+          </div>}
+        </div>:task.kind==='match'?<div role="status" tabIndex={-1} ref={this.captureFocus}><p>{round.feedback.correct?'Đúng.':'Chưa đúng.'} Đáp án:</p><ul>{task.pairs.map((pair,i)=><li key={i}><span lang="zh-Hans">{pair.hanzi}</span> = <span lang="vi">{pair.meaning}</span> ({task.options[matching[i]]===pair.meaning?'Đúng':'Chưa đúng'})</li>)}</ul></div>:task.kind==='order'?<div role="status" tabIndex={-1} ref={this.captureFocus}><p>{round.feedback.correct?'Khớp mẫu.':'Chưa khớp mẫu.'} Câu mẫu: <span lang="zh-Hans">{round.feedback.expected}</span></p><p>{this.props.lesson.practiceSentences?.find(s=>`${this.props.lesson.id}-${s.id}`===task.id)?.explanation}</p></div>:<p role="status" tabIndex={-1} ref={this.captureFocus}>{round.feedback.correct?'Đúng.':'Chưa đúng.'} Đáp án: <span lang={task.kind==='pinyin'?'zh-Latn-pinyin':'zh-Hans'}>{round.feedback.expected}</span></p>}{'skipped' in round.feedback&&round.feedback.reference===undefined&&<button type="button" onClick={()=>this.revealSkipped(round)}>Xem đáp án mẫu</button>}<button type="button" onClick={()=>this.advance(round)}>Câu tiếp theo</button></>}
       </>}
       {round&&<div className="study-actions"><button type="button" onClick={()=>this.setState(empty())}>Kết thúc luyện tập</button></div>}
     </section>;

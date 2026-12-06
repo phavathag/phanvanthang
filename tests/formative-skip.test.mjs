@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {answerFormative,skipFormative,nextFormative,formativeSummary} from '../architecture-preview/src/formative-round.ts';
+import {answerFormative,skipFormative,revealSkippedFormative,nextFormative,formativeSummary} from '../architecture-preview/src/formative-round.ts';
 
 // Synthetic state; no catalog, scheduler or storage is involved.
 const task={id:'fixture',kind:'type',prompt:'Fixture',expected:'甲'};
@@ -32,4 +32,31 @@ test('all skipped and no eligible tasks have distinct summaries',()=>{
   assert.equal(formativeSummary(round),'Hoàn thành lượt luyện: Không trả lời câu nào · Bỏ qua 3/3 câu');
   assert.equal(formativeSummary(fresh(0)),'Không có câu luyện phù hợp trong bài này.');
   assert.equal(skipFormative(round),round);
+});
+
+test('skipped reference is opt-in, canonical, immutable and does not resolve again',()=>{
+  const fixtures=[
+    [{kind:'match',pairs:[{hanzi:'A',meaning:'one'},{hanzi:'B',meaning:'two'}],options:['two','one']},'A = one; B = two'],
+    [{kind:'pinyin',options:['a','b','c'],answer:1},'b'],
+    [{kind:'type',expected:'A'},'A'],
+    [{kind:'order',tokens:['B','A'],expected:['A','B']},'AB']
+  ];
+  for(const [task,reference] of fixtures){
+    const round={...fresh(1),tasks:[task]};
+    assert.equal(revealSkippedFormative(round),round);
+    const hidden=skipFormative(round),before=structuredClone(hidden);
+    Object.freeze(hidden.feedback);Object.freeze(hidden);
+    const revealed=revealSkippedFormative(hidden);
+    assert.deepEqual(hidden,before);
+    assert.deepEqual(revealed,{...hidden,feedback:{skipped:true,reference}});
+    assert.equal(revealed.tasks,hidden.tasks);
+    assert.equal(revealSkippedFormative(revealed),revealed);
+    assert.equal(skipFormative(revealed),revealed);
+    assert.equal(answerFormative(revealed,null),revealed);
+    assert.deepEqual(nextFormative(revealed),nextFormative(hidden));
+    const exhausted=nextFormative(revealed);
+    assert.equal(revealSkippedFormative(exhausted),exhausted);
+    const graded={...round,feedback:{correct:true,expected:reference},correct:1};
+    assert.equal(revealSkippedFormative(graded),graded);
+  }
 });
