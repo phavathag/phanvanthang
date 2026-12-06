@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {practiceTasks,gradePractice} from '../src/core/learning.ts';
-import {startListening,listeningWord,beginListening,noticeListening,listeningReady,answerListening,skipListening,revealSkippedListening} from '../architecture-preview/src/listening-round.ts';
+import {startListening,listeningWord,beginListening,noticeListening,listeningReady,answerListening,skipListening,revealSkippedListening,clearListeningChoice} from '../architecture-preview/src/listening-round.ts';
 
 const catalog=JSON.parse(readFileSync(new URL('../content/foundation.json',import.meta.url),'utf8'));
 const notice=(kind,active=false)=>({kind,active});
@@ -85,4 +85,77 @@ test('Foundation listening targets, all choices, replay and skip references pres
   assert.equal(skips,rounds*8);
   assert.ok(graded>=rounds*2);
   console.log(`Checked ${rounds} seeded rounds, ${graded} graded choices and ${skips} skip/reveal paths.`);
+});
+
+test('Foundation listening clear/reselect after first or repeated completion preserves grade and skip outcomes',()=>{
+  let rounds=0,completions=0,clears=0,graded=0,correct=0,skips=0,replayPaths=0;
+  let expectedClears=0,expectedGrades=0;
+  const finish=round=>freeze(noticeListening(noticeListening(beginListening(round),notice('playing',true)),notice('completed')));
+  for(const lesson of freeze(catalog.lessons))for(const seed of [...Array.from({length:128},(_,i)=>i),65535,4294967295]){
+    const initial=freeze(startListening(lesson,seed)),task=initial.task;
+    assert.ok(task);
+    const word=listeningWord(lesson,initial);
+    assert.ok(word);
+    const heard=finish(initial),heardAgain=finish(heard);
+    assert.notEqual(heard,heardAgain);
+    expectedClears+=2*task.options.length;
+    expectedGrades+=2*task.options.length**2;
+    for(const round of [heard,heardAgain]){
+      assert.equal(round.task,task);
+      assert.equal(listeningReady(round),true);
+      for(const choice of task.options.keys()){
+        const selected=freeze({round,choice});
+        const cleared=freeze(clearListeningChoice(selected,round));
+        assert.deepEqual(cleared,{round,choice:null});
+        assert.equal(cleared.round,round);
+        assert.equal(cleared.round.notice,round.notice);
+        assert.equal(cleared.round.seed,seed);
+        assert.equal(listeningWord(lesson,cleared.round),word);
+        assert.equal(selected.choice,choice);
+        assert.equal(clearListeningChoice(cleared,round),null);
+        assert.equal(clearListeningChoice(selected,round===heard?heardAgain:heard),null);
+        for(const replacement of task.options.keys()){
+          const reselected=freeze({...cleared,choice:replacement});
+          const result=freeze(answerListening(reselected.round,reselected.choice));
+          assert.deepEqual(result,answerListening(round,replacement));
+          assert.deepEqual(result.result,{kind:'graded',...gradePractice(task,replacement)});
+          assert.equal(result.result.correct,replacement===task.answer);
+          assert.equal(clearListeningChoice({round:result,choice:replacement},result),null);
+          assertTerminal(lesson,result);
+          graded++;correct+=Number(result.result.correct);
+        }
+        const skipped=freeze(skipListening(cleared.round));
+        assert.deepEqual(skipped,skipListening(round));
+        const revealed=freeze(revealSkippedListening(lesson,skipped));
+        assert.deepEqual(revealed,{...skipped,result:{kind:'skipped',referenceShown:true}});
+        assert.equal(listeningWord(lesson,revealed),word);
+        for(const terminal of [skipped,revealed])assert.equal(clearListeningChoice({round:terminal,choice},terminal),null);
+        assertTerminal(lesson,revealed);
+        skips++;
+        const replay=freeze(beginListening(cleared.round));
+        assert.equal(replay.task,task);
+        assert.equal(listeningReady(replay),false);
+        assert.equal(noticeListening(replay,notice('completed')),replay);
+        assert.equal(answerListening(replay,choice),replay);
+        assert.equal(clearListeningChoice({round:replay,choice},round),null);
+        assert.equal(clearListeningChoice({round:replay,choice},replay),null);
+        const replayed=finish(replay);
+        assert.equal(listeningReady(replayed),true);
+        assert.equal(clearListeningChoice({round:replayed,choice},round),null);
+        assert.deepEqual(clearListeningChoice({round:replayed,choice},replayed),{round:replayed,choice:null});
+        replayPaths++;clears++;
+      }
+      completions++;
+    }
+    rounds++;
+  }
+  assert.equal(rounds,catalog.lessons.length*130);
+  assert.equal(completions,rounds*2);
+  assert.equal(clears,expectedClears);
+  assert.equal(graded,expectedGrades);
+  assert.equal(correct,clears);
+  assert.equal(skips,clears);
+  assert.equal(replayPaths,clears);
+  assert.ok(clears>=completions*2&&graded>=clears*2);
+  console.log(`Checked listening clear: ${rounds} rounds, ${completions} completions, ${clears} initial clears, ${graded} graded reselections (${correct} correct), ${skips} skip/reveal and ${replayPaths} replay paths.`);
 });
