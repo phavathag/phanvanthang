@@ -1,17 +1,17 @@
 /** Build a distinct, portable PWA preview without modifying the normal dist. */
 import {build} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
-import {cpSync,copyFileSync,existsSync,mkdirSync,rmSync,writeFileSync} from 'node:fs';
+import {cpSync,copyFileSync,existsSync,mkdirSync,rmSync,readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import baseConfig from '../vite.config.mjs';
+import {pwaBuildId} from './build-id.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const stage=fileURLToPath(new URL('./.public/',import.meta.url));
 const variant=process.env.PVT_PWA_QA_UPDATE;
-if(variant!==undefined&&variant!=='1')throw Error('Unknown PWA QA variant');
-const buildId=variant==='1'?'dev.20.53-update-qa':'dev.20.53';
+const buildId=pwaBuildId(readFileSync(new URL('../src/content-feedback.ts',import.meta.url),'utf8'),variant);
 const output=join(root,variant==='1'?'dist-pwa-update':'dist-pwa');
 execFileSync('npm',['run','prebuild'],{cwd:root,stdio:'inherit'});
 execFileSync('npm',['run','typecheck'],{cwd:root,stdio:'inherit'});

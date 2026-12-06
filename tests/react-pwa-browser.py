@@ -7,10 +7,12 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from preview_http import PreviewHandler, stop_origin
+from preview_build_id_qa import expected_preview_build_id
 from pwa_foreign_qa import foreign_worker_contract
 from pwa_draft_qa import start_unsubmitted_drafts, park_drafts, resume_drafts, assert_unsubmitted_drafts, assert_restored_without_drafts
 
 ROOT=Path(__file__).resolve().parents[1]
+PREVIEW_BUILD_ID=expected_preview_build_id(ROOT)
 DIST=ROOT/'architecture-preview/dist-pwa'
 WORKER='pvt-architecture-sw.js'
 FIRST_LESSON=json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))['lessons'][0]
@@ -162,6 +164,7 @@ def contract(browser,engine):
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(base)
+        expect(page.get_by_test_id('pwa-build-id')).to_have_text(f'PWA build: {PREVIEW_BUILD_ID}')
         # Cache sentinel outside our namespace must not be deleted.
         page.evaluate("""async()=>{const cache=await caches.open('pvt-unrelated-qa');
             await cache.put('/unrelated-sentinel',new Response('keep'));}""")
@@ -192,6 +195,7 @@ def contract(browser,engine):
         stop_origin(server)
         stopped=True
         page.goto(base+'?offline-qa=1#/study')
+        expect(page.get_by_test_id('pwa-build-id')).to_have_text(f'PWA build: {PREVIEW_BUILD_ID}')
         expect(page.get_by_test_id('pwa-state')).to_contain_text('Service Worker đang điều khiển',timeout=15000)
         page.get_by_role('button',name='Bắt đầu phiên trống').click()
         page.get_by_role('button',name='Học bài được đề xuất').click()
