@@ -221,7 +221,7 @@ jobs:
       - run: node --test tests/foundation-review-response-cli-test.mjs
       - run: node --test tests/hsk1-l3-review-response-cli-test.mjs
       - run: node --test tests/hsk2-gap-review-response-cli-test.mjs
-      - run: node --test tests/open-review-stage-test.mjs tests/review-overview-test.mjs
+      - run: node --test tests/open-review-stage-test.mjs tests/review-overview-test.mjs tests/hsk3-multiple-reading-review-packet.test.mjs
       - run: node --test tests/hsk1-crosswalk-test.mjs
       - run: node scripts/check-hsk1-crosswalk.mjs
       - run: node scripts/check-hsk-source-revision.mjs --self-test
