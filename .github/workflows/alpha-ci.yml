@@ -53,6 +53,7 @@ jobs:
           inline = '\n'.join('          ' + line for line in script.split('\n'))
           assert Path('.github/workflows/alpha-ci.yml').read_text().count(inline) == 2
           PY
+      - run: python3 tests/preview-build-id-test.py
       - run: python3 tests/checkout-regression.py
       - run: python3 tests/verify-preview-test.py
       - run: python3 tests/pwa-release-test.py

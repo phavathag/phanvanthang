@@ -6,10 +6,12 @@ from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright, expect
+from preview_build_id_qa import expected_preview_build_id, assert_feedback_build_id
 from formative_tab_resume_qa import selected_pinyin_resume, finalized_typing_resume, stopped_draft_remount
 from assessment_retry_qa import radio_order, retry_with_known_order
 
 ROOT = Path(__file__).resolve().parents[1]
+PREVIEW_BUILD_ID = expected_preview_build_id(ROOT)
 CAT = json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))
 TITLE_SUFFIX = ' · PHAN VĂN THẮNG (Preview)'
 ROUTES = ('Hôm nay', 'Lộ trình', 'Ôn tập', 'Kiểm tra', 'Cá nhân')
@@ -47,7 +49,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.47' in body
+    assert_feedback_build_id(body, PREVIEW_BUILD_ID)
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body

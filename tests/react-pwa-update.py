@@ -10,8 +10,10 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from preview_http import PreviewHandler, stop_origin
+from preview_build_id_qa import expected_preview_build_id
 
 ROOT=Path(__file__).resolve().parents[1]
+PREVIEW_BUILD_ID=expected_preview_build_id(ROOT)
 FIRST=ROOT/'architecture-preview/dist-pwa'
 SECOND=ROOT/'architecture-preview/dist-pwa-update'
 SW='pvt-architecture-sw.js'
@@ -54,7 +56,7 @@ def contract(browser,engine):
             observer.evaluate("""async()=>{const c=await caches.open('unrelated-pvt-update-qa');await c.put('/sentinel',new Response('preserve'))}""")
             page=new_page()
             page.goto(base+'#/study')
-            expect(page.get_by_test_id('pwa-build-id')).to_have_text('PWA build: dev.20.48')
+            expect(page.get_by_test_id('pwa-build-id')).to_have_text(f'PWA build: {PREVIEW_BUILD_ID}')
             expect(page.get_by_test_id('pwa-state')).to_contain_text('Service Worker đang điều khiển',timeout=30000)
             page.get_by_role('button',name='Bắt đầu phiên trống').click()
             page.get_by_role('button',name='Học bài được đề xuất').click()
@@ -76,12 +78,12 @@ def contract(browser,engine):
                 return r.waiting?.state==='installed'&&r.active?.state==='activated'&&
                     navigator.serviceWorker.controller===window.qaOldController&&window.qaControllerChanges===0;
             }""",base)
-            expect(page.get_by_test_id('pwa-build-id')).to_have_text('PWA build: dev.20.48')
+            expect(page.get_by_test_id('pwa-build-id')).to_have_text(f'PWA build: {PREVIEW_BUILD_ID}')
             assert backup(page)==before,'Update lost unsaved RAM data'
             # A second controlled tab must still load the old shell while the new worker waits.
             sibling=new_page()
             sibling.goto(base+'#/profile')
-            expect(sibling.get_by_test_id('pwa-build-id')).to_have_text('PWA build: dev.20.48')
+            expect(sibling.get_by_test_id('pwa-build-id')).to_have_text(f'PWA build: {PREVIEW_BUILD_ID}')
             expect(sibling.get_by_test_id('pwa-state')).to_contain_text('Có bản cập nhật đang chờ',timeout=15000)
             page.get_by_role('button',name='Lưu tiến độ trên thiết bị',exact=True).click()
             expect(page.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 1 · Phiên đã được lưu')
@@ -99,7 +101,7 @@ def contract(browser,engine):
             stop_origin(server);stopped=True
             new=new_page()
             new.goto(base+'?after-update=1#/study')
-            expect(new.get_by_test_id('pwa-build-id')).to_have_text('PWA build: dev.20.48-update-qa')
+            expect(new.get_by_test_id('pwa-build-id')).to_have_text(f'PWA build: {PREVIEW_BUILD_ID}-update-qa')
             expect(new.get_by_test_id('pwa-state')).to_contain_text('Service Worker đang điều khiển',timeout=15000)
             new.get_by_role('button',name='Mở tiến độ đã lưu').click()
             expect(new.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 1 · Phiên đã được lưu')
