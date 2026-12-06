@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {focusLessonHeading} from '../architecture-preview/src/lesson-navigation.ts';
+import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from '../architecture-preview/src/lesson-navigation.ts';
 
-function fixture({contained=true,heading=true,tabIndex=-1,focusWorks=true}={}){
-  const calls=[],document={activeElement:null,getElementById(id){calls.push(['lookup',id]);return id===':r1:-practice'?target:null}};
+function fixture({contained=true,heading=true,tabIndex=-1,focusWorks=true,expectedId=':r1:-practice'}={}){
+  const calls=[],document={activeElement:null,getElementById(id){calls.push(['lookup',id]);return id===expectedId?target:null}};
   const target={tabIndex,matches(selector){calls.push(['matches',selector]);return heading},focus(options){calls.push(['focus',options]);if(focusWorks)document.activeElement=target},scrollIntoView(options){calls.push(['scroll',options])}};
   const root={ownerDocument:document,contains(node){return contained&&node===target}};
   return {root,document,target,calls};
@@ -28,4 +28,20 @@ test('failed focus does not scroll to an unfocused section',()=>{
   assert.equal(focusLessonHeading(root,':r1:-practice'),false);
   assert.ok(calls.some(([kind])=>kind==='focus'));
   assert.ok(!calls.some(([kind])=>kind==='scroll'));
+});
+test('study status target follows checkpoint availability and uses fixed heading IDs',()=>{
+  for(const [available,kind,expectedId] of [[true,'save','study-save-heading'],[false,'backup','study-backup-heading']]){
+    const {root,document,target,calls}=fixture({expectedId});
+    assert.equal(studyStatusTarget(available),kind);
+    assert.equal(focusStudyStatus(root,kind),true);
+    assert.equal(document.activeElement,target);
+    assert.deepEqual(calls[0],['lookup',expectedId]);
+  }
+});
+test('study status rejects arbitrary route state and missing headings',()=>{
+  const {root,calls}=fixture();
+  for(const value of [undefined,null,'study-save-heading','main',{},42])assert.equal(focusStudyStatus(root,value),false);
+  assert.deepEqual(calls,[]);
+  assert.equal(focusStudyStatus(root,'save'),false);
+  assert.deepEqual(calls,[['lookup','study-save-heading']]);
 });

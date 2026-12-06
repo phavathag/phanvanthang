@@ -73,6 +73,17 @@ def contract(browser,base):
         expect(a.get_by_role('heading',name='Sao lưu phiên thử',exact=True)).to_be_focused()
         assert a.url==url and raw(a,DB) is None
         a.get_by_role('button',name='Học bài được đề xuất').click()
+        radio=a.locator('input[type=radio][name^="study-"]').first
+        radio.check()
+        expect(a.get_by_test_id('assessment-progress')).to_contain_text('Đã trả lời 1/')
+        before_jump=export_state(a)
+        status_link=a.get_by_role('link',name='Kiểm tra trạng thái lưu',exact=True)
+        status_link.focus()
+        a.keyboard.press('Enter')
+        expect(a.get_by_role('heading',name='Lưu tiến độ trên thiết bị',exact=True)).to_be_focused()
+        expect(radio).to_be_checked()
+        expect(a.get_by_test_id('assessment-progress')).to_contain_text('Đã trả lời 1/')
+        assert a.url==url and export_state(a)==before_jump and raw(a,DB) is None
         a.get_by_role('button',name='Đánh dấu đã học',exact=True).first.click()
         a.get_by_role('button',name='Ôn FSRS',exact=True).click()
         a.get_by_role('button',name='Ôn đến hạn',exact=True).click()
@@ -86,6 +97,10 @@ def contract(browser,base):
         expect(a.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 1 · Phiên đã được lưu')
         assert raw(a,DB)['state']==before
         expect(a.get_by_test_id('global-save-state')).to_contain_text('Đã lưu tiến độ.')
+        a.get_by_role('link',name='Về Hôm nay (giữ phiên trong bộ nhớ)').click()
+        a.get_by_role('link',name='Kiểm tra trạng thái lưu',exact=True).click()
+        expect(a.get_by_role('heading',name='Lưu tiến độ trên thiết bị',exact=True)).to_be_focused()
+        assert a.url==url and export_state(a)==before and raw(a,DB)['state']==before
         a.reload()
         resume(a)
         assert export_state(a)==before,'Checkpoint reload lost data'

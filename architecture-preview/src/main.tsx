@@ -1,6 +1,6 @@
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter, Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
+import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigationType, useParams } from 'react-router';
 import rawCatalog from '../../content/foundation.json';
 import { gradeLesson, readCatalog, type Lesson } from '../../src/core/learning';
 import { reviewStats, type StateV3 } from '../../src/review/state';
@@ -15,6 +15,7 @@ import {LocalSpeech} from './local-speech';
 import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questions';
 import {newAssessmentSeed} from './assessment-order';
 import {PREVIEW_BUILD_ID} from './content-feedback';
+import {focusStudyStatus} from './lesson-navigation';
 import './style.css';
 
 const catalog = readCatalog(rawCatalog);
@@ -31,7 +32,8 @@ function focusMain() {
   main.scrollIntoView({block:'start'});
 }
 function RouteFocus() {
-  const { pathname } = useLocation();
+  const { pathname,state } = useLocation();
+  const navigationType=useNavigationType();
   const previous = useRef(pathname);
   useEffect(() => {
     const heading = document.querySelector('#main h1')?.textContent?.trim();
@@ -39,9 +41,11 @@ function RouteFocus() {
     // Preserve normal Tab order on the first render, including StrictMode.
     if (previous.current !== pathname) {
       previous.current = pathname;
+      // Only an explicit forward status-link navigation requests this focus.
+      if(pathname==='/study'&&navigationType==='PUSH'&&focusStudyStatus(document.getElementById('main'),state?.studyStatusTarget))return;
       focusMain();
     }
-  }, [pathname]);
+  }, [pathname,navigationType,state]);
   return null;
 }
 

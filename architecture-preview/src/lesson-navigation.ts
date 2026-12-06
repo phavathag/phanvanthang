@@ -8,3 +8,12 @@ export function focusLessonHeading(root:HTMLElement|null,id:string):boolean {
   heading.scrollIntoView({block:'start'});
   return true;
 }
+
+/** The status shortcut never exposes arbitrary focus targets from router state. */
+export function studyStatusTarget(available:boolean):'save'|'backup' {
+  return available?'save':'backup';
+}
+export function focusStudyStatus(root:HTMLElement|null,target:unknown):boolean {
+  if(target!=='save'&&target!=='backup')return false;
+  return focusLessonHeading(root,target==='save'?'study-save-heading':'study-backup-heading');
+}

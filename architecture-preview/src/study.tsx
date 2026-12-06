@@ -1,5 +1,5 @@
 import {useEffect,useId,useRef,useState,useSyncExternalStore} from 'react';
-import {Link} from 'react-router';
+import {Link,useLocation} from 'react-router';
 import {gradeLesson,isUnlocked,mistakeNotebook,planSession,recordAttempt,type Catalog,type Lesson} from '../../src/core/learning';
 import {enrollWord,reviewStats,type Rating,type StateV3} from '../../src/review/state';
 import type {Snapshot} from '../../src/review/storage';
@@ -11,7 +11,7 @@ import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questio
 import {newAssessmentSeed} from './assessment-order';
 import {FormativePractice} from './formative-practice';
 import {ListeningPractice} from './listening-practice';
-import {focusLessonHeading} from './lesson-navigation';
+import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
@@ -25,6 +25,8 @@ export function StudyGuard({store,savedLocalRevision,available,enabled,busy,erro
 }) {
   const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
   const dirty=savedLocalRevision!==base.revision;
+  const {pathname}=useLocation();
+  const target=studyStatusTarget(available);
   useEffect(()=>{
     if(!dirty&&!busy)return;
     const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};
@@ -41,7 +43,11 @@ export function StudyGuard({store,savedLocalRevision,available,enabled,busy,erro
       {!available?'Chỉ lưu trong bộ nhớ — hãy tải JSON dự phòng.':error?'Lưu lỗi — phiên trong bộ nhớ vẫn còn.':busy?'Đang lưu tiến độ...':savedLocalRevision===null?'Phiên chưa được lưu trên thiết bị.':dirty?'Có thay đổi chưa lưu.':'Đã lưu tiến độ.'}
       {' · '}{available?(enabled?'Tự động lưu bật.':'Tự động lưu tắt.'):'Không hỗ trợ lưu thiết bị tại địa chỉ này.'}
     </p>
-    <Link className="save-status-link" to="/study">Kiểm tra trạng thái lưu</Link>
+    <Link className="save-status-link" to="/study" state={{studyStatusTarget:target}} onClick={event=>{
+      // Stay in the mounted StudyHub and keep unsubmitted practice drafts.
+      if(pathname==='/study'&&!event.defaultPrevented&&event.button===0&&!event.metaKey&&!event.altKey&&!event.ctrlKey&&!event.shiftKey&&
+        focusStudyStatus(document.getElementById('main'),target))event.preventDefault();
+    }}>Kiểm tra trạng thái lưu</Link>
   </aside>;
 }
 function exportBackup(state:StateV3) {

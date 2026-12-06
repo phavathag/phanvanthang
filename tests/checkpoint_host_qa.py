@@ -92,6 +92,10 @@ def nonlocal_contract(browser, root, export_state, minutes, end):
             box = heading.bounding_box()
             assert box and box['y'] >= -1 and box['y'] + box['height'] <= 721, box
             assert page.url == url
+        link.focus()
+        page.keyboard.press('Enter')
+        expect(page.get_by_role('heading', name='Sao lưu phiên thử', exact=True)).to_be_focused()
+        assert page.url == url
         assert export_state(page) == before, 'Quick navigation changed RAM state'
         changed = 30 if before['minutes'] != 30 else 25
         minutes(page, changed)
@@ -102,6 +106,7 @@ def nonlocal_contract(browser, root, export_state, minutes, end):
         link.focus()
         page.keyboard.press('Enter')
         expect(page.get_by_role('heading', level=1, name='Phiên học thử', exact=True)).to_be_visible()
+        expect(page.get_by_role('heading', name='Sao lưu phiên thử', exact=True)).to_be_focused()
         assert page.url == url
         ram_only()
         unavailable()
