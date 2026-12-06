@@ -3,15 +3,19 @@ import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
 import {answerFormative,appendOrder,chooseMatch,matchReady,nextFormative,orderReady,startFormative,type FormativeRound} from './formative-round';
 
-type UIState={round:FormativeRound|null;choice:number|null;matching:number[];ordering:number[];typed:string;composing:boolean;error:string};
-const empty=():UIState=>({round:null,choice:null,matching:[],ordering:[],typed:'',composing:false,error:''});
+import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,type FormativeDraft,type FormativeUIState} from './formative-draft';
 
-/** Local component state only: deliberately receives no StudyStore or writer. */
-export class FormativePractice extends React.Component<{lesson:Lesson;headingId?:string},UIState>{
-  state=empty();
+type UIState=FormativeUIState<FormativeRound>;
+type Props={lesson:Lesson;headingId?:string;draft:{current:FormativeDraft<FormativeRound>}};
+const empty=():UIState=>resumeFormativeDraft(emptyFormativeDraft<FormativeRound>());
+
+/** The draft ref belongs to this keyed StudyLesson; no StudyStore or writer. */
+export class FormativePractice extends React.Component<Props,UIState>{
+  state: UIState=resumeFormativeDraft(this.props.draft.current);
+  componentWillUnmount(){this.props.draft.current=parkFormativeDraft(this.state);}
   private focusNode:HTMLElement|null=null;
   private captureFocus=(node:HTMLElement|null)=>{this.focusNode=node;};
-  componentDidUpdate(_previousProps:{lesson:Lesson},previous:UIState){
+  componentDidUpdate(_previousProps:Props,previous:UIState){
     if(previous.round!==this.state.round)this.focusNode?.focus();
   }
   private start=()=>{
@@ -22,7 +26,7 @@ export class FormativePractice extends React.Component<{lesson:Lesson;headingId?
     this.setState(old=>{
       if(old.round!==round||round.feedback)return null;
       const task=round.tasks[round.index];
-      if(!task||(task.kind==='type'&&old.composing))return null;
+      if(!task||(task.kind==='type'&&old.compositionBase!==null))return null;
       if(task.kind==='match'&&!matchReady(task,old.matching))return null;
       if(task.kind==='order'&&!orderReady(task,old.ordering))return null;
       const response=task.kind==='match'?old.matching:task.kind==='order'?old.ordering:task.kind==='pinyin'?old.choice:old.typed;
@@ -35,11 +39,13 @@ export class FormativePractice extends React.Component<{lesson:Lesson;headingId?
     this.setState(old=>old.round===round&&round.feedback?{...empty(),round:nextFormative(round)}:null);
   }
   render(){
-    const {round,choice,matching,ordering,typed,composing,error}=this.state;
+    const {round,choice,matching,ordering,typed,compositionBase,error}=this.state;
+    const composing=compositionBase!==null;
     const task=round?.tasks[round.index];
     return <section className="panel formative-practice" aria-label="Luyện tập không ghi điểm">
       <h3 id={this.props.headingId} tabIndex={-1} data-lesson-heading="">Luyện tập không ghi điểm</h3>
       <p>Luyện ghép chữ Hán với nghĩa, Pinyin, gõ chữ Hán và sắp xếp câu theo mẫu khi có dữ liệu. Kết quả chỉ dùng tự luyện, không ghi vào tiến độ, điểm kiểm tra hay lịch FSRS. Luyện nghe nằm ở khu vực riêng.</p>
+      <p>Bản nháp luyện tập giữ trong RAM khi chuyển chức năng cùng bài; phần đang ghép chữ bằng bộ gõ chưa xác nhận sẽ không được giữ. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp.</p>
       {!this.props.lesson.practiceSentences?.length&&<p>Bài này chưa có câu mẫu sắp xếp.</p>}
       {!round?<button type="button" ref={this.captureFocus} onClick={this.start}>Bắt đầu luyện tập</button>:!task?<>
         <h4 tabIndex={-1} ref={this.captureFocus} data-testid="formative-summary">{round.tasks.length?`Hoàn thành lượt luyện: ${round.correct}/${round.tasks.length}`:'Không có câu luyện phù hợp trong bài này.'}</h4>
@@ -68,7 +74,7 @@ export class FormativePractice extends React.Component<{lesson:Lesson;headingId?
           </fieldset>:task.kind==='pinyin'?<fieldset disabled={!!round.feedback}>
             <legend>Chọn một đáp án</legend>
             {task.options.map((option,i)=><label className="option" key={i}><input type="radio" name="formative-pinyin" value={i} checked={choice===i} onChange={()=>this.setState(old=>old.round===round&&!round.feedback?{...old,choice:i,error:''}:null)}/><span lang="zh-Latn-pinyin">{option}</span></label>)}
-          </fieldset>:<><p>Chọn chữ bằng bộ gõ, sau đó dùng nút Kiểm tra đáp án.</p><label>Chữ Hán của bạn <input className="formative-input" type="text" lang="zh-Hans" value={typed} maxLength={200} disabled={!!round.feedback} autoComplete="off" spellCheck={false} onCompositionStart={()=>this.setState(old=>old.round===round&&!round.feedback?{...old,composing:true,error:''}:null)} onCompositionEnd={e=>{const value=e.currentTarget.value;this.setState(old=>old.round===round&&!round.feedback?{...old,composing:false,typed:value,error:''}:null)}} onChange={e=>{const value=e.target.value;this.setState(old=>old.round===round&&!round.feedback?{...old,typed:value,error:''}:null)}}/></label></>}
+          </fieldset>:<><p>Chọn chữ bằng bộ gõ, sau đó dùng nút Kiểm tra đáp án.</p><label>Chữ Hán của bạn <input className="formative-input" type="text" lang="zh-Hans" value={typed} maxLength={200} disabled={!!round.feedback} autoComplete="off" spellCheck={false} onCompositionStart={()=>this.setState(old=>old.round===round&&!round.feedback?{...old,compositionBase:old.compositionBase??old.typed,error:''}:null)} onCompositionEnd={e=>{const value=e.currentTarget.value;this.setState(old=>old.round===round&&!round.feedback?{...old,compositionBase:null,typed:value,error:''}:null)}} onChange={e=>{const value=e.target.value;this.setState(old=>old.round===round&&!round.feedback?{...old,typed:value,error:''}:null)}}/></label></>}
           <button type={task.kind==='type'?'button':'submit'} onClick={task.kind==='type'?()=>this.submit(round):undefined} disabled={!!round.feedback||(task.kind==='match'?!matchReady(task,matching):task.kind==='order'?!orderReady(task,ordering):task.kind==='pinyin'?choice===null:composing||!typed.trim())}>Kiểm tra đáp án</button>
         </form>
         {error&&<p role="alert">{error}</p>}

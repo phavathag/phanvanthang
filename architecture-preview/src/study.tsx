@@ -11,6 +11,8 @@ import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questio
 import {newAssessmentSeed} from './assessment-order';
 import {createAssessmentSubmission} from './assessment-submission';
 import {FormativePractice} from './formative-practice';
+import {emptyFormativeDraft} from './formative-draft';
+import type {FormativeRound} from './formative-round';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
@@ -69,13 +71,14 @@ function StudyLesson({catalog,store,base,lesson,active}:{catalog:Catalog;store:S
   const returnTop=()=>jump(headings.top);
   const [seed,setSeed]=useState(()=>newAssessmentSeed());
   const [submission]=useState(createAssessmentSubmission);
+  const formativeDraft=useRef(emptyFormativeDraft<FormativeRound>());
   const [answers,setAnswers]=useState<Record<string,number>>({});
   const [result,setResult]=useState<ReturnType<typeof gradeLesson>|null>(null);
   const resultFocus=useAssessmentResultFocus<HTMLParagraphElement>(result);
   const [error,setError]=useState('');
   const state=base.state;
   const progress=learningProjection(catalog,state);
-  // Retain only assessment state; leave DOM, speech, IME and practice children unmounted.
+  // Retain assessment and the parked formative draft; unmount DOM, speech and IME.
   if(!active)return null;
   if(!isUnlocked(catalog,progress,lesson.id))return <p role="alert">Bài học đang khóa.</p>;
   function enroll(id:string) {
@@ -125,13 +128,13 @@ function StudyLesson({catalog,store,base,lesson,active}:{catalog:Catalog;store:S
       <button disabled={state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)} onClick={()=>enroll(w.id)}>{state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)?'Đã học':'Đánh dấu đã học'}</button>
     </article>)}
     <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần từ vựng" onClick={returnTop}>Về đầu bài</button>
-    <FormativePractice key={lesson.id+'-formative'} lesson={lesson} headingId={headings.practice}/>
+    <FormativePractice key={lesson.id+'-formative'} lesson={lesson} headingId={headings.practice} draft={formativeDraft}/>
     <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần luyện tập" onClick={returnTop}>Về đầu bài</button>
     <ListeningPractice key={lesson.id+'-listening'} lesson={lesson} headingId={headings.listen}/>
     <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần luyện nghe" onClick={returnTop}>Về đầu bài</button>
     <h3 id={headings.assessment} tabIndex={-1} data-lesson-heading="">Kiểm tra cuối bài</h3>
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
-    <p data-testid="assessment-draft-help">Bản nháp kiểm tra giữ trong RAM khi chuyển chức năng trong cùng phiên học và cùng bài. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp; JSON không chứa đáp án chưa ghi. Luyện tập và luyện nghe bắt đầu lại khi rời khu vực học.</p>
+    <p data-testid="assessment-draft-help">Bản nháp kiểm tra giữ trong RAM khi chuyển chức năng trong cùng phiên học và cùng bài. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp; JSON không chứa đáp án chưa ghi. Luyện tập giữ bản nháp riêng trong RAM; luyện nghe bắt đầu lại khi rời khu vực học.</p>
     <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>{if(active&&submission.canEdit())setAnswers(old=>({...old,[id]:n}))}}/>
     {result?<><p role="status" tabIndex={-1} ref={resultFocus}>Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={retryAssessment}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
     {error&&<p role="alert">{error}</p>}

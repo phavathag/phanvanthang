@@ -251,10 +251,17 @@ def formative_contract(page):
     panel.get_by_role('button', name='Kết thúc luyện tập', exact=True).click()
     expect(start).to_be_focused()
     start.click()
+    selects.first.select_option(value='0')
     group.get_by_role('button', name='Kế hoạch', exact=True).click()
     expect(panel).to_have_count(0)
-    group.get_by_role('button', name='Học bài', exact=True).click()
-    expect(start).to_be_visible()
+    learn = group.get_by_role('button', name='Học bài', exact=True)
+    learn.focus()
+    page.keyboard.press('Enter')
+    expect(learn).to_be_focused()
+    expect(selects.first).to_have_value('0')
+    expect(submit).to_be_disabled()
+    panel.get_by_role('button', name='Kết thúc luyện tập', exact=True).click()
+    expect(start).to_be_focused()
     expect(summary).to_have_text(before_summary)
     expect(revision).to_have_text(before_revision)
     print('PASS formative matching correct/wrong, unique options, reset, keyboard/focus, synthetic composition guard and unchanged revision', flush=True)
@@ -440,18 +447,19 @@ def lesson_jump_contract(page):
     assert page.evaluate('window.__pvtSpeechQA.calls.length') == audio_calls
     assert page.url == url
     screen(page, 'Phiên học thử')
-    # Internal tab navigation resets practice/listening, but not assessment.
+    # Internal tab navigation resets listening, but retains practice and assessment.
     group = page.get_by_role('group', name='Chức năng phiên học')
     group.get_by_role('button', name='Kế hoạch', exact=True).click()
     expect(root).to_have_count(0)
     group.get_by_role('button', name='Học bài', exact=True).click()
-    expect(practice.get_by_role('button', name='Bắt đầu luyện tập', exact=True)).to_be_visible()
+    expect(select).to_have_value('0')
+    expect(practice.get_by_role('button', name='Kiểm tra đáp án', exact=True)).to_be_disabled()
     expect(listening.get_by_role('button', name='Bắt đầu luyện nghe', exact=True)).to_be_visible()
     expect(root.get_by_test_id('assessment-progress')).to_contain_text('Đã trả lời 1/')
     expect(radio).to_be_checked()
     expect(revision).to_have_text(rev)
     assert page.evaluate('window.__pvtSpeechQA.calls.length') == audio_calls
-    # Only an actual route exit discards the assessment draft.
+    # An actual route exit discards both drafts.
     page.get_by_role('link', name='Về Hôm nay (giữ phiên trong bộ nhớ)', exact=True).click()
     expect(page.get_by_role('heading', level=1, name='Hôm nay', exact=True)).to_be_visible()
     expect(page.locator('#main')).to_be_focused()
@@ -460,12 +468,13 @@ def lesson_jump_contract(page):
     expect(page.locator('#main')).to_be_focused()
     group.get_by_role('button', name='Học bài', exact=True).click()
     expect(root.get_by_test_id('assessment-progress')).to_contain_text('Đã trả lời 0/')
+    expect(practice.get_by_role('button', name='Bắt đầu luyện tập', exact=True)).to_be_visible()
     expect(root.locator('input[type=radio]:checked')).to_have_count(0)
     expect(revision).to_have_text(rev)
     expect(summary).to_have_text(before)
     assert page.url == url
     assert page.evaluate('window.__pvtSpeechQA.calls.length') == audio_calls
-    print('PASS 320px lesson jumps, assessment-only tab retention, route reset, no audio/revision changes', flush=True)
+    print('PASS 320px lesson jumps, assessment and formative tab retention, route reset, no audio/revision changes', flush=True)
 
 
 def run(browser, engine, base):

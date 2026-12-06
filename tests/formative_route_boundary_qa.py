@@ -15,6 +15,31 @@ def formative_route_boundary_contract(page, base, lesson, export_state, saved, b
 
     begin_typing(start)
     expect(textbox).to_have_value('')
+    prompt = panel.get_by_test_id('formative-prompt').inner_text()
+    confirmed = next(w['hanzi'] for w in lesson['words'] if w['meaning'] == prompt)
+    textbox.fill(confirmed)
+    expect(check).to_be_enabled()
+    plan = page.get_by_role('button', name='Kế hoạch', exact=True)
+    learn = page.get_by_role('button', name='Học bài', exact=True)
+    def switch_tabs():
+        plan.click()
+        expect(panel).to_have_count(0)
+        learn.focus()
+        page.keyboard.press('Enter')
+        expect(learn).to_be_focused()
+        expect(panel.get_by_test_id('formative-prompt')).to_have_text(prompt)
+    switch_tabs()
+    expect(textbox).to_have_value(confirmed)
+    expect(check).to_be_enabled()
+    textbox.dispatch_event('compositionstart', {'data': ''})
+    textbox.fill('cuo')
+    expect(check).to_be_disabled()
+    switch_tabs()
+    expect(textbox).to_have_value(confirmed)
+    expect(check).to_be_enabled()
+    expect(outcome).to_have_count(0)
+    assert export_state() == saved, 'Internal draft/IME change modified backup'
+
     textbox.fill('cuo')
     expect(check).to_be_enabled()
     textbox.dispatch_event('compositionstart', {'data': ''})
@@ -65,4 +90,4 @@ def formative_route_boundary_contract(page, base, lesson, export_state, saved, b
     expect(summary).to_have_text(before)
     assert page.evaluate('window.__pvtReviewSpeechQA.calls.length') == calls, 'Unexpected speech on route return'
     assert export_state() == saved, 'Fresh formative round changed backup'
-    print('PASS formative route reset during synthetic IME, fresh explicit submit, focus and JSON parity; native IME NOT RUN', flush=True)
+    print('PASS formative tab resume, discard open synthetic IME, route reset, fresh explicit submit, focus and JSON parity; native IME NOT RUN', flush=True)
