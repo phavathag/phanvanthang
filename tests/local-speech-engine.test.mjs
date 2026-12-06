@@ -76,3 +76,41 @@ test('native error is terminal, invalid rate and empty text do not speak',()=>{
   for(const [rate,text] of [[2,'hi'],[1,' ']]){f.play(f.a,f.an,rate,text);assert.deepEqual(last(f.an),notice('error'));}
   assert.equal(f.state.calls.length,1);
 });
+
+function syncFixture(events,throws=false,cancelThrows=false){
+  const coordinator=createSpeechCoordinator(),owner={},notices=[],during=[],state={last:null,cancels:0,cancelThrows};
+  class Utterance{constructor(text){this.text=text;}}
+  const env={SpeechSynthesisUtterance:Utterance,speechSynthesis:{
+    getVoices(){return [local]},
+    speak(u){state.last=u;for(const kind of events)u[kind]();during.push(notices.map(n=>n.kind));if(throws)throw Error('synthetic speak failure')},
+    cancel(){state.cancels++;if(state.cancelThrows)throw Error('synthetic cancel failure');state.last?.onerror?.()}
+  }};
+  coordinator.play(owner,'\u4f60\u597d',1,n=>notices.push(n),env);
+  return {coordinator,owner,notices,during,state};
+}
+test('synchronous end followed by a thrown speak never publishes completion',()=>{
+ const f=syncFixture(['onend'],true);
+ assert.deepEqual(f.during,[['playing']]);
+ assert.deepEqual(f.notices.map(n=>n.kind),['playing','stopped','error']);
+ assert.equal(f.state.cancels,1);
+ f.state.last.onend();f.state.last.onerror();assert.equal(f.notices.length,3);
+});
+test('synchronous terminal notices wait for successful speak return and first event wins',()=>{
+ for(const [events,kind] of [[['onend'],'completed'],[['onerror'],'error'],[['onerror','onend'],'error'],[['onend','onerror'],'completed']]){
+  const f=syncFixture(events);
+  assert.deepEqual(f.during,[['playing']]);
+  assert.deepEqual(f.notices,[{kind:'playing',active:true},{kind,active:false}]);
+  assert.equal(f.state.cancels,0);f.state.last.onend();f.state.last.onerror();assert.equal(f.notices.length,2);
+ }
+});
+test('synchronous terminal plus both native failures keeps owner until explicit stop or late error',()=>{
+ for(const mode of ['stop','late']){
+  const f=syncFixture(['onend'],true,true);
+  assert.deepEqual(f.during,[['playing']]);
+  assert.deepEqual(f.notices,[{kind:'playing',active:true},{kind:'stop-error',active:true},{kind:'error',active:true}]);
+  assert.equal(f.state.cancels,1);assert.equal(f.coordinator.stop({}),true);assert.equal(f.state.cancels,1);
+  if(mode==='stop'){f.state.cancelThrows=false;assert.equal(f.coordinator.stop(f.owner),true);assert.deepEqual(f.notices.at(-1),{kind:'stopped',active:false});}
+  else{f.state.last.onend();assert.deepEqual(f.notices.at(-1),{kind:'error',active:false});}
+  const count=f.notices.length;f.state.last.onerror();assert.equal(f.notices.length,count);
+ }
+});

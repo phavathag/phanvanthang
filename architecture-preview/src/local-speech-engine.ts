@@ -37,15 +37,21 @@ export function createSpeechCoordinator(){
       utterance.voice=voice;utterance.lang=voice.lang;utterance.rate=rate;
       const current:Job={owner,engine,utterance,notify,invalidated:false};
       job=current;active=current;
+      let submitting=false;
+      let deferredTerminal:'completed'|'error'|null=null;
       function finish(kind:'completed'|'error'){
         if(active!==current)return;
+        // Never grant completion while the native request can still throw.
+        if(submitting){deferredTerminal??=kind;return}
         active=null;
         current.notify({kind:current.invalidated?'error':kind,active:false});
       }
       utterance.onend=()=>finish('completed');
       utterance.onerror=()=>finish('error');
       notify({kind:'playing',active:true});
-      engine.speak(utterance);
+      submitting=true;
+      try{engine.speak(utterance)}finally{submitting=false}
+      if(deferredTerminal!==null)finish(deferredTerminal);
     }catch{
       // A thrown speak is not a completed playback, even if a late event fires.
       if(job&&active===job)cancel(job);
