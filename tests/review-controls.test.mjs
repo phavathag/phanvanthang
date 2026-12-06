@@ -67,3 +67,55 @@ test('malformed prediction sets fail closed rather than enabling a partial or in
   for(const input of invalid)assert.throws(()=>readReviewPredictions(input));
   assert.equal(invalid.length,21);
 });
+
+// Exercise the complete four-rating domain, not only one valid order and one duplicate.
+function* predictionTuples(){
+  for(const a of [1,2,3,4])for(const b of [1,2,3,4])for(const c of [1,2,3,4])for(const d of [1,2,3,4])yield [a,b,c,d];
+}
+const predictionDates=[0,1,8639999999999999,8640000000000000];
+const frozenPredictions=tuple=>Object.freeze(tuple.map((rating,i)=>Object.freeze({rating,due:predictionDates[i]})));
+
+test('every four-rating tuple is accepted only if it contains all four ratings exactly once',()=>{
+  let valid=0,duplicate=0;
+  for(const tuple of predictionTuples()){
+    const input=frozenPredictions(tuple),before=structuredClone(input);
+    if(new Set(tuple).size===4){
+      const result=readReviewPredictions(input);
+      assert.deepEqual(result,before);assert.notEqual(result,input);
+      for(let i=0;i<4;i++){
+        assert.notEqual(result[i],input[i]);
+        result[i].due=1000+i;
+      }
+      valid++;
+    }else{
+      assert.throws(()=>readReviewPredictions(input),/Invalid review prediction/);duplicate++;
+    }
+    assert.deepEqual(input,before);
+  }
+  assert.equal(valid,24);assert.equal(duplicate,232);
+});
+
+test('a malformed item at any position fails closed and does not poison a later valid prediction set',()=>{
+  const invalidRatings=[0,5,1.5,'1',null,undefined];
+  const invalidDates=[-1,1.5,NaN,Infinity,-Infinity,8640000000000001,'1000',null,undefined];
+  let rejected=0,recovered=0;
+  for(const tuple of predictionTuples()){
+    if(new Set(tuple).size!==4)continue;
+    const good=frozenPredictions(tuple);
+    for(let i=0;i<4;i++){
+      const variants=[...invalidRatings.map(rating=>({...good[i],rating})),...invalidDates.map(due=>({...good[i],due})),null,undefined,{}];
+      for(const item of variants){
+        const input=[...good];input[i]=item===null||item===undefined?item:Object.freeze(item);Object.freeze(input);
+        const before=structuredClone(input);
+        assert.throws(()=>readReviewPredictions(input),/Invalid review prediction/);
+        assert.deepEqual(input,before);rejected++;
+        assert.deepEqual(readReviewPredictions(good),good);recovered++;
+      }
+      const sparse=[...good];delete sparse[i];Object.freeze(sparse);
+      assert.throws(()=>readReviewPredictions(sparse),/Invalid review prediction/);rejected++;
+      assert.equal(i in sparse,false);
+      assert.deepEqual(readReviewPredictions(good),good);recovered++;
+    }
+  }
+  assert.equal(rejected,1824);assert.equal(recovered,1824);
+});
