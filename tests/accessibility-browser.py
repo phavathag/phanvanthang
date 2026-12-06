@@ -46,7 +46,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.36' in body
+    assert 'Phiên bản preview: dev.20.37' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -260,6 +260,115 @@ def formative_contract(page):
     print('PASS formative matching correct/wrong, unique options, reset, keyboard/focus, synthetic composition guard and unchanged revision', flush=True)
 
 
+def listening_contract(page):
+    panel = page.get_by_role('region', name='Luyện nghe không ghi điểm')
+    group = page.get_by_role('group', name='Chức năng phiên học')
+    summary = page.get_by_test_id('study-summary')
+    revision = page.locator('p').filter(has_text='Revision phiên ')
+    before, before_revision = summary.inner_text(), revision.inner_text()
+    calls = page.evaluate('window.__pvtSpeechQA.calls.length')
+    start = panel.get_by_role('button', name='Bắt đầu luyện nghe', exact=True)
+    retry = panel.get_by_role('button', name='Luyện nghe lại', exact=True)
+    play = panel.get_by_role('button', name='Nghe câu hỏi', exact=True)
+    slow = panel.get_by_role('button', name='Nghe câu hỏi chậm', exact=True)
+    stop = panel.get_by_role('button', name='Dừng câu nghe', exact=True)
+    check = panel.get_by_role('button', name='Kiểm tra câu nghe', exact=True)
+    skip = panel.get_by_role('button', name='Bỏ qua câu nghe', exact=True)
+    radios = panel.get_by_role('radio')
+    playback = panel.get_by_test_id('listening-playback')
+    result = panel.get_by_test_id('listening-result')
+    lesson = CAT['lessons'][0]
+    start.focus()
+    page.keyboard.press('Enter')
+    expect(panel.locator('h4')).to_be_focused()
+    expect(panel.locator('[lang="zh-Hans"], [lang="zh-Latn-pinyin"]')).to_have_count(0)
+    expect(check).to_be_disabled()
+    expect(radios.first).to_be_disabled()
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == calls
+    page.evaluate("() => { window.__pvtSpeechQA.voices=[{lang:'zh-CN',localService:false,name:'remote'}]; }")
+    play.click()
+    expect(playback).to_contain_text('Không dùng giọng từ xa')
+    expect(check).to_be_disabled()
+    panel.locator('form').evaluate('(el) => el.requestSubmit()')
+    expect(result).to_have_count(0)
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == calls
+    skip.click()
+    expect(result).to_contain_text('Không tính sai')
+    expect(result).to_be_focused()
+    expect(panel.locator('[lang="zh-Hans"]')).to_have_count(0)
+    retry.click()
+    page.evaluate("() => { window.__pvtSpeechQA.voices=[{lang:'cmn-Hans-CN',localService:true,name:'local Mandarin'}]; }")
+    play.click()
+    expect(stop).to_be_enabled()
+    expect(radios.first).to_be_disabled()
+    expect(check).to_be_disabled()
+    audio = page.evaluate('window.__pvtSpeechQA.calls.at(-1)')
+    word = next(w for w in lesson['words'] if w['hanzi'] == audio['text'])
+    assert audio['local'] is True and audio['rate'] == 1
+    # A vocabulary playback preempts listening; stale events cannot unlock.
+    page.evaluate('() => { window.__pvtSpeechQA.old = window.__pvtSpeechQA.last; }')
+    vocabulary = speech_panel(page)
+    vocabulary.get_by_role('button', name='Nghe mẫu', exact=True).click()
+    page.evaluate('() => { window.__pvtSpeechQA.old.onend(); window.__pvtSpeechQA.old.onerror(); }')
+    expect(playback).to_contain_text('Đã dừng')
+    expect(radios.first).to_be_disabled()
+    expect(check).to_be_disabled()
+    slow.click()
+    expect(vocabulary.get_by_role('button', name='Dừng nghe', exact=True)).to_be_disabled()
+    assert page.evaluate('window.__pvtSpeechQA.calls.at(-1)') == {**audio, 'rate': 0.75}
+    page.evaluate('window.__pvtSpeechQA.last.onend()')
+    expect(playback).to_contain_text('Đã kết thúc')
+    expect(radios.first).to_be_enabled()
+    expect(check).to_be_disabled()
+    radio = panel.get_by_role('radio', name=word['meaning'], exact=True)
+    radio.focus()
+    page.keyboard.press('Space')
+    expect(check).to_be_enabled()
+    play.click()
+    expect(check).to_be_disabled()
+    expect(radio).not_to_be_checked()
+    page.evaluate('window.__pvtSpeechQA.last.onend()')
+    radio.check()
+    check.focus()
+    page.keyboard.press('Enter')
+    expect(result).to_contain_text('Đúng.')
+    expect(result).to_contain_text(word['hanzi'])
+    expect(result).to_contain_text(word['pinyin'])
+    expect(result).to_be_focused()
+    retry.click()
+    play.click()
+    word = next(w for w in lesson['words'] if w['hanzi'] == page.evaluate('window.__pvtSpeechQA.calls.at(-1).text'))
+    page.evaluate('window.__pvtSpeechQA.last.onend()')
+    wrong = next(r for r in radios.all() if r.locator('..').inner_text() != word['meaning'])
+    wrong.check()
+    check.click()
+    expect(result).to_contain_text('Chưa đúng.')
+    retry.click()
+    play.click()
+    cancels = page.evaluate('window.__pvtSpeechQA.cancels')
+    stop.click()
+    expect(check).to_be_disabled()
+    expect(radios.first).to_be_disabled()
+    assert page.evaluate('window.__pvtSpeechQA.cancels') == cancels + 1
+    play.click()
+    cancels = page.evaluate('window.__pvtSpeechQA.cancels')
+    skip.click()
+    expect(result).to_contain_text('Không tính sai')
+    assert page.evaluate('window.__pvtSpeechQA.cancels') == cancels + 1
+    retry.click()
+    play.click()
+    cancels = page.evaluate('window.__pvtSpeechQA.cancels')
+    group.get_by_role('button', name='Kế hoạch', exact=True).click()
+    expect(panel).to_have_count(0)
+    assert page.evaluate('window.__pvtSpeechQA.cancels') == cancels + 1
+    group.get_by_role('button', name='Học bài', exact=True).click()
+    expect(start).to_be_visible()
+    expect(summary).to_have_text(before)
+    expect(revision).to_have_text(before_revision)
+    screen(page, 'Phiên học thử')
+    print('PASS listening local-only, gated completion, stale/preempt, replay, correct/wrong, skip, route cleanup and unchanged revision; actual audio NOT RUN', flush=True)
+
+
 def run(browser, engine, base):
     context = browser.new_context(viewport={'width': 320, 'height': 720})
     context.add_init_script("""for (const key of ['indexedDB', 'localStorage', 'sessionStorage']) {
@@ -427,6 +536,7 @@ def run(browser, engine, base):
         feedback(page, 'word', 'foundation-01', 'f01-nihao')
         feedback(page, 'question', 'foundation-01', 'q1')
         formative_contract(page)
+        listening_contract(page)
         before = page.get_by_test_id('study-summary').inner_text()
         speech = speech_panel(page)
         speech.get_by_label('Từ để nghe').select_option('f01-nihao')
