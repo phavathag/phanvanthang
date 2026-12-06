@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-import {reviewOverview} from './review-overview.mjs';
+import {reviewOverview,reviewDeclarationCounts} from './review-overview.mjs';
 export const PACKAGES={
   "foundation": {
     "code": "FOUNDATION-05-06-REVIEW-20261205-V1",
@@ -127,11 +127,13 @@ function checkedReceipt(pack,dir){
 function main(args){
  const [command,key,...rest]=args;
  if(command==='--overview'){
-  if(args.length!==2||!key||key.startsWith('-'))throw Error('Invalid overview arguments');
+  const details=args.length===3&&rest[0]==='--details';
+  if((args.length!==2&&!details)||!key||key.startsWith('-'))throw Error('Invalid overview arguments');
   const overview=reviewOverview(PACKAGES,key,fileURLToPath(new URL('../',import.meta.url)),(packageKey,dir)=>{
-   const pack=PACKAGES[packageKey];
-   return nextReviewPhase(checkedReceipt(pack,dir),pack);
-  });
+   const pack=PACKAGES[packageKey],result=checkedReceipt(pack,dir);
+   const status=nextReviewPhase(result,pack);
+   return details?{...status,declarations:reviewDeclarationCounts(result.phases)}:status;
+  },details);
   console.log(JSON.stringify(overview));
   if(overview.blockedPackages)process.exitCode=2;
   return;

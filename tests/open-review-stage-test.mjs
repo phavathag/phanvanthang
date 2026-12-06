@@ -145,3 +145,30 @@ test('overview reports blocked packages without inventing a total or revealing r
  assert.deepEqual([snapshot(foundation),snapshot(gap)],before);
  for(const args of [['--overview'],['--overview',root],['--overview',dir,'extra'],['--overview',join(dir,'absent')]])run(args,2);
 }));
+
+test('detailed overview uses real validators and preserves blocked totals and legacy output',()=>temporary(dir=>{
+ const keys=Object.keys(PACKAGES);
+ for(const key of keys)mkdirSync(join(dir,key));
+ const foundation=join(dir,'foundation'),evidence=join(dir,'hsk2-evidence');
+ receipt('foundation','A',foundation);receipt('hsk2-evidence','A',evidence);
+ const path=join(foundation,'A.json'),r=JSON.parse(readFileSync(path,'utf8'));
+ Object.assign(r.records[0],{assessment:'issue-noted',sourceAccess:'consulted',evidence:['synthetic locator']});
+ r.records[1].assessment='no-issue-noted';
+ writeFileSync(path,JSON.stringify(r));
+ const before=keys.map(key=>snapshot(join(dir,key)));
+ const legacy=run(['--overview',dir]);
+ const out=JSON.parse(run(['--overview',dir,'--details']));
+ assert.equal(out.expectedRecords,223);assert.equal(out.receivedRecords,20);assert.equal(out.approved,false);
+ assert.deepEqual(out.declarations,{issues:1,unresolved:18,noIssueNoted:1,sourceConsulted:1,sourceNotConsulted:19});
+ assert.deepEqual(out.validatedDeclarations,out.declarations);
+ const {declarations,validatedDeclarations,...base}=out;
+ assert.equal(JSON.stringify({...base,packages:base.packages.map(({declarations,...row})=>row)})+'\n',legacy.toString());
+ assert.deepEqual(keys.map(key=>snapshot(join(dir,key))),before);
+ rmSync(join(dir,'hsk1-l3'),{recursive:true});
+ const blocked=spawnSync(process.execPath,[cli,'--overview',dir,'--details'],{encoding:'utf8',timeout:60000,maxBuffer:1024*1024,windowsHide:true});
+ assert.equal(blocked.error,undefined);assert.equal(blocked.status,2);assert.equal(blocked.stderr,'');
+ assert.ok(!blocked.stdout.includes(marker));assert.ok(!blocked.stdout.includes(dir));
+ const result=JSON.parse(blocked.stdout);assert.equal(result.receivedRecords,null);assert.equal(result.declarations,null);assert.equal(result.blockedPackages,1);
+ assert.deepEqual(result.validatedDeclarations,out.declarations);assert.equal(result.packages[1].declarations,null);
+ for(const args of [['--overview',dir,'--detail'],['--overview','--details',dir],['--overview',dir,'--details','extra']])run(args,2);
+}));
