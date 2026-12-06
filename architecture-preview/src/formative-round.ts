@@ -1,14 +1,14 @@
 import {gradePractice,practiceTasks,type Lesson,type PracticeTask} from '../../src/core/learning.ts';
 
-// React formative practice exposes matching, Pinyin and typing.
+// React formative practice exposes matching, Pinyin, typing and sentence ordering.
 // Listening needs its own gated audio lifecycle; no result is persisted here.
-export type FormativeTask = (Extract<PracticeTask,{kind:'pinyin'|'listen'}>&{kind:'pinyin'}) | Extract<PracticeTask,{kind:'type'|'match'}>;
+export type FormativeTask = (Extract<PracticeTask,{kind:'pinyin'|'listen'}>&{kind:'pinyin'}) | Extract<PracticeTask,{kind:'type'|'match'|'order'}>;
 export type FormativeRound = {
   seed:number;tasks:readonly FormativeTask[];index:number;correct:number;
   feedback:ReturnType<typeof gradePractice>|null;
 };
 export function startFormative(lesson:Lesson,seed:number):FormativeRound {
-  const tasks=practiceTasks(lesson,seed).filter((task):task is FormativeTask=>task.kind==='match'||task.kind==='pinyin'||task.kind==='type');
+  const tasks=practiceTasks(lesson,seed).filter((task):task is FormativeTask=>task.kind==='match'||task.kind==='pinyin'||task.kind==='type'||task.kind==='order');
   return {seed,tasks,index:0,correct:0,feedback:null};
 }
 export function answerFormative(round:FormativeRound,response:number|string|number[]):FormativeRound {
@@ -31,4 +31,16 @@ export function chooseMatch(task:Extract<FormativeTask,{kind:'match'}>,draft:rea
 }
 export function matchReady(task:Extract<FormativeTask,{kind:'match'}>,draft:readonly number[]):boolean {
   return draft.length===task.pairs.length&&new Set(draft).size===draft.length&&Array.from(draft).every(x=>Number.isInteger(x)&&x>=0&&x<task.options.length);
+}
+
+// A draft is an ordered list of distinct token indices, never token text.
+export function orderDraftValid(task:Extract<FormativeTask,{kind:'order'}>,draft:readonly number[]):boolean {
+  return draft.length<=task.tokens.length&&new Set(draft).size===draft.length&&Array.from(draft).every(i=>Number.isInteger(i)&&i>=0&&i<task.tokens.length);
+}
+export function appendOrder(task:Extract<FormativeTask,{kind:'order'}>,draft:readonly number[],index:number):number[] {
+  const next=[...draft,index];
+  return orderDraftValid(task,next)?next:[...draft];
+}
+export function orderReady(task:Extract<FormativeTask,{kind:'order'}>,draft:readonly number[]):boolean {
+  return draft.length===task.tokens.length&&orderDraftValid(task,draft);
 }
