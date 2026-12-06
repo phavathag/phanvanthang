@@ -94,9 +94,50 @@ try:
             select({'app':'phanvanthang','state':{'schema':3}})
             expect(page.get_by_role('alert')).to_contain_text('Tệp không hợp lệ')
             expect(page.get_by_text('Đã gặp 1 mẫu từ · 1 lượt ôn FSRS.',exact=True)).to_be_visible()
-            field.set_input_files({'name':'too-large.json','mimeType':'application/json',
-                                   'buffer':b' '* (5*1024*1024+1)})
-            expect(page.get_by_role('alert')).to_contain_text('quá 5 MiB')
+            # A valid V3 payload at the inclusive byte boundary is accepted;
+            # the same JSON plus one whitespace byte is refused before any read.
+            limit = 5*1024*1024
+            assert len(good) < limit
+            exact = good + b' ' * (limit-len(good))
+            page.evaluate("""() => {
+                const proto=File.prototype, native=proto.arrayBuffer;
+                const descriptor=Object.getOwnPropertyDescriptor(proto,'arrayBuffer');
+                const qa={reads:0,restore(){
+                    if(descriptor)Object.defineProperty(proto,'arrayBuffer',descriptor);
+                    else delete proto.arrayBuffer;
+                }};
+                window.__pvtBackupFileReadQA=qa;
+                Object.defineProperty(proto,'arrayBuffer',{configurable:true,writable:true,
+                    value:function(){
+                        if(this.name==='limit-exact.json'||this.name==='too-large.json')qa.reads++;
+                        return native.call(this);
+                    }});
+            }""")
+            try:
+                field.set_input_files({'name':'limit-exact.json','mimeType':'application/json',
+                                       'buffer':exact})
+                expect(page.get_by_text('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.',exact=True)).to_be_visible()
+                expect(page.get_by_role('alert')).to_have_count(0)
+                expect(page.get_by_text('Đã gặp 1 mẫu từ · 1 lượt ôn FSRS.',exact=True)).to_be_visible()
+                assert page.evaluate('window.__pvtBackupFileReadQA.reads') == 1
+                field.set_input_files({'name':'too-large.json','mimeType':'application/json',
+                                       'buffer':exact+b' '})
+                expect(page.get_by_role('alert')).to_contain_text('quá 5 MiB')
+                expect(page.get_by_role('alert')).to_contain_text('Chưa kiểm tra nội dung')
+                expect(page.get_by_role('alert')).not_to_contain_text('Tệp không hợp lệ')
+                expect(page.get_by_text('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.',exact=True)).to_have_count(0)
+                expect(page.get_by_text('Đã gặp 1 mẫu từ · 1 lượt ôn FSRS.',exact=True)).to_be_visible()
+                expect(field).to_be_enabled()
+                assert page.evaluate('window.__pvtBackupFileReadQA.reads') == 1
+                # A subsequent valid file clears the size error normally.
+                select(v3)
+                expect(page.get_by_text('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.',exact=True)).to_be_visible()
+                expect(page.get_by_role('alert')).to_have_count(0)
+            finally:
+                page.evaluate("""() => {
+                    window.__pvtBackupFileReadQA.restore();delete window.__pvtBackupFileReadQA;
+                }""")
+            print('PASS',engine,'inclusive 5 MiB V3 file, oversize no read, distinct message, retained preview and valid recovery',flush=True)
             page.get_by_role('link',name='Xem lịch ôn',exact=True).click()
             expect(page.get_by_text('Thẻ FSRS: 1 · Thẻ cũ: 0 · Lượt ôn: 1',exact=True)).to_be_visible()
             page.get_by_role('navigation').get_by_role('link',name='Hôm nay',exact=True).click()

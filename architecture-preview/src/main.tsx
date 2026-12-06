@@ -5,6 +5,7 @@ import rawCatalog from '../../content/foundation.json';
 import { gradeLesson, readCatalog, type Lesson } from '../../src/core/learning';
 import { reviewStats, type StateV3 } from '../../src/review/state';
 import { MAX_BACKUP_BYTES, parseStrict, validatePreserved } from '../../src/backup-input';
+import { readBackupFileBytes } from './backup-file-read';
 import logo from '../../assets/app-icon.svg';
 import {createStudyStore,type StudyStore} from './study-store';
 import {StudyGuard,StudyHub} from './study';
@@ -283,14 +284,17 @@ function App() {
     const id=++request.current;
     setBusy(true);setError('');setMessage('');
     try {
-      if(file.size>MAX_BACKUP_BYTES)throw Error('oversize');
-      const bytes=new Uint8Array(await file.arrayBuffer());
+      const result=await readBackupFileBytes(file,MAX_BACKUP_BYTES);
       if(id!==request.current)return;
-      const state=validatePreserved(parseStrict(bytes),catalog);
+      if(result.kind==='oversize'){
+        setError('Tệp quá 5 MiB, vượt giới hạn của trình xem bản sao hiện tại. Chưa kiểm tra nội dung; hãy giữ nguyên tệp gốc. Bản xem trước (nếu có) được giữ nguyên.');
+        return;
+      }
+      const state=validatePreserved(parseStrict(result.bytes),catalog);
       setPreview(state);
       setMessage('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.');
     } catch {
-      if(id===request.current)setError('Tệp không hợp lệ, có dữ liệu không được hỗ trợ hoặc quá 5 MiB. Hãy giữ bản gốc. Bản xem trước (nếu có) được giữ nguyên.');
+      if(id===request.current)setError('Tệp không hợp lệ, có dữ liệu không được hỗ trợ hoặc không đọc được. Hãy giữ bản gốc. Bản xem trước (nếu có) được giữ nguyên.');
     } finally {
       if(id===request.current)setBusy(false);
     }
