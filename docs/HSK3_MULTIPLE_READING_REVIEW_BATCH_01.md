@@ -56,3 +56,6 @@ Local source reads, normalization/counts, coordinate assertions and rendered vis
 
 ## Follow-up — batch 02
 [Batch 02](HSK3_MULTIPLE_READING_REVIEW_BATCH_02.md) supersedes this document's remaining-queue status only: 26/37 cumulatively reviewed, 11 pending. Preserve this batch's 15 records and four unapplied proposals; no changes to its source evidence or approval state.
+
+## Follow-up — batch 03 / first-pass closure
+[Batch 03 + aggregate](HSK3_MULTIPLE_READING_REVIEW_BATCH_03.md) supersedes the historical remaining-queue status only: 37/37 same-session first-pass reviewed, 11 unapplied proposals, 26 limited retain, 0 approval. Preserve earlier records, source evidence and proposed wording; no prior approval or runtime change implied.

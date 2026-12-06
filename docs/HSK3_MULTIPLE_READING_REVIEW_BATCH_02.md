@@ -52,3 +52,6 @@ Additional Chinese-Chinese evidence queried 2026-12-06 via indexed 汉典 entrie
 ## Operational limits
 
 Actual source reads, candidate inspection, normalization and coordinate checks, rendered visual review completed. Git ls-remote reproduced DNS failure; no full checkout. No new unit/browser/PWA/native/audio/IME tests run locally for this docs-only milestone. CI on exact new SHA pending. Runtime/build dev.20.52/update-qa, Blueprint, learner state, schema/catalog/IDs/FSRS/CAS/dependencies and candidate/main/production unchanged; no merge/deploy/import/migrate, 0đ.
+
+## Follow-up — batch 03 / first-pass closure
+[Batch 03 + aggregate](HSK3_MULTIPLE_READING_REVIEW_BATCH_03.md) supersedes the historical remaining-queue status only: 37/37 same-session first-pass reviewed, 11 unapplied proposals, 26 limited retain, 0 approval. Preserve earlier records, source evidence and proposed wording; no prior approval or runtime change implied.
