@@ -66,3 +66,15 @@ Phủ định một kết quả sai (错) không nhất thiết mang nghĩa th�
 ## Verification and review boundary
 
 Actual local Python reconstructed five Hanzi/Pinyin token sequences from the actual vocabulary: 26 occurrences (21 level1, five level2), 19 distinct references; no collision with 291 normalized strings in both private grammar references. Executed JS validation of thirteen pinned repository JSON blobs: 124 historical +23 earlier supplemental +1 separate proposed replacement, five new distinct candidate examples; source example links and all five form IDs verified, 15/15 invalid mutations rejected. Validation rerun after first tool invocation hit call-count limit; no branch write occurred in that invocation. No new CLI/CI step, checks run in authoring only. The 101 historical units, 124 original examples, 29 original checks, 7 HOLD +1 synthesis, previous 23 supplemental examples, four context-refinement candidates and 21 supplemental formative questions (V1/V2 same set) stay unchanged. New supplement adds five examples only. No independent response, no actual listening/device check, no import, no official index definition or source/rights approval.
+
+## 2026-12-06 — Reproducible integrity check
+
+```sh
+node scripts/check-hsk2-result-negation.mjs
+# Optional, with the original private vocabulary file on the operator's device:
+node scripts/check-hsk2-result-negation.mjs --vocab /path/to/hsk3_all.json
+```
+
+The public check pins the supplement, historical partial-review batch and reverse-plan Git SHA-256 blobs. It checks 5/5 candidate/source pairs and exact Markdown sections, 26 token-reference occurrences / 19 distinct IDs, five permitted forms and the unscored/not-approved boundary, and rejects 11 synthetic invalid mutations. The optional local-only path checks the exact raw vocabulary SHA-256 before reconstructing all five Hanzi/Pinyin-reference sequences and reporting 21 level-1 / 5 level-2 token occurrences. It prints aggregate results, does not write data or send requests, and is never required by public CI. Keep the private input outside the public checkout. Do not use a different vocabulary revision or normalize it to force a pass.
+
+Actual authoring evidence: executed the structural JavaScript function bodies on the three pinned JSON snapshots and this original guide; 5/5 links and sections, 11/11 negative controls rejected. Independently executed Python on the exact private vocabulary bytes and five fetched reference lists: 5/5 Hanzi and Pinyin sequences, 19 IDs, 21/5 occurrences. The new Node CLI (including its optional vocabulary path) was authored, not executed in a local checkout; CI will run the public mode. The check is not a new PDF/source-authority, orthography, linguistic or independent review. It cannot establish source rights or grading readiness. No candidate example, source ID, interpretation, scope, answer, or runtime changed. Retain all prior review gates and frozen packets.

@@ -204,6 +204,7 @@ jobs:
       - run: node scripts/check-hsk2-grammar-partial-review01.mjs
       - run: node scripts/check-hsk2-grammar-partial-review02.mjs
       - run: node scripts/check-hsk2-directional-v2.mjs
+      - run: node scripts/check-hsk2-result-negation.mjs
       - run: node scripts/check-hsk2-grammar-direct-review01.mjs
       - run: node scripts/check-hsk2-grammar-direct-review02.mjs
       - run: node scripts/check-hsk2-grammar-editorial-index.mjs
