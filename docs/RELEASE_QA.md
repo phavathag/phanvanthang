@@ -4,7 +4,7 @@ Status (2026-12-03): Dev.20.19 exact runtime bd5690f953054e71bcec79bb420efb24105
 QA tooling baseline #142/#143 PASS on `5d38a66356cfe2949c3c1aeb22b67eb84c90e6ae7741786f1813e4d764b26642` (8/8 device QA report tests each); audio chronology/offset fix with 2 additional regression methods is pending exact-HEAD CI. No new runtime or release approval.
 Blueprint V1.0 FINAL remains unchanged. This gate does not replace its target architecture.
 
-DEV regression checkpoint (2026-12-06): Dev.20.52 assessment clear CI #550/#551 4/4 PASS on exact runtime SHA c6e5776e1b543d7df0234692a1ec4afc22dee26b6f13786b33945f22d432cf25; #552–559 on their own SHAs also PASS, #560/#561 test/build/accessibility PASS, browser pending at observation. Dev.20.53 adds ungraded formative Pinyin clear; 6/6 focused draft tests and strict helper typecheck PASS, integrated CI pending; no device/audio/IME acceptance. Candidate remains Dev.20.19; no repin, no release approval. See [HANDOFF](HANDOFF.md).
+DEV regression checkpoint (2026-12-06): #550–561 24/24 jobs PASS on their own SHAs. Dev.20.53 exact runtime 4ef542185cd279ace630a8f8c4b13a6b08bf2064c2efb30b8aa02dd5b48bb59a #562/#563 test jobs PASS, #563 build/accessibility/learning PASS, browser/checkpoint/PWA not complete at observation. Test-only Pinyin outcome extension: isolated local aggregate 1/1 PASS, 780 seeded rounds/7020 clears/21060 graded reselections/7020 skip paths; CI on actual core/catalog pending. No device/audio/IME acceptance. Candidate remains Dev.20.19; no repin, no release approval. See [HANDOFF](HANDOFF.md).
 
 ## Verified baseline (Dev.12)
 - Commit: a69c5ddecfb956d083226533a0a4c67f82857f575a4c5543b4b96b7aea5e30f7.
