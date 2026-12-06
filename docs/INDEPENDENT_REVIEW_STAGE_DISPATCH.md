@@ -1,0 +1,45 @@
+# Mở đúng giai đoạn phản biện — hướng dẫn người vận hành
+
+2026-12-06 · TOOLING ONLY / NO RESPONSES / NOT APPROVED.
+
+Bốn bộ phản biện đã ghim vẫn giữ nguyên nội dung và thủ tục. Công cụ mới chỉ hỗ trợ người vận hành **kiểm tra hồ sơ cục bộ và mở đúng giai đoạn kế tiếp**, không gửi cho người phản biện, không thay đổi các tệp, không chấm điểm và không tự xác nhận tính độc lập.
+
+| Mã lệnh | Hồ sơ gốc | Số record A/B/C |
+|---|---|---:|
+| foundation | [Foundation 05/06](FOUNDATION_05_06_INDEPENDENT_REVIEW.md) | 12/12/14 |
+| hsk1-l3 | [HSK1 L3](HSK1_L3_INDEPENDENT_REVIEW.md) | 6/7/12 |
+| hsk2-gap | [HSK2 gap](HSK2_GAP_INDEPENDENT_REVIEW.md) | 64/29/29 |
+| hsk2-evidence | [HSK2 evidence](HSK2_EVIDENCE_INDEPENDENT_REVIEW.md) | 8/15/15 |
+
+Bốn chuỗi là riêng biệt; 223 record dự kiến là tổng số bản ghi theo giai đoạn, không phải 223 câu, người phản biện hay lần phê duyệt. Không có phản hồi thực mới trong milestone này.
+
+## Sử dụng trên máy cá nhân
+
+Tạo một thư mục riêng cho từng bộ **bên ngoài checkout Git** (ví dụ đường dẫn Windows bên dưới; dùng thư mục đã tồn tại). Từ thư mục gốc repo, với Node 22:
+
+~~~sh
+node scripts/open-review-stage.mjs --status foundation "D:\pvt-review\foundation"
+node scripts/open-review-stage.mjs --phase foundation A "D:\pvt-review\foundation"
+~~~
+
+Lệnh status chỉ in mã bộ, số record đã nhận/dự kiến, nextPhase và approved:false. Lệnh phase chỉ in nguyên byte Markdown của đúng giai đoạn kế tiếp được phép. Sao chép riêng nội dung đã in sang phiên phản biện mới; không gửi hướng dẫn vận hành, bảng đối chiếu sau khóa, đường dẫn repo hoặc đáp án. Với HSK1 L3 giai đoạn A, gửi thêm sáu SVG trung tính gốc a–f theo hướng dẫn HSK1 L3 và giữ đường dẫn tương đối khi cần; CLI không đóng gói hoặc hiển thị hình.
+
+Sau khi nhận phản hồi thật, lưu nguyên văn vào A.txt ngoài repo. Dùng lệnh --template của đúng bộ để tạo mẫu receipt A.json, điền dựa trên phản hồi thực tế, rồi kiểm tra bằng --check. Chi tiết schema và lệnh nằm trong hướng dẫn gốc. Không sửa phản hồi để ép PASS; không điền dữ liệu tổng hợp vào hồ sơ thực. Công cụ mới không tạo receipt thay người vận hành.
+
+~~~sh
+node scripts/check-foundation-review-responses.mjs --template A "D:\pvt-review\foundation"
+node scripts/check-foundation-review-responses.mjs --check "D:\pvt-review\foundation"
+node scripts/open-review-stage.mjs --status foundation "D:\pvt-review\foundation"
+node scripts/open-review-stage.mjs --phase foundation B "D:\pvt-review\foundation"
+~~~
+
+Thực hiện tương tự B trước C. Khi chuỗi đầy đủ, nextPhase là null; CLI từ chối in thêm giai đoạn. Khi có phản hồi chưa kèm receipt, cặp tệp sai, sai mã bộ, tệp bị thay đổi hoặc sai thứ tự, CLI trả mã 2 và không in gói. Dùng công cụ receipt gốc để hoàn thành hồ sơ thiếu; không xóa lịch sử hoặc bỏ qua lỗi.
+
+## Bảo vệ và giới hạn
+
+- Dùng danh sách bốn bộ cố định, chạy validator receipt gốc qua Node không qua shell, kiểm lại mã bộ, số lượng record, thứ tự và trạng thái chưa duyệt. Kiểm Git SHA-256 của Markdown trước khi in.
+- Không in phản hồi riêng, lỗi parser hoặc đường dẫn riêng; không ghi, upload, tự tạo thư mục hay kết nối mạng. Không chép stdout/receipt chứa thông tin riêng vào repo.
+- Đây là hàng rào quy trình cục bộ, không phải bảo mật: repo public, có thể mở trực tiếp các tệp. Kiểm tra không ngăn người có quyền sửa máy hoặc thay đổi đồng thời sau lúc đọc. Receipt toàn vẹn không chứng minh nội dung đúng, nguồn đã truy cập, phản biện thật/độc lập hoặc quyền phát hành.
+- Giữ nguyên các cổng nguồn chính thức, bản quyền, âm thanh, thiết bị và phê duyệt của chủ dự án.
+
+Kiểm thử CI: node --test tests/open-review-stage-test.mjs. Các hồ sơ tổng hợp trong test dùng thư mục tạm, không phải dữ liệu người học hay phản hồi thật.
