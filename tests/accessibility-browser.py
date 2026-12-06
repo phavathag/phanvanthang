@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright, expect
 from preview_build_id_qa import expected_preview_build_id, assert_feedback_build_id
 from formative_tab_resume_qa import selected_pinyin_resume, finalized_typing_resume, stopped_draft_remount
 from assessment_retry_qa import radio_order, retry_with_known_order
+from listening_speech_failure_qa import listening_speech_failure_contract
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW_BUILD_ID = expected_preview_build_id(ROOT)
@@ -400,6 +401,7 @@ def listening_contract(page):
     expect(reveal).to_have_count(0)
     expect(reference).to_have_count(0)
     page.evaluate("() => { window.__pvtSpeechQA.voices=[{lang:'cmn-Hans-CN',localService:true,name:'local Mandarin'}]; }")
+    listening_speech_failure_contract(page, panel, summary, revision)
     play.click()
     expect(stop).to_be_enabled()
     expect(radios.first).to_be_disabled()
@@ -630,13 +632,16 @@ def run(browser, engine, base):
         class Utterance {
             constructor(text){this.text=text;this.voice=null;this.lang='';this.rate=1}
         }
-        const qa={voices:[],calls:[],cancels:0,last:null,failCancel:false,Constructor:Utterance};
+        const qa={voices:[],calls:[],cancels:0,last:null,failCancel:false,speakMode:'normal',Constructor:Utterance};
         window.__pvtSpeechQA=qa;
         Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,writable:true,value:Utterance});
         Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
             getVoices:()=>qa.voices.slice(),
             speak(u){qa.last=u;qa.calls.push({text:u.text,lang:u.lang,voice:u.voice?.name,
-                local:u.voice?.localService,rate:u.rate})},
+                local:u.voice?.localService,rate:u.rate});
+                if(qa.speakMode==='sync-end'||qa.speakMode==='end-throw')u.onend();
+                if(qa.speakMode==='end-throw')throw Error('synthetic speak failure');
+            },
             cancel(){qa.cancels++;if(qa.failCancel)throw Error('synthetic cancel failure');qa.last?.onerror?.()}
         }});
     })()""")

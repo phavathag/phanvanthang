@@ -65,3 +65,42 @@ test('shared coordinator preemption and stale callbacks never unlock listening',
   c.play(owner,listeningWord(fixture,r).hanzi,0.75,update,env);last.onend();assert.equal(listeningReady(r),true);
   r=beginListening(r);c.play(owner,listeningWord(fixture,r).hanzi,1,update,env);c.stop(owner);last.onend();assert.equal(listeningReady(r),false);
 });
+
+// Real coordinator + listening reducer + core grader, synthetic speech only.
+test('synchronous terminal failures never grant listening eligibility, even transiently during replay',()=>{
+  let cases=0,recovered=0;
+  const copy=structuredClone(fixture);
+  for(const seed of [...Array.from({length:128},(_,i)=>i),65535,4294967295])for(const previous of [false,true])for(const cancelFails of [false,true]){
+    const c=createSpeechCoordinator(),owner={};let r=startListening(fixture,seed),last=null,mode='success',failCancel=cancelFails,cancels=0,speaks=0;
+    const task=r.task,word=listeningWord(fixture,r),trace=[];
+    class Utterance{constructor(text){this.text=text}}
+    const env={SpeechSynthesisUtterance:Utterance,speechSynthesis:{
+      getVoices:()=>[{lang:'zh-CN',localService:true}],
+      speak(u){last=u;speaks++;assert.equal(u.text,word.hanzi);assert.equal(u.voice.localService,true);u.onend();if(mode==='failure')throw Error('synthetic speak failure')},
+      cancel(){cancels++;if(failCancel)throw Error('synthetic cancel failure');last?.onerror?.()}
+    }};
+    const update=n=>{r=noticeListening(r,n);trace.push({kind:n.kind,ready:listeningReady(r),answerBlocked:answerListening(r,task.answer)===r});};
+    const play=rate=>{r=beginListening(r);c.play(owner,word.hanzi,rate,update,env);};
+    if(previous){play(1);assert.equal(listeningReady(r),true);}
+    mode='failure';trace.length=0;play(0.75);
+    assert.ok(trace.length>=2&&trace.every(n=>!n.ready&&n.answerBlocked));
+    assert.equal(trace.some(n=>n.kind==='completed'),false);
+    assert.equal(cancels,1);assert.equal(r.task,task);assert.equal(r.result,null);
+    assert.equal(r.notice.active,cancelFails);assert.equal(r.notice.kind,'error');
+    const failed=last;
+    if(cancelFails){
+      assert.equal(skipListening(r),r);assert.equal(c.stop(owner),false);assert.equal(cancels,2);
+      failCancel=false;assert.equal(c.stop(owner),true);assert.equal(cancels,3);
+    }
+    const afterCleanup=r;failed.onend();failed.onerror();assert.equal(r,afterCleanup);
+    const skipped=skipListening(r);assert.equal(skipped.result.kind,'skipped');
+    assert.equal(revealSkippedListening(fixture,skipped).result.referenceShown,true);
+    mode='success';trace.length=0;play(1);assert.equal(speaks,previous?3:2);
+    assert.equal(listeningReady(r),true);assert.equal(r.task,task);assert.equal(r.seed,seed);
+    assert.deepEqual(trace,[{kind:'playing',ready:false,answerBlocked:true},{kind:'completed',ready:true,answerBlocked:false}]);
+    for(const choice of task.options.keys())assert.deepEqual(answerListening(r,choice).result,{kind:'graded',...gradePractice(task,choice)});
+    cases++;recovered++;
+  }
+  assert.equal(cases,520);assert.equal(recovered,cases);assert.deepEqual(fixture,copy);
+  console.log(`Checked ${cases} speech failure paths and ${recovered} explicit recoveries across 130 seeds.`);
+});
