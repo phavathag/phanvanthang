@@ -7,6 +7,7 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from preview_http import PreviewHandler, stop_origin
+from pwa_foreign_qa import foreign_worker_contract
 
 ROOT=Path(__file__).resolve().parents[1]
 DIST=ROOT/'architecture-preview/dist-pwa'
@@ -237,5 +238,7 @@ def contract(browser,engine):
 with sync_playwright() as p:
     for engine in ('chromium','webkit'):
         browser=getattr(p,engine).launch()
-        try:contract(browser,engine)
+        try:
+            foreign_worker_contract(browser,DIST,PreviewHandler)
+            contract(browser,engine)
         finally:browser.close()

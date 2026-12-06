@@ -1,5 +1,6 @@
 /** Local isolated build registration. No force-update or automatic reload. */
 import {useEffect,useState} from 'react';
+import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate} from './pwa-registration';
 declare const __PVT_PWA_BUILD_ID__:string;
 type Status='preparing'|'ready'|'waiting'|'error'|'unsupported';
 const messages:Record<Status,string>={
@@ -20,7 +21,7 @@ export function PwaStatus(){
       const scope=new URL('./',location.href);
       const worker=new URL('pvt-architecture-sw.js',scope).href;
       const reg=await navigator.serviceWorker.getRegistration(scope.href);
-      if(reg?.scope!==scope.href||reg.active?.scriptURL!==worker)throw Error('Unexpected registration');
+      if(!reg||!canCheckPreviewUpdate(reg,navigator.serviceWorker.controller,scope.href,worker))throw Error('Unexpected registration or controller');
       await reg.update();
       setCheckMessage('Đã kiểm tra. Nếu có phiên bản mới, Service Worker sẽ chuẩn bị bản cập nhật.');
     }catch{setCheckMessage('Không kiểm tra được cập nhật. Bản hiện tại không bị buộc tải lại.')}
@@ -40,14 +41,18 @@ export function PwaStatus(){
     let observed:ServiceWorker|null=null;
     const refresh=()=>{
       if(cancelled)return;
-      if(registration?.waiting){setStatus('waiting');return}
+      if(!acceptsPreviewController(sw.controller,worker)||
+        (registration&&!ownsPreviewRegistration(registration,scope.href,worker))){setStatus('error');return}
+      if(!registration){setStatus('preparing');return}
+      if(registration.waiting){setStatus('waiting');return}
       if(sw.controller?.scriptURL===worker){setStatus('ready');return}
       if(observed?.state==='redundant'){setStatus('error');return}
       setStatus('preparing');
     };
     function observe(){
       observed?.removeEventListener('statechange',refresh);
-      observed=registration?.installing??registration?.waiting??registration?.active??null;
+      observed=ownsPreviewRegistration(registration,scope.href,worker)
+        ?registration.installing??registration.waiting??registration.active:null;
       observed?.addEventListener('statechange',refresh);
       refresh();
     }
@@ -56,14 +61,13 @@ export function PwaStatus(){
       try{
         const existing=await sw.getRegistration(scope.href);
         if(cancelled)return;
-        if(existing && (existing.scope!==scope.href||
-          ![existing.installing,existing.waiting,existing.active].some(w=>w?.scriptURL===worker))){
+        if(existing&&!ownsPreviewRegistration(existing,scope.href,worker)){
           throw Error('Unexpected service worker registration');
         }
-        if(sw.controller&&sw.controller.scriptURL!==worker)throw Error('Unexpected controlling worker');
+        if(!acceptsPreviewController(sw.controller,worker))throw Error('Unexpected controlling worker');
         const next=existing??await sw.register(worker,{scope:scope.href,updateViaCache:'none'});
         if(cancelled)return;
-        if(next.scope!==scope.href)throw Error('Unexpected service worker scope');
+        if(!ownsPreviewRegistration(next,scope.href,worker)||!acceptsPreviewController(sw.controller,worker))throw Error('Unexpected service worker registration');
         registration=next;
         registration.addEventListener('updatefound',observe);
         observe();
