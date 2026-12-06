@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 from assessment_retry_qa import radio_order, retry_with_known_order
 from review_round_boundary_qa import review_round_boundary_contract
 from formative_route_boundary_qa import formative_route_boundary_contract
+from formative_tab_resume_qa import prepare_notebook_retry_draft, expect_cleared_formative_draft
 
 ROOT = Path(__file__).resolve().parents[1]
 CAT = json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))
@@ -116,7 +117,7 @@ try:
             expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
             assert export_state()==before_answers, 'Assessment navigation or choices changed backup before submission'
             assert option_snapshot()==initial_order, 'Choice order changed during selection or export'
-            # Only the assessment draft survives internal StudyHub tab changes.
+            # The assessment draft survives internal StudyHub tab changes.
             selected=page.locator('input[type=radio]:checked').evaluate_all('(nodes)=>nodes.map(n=>[n.name,n.value])')
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
             expect(page.get_by_test_id('study-lesson')).to_have_count(0)
@@ -149,7 +150,10 @@ try:
             expect(submit).to_have_count(0)
             expect(fields.first.get_by_role('radio').first).to_be_disabled()
             assert option_snapshot()==initial_order and export_state()==first_grade
+            retry_panel=prepare_notebook_retry_draft(page)
+            assert export_state()==first_grade, 'Preparing formative draft changed recorded attempt'
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
+            expect(retry_panel).to_have_count(0)
             expect(page.get_by_text('6 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             notebook=page.get_by_role('region',name='Sổ tay lỗi sai')
             cards=notebook.locator('article[data-question-id]')
@@ -188,10 +192,12 @@ try:
             assert export_state()==before, 'Mistake recall changed progress'
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mistake notebook mobile overflow'
             page.get_by_role('button',name='Luyện lại bài').first.click()
+            expect_cleared_formative_draft(retry_panel)
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             expect(submit).to_be_disabled()
             assert export_state()==first_grade
+            print('PASS',engine,'explicit same-lesson notebook retry clears formative and assessment drafts without writing',flush=True)
             answer(True)
             result_status=page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)
             expect(result_status).to_be_visible()

@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright, expect
+from formative_tab_resume_qa import selected_pinyin_resume, finalized_typing_resume, stopped_draft_remount
 from assessment_retry_qa import radio_order, retry_with_known_order
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -193,6 +194,7 @@ def formative_contract(page):
     radio.focus()
     page.keyboard.press('Space')
     expect(radio).to_be_checked()
+    selected_pinyin_resume(page, panel, radio, submit)
     submit.focus()
     page.keyboard.press('Enter')
     feedback = panel.get_by_role('status')
@@ -220,6 +222,7 @@ def formative_contract(page):
     textbox.dispatch_event('compositionend', {'data': '错'})
     expect(textbox).to_have_value('错')
     expect(submit).to_be_enabled()
+    finalized_typing_resume(page, panel, textbox, submit)
     # Even if compositionend precedes the Enter-generated submit, only
     # intentional activation of the answer button may grade typing.
     textbox.press('Enter')
@@ -262,9 +265,10 @@ def formative_contract(page):
     expect(submit).to_be_disabled()
     panel.get_by_role('button', name='Kết thúc luyện tập', exact=True).click()
     expect(start).to_be_focused()
+    stopped_draft_remount(page, panel)
     expect(summary).to_have_text(before_summary)
     expect(revision).to_have_text(before_revision)
-    print('PASS formative matching correct/wrong, unique options, reset, keyboard/focus, synthetic composition guard and unchanged revision', flush=True)
+    print('PASS formative matching correct/wrong, unique options, Pinyin/finalized IME tab resume, stop-remount reset, keyboard/focus and unchanged revision', flush=True)
 
 
 def listening_contract(page):
