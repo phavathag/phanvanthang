@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync,writeFileSync,readFileSync,readdirSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,readdirSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -105,4 +105,43 @@ test('incomplete, changed and wrong-package receipts reveal no packet',()=>tempo
 
 test('invalid arguments and repository directory fail closed',()=>temporary(dir=>{
  for(const args of [[],['--status','unknown',dir],['--phase','foundation','D',dir],['--status','foundation',root],['--phase','foundation','A'],['--phase','foundation','A',dir,'extra']])run(args,2);
+}));
+
+test('overview runs four real receipt validators and reports separate next phases',()=>temporary(dir=>{
+ const keys=Object.keys(PACKAGES);
+ for(const key of keys)mkdirSync(join(dir,key));
+ const empty=JSON.parse(run(['--overview',dir]));
+ assert.equal(empty.expectedRecords,223);assert.equal(empty.receivedRecords,0);assert.equal(empty.blockedPackages,0);
+ assert.deepEqual(empty.packages.map(p=>p.key),keys);
+ assert.deepEqual(empty.packages.map(p=>p.nextPhase),['A','A','A','A']);
+ receipt('foundation','A',join(dir,'foundation'));
+ receipt('hsk1-l3','A',join(dir,'hsk1-l3'));
+ receipt('hsk1-l3','B',join(dir,'hsk1-l3'));
+ const before=keys.map(key=>snapshot(join(dir,key)));
+ const bytes=run(['--overview',dir]),result=JSON.parse(bytes);
+ assert.equal(result.receivedRecords,25);assert.equal(result.validatedReceivedRecords,25);
+ assert.equal(result.approved,false);assert.equal(result.completePackages,0);
+ assert.deepEqual(result.packages.map(p=>p.nextPhase),['B','C','A','A']);
+ assert.ok(!bytes.toString().includes(dir),'private path leaked');
+ assert.deepEqual(keys.map(key=>snapshot(join(dir,key))),before);
+}));
+test('overview reports blocked packages without inventing a total or revealing receipts',()=>temporary(dir=>{
+ const keys=Object.keys(PACKAGES);
+ for(const key of keys)mkdirSync(join(dir,key));
+ const foundation=join(dir,'foundation'),gap=join(dir,'hsk2-gap');
+ receipt('foundation','A',foundation);
+ for(const name of ['A.txt','A.json'])writeFileSync(join(gap,name),readFileSync(join(foundation,name)));
+ rmSync(join(dir,'hsk2-evidence'),{recursive:true});
+ const before=[snapshot(foundation),snapshot(gap)];
+ const r=spawnSync(process.execPath,[cli,'--overview',dir],{encoding:'utf8',timeout:60000,maxBuffer:1024*1024,windowsHide:true});
+ assert.equal(r.error,undefined);assert.equal(r.status,2);assert.equal(r.stderr,'');
+ assert.ok(!r.stdout.includes(marker));assert.ok(!r.stdout.includes(dir));
+ const result=JSON.parse(r.stdout);
+ assert.equal(result.expectedRecords,223);assert.equal(result.receivedRecords,null);
+ assert.equal(result.validatedReceivedRecords,12);assert.equal(result.blockedPackages,2);assert.equal(result.approved,false);
+ assert.deepEqual(result.packages.map(p=>p.receivedRecords),[12,0,null,null]);
+ assert.deepEqual(result.packages.map(p=>p.nextPhase),['B','A',null,null]);
+ assert.deepEqual(result.packages.map(p=>p.state),['AWAITING_STAGE','AWAITING_STAGE','BLOCKED','BLOCKED']);
+ assert.deepEqual([snapshot(foundation),snapshot(gap)],before);
+ for(const args of [['--overview'],['--overview',root],['--overview',dir,'extra'],['--overview',join(dir,'absent')]])run(args,2);
 }));

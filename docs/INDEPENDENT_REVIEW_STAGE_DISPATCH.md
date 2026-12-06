@@ -35,6 +35,18 @@ node scripts/open-review-stage.mjs --phase foundation B "D:\pvt-review\foundatio
 
 Thực hiện tương tự B trước C. Khi chuỗi đầy đủ, nextPhase là null; CLI từ chối in thêm giai đoạn. Khi có phản hồi chưa kèm receipt, cặp tệp sai, sai mã bộ, tệp bị thay đổi hoặc sai thứ tự, CLI trả mã 2 và không in gói. Dùng công cụ receipt gốc để hoàn thành hồ sơ thiếu; không xóa lịch sử hoặc bỏ qua lỗi.
 
+## Tổng hợp bốn bộ phản biện (chỉ đọc)
+
+Tạo bốn thư mục con có đúng tên `foundation`, `hsk1-l3`, `hsk2-gap`, `hsk2-evidence` trong một thư mục riêng bên ngoài checkout, ví dụ `D:\pvt-review`. Có thể dùng các thư mục đã có hồ sơ; không di chuyển hoặc sao chép hồ sơ vào repo. Công cụ không tự tạo thư mục.
+
+~~~sh
+node scripts/open-review-stage.mjs --overview "D:\pvt-review"
+~~~
+
+Kết quả JSON cho biết mã từng bộ, số record dự kiến, số record đã qua kiểm toàn vẹn receipt, giai đoạn kế tiếp và trạng thái. Tổng dự kiến 223 record; không phải 223 câu hay phê duyệt. `AWAITING_STAGE` nghĩa là prefix receipt hợp lệ và còn giai đoạn, `RECEIPT_SEQUENCE_COMPLETE` chỉ nghĩa là đủ chuỗi receipt (chưa duyệt), `BLOCKED` nghĩa là thiếu thư mục hoặc không kiểm được hồ sơ. Mỗi bộ vẫn chạy validator gốc. Lệnh từ chối thư mục nằm trong repo, không theo liên kết thư mục con.
+
+Nếu có bộ bị chặn, lệnh trả mã 2 cùng JSON tổng hợp: `receivedRecords:null` (không biết tổng thật), `validatedReceivedRecords` chỉ là tổng con của những bộ kiểm được. Không coi null là 0. Xem từng bộ bằng lệnh --status sau khi xử lý thư mục/receipt, không bỏ qua lỗi. Lệnh không in nội dung phản hồi, đường dẫn hay lỗi parser; không mở giai đoạn, không thay đổi dữ liệu và luôn `approved:false`. Không dùng kết quả tổng hợp làm chứng cứ độc lập hoặc quyết định phát hành.
+
 ## Bảo vệ và giới hạn
 
 - Dùng danh sách bốn bộ cố định, chạy validator receipt gốc qua Node không qua shell, kiểm lại mã bộ, số lượng record, thứ tự và trạng thái chưa duyệt. Kiểm Git SHA-256 của Markdown trước khi in.
@@ -42,4 +54,4 @@ Thực hiện tương tự B trước C. Khi chuỗi đầy đủ, nextPhase là
 - Đây là hàng rào quy trình cục bộ, không phải bảo mật: repo public, có thể mở trực tiếp các tệp. Kiểm tra không ngăn người có quyền sửa máy hoặc thay đổi đồng thời sau lúc đọc. Receipt toàn vẹn không chứng minh nội dung đúng, nguồn đã truy cập, phản biện thật/độc lập hoặc quyền phát hành.
 - Giữ nguyên các cổng nguồn chính thức, bản quyền, âm thanh, thiết bị và phê duyệt của chủ dự án.
 
-Kiểm thử CI: node --test tests/open-review-stage-test.mjs. Các hồ sơ tổng hợp trong test dùng thư mục tạm, không phải dữ liệu người học hay phản hồi thật.
+Kiểm thử CI: node --test tests/open-review-stage-test.mjs tests/review-overview-test.mjs. Các hồ sơ tổng hợp trong test dùng thư mục tạm, không phải dữ liệu người học hay phản hồi thật.

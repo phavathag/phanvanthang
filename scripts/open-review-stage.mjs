@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
+import {reviewOverview} from './review-overview.mjs';
 export const PACKAGES={
   "foundation": {
     "code": "FOUNDATION-05-06-REVIEW-20261205-V1",
@@ -118,15 +119,28 @@ export function selectReviewPhase(result,pack,phase){
  if(!['A','B','C'].includes(phase)||status.nextPhase!==phase)throw Error('Stage not available');
  return pack.packets['ABC'.indexOf(phase)];
 }
+function checkedReceipt(pack,dir){
+ const checked=spawnSync(process.execPath,[fileURLToPath(new URL('../'+pack.validator,import.meta.url)),'--check',dir],{encoding:'utf8',timeout:30000,maxBuffer:1024*1024,windowsHide:true});
+ if(checked.error||checked.status!==0||checked.signal||checked.stderr||!checked.stdout)throw Error('Receipt validation failed');
+ return JSON.parse(checked.stdout);
+}
 function main(args){
  const [command,key,...rest]=args;
+ if(command==='--overview'){
+  if(args.length!==2||!key||key.startsWith('-'))throw Error('Invalid overview arguments');
+  const overview=reviewOverview(PACKAGES,key,fileURLToPath(new URL('../',import.meta.url)),(packageKey,dir)=>{
+   const pack=PACKAGES[packageKey];
+   return nextReviewPhase(checkedReceipt(pack,dir),pack);
+  });
+  console.log(JSON.stringify(overview));
+  if(overview.blockedPackages)process.exitCode=2;
+  return;
+ }
  if(!Object.hasOwn(PACKAGES,key)||!['--status','--phase'].includes(command)||
    rest.length!==(command==='--status'?1:2))throw Error('Invalid arguments');
  const pack=PACKAGES[key],dir=rest.at(-1);
  if(!dir||dir.startsWith('-'))throw Error('Invalid directory');
- const checked=spawnSync(process.execPath,[fileURLToPath(new URL('../'+pack.validator,import.meta.url)),'--check',dir],{encoding:'utf8',timeout:30000,maxBuffer:1024*1024,windowsHide:true});
- if(checked.error||checked.status!==0||checked.signal||checked.stderr||!checked.stdout)throw Error('Receipt validation failed');
- const result=JSON.parse(checked.stdout);
+ const result=checkedReceipt(pack,dir);
  if(command==='--status'){
    console.log(JSON.stringify(nextReviewPhase(result,pack)));
    return;
