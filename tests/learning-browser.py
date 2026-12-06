@@ -7,6 +7,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from assessment_retry_qa import radio_order, retry_with_known_order
 from review_round_boundary_qa import review_round_boundary_contract
+from formative_route_boundary_qa import formative_route_boundary_contract
 
 ROOT = Path(__file__).resolve().parents[1]
 CAT = json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))
@@ -435,7 +436,7 @@ try:
             buttons=formative.locator('.formative-order-tokens button')
             order_before=export_state()
             order_summary=page.get_by_test_id('study-summary').inner_text()
-            def begin_order(begin):
+            def begin_typing(begin):
                 begin.click()
                 rows=formative.locator('.formative-match-row')
                 expect(rows).to_have_count(3)
@@ -452,6 +453,10 @@ try:
                 check.click()
                 expect(outcome).to_contain_text('Đúng.')
                 advance.click()
+                expect(formative.locator('h4')).to_be_focused()
+                expect(formative.get_by_role('textbox',name='Chữ Hán của bạn')).to_have_value('')
+            def begin_order(begin):
+                begin_typing(begin)
                 prompt=formative.get_by_test_id('formative-prompt').inner_text()
                 correct=next(w['hanzi'] for w in SECOND['words'] if w['meaning']==prompt)
                 formative.get_by_role('textbox',name='Chữ Hán của bạn').fill(correct)
@@ -512,6 +517,10 @@ try:
             expect(page.get_by_test_id('study-summary')).to_have_text(order_summary)
             assert export_state()==order_before==saved, 'Formative ordering changed progress'
             print('PASS',engine,'formative ordering correct/wrong, unique tokens, undo/clear, keyboard/focus, 320px and backup parity',flush=True)
+            page.get_by_role('button',name='Học bài',exact=True).click()
+            formative_route_boundary_contract(page,base,SECOND,export_state,saved,begin_typing)
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(formative).to_have_count(0)
             page.set_viewport_size({'width':375,'height':812})
             print('PASS',engine,'review focus on empty/start/reveal/rating/advance/completion, local speech only after reveal, current catalog word, keyboard, normal/slow, cancellation, backup parity, remote refusal and 320px reflow; actual audio NOT RUN',flush=True)
             page.get_by_role('link',name='Về Hôm nay (giữ phiên trong bộ nhớ)').click()
