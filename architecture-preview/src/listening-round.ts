@@ -4,7 +4,7 @@ import type {SpeechNotice} from './local-speech-engine.ts';
 type ListeningTask=Extract<PracticeTask,{kind:'pinyin'|'listen'}>&{kind:'listen';audioWordId:string};
 export type ListeningRound={
   seed:number;task:ListeningTask|null;notice:SpeechNotice|null;
-  result:({kind:'graded'}&ReturnType<typeof gradePractice>)|{kind:'skipped'}|null;
+  result:({kind:'graded'}&ReturnType<typeof gradePractice>)|{kind:'skipped';referenceShown?:true}|null;
 };
 export function startListening(lesson:Lesson,seed:number):ListeningRound {
   const task=practiceTasks(lesson,seed).find((t):t is ListeningTask=>t.kind==='listen'&&typeof t.audioWordId==='string')??null;
@@ -35,4 +35,9 @@ export function answerListening(round:ListeningRound,response:number):ListeningR
 export function skipListening(round:ListeningRound):ListeningRound {
   if(!round.task||round.result||round.notice?.active)return round;
   return {...round,result:{kind:'skipped'}};
+}
+/** Show the existing catalog reference only after an explicit, inactive skip. */
+export function revealSkippedListening(lesson:Lesson,round:ListeningRound):ListeningRound {
+  if(round.result?.kind!=='skipped'||round.result.referenceShown||round.notice?.active||!listeningWord(lesson,round))return round;
+  return {...round,result:{kind:'skipped',referenceShown:true}};
 }

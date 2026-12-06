@@ -2,7 +2,7 @@ import * as React from 'react';
 import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
 import {localSpeech,type SpeechNotice} from './local-speech-engine';
-import {answerListening,beginListening,listeningReady,listeningWord,noticeListening,skipListening,startListening,type ListeningRound} from './listening-round';
+import {answerListening,beginListening,listeningReady,listeningWord,noticeListening,skipListening,revealSkippedListening,startListening,type ListeningRound} from './listening-round';
 
 const messages:Record<SpeechNotice['kind'],string>={
   playing:'Đã yêu cầu phát giọng cục bộ. Chờ kết thúc.',
@@ -47,6 +47,13 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
     if(this.state.round!==round||round.result||!localSpeech.stop(this.owner))return;
     this.setState(old=>old.round&&old.round.task===round.task?{round:skipListening(old.round),choice:null}:null);
   }
+  private revealSkipped(round:ListeningRound){
+    this.setState(old=>{
+      if(old.round!==round)return null;
+      const revealed=revealSkippedListening(this.props.lesson,round);
+      return revealed===round?null:{...old,round:revealed};
+    });
+  }
   private end=()=>{if(localSpeech.stop(this.owner))this.setState({round:null,choice:null})};
   private submit(round:ListeningRound){
     this.setState(old=>old.round===round&&old.choice!==null&&listeningReady(round)?{...old,round:answerListening(round,old.choice)}:null);
@@ -55,12 +62,16 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
     const {round,choice}=this.state,task=round?.task,word=round?listeningWord(this.props.lesson,round):undefined;
     return <section className="panel listening-practice" aria-label="Luyện nghe không ghi điểm">
       <h3 id={this.props.headingId} tabIndex={-1} data-lesson-heading="">Luyện nghe không ghi điểm</h3>
-      <p>Nghe từ bằng giọng tổng hợp Quan thoại cục bộ, chọn nghĩa tiếng Việt. Không ghi tiến độ hoặc điểm HSK; sự kiện kết thúc phát không bảo đảm bạn đã nghe được. Nếu không nghe được, hãy bỏ qua.</p>
+      <p>Nghe từ bằng giọng tổng hợp Quan thoại cục bộ, chọn nghĩa tiếng Việt. Không ghi tiến độ hoặc điểm HSK; sự kiện kết thúc phát không bảo đảm bạn đã nghe được. Nếu không nghe được, hãy bỏ qua. Sau khi bỏ qua, bạn có thể xem đáp án mẫu mà không phát âm thanh hay chấm điểm.</p>
       {!round?<button type="button" ref={this.captureFocus} onClick={this.start}>Bắt đầu luyện nghe</button>:!task||!word?<>
         <h4 tabIndex={-1} ref={this.captureFocus}>Không có câu nghe phù hợp trong bài này.</h4>
         <button type="button" onClick={this.start}>Luyện nghe lại</button>
       </>:round.result?<>
-        <div role="status" tabIndex={-1} ref={this.captureFocus} data-testid="listening-result">{round.result.kind==='skipped'?<p>Đã bỏ qua. Không tính sai, không chấm điểm.</p>:<><p>{round.result.correct?'Đúng.':'Chưa đúng.'} Đáp án: <span lang="vi">{round.result.expected}</span></p><p><span lang="zh-Hans">{word.hanzi}</span> · <span lang="zh-Latn-pinyin">{word.pinyin}</span></p></>}</div>
+        <div role="status" tabIndex={-1} ref={this.captureFocus} data-testid="listening-result">{round.result.kind==='skipped'?<>
+          <p>Đã bỏ qua. Không tính sai, không chấm điểm.</p>
+          {round.result.referenceShown&&<div data-testid="listening-skip-reference"><p>Đáp án mẫu: <span lang="vi">{word.meaning}</span></p><p><span lang="zh-Hans">{word.hanzi}</span> · <span lang="zh-Latn-pinyin">{word.pinyin}</span></p></div>}
+        </>:<><p>{round.result.correct?'Đúng.':'Chưa đúng.'} Đáp án: <span lang="vi">{round.result.expected}</span></p><p><span lang="zh-Hans">{word.hanzi}</span> · <span lang="zh-Latn-pinyin">{word.pinyin}</span></p></>}</div>
+        {round.result.kind==='skipped'&&!round.result.referenceShown&&<button type="button" onClick={()=>this.revealSkipped(round)}>Xem đáp án câu nghe</button>}
         <button type="button" onClick={this.start}>Luyện nghe lại</button>
       </>:<>
         <h4 tabIndex={-1} ref={this.captureFocus}>Nghe và chọn nghĩa phù hợp</h4>

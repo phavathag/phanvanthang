@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {practiceTasks,gradePractice} from '../src/core/learning.ts';
-import {startListening,listeningWord,beginListening,noticeListening,listeningReady,answerListening,skipListening} from '../architecture-preview/src/listening-round.ts';
+import {startListening,listeningWord,beginListening,noticeListening,listeningReady,answerListening,skipListening,revealSkippedListening} from '../architecture-preview/src/listening-round.ts';
 import {createSpeechCoordinator} from '../architecture-preview/src/local-speech-engine.ts';
 const lesson=rows=>({id:'fixture',words:rows.map(([hanzi,pinyin,meaning],i)=>({id:'word-'+i,hanzi,pinyin,meaning}))});
 const fixture=lesson([['甲','jiǎ','A'],['乙','yǐ','B'],['丙','bǐng','C']]);
@@ -16,6 +16,12 @@ test('canonical listening targets and grading match core on 128 seeds',()=>{
     const word=listeningWord(fixture,r);assert.equal(word.id,t.audioWordId);assert.equal(word.meaning,t.options[t.answer]);
     const h=heard(r),a=answerListening(h,t.answer);assert.deepEqual(a.result,{kind:'graded',...gradePractice(t,t.answer)});
     assert.equal(answerListening(a,t.answer),a);assert.equal(skipListening(a),a);
+    const skipped=skipListening(r),revealed=revealSkippedListening(fixture,skipped);
+    assert.deepEqual(revealed,{...skipped,result:{kind:'skipped',referenceShown:true}});
+    assert.equal(listeningWord(fixture,revealed),word);
+    assert.equal(word.meaning,gradePractice(t,t.answer).expected);
+    assert.equal(answerListening(revealed,t.answer),revealed);
+    assert.equal(revealSkippedListening(fixture,revealed),revealed);
   }
   assert.deepEqual(fixture,copy);
 });
