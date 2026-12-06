@@ -13,7 +13,7 @@ test('React pilot exposes generated match, Pinyin and type tasks when no sentenc
     const round=startFormative(fixture,seed);
     assert.deepEqual(round.tasks,practiceTasks(fixture,seed).filter(t=>t.kind==='match'||t.kind==='pinyin'||t.kind==='type'||t.kind==='order'));
     assert.deepEqual(round.tasks.map(t=>t.kind),['match','pinyin','type']);
-    assert.equal(round.correct,0);assert.equal(round.index,0);assert.equal(round.feedback,null);
+    assert.equal(round.correct,0);assert.equal(round.skipped,0);assert.equal(round.index,0);assert.equal(round.feedback,null);
     assert.ok(round.tasks.every(t=>gradePractice(t,correct(t)).correct));
   }
   assert.deepEqual(fixture,original);
@@ -51,7 +51,7 @@ test('ambiguous lessons can yield one or zero eligible tasks without inventing a
 test('a fresh round discards prior feedback and points without changing source or earlier round',()=>{
   const initial=startFormative(fixture,1),answered=answerFormative(initial,correct(initial.tasks[0])),copy=structuredClone(answered);
   const fresh=startFormative(fixture,2);
-  assert.equal(fresh.seed,2);assert.equal(fresh.index,0);assert.equal(fresh.correct,0);assert.equal(fresh.feedback,null);assert.deepEqual(answered,copy);
+  assert.equal(fresh.seed,2);assert.equal(fresh.index,0);assert.equal(fresh.correct,0);assert.equal(fresh.skipped,0);assert.equal(fresh.feedback,null);assert.deepEqual(answered,copy);
   assert.throws(()=>startFormative(fixture,-1));
 });
 test('matching draft reserves each option once, allows clearing and does not mutate',()=>{

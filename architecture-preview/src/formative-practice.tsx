@@ -1,7 +1,7 @@
 import * as React from 'react';
 import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
-import {answerFormative,appendOrder,chooseMatch,matchReady,nextFormative,orderReady,startFormative,type FormativeRound} from './formative-round';
+import {answerFormative,appendOrder,chooseMatch,matchReady,nextFormative,orderReady,startFormative,skipFormative,formativeSummary,type FormativeRound} from './formative-round';
 
 import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,type FormativeDraft,type FormativeUIState} from './formative-draft';
 
@@ -35,6 +35,13 @@ export class FormativePractice extends React.Component<Props,UIState>{
       catch{return {...old,error:'Hãy nhập hoặc chọn một đáp án hợp lệ.'};}
     });
   }
+  private skip(round:FormativeRound){
+    this.setState(old=>{
+      if(old.round!==round||old.compositionBase!==null)return null;
+      const skipped=skipFormative(round);
+      return skipped===round?null:{...empty(),round:skipped};
+    });
+  }
   private advance(round:FormativeRound){
     this.setState(old=>old.round===round&&round.feedback?{...empty(),round:nextFormative(round)}:null);
   }
@@ -44,11 +51,11 @@ export class FormativePractice extends React.Component<Props,UIState>{
     const task=round?.tasks[round.index];
     return <section className="panel formative-practice" aria-label="Luyện tập không ghi điểm">
       <h3 id={this.props.headingId} tabIndex={-1} data-lesson-heading="">Luyện tập không ghi điểm</h3>
-      <p>Luyện ghép chữ Hán với nghĩa, Pinyin, gõ chữ Hán và sắp xếp câu theo mẫu khi có dữ liệu. Kết quả chỉ dùng tự luyện, không ghi vào tiến độ, điểm kiểm tra hay lịch FSRS. Luyện nghe nằm ở khu vực riêng.</p>
+      <p>Luyện ghép chữ Hán với nghĩa, Pinyin, gõ chữ Hán và sắp xếp câu theo mẫu khi có dữ liệu. Kết quả chỉ dùng tự luyện, không ghi vào tiến độ, điểm kiểm tra hay lịch FSRS. Luyện nghe nằm ở khu vực riêng. Nếu chưa biết đáp án, bạn có thể bỏ qua câu; câu bỏ qua được thống kê riêng, không tính sai.</p>
       <p>Bản nháp luyện tập giữ trong RAM khi chuyển chức năng cùng bài; phần đang ghép chữ bằng bộ gõ chưa xác nhận sẽ không được giữ. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp.</p>
       {!this.props.lesson.practiceSentences?.length&&<p>Bài này chưa có câu mẫu sắp xếp.</p>}
       {!round?<button type="button" ref={this.captureFocus} onClick={this.start}>Bắt đầu luyện tập</button>:!task?<>
-        <h4 tabIndex={-1} ref={this.captureFocus} data-testid="formative-summary">{round.tasks.length?`Hoàn thành lượt luyện: ${round.correct}/${round.tasks.length}`:'Không có câu luyện phù hợp trong bài này.'}</h4>
+        <h4 tabIndex={-1} ref={this.captureFocus} data-testid="formative-summary">{formativeSummary(round)}</h4>
         <button type="button" onClick={this.start}>Luyện lại</button>
       </>:<>
         <p>Câu {round.index+1}/{round.tasks.length}</p>
@@ -77,8 +84,9 @@ export class FormativePractice extends React.Component<Props,UIState>{
           </fieldset>:<><p>Chọn chữ bằng bộ gõ, sau đó dùng nút Kiểm tra đáp án.</p><label>Chữ Hán của bạn <input className="formative-input" type="text" lang="zh-Hans" value={typed} maxLength={200} disabled={!!round.feedback} autoComplete="off" spellCheck={false} onCompositionStart={()=>this.setState(old=>old.round===round&&!round.feedback?{...old,compositionBase:old.compositionBase??old.typed,error:''}:null)} onCompositionEnd={e=>{const value=e.currentTarget.value;this.setState(old=>old.round===round&&!round.feedback?{...old,compositionBase:null,typed:value,error:''}:null)}} onChange={e=>{const value=e.target.value;this.setState(old=>old.round===round&&!round.feedback?{...old,typed:value,error:''}:null)}}/></label></>}
           <button type={task.kind==='type'?'button':'submit'} onClick={task.kind==='type'?()=>this.submit(round):undefined} disabled={!!round.feedback||(task.kind==='match'?!matchReady(task,matching):task.kind==='order'?!orderReady(task,ordering):task.kind==='pinyin'?choice===null:composing||!typed.trim())}>Kiểm tra đáp án</button>
         </form>
+        {!round.feedback&&<button type="button" disabled={composing} onClick={()=>this.skip(round)}>Bỏ qua câu luyện tập</button>}
         {error&&<p role="alert">{error}</p>}
-        {round.feedback&&<>{task.kind==='match'?<div role="status" tabIndex={-1} ref={this.captureFocus}><p>{round.feedback.correct?'Đúng.':'Chưa đúng.'} Đáp án:</p><ul>{task.pairs.map((pair,i)=><li key={i}><span lang="zh-Hans">{pair.hanzi}</span> = <span lang="vi">{pair.meaning}</span> ({task.options[matching[i]]===pair.meaning?'Đúng':'Chưa đúng'})</li>)}</ul></div>:task.kind==='order'?<div role="status" tabIndex={-1} ref={this.captureFocus}><p>{round.feedback.correct?'Khớp mẫu.':'Chưa khớp mẫu.'} Câu mẫu: <span lang="zh-Hans">{round.feedback.expected}</span></p><p>{this.props.lesson.practiceSentences?.find(s=>`${this.props.lesson.id}-${s.id}`===task.id)?.explanation}</p></div>:<p role="status" tabIndex={-1} ref={this.captureFocus}>{round.feedback.correct?'Đúng.':'Chưa đúng.'} Đáp án: <span lang={task.kind==='pinyin'?'zh-Latn-pinyin':'zh-Hans'}>{round.feedback.expected}</span></p>}<button type="button" onClick={()=>this.advance(round)}>Câu tiếp theo</button></>}
+        {round.feedback&&<>{'skipped' in round.feedback?<p role="status" tabIndex={-1} ref={this.captureFocus}>Đã bỏ qua. Không tính là câu sai.</p>:task.kind==='match'?<div role="status" tabIndex={-1} ref={this.captureFocus}><p>{round.feedback.correct?'Đúng.':'Chưa đúng.'} Đáp án:</p><ul>{task.pairs.map((pair,i)=><li key={i}><span lang="zh-Hans">{pair.hanzi}</span> = <span lang="vi">{pair.meaning}</span> ({task.options[matching[i]]===pair.meaning?'Đúng':'Chưa đúng'})</li>)}</ul></div>:task.kind==='order'?<div role="status" tabIndex={-1} ref={this.captureFocus}><p>{round.feedback.correct?'Khớp mẫu.':'Chưa khớp mẫu.'} Câu mẫu: <span lang="zh-Hans">{round.feedback.expected}</span></p><p>{this.props.lesson.practiceSentences?.find(s=>`${this.props.lesson.id}-${s.id}`===task.id)?.explanation}</p></div>:<p role="status" tabIndex={-1} ref={this.captureFocus}>{round.feedback.correct?'Đúng.':'Chưa đúng.'} Đáp án: <span lang={task.kind==='pinyin'?'zh-Latn-pinyin':'zh-Hans'}>{round.feedback.expected}</span></p>}<button type="button" onClick={()=>this.advance(round)}>Câu tiếp theo</button></>}
       </>}
       {round&&<div className="study-actions"><button type="button" onClick={()=>this.setState(empty())}>Kết thúc luyện tập</button></div>}
     </section>;

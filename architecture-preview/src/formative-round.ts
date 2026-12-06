@@ -4,12 +4,12 @@ import {gradePractice,practiceTasks,type Lesson,type PracticeTask} from '../../s
 // Listening needs its own gated audio lifecycle; no result is persisted here.
 export type FormativeTask = (Extract<PracticeTask,{kind:'pinyin'|'listen'}>&{kind:'pinyin'}) | Extract<PracticeTask,{kind:'type'|'match'|'order'}>;
 export type FormativeRound = {
-  seed:number;tasks:readonly FormativeTask[];index:number;correct:number;
-  feedback:ReturnType<typeof gradePractice>|null;
+  seed:number;tasks:readonly FormativeTask[];index:number;correct:number;skipped:number;
+  feedback:ReturnType<typeof gradePractice>|{skipped:true}|null;
 };
 export function startFormative(lesson:Lesson,seed:number):FormativeRound {
   const tasks=practiceTasks(lesson,seed).filter((task):task is FormativeTask=>task.kind==='match'||task.kind==='pinyin'||task.kind==='type'||task.kind==='order');
-  return {seed,tasks,index:0,correct:0,feedback:null};
+  return {seed,tasks,index:0,correct:0,skipped:0,feedback:null};
 }
 export function answerFormative(round:FormativeRound,response:number|string|number[]):FormativeRound {
   const task=round.tasks[round.index];
@@ -17,9 +17,22 @@ export function answerFormative(round:FormativeRound,response:number|string|numb
   const feedback=gradePractice(task,response);
   return {...round,feedback,correct:round.correct+Number(feedback.correct)};
 }
+export function skipFormative(round:FormativeRound):FormativeRound {
+  if(!round.tasks[round.index]||round.feedback)return round;
+  return {...round,feedback:{skipped:true},skipped:round.skipped+1};
+}
 export function nextFormative(round:FormativeRound):FormativeRound {
   if(!round.feedback||round.index>=round.tasks.length)return round;
   return {...round,index:round.index+1,feedback:null};
+}
+
+export function formativeSummary(round:FormativeRound):string {
+  const total=round.tasks.length;
+  if(!total)return 'Không có câu luyện phù hợp trong bài này.';
+  if(!round.skipped)return `Hoàn thành lượt luyện: ${round.correct}/${total}`;
+  const answered=total-round.skipped;
+  const score=answered?`${round.correct}/${answered} câu đã trả lời đúng`:'Không trả lời câu nào';
+  return `Hoàn thành lượt luyện: ${score} · Bỏ qua ${round.skipped}/${total} câu`;
 }
 
 // Sparse draft choices belong only to the current question. A meaning may be
