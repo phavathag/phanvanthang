@@ -289,6 +289,7 @@ def listening_contract(page):
     slow = panel.get_by_role('button', name='Nghe câu hỏi chậm', exact=True)
     stop = panel.get_by_role('button', name='Dừng câu nghe', exact=True)
     check = panel.get_by_role('button', name='Kiểm tra câu nghe', exact=True)
+    clear = panel.get_by_role('button', name='Bỏ chọn nghĩa', exact=True)
     skip = panel.get_by_role('button', name='Bỏ qua câu nghe', exact=True)
     reveal = panel.get_by_role('button', name='Xem đáp án câu nghe', exact=True)
     reference = panel.get_by_test_id('listening-skip-reference')
@@ -302,6 +303,7 @@ def listening_contract(page):
     expect(panel.locator('[lang="zh-Hans"], [lang="zh-Latn-pinyin"]')).to_have_count(0)
     expect(reference).to_have_count(0)
     expect(reveal).to_have_count(0)
+    expect(clear).to_be_disabled()
     expect(check).to_be_disabled()
     expect(radios.first).to_be_disabled()
     assert page.evaluate('window.__pvtSpeechQA.calls.length') == calls
@@ -315,6 +317,7 @@ def listening_contract(page):
     skip.click()
     expect(result).to_contain_text('Không tính sai')
     expect(result).to_be_focused()
+    expect(clear).to_have_count(0)
     expect(panel.locator('[lang="zh-Hans"]')).to_have_count(0)
     expect(reference).to_have_count(0)
     expect(reveal).to_be_enabled()
@@ -363,12 +366,37 @@ def listening_contract(page):
     page.evaluate('window.__pvtSpeechQA.last.onend()')
     expect(playback).to_contain_text('Đã kết thúc')
     expect(radios.first).to_be_enabled()
+    expect(clear).to_be_disabled()
     expect(check).to_be_disabled()
     radio = panel.get_by_role('radio', name=word['meaning'], exact=True)
     radio.focus()
     page.keyboard.press('Space')
     expect(check).to_be_enabled()
+    expect(clear).to_be_enabled()
+    choices_before = [(r.input_value(), r.get_attribute('name')) for r in radios.all()]
+    playback_before = playback.inner_text()
+    calls_before_clear = page.evaluate('window.__pvtSpeechQA.calls.length')
+    cancels_before_clear = page.evaluate('window.__pvtSpeechQA.cancels')
+    assert clear.bounding_box()['height'] >= 44
+    clear.focus()
+    page.keyboard.press('Enter')
+    expect(radios.first).to_be_focused()
+    expect(clear).to_be_disabled()
+    expect(check).to_be_disabled()
+    expect(radios.first).to_be_enabled()
+    expect(panel.locator('input[type="radio"]:checked')).to_have_count(0)
+    expect(playback).to_have_text(playback_before)
+    assert [(r.input_value(), r.get_attribute('name')) for r in radios.all()] == choices_before
+    panel.locator('form').evaluate('(el) => el.requestSubmit()')
+    expect(result).to_have_count(0)
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == calls_before_clear
+    assert page.evaluate('window.__pvtSpeechQA.cancels') == cancels_before_clear
+    expect(summary).to_have_text(before)
+    expect(revision).to_have_text(before_revision)
+    radio.check()
+    expect(check).to_be_enabled()
     play.click()
+    expect(clear).to_be_disabled()
     expect(check).to_be_disabled()
     expect(radio).not_to_be_checked()
     page.evaluate('window.__pvtSpeechQA.last.onend()')
@@ -379,6 +407,7 @@ def listening_contract(page):
     expect(result).to_contain_text(word['hanzi'])
     expect(result).to_contain_text(word['pinyin'])
     expect(result).to_be_focused()
+    expect(clear).to_have_count(0)
     expect(reveal).to_have_count(0)
     expect(reference).to_have_count(0)
     retry.click()
@@ -448,7 +477,7 @@ def listening_contract(page):
     expect(summary).to_have_text(before)
     expect(revision).to_have_text(before_revision)
     screen(page, 'Phiên học thử')
-    print('PASS listening local-only, gated completion, stale/preempt, replay, correct/wrong, skip/reference, reset, no speech on reveal and unchanged revision; actual audio NOT RUN', flush=True)
+    print('PASS listening local-only, gated completion, stale/preempt, replay, correct/wrong, clear/reselect, skip/reference, reset, no speech on clear/reveal and unchanged revision; actual audio NOT RUN', flush=True)
 
 
 def lesson_jump_contract(page):

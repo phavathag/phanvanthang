@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {answerListening,beginListening,listeningReady,listeningWord,noticeListening,skipListening,revealSkippedListening} from '../architecture-preview/src/listening-round.ts';
+import {answerListening,beginListening,listeningReady,listeningWord,noticeListening,skipListening,revealSkippedListening,clearListeningChoice} from '../architecture-preview/src/listening-round.ts';
 
 const target={id:'target',hanzi:'\u7532',pinyin:'ji\u01ce',meaning:'A'};
 const lesson={id:'fixture',words:[target,{id:'other',hanzi:'\u4e59',pinyin:'y\u01d0',meaning:'B'}]};
@@ -54,4 +54,42 @@ test('active playback and cancellation failure still prevent skip; stopped playb
   assert.equal(skipped.result.kind,'skipped');
   assert.deepEqual(revealSkippedListening(lesson,skipped).result,{kind:'skipped',referenceShown:true});
   assert.equal(fresh().result,null);
+});
+
+const heard=()=>noticeListening(noticeListening(beginListening(fresh()),notice('playing',true)),notice('completed'));
+test('clear each listening choice preserves playback eligibility, round identity and option order',()=>{
+  const round=heard();Object.freeze(round.notice);Object.freeze(round);
+  const snapshot=structuredClone(round);
+  for(const choice of task.options.keys()){
+    const state=Object.freeze({round,choice});
+    const cleared=Object.freeze(clearListeningChoice(state,round));
+    assert.deepEqual(cleared,{round,choice:null});
+    assert.equal(cleared.round,round);
+    assert.equal(cleared.round.task,task);
+    assert.equal(cleared.round.notice,round.notice);
+    assert.equal(listeningReady(cleared.round),true);
+    assert.equal(state.choice,choice);
+    assert.equal(clearListeningChoice(cleared,round),null);
+    for(const replacement of task.options.keys()){
+      const reselected={...cleared,choice:replacement};
+      assert.deepEqual(clearListeningChoice(reselected,round),cleared);
+    }
+  }
+  assert.deepEqual(round,snapshot);
+});
+test('clear rejects stale, empty, playing, failed, skipped and graded listening drafts',()=>{
+  const round=heard(),state={round,choice:0};
+  assert.equal(clearListeningChoice(state,heard()),null);
+  assert.equal(clearListeningChoice({round:null,choice:0},round),null);
+  assert.equal(clearListeningChoice({round,choice:null},round),null);
+  const blocked=[fresh(),beginListening(round),{...round,task:null},
+    ...[notice('playing',true),notice('completed',true),notice('unsupported'),notice('unavailable'),notice('error'),notice('stopped'),notice('stop-error',true)].map(n=>({...round,notice:n})),
+    skipListening(round),revealSkippedListening(lesson,skipListening(round)),
+    {...round,result:{kind:'graded',correct:true,expected:'A'}},
+    {...round,result:{kind:'graded',correct:false,expected:'A'}}];
+  for(const current of blocked){
+    const draft=Object.freeze({round:current,choice:1});
+    assert.equal(clearListeningChoice(draft,current),null);
+    assert.equal(draft.choice,1);
+  }
 });

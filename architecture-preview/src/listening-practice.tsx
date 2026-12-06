@@ -2,7 +2,7 @@ import * as React from 'react';
 import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
 import {localSpeech,type SpeechNotice} from './local-speech-engine';
-import {answerListening,beginListening,listeningReady,listeningWord,noticeListening,skipListening,revealSkippedListening,startListening,type ListeningRound} from './listening-round';
+import {answerListening,beginListening,listeningReady,listeningWord,noticeListening,skipListening,revealSkippedListening,startListening,clearListeningChoice,type ListeningRound,type ListeningDraft} from './listening-round';
 
 const messages:Record<SpeechNotice['kind'],string>={
   playing:'Đã yêu cầu phát giọng cục bộ. Chờ kết thúc.',
@@ -13,7 +13,7 @@ const messages:Record<SpeechNotice['kind'],string>={
   error:'Không phát được giọng cục bộ. Không chuyển sang giọng từ xa.',
   'stop-error':'Không dừng được giọng đọc. Hãy thử dừng lại.'
 };
-type UIState={round:ListeningRound|null;choice:number|null};
+type UIState=ListeningDraft;
 
 /** Separate, memory-only listening activity; no StudyStore or writer. */
 export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?:string},UIState>{
@@ -55,6 +55,12 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
     });
   }
   private end=()=>{if(localSpeech.stop(this.owner))this.setState({round:null,choice:null})};
+  private clearChoice(round:ListeningRound,button:HTMLButtonElement){
+    if(!clearListeningChoice(this.state,round))return;
+    // Keep keyboard focus in the choice group before disabling the clear button.
+    button.closest('fieldset')?.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)')?.focus();
+    this.setState(old=>clearListeningChoice(old,round));
+  }
   private submit(round:ListeningRound){
     this.setState(old=>old.round===round&&old.choice!==null&&listeningReady(round)?{...old,round:answerListening(round,old.choice)}:null);
   }
@@ -84,6 +90,7 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
         <form onSubmit={e=>{e.preventDefault();this.submit(round)}}>
           <fieldset disabled={!listeningReady(round)}><legend>Chọn nghĩa tiếng Việt</legend>
             {task.options.map((option,i)=><label className="option" key={i}><input type="radio" name="listening-meaning" value={i} checked={choice===i} onChange={()=>this.setState(old=>old.round===round&&listeningReady(round)?{...old,choice:i}:null)}/><span lang="vi">{option}</span></label>)}
+            <button type="button" disabled={choice===null} onClick={e=>this.clearChoice(round,e.currentTarget)}>Bỏ chọn nghĩa</button>
           </fieldset>
           <button type="submit" disabled={!listeningReady(round)||choice===null}>Kiểm tra câu nghe</button>
         </form>

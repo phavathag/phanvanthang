@@ -41,3 +41,10 @@ export function revealSkippedListening(lesson:Lesson,round:ListeningRound):Liste
   if(round.result?.kind!=='skipped'||round.result.referenceShown||round.notice?.active||!listeningWord(lesson,round))return round;
   return {...round,result:{kind:'skipped',referenceShown:true}};
 }
+
+/** Clear an ungraded choice without replaying or changing the current round. */
+export type ListeningDraft={round:ListeningRound|null;choice:number|null};
+export function clearListeningChoice(state:ListeningDraft,round:ListeningRound):ListeningDraft|null {
+  if(state.round!==round||state.choice===null||!listeningReady(round))return null;
+  return {...state,choice:null};
+}

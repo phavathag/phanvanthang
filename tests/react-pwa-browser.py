@@ -92,6 +92,7 @@ def offline_practice(page,saved):
     retry=listening.get_by_role('button',name='Luyện nghe lại',exact=True)
     play=listening.get_by_role('button',name='Nghe câu hỏi',exact=True)
     check=listening.get_by_role('button',name='Kiểm tra câu nghe',exact=True)
+    clear=listening.get_by_role('button',name='Bỏ chọn nghĩa',exact=True)
     result=listening.get_by_test_id('listening-result')
     playback=listening.get_by_test_id('listening-playback')
     start.click()
@@ -111,8 +112,20 @@ def offline_practice(page,saved):
     assert audio['local'] is True and audio['rate']==1
     word=next(w for w in FIRST_LESSON['words'] if w['hanzi']==audio['text'])
     page.evaluate('window.__pvtOfflineSpeech.last.onend()')
-    listening.get_by_role('radio',name=word['meaning'],exact=True).check()
+    radio=listening.get_by_role('radio',name=word['meaning'],exact=True)
+    radio.check()
+    expect(clear).to_be_enabled()
+    calls_before_clear=page.evaluate('window.__pvtOfflineSpeech.calls.length')
+    clear.click()
+    expect(listening.get_by_role('radio').first).to_be_focused()
+    expect(radio).not_to_be_checked()
+    expect(check).to_be_disabled()
+    expect(clear).to_be_disabled()
+    expect(radio).to_be_enabled()
+    assert page.evaluate('window.__pvtOfflineSpeech.calls.length')==calls_before_clear
+    radio.check()
     check.click()
+    expect(clear).to_have_count(0)
     expect(result).to_contain_text('Đúng.')
     expect(result).to_contain_text(word['hanzi'])
     listening.get_by_role('button',name='Kết thúc luyện nghe',exact=True).click()
@@ -123,7 +136,7 @@ def offline_practice(page,saved):
     assert backup(page)==saved, 'Offline formative/listening changed persisted-study projection'
     assert page.evaluate('navigator.serviceWorker.controller !== null')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    print('PASS offline formative 3/3, mocked listening remote refusal/skip/completion, unchanged revision/checkpoint/backup; actual audio NOT RUN',flush=True)
+    print('PASS offline formative 3/3, mocked listening remote refusal/skip/completion/clear/reselect, unchanged revision/checkpoint/backup; actual audio NOT RUN',flush=True)
 
 
 def contract(browser,engine):
