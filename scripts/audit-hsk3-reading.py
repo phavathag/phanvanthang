@@ -56,7 +56,39 @@ def cedict_reading(text):
     return flat(''.join(out)) if out else None
 
 
-def audit(rows, dictionary, level='3'):
+def compare_slash_readings(reference, supported, unsupported, has_candidates):
+    """Opt-in comparison of explicitly separated display readings, not syllable validation."""
+    parts = reference.split('/')
+    readings = set()
+    for part in parts:
+        reading = flat(part)
+        decomposed = unicodedata.normalize('NFD', reading)
+        # Conservative display character check. Do not guess numbered pinyin,
+        # other separators, or readings with missing alternatives.
+        if (not any('a' <= c <= 'z' for c in decomposed)
+                or any(c not in 'abcdefghijklmnopqrstuvwxyz-\u0304\u0301\u030c\u0300\u0308' for c in decomposed)
+                or reading in readings):
+            return {'status': 'UNCOMPARABLE_REFERENCE', 'referenceReadings': None,
+                    'dictionaryReadings': len(supported), 'sharedReadings': None}
+        readings.add(reading)
+    shared = len(readings & supported)
+    if not has_candidates:
+        status = 'NO_HEADWORD'
+    elif unsupported:
+        status = 'UNCOMPARABLE_CANDIDATE'
+    elif readings == supported:
+        status = 'EQUAL_READING_SETS'
+    elif readings <= supported:
+        status = 'ALL_REFERENCE_READINGS_MATCH'
+    elif shared:
+        status = 'PARTIAL_REFERENCE_MATCH'
+    else:
+        status = 'NO_SHARED_READING'
+    return {'status': status, 'referenceReadings': len(readings),
+            'dictionaryReadings': len(supported), 'sharedReadings': shared}
+
+
+def audit(rows, dictionary, level='3', *, reading_sets=False):
     if not isinstance(level, str) or level not in LEVEL_COUNTS:
         raise ValueError('Unsupported reference level')
     ids = set()
@@ -85,6 +117,7 @@ def audit(rows, dictionary, level='3'):
         if match[1] in keys:
             entries[match[1]].append((line_no, cedict_reading(match[2])))
     report = []
+    set_report = []
     for row in sorted(selected, key=lambda x: x['id']):
         candidates = entries[row['hanzi']]
         supported = {reading for _, reading in candidates if reading is not None}
@@ -101,11 +134,21 @@ def audit(rows, dictionary, level='3'):
         report.append({'referenceId': row['id'], 'status': status,
                        'dictionaryLines': [n for n, _ in candidates],
                        'distinctSupportedReadings': len(supported)})
-    return {'scope': f'REFERENCE LEVEL {level} READING ONLY / NOT APPROVED',
+        if reading_sets and '/' in row['pinyin']:
+            comparison = compare_slash_readings(row['pinyin'], supported, unsupported, bool(candidates))
+            set_report.append({'referenceId': row['id'], 'rawStatus': status, **comparison})
+    result = {'scope': f'REFERENCE LEVEL {level} READING ONLY / NOT APPROVED',
             'approved': False, 'officialScopeVerified': False,
             'selectedRows': len(selected), 'distinctHeadwords': len(keys),
             'dictionaryRows': count, 'statusCounts': dict(sorted(Counter(r['status'] for r in report).items())),
             'rows': report}
+    if reading_sets:
+        result['slashReadingComparison'] = {
+            'scope': 'DISPLAY READING SETS ONLY / NOT APPROVED', 'approved': False,
+            'selectedRows': len(set_report),
+            'statusCounts': dict(sorted(Counter(r['status'] for r in set_report).items())),
+            'rows': set_report}
+    return result
 
 
 def pinned_read(root, pin):
@@ -122,12 +165,15 @@ def pinned_read(root, pin):
 
 
 def main(args):
+    reading_sets = bool(args and args[-1] == '--reading-sets')
+    if reading_sets:
+        args = args[:-1]
     if len(args) == 1:
         level = '3'
     elif len(args) == 3 and args[1] == '--level' and args[2] in LEVEL_COUNTS:
         level = args[2]
     else:
-        print('Usage: audit-hsk3-reading.py PRIVATE_DIRECTORY [--level 3|4]', file=sys.stderr)
+        print('Usage: audit-hsk3-reading.py PRIVATE_DIRECTORY [--level 3|4] [--reading-sets]', file=sys.stderr)
         return 2
     try:
         root = Path(args[0]).resolve(strict=True)
@@ -135,7 +181,7 @@ def main(args):
         if not root.is_dir() or root == repo or repo in root.parents:
             raise ValueError('Private source directory required')
         source = json.loads(pinned_read(root, PINS[0]))
-        result = audit(source['words'], pinned_read(root, PINS[1]), level)
+        result = audit(source['words'], pinned_read(root, PINS[1]), level, reading_sets=reading_sets)
         if result['selectedRows'] != LEVEL_COUNTS[level] or result['dictionaryRows'] != 125498:
             raise ValueError('Unexpected pinned source size')
     except (OSError, ValueError, RuntimeError, KeyError, TypeError):

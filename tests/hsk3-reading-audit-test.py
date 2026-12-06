@@ -139,5 +139,58 @@ class ReadingAuditTests(unittest.TestCase):
             self.assertNotIn(str(root), run.stderr)
 
 
+    def test_opt_in_set_comparison_does_not_change_raw_results(self):
+        rows = [row(1, 'A', 'm\u0101/m\u00e1', '4'), row(2, 'B', 'm\u0101/m\u00e1', '4'),
+                row(3, 'C', 'm\u0101/m\u00e1', '4'), row(4, 'D', 'm\u0101/m\u00e1', '4'),
+                row(5, 'E', 'm\u0101/m\u00e1', '4'), row(6, 'F', 'm\u0101/m\u00e1', '4'),
+                row(7, 'G', 'm\u0101//m\u00e1', '4'), row(8, 'H', 'm\u0101', '4'),
+                row(9, 'I', 'm\u0101/m\u00e1', '3')]
+        dictionary = '\n'.join([entry('A', 'ma1'), entry('A', 'ma2'), entry('B', 'ma1'),
+            entry('B', 'ma2'), entry('B', 'ma3'), entry('C', 'ma2'), entry('D', 'ma3'),
+            entry('F', 'ma1'), entry('F', 'ma'), entry('G', 'ma1'), entry('H', 'ma1'),
+            entry('I', 'ma1')])
+        legacy = mod.audit(rows, dictionary, '4')
+        enhanced = mod.audit(rows, dictionary, '4', reading_sets=True)
+        supplement = enhanced.pop('slashReadingComparison')
+        self.assertEqual(enhanced, legacy)
+        self.assertEqual(supplement['selectedRows'], 7)
+        self.assertEqual(supplement['statusCounts'], {
+            'EQUAL_READING_SETS': 1, 'ALL_REFERENCE_READINGS_MATCH': 1,
+            'PARTIAL_REFERENCE_MATCH': 1, 'NO_SHARED_READING': 1,
+            'NO_HEADWORD': 1, 'UNCOMPARABLE_CANDIDATE': 1, 'UNCOMPARABLE_REFERENCE': 1})
+        self.assertEqual([r['referenceId'] for r in supplement['rows']], list(range(1, 8)))
+        self.assertEqual([r['sharedReadings'] for r in supplement['rows']], [2, 2, 1, 0, 0, 1, None])
+        for item in supplement['rows']:
+            self.assertEqual(item['rawStatus'], legacy['rows'][item['referenceId']-1]['status'])
+        self.assertFalse(supplement['approved'])
+        self.assertNotIn('synthetic', json.dumps(supplement))
+        self.assertNotIn('hanzi', json.dumps(supplement))
+        self.assertEqual(mod.audit(rows, dictionary, '3', reading_sets=True)['slashReadingComparison']['selectedRows'], 1)
+
+    def test_slash_display_normalization_and_unsupported_alternatives(self):
+        supported = {mod.flat('n\u01da'), mod.flat('n\u01d8')}
+        match = mod.compare_slash_readings(' N\u0055\u0308\u030c / n\u01d8 ', supported, False, True)
+        self.assertEqual(match['status'], 'EQUAL_READING_SETS')
+        for source in ('/ma', 'ma/', 'ma//ma', 'ma/ MA ', 'ma/ma1', 'ma/123', 'ma/---', 'ma/x+y'):
+            with self.subTest(source=source):
+                result = mod.compare_slash_readings(source, supported, False, True)
+                self.assertEqual(result['status'], 'UNCOMPARABLE_REFERENCE')
+                self.assertIsNone(result['sharedReadings'])
+        self.assertEqual(mod.compare_slash_readings('ma/m\u0101', {'ma'}, False, True)['status'], 'PARTIAL_REFERENCE_MATCH')
+
+    def test_reading_sets_cli_invalid_options_and_private_failure(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw) / 'private-name'
+            root.mkdir()
+            for args in (['--reading-sets'], ['--level', '4', '--reading-sets'],
+                         ['--reading-sets', '--reading-sets'], ['--reading-sets', '--level', '4'],
+                         ['--level', '5', '--reading-sets']):
+                run = subprocess.run([sys.executable, '-I', '-B', '-S', str(SCRIPT), str(root), *args],
+                                     capture_output=True, text=True)
+                self.assertEqual(run.returncode, 2)
+                self.assertEqual(run.stdout, '')
+                self.assertNotIn(str(root), run.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()
