@@ -16,7 +16,7 @@ const messages:Record<SpeechNotice['kind'],string>={
 type UIState={round:ListeningRound|null;choice:number|null};
 
 /** Separate, memory-only listening activity; no StudyStore or writer. */
-export class ListeningPractice extends React.Component<{lesson:Lesson},UIState>{
+export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?:string},UIState>{
   state:UIState={round:null,choice:null};
   private owner={};
   private focusNode:HTMLElement|null=null;
@@ -54,7 +54,7 @@ export class ListeningPractice extends React.Component<{lesson:Lesson},UIState>{
   render(){
     const {round,choice}=this.state,task=round?.task,word=round?listeningWord(this.props.lesson,round):undefined;
     return <section className="panel listening-practice" aria-label="Luyện nghe không ghi điểm">
-      <h3>Luyện nghe không ghi điểm</h3>
+      <h3 id={this.props.headingId} tabIndex={-1} data-lesson-heading="">Luyện nghe không ghi điểm</h3>
       <p>Nghe từ bằng giọng tổng hợp Quan thoại cục bộ, chọn nghĩa tiếng Việt. Không ghi tiến độ hoặc điểm HSK; sự kiện kết thúc phát không bảo đảm bạn đã nghe được. Nếu không nghe được, hãy bỏ qua.</p>
       {!round?<button type="button" ref={this.captureFocus} onClick={this.start}>Bắt đầu luyện nghe</button>:!task||!word?<>
         <h4 tabIndex={-1} ref={this.captureFocus}>Không có câu nghe phù hợp trong bài này.</h4>

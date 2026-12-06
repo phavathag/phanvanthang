@@ -7,7 +7,7 @@ type UIState={round:FormativeRound|null;choice:number|null;matching:number[];ord
 const empty=():UIState=>({round:null,choice:null,matching:[],ordering:[],typed:'',composing:false,error:''});
 
 /** Local component state only: deliberately receives no StudyStore or writer. */
-export class FormativePractice extends React.Component<{lesson:Lesson},UIState>{
+export class FormativePractice extends React.Component<{lesson:Lesson;headingId?:string},UIState>{
   state=empty();
   private focusNode:HTMLElement|null=null;
   private captureFocus=(node:HTMLElement|null)=>{this.focusNode=node;};
@@ -38,7 +38,7 @@ export class FormativePractice extends React.Component<{lesson:Lesson},UIState>{
     const {round,choice,matching,ordering,typed,composing,error}=this.state;
     const task=round?.tasks[round.index];
     return <section className="panel formative-practice" aria-label="Luyện tập không ghi điểm">
-      <h3>Luyện tập không ghi điểm</h3>
+      <h3 id={this.props.headingId} tabIndex={-1} data-lesson-heading="">Luyện tập không ghi điểm</h3>
       <p>Luyện ghép chữ Hán với nghĩa, Pinyin, gõ chữ Hán và sắp xếp câu theo mẫu khi có dữ liệu. Kết quả chỉ dùng tự luyện, không ghi vào tiến độ, điểm kiểm tra hay lịch FSRS. Luyện nghe nằm ở khu vực riêng.</p>
       {!this.props.lesson.practiceSentences?.length&&<p>Bài này chưa có câu mẫu sắp xếp.</p>}
       {!round?<button type="button" ref={this.captureFocus} onClick={this.start}>Bắt đầu luyện tập</button>:!task?<>

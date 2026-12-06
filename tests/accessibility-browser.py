@@ -46,7 +46,7 @@ def feedback(page, kind, lesson, item):
     assert set(fields) == {'title', 'body'}
     assert fields['title'] == ['[Giáo trình] ' + lesson + ' / ' + item]
     body = fields['body'][0]
-    assert 'Phiên bản preview: dev.20.38' in body
+    assert 'Phiên bản preview: dev.20.40' in body
     assert 'Bài: ' + lesson + '\n' in body
     assert 'ID: ' + item + '\n' in body
     assert 'Loại: ' + ('Từ vựng' if kind == 'word' else 'Câu hỏi') + '\n' in body
@@ -385,6 +385,72 @@ def listening_contract(page):
     print('PASS listening local-only, gated completion, stale/preempt, replay, correct/wrong, skip, route cleanup and unchanged revision; actual audio NOT RUN', flush=True)
 
 
+def lesson_jump_contract(page):
+    root = page.get_by_test_id('study-lesson')
+    menu = root.get_by_role('group', name='Đi nhanh trong bài học')
+    summary, revision = page.get_by_test_id('study-summary'), page.locator('p').filter(has_text='Revision phiên ')
+    before, rev, url = summary.inner_text(), revision.inner_text(), page.url
+    audio_calls = page.evaluate('window.__pvtSpeechQA.calls.length')
+    top = root.get_by_role('heading', level=2, name=CAT['lessons'][0]['title'], exact=True)
+    targets = (
+        ('Đến từ vựng', 'Từ vựng và nghe mẫu', 'Về đầu bài từ phần từ vựng'),
+        ('Đến luyện tập', 'Luyện tập không ghi điểm', 'Về đầu bài từ phần luyện tập'),
+        ('Đến luyện nghe', 'Luyện nghe không ghi điểm', 'Về đầu bài từ phần luyện nghe'),
+        ('Đến kiểm tra cuối bài', 'Kiểm tra cuối bài', 'Về đầu bài từ phần kiểm tra'),
+    )
+    def visible_focus(heading):
+        expect(heading).to_be_focused()
+        box = heading.bounding_box()
+        assert box and box['y'] >= -1 and box['y'] + box['height'] <= 720, box
+        assert heading.get_attribute('tabindex') == '-1'
+        assert page.url == url
+    for button, name, back in targets:
+        control = menu.get_by_role('button', name=button, exact=True)
+        control.focus()
+        page.keyboard.press('Enter')
+        visible_focus(root.get_by_role('heading', level=3, name=name, exact=True))
+        root.get_by_role('button', name=back, exact=True).click()
+        visible_focus(top)
+    # Jumping between sections must not remount the current formative, listening
+    # or assessment draft. No automatic speech or persisted study change.
+    menu.get_by_role('button', name='Đến luyện tập', exact=True).click()
+    practice = root.get_by_role('region', name='Luyện tập không ghi điểm')
+    practice.get_by_role('button', name='Bắt đầu luyện tập', exact=True).click()
+    select = practice.get_by_role('combobox').first
+    select.select_option(value='0')
+    root.get_by_role('button', name='Về đầu bài từ phần luyện tập', exact=True).click()
+    menu.get_by_role('button', name='Đến luyện nghe', exact=True).click()
+    listening = root.get_by_role('region', name='Luyện nghe không ghi điểm')
+    listening.get_by_role('button', name='Bắt đầu luyện nghe', exact=True).click()
+    root.get_by_role('button', name='Về đầu bài từ phần luyện nghe', exact=True).click()
+    menu.get_by_role('button', name='Đến kiểm tra cuối bài', exact=True).click()
+    radio = root.locator('input[type=radio][name^="study-"]').first
+    radio.check()
+    expect(root.get_by_test_id('assessment-progress')).to_contain_text('Đã trả lời 1/')
+    root.get_by_role('button', name='Về đầu bài từ phần kiểm tra', exact=True).click()
+    menu.get_by_role('button', name='Đến luyện tập', exact=True).click()
+    expect(select).to_have_value('0')
+    menu.get_by_role('button', name='Đến luyện nghe', exact=True).click()
+    expect(listening.get_by_test_id('listening-playback')).to_contain_text('Chọn Nghe câu hỏi')
+    menu.get_by_role('button', name='Đến kiểm tra cuối bài', exact=True).click()
+    expect(radio).to_be_checked()
+    expect(root.get_by_test_id('assessment-progress')).to_contain_text('Đã trả lời 1/')
+    expect(summary).to_have_text(before)
+    expect(revision).to_have_text(rev)
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == audio_calls
+    assert page.url == url
+    screen(page, 'Phiên học thử')
+    # Reset memory-only drafts for the other independent contracts.
+    group = page.get_by_role('group', name='Chức năng phiên học')
+    group.get_by_role('button', name='Kế hoạch', exact=True).click()
+    expect(root).to_have_count(0)
+    group.get_by_role('button', name='Học bài', exact=True).click()
+    expect(practice.get_by_role('button', name='Bắt đầu luyện tập', exact=True)).to_be_visible()
+    expect(listening.get_by_role('button', name='Bắt đầu luyện nghe', exact=True)).to_be_visible()
+    expect(root.get_by_test_id('assessment-progress')).to_contain_text('Đã trả lời 0/')
+    print('PASS 320px lesson quick jumps, keyboard focus, return, three draft types preserved, no URL/audio/revision changes', flush=True)
+
+
 def run(browser, engine, base):
     context = browser.new_context(viewport={'width': 320, 'height': 720})
     context.add_init_script("""for (const key of ['indexedDB', 'localStorage', 'sessionStorage']) {
@@ -551,6 +617,7 @@ def run(browser, engine, base):
         group.get_by_role('button', name='Học bài').click()
         feedback(page, 'word', 'foundation-01', 'f01-nihao')
         feedback(page, 'question', 'foundation-01', 'q1')
+        lesson_jump_contract(page)
         formative_contract(page)
         listening_contract(page)
         before = page.get_by_test_id('study-summary').inner_text()

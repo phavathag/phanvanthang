@@ -49,6 +49,11 @@ def offline_practice(page,saved):
     revision=page.locator('p').filter(has_text='Revision phiên ').inner_text()
     checkpoint=page.get_by_test_id('checkpoint-state').inner_text()
     page.get_by_role('button',name='Học bài',exact=True).click()
+    menu=page.get_by_role('group',name='Đi nhanh trong bài học')
+    url=page.url
+    menu.get_by_role('button',name='Đến luyện tập',exact=True).click()
+    expect(page.get_by_role('heading',name='Luyện tập không ghi điểm',exact=True)).to_be_focused()
+    assert page.url==url
     panel=page.get_by_role('region',name='Luyện tập không ghi điểm')
     expect(panel.get_by_text('Bài này chưa có câu mẫu sắp xếp.',exact=True)).to_be_visible()
     panel.get_by_role('button',name='Bắt đầu luyện tập',exact=True).click()
@@ -77,6 +82,9 @@ def offline_practice(page,saved):
     advance.click()
     expect(panel.get_by_test_id('formative-summary')).to_have_text('Hoàn thành lượt luyện: 3/3')
     panel.get_by_role('button',name='Kết thúc luyện tập',exact=True).click()
+    menu.get_by_role('button',name='Đến luyện nghe',exact=True).click()
+    expect(page.get_by_role('heading',name='Luyện nghe không ghi điểm',exact=True)).to_be_focused()
+    assert page.url==url
     listening=page.get_by_role('region',name='Luyện nghe không ghi điểm')
     start=listening.get_by_role('button',name='Bắt đầu luyện nghe',exact=True)
     retry=listening.get_by_role('button',name='Luyện nghe lại',exact=True)

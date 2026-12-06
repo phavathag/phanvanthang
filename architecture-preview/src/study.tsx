@@ -11,6 +11,7 @@ import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questio
 import {newAssessmentSeed} from './assessment-order';
 import {FormativePractice} from './formative-practice';
 import {ListeningPractice} from './listening-practice';
+import {focusLessonHeading} from './lesson-navigation';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -50,6 +51,11 @@ function exportBackup(state:StateV3) {
 }
 
 function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson}) {
+  const lessonRoot=useRef<HTMLElement>(null);
+  const headingPrefix=useId();
+  const headings={top:headingPrefix+'-top',words:headingPrefix+'-words',practice:headingPrefix+'-practice',listen:headingPrefix+'-listen',assessment:headingPrefix+'-assessment'};
+  const jump=(id:string)=>focusLessonHeading(lessonRoot.current,id);
+  const returnTop=()=>jump(headings.top);
   const [seed,setSeed]=useState(()=>newAssessmentSeed());
   const [answers,setAnswers]=useState<Record<string,number>>({});
   const [result,setResult]=useState<ReturnType<typeof gradeLesson>|null>(null);
@@ -75,10 +81,17 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
       setResult(grade);
     }catch{setError('Không ghi được bài kiểm tra vào phiên. Hãy thử lại.')}
   }
-  return <section className="panel">
-    <h2>{lesson.title}</h2>
+  return <section className="panel" ref={lessonRoot} aria-labelledby={headings.top} data-testid="study-lesson">
+    <h2 id={headings.top} tabIndex={-1} data-lesson-heading="">{lesson.title}</h2>
     <p>{lesson.objective}</p>
+    <div className="study-actions lesson-jump" role="group" aria-label="Đi nhanh trong bài học">
+      <button type="button" onClick={()=>jump(headings.words)}>Đến từ vựng</button>
+      <button type="button" onClick={()=>jump(headings.practice)}>Đến luyện tập</button>
+      <button type="button" onClick={()=>jump(headings.listen)}>Đến luyện nghe</button>
+      <button type="button" onClick={()=>jump(headings.assessment)}>Đến kiểm tra cuối bài</button>
+    </div>
     {lesson.intro?.map((line,i)=><p key={i}>{line}</p>)}
+    <h3 id={headings.words} tabIndex={-1} data-lesson-heading="">Từ vựng và nghe mẫu</h3>
     <LocalSpeech words={lesson.words}/>
     <p>Đã gặp {lesson.words.filter(w=>state.seen.includes(w.id)).length}/{lesson.words.length} mẫu từ. Đánh dấu đã học để đưa từ vào lịch ôn.</p>
     {lesson.words.map(w=><article className="study-word" key={w.id}>
@@ -87,15 +100,19 @@ function StudyLesson({catalog,store,base,lesson}:{catalog:Catalog;store:StudySto
       <p><Link to={'/writing/'+w.id}>Luyện viết {w.hanzi}</Link></p>
       <button disabled={state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)} onClick={()=>enroll(w.id)}>{state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)?'Đã học':'Đánh dấu đã học'}</button>
     </article>)}
-    <FormativePractice key={lesson.id+'-formative'} lesson={lesson}/>
-    <ListeningPractice key={lesson.id+'-listening'} lesson={lesson}/>
-    <h3>Kiểm tra cuối bài</h3>
+    <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần từ vựng" onClick={returnTop}>Về đầu bài</button>
+    <FormativePractice key={lesson.id+'-formative'} lesson={lesson} headingId={headings.practice}/>
+    <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần luyện tập" onClick={returnTop}>Về đầu bài</button>
+    <ListeningPractice key={lesson.id+'-listening'} lesson={lesson} headingId={headings.listen}/>
+    <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần luyện nghe" onClick={returnTop}>Về đầu bài</button>
+    <h3 id={headings.assessment} tabIndex={-1} data-lesson-heading="">Kiểm tra cuối bài</h3>
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
     <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))}/>
     {result?<><p role="status" tabIndex={-1} ref={resultFocus}>Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={()=>{setSeed(newAssessmentSeed(seed));setResult(null);setAnswers({})}}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
     {error&&<p role="alert">{error}</p>}
     <ContentFeedback lesson={lesson} kind="word"/>
     <ContentFeedback lesson={lesson} kind="question"/>
+    <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần kiểm tra" onClick={returnTop}>Về đầu bài</button>
   </section>;
 }
 
