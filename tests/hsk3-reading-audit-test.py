@@ -1,0 +1,103 @@
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPT = Path(__file__).resolve().parents[1] / 'scripts' / 'audit-hsk3-reading.py'
+spec = importlib.util.spec_from_file_location('reading_audit', SCRIPT)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+
+
+def row(i, hanzi, pinyin, level='3'):
+    return {'id': i, 'hanzi': hanzi, 'pinyin': pinyin, 'level': level}
+
+
+def entry(hanzi, reading):
+    return f'{hanzi} {hanzi} [{reading}] /synthetic/'
+
+
+class ReadingAuditTests(unittest.TestCase):
+    def test_numbered_tones_neutral_umlaut_and_boundaries(self):
+        for source, expected in (
+            ('ma1 ma5', 'm\u0101ma'), ('liu2', 'li\u00fa'), ('gui4', 'gu\u00ec'),
+            ('dou3', 'd\u01d2u'), ('nU:3 er2', "n\u01da'\u00e9r"),
+            ('xue2', 'xu\u00e9'), ('shui3', 'shu\u01d0'), ('hua1 r5', 'hu\u0101r'),
+            ('n2', 'n\u0301'), ('XI1 AN1', 'x\u012b\u2019\u0101n'),
+        ):
+            self.assertEqual(mod.cedict_reading(source), mod.flat(expected))
+        self.assertNotEqual(mod.cedict_reading('bu4 dan4'), mod.flat('b\u00fad\u00e0n'))
+        self.assertNotEqual(mod.cedict_reading('ren5'), mod.flat('r\u00e9n'))
+        self.assertNotEqual(mod.cedict_reading('hong2 lu:4 deng1'), mod.flat('h\u00f3ng-l\u01dcd\u0113ng'))
+        self.assertEqual(mod.flat('N\u0055\u0308\u030c'), mod.flat('n\u01da'))
+
+    def test_unsupported_syntax_not_guessed(self):
+        for source in ('', 'ni', 'ni0', 'ni6', 'ni3/ni2', 'x4', 'ni3-hao3', 'A1+B1'):
+            self.assertIsNone(mod.cedict_reading(source))
+
+    def test_categories_and_same_headword_distinct_reference_ids(self):
+        rows = [row(1, 'A', 'm\u0101'), row(2, 'B', 'd\u00e9'), row(3, 'B', 'd\u011bi'),
+                row(4, 'C', 'b\u00fa'), row(5, 'D', 'm\u0101'), row(6, 'E', 'm\u0101'),
+                row(7, 'F', 'm\u0101'), row(8, 'G', 'm\u0101', '2')]
+        dictionary = '\n'.join(['# comment', entry('A', 'ma1'), entry('A', 'Ma1'),
+            entry('B', 'de2'), entry('B', 'dei3'), entry('C', 'bu4'),
+            entry('E', 'ma'), entry('F', 'ma1'), entry('F', 'ma')])
+        report = mod.audit(rows, dictionary)
+        self.assertEqual(report['selectedRows'], 7)
+        self.assertEqual(report['distinctHeadwords'], 6)
+        self.assertEqual(report['dictionaryRows'], 8)
+        self.assertEqual(report['statusCounts'], {'MATCH_SINGLE_READING': 1,
+            'MATCH_MULTIPLE_OR_UNSUPPORTED': 3, 'READING_DIFFERENCE': 1,
+            'NO_HEADWORD': 1, 'UNCOMPARABLE_CANDIDATE': 1})
+        self.assertEqual(report['rows'][0]['dictionaryLines'], [2, 3])
+        self.assertEqual(report['rows'][1]['dictionaryLines'], report['rows'][2]['dictionaryLines'])
+        self.assertFalse(report['approved'])
+        self.assertFalse(report['officialScopeVerified'])
+        self.assertNotIn('synthetic', json.dumps(report))
+        self.assertNotIn('hanzi', json.dumps(report))
+
+    def test_invalid_source_rows_and_dictionary_fail_closed(self):
+        good = row(1, 'A', 'm\u0101')
+        for rows in ([], [good, row(1, 'B', 'b\u00fa', '2')], [row(True, 'A', 'ma')], [row(1, '', 'ma')]):
+            with self.assertRaises(ValueError):
+                mod.audit(rows, entry('A', 'ma1'))
+        with self.assertRaises(ValueError):
+            mod.audit([good], 'malformed entry')
+
+    def test_exact_pinned_bytes_and_symlink_refusal(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw).resolve()
+            p = root / 'input'
+            p.write_bytes(b'abc')
+            pin = (p.name, 3, hashlib.sha256(b'abc').hexdigest())
+            self.assertEqual(mod.pinned_read(root, pin), 'abc')
+            p.write_bytes(b'abd')
+            with self.assertRaises(ValueError):
+                mod.pinned_read(root, pin)
+            p.unlink()
+            target = root / 'target'
+            target.write_bytes(b'abc')
+            try:
+                p.symlink_to(target)
+            except (OSError, NotImplementedError):
+                self.skipTest('symlink unavailable')
+            with self.assertRaises(ValueError):
+                mod.pinned_read(root, pin)
+
+    def test_cli_failure_does_not_expose_private_paths(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw) / 'private-name'
+            root.mkdir()
+            run = subprocess.run([sys.executable, '-I', '-B', '-S', str(SCRIPT), str(root)],
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 2)
+            self.assertEqual(run.stdout, '')
+            self.assertNotIn(str(root), run.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()

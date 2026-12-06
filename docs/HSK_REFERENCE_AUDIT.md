@@ -90,3 +90,6 @@ Không thay reference IDs trong bảng Foundation trên; số mục official tra
 ## Follow-up — independent review intake (2026-12-05)
 
 [Foundation 05/06 staged A/B/C review](FOUNDATION_05_06_INDEPENDENT_REVIEW.md) prepares exact catalog projections and source lookup fields; no returned independent review, no new source verification or status promotion. Prior ID/page mappings remain historical.
+
+## Follow-up — reading comparison reference level 3 (2026-12-06)
+Xem [HSK3_REFERENCE_READING_AUDIT](HSK3_REFERENCE_READING_AUDIT.md). Actual snapshot 500 IDs/499 headwords, 125498 dictionary entries, 444 single +37 multi reading matches, 19 differences; 6/6 synthetic tests PASS. Chỉ so cách đọc tham khảo, không xác định official sense/level hoặc nhập runtime; các khác biệt và multiple readings vẫn review riêng.
