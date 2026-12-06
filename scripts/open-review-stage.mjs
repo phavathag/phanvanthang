@@ -114,6 +114,16 @@ export function nextReviewPhase(result,pack){
  if(result.totalRecords!==total||result.sequenceComplete!==(next===null))fail();
  return {packageCode:pack.code,expectedRecords:pack.counts.reduce((a,b)=>a+b,0),receivedRecords:total,nextPhase:next,approved:false,status:'RECEIPT INTEGRITY ONLY / NOT APPROVED'};
 }
+// Report only count fields after validating the same contiguous receipt prefix.
+// A missing stage has no declarations; it is not a review with zero findings.
+export function detailedReviewStatus(result,pack){
+ const status=nextReviewPhase(result,pack);
+ const phases=result.phases.map(row=>({
+  phase:row.phase,state:row.state,expectedRecords:row.expected,receivedRecords:row.records,
+  declarations:row.state==='MISSING'?null:reviewDeclarationCounts([row])
+ }));
+ return {...status,declarations:reviewDeclarationCounts(result.phases),phases};
+}
 export function selectReviewPhase(result,pack,phase){
  const status=nextReviewPhase(result,pack);
  if(!['A','B','C'].includes(phase)||status.nextPhase!==phase)throw Error('Stage not available');
@@ -138,13 +148,14 @@ function main(args){
   if(overview.blockedPackages)process.exitCode=2;
   return;
  }
+ const statusDetails=command==='--status'&&rest.length===2&&rest[1]==='--details';
  if(!Object.hasOwn(PACKAGES,key)||!['--status','--phase'].includes(command)||
-   rest.length!==(command==='--status'?1:2))throw Error('Invalid arguments');
- const pack=PACKAGES[key],dir=rest.at(-1);
+   (command==='--status'?rest.length!==1&&!statusDetails:rest.length!==2))throw Error('Invalid arguments');
+ const pack=PACKAGES[key],dir=command==='--status'?rest[0]:rest[1];
  if(!dir||dir.startsWith('-'))throw Error('Invalid directory');
  const result=checkedReceipt(pack,dir);
  if(command==='--status'){
-   console.log(JSON.stringify(nextReviewPhase(result,pack)));
+   console.log(JSON.stringify(statusDetails?detailedReviewStatus(result,pack):nextReviewPhase(result,pack)));
    return;
  }
  const packet=selectReviewPhase(result,pack,rest[0]);

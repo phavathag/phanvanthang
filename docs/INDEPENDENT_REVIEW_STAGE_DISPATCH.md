@@ -57,6 +57,16 @@ node scripts/open-review-stage.mjs --overview "D:\pvt-review" --details
 
 Lệnh cũ không có --details giữ nguyên JSON. Tùy chọn mới chỉ bổ sung `declarations` cho mỗi bộ và tổng chung, `validatedDeclarations` là tổng con đã kiểm được. Các trường `issues` (issue-noted), `unresolved`, `noIssueNoted` là ba nhóm khai báo của **record đã nhận và qua kiểm toàn vẹn**, tổng bằng số record nhận. `sourceConsulted` và `sourceNotConsulted` (unavailable/not-consulted) là một trục khác, không cộng chồng vào ba nhóm trên. Đây là khai báo trong receipt, không phải kiểm chứng nguồn, số lỗi duy nhất, số mục đã duyệt hay tỷ lệ chính xác. Nếu một bộ BLOCKED thì declarations của bộ và tổng chung là null; validatedDeclarations chỉ tổng các bộ hợp lệ. Với bộ hợp lệ chưa có receipt, các số đếm là 0; không suy ra nội dung không có lỗi. Lệnh vẫn exit 2 nếu bất kỳ bộ nào BLOCKED, luôn approved:false. Chỉ xuất số đếm đã kiểm, không in raw finding/evidence/đường dẫn. Giữ riêng HSK3 A/B (22 record), không thêm vào 223. Không thay đổi thủ tục mở gói hoặc tạo receipt. Không đưa stdout chứa thông tin công việc riêng lên repo.
 
+## Chi tiết từng giai đoạn của một bộ
+
+Sau khi kiểm tra overview, có thể xem riêng một bộ mà không mở gói phản biện:
+
+~~~sh
+node scripts/open-review-stage.mjs --status foundation "D:\pvt-review\foundation" --details
+~~~
+
+Thay foundation bằng một trong bốn mã đã liệt kê. Lệnh giữ toàn bộ trường của --status cũ và thêm declarations tổng của bộ cùng phases (A/B/C), mỗi pha có state, expectedRecords, receivedRecords và declarations. Chỉ xuất năm số đếm đã kiểm từ receipt hợp lệ. Pha MISSING có receivedRecords:0 nhưng declarations:null (chưa có nhận định); tổng của prefix rỗng vẫn là 0. Nếu hồ sơ thiếu cặp tệp, sai thứ tự/hash hoặc số đếm không hợp lệ, lệnh trả 2 và không in JSON. Không in đường dẫn, nội dung phản hồi, bằng chứng hay ID từng record. Không đổi --overview, --phase, receipt, quy trình phản biện hoặc cổng phê duyệt. Các số đếm là khai báo, không phải kết luận về độ chính xác hay tính độc lập; HSK3 A/B vẫn riêng.
+
 ## Bảo vệ và giới hạn
 
 - Dùng danh sách bốn bộ cố định, chạy validator receipt gốc qua Node không qua shell, kiểm lại mã bộ, số lượng record, thứ tự và trạng thái chưa duyệt. Kiểm Git SHA-256 của Markdown trước khi in.

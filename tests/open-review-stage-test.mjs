@@ -5,7 +5,7 @@ import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,readdirSync,rmSync} fro
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {PACKAGES,nextReviewPhase,selectReviewPhase} from '../scripts/open-review-stage.mjs';
+import {PACKAGES,nextReviewPhase,selectReviewPhase,detailedReviewStatus} from '../scripts/open-review-stage.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const cli=join(root,'scripts/open-review-stage.mjs');
@@ -171,4 +171,69 @@ test('detailed overview uses real validators and preserves blocked totals and le
  const result=JSON.parse(blocked.stdout);assert.equal(result.receivedRecords,null);assert.equal(result.declarations,null);assert.equal(result.blockedPackages,1);
  assert.deepEqual(result.validatedDeclarations,out.declarations);assert.equal(result.packages[1].declarations,null);
  for(const args of [['--overview',dir,'--detail'],['--overview','--details',dir],['--overview',dir,'--details','extra']])run(args,2);
+}));
+
+test('detailed status counts only received phases and keeps legacy status for every package prefix',()=>{
+ let prefixes=0;
+ for(const pack of Object.values(PACKAGES))for(let n=0;n<4;n++){
+  const result=synthetic(pack,n);
+  for(const [i,row] of result.phases.entries()){
+   if(i<n)Object.assign(row,{issues:1,unresolved:2,noIssueNoted:row.records-3,sourceConsulted:3});
+   row.privateFinding=marker;
+  }
+  result.privatePath=marker;
+  const {declarations,phases,...legacy}=detailedReviewStatus(result,pack);
+  assert.deepEqual(legacy,nextReviewPhase(result,pack));
+  assert.deepEqual(declarations,{issues:n,unresolved:2*n,noIssueNoted:result.totalRecords-3*n,sourceConsulted:3*n,sourceNotConsulted:result.totalRecords-3*n});
+  for(const [i,row] of phases.entries())assert.deepEqual(row,{
+   phase:'ABC'[i],state:i<n?'RECEIPT_INTEGRITY_ONLY':'MISSING',expectedRecords:pack.counts[i],receivedRecords:i<n?pack.counts[i]:0,
+   declarations:i<n?{issues:1,unresolved:2,noIssueNoted:pack.counts[i]-3,sourceConsulted:3,sourceNotConsulted:pack.counts[i]-3}:null
+  });
+  assert.ok(!JSON.stringify({declarations,phases,...legacy}).includes(marker));prefixes++;
+ }
+ assert.equal(prefixes,16);console.log(`Checked ${prefixes} package receipt prefixes with per-phase counts.`);
+});
+test('detailed status rejects malformed prefix or received declaration arithmetic',()=>{
+ const pack=PACKAGES.foundation;
+ const edits=[r=>r.packageCode='other',r=>r.approved=true,r=>r.phases[0].phase='B',r=>r.phases[1].records=12,r=>r.totalRecords=0,
+  r=>r.phases[0].issues=-1,r=>r.phases[0].unresolved=2.5,r=>r.phases[0].noIssueNoted=9,r=>r.phases[0].sourceConsulted=13,r=>delete r.phases[0].issues];
+ for(const edit of edits){
+  const r=synthetic(pack,1);Object.assign(r.phases[0],{issues:1,unresolved:1,noIssueNoted:10,sourceConsulted:2});edit(r);
+  assert.throws(()=>detailedReviewStatus(r,pack));
+ }
+ console.log(`Rejected ${edits.length} malformed prefix/declaration controls.`);
+});
+test('real status details isolates each Foundation phase, preserves legacy JSON and fails closed',()=>temporary(dir=>{
+ const key='foundation',pack=PACKAGES[key];
+ const check=(n)=>{
+  const before=snapshot(dir),legacy=run(['--status',key,dir]);
+  const bytes=run(['--status',key,dir,'--details']);
+  const {declarations,phases,...base}=JSON.parse(bytes);
+  assert.equal(JSON.stringify(base)+'\n',legacy.toString());
+  const total=pack.counts.slice(0,n).reduce((a,b)=>a+b,0);
+  assert.deepEqual(declarations,{issues:n?1:0,unresolved:total-(n?1:0),noIssueNoted:0,sourceConsulted:n?1:0,sourceNotConsulted:total-(n?1:0)});
+  assert.equal(phases.length,3);
+  for(const [i,row] of phases.entries()){
+   const received=i<n?pack.counts[i]:0,issue=i===0&&n>0?1:0;
+   assert.deepEqual(row,{phase:'ABC'[i],state:i<n?'RECEIPT_INTEGRITY_ONLY':'MISSING',expectedRecords:pack.counts[i],receivedRecords:received,
+    declarations:i<n?{issues:issue,unresolved:received-issue,noIssueNoted:0,sourceConsulted:issue,sourceNotConsulted:received-issue}:null});
+  }
+  assert.ok(!bytes.toString().includes(dir));
+  assert.deepEqual(snapshot(dir),before);
+ };
+ check(0);
+ for(const [i,phase] of [...'ABC'].entries()){
+  receipt(key,phase,dir);
+  if(i===0){
+   const path=join(dir,'A.json'),r=JSON.parse(readFileSync(path,'utf8'));
+   Object.assign(r.records[0],{assessment:'issue-noted',sourceAccess:'consulted',evidence:['synthetic locator']});
+   writeFileSync(path,JSON.stringify(r));
+  }
+  check(i+1);
+ }
+ const before=snapshot(dir);
+ for(const args of [['--status',key,dir,'--detail'],['--status',key,'--details',dir],['--status',key,dir,'--details','extra'],['--phase',key,'A',dir,'--details']])run(args,2);
+ assert.deepEqual(snapshot(dir),before);
+ writeFileSync(join(dir,'A.txt'),marker+' altered');
+ const changed=snapshot(dir);run(['--status',key,dir,'--details'],2);assert.deepEqual(snapshot(dir),changed);
 }));
