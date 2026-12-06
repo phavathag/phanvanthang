@@ -42,3 +42,6 @@ Xem [HSK3_READING_SOURCE_RECONCILIATION](HSK3_READING_SOURCE_RECONCILIATION.md):
 
 ## Follow-up — multiple-reading batch 01 (2026-12-06)
 [HSK3_MULTIPLE_READING_REVIEW_BATCH_01](HSK3_MULTIPLE_READING_REVIEW_BATCH_01.md): first 15 of 37 multiple matches, 15/15 pinned Project reading/number/POS/base level match, four draft scope/meaning clarifications, eleven retain in narrow reviewed scope, 22 remaining. No additional IDs counted toward the 500 and no approval/import. The separate 19 differences retain their prior reconciliation and open review requirements.
+
+## Follow-up — multiple-reading batch 02 (2026-12-06)
+[HSK3_MULTIPLE_READING_REVIEW_BATCH_02](HSK3_MULTIPLE_READING_REVIEW_BATCH_02.md) records next 11 IDs, all match pinned Project reading/POS, 3 number differences and 3 draft clarifications. Cumulative 26/37 in narrow reviewed scope, 7 proposals unapplied, 11 pending. No approval or import, no change to separate 19 differences.

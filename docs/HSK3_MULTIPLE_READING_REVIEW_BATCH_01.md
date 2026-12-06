@@ -53,3 +53,6 @@ Do not mark these as reviewed. Work in subsequent 10–20-item batches, preserve
 ## Operational limits
 
 Local source reads, normalization/counts, coordinate assertions and rendered visual review actually executed. No new unit/browser/PWA/native/audio/IME tests for this docs-only milestone. Git ls-remote reproduced DNS failure; no full local checkout, GitHub connector used. New CI not yet verified. No private source/row crops/full dictionary extracts committed. No runtime/learner ID/catalog/schema/FSRS/dependency change, no import/merge/deploy/migrate. No claim of expert review.
+
+## Follow-up — batch 02
+[Batch 02](HSK3_MULTIPLE_READING_REVIEW_BATCH_02.md) supersedes this document's remaining-queue status only: 26/37 cumulatively reviewed, 11 pending. Preserve this batch's 15 records and four unapplied proposals; no changes to its source evidence or approval state.
