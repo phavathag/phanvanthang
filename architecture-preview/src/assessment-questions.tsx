@@ -14,9 +14,9 @@ export function useAssessmentResultFocus<T extends HTMLElement>(result:Assessmen
 }
 
 /** Shared, memory-only question UI. Only the caller can grade or commit. */
-export function AssessmentQuestions({lesson,answers,result,onAnswer,seed,namePrefix=''}:{
+export function AssessmentQuestions({lesson,answers,result,onAnswer,onClear,seed,namePrefix=''}:{
   lesson:Lesson;answers:Record<string,number>;result:ReturnType<typeof gradeLesson>|null;
-  onAnswer:(id:string,index:number)=>void;seed:number;namePrefix?:string
+  onAnswer:(id:string,index:number)=>void;onClear:(id:string)=>void;seed:number;namePrefix?:string
 }) {
   const fields=useRef<(HTMLFieldSetElement|null)[]>([]);
   const wasGraded=useRef(false);
@@ -40,6 +40,12 @@ export function AssessmentQuestions({lesson,answers,result,onAnswer,seed,namePre
         <input type="radio" name={namePrefix+q.id} value={n} checked={answers[q.id]===n} onChange={()=>onAnswer(q.id,canonicalIndex(order,displayIndex))}/>
         <span>{q.options[n]}</span>
       </label>)}
+      {result===null&&<button type="button" disabled={answers[q.id]===undefined} onClick={()=>{
+        if(result!==null||answers[q.id]===undefined)return;
+        // Move focus before clearing disables the button.
+        fields.current[i]?.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)')?.focus();
+        onClear(q.id);
+      }}>Bỏ chọn câu {i+1}</button>}
       {result&&<>
         <p>{result.mistakes.includes(q.id)?'Chưa đúng. ':'Đúng. '}{q.explanation}</p>
         {result.mistakes.includes(q.id)&&<p><strong>Đáp án đúng:</strong> {q.options[q.answer]}</p>}

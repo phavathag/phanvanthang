@@ -9,6 +9,7 @@ import {ContentFeedback} from './content-feedback-view';
 import {LocalSpeech} from './local-speech';
 import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questions';
 import {newAssessmentSeed} from './assessment-order';
+import {clearAssessmentChoice} from './assessment-draft';
 import {createAssessmentSubmission} from './assessment-submission';
 import {FormativePractice} from './formative-practice';
 import {emptyFormativeDraft} from './formative-draft';
@@ -135,7 +136,7 @@ function StudyLesson({catalog,store,base,lesson,active}:{catalog:Catalog;store:S
     <h3 id={headings.assessment} tabIndex={-1} data-lesson-heading="">Kiểm tra cuối bài</h3>
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
     <p data-testid="assessment-draft-help">Bản nháp kiểm tra giữ trong RAM khi chuyển chức năng trong cùng phiên học và cùng bài. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp; JSON không chứa đáp án chưa ghi. Luyện tập giữ bản nháp riêng trong RAM; luyện nghe bắt đầu lại khi rời khu vực học.</p>
-    <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>{if(active&&submission.canEdit())setAnswers(old=>({...old,[id]:n}))}}/>
+    <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>{if(active&&submission.canEdit())setAnswers(old=>({...old,[id]:n}))}} onClear={id=>{if(active&&result===null&&submission.canEdit())setAnswers(old=>clearAssessmentChoice(old,id))}}/>
     {result?<><p role="status" tabIndex={-1} ref={resultFocus}>Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={retryAssessment}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
     {error&&<p role="alert">{error}</p>}
     <ContentFeedback lesson={lesson} kind="word"/>

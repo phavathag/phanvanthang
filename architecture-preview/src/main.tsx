@@ -14,6 +14,7 @@ import {ContentFeedback} from './content-feedback-view';
 import {LocalSpeech} from './local-speech';
 import {AssessmentQuestions,useAssessmentResultFocus} from './assessment-questions';
 import {newAssessmentSeed} from './assessment-order';
+import {clearAssessmentChoice} from './assessment-draft';
 import {PREVIEW_BUILD_ID} from './content-feedback';
 import {focusStudyStatus} from './lesson-navigation';
 import './style.css';
@@ -136,7 +137,7 @@ function Quiz({lesson}: {lesson: Lesson}) {
   return <>
     <Link to="/assessment">← Kiểm tra</Link><h1>{lesson.title} – bài thử</h1>
     <p>Không lưu tiến độ. Bạn có thể làm lại bất cứ lúc nào.</p>
-    <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))}/>
+    <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} onAnswer={(id,n)=>setAnswers(old=>({...old,[id]:n}))} onClear={id=>{if(result===null)setAnswers(old=>clearAssessmentChoice(old,id))}}/>
     {result ? <section className="panel" role="status"><h2 tabIndex={-1} ref={resultFocus}>Kết quả: {result.score}/{result.total}</h2>
       <p>{result.passed?'Đạt ngưỡng bài thử.':'Cần luyện thêm.'} Không ghi vào dữ liệu học.</p>
       <button onClick={()=>{setSeed(newAssessmentSeed(seed));setAnswers({});setResult(null)}}>Làm lại</button>

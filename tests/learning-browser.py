@@ -117,18 +117,36 @@ try:
             expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
             assert export_state()==before_answers, 'Assessment navigation or choices changed backup before submission'
             assert option_snapshot()==initial_order, 'Choice order changed during selection or export'
-            # The assessment draft survives internal StudyHub tab changes.
+            # Clearing a choice changes only this RAM draft, not the attempt or backup.
+            clear=fields.first.get_by_role('button',name='Bỏ chọn câu 1',exact=True)
+            expect(clear).to_be_enabled()
+            clear.focus()
+            page.keyboard.press('Enter')
+            expect(fields.first.get_by_role('radio').first).to_be_focused()
+            expect(clear).to_be_disabled()
+            expect(fields.first.locator('input[type=radio]:checked')).to_have_count(0)
+            expect(fields.nth(2).locator('input[type=radio]:checked')).to_have_count(1)
+            expect(progress).to_have_text(f'Đã trả lời 1/{total} câu.')
+            expect(submit).to_be_disabled()
+            expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
+            assert option_snapshot()==initial_order and export_state()==before_answers
+            # The cleared assessment draft survives internal StudyHub tab changes.
             selected=page.locator('input[type=radio]:checked').evaluate_all('(nodes)=>nodes.map(n=>[n.name,n.value])')
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
             expect(page.get_by_test_id('study-lesson')).to_have_count(0)
             learn=page.get_by_role('button',name='Học bài',exact=True)
             learn.press('Enter')
             expect(learn).to_be_focused()
-            expect(progress).to_have_text(f'Đã trả lời 2/{total} câu.')
+            expect(progress).to_have_text(f'Đã trả lời 1/{total} câu.')
+            expect(clear).to_be_disabled()
+            expect(fields.first.locator('input[type=radio]:checked')).to_have_count(0)
             assert page.locator('input[type=radio]:checked').evaluate_all('(nodes)=>nodes.map(n=>[n.name,n.value])')==selected
             assert option_snapshot()==initial_order and export_state()==before_answers
             expect(submit).to_be_disabled()
+            jump.click()
+            expect(fields.first.get_by_role('radio').first).to_be_focused()
             answer(False,double=True)
+            expect(clear).to_have_count(0)
             assert option_snapshot()==initial_order, 'Grading changed display order'
             expect(progress).to_have_count(0)
             expect(jump).to_have_count(0)
