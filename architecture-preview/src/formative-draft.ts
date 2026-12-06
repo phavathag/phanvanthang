@@ -24,3 +24,9 @@ export function clearFormativeMatching<Round extends {tasks:readonly {kind:strin
   if(state.round!==round||round.feedback!==null||round.tasks[round.index]?.kind!=='match'||state.compositionBase!==null||!state.matching.some(value=>value>=0))return null;
   return {...state,matching:[],error:''};
 }
+
+/** Clear confirmed text only, never interrupt an open IME composition. */
+export function clearFormativeTyped<Round extends {tasks:readonly {kind:string}[];index:number;feedback:unknown}>(state:FormativeUIState<Round>,round:Round):FormativeUIState<Round>|null{
+  if(state.round!==round||round.feedback!==null||round.tasks[round.index]?.kind!=='type'||state.compositionBase!==null||state.typed.length===0)return null;
+  return {...state,typed:'',error:''};
+}
