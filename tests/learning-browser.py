@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from assessment_retry_qa import radio_order, retry_with_known_order
+from review_round_boundary_qa import review_round_boundary_contract
 
 ROOT = Path(__file__).resolve().parents[1]
 CAT = json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))
@@ -378,14 +379,7 @@ try:
             expect(speech).to_have_count(0)
             assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Stopping review did not cancel speech'
             assert export_state()==saved, 'Stopping free review changed progress'
-            page.get_by_role('button',name='Luyện tự do',exact=True).click()
-            expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
-            show.click()
-            hear_review()
-            cancels=page.evaluate('window.__pvtReviewSpeechQA.cancels')
-            page.get_by_role('button',name='Kế hoạch',exact=True).click()
-            expect(speech).to_have_count(0)
-            assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Leaving review did not cancel speech'
+            review_round_boundary_contract(page, base, export_state, saved, expect_modes, hear_review)
             print('PASS',engine,'review progress/empty/complete, stop without rating, free-stop audio cleanup, restart and mobile rating grid',flush=True)
             assert export_state()==saved, 'Free practice or speech changed progress'
             # Foundation 02 is the only current lesson with a practice sentence.
