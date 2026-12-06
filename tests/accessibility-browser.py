@@ -164,6 +164,8 @@ def formative_contract(page):
     expect(selects).to_have_count(3)
     meanings = [next(w['meaning'] for w in lesson['words'] if w['hanzi'] == row.locator('span').inner_text()) for row in rows.all()]
     first = selects.nth(0)
+    clear_matching = panel.get_by_role('button', name='Xóa lựa chọn ghép nghĩa', exact=True)
+    expect(clear_matching).to_be_disabled()
     first.focus()
     expect(first).to_be_focused()
     first.select_option(label=meanings[0])
@@ -174,13 +176,53 @@ def formative_contract(page):
     expect(submit).to_be_disabled()
     first.select_option(value='-1')
     assert not option.evaluate('(el) => el.disabled')
+    expect(clear_matching).to_be_disabled()
+    first.select_option(value='0')
+    expect(clear_matching).to_be_enabled()
+    clear_matching.click()
+    expect(first).to_be_focused()
+    expect(clear_matching).to_be_disabled()
+    expect(submit).to_be_disabled()
+    for select in selects.all():
+        expect(select).to_have_value('-1')
     for i, meaning in enumerate(meanings):
         selects.nth(i).select_option(label=meaning)
         assert selects.nth(i).bounding_box()['height'] >= 44
     screen(page, 'Phiên học thử')
     expect(submit).to_be_enabled()
+    expect(clear_matching).to_be_enabled()
+    assert clear_matching.bounding_box()['height'] >= 44
+    row_order = [row.locator('span').inner_text() for row in rows.all()]
+    option_order = selects.first.locator('option').all_text_contents()
+    clear_matching.focus()
+    page.keyboard.press('Enter')
+    expect(first).to_be_focused()
+    expect(clear_matching).to_be_disabled()
+    expect(submit).to_be_disabled()
+    for select in selects.all():
+        expect(select).to_have_value('-1')
+        assert select.locator('option:disabled').count() == 0
+    panel.locator('form').evaluate('(el) => el.requestSubmit()')
+    expect(panel.get_by_role('status')).to_have_count(0)
+    group.get_by_role('button', name='Kế hoạch', exact=True).click()
+    expect(panel).to_have_count(0)
+    group.get_by_role('button', name='Học bài', exact=True).click()
+    expect(panel).to_be_visible()
+    expect(rows).to_have_count(3)
+    assert [row.locator('span').inner_text() for row in rows.all()] == row_order
+    assert selects.first.locator('option').all_text_contents() == option_order
+    for select in selects.all():
+        expect(select).to_have_value('-1')
+    expect(clear_matching).to_be_disabled()
+    expect(submit).to_be_disabled()
+    expect(summary).to_have_text(before_summary)
+    expect(revision).to_have_text(before_revision)
+    for i, meaning in enumerate(meanings):
+        selects.nth(i).select_option(label=meaning)
+    expect(submit).to_be_enabled()
     submit.focus()
     page.keyboard.press('Enter')
+    expect(clear_matching).to_have_count(0)
     expect(panel.get_by_role('status')).to_contain_text('Đúng.')
     expect(panel.get_by_role('status')).to_be_focused()
     for i, meaning in enumerate(meanings):
@@ -273,7 +315,7 @@ def formative_contract(page):
     stopped_draft_remount(page, panel)
     expect(summary).to_have_text(before_summary)
     expect(revision).to_have_text(before_revision)
-    print('PASS formative matching correct/wrong, unique options, Pinyin/finalized IME tab resume, stop-remount reset, keyboard/focus and unchanged revision', flush=True)
+    print('PASS formative matching correct/wrong, clear/remount/reselect, unique options, Pinyin/finalized IME tab resume, stop-remount reset, keyboard/focus and unchanged revision', flush=True)
 
 
 def listening_contract(page):

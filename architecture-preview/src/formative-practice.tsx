@@ -3,7 +3,7 @@ import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
 import {answerFormative,appendOrder,chooseMatch,matchReady,nextFormative,orderReady,startFormative,skipFormative,revealSkippedFormative,formativeSummary,type FormativeRound} from './formative-round';
 
-import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,clearFormativePinyinChoice,type FormativeDraft,type FormativeUIState} from './formative-draft';
+import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,clearFormativePinyinChoice,clearFormativeMatching,type FormativeDraft,type FormativeUIState} from './formative-draft';
 
 type UIState=FormativeUIState<FormativeRound>;
 type Props={lesson:Lesson;headingId?:string;draft:{current:FormativeDraft<FormativeRound>}};
@@ -34,6 +34,11 @@ export class FormativePractice extends React.Component<Props,UIState>{
       try{return {...old,round:answerFormative(round,response),error:''};}
       catch{return {...old,error:'Hãy nhập hoặc chọn một đáp án hợp lệ.'};}
     });
+  }
+  private clearMatching(round:FormativeRound,button:HTMLButtonElement){
+    if(!clearFormativeMatching(this.state,round))return;
+    button.closest('fieldset')?.querySelector<HTMLSelectElement>('select:not(:disabled)')?.focus();
+    this.setState(old=>clearFormativeMatching(old,round));
   }
   private clearPinyin(round:FormativeRound,button:HTMLButtonElement){
     if(!clearFormativePinyinChoice(this.state,round))return;
@@ -80,6 +85,7 @@ export class FormativePractice extends React.Component<Props,UIState>{
               <option value={-1}>Chọn nghĩa</option>
               {task.options.map((option,i)=><option key={i} value={i} disabled={matching.some((x,j)=>j!==row&&x===i)}>{option}</option>)}
             </select></label>)}
+            {!round.feedback&&<button type="button" disabled={composing||!matching.some(value=>value>=0)} onClick={e=>this.clearMatching(round,e.currentTarget)}>Xóa lựa chọn ghép nghĩa</button>}
           </fieldset>:task.kind==='order'?<fieldset disabled={!!round.feedback}>
             <legend>Chọn các từ theo thứ tự. Mỗi từ chỉ dùng một lần.</legend>
             <p>Đây là bài luyện theo câu mẫu trong bài học, không đánh giá mọi cách diễn đạt có thể đúng.</p>

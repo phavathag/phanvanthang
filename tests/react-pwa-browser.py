@@ -66,10 +66,23 @@ def offline_practice(page,saved):
     feedback=panel.get_by_role('status')
     rows=panel.locator('.formative-match-row')
     expect(rows).to_have_count(3)
+    clear_matching=panel.get_by_role('button',name='Xóa lựa chọn ghép nghĩa',exact=True)
+    expect(clear_matching).to_be_disabled()
     for row in rows.all():
         word=next(w for w in FIRST_LESSON['words'] if w['hanzi']==row.locator('span').inner_text())
         row.get_by_role('combobox').select_option(label=word['meaning'])
+    expect(clear_matching).to_be_enabled()
+    clear_matching.click()
+    expect(panel.get_by_role('combobox').first).to_be_focused()
+    expect(clear_matching).to_be_disabled()
+    expect(check).to_be_disabled()
+    for row in rows.all():
+        select=row.get_by_role('combobox')
+        expect(select).to_have_value('-1')
+        word=next(w for w in FIRST_LESSON['words'] if w['hanzi']==row.locator('span').inner_text())
+        select.select_option(label=word['meaning'])
     check.click()
+    expect(clear_matching).to_have_count(0)
     expect(feedback).to_contain_text('Đúng.')
     advance.click()
     prompt=panel.get_by_test_id('formative-prompt').inner_text()
@@ -138,7 +151,7 @@ def offline_practice(page,saved):
     assert backup(page)==saved, 'Offline formative/listening changed persisted-study projection'
     assert page.evaluate('navigator.serviceWorker.controller !== null')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-    print('PASS offline formative 3/3, mocked listening remote refusal/skip/completion/clear/reselect, unchanged revision/checkpoint/backup; actual audio NOT RUN',flush=True)
+    print('PASS offline formative 3/3 with matching clear/reselect, mocked listening remote refusal/skip/completion/clear/reselect, unchanged revision/checkpoint/backup; actual audio NOT RUN',flush=True)
 
 
 def contract(browser,engine):

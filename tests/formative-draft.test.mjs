@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,clearFormativePinyinChoice} from '../architecture-preview/src/formative-draft.ts';
+import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,clearFormativePinyinChoice,clearFormativeMatching} from '../architecture-preview/src/formative-draft.ts';
 
 test('fresh drafts are independent and contain no IME state',()=>{
   const a=emptyFormativeDraft(),b=emptyFormativeDraft();
@@ -52,4 +52,46 @@ test('cleared Pinyin draft survives park/resume, can be reselected and does not 
   const reselected={...resumed,choice:0};
   assert.equal(reselected.choice,0);assert.equal(clearFormativePinyinChoice(reselected,round).choice,null);
   assert.equal(state.choice,2);
+});
+
+function* matchDrafts(count,draft=[]){
+  if(draft.length===count){yield draft;return;}
+  for(const choice of [-1,...Array.from({length:count},(_,i)=>i)]){
+    if(choice!==-1&&draft.includes(choice))continue;
+    yield* matchDrafts(count,[...draft,choice]);
+  }
+}
+const matchingRound=()=>Object.freeze({...pinyinRound(),index:0});
+test('matching clear preserves round and other fields across every partial/full selection',()=>{
+  let clearedCount=0;
+  for(const count of [2,3,4]){
+    const round=matchingRound();
+    for(const matching of matchDrafts(count)){
+      const state=Object.freeze({...draftFor(round),matching:Object.freeze(matching)});
+      if(matching.every(value=>value===-1)){
+        assert.equal(clearFormativeMatching(state,round),null);continue;
+      }
+      const before=structuredClone(state);
+      const cleared=Object.freeze(clearFormativeMatching(state,round));
+      assert.deepEqual(cleared,{...state,matching:[],error:''});
+      assert.equal(cleared.round,round);assert.equal(cleared.ordering,state.ordering);
+      assert.deepEqual(state,before);assert.equal(clearFormativeMatching(cleared,round),null);
+      const resumed=resumeFormativeDraft(parkFormativeDraft(cleared));
+      assert.deepEqual(resumed,cleared);assert.equal(resumed.round,round);
+      assert.deepEqual(clearFormativeMatching({...resumed,matching:[0]},round),cleared);
+      clearedCount++;
+    }
+  }
+  assert.equal(clearedCount,247);
+  console.log('Checked '+clearedCount+' synthetic partial/full matching drafts.');
+});
+test('matching clear rejects stale, empty, wrong-kind, resolved and composing states',()=>{
+  const round=matchingRound(),state=draftFor(round);
+  assert.equal(clearFormativeMatching(state,matchingRound()),null);
+  assert.equal(clearFormativeMatching({...state,round:null},round),null);
+  for(const matching of [[],[-1],[-1,-1,-1]])assert.equal(clearFormativeMatching({...state,matching},round),null);
+  for(const compositionBase of ['', 'confirmed'])assert.equal(clearFormativeMatching({...state,compositionBase},round),null);
+  for(const bad of [{...round,index:1},{...round,index:2},{...round,index:3},{...round,index:4},{...round,feedback:{correct:true}},{...round,feedback:{correct:false}},{...round,feedback:{skipped:true}},{...round,feedback:{skipped:true,reference:'sample'}}]){
+    assert.equal(clearFormativeMatching(draftFor(bad),bad),null);
+  }
 });

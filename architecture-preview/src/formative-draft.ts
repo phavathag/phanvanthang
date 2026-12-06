@@ -18,3 +18,9 @@ export function clearFormativePinyinChoice<Round extends {tasks:readonly {kind:s
   if(state.round!==round||round.feedback!==null||round.tasks[round.index]?.kind!=='pinyin'||state.choice===null||state.compositionBase!==null)return null;
   return {...state,choice:null,error:''};
 }
+
+/** Clear all chosen meanings, keeping the same unresolved matching task. */
+export function clearFormativeMatching<Round extends {tasks:readonly {kind:string}[];index:number;feedback:unknown}>(state:FormativeUIState<Round>,round:Round):FormativeUIState<Round>|null{
+  if(state.round!==round||round.feedback!==null||round.tasks[round.index]?.kind!=='match'||state.compositionBase!==null||!state.matching.some(value=>value>=0))return null;
+  return {...state,matching:[],error:''};
+}
