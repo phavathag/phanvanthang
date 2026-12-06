@@ -19,6 +19,7 @@ import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from './lesson-na
 import {reviewProgress,reviewOutcome} from './review-presentation';
 import {reviewStartBlocked,reviewRoundStale} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
+import {MAX_BACKUP_BYTES} from '../../src/backup-input';
 
 const ratings:readonly [Rating,string][]=[[1,'Quên'],[2,'Khó'],[3,'Tốt'],[4,'Dễ']];
 const date=(time:number)=>new Date(time).toLocaleString('vi-VN');
@@ -280,7 +281,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const [backupResult,setBackupResult]=useState<{revision:number;outcome:BackupRequestOutcome}|null>(null);
   const backupOutcome=backupResult?.revision===base.revision?backupResult.outcome:null;
   function exportBackup(){
-    const outcome=requestStudyBackup(state);
+    const outcome=requestStudyBackup(state,MAX_BACKUP_BYTES);
     setBackupResult({revision:base.revision,outcome});
   }
   function settings(patch:Partial<Pick<StateV3,'minutes'|'pinyin'>>){
@@ -331,7 +332,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       </>:<p>Chỉ khả dụng trong preview localhost. Hãy dùng JSON để lưu phiên.</p>}
     </section>
     <section className="panel"><h2 id="study-backup-heading" tabIndex={-1} data-lesson-heading="">Sao lưu phiên thử</h2><p>Revision phiên {base.revision}. Tệp V3 có lịch sử ôn thật của phiên, có thể kiểm tra bằng trình xem bản sao.</p><div className="study-actions"><button type="button" aria-describedby="study-backup-status" onClick={exportBackup}>Tải JSON phiên học</button><button disabled={checkpoint.busy} onClick={end}>Kết thúc phiên học</button></div>
-      <p id="study-backup-status" role="status" aria-atomic="true" data-testid="study-backup-status">{backupOutcome==='requested'?'Đã gửi yêu cầu tải JSON. Hãy kiểm tra tệp đã tải; yêu cầu này không xác nhận đã lưu tiến độ.':backupOutcome==='failed'?'Chưa gửi được yêu cầu tải JSON. Dữ liệu phiên vẫn còn; hãy kiểm tra trình duyệt và thử lại khi sẵn sàng.':''}</p>
+      <p id="study-backup-status" role="status" aria-atomic="true" data-testid="study-backup-status">{backupOutcome==='requested'?'Đã gửi yêu cầu tải JSON. Hãy kiểm tra tệp đã tải; yêu cầu này không xác nhận đã lưu tiến độ.':backupOutcome==='requested-oversize'?'Đã gửi yêu cầu tải JSON đầy đủ. Tệp vượt giới hạn 5 MiB của trình xem bản sao hiện tại; chưa thể mở lại bằng trình này. Hãy giữ tệp gốc và dữ liệu đã lưu, không cắt hoặc xóa lịch sử. Yêu cầu tải không xác nhận đã lưu tiến độ.':backupOutcome==='failed'?'Chưa gửi được yêu cầu tải JSON. Dữ liệu phiên vẫn còn; hãy kiểm tra trình duyệt và thử lại khi sẵn sàng.':''}</p>
       <p><Link to="/">Về Hôm nay (giữ phiên trong bộ nhớ)</Link></p></section>
   </>;
 }

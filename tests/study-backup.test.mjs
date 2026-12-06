@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {resolveObjectURL} from 'node:buffer';
 import {requestStudyBackup} from '../architecture-preview/src/study-backup.ts';
 
+const MAX_BYTES=5*1024*1024;
 const state=Object.freeze({schema:3,seen:Object.freeze(['synthetic-word']),minutes:15});
 function platform(fail=''){
   const events=[],timers=[];
@@ -16,7 +17,7 @@ function platform(fail=''){
 
 test('request preserves backup filename and exact JSON; deferred revoke does not imply saved file',async()=>{
   const h=platform(),before=JSON.stringify(state);
-  assert.equal(requestStudyBackup(state,h.api),'requested');
+  assert.equal(requestStudyBackup(state,MAX_BYTES,h.api),'requested');
   assert.equal(h.anchor.href,'blob:synthetic');assert.equal(h.anchor.download,'pvt-study-v3.json');
   assert.equal(h.blob().type,'application/json');
   assert.equal(await h.blob().text(),JSON.stringify({app:'phanvanthang',state},null,2));
@@ -27,8 +28,8 @@ test('request preserves backup filename and exact JSON; deferred revoke does not
 
 test('serialization and URL failures stop before anchor creation',()=>{
   const cyclic={};cyclic.self=cyclic;
-  let h=platform();assert.equal(requestStudyBackup(cyclic,h.api),'failed');assert.deepEqual(h.events,[]);
-  h=platform('url');assert.equal(requestStudyBackup(state,h.api),'failed');assert.deepEqual(h.events,['url']);
+  let h=platform();assert.equal(requestStudyBackup(cyclic,MAX_BYTES,h.api),'failed');assert.deepEqual(h.events,[]);
+  h=platform('url');assert.equal(requestStudyBackup(state,MAX_BYTES,h.api),'failed');assert.deepEqual(h.events,['url']);
 });
 
 test('anchor creation, attachment and click failures release allocated resources without retry',()=>{
@@ -37,14 +38,14 @@ test('anchor creation, attachment and click failures release allocated resources
     ['append',['url','anchor','append','remove','revoke']],
     ['click',['url','anchor','append','click','remove','revoke']]
   ]){
-    const h=platform(failure);assert.equal(requestStudyBackup(state,h.api),'failed');
+    const h=platform(failure);assert.equal(requestStudyBackup(state,MAX_BYTES,h.api),'failed');
     assert.deepEqual(h.events,expected);assert.equal(h.timers.length,0);
   }
 });
 
 test('cleanup failures do not throw or misrepresent a returned click as a confirmed save',()=>{
   for(const failure of ['remove','schedule','revoke']){
-    const h=platform(failure);assert.equal(requestStudyBackup(state,h.api),'requested');
+    const h=platform(failure);assert.equal(requestStudyBackup(state,MAX_BYTES,h.api),'requested');
     assert.equal(h.events.filter(x=>x==='click').length,1);
     if(failure==='schedule')assert.equal(h.events.at(-1),'revoke');
     else{assert.equal(h.timers.length,1);assert.doesNotThrow(()=>h.timers[0]());assert.equal(h.events.at(-1),'revoke');}
@@ -75,7 +76,7 @@ test('three overlapping requests preserve each serialized snapshot through every
       for(let i=0;i<3;i++){
         draft.minutes=10+5*i;draft.seen.push('synthetic-'+i);draft.reviewLog.push({rating:i+1});
         expected.push(JSON.stringify({app:'phanvanthang',state:draft},null,2));
-        assert.equal(requestStudyBackup(draft,h.api),'requested');requests++;
+        assert.equal(requestStudyBackup(draft,MAX_BYTES,h.api),'requested');requests++;
         assert.equal(h.attached.size,0);
         assert.equal(h.anchors[i].download,'pvt-study-v3.json');
         assert.equal(h.anchors[i].href,h.urls[i]);
@@ -104,19 +105,19 @@ test('three overlapping requests preserve each serialized snapshot through every
 test('failed click and timer fallback release only their own native Blob URLs',async()=>{
   const h=registryPlatform(),draft={schema:3,minutes:15,seen:['synthetic']};
   try{
-    assert.equal(requestStudyBackup(draft,h.api),'requested');
+    assert.equal(requestStudyBackup(draft,MAX_BYTES,h.api),'requested');
     const first=JSON.stringify({app:'phanvanthang',state:draft},null,2);
     draft.minutes=20;h.setFailure('click');
-    assert.equal(requestStudyBackup(draft,h.api),'failed');
+    assert.equal(requestStudyBackup(draft,MAX_BYTES,h.api),'failed');
     assert.equal(resolveObjectURL(h.urls[1]),undefined);
     assert.equal(await resolveObjectURL(h.urls[0]).text(),first);
     draft.minutes=25;h.setFailure('schedule');
-    assert.equal(requestStudyBackup(draft,h.api),'requested');
+    assert.equal(requestStudyBackup(draft,MAX_BYTES,h.api),'requested');
     assert.equal(resolveObjectURL(h.urls[2]),undefined);
     assert.equal(await resolveObjectURL(h.urls[0]).text(),first);
     draft.minutes=30;h.setFailure('');
     const last=JSON.stringify({app:'phanvanthang',state:draft},null,2);
-    assert.equal(requestStudyBackup(draft,h.api),'requested');
+    assert.equal(requestStudyBackup(draft,MAX_BYTES,h.api),'requested');
     assert.equal(new Set(h.urls).size,4);assert.equal(h.attached.size,0);
     assert.equal(h.timers.length,2);assert.deepEqual(h.releases,[h.urls[1],h.urls[2]]);
     h.timers[0]();assert.equal(resolveObjectURL(h.urls[0]),undefined);
@@ -124,4 +125,42 @@ test('failed click and timer fallback release only their own native Blob URLs',a
     h.timers[1]();assert.equal(resolveObjectURL(h.urls[3]),undefined);
     assert.deepEqual(h.releases,[h.urls[1],h.urls[2],h.urls[0],h.urls[3]]);
   }finally{h.dispose();}
+});
+
+// Size decisions use actual native Blob UTF-8 bytes, not JS string length.
+test('exact UTF-8 size boundary preserves pretty JSON and compacts only when needed',async()=>{
+  const data=Object.freeze({schema:3,reviewLog:Object.freeze(['\u4f60\u597d','\ud83c\udf38','a b\n c'])});
+  const envelope={app:'phanvanthang',state:data},pretty=JSON.stringify(envelope,null,2),compact=JSON.stringify(envelope);
+  const prettyBytes=Buffer.byteLength(pretty),compactBytes=Buffer.byteLength(compact);
+  assert.ok(prettyBytes>pretty.length&&compactBytes>compact.length&&prettyBytes>compactBytes);
+  for(const [limit,expected,outcome] of [[prettyBytes+1,pretty,'requested'],[prettyBytes,pretty,'requested'],[prettyBytes-1,compact,'requested'],[compactBytes,compact,'requested'],[compactBytes-1,compact,'requested-oversize']]){
+    const h=platform();assert.equal(requestStudyBackup(data,limit,h.api),outcome);
+    assert.equal(await h.blob().text(),expected);assert.deepEqual(JSON.parse(await h.blob().text()),envelope);
+    assert.equal(h.blob().size,Buffer.byteLength(expected));assert.equal(h.anchor.download,'pvt-study-v3.json');
+    assert.deepEqual(h.events,['url','anchor','append','click','remove','schedule']);
+    h.timers[0]();assert.equal(h.events.at(-1),'revoke');
+  }
+});
+test('large synthetic history compacts under 5 MiB or exports every entry with explicit oversize status',async()=>{
+  for(const [count,outcome] of [[40000,'requested'],[70000,'requested-oversize']]){
+    const data={schema:3,reviewLog:Array.from({length:count},()=>({rating:3,time:1765000000000,wordId:'synthetic-word',previousDue:1765000000000}))};
+    const envelope={app:'phanvanthang',state:data},pretty=JSON.stringify(envelope,null,2),compact=JSON.stringify(envelope);
+    assert.ok(Buffer.byteLength(pretty)>MAX_BYTES);assert.equal(Buffer.byteLength(compact)>MAX_BYTES,outcome==='requested-oversize');
+    const h=platform();assert.equal(requestStudyBackup(data,MAX_BYTES,h.api),outcome);
+    assert.equal(h.blob().size,Buffer.byteLength(compact));assert.equal(await h.blob().text(),compact);
+    assert.deepEqual(JSON.parse(await h.blob().text()),envelope);assert.equal(data.reviewLog.length,count);
+    h.timers[0]();assert.equal(h.events.at(-1),'revoke');
+    console.log(`Checked synthetic history ${count}: pretty ${Buffer.byteLength(pretty)} bytes, compact ${h.blob().size} bytes, ${outcome}.`);
+  }
+});
+test('compaction uses one serialized snapshot, failed click stays failed and invalid limits do not request a download',async()=>{
+  let reads=0;const data={toJSON(){reads++;return {schema:3,reviewLog:['synthetic',reads]}}};
+  const h=platform();assert.equal(requestStudyBackup(data,1,h.api),'requested-oversize');assert.equal(reads,1);
+  assert.deepEqual(JSON.parse(await h.blob().text()),{app:'phanvanthang',state:{schema:3,reviewLog:['synthetic',1]}});
+  h.timers[0]();const failure=platform('click');assert.equal(requestStudyBackup(data,1,failure.api),'failed');assert.equal(reads,2);
+  assert.deepEqual(failure.events,['url','anchor','append','click','remove','revoke']);assert.equal(failure.timers.length,0);
+  for(const limit of [0,-1,1.5,NaN,Infinity,Number.MAX_SAFE_INTEGER+1,'5',undefined]){
+    const invalid=platform();assert.equal(requestStudyBackup(data,limit,invalid.api),'failed');assert.deepEqual(invalid.events,[]);
+  }
+  assert.equal(reads,2);
 });
