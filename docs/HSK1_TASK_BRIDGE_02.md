@@ -1,6 +1,8 @@
 # HSK1 — cầu nối giao tiếp 02: thời khóa biểu và địa điểm
 
-2026-12-07 · AI-AUTHORED DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE.
+2026-12-07 · Revision 2 · AI-AUTHORED DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE.
+
+Phần 1–2 ghi bằng chứng nguồn từ revision 1, không phải lần đọc lại PDF/CC-CEDICT ở revision 2. [Bản gốc đã lưu theo commit](https://github.com/phavathag/phanvanthang/blob/0185a945bba5d5a5bf60a6ae70e1c6fde183fbcab17d6d80e5abe0526dd523dc/docs/HSK1_TASK_BRIDGE_02.md).
 
 ## 1. Phạm vi nguồn và mục tiêu
 
@@ -32,17 +34,35 @@ Kế thừa [CT03](HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md) và [bản đồ 40 slo
 
 Ngữ pháp: PDF 386 liệt kê 上课 là từ ly hợp, 几/哪儿 là đại từ nghi vấn, 这儿/那儿 là chỉ thị, 点 chỉ thời gian, 很 chỉ mức độ; p387 có trạng ngữ thời gian/nơi chốn, câu hỏi có/không và hỏi đặc chỉ, vị ngữ động từ/tính từ; p388 có cách nói ngày/thứ và giờ. Dùng mô hình đơn giản: [thứ + buổi + giờ] + 上课; [nơi] + 在 + [điểm chỉ]; [nơi] + 很 + [tính từ], và câu hỏi [nơi] + 大 + 吗. 在 ở đây là động từ vị trí, được hỗ trợ bởi POS động từ tại hàng 272 và nghĩa chọn CC-CEDICT; không gán nó thành giới từ chỉ vì xuất hiện trong hàng giới từ p386. Câu hỏi 哪儿 không cần thêm 吗. Pinyin từ điển, tách khỏi biến điệu; giữ apostrophe trong xīngqī'èr và ghi chú erhua. Không tuyên bố đã rà toàn bộ chính tả theo GB/T hoặc phát âm thực.
 
-## 3. Hoạt động và thẻ có thể thực hành
+## 3. Hoạt động và thẻ revision 2
 
-Mỗi cặp dùng dữ kiện hư cấu, không cần đăng ký hoặc thông tin cá nhân. Đọc thẻ không đồng nghĩa nghe hiểu. Người học có thể tự đóng hai vai, che thẻ và mẫu rồi thử lại; không gọi đó là giao tiếp hai người. Luyện nghe chỉ khi có giọng đọc phù hợp được nghiệm thu; không ghi âm, tự phát TTS, chấm nói hay đòi đáp nguyên văn. Tự ghi "đã thử / cần trợ giúp / chưa thử" cho đọc, hỏi và đáp; không tạo điểm hoặc trạng thái đạt HSK.
+Mỗi cặp dùng dữ kiện giả lập, không cần thông tin thật, tài khoản, ghi âm hoặc tự phát TTS. Chỉ cho người học xem đúng thẻ/câu hỏi của vai; ẩn bảng gợi ý và câu mẫu trước lượt thử, mở khi cần hỗ trợ. Tự đóng hai vai không phải giao tiếp hai người hay đánh giá nghe độc lập. Tự kiểm riêng đọc/hỏi/đáp theo “đã thử / cần trợ giúp / chưa thử”; không chấm điểm, không ép nói đúng nguyên văn.
 
 ### CT03B — Đọc thời khóa biểu và hỏi giờ học
 
 **Tiên quyết:** foundation-03, foundation-04, hsk1-draft-01, hsk1-draft-02, hsk1-draft-03, hsk1-draft-04; thêm 上午、下午、点、课、上课. Không phải bài đang chạy trong app.
 
-Đọc lịch của một lớp giả định chỉ học tiếng Trung, không suy ra giờ kết thúc hay môn học khác. A giữ bốn câu hỏi, B giữ một thẻ lịch A hoặc B. A chưa xem thẻ của B, hỏi giờ học hai ngày, kiểm tra có tiết sáng thứ Ba không và hỏi môn học. B đọc đúng hàng rồi đáp. Chuyển thẻ/vai; chỉ thay dữ kiện, không đổi nội dung CT03 trước đó.
+**Quy ước tình huống:** Thẻ là toàn bộ lịch của lớp giả định trong hai ngày thứ Hai và thứ Ba; mỗi ngày đúng một tiết tiếng Trung vào giờ ghi trên thẻ, không có tiết khác trong hai ngày này. Không suy ra giờ kết thúc hoặc lịch ngày khác.
 
-**Thẻ riêng cho người cung cấp thông tin:**
+Người hỏi giữ bốn câu hỏi, người cung cấp thông tin giữ một trong bốn thẻ kín. Người hỏi không được xem thẻ của đối phương. Hỏi giờ học hai ngày, sáng thứ Ba có tiết không và môn học; người đáp đọc đúng hàng rồi trả lời. Sau lượt đầu, đổi thẻ và vai, không dự đoán giờ chỉ từ buổi.
+
+**Thẻ — chỉ hiện Hán tự trước khi thử đọc:**
+
+| Thẻ | Hàng 1 | Hàng 2 |
+|---|---|---|
+| A | 星期一｜上午九点｜汉语课 | 星期二｜下午三点｜汉语课 |
+| B | 星期一｜下午三点｜汉语课 | 星期二｜上午九点｜汉语课 |
+| C | 星期一｜上午八点｜汉语课 | 星期二｜下午二点｜汉语课 |
+| D | 星期一｜下午二点｜汉语课 | 星期二｜上午八点｜汉语课 |
+
+**Câu hỏi (chỉ đưa cho người hỏi; Pinyin và nghĩa là gợi ý tùy chọn):**
+
+- CT03B-Q1: 星期一几点上课？ — Xīngqīyī jǐ diǎn shàngkè? — Thứ Hai học lúc mấy giờ?
+- CT03B-Q2: 星期二几点上课？ — Xīngqī'èr jǐ diǎn shàngkè? — Thứ Ba học lúc mấy giờ?
+- CT03B-Q3: 星期二上午有课吗？ — Xīngqī'èr shàngwǔ yǒu kè ma? — Sáng thứ Ba có tiết học không?
+- CT03B-Q4: 星期一有什么课？ — Xīngqīyī yǒu shénme kè? — Thứ Hai có môn học gì?
+
+**Gợi ý đọc thẻ — mở sau lượt thử hoặc khi cần trợ giúp:**
 
 Thẻ A:
 
@@ -54,31 +74,73 @@ Thẻ B:
 - 星期一｜下午三点｜汉语课 — Xīngqīyī | xiàwǔ sān diǎn | Hànyǔ kè — Thứ Hai, 3 giờ chiều, tiết tiếng Trung.
 - 星期二｜上午九点｜汉语课 — Xīngqī'èr | shàngwǔ jiǔ diǎn | Hànyǔ kè — Thứ Ba, 9 giờ sáng, tiết tiếng Trung.
 
-**Câu hỏi (chỉ đưa cho người hỏi trước lượt thực hành):**
+Thẻ C:
 
-- CT03B-Q1: 星期一几点上课？ — Xīngqīyī jǐ diǎn shàngkè? — Thứ Hai học lúc mấy giờ?
-- CT03B-Q2: 星期二几点上课？ — Xīngqī'èr jǐ diǎn shàngkè? — Thứ Ba học lúc mấy giờ?
-- CT03B-Q3: 星期二上午有课吗？ — Xīngqī'èr shàngwǔ yǒu kè ma? — Sáng thứ Ba có tiết học không?
-- CT03B-Q4: 星期一有什么课？ — Xīngqīyī yǒu shénme kè? — Thứ Hai có môn học gì?
+- 星期一｜上午八点｜汉语课 — Xīngqīyī | shàngwǔ bā diǎn | Hànyǔ kè — Thứ Hai, 8 giờ sáng, tiết tiếng Trung.
+- 星期二｜下午二点｜汉语课 — Xīngqī'èr | xiàwǔ èr diǎn | Hànyǔ kè — Thứ Ba, 2 giờ chiều, tiết tiếng Trung.
 
-**Gợi ý sau khi thử, không phải đáp án duy nhất:**
+Thẻ D:
 
-| Câu | Thẻ A | Thẻ B |
-|---|---|---|
-| CT03B-Q1 | 星期一上午九点上课。 — Xīngqīyī shàngwǔ jiǔ diǎn shàngkè. — Thứ Hai học lúc 9 giờ sáng. | 星期一下午三点上课。 — Xīngqīyī xiàwǔ sān diǎn shàngkè. — Thứ Hai học lúc 3 giờ chiều. |
-| CT03B-Q2 | 星期二下午三点上课。 — Xīngqī'èr xiàwǔ sān diǎn shàngkè. — Thứ Ba học lúc 3 giờ chiều. | 星期二上午九点上课。 — Xīngqī'èr shàngwǔ jiǔ diǎn shàngkè. — Thứ Ba học lúc 9 giờ sáng. |
-| CT03B-Q3 | 星期二上午没有课。 — Xīngqī'èr shàngwǔ méiyǒu kè. — Sáng thứ Ba không có tiết học. | 星期二上午有课。 — Xīngqī'èr shàngwǔ yǒu kè. — Sáng thứ Ba có tiết học. |
-| CT03B-Q4 | 汉语课。 — Hànyǔ kè. — Tiết tiếng Trung. | 汉语课。 — Hànyǔ kè. — Tiết tiếng Trung. |
+- 星期一｜下午二点｜汉语课 — Xīngqīyī | xiàwǔ èr diǎn | Hànyǔ kè — Thứ Hai, 2 giờ chiều, tiết tiếng Trung.
+- 星期二｜上午八点｜汉语课 — Xīngqī'èr | shàngwǔ bā diǎn | Hànyǔ kè — Thứ Ba, 8 giờ sáng, tiết tiếng Trung.
 
-Tự kiểm: lấy đúng ngày/giờ/buổi, phân biệt có và không có tiết sáng, đọc đúng môn. Không bắt buộc trả lời cả câu; có thể nói riêng thời gian nếu đủ thông tin.
+**Câu trả lời mẫu — chỉ mở sau khi đã thử, không phải khóa duy nhất:**
+
+Thẻ A:
+
+- CT03B-Q1: 星期一上午九点上课。 — Xīngqīyī shàngwǔ jiǔ diǎn shàngkè. — Thứ Hai học lúc 9 giờ sáng.
+- CT03B-Q2: 星期二下午三点上课。 — Xīngqī'èr xiàwǔ sān diǎn shàngkè. — Thứ Ba học lúc 3 giờ chiều.
+- CT03B-Q3: 星期二上午没有课。 — Xīngqī'èr shàngwǔ méiyǒu kè. — Sáng thứ Ba không có tiết học.
+- CT03B-Q4: 汉语课。 — Hànyǔ kè. — Tiết tiếng Trung.
+
+Thẻ B:
+
+- CT03B-Q1: 星期一下午三点上课。 — Xīngqīyī xiàwǔ sān diǎn shàngkè. — Thứ Hai học lúc 3 giờ chiều.
+- CT03B-Q2: 星期二上午九点上课。 — Xīngqī'èr shàngwǔ jiǔ diǎn shàngkè. — Thứ Ba học lúc 9 giờ sáng.
+- CT03B-Q3: 星期二上午有课。 — Xīngqī'èr shàngwǔ yǒu kè. — Sáng thứ Ba có tiết học.
+- CT03B-Q4: 汉语课。 — Hànyǔ kè. — Tiết tiếng Trung.
+
+Thẻ C:
+
+- CT03B-Q1: 星期一上午八点上课。 — Xīngqīyī shàngwǔ bā diǎn shàngkè. — Thứ Hai học lúc 8 giờ sáng.
+- CT03B-Q2: 星期二下午二点上课。 — Xīngqī'èr xiàwǔ èr diǎn shàngkè. — Thứ Ba học lúc 2 giờ chiều.
+- CT03B-Q3: 星期二上午没有课。 — Xīngqī'èr shàngwǔ méiyǒu kè. — Sáng thứ Ba không có tiết học.
+- CT03B-Q4: 汉语课。 — Hànyǔ kè. — Tiết tiếng Trung.
+
+Thẻ D:
+
+- CT03B-Q1: 星期一下午二点上课。 — Xīngqīyī xiàwǔ èr diǎn shàngkè. — Thứ Hai học lúc 2 giờ chiều.
+- CT03B-Q2: 星期二上午八点上课。 — Xīngqī'èr shàngwǔ bā diǎn shàngkè. — Thứ Ba học lúc 8 giờ sáng.
+- CT03B-Q3: 星期二上午有课。 — Xīngqī'èr shàngwǔ yǒu kè. — Sáng thứ Ba có tiết học.
+- CT03B-Q4: 汉语课。 — Hànyǔ kè. — Tiết tiếng Trung.
+
+Tự kiểm: đúng ngày, buổi, giờ và môn học; phân biệt có/không có tiết sáng theo quy ước lịch đầy đủ. Không bắt buộc câu dài, nếu nêu đủ thông tin. Câu hỏi môn học giữ đáp án tiếng Trung ở mọi thẻ, chỉ để luyện cấu trúc/đọc nhãn; không dùng như thử thách phân biệt thẻ.
 
 ### CT04 — Hỏi vị trí và kích thước nơi chốn
 
 **Tiên quyết:** hsk1-draft-01, hsk1-draft-02; thêm 书店、在、哪儿、这儿、那儿、大、小、很. Không phải bài đang chạy trong app.
 
-Hai người đứng cùng phía một sơ đồ giả lập hoặc thống nhất một điểm đứng chung. A có hai ô gần/xa chưa điền, B có thẻ với tên nơi và kích thước. B chỉ vào ô tương ứng khi trả lời 这儿/那儿 hoặc nói vị trí theo quy ước đã thống nhất; không dùng địa điểm thật. A ghi tên/kích thước vào ô; đổi thẻ/vai. Không mô phỏng chỉ đường đầy đủ, không dùng khoảng cách tuyệt đối.
+**Quy ước tình huống:** Hai ô gần/xa là điểm quy chiếu chung của hai vai; kích thước là thông tin riêng trên thẻ, không được suy từ vị trí gần/xa hoặc tên nơi.
 
-**Thẻ riêng cho người cung cấp thông tin:**
+Hai người dùng chung hai ô quy ước gần/xa. Người hỏi chưa biết tên và kích thước trong hai ô; người cung cấp thông tin giữ một thẻ kín. Người hỏi hỏi vị trí và kích thước mỗi nơi, điền hai ô theo câu đáp. Người đáp có thể chỉ vào ô để làm rõ 这儿/那儿. Sau đó đổi thẻ và vai; không mô phỏng chỉ đường đầy đủ.
+
+**Thẻ — chỉ hiện Hán tự trước khi thử đọc:**
+
+| Thẻ | Hàng 1 | Hàng 2 |
+|---|---|---|
+| A | 这儿｜学校｜大 | 那儿｜书店｜小 |
+| B | 这儿｜书店｜大 | 那儿｜学校｜小 |
+| C | 这儿｜学校｜小 | 那儿｜书店｜大 |
+| D | 这儿｜书店｜小 | 那儿｜学校｜大 |
+
+**Câu hỏi (chỉ đưa cho người hỏi; Pinyin và nghĩa là gợi ý tùy chọn):**
+
+- CT04-Q1: 学校在哪儿？ — Xuéxiào zài nǎr? — Trường học ở đâu?
+- CT04-Q2: 书店在哪儿？ — Shūdiàn zài nǎr? — Hiệu sách ở đâu?
+- CT04-Q3: 学校大吗？ — Xuéxiào dà ma? — Trường học có lớn không?
+- CT04-Q4: 书店大吗？ — Shūdiàn dà ma? — Hiệu sách có lớn không?
+
+**Gợi ý đọc thẻ — mở sau lượt thử hoặc khi cần trợ giúp:**
 
 Thẻ A:
 
@@ -90,33 +152,71 @@ Thẻ B:
 - 这儿｜书店｜大 — Zhèr | shūdiàn | dà — Chỗ này — hiệu sách — lớn.
 - 那儿｜学校｜小 — Nàr | xuéxiào | xiǎo — Chỗ kia — trường học — nhỏ.
 
-**Câu hỏi (chỉ đưa cho người hỏi trước lượt thực hành):**
+Thẻ C:
 
-- CT04-Q1: 学校在哪儿？ — Xuéxiào zài nǎr? — Trường học ở đâu?
-- CT04-Q2: 书店在哪儿？ — Shūdiàn zài nǎr? — Hiệu sách ở đâu?
-- CT04-Q3: 学校大吗？ — Xuéxiào dà ma? — Trường học có lớn không?
-- CT04-Q4: 书店大吗？ — Shūdiàn dà ma? — Hiệu sách có lớn không?
+- 这儿｜学校｜小 — Zhèr | xuéxiào | xiǎo — Chỗ này — trường học — nhỏ.
+- 那儿｜书店｜大 — Nàr | shūdiàn | dà — Chỗ kia — hiệu sách — lớn.
 
-**Gợi ý sau khi thử, không phải đáp án duy nhất:**
+Thẻ D:
 
-| Câu | Thẻ A | Thẻ B |
-|---|---|---|
-| CT04-Q1 | 学校在这儿。 — Xuéxiào zài zhèr. — Trường học ở đây. | 学校在那儿。 — Xuéxiào zài nàr. — Trường học ở kia. |
-| CT04-Q2 | 书店在那儿。 — Shūdiàn zài nàr. — Hiệu sách ở kia. | 书店在这儿。 — Shūdiàn zài zhèr. — Hiệu sách ở đây. |
-| CT04-Q3 | 学校很大。 — Xuéxiào hěn dà. — Trường học lớn. | 学校很小。 — Xuéxiào hěn xiǎo. — Trường học nhỏ. |
-| CT04-Q4 | 书店很小。 — Shūdiàn hěn xiǎo. — Hiệu sách nhỏ. | 书店很大。 — Shūdiàn hěn dà. — Hiệu sách lớn. |
+- 这儿｜书店｜小 — Zhèr | shūdiàn | xiǎo — Chỗ này — hiệu sách — nhỏ.
+- 那儿｜学校｜大 — Nàr | xuéxiào | dà — Chỗ kia — trường học — lớn.
 
-Tự kiểm: hai tên nơi, vị trí và kích thước đều phù hợp thẻ đang dùng. Không bắt buộc dùng 很 để trả lời mọi câu; từ/cụm ngắn hoặc cách diễn đạt tương đương có thể đủ nghĩa. Không coi rất/không rất là đáp án nhị phân khi ngữ cảnh không xác định cường độ.
+**Câu trả lời mẫu — chỉ mở sau khi đã thử, không phải khóa duy nhất:**
 
-## 4. Kiểm định và kế hoạch
+Thẻ A:
 
-Dữ liệu machine-readable: [HSK1_TASK_BRIDGE_02.json](HSK1_TASK_BRIDGE_02.json). Exact 5 source pins ở JSON (Foundation, draft 01/02, hai bản đồ). Python actual private CEDICT 13/13 selected raw headword/readings match, byte unchanged; PDF SHA đúng và ảnh hàng thật đã xem. JS validator actual chạy trên các nội dung connector ghim, baseline 60 từ; 2 activity, 4 biến thể thẻ/8 hàng, 8 câu hỏi và 16 trường hợp mẫu đáp, 32 dòng text, 135 lượt token, 13 từ bổ sung đúng phạm vi, 0 token ngoài bài tiên quyết/13 từ, 7/8 cặp câu hỏi có dữ kiện mẫu thay đổi khi đổi thẻ (CT03B 3/4, CT04 4/4). Môn học cố ý giữ nguyên trong hai thẻ. Mẫu đáp đối chiếu cấu trúc dữ kiện, không đo mọi câu trả lời ngôn ngữ có thể chấp nhận. 12/12 mutation controls bị chặn: approval/score, sai pin, sai locator, token ngoài phạm vi, mismatch dữ kiện, thiếu hàng, trùng câu/thẻ, sai câu mẫu, thiếu từ và trùng địa điểm. Report deterministic.
+- CT04-Q1: 学校在这儿。 — Xuéxiào zài zhèr. — Trường học ở đây.
+- CT04-Q2: 书店在那儿。 — Shūdiàn zài nàr. — Hiệu sách ở kia.
+- CT04-Q3: 学校很大。 — Xuéxiào hěn dà. — Trường học lớn.
+- CT04-Q4: 书店很小。 — Shūdiàn hěn xiǎo. — Hiệu sách nhỏ.
 
-[Checker](../scripts/check-hsk1-task-bridge-02.mjs) là read-only, không ghi learner state, không đánh giá nghĩa/phát âm và không gọi nguồn private trong CI. Cùng core đã chạy JS in-memory; exact Node loader/CLI mới chưa chạy local. Từ checkout tin cậy sau CI:
+Thẻ B:
+
+- CT04-Q1: 学校在那儿。 — Xuéxiào zài nàr. — Trường học ở kia.
+- CT04-Q2: 书店在这儿。 — Shūdiàn zài zhèr. — Hiệu sách ở đây.
+- CT04-Q3: 学校很小。 — Xuéxiào hěn xiǎo. — Trường học nhỏ.
+- CT04-Q4: 书店很大。 — Shūdiàn hěn dà. — Hiệu sách lớn.
+
+Thẻ C:
+
+- CT04-Q1: 学校在这儿。 — Xuéxiào zài zhèr. — Trường học ở đây.
+- CT04-Q2: 书店在那儿。 — Shūdiàn zài nàr. — Hiệu sách ở kia.
+- CT04-Q3: 学校很小。 — Xuéxiào hěn xiǎo. — Trường học nhỏ.
+- CT04-Q4: 书店很大。 — Shūdiàn hěn dà. — Hiệu sách lớn.
+
+Thẻ D:
+
+- CT04-Q1: 学校在那儿。 — Xuéxiào zài nàr. — Trường học ở kia.
+- CT04-Q2: 书店在这儿。 — Shūdiàn zài zhèr. — Hiệu sách ở đây.
+- CT04-Q3: 学校很大。 — Xuéxiào hěn dà. — Trường học lớn.
+- CT04-Q4: 书店很小。 — Shūdiàn hěn xiǎo. — Hiệu sách nhỏ.
+
+Tự kiểm: đúng tên, vị trí, kích thước của hai nơi theo thẻ. Trả lời dạng 大/小 hoặc câu hoàn chỉnh tùy ngữ cảnh; không bắt buộc 很 hay dùng 是 trước tính từ. Với câu hỏi 大吗, câu mẫu 很小 diễn đạt kích thước theo dữ kiện nhị phân của thẻ, không hàm ý mọi vật không lớn đều nhỏ.
+
+## 4. Rà soát thiết kế và kiểm định revision 2
+
+- Revision 1 có giờ sáng luôn 9, giờ chiều luôn 3; CT04 có vị trí gần luôn lớn, xa luôn nhỏ. Đây là đường tắt suy đoán có thể xảy ra, không phải kết quả đo trên người học. Bổ sung C/D để mỗi thứ có đủ bốn cặp buổi/giờ (sáng 8/9, chiều 2/3), mỗi địa điểm có đủ bốn cặp vị trí/kích thước. Giữ nguyên A/B và 8 câu hỏi; không thêm từ ngoài phạm vi cũ. 八 · bā (f04-ba) và 二 · èr (f03-er) đã nằm trong Foundation đã ghim. Số giờ chọn có tính giả lập, không suy ra lịch thật. Không coi đủ tổ hợp là bằng chứng không thể đoán hoặc độ khó chuẩn hóa.
+- Quy ước rõ lịch đầy đủ trong hai ngày, một tiết mỗi ngày, làm rõ cơ sở trả lời không có tiết sáng. CT04 kích thước độc lập vị trí; tách thông tin thẻ và hướng dẫn, không dùng chữ 这儿/那儿 khi chưa có điểm quy chiếu chung. Mẫu Pinyin sử dụng cách ghi đã có, không làm mới audit GB/T hoặc phát âm.
+- Kiểm thử thực: đọc exact JSON revision 1 blob `c0d80af9f9e94eb999daf2757200428a49590b1500389282124af8ceb05ef20e`, checker blob `5e8c9f1df2e9809491b716daa083ba85fad9ed0f3c70bf4c80a5d325615e7616` và năm source pin; chạy chính JS core cũ trong V8 (không phải Node CLI), 12/12 controls PASS. Counterexample tạo lại dữ liệu/câu mẫu nhất quán với 上午三点/下午九点: core cũ vẫn nhận, dù lệch thiết kế lớp học giả lập. Core mới giới hạn giờ phù hợp chính bộ thẻ này, không tuyên bố đây là quy tắc giờ trong mọi ngữ cảnh; từ chối counterexample đồng bộ. Thêm kiểm metadata title và scope, đủ tổ hợp, đúng một buổi sáng/chiều hoặc lớn/nhỏ mỗi thẻ. Không đổi chính sách runtime.
+
+| Hạng mục | Revision 1 | Revision 2 |
+|---|---:|---:|
+| Hoạt động | 2 | 2 |
+| Biến thể thẻ | 4 | 8 |
+| Hàng thẻ | 8 | 16 |
+| Câu hỏi riêng | 8 | 8 |
+| Trường hợp mẫu đáp | 16 | 32 |
+| Dòng text (gồm thẻ/câu hỏi/mẫu) | 32 | 56 |
+| Lượt token | 135 | 237 |
+| Từ bổ sung tương đối với 10 bài đầu | 13 | 13 |
+| Negative controls JS | 12 | 18 |
+
+Actual exact modified core executed in V8 with the fetched inputs, 18/18 reject controls (6 new: inappropriate hour with regenerated lines, deterministic period-hour shortcut, near-size shortcut, ambiguous schedule rule, changed title, two mornings), deterministic report. Each weekday and each place has 4/4 designed combinations; no vocabulary outside declared prerequisites/13 additions. Existing A/B objects and questions deep-equal; original vocabulary evidence and all five pins unchanged. Schema `pvt-hsk1-task-bridge-02-v2` is editorial draft JSON only; no learner data/schema migration. [JSON](HSK1_TASK_BRIDGE_02.json) · [Checker](../scripts/check-hsk1-task-bridge-02.mjs). Existing CI self-test command unchanged; Node byte-pinned CLI and full browser/app not executed locally for new revision.
 
 ```sh
 node scripts/check-hsk1-task-bridge-02.mjs --self-test
 node scripts/check-hsk1-task-bridge-02.mjs --report
 ```
 
-Không đưa thẻ/mẫu vào gói phản biện blind cũ, không gọi đây là phản biện độc lập. Hai hoạt động cần phản biện riêng về nghĩa/độ tự nhiên, phát âm, chính tả, nguồn/rights và khả năng sử dụng trên thiết bị trước khi cân nhắc tích hợp. Không thêm vào catalog, runtime, bài thi hoặc SRS. Tiếp theo xác minh CI mới, thực sự lấy phản hồi riêng, và ưu tiên nghiệm thu/chất lượng hơn mở thêm ngân hàng.
+No independent review, actual audio or device evidence, source rights clearance, new official PDF/dictionary check, score, import or approval. Do not expose author evidence to prior blind Q/S/L3 reviewers. All pending release gates remain. Prioritize real separate review and device acceptance before integration.

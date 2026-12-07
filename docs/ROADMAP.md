@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 task bridge 02 revision 2
+
+- [x] Reproduce original validator acceptance of synchronized out-of-design hours; identify two shortcuts. Preserve old A/B and prompts, add C/D and explicit scenario rule.
+- [x] Exact modified JS core 18/18 controls, 8 variants/32 model cases, 4/4 combinations per target, unchanged 13 evidence rows; editorial JSON v2 only. #798/#799 4/4 jobs PASS incl original CLI.
+- [ ] Verify new exact CI and actual separate review, rights/audio/device gates; no integration, score, or approval. See [activities](HSK1_TASK_BRIDGE_02.md).
+
 ## 2026-12-07 — HSK1 task bridge 02
 
 - [x] Reopen pinned syllabus pp6–8,386–388 and 13 selected vocabulary rows; actual CC-CEDICT 13/13 selected locators/reading checks.

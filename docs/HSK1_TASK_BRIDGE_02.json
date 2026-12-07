@@ -1,5 +1,5 @@
 {
-  "format": "pvt-hsk1-task-bridge-02-v1",
+  "format": "pvt-hsk1-task-bridge-02-v2",
   "status": "draft-not-imported",
   "approved": false,
   "scorePolicy": "none",
@@ -522,8 +522,257 @@
               }
             }
           ]
+        },
+        {
+          "id": "C",
+          "rows": [
+            {
+              "day": 1,
+              "period": "上午",
+              "hour": 8,
+              "course": "汉语",
+              "line": {
+                "zh": "星期一｜上午八点｜汉语课",
+                "tokens": [
+                  "星期",
+                  "一",
+                  "上午",
+                  "八",
+                  "点",
+                  "汉语",
+                  "课"
+                ],
+                "pinyin": "Xīngqīyī | shàngwǔ bā diǎn | Hànyǔ kè",
+                "meaningVi": "Thứ Hai, 8 giờ sáng, tiết tiếng Trung."
+              }
+            },
+            {
+              "day": 2,
+              "period": "下午",
+              "hour": 2,
+              "course": "汉语",
+              "line": {
+                "zh": "星期二｜下午二点｜汉语课",
+                "tokens": [
+                  "星期",
+                  "二",
+                  "下午",
+                  "二",
+                  "点",
+                  "汉语",
+                  "课"
+                ],
+                "pinyin": "Xīngqī'èr | xiàwǔ èr diǎn | Hànyǔ kè",
+                "meaningVi": "Thứ Ba, 2 giờ chiều, tiết tiếng Trung."
+              }
+            }
+          ],
+          "models": [
+            {
+              "questionId": "CT03B-Q1",
+              "fact": {
+                "day": 1,
+                "period": "上午",
+                "hour": 8
+              },
+              "line": {
+                "zh": "星期一上午八点上课。",
+                "tokens": [
+                  "星期",
+                  "一",
+                  "上午",
+                  "八",
+                  "点",
+                  "上课"
+                ],
+                "pinyin": "Xīngqīyī shàngwǔ bā diǎn shàngkè.",
+                "meaningVi": "Thứ Hai học lúc 8 giờ sáng."
+              }
+            },
+            {
+              "questionId": "CT03B-Q2",
+              "fact": {
+                "day": 2,
+                "period": "下午",
+                "hour": 2
+              },
+              "line": {
+                "zh": "星期二下午二点上课。",
+                "tokens": [
+                  "星期",
+                  "二",
+                  "下午",
+                  "二",
+                  "点",
+                  "上课"
+                ],
+                "pinyin": "Xīngqī'èr xiàwǔ èr diǎn shàngkè.",
+                "meaningVi": "Thứ Ba học lúc 2 giờ chiều."
+              }
+            },
+            {
+              "questionId": "CT03B-Q3",
+              "fact": {
+                "day": 2,
+                "hasMorning": false
+              },
+              "line": {
+                "zh": "星期二上午没有课。",
+                "tokens": [
+                  "星期",
+                  "二",
+                  "上午",
+                  "没有",
+                  "课"
+                ],
+                "pinyin": "Xīngqī'èr shàngwǔ méiyǒu kè.",
+                "meaningVi": "Sáng thứ Ba không có tiết học."
+              }
+            },
+            {
+              "questionId": "CT03B-Q4",
+              "fact": {
+                "day": 1,
+                "course": "汉语"
+              },
+              "line": {
+                "zh": "汉语课。",
+                "tokens": [
+                  "汉语",
+                  "课"
+                ],
+                "pinyin": "Hànyǔ kè.",
+                "meaningVi": "Tiết tiếng Trung."
+              }
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "rows": [
+            {
+              "day": 1,
+              "period": "下午",
+              "hour": 2,
+              "course": "汉语",
+              "line": {
+                "zh": "星期一｜下午二点｜汉语课",
+                "tokens": [
+                  "星期",
+                  "一",
+                  "下午",
+                  "二",
+                  "点",
+                  "汉语",
+                  "课"
+                ],
+                "pinyin": "Xīngqīyī | xiàwǔ èr diǎn | Hànyǔ kè",
+                "meaningVi": "Thứ Hai, 2 giờ chiều, tiết tiếng Trung."
+              }
+            },
+            {
+              "day": 2,
+              "period": "上午",
+              "hour": 8,
+              "course": "汉语",
+              "line": {
+                "zh": "星期二｜上午八点｜汉语课",
+                "tokens": [
+                  "星期",
+                  "二",
+                  "上午",
+                  "八",
+                  "点",
+                  "汉语",
+                  "课"
+                ],
+                "pinyin": "Xīngqī'èr | shàngwǔ bā diǎn | Hànyǔ kè",
+                "meaningVi": "Thứ Ba, 8 giờ sáng, tiết tiếng Trung."
+              }
+            }
+          ],
+          "models": [
+            {
+              "questionId": "CT03B-Q1",
+              "fact": {
+                "day": 1,
+                "period": "下午",
+                "hour": 2
+              },
+              "line": {
+                "zh": "星期一下午二点上课。",
+                "tokens": [
+                  "星期",
+                  "一",
+                  "下午",
+                  "二",
+                  "点",
+                  "上课"
+                ],
+                "pinyin": "Xīngqīyī xiàwǔ èr diǎn shàngkè.",
+                "meaningVi": "Thứ Hai học lúc 2 giờ chiều."
+              }
+            },
+            {
+              "questionId": "CT03B-Q2",
+              "fact": {
+                "day": 2,
+                "period": "上午",
+                "hour": 8
+              },
+              "line": {
+                "zh": "星期二上午八点上课。",
+                "tokens": [
+                  "星期",
+                  "二",
+                  "上午",
+                  "八",
+                  "点",
+                  "上课"
+                ],
+                "pinyin": "Xīngqī'èr shàngwǔ bā diǎn shàngkè.",
+                "meaningVi": "Thứ Ba học lúc 8 giờ sáng."
+              }
+            },
+            {
+              "questionId": "CT03B-Q3",
+              "fact": {
+                "day": 2,
+                "hasMorning": true
+              },
+              "line": {
+                "zh": "星期二上午有课。",
+                "tokens": [
+                  "星期",
+                  "二",
+                  "上午",
+                  "有",
+                  "课"
+                ],
+                "pinyin": "Xīngqī'èr shàngwǔ yǒu kè.",
+                "meaningVi": "Sáng thứ Ba có tiết học."
+              }
+            },
+            {
+              "questionId": "CT03B-Q4",
+              "fact": {
+                "day": 1,
+                "course": "汉语"
+              },
+              "line": {
+                "zh": "汉语课。",
+                "tokens": [
+                  "汉语",
+                  "课"
+                ],
+                "pinyin": "Hànyǔ kè.",
+                "meaningVi": "Tiết tiếng Trung."
+              }
+            }
+          ]
         }
-      ]
+      ],
+      "scenarioRuleVi": "Thẻ là toàn bộ lịch của lớp giả định trong hai ngày thứ Hai và thứ Ba; mỗi ngày đúng một tiết tiếng Trung vào giờ ghi trên thẻ, không có tiết khác trong hai ngày này. Không suy ra giờ kết thúc hoặc lịch ngày khác."
     },
     {
       "id": "CT04",
@@ -823,8 +1072,219 @@
               }
             }
           ]
+        },
+        {
+          "id": "C",
+          "rows": [
+            {
+              "marker": "这儿",
+              "place": "学校",
+              "size": "小",
+              "line": {
+                "zh": "这儿｜学校｜小",
+                "tokens": [
+                  "这儿",
+                  "学校",
+                  "小"
+                ],
+                "pinyin": "Zhèr | xuéxiào | xiǎo",
+                "meaningVi": "Chỗ này — trường học — nhỏ."
+              }
+            },
+            {
+              "marker": "那儿",
+              "place": "书店",
+              "size": "大",
+              "line": {
+                "zh": "那儿｜书店｜大",
+                "tokens": [
+                  "那儿",
+                  "书店",
+                  "大"
+                ],
+                "pinyin": "Nàr | shūdiàn | dà",
+                "meaningVi": "Chỗ kia — hiệu sách — lớn."
+              }
+            }
+          ],
+          "models": [
+            {
+              "questionId": "CT04-Q1",
+              "fact": {
+                "place": "学校",
+                "marker": "这儿"
+              },
+              "line": {
+                "zh": "学校在这儿。",
+                "tokens": [
+                  "学校",
+                  "在",
+                  "这儿"
+                ],
+                "pinyin": "Xuéxiào zài zhèr.",
+                "meaningVi": "Trường học ở đây."
+              }
+            },
+            {
+              "questionId": "CT04-Q2",
+              "fact": {
+                "place": "书店",
+                "marker": "那儿"
+              },
+              "line": {
+                "zh": "书店在那儿。",
+                "tokens": [
+                  "书店",
+                  "在",
+                  "那儿"
+                ],
+                "pinyin": "Shūdiàn zài nàr.",
+                "meaningVi": "Hiệu sách ở kia."
+              }
+            },
+            {
+              "questionId": "CT04-Q3",
+              "fact": {
+                "place": "学校",
+                "size": "小"
+              },
+              "line": {
+                "zh": "学校很小。",
+                "tokens": [
+                  "学校",
+                  "很",
+                  "小"
+                ],
+                "pinyin": "Xuéxiào hěn xiǎo.",
+                "meaningVi": "Trường học nhỏ."
+              }
+            },
+            {
+              "questionId": "CT04-Q4",
+              "fact": {
+                "place": "书店",
+                "size": "大"
+              },
+              "line": {
+                "zh": "书店很大。",
+                "tokens": [
+                  "书店",
+                  "很",
+                  "大"
+                ],
+                "pinyin": "Shūdiàn hěn dà.",
+                "meaningVi": "Hiệu sách lớn."
+              }
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "rows": [
+            {
+              "marker": "这儿",
+              "place": "书店",
+              "size": "小",
+              "line": {
+                "zh": "这儿｜书店｜小",
+                "tokens": [
+                  "这儿",
+                  "书店",
+                  "小"
+                ],
+                "pinyin": "Zhèr | shūdiàn | xiǎo",
+                "meaningVi": "Chỗ này — hiệu sách — nhỏ."
+              }
+            },
+            {
+              "marker": "那儿",
+              "place": "学校",
+              "size": "大",
+              "line": {
+                "zh": "那儿｜学校｜大",
+                "tokens": [
+                  "那儿",
+                  "学校",
+                  "大"
+                ],
+                "pinyin": "Nàr | xuéxiào | dà",
+                "meaningVi": "Chỗ kia — trường học — lớn."
+              }
+            }
+          ],
+          "models": [
+            {
+              "questionId": "CT04-Q1",
+              "fact": {
+                "place": "学校",
+                "marker": "那儿"
+              },
+              "line": {
+                "zh": "学校在那儿。",
+                "tokens": [
+                  "学校",
+                  "在",
+                  "那儿"
+                ],
+                "pinyin": "Xuéxiào zài nàr.",
+                "meaningVi": "Trường học ở kia."
+              }
+            },
+            {
+              "questionId": "CT04-Q2",
+              "fact": {
+                "place": "书店",
+                "marker": "这儿"
+              },
+              "line": {
+                "zh": "书店在这儿。",
+                "tokens": [
+                  "书店",
+                  "在",
+                  "这儿"
+                ],
+                "pinyin": "Shūdiàn zài zhèr.",
+                "meaningVi": "Hiệu sách ở đây."
+              }
+            },
+            {
+              "questionId": "CT04-Q3",
+              "fact": {
+                "place": "学校",
+                "size": "大"
+              },
+              "line": {
+                "zh": "学校很大。",
+                "tokens": [
+                  "学校",
+                  "很",
+                  "大"
+                ],
+                "pinyin": "Xuéxiào hěn dà.",
+                "meaningVi": "Trường học lớn."
+              }
+            },
+            {
+              "questionId": "CT04-Q4",
+              "fact": {
+                "place": "书店",
+                "size": "小"
+              },
+              "line": {
+                "zh": "书店很小。",
+                "tokens": [
+                  "书店",
+                  "很",
+                  "小"
+                ],
+                "pinyin": "Shūdiàn hěn xiǎo.",
+                "meaningVi": "Hiệu sách nhỏ."
+              }
+            }
+          ]
         }
-      ]
+      ],
+      "scenarioRuleVi": "Hai ô gần/xa là điểm quy chiếu chung của hai vai; kích thước là thông tin riêng trên thẻ, không được suy từ vị trí gần/xa hoặc tên nơi."
     }
   ]
 }

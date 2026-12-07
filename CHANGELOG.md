@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 task bridge 02 revision 2
+
+- Remove fixed period/hour and marker/size shortcut in CT03B/CT04 via C/D variants and complete-card rules. A/B and 8 prompts unchanged, 8 cards/32 model cases, 18/18 JS mutation controls. Editorial draft format v2 only; no new vocabulary or runtime data changes.
+- #798/#799 4/4 jobs PASS incl original CLI. New exact CI pending, no review/approval/import/merge/deploy.
+
 ## 2026-12-07 — HSK1 task bridge 02
 
 - Draft CT03B schedule and CT04 location/size, 13 terms checked against syllabus/CC-CEDICT, 4 cards, 8 prompts/16 model cases, 12/12 JS controls; no scoring/import. Correct active HSK1 slot description to 20 listening +20 reading.
