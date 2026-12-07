@@ -20,6 +20,7 @@ import {reviewProgress,reviewOutcome} from './review-presentation';
 import {lessonProgress} from './lesson-progress';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
+import {notebookSelection} from './notebook-selection';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
 import {MAX_BACKUP_BYTES} from '../../src/backup-input';
@@ -312,6 +313,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const [lessonId,setLessonId]=useState(catalog.lessons[0].id);
   const [lessonAttempt,setLessonAttempt]=useState(0);
   const [lessonFocusRequest,setLessonFocusRequest]=useState(0);
+  const [mistakeLessonId,setMistakeLessonId]=useState('');
   const pathPrefix=useId();
   const state=base.state;
   const progress=learningProjection(catalog,state);
@@ -322,8 +324,9 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
     !state.completed.includes(l.id)&&l.words.every(w=>state.seen.includes(w.id)));
   const stats=reviewStats(state,Date.now());
   const lesson=catalog.lessons.find(l=>l.id===lessonId);
-  const mistakes=mistakeNotebook(catalog,progress);
+  const mistakes=tab==='mistakes'?mistakeNotebook(catalog,progress):[];
   const coverage=tab==='mistakes'?catalog.lessons.map(l=>({lesson:l,detail:notebookCoverage(l.id,state.attempts)})).filter(row=>row.detail.count>0):[];
+  const notebook=notebookSelection(coverage,mistakes,mistakeLessonId);
   const [error,setError]=useState('');
   const [backupResult,setBackupResult]=useState<{revision:number;outcome:BackupRequestOutcome}|null>(null);
   const backupOutcome=backupResult?.revision===base.revision?backupResult.outcome:null;
@@ -388,8 +391,15 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       {coverage.length===0?<p data-testid="notebook-coverage-empty">Chưa có lần kiểm tra đã ghi.</p>:<ul aria-label="Dữ liệu lỗi sai theo bài">
         {coverage.map(({lesson:l,detail})=><li key={l.id} data-testid="notebook-coverage-row" data-lesson-id={l.id}><strong>{l.title}</strong><p>{detail.text}</p></li>)}
       </ul>}
-      {mistakes.length>0&&<p>Thử nhớ đáp án trước khi mở giải thích. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}
-      {mistakes.map(({lessonId,lessonTitle,question})=><MistakePractice key={question.id} lessonTitle={lessonTitle} question={question} retry={()=>openLesson(lessonId,true)}/>)}
+      {coverage.length>0&&<label>Lọc câu lỗi theo bài <select value={notebook.lessonId} onChange={e=>setMistakeLessonId(e.target.value)}>
+        <option value="">Tất cả bài</option>
+        {coverage.map(({lesson:l})=><option key={l.id} value={l.id}>{l.title}</option>)}
+      </select></label>}
+      <div role="status" aria-atomic="true" data-testid="notebook-filter-status">
+        <p>{notebook.countText}</p>{notebook.detailText&&<p>{notebook.detailText}</p>}
+      </div>
+      {notebook.visible.length>0&&<p>Thử nhớ đáp án trước khi mở giải thích. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}
+      {notebook.visible.map(({lessonId,lessonTitle,question})=><MistakePractice key={JSON.stringify([notebook.lessonId,lessonId,question.id])} lessonTitle={lessonTitle} question={question} retry={()=>openLesson(lessonId,true)}/>)}
     </section>}
     {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
     <section className="panel" aria-label="Lưu tiến độ"><h2 id="study-save-heading" tabIndex={-1} data-lesson-heading="">Lưu tiến độ trên thiết bị</h2>

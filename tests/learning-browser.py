@@ -304,6 +304,22 @@ try:
             expect(cards).to_have_count(len(FIRST['questions']))
             before=export_state()
             before_summary=page.get_by_test_id('study-summary').inner_text()
+            scope=notebook.get_by_label('Lọc câu lỗi theo bài')
+            scope_status=notebook.get_by_test_id('notebook-filter-status')
+            expect(scope).to_have_value('')
+            expect(scope.locator('option')).to_have_text(['Tất cả bài',FIRST['title']])
+            expect(scope_status).to_contain_text(f"Đang hiển thị {len(FIRST['questions'])}/{len(FIRST['questions'])} câu lỗi sai.")
+            cards.first.get_by_role('button',name='Hiện đáp án và giải thích',exact=True).click()
+            scope.select_option(FIRST['id'])
+            expect(scope).to_have_value(FIRST['id'])
+            expect(cards).to_have_count(len(FIRST['questions']))
+            expect(cards.first.get_by_role('button',name='Hiện đáp án và giải thích',exact=True)).to_have_attribute('aria-expanded','false')
+            expect(scope_status).to_contain_text(f"Lần 1/1: đã ghi {len(FIRST['questions'])} câu sai.")
+            expect(scope_status).to_have_attribute('role','status')
+            scope.select_option('')
+            expect(scope).to_have_value('')
+            expect(scope_status).not_to_contain_text('Lần 1/1')
+            assert export_state()==before, 'Notebook filter changed progress'
             # Each card hides the marked answer and explanation until explicitly opened.
             for i,q in enumerate(FIRST['questions']):
                 mistake=cards.nth(i)
@@ -1034,11 +1050,22 @@ try:
             expect(coverage.nth(1)).to_have_attribute('data-lesson-id',SECOND['id'])
             expect(coverage.nth(1).locator('p')).to_have_text('Có 1 bản ghi nhưng chưa có chi tiết lỗi sai.')
             expect(notebook.locator('article[data-question-id]')).to_have_count(0)
+            expect(scope.locator('option')).to_have_text(['Tất cả bài',FIRST['title'],SECOND['title']])
+            scope.select_option(FIRST['id'])
+            expect(scope_status).to_contain_text('Đang hiển thị 0/0 câu lỗi sai.')
+            expect(scope_status).to_contain_text('Lần 2/7: đã ghi 0 câu sai.')
+            scope.select_option(SECOND['id'])
+            expect(scope_status).to_contain_text('Có 1 bản ghi nhưng chưa có chi tiết lỗi sai.')
+            expect(scope_status).not_to_contain_text('đã ghi 0 câu sai')
+            expect(notebook.locator('article[data-question-id]')).to_have_count(0)
+            expect(coverage).to_have_count(2)
+            scope.select_option('')
+            expect(scope_status).not_to_contain_text('chưa có chi tiết')
             assert export_state()==original and page.url==route_before
             expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Notebook coverage mobile overflow'
             page.get_by_role('button',name='Học bài',exact=True).click()
-            print('PASS',engine,'notebook coverage: legacy unknown, recorded zero, later missing detail and backup parity',flush=True)
+            print('PASS',engine,'notebook scope: all/lesson selection, hidden answers, legacy unknown, recorded zero, later missing detail and backup parity',flush=True)
             recent=[f'Lần {n}: {score}/{size} câu'+legacy_suffix for n,score in ((7,5),(6,4),(5,3))]
             middle=[f'Lần {n}: {score}/{size} câu'+legacy_suffix for n,score in ((4,2),(3,1))]+[f'Lần 2: {size}/{size} câu · Đã ghi 0 câu sai']
             oldest=[f'Lần 1: 0/{size} câu · Đã ghi {size} câu sai']
