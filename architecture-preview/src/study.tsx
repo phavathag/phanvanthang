@@ -28,7 +28,7 @@ import {focusEnrolledWord} from './enrollment-focus';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
 import {notebookSelection} from './notebook-selection';
-import {notebookFocus} from './notebook-focus';
+import {notebookFocus,captureNotebookMoveFocus,restoreNotebookMoveFocus} from './notebook-focus';
 import {mistakeRecallFeedback} from './mistake-recall';
 import {focusClearedChoice} from './choice-clear-focus';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
@@ -354,7 +354,7 @@ function SmartReview({catalog,store,active,baseRevision,projection}:{catalog:Cat
 }
 
 /** Active recall without writing a new assessment or review event. */
-function MistakePractice({lessonTitle,question,retry}:{lessonTitle:string;question:Lesson['questions'][number];retry:()=>void}) {
+function MistakePractice({lessonTitle,question,retry,cardRef}:{lessonTitle:string;question:Lesson['questions'][number];retry:()=>void;cardRef?:(node:HTMLElement|null)=>void}) {
   const [revealed,setRevealed]=useState(false);
   const [choice,setChoice]=useState<number|null>(null);
   const answerId=useId();
@@ -369,7 +369,7 @@ function MistakePractice({lessonTitle,question,retry}:{lessonTitle:string;questi
     if(revealed)setChoice(null);
     setRevealed(v=>!v);
   }
-  return <article className="study-word" data-question-id={question.id}>
+  return <article ref={cardRef} className="study-word" data-question-id={question.id}>
     <strong>{lessonTitle}</strong>
     <fieldset className="mistake-options" aria-describedby={hintId} disabled={revealed}>
       <legend id={questionId}>{question.prompt}</legend>
@@ -395,24 +395,27 @@ function NotebookPractice({items,countText,detailText,totalMistakes,retry}:{item
   const [single,setSingle]=useState(false);
   const [index,setIndex]=useState(0);
   const positionRef=useRef<HTMLParagraphElement>(null);
-  const requestFocus=useRef(false);
+  const currentCard=useRef<HTMLElement|null>(null);
+  const requestFocus=useRef<{index:number;previous:Element}|null>(null);
   const focus=notebookFocus(items,index);
   const visible=single?(focus.item?[focus.item]:[]):items;
   useEffect(()=>{
-    if(requestFocus.current){
-      requestFocus.current=false;
-      positionRef.current?.focus();
-    }
-  },[focus.index]);
+    const request=requestFocus.current;
+    requestFocus.current=null;
+    if(single&&request?.index===focus.index)restoreNotebookMoveFocus(positionRef.current,request.previous);
+  },[focus.index,single]);
   function changeMode(next:boolean){
     if(next===single)return;
+    requestFocus.current=null;
     setIndex(0);
     setSingle(next);
   }
-  function move(step:-1|1){
-    if(step===-1?!focus.canPrevious:!focus.canNext)return;
-    requestFocus.current=true;
-    setIndex(focus.index+step);
+  function move(step:-1|1,button:HTMLButtonElement){
+    if(!single||(step===-1?!focus.canPrevious:!focus.canNext))return;
+    const next=focus.index+step;
+    const previous=captureNotebookMoveFocus(button,currentCard.current);
+    requestFocus.current=previous?{index:next,previous}:null;
+    setIndex(next);
   }
   return <>
     <div role="status" aria-atomic="true" data-testid="notebook-filter-status">
@@ -428,11 +431,11 @@ function NotebookPractice({items,countText,detailText,totalMistakes,retry}:{item
         <p>Chuyển câu hoặc chế độ sẽ bỏ lựa chọn và phần giải thích đang mở.</p>
         <p ref={positionRef} tabIndex={-1} role="status" aria-atomic="true" data-testid="notebook-focus-position">Câu {focus.index+1}/{focus.total} trong phạm vi lọc</p>
         <div className="study-actions" role="group" aria-label="Điều hướng ôn từng câu">
-          <button type="button" disabled={!focus.canPrevious} onClick={()=>move(-1)}>Câu trước</button>
-          <button type="button" disabled={!focus.canNext} onClick={()=>move(1)}>Câu tiếp</button>
+          <button type="button" disabled={!focus.canPrevious} onClick={e=>move(-1,e.currentTarget)}>Câu trước</button>
+          <button type="button" disabled={!focus.canNext} onClick={e=>move(1,e.currentTarget)}>Câu tiếp</button>
         </div>
       </>}
-      {visible.map(({lessonId,lessonTitle,question})=><MistakePractice key={JSON.stringify([single,lessonId,question.id])} lessonTitle={lessonTitle} question={question} retry={()=>retry(lessonId)}/>)}
+      {visible.map(({lessonId,lessonTitle,question})=><MistakePractice key={JSON.stringify([single,lessonId,question.id])} lessonTitle={lessonTitle} question={question} retry={()=>retry(lessonId)} cardRef={single?node=>{currentCard.current=node}:undefined}/>)}
     </>}
   </>;
 }
