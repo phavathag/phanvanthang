@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 CT06 — actual text review adjudication and menu practice field kit
+
+- [x] Actual CT06 review: 12/12 interpretations, bases, exact answers and menu IDs; 2+5+1 reviews; private receipt hash-bound, independence not authenticated.
+- [x] Preserve source; role/hint/record instructions and two layouts, 25 projections, 8 negative controls, ZIP 28/28 and checksums 27/27 locally PASS.
+- [x] #820/#821 4/4 PASS, #822/#823 3/4 PASS at observation; new CI pending.
+- [ ] Continue group XIII and remaining task coverage; actual learner/audio/device/rights and owner gates, no import/approval. [CT06 field kit](HSK1_TASK_BRIDGE_04.md#6-tiếp-nhận-phản-biện-và-bộ-thực-hành-ct06)
+
 ## 2026-12-08 — HSK1 task bridge 04 — CT06 traditional food menu and preference exchange
 
 - [x] CT06 group XV: 11 source headwords/readings, five menu entries, 6/6 cards, 12 model cases and menu matches; 31 lines/73 tokens, 21/21 V8 negative controls, one deliberate R2 question reuse; neutral packet byte-verified.

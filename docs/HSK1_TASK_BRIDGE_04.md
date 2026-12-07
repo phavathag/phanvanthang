@@ -82,3 +82,36 @@ CT06 DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE. Actual Project PDF 新版HS
 Exact prior 4b722ca1fb0feeb265a8c68d439271131f787e36a7210d61bbd96d7a8298eb67 [#818](https://github.com/phavathag/phanvanthang/actions/runs/47904454042)/[#819](https://github.com/phavathag/phanvanthang/actions/runs/47904474599) 4/4 jobs completed/success. Exact parent 761a233ab9fcfd4dffbcd32316377be1c4b7371117449de9d86e7e29be79cbd1 [#820](https://github.com/phavathag/phanvanthang/actions/runs/47905684830)/[#821](https://github.com/phavathag/phanvanthang/actions/runs/47905780562): test jobs 146929455427/146929785430 completed/success including CT05 field kit exporter and exact ZIP and neutral packet bytes; browser 146929454369/146929784799 in progress at observation, 2/4 whole jobs PASS. New exact CI pending; no cross-SHA PASS.
 
 Next: verify exact CI; obtain actual separate CT06 textual response if available, with exposure declaration. Teach/verify prerequisites before practice, do not automatically approve or use receipt as pronunciation/device/rights evidence. Continue remaining task gaps in parallel while existing release gates remain closed.
+
+
+## 6. Tiếp nhận phản biện và bộ thực hành CT06
+
+2026-12-08 · REVIEW RECEIVED / NOT IMPORTED / NOT APPROVED / NO SCORE.
+
+Actual user-supplied CT06 review, private pasted UTF-8 copy 15353 bytes / 332 lines, SHA-256 4ff9238c8204497f48506eede5b65c726626122e2a1126435eae53c7a7837e64. Local original neutral packet 4696 bytes SHA-256 6eff02e659c5f0be72b8308a5193d4d5e9554aaece2e0d78416036d7f31540b9 verified. Reconstructed source JSON 16222 bytes from exact connector values and packet, Git SHA-256 cafabafe3edacecad6b5358547ae01026ee3369e8536e1840a720655d6aa31a6 matched. Actual Python parsed all six card tables and compared 12/12 row interpretations, 12/12 bases, 12/12 exact model utterances and 12/12 menu IDs; 2 question reviews, 5 menu reviews and 1 design review retained. Private author-side receipt HSK1_CT06_receipt_received.json 14324 bytes SHA-256 f470de0c2accddc720ba67a9d173aef5927fb79a44fd480303c725fd2125b41b, JSON readback PASS. Reviewer declares no prior author material access; separate conversation and independence not authenticated. Report contains external illustration URLs; not inspected, copied into kit or treated as rights evidence. Raw and receipt remain outside repo, private delivery in chat; user storage unverified. Reviewer explicitly cannot assess full group XV from neutral packet; no new PDF/lexical audit or official coverage claim in this milestone.
+
+| Phát hiện | Quyết định |
+|---|---|
+| 12 đáp án và mã mục khớp; câu hỏi tự nhiên | Giữ toàn bộ câu hỏi, dữ kiện, mã và mẫu đã ghim |
+| Câu đáp ngắn và 面条 không nhi hóa có thể truyền đạt đúng nghĩa | Đối chiếu nghĩa trong ngữ cảnh, không ép mẫu hoặc 儿; giữ 面条儿 trong nguồn |
+| Thứ tự phát thẻ và việc nhìn mã có thể làm lộ đáp án | Người tổ chức chọn/trộn kín, tránh trình tự dự đoán được; không tuyên bố đã thử phân phối |
+| Thời điểm gợi ý và hình thức ghi nhận | Ghi nghe/suy ra/chưa rõ bằng Vi, Pinyin hoặc Hán tự, loại và thời điểm trợ giúp; không kiểm định viết Hán tự |
+| Nhớ vị trí mục từ đã thấy | Thêm bố cục B đổi thứ tự trong từng nhóm; giữ M1–M5, không đổi nghĩa; ghi việc xem trước và bố cục, không coi đây là thực đơn mới độc lập |
+| Chưa đủ căn cứ bao phủ đầy đủ mục XV | Giữ phạm vi sở thích và đọc nhận diện tên món, không thêm giá/đặt món chỉ vì reviewer nêu giới hạn; chưa kiểm định nghe/nói tự phát |
+
+### Bộ thực hành ngoại tuyến
+
+Chỉ người tổ chức giữ cả ZIP. Cho người hỏi phiếu riêng, người đáp một thẻ, gợi ý tách đúng vai, mẫu sau khi ghi nhận nghe và tìm mục. Không ghi dữ liệu cá nhân, không chấm điểm, không sửa ngược ghi nhận. Bố cục A: M1, M2, M3, M4, M5; B: M3, M1, M2, M5, M4. Tên món giữ nguyên. Bố cục B không phải nội dung từ vựng mới. Không sử dụng hình minh họa bên ngoài của báo cáo.
+
+Tái tạo từ checkout tin cậy; lưu ZIP ngoài repo:
+
+```sh
+python3 -I -B -S scripts/export-hsk1-ct06-field-kit.py --self-test
+python3 -I -B -S scripts/export-hsk1-ct06-field-kit.py --zip > /tmp/PVT-HSK1-CT06-practice-field-kit.zip
+```
+
+CT06 reviewed text remains immutable: retain two questions, five menu words, six private cards, twelve models/matches and source/neutral/checker pins. Accept contextually equivalent short answers, including non-erhua 面条 for the same food fact, retain syllabus 面条儿 in teaching source; no exact-match scoring or new vocabulary target. Specify hidden, nonpredictable card distribution (organizer procedure, not verified randomization), allow pre-menu listening record in Vietnamese/Pinyin/Hanzi; record timing/type of hints, early disclosure, heard/inferred/unclear; retain initial record before separate menu lookup and comparison. Two menu layouts A/B preserve all five IDs and Hanzi, change position order only, not eliminate memorized IDs or vocabulary; not a validated novel reading test. No change to question/card/model wording; no need to repeat unchanged text review, new protocols not independently reviewed. New read-only Python exporter scripts/export-hsk1-ct06-field-kit.py exact Git blob 8f8bf4131036f15bdb5fbac1d5b5bd7b88202fac1839977327d23487a74503e7 matches locally executed bytes; pinned source. Actual local isolated Python CLI self-test/--zip, 25 role/menu/card/model projections, 8 invalid mutation controls rejected, 28 ZIP entries CRC/readback and 27 SHA-256 checksums, repeated ZIP identical. Kit PVT-HSK1-CT06-practice-field-kit.zip 19060 bytes SHA-256 4fd4af6601b23fea497425123a8c434790e38d443481554761425854808db9b7 delivered in chat: 2 role sheets,2 menu layouts,6 cards,9 hints,6 model sheets,guide,blank record,manifest. CI adds self-test and exact ZIP SHA check. No new audio/phonetic/device/IME/native accessibility/rights/learner evidence, no actual observations, no full group XV completion claim. Dev.20.97, MASTER BLUEPRINT, CT06 and prior CT05/R4 pinned sources and packets, learner data/schema/FSRS/deps, main/production unchanged; no import/score/approval/migration/merge/deploy.
+
+Exact #820/#821 on 761a233ab9fcfd4dffbcd32316377be1c4b7371117449de9d86e7e29be79cbd1 [#820](https://github.com/phavathag/phanvanthang/actions/runs/47905684830)/[#821](https://github.com/phavathag/phanvanthang/actions/runs/47905780562) 4/4 jobs completed/success. Exact parent 8a4e2d30bc301211ba05fbc6e5ad60f2a45c9769c5ca5bc21dd57d4940ae55e1 [#822](https://github.com/phavathag/phanvanthang/actions/runs/47906698022)/[#823](https://github.com/phavathag/phanvanthang/actions/runs/47906711539): tests 146932991103/146933043381 completed/success incl CT06 checker and exact neutral packet bytes; #822 browser 146932990616 completed/success incl PWA update/readback; #823 browser 146933043939 in progress, accessibility and learning success, PWA/readback pending at observation. 3/4 whole jobs PASS. New exact CI pending; no cross-SHA PASS.
+
+Next: verify exact CI, retain private reports. Continue remaining group XIII school/after-school task and audit coverage of original source tasks before further expansion. CT06 unchanged-text review cycle closed; actual two-role/audio/device/rights evidence and owner release gates remain open. No automatic approval.
