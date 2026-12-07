@@ -1,0 +1,16 @@
+{
+  "status": "proposed-not-imported",
+  "approved": false,
+  "sourceDraftBlobSha256": "cefae96ac9f7cb5eaab205b27fab64bccda8ff8e02439c4937c737158e3e9d91",
+  "sourceDraftRawSha256": "6f48bd18b3cb81ce74f12b8f010d07fb0b4cc9b8e8274d34a1659798e36e59a0",
+  "changes": [
+    {
+      "referenceId": 2012,
+      "field": "pinyin",
+      "before": "Wǒ bái děng le bàn gè xiǎoshí.",
+      "after": "Wǒ bái děngle bàn gè xiǎoshí.",
+      "reason": "Aspectual le follows the verb and precedes a duration expression; join it to the verb under GB/T 16159-2012.",
+      "source": "https://www.htu.edu.cn/yw/2018/1008/c14029a129573/page.htm"
+    }
+  ]
+}
