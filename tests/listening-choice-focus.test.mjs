@@ -6,7 +6,7 @@ function fixture({focused=true,originConnected=true,originDisabled=false,groupEx
   const calls=[],doc={activeElement:null};
   const target={ownerDocument:sameDocument?doc:{},isConnected:targetConnected,matches:s=>s===':disabled'&&targetDisabled,focus(options){calls.push(['focus',options]);if(focusWorks)doc.activeElement=target},scrollIntoView(options){calls.push(['scroll',options])}};
   const group={querySelector:s=>s==='input[type="radio"]:not(:disabled)'&&targetExists?target:null,contains:n=>contained&&n===target};
-  const origin={ownerDocument:doc,isConnected:originConnected,disabled:originDisabled,closest:s=>s==='fieldset'&&groupExists?group:null};
+  const origin={ownerDocument:doc,isConnected:originConnected,disabled:originDisabled,matches:s=>s===':disabled'&&originDisabled,closest:s=>s==='fieldset'&&groupExists?group:null};
   doc.activeElement=focused?origin:{};
   return {origin,target,doc,calls};
 }

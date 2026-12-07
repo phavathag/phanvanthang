@@ -1,6 +1,7 @@
 import * as React from 'react';
 import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
+import {focusClearedChoice} from './choice-clear-focus';
 import {answerFormative,editFormativeOrdering,chooseMatch,matchReady,nextFormative,orderReady,startFormative,skipFormative,revealSkippedFormative,formativeSummary,type FormativeRound} from './formative-round';
 
 import {emptyFormativeDraft,resumeFormativeDraft,parkFormativeDraft,clearFormativePinyinChoice,clearFormativeMatching,clearFormativeTyped,type FormativeDraft,type FormativeUIState} from './formative-draft';
@@ -37,18 +38,17 @@ export class FormativePractice extends React.Component<Props,UIState>{
   }
   private clearTyped(round:FormativeRound,button:HTMLButtonElement){
     if(!clearFormativeTyped(this.state,round))return;
-    button.closest('form')?.querySelector<HTMLInputElement>('input.formative-input:not(:disabled)')?.focus();
+    focusClearedChoice(button,'typed');
     this.setState(old=>clearFormativeTyped(old,round));
   }
   private clearMatching(round:FormativeRound,button:HTMLButtonElement){
     if(!clearFormativeMatching(this.state,round))return;
-    button.closest('fieldset')?.querySelector<HTMLSelectElement>('select:not(:disabled)')?.focus();
+    focusClearedChoice(button,'matching');
     this.setState(old=>clearFormativeMatching(old,round));
   }
   private clearPinyin(round:FormativeRound,button:HTMLButtonElement){
     if(!clearFormativePinyinChoice(this.state,round))return;
-    // Return keyboard focus before clearing disables the button.
-    button.closest('fieldset')?.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)')?.focus();
+    focusClearedChoice(button,'radio');
     this.setState(old=>clearFormativePinyinChoice(old,round));
   }
   private skip(round:FormativeRound){

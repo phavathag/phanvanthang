@@ -1,5 +1,6 @@
 import {useEffect,useRef} from 'react';
 import {optionOrder,canonicalIndex} from './assessment-order';
+import {focusClearedChoice} from './choice-clear-focus';
 import type {Lesson,gradeLesson} from '../../src/core/learning';
 
 type AssessmentGrade=ReturnType<typeof gradeLesson>;
@@ -40,10 +41,9 @@ export function AssessmentQuestions({lesson,answers,result,onAnswer,onClear,seed
         <input type="radio" name={namePrefix+q.id} value={n} checked={answers[q.id]===n} onChange={()=>onAnswer(q.id,canonicalIndex(order,displayIndex))}/>
         <span>{q.options[n]}</span>
       </label>)}
-      {result===null&&<button type="button" disabled={answers[q.id]===undefined} onClick={()=>{
+      {result===null&&<button type="button" disabled={answers[q.id]===undefined} onClick={e=>{
         if(result!==null||answers[q.id]===undefined)return;
-        // Move focus before clearing disables the button.
-        fields.current[i]?.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)')?.focus();
+        focusClearedChoice(e.currentTarget,'radio');
         onClear(q.id);
       }}>Bỏ chọn câu {i+1}</button>}
       {result&&<>
