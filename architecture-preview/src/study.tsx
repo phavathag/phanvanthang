@@ -23,6 +23,7 @@ import {lessonProgress} from './lesson-progress';
 import {wordEnrolled,nextEnrollmentWord,focusWordEnrollment} from './lesson-vocabulary-navigation';
 import {nextLessonAfterAssessment} from './next-lesson';
 import {assessmentResultText} from './assessment-result';
+import {assessmentVocabularyRequirement} from './assessment-vocabulary';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
 import {notebookSelection} from './notebook-selection';
@@ -97,6 +98,8 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson
   const nextLesson=nextLessonAfterAssessment(catalog.lessons,lesson.id,state.completed,result!==null,id=>isUnlocked(catalog,progress,id));
   const nextLessonDescription=headingPrefix+'-next-lesson';
   const enrollmentProgressId=headingPrefix+'-enrollment-progress';
+  const assessmentVocabularyId=headingPrefix+'-assessment-vocabulary';
+  const assessmentWords=assessmentVocabularyRequirement(lesson.words,state.seen);
   const enrollmentId=(id:string)=>headingPrefix+'-enroll-'+id;
   function enroll(id:string) {
     setError('');
@@ -154,6 +157,8 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson
     <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần luyện nghe" onClick={returnTop}>Về đầu bài</button>
     <h3 id={headings.assessment} tabIndex={-1} data-lesson-heading="">Kiểm tra cuối bài</h3>
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
+    <p id={assessmentVocabularyId} role="status" aria-atomic="true" data-testid="assessment-vocabulary-requirement">Điều kiện từ vựng: Đã gặp {assessmentWords.seen}/{assessmentWords.total} mẫu từ. {assessmentWords.missing>0?`Còn thiếu ${assessmentWords.missing} mẫu từ. Bạn vẫn có thể làm kiểm tra.`:'Đã đủ điều kiện từ vựng; chưa xác nhận đạt ngưỡng kiểm tra.'}</p>
+    {assessmentWords.firstUnseenId!==null&&<button type="button" aria-describedby={assessmentVocabularyId} onClick={()=>{const id=assessmentWords.firstUnseenId;if(id!==null)focusWordEnrollment(lessonRoot.current,enrollmentId(id));}}>Đến mẫu từ chưa gặp</button>}
     <p data-testid="assessment-draft-help">Bản nháp kiểm tra giữ trong RAM khi chuyển chức năng trong cùng phiên học và cùng bài. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp; JSON không chứa đáp án chưa ghi. Luyện tập giữ bản nháp riêng trong RAM; luyện nghe bắt đầu lại khi rời khu vực học.</p>
     <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>{if(active&&submission.canEdit())setAnswers(old=>({...old,[id]:n}))}} onClear={id=>{if(active&&result===null&&submission.canEdit())setAnswers(old=>clearAssessmentChoice(old,id))}}/>
     {result?<><p role="status" aria-atomic="true" tabIndex={-1} ref={resultFocus} data-testid="study-assessment-result">{assessmentResultText(result,state.completed.includes(lesson.id))}</p><button onClick={retryAssessment}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}

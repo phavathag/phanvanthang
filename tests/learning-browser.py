@@ -146,6 +146,34 @@ try:
             expect(vocab_jump).to_have_attribute('aria-describedby',vocab_status.get_attribute('id'))
             expect(vocab_buttons).to_have_count(len(FIRST['words']))
             expect(vocab_status).to_have_text(f"Đã đánh dấu 0/{len(FIRST['words'])} mẫu từ.")
+            # Check the vocabulary completion condition before grading, without touching the assessment draft.
+            requirement=page.get_by_test_id('assessment-vocabulary-requirement')
+            missing_jump=page.get_by_role('button',name='Đến mẫu từ chưa gặp',exact=True)
+            def expect_requirement(lesson,seen):
+                size=len(lesson['words'])
+                suffix=(f'Còn thiếu {size-seen} mẫu từ. Bạn vẫn có thể làm kiểm tra.' if seen<size
+                        else 'Đã đủ điều kiện từ vựng; chưa xác nhận đạt ngưỡng kiểm tra.')
+                expect(requirement).to_have_text(f'Điều kiện từ vựng: Đã gặp {seen}/{size} mẫu từ. '+suffix)
+                expect(missing_jump).to_have_count(1 if seen<size else 0)
+            expect_requirement(FIRST,0)
+            expect(requirement).to_have_attribute('role','status')
+            expect(requirement).to_have_attribute('aria-atomic','true')
+            expect(missing_jump).to_have_attribute('aria-describedby',requirement.get_attribute('id'))
+            assert missing_jump.bounding_box()['height']>=44
+            first_question=page.get_by_test_id('study-lesson').locator('fieldset').first
+            first_radio=first_question.locator('input[type=radio]').first
+            first_radio.check()
+            expect(page.get_by_test_id('assessment-progress')).to_have_text(f"Đã trả lời 1/{len(FIRST['questions'])} câu.")
+            before_requirement_jump=revision_text.inner_text()
+            missing_jump.press('Enter')
+            expect(vocab_buttons.first).to_be_focused()
+            expect(first_radio).to_be_checked()
+            expect(revision_text).to_have_text(before_requirement_jump)
+            expect_requirement(FIRST,0)
+            assert page.url==route
+            first_question.get_by_role('button',name='Bỏ chọn câu 1',exact=True).click()
+            expect(first_radio).not_to_be_checked()
+            expect(page.get_by_test_id('assessment-progress')).to_have_text(f"Đã trả lời 0/{len(FIRST['questions'])} câu.")
             for count,_ in enumerate(FIRST['words'],1):
                 before_jump=revision_text.inner_text()
                 expect(vocab_jump).to_be_enabled()
@@ -154,6 +182,11 @@ try:
                 expect(target).to_have_attribute('aria-describedby',vocab_words.nth(count-1).locator('strong.hanzi').get_attribute('id'))
                 vocab_jump.press('Enter')
                 expect(target).to_be_focused()
+                if count==2:
+                    missing_jump.press('Enter')
+                    expect(target).to_be_focused()
+                    expect(revision_text).to_have_text(before_jump)
+                    assert page.url==route
                 expect(target).to_be_enabled()
                 expect(target).to_have_text('Đánh dấu đã học')
                 expect(revision_text).to_have_text(before_jump)
@@ -163,6 +196,7 @@ try:
                 target.press('Enter')
                 expect(target).to_be_disabled()
                 expect(vocab_status).to_have_text(f"Đã đánh dấu {count}/{len(FIRST['words'])} mẫu từ.")
+                expect_requirement(FIRST,count)
                 expect_path(FIRST,'Đã gặp đủ từ, chưa hoàn thành' if count==len(FIRST['words']) else 'Đang học',count,count,True)
                 expect_path(SECOND,'Đang khóa',0,0)
             expect(vocab_jump).to_be_disabled()
@@ -620,8 +654,11 @@ try:
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             expect(vocab_jump).to_be_enabled()
             expect(vocab_status).to_have_text(f"Đã đánh dấu 0/{len(SECOND['words'])} mẫu từ.")
+            expect_requirement(SECOND,0)
             before_jump=revision_text.inner_text()
             vocab_jump.press('Enter')
+            expect(vocab_buttons.first).to_be_focused()
+            missing_jump.press('Enter')
             expect(vocab_buttons.first).to_be_focused()
             expect(revision_text).to_have_text(before_jump)
             assert page.url==route
@@ -631,6 +668,8 @@ try:
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             assert export_state()==after_grade
+            expect_requirement(FIRST,len(FIRST['words']))
+            print('PASS',engine,'assessment vocabulary requirement, missing-word shortcut, draft preservation, lesson isolation, revision and backup parity',flush=True)
             print('PASS',engine,'vocabulary next enrollment, keyboard, 320px, lesson isolation, revision and backup parity',flush=True)
             print('PASS',engine,'assessment draft and result across tabs, one write, explicit retry and lesson boundary, keyboard choice and backup parity',flush=True)
             print('PASS',engine,'explicit lesson entry focus, generic tab focus, same-lesson draft and backup parity',flush=True)
