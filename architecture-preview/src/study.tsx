@@ -21,6 +21,7 @@ import {lessonProgress} from './lesson-progress';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
 import {notebookSelection} from './notebook-selection';
+import {mistakeRecallFeedback} from './mistake-recall';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
 import {MAX_BACKUP_BYTES} from '../../src/backup-input';
@@ -291,17 +292,26 @@ function SmartReview({catalog,store,active,baseRevision}:{catalog:Catalog;store:
 /** Active recall without writing a new assessment or review event. */
 function MistakePractice({lessonTitle,question,retry}:{lessonTitle:string;question:Lesson['questions'][number];retry:()=>void}) {
   const [revealed,setRevealed]=useState(false);
+  const [choice,setChoice]=useState<number|null>(null);
   const answerId=useId();
+  const feedback=mistakeRecallFeedback(choice,question.answer,revealed);
+  function toggleAnswer(){
+    if(revealed)setChoice(null);
+    setRevealed(v=>!v);
+  }
   return <article className="study-word" data-question-id={question.id}>
     <strong>{lessonTitle}</strong>
     <p>{question.prompt}</p>
-    <ol>{question.options.map((option,i)=><li key={i}>{option}</li>)}</ol>
+    <fieldset disabled={revealed}>
+      <legend>Chọn đáp án để tự kiểm tra (không bắt buộc)</legend>
+      <ol>{question.options.map((option,i)=><li key={i}><label><input type="radio" name={answerId+'-choice'} checked={choice===i} onChange={()=>setChoice(i)}/> {option}</label></li>)}</ol>
+    </fieldset>
     <div className="study-actions">
-      <button type="button" aria-expanded={revealed} aria-controls={answerId} onClick={()=>setRevealed(v=>!v)}>{revealed?'Ẩn đáp án và giải thích':'Hiện đáp án và giải thích'}</button>
+      <button type="button" aria-expanded={revealed} aria-controls={answerId} onClick={toggleAnswer}>{revealed?'Ẩn đáp án và giải thích':'Hiện đáp án và giải thích'}</button>
       <button type="button" onClick={retry}>Luyện lại bài</button>
     </div>
     <div id={answerId} hidden={!revealed}>
-      {revealed&&<><p>Đáp án: {question.options[question.answer]}</p><p>{question.explanation}</p></>}
+      {revealed&&<>{feedback&&<p data-testid="mistake-recall-feedback">{feedback}</p>}<p>Đáp án: {question.options[question.answer]}</p><p>{question.explanation}</p></>}
     </div>
   </article>;
 }
@@ -398,7 +408,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       <div role="status" aria-atomic="true" data-testid="notebook-filter-status">
         <p>{notebook.countText}</p>{notebook.detailText&&<p>{notebook.detailText}</p>}
       </div>
-      {notebook.visible.length>0&&<p>Thử nhớ đáp án trước khi mở giải thích. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}
+      {notebook.visible.length>0&&<p>Thử nhớ hoặc chọn đáp án trước khi mở giải thích. Ẩn đáp án để thử lại từ đầu. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}
       {notebook.visible.map(({lessonId,lessonTitle,question})=><MistakePractice key={JSON.stringify([notebook.lessonId,lessonId,question.id])} lessonTitle={lessonTitle} question={question} retry={()=>openLesson(lessonId,true)}/>)}
     </section>}
     {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
