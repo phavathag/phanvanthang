@@ -3,6 +3,7 @@ import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
 import {localSpeech,type SpeechNotice} from './local-speech-engine';
 import {focusSpeechTerminal} from './speech-focus';
+import {focusClearedListeningChoice} from './listening-choice-focus';
 import {answerListening,beginListening,listeningReady,listeningWord,noticeListening,skipListening,revealSkippedListening,startListening,clearListeningChoice,type ListeningRound,type ListeningDraft} from './listening-round';
 
 const messages:Record<SpeechNotice['kind'],string>={
@@ -66,8 +67,8 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
   private end=()=>{if(localSpeech.stop(this.owner))this.setState({round:null,choice:null})};
   private clearChoice(round:ListeningRound,button:HTMLButtonElement){
     if(!clearListeningChoice(this.state,round))return;
-    // Keep keyboard focus in the choice group before disabling the clear button.
-    button.closest('fieldset')?.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)')?.focus();
+    // Recover only the focused clear button before disabling it.
+    focusClearedListeningChoice(button);
     this.setState(old=>clearListeningChoice(old,round));
   }
   private submit(round:ListeningRound){

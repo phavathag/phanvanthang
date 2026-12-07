@@ -469,6 +469,22 @@ def listening_contract(page):
     assert page.evaluate('window.__pvtSpeechQA.cancels') == cancels_before_clear
     expect(summary).to_have_text(before)
     expect(revision).to_have_text(before_revision)
+    # A programmatic activation while another control has focus must not steal it.
+    radio.check()
+    expect(clear).to_be_enabled()
+    play.focus()
+    clear.evaluate('(el) => el.click()')
+    expect(play).to_be_focused()
+    expect(clear).to_be_disabled()
+    expect(check).to_be_disabled()
+    expect(panel.locator('input[type="radio"]:checked')).to_have_count(0)
+    expect(playback).to_have_text(playback_before)
+    assert [(r.input_value(), r.get_attribute('name')) for r in radios.all()] == choices_before
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == calls_before_clear
+    assert page.evaluate('window.__pvtSpeechQA.cancels') == cancels_before_clear
+    expect(summary).to_have_text(before)
+    expect(revision).to_have_text(before_revision)
+    print('PASS listening choice clear preserves unrelated focus without replay or writes', flush=True)
     radio.check()
     expect(check).to_be_enabled()
     play.click()
