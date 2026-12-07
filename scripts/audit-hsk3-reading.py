@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare level-3, level-4 or level-5 reference readings with exact simplified CC-CEDICT headwords."""
+"""Compare level-3, level-4, level-5 or level-6 reference readings with exact simplified CC-CEDICT headwords."""
 from collections import Counter, defaultdict
 import hashlib
 import json
@@ -14,7 +14,7 @@ PINS = (
     ('hsk3_all.json', 1510941, '87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1'),
     ('cedict_1_0_ts_utf-8_mdbg.txt', 9884470, '0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c'),
 )
-LEVEL_COUNTS = {'3': 500, '4': 1000, '5': 1600}
+LEVEL_COUNTS = {'3': 500, '4': 1000, '5': 1600, '6': 1800}
 ROW = re.compile(r'^\S+ (\S+) \[([^\]]+)\] /')
 SYLLABLE = re.compile(r'([a-z]+)([1-5])\Z')
 MARKS = ('', '\u0304', '\u0301', '\u030c', '\u0300', '')
@@ -173,7 +173,7 @@ def main(args):
     elif len(args) == 3 and args[1] == '--level' and args[2] in LEVEL_COUNTS:
         level = args[2]
     else:
-        print('Usage: audit-hsk3-reading.py PRIVATE_DIRECTORY [--level 3|4|5] [--reading-sets]', file=sys.stderr)
+        print('Usage: audit-hsk3-reading.py PRIVATE_DIRECTORY [--level 3|4|5|6] [--reading-sets]', file=sys.stderr)
         return 2
     try:
         root = Path(args[0]).resolve(strict=True)

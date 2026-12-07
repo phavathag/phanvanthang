@@ -118,7 +118,7 @@ class ReadingAuditTests(unittest.TestCase):
             mod.audit(rows + [row(2, 'E', 'ma', '5')], dictionary, '4')
         with self.assertRaises(ValueError):
             mod.audit([rows[0]], dictionary, '4')
-        for level in ('2', '6', '7-9', 4, None, []):
+        for level in ('2', '7', '7-9', 4, None, []):
             with self.assertRaises(ValueError):
                 mod.audit(rows, dictionary, level)
 
@@ -126,7 +126,7 @@ class ReadingAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw) / 'private-name'
             root.mkdir()
-            for args in (['--level', '6'], ['--level'], ['--level', '4', 'extra'], ['--other', '4']):
+            for args in (['--level', '7'], ['--level'], ['--level', '4', 'extra'], ['--other', '4']):
                 run = subprocess.run([sys.executable, '-I', '-B', '-S', str(SCRIPT), str(root), *args],
                                      capture_output=True, text=True)
                 self.assertEqual(run.returncode, 2)
@@ -184,7 +184,7 @@ class ReadingAuditTests(unittest.TestCase):
             root.mkdir()
             for args in (['--reading-sets'], ['--level', '4', '--reading-sets'],
                          ['--reading-sets', '--reading-sets'], ['--reading-sets', '--level', '4'],
-                         ['--level', '6', '--reading-sets']):
+                         ['--level', '7-9', '--reading-sets']):
                 run = subprocess.run([sys.executable, '-I', '-B', '-S', str(SCRIPT), str(root), *args],
                                      capture_output=True, text=True)
                 self.assertEqual(run.returncode, 2)
@@ -207,7 +207,7 @@ class ReadingAuditTests(unittest.TestCase):
             self.assertFalse(base['approved'])
             self.assertFalse(base['officialScopeVerified'])
             self.assertEqual(supplement['selectedRows'], int(level == '5'))
-        self.assertEqual(mod.LEVEL_COUNTS, {'3': 500, '4': 1000, '5': 1600})
+        self.assertEqual(mod.LEVEL_COUNTS, {'3': 500, '4': 1000, '5': 1600, '6': 1800})
         self.assertEqual(base['statusCounts'], {'MATCH_SINGLE_READING': 1, 'READING_DIFFERENCE': 2})
         self.assertEqual(supplement['statusCounts'], {'EQUAL_READING_SETS': 1})
         self.assertEqual(supplement['rows'][0]['referenceId'], 4)
@@ -221,6 +221,46 @@ class ReadingAuditTests(unittest.TestCase):
             root = Path(raw) / 'private-name'
             root.mkdir()
             for args in (['--level', '5'], ['--level', '5', '--reading-sets']):
+                run = subprocess.run([sys.executable, '-I', '-B', '-S', str(SCRIPT), str(root), *args],
+                                     capture_output=True, text=True)
+                self.assertEqual(run.returncode, 2)
+                self.assertEqual(run.stdout, '')
+                self.assertIn('Invalid or changed private source snapshot', run.stderr)
+                self.assertNotIn(str(root), run.stderr)
+
+
+    def test_level6_selection_preserves_ids_and_base_report(self):
+        rows = [row(1, 'A', 'ma', '3'), row(2, 'A', 'ma', '4'),
+                row(3, 'A', 'ma', '5'), row(4, 'A', 'ma', '6'),
+                row(5, 'A', 'm\u0101', '6'), row(6, 'B', 'm\u0101/m\u00e1', '6'),
+                row(7, 'C', 'ma', '6'), row(8, 'D', 'ma', '7-9')]
+        dictionary = '\n'.join([entry('A', 'ma5'), entry('A', 'ma1'),
+                                entry('B', 'ma1'), entry('B', 'ma2')])
+        for level, ids in (('3', [1]), ('4', [2]), ('5', [3]), ('6', [4, 5, 6, 7])):
+            base = mod.audit(rows, dictionary, level)
+            enhanced = mod.audit(rows, dictionary, level, reading_sets=True)
+            supplement = enhanced.pop('slashReadingComparison')
+            self.assertEqual(enhanced, base)
+            self.assertEqual([r['referenceId'] for r in base['rows']], ids)
+            self.assertEqual(supplement['selectedRows'], int(level == '6'))
+            self.assertFalse(base['approved'])
+            self.assertFalse(base['officialScopeVerified'])
+        self.assertEqual(base['distinctHeadwords'], 3)
+        self.assertEqual(base['statusCounts'], {'MATCH_MULTIPLE_OR_UNSUPPORTED': 2,
+            'NO_HEADWORD': 1, 'READING_DIFFERENCE': 1})
+        self.assertEqual(base['rows'][0]['dictionaryLines'], base['rows'][1]['dictionaryLines'])
+        self.assertEqual(supplement['statusCounts'], {'EQUAL_READING_SETS': 1})
+        self.assertEqual(supplement['rows'][0]['referenceId'], 6)
+        with self.assertRaises(ValueError):
+            mod.audit(rows + [row(1, 'E', 'ma', '7-9')], dictionary, '6')
+        with self.assertRaises(ValueError):
+            mod.audit(rows[:3], dictionary, '6')
+
+    def test_level6_cli_requires_pinned_private_sources(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw) / 'private-name'
+            root.mkdir()
+            for args in (['--level', '6'], ['--level', '6', '--reading-sets']):
                 run = subprocess.run([sys.executable, '-I', '-B', '-S', str(SCRIPT), str(root), *args],
                                      capture_output=True, text=True)
                 self.assertEqual(run.returncode, 2)

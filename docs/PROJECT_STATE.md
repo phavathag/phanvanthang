@@ -1,5 +1,10 @@
 # PROJECT_STATE
 
+## 2026-12-07 — Reference HSK6 reading audit / Dev.20.66 unchanged
+
+Extended pinned private reading audit to explicit level 6 (1800 IDs, 1794 exact Hanzi, 125498 dictionary rows, 2029 candidate visits): 1673 single matches, 83 multiple matches (73 two, 9 three, 1 four), 44 differences, 0 missing/uncomparable; no slash rows. 127 priority rows, not confirmed errors. Actual Python 3.13.5 15/15 PASS (baseline 13/13); all six level 3/4/5 base and optional reports byte-identical, level 6 repeat identical. No source text or raw report committed. Exact source/test blobs match locally tested bytes. Full checkout blocked by Git DNS; no new local app/browser/device/audio/IME tests. Exact runtime parent #628/#629 test jobs PASS, actual 213/213 core and 19/19 FSRS each; browser pending at observed checkpoint. New CI pending. Keep independent review and physical device gates; no approval/import/migration/merge/deploy; runtime dev.20.66, Blueprint, learner data, catalog/IDs/schema/FSRS/deps/candidate/main/production unchanged, 0 VND.
+
+
 ## 2026-12-07 — Dev.20.66: per-lesson progress from actual study state
 
 Exact identity-audit parent `cac4b54289f6f7a9ed37c6b8aea523019d78d93f797b1aec83abfc9d4368e37e` [#626](https://github.com/phavathag/phanvanthang/actions/runs/47724185325)/[#627](https://github.com/phavathag/phanvanthang/actions/runs/47724190098): 146318511507 test completed/success; 146318511655 browser in_progress/pending; 146318527575 browser in_progress/pending; 146318527847 test completed/success. Both actual test logs identity `Ran 6 tests` / `OK`, core 210/210 and session recovery legacy-v2/FSRS-6 markers. Exact runtime Dev.20.65 `b3494e440c1ec3f397708814e63bdcf6d380b62103c624cab26806ba57a9fd38` #624/#625 4/4 jobs PASS; actual #625 browser log confirms lesson entry focus both Chromium/WebKit, waiting update both engines and exact-SHA PWA readback; #624 previously confirmed. Historical #588 download timeout remains unresolved. Do not attribute previous PASS to new SHA.
