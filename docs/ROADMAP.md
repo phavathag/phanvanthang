@@ -1,5 +1,13 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 consolidated 15-group / 59-objective communicative coverage audit
+
+Reopened both Project PDFs, verified source hashes, rendered and inspected task/ability pages (5 pages), extracted 15 groups/59 bullets. Bounded corpus of 20 pinned files: DEV Foundation and catalog import, 4 entry drafts, 7 original pilots and map, CT01–03 concepts, CT03B/04 R4 and CT05–07, 9 grammar production and 10 guided grammar items. 41 direct partial design (P), 14 support only (S), 4 not evidenced in scoped corpus (G); all 15 groups have some direct design, none certified complete, no percentage of competence. Original 40 pilot slots remain 19 focus/21 support, seven demos, 0 accepted HSK1 bank audio per existing readiness. DEV 6 Foundation/36 words/36 MCQ, 4 unimported entry lessons/24 words; 5 CT text reviews adjudicated, 30 cards/92 modeled cases, not runtime or exam slots. V8 exact checker core on all 20 source objects resolved 59 IDs/15 groups/50 evidence refs and rejected 12 negative controls. Initial import.meta wrapper failure fixed; batch tool call limit interrupted staging twice, reconstructed same table and pins, rechecked counts/registry before staging. Node CLI byte-pin loader and new CI not yet run locally. No new Chinese text, new full vocabulary/grammar/audio/rights audit or learner trial. Preserve Dev.20.97, MASTER BLUEPRINT, source/draft pins, learner schema/FSRS/data, main and production. No approval/import/score/migration/merge/deploy or added paid service.
+
+Exact parent 5e6adb42d2310af00c029f3c935c6b1e21dae7387303c5943482800936d7dbc6 [#828](https://github.com/phavathag/phanvanthang/actions/runs/47910683446)/[#829](https://github.com/phavathag/phanvanthang/actions/runs/47910694670): tests 146946998912/146947036797 completed/success incl CT07 checker, exporter and exact packet/ZIP byte checks; browser jobs 146946999685/146947037308 in progress at observation. Prior #826/#827 4/4 completed/success as previously verified. New exact CI pending.
+
+Next: CT08 group VI messages and simple requests, CT09 group IV weather, CT10 group IX product labels, CT11 group VIII trip information. Reopen source and related existing grammar/drafts before adding; verify new exact CI. Learner/audio/device/rights and owner gates remain unresolved. [Audit](HSK1_COMMUNICATIVE_COVERAGE.md).
+
 ## 2026-12-08 — HSK1 CT07 — actual text review adjudication and schedule/listening field kit
 
 - [x] Actual pasted CT07 review: 1/1 schedule, 8/8 interpretations, bases and exact answer wordings; 3+1 reviews; structured private receipt, no raw report hash or authenticated independence.
