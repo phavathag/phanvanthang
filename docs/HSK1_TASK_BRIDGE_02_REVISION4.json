@@ -1,0 +1,145 @@
+{
+  "format": "pvt-hsk1-task-bridge-02-revision4-proposal-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baseGitBlob": "0884de7676d641caef3a4c529312bed9c8283570c46906a714899d56bf825253",
+  "activities": [
+    {
+      "id": "CT03B",
+      "questionPurposes": [
+        "retrieve",
+        "retrieve",
+        "confirm",
+        "practice-known"
+      ],
+      "roleInstructionVi": "Khi hỏi giờ, người đáp nói đầy đủ buổi và giờ. Q3 là xác nhận lịch thứ Ba; Q4 luyện mẫu hỏi môn học đã biết chung, không phải dữ kiện mới.",
+      "variants": [
+        {
+          "id": "A",
+          "rowSources": [
+            "A",
+            "A"
+          ]
+        },
+        {
+          "id": "B",
+          "rowSources": [
+            "B",
+            "B"
+          ]
+        },
+        {
+          "id": "C",
+          "rowSources": [
+            "C",
+            "C"
+          ]
+        },
+        {
+          "id": "D",
+          "rowSources": [
+            "D",
+            "D"
+          ]
+        },
+        {
+          "id": "E",
+          "rowSources": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "id": "F",
+          "rowSources": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "id": "G",
+          "rowSources": [
+            "C",
+            "B"
+          ]
+        },
+        {
+          "id": "H",
+          "rowSources": [
+            "D",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT04",
+      "questionPurposes": [
+        "retrieve",
+        "confirm",
+        "retrieve",
+        "retrieve"
+      ],
+      "roleInstructionVi": "Hai vai thống nhất hai ô gần/xa trên cùng sơ đồ giả định; mỗi ô có một nơi. Q2 xác nhận vị trí còn lại, không phải dữ kiện độc lập. Hai kích thước có thể giống hoặc khác nhau; không suy kích thước từ vị trí.",
+      "variants": [
+        {
+          "id": "A",
+          "rowSources": [
+            "A",
+            "A"
+          ]
+        },
+        {
+          "id": "B",
+          "rowSources": [
+            "B",
+            "B"
+          ]
+        },
+        {
+          "id": "C",
+          "rowSources": [
+            "C",
+            "C"
+          ]
+        },
+        {
+          "id": "D",
+          "rowSources": [
+            "D",
+            "D"
+          ]
+        },
+        {
+          "id": "E",
+          "rowSources": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "id": "F",
+          "rowSources": [
+            "C",
+            "A"
+          ]
+        },
+        {
+          "id": "G",
+          "rowSources": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "id": "H",
+          "rowSources": [
+            "D",
+            "B"
+          ]
+        }
+      ]
+    }
+  ]
+}

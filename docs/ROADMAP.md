@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 task bridge 02 — actual review intake and revision 4 proposal
+
+- [x] Actual user-supplied report received: 16/16 row interpretations and 32/32 fact-compatible cases, 8 question reviews, private receipt structure/hash PASS, independence not authenticated.
+- [x] Separate revision 4 proposal: 16 cards, 64 model cases, 104/104 original line projections, 16/16 V8 negative controls; explicit confirmation/practice labels.
+- [x] #810/#811 exact test and accessibility/learning PASS; PWA pending at observation.
+- [ ] New exact CI, separate review of revision 4, physical/audio/rights gates. No import/approval. [Details](HSK1_TASK_BRIDGE_02_REVISION4.md).
+
 ## 2026-12-07 — Dev.20.97 — đi nhanh từ đầu bài kiểm tra
 
 - [x] Thêm hai nút đi nhanh ở đầu bài kiểm tra; 4/4 V8 targeted tests (8191 masks), giữ nguyên dữ liệu.
