@@ -415,6 +415,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const [lessonAttempt,setLessonAttempt]=useState(0);
   const [lessonFocusRequest,setLessonFocusRequest]=useState(0);
   const [mistakeLessonId,setMistakeLessonId]=useState('');
+  const [,refreshPlan]=useState(0);
   const pathPrefix=useId();
   const state=base.state;
   const progress=learningProjection(catalog,state);
@@ -459,8 +460,13 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       {([['plan','Kế hoạch'],['learn','Học bài'],['review','Ôn FSRS'],['mistakes','Lỗi sai'],['settings','Cài đặt']] as const).map(([key,label])=><button key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}
     </div>
     {tab==='plan'&&plan&&<section className="panel"><h2>Kế hoạch hôm nay</h2>
-      <p>{state.minutes} phút · {plan.reviewIds.length} thẻ ôn · {plan.newIds.length} từ mới</p>
-      <p>Còn {plan.remainingDue} thẻ đến hạn ngoài kế hoạch. Đây là ước tính theo Learning Planner, không phải điểm trình độ.</p>
+      <div role="status" aria-atomic="true" data-testid="study-plan-status">
+        <p data-testid="study-plan-estimate">{state.minutes} phút · {plan.reviewIds.length} thẻ ôn · {plan.newIds.length} từ mới</p>
+        <p>Còn {plan.remainingDue} thẻ đến hạn ngoài kế hoạch. Đây là ước tính theo Learning Planner, không phải điểm trình độ.</p>
+        <p data-testid="study-plan-at">Tính lúc: {date(now)}.</p>
+      </div>
+      <p>Hãy cập nhật nếu thời gian đã thay đổi. Lượt ôn được xác định lại khi bắt đầu; cập nhật kế hoạch không thay đổi lượt đang học hoặc ghi tiến độ.</p>
+      <button type="button" onClick={()=>refreshPlan(n=>n+1)}>Cập nhật kế hoạch</button>
       {plan.reviewIds.length>0&&<button onClick={()=>setTab('review')}>Ôn trước</button>}
       {plan.lessonId&&<button onClick={()=>openLesson(plan.lessonId!)}>Học bài được đề xuất</button>}
       {pendingAssessment&&<div>

@@ -850,7 +850,38 @@ try:
             }""",earliest-1)
             try:
                 page.get_by_role('button',name='Kế hoạch',exact=True).click()
+                plan_status=page.get_by_test_id('study-plan-status')
+                plan_estimate=page.get_by_test_id('study-plan-estimate')
+                plan_at=page.get_by_test_id('study-plan-at')
+                refresh_plan=page.get_by_role('button',name='Cập nhật kế hoạch',exact=True)
+                before_text=page.evaluate("(at)=>new Date(at).toLocaleString('vi-VN')",earliest-1)
+                formatted=page.evaluate("(at)=>new Date(at).toLocaleString('vi-VN')",earliest)
+                expect(plan_status).to_have_attribute('role','status')
+                expect(plan_status).to_have_attribute('aria-atomic','true')
+                expect(plan_estimate).to_contain_text('· 0 thẻ ôn ·')
+                expect(plan_at).to_have_text(f'Tính lúc: {before_text}.')
+                expect(page.get_by_role('button',name='Ôn trước',exact=True)).to_have_count(0)
+                assert refresh_plan.bounding_box()['height']>=44
+                route_before=page.url
+                page.evaluate("(at)=>window.__pvtReadinessClock.at=at",earliest)
+                expect(plan_estimate).to_contain_text('· 0 thẻ ôn ·')
+                refresh_plan.focus()
+                refresh_plan.press('Enter')
+                expect(refresh_plan).to_be_focused()
+                expect(plan_estimate).to_contain_text(f'· {at_boundary} thẻ ôn ·')
+                expect(plan_at).to_have_text(f'Tính lúc: {formatted}.')
+                expect(page.get_by_role('button',name='Ôn trước',exact=True)).to_be_visible()
+                expect(page.get_by_role('button',name='Kế hoạch',exact=True)).to_have_attribute('aria-pressed','true')
+                expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(review_revision)
+                assert page.url==route_before
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Plan refresh mobile overflow'
+                page.evaluate("(at)=>window.__pvtReadinessClock.at=at",earliest-1)
+                refresh_plan.click()
+                expect(plan_estimate).to_contain_text('· 0 thẻ ôn ·')
+                expect(plan_at).to_have_text(f'Tính lúc: {before_text}.')
+                expect(page.get_by_role('button',name='Ôn trước',exact=True)).to_have_count(0)
                 page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+                expect(refresh_plan).to_have_count(0)
                 expect(due_estimate).to_have_text('Có 0 thẻ đến hạn; dự kiến 0 thẻ trong lượt mới.')
                 formatted=page.evaluate("(at)=>new Date(at).toLocaleString('vi-VN')",earliest)
                 expect(next_due).to_have_text(f'Lịch ôn tiếp theo: {formatted}.')
@@ -876,7 +907,14 @@ try:
                 expect(readiness).to_have_count(0)
                 expect(refresh_estimate).to_have_count(0)
                 expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+                page.get_by_role('button',name='Kế hoạch',exact=True).click()
+                expect(plan_estimate).to_contain_text('· 0 thẻ ôn ·')
                 page.evaluate("(at)=>window.__pvtReadinessClock.at=at",earliest)
+                refresh_plan.press('Enter')
+                expect(plan_estimate).to_contain_text(f'· {at_boundary} thẻ ôn ·')
+                expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(review_revision)
+                page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+                expect(readiness).to_have_count(0)
                 expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
                 stop_review.click()
                 expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
@@ -895,6 +933,7 @@ try:
             assert export_state()==saved, 'Review readiness changed learner state'
             print('PASS',engine,'review readiness empty/due/future boundary, active-round isolation, 320px and backup parity',flush=True)
             print('PASS',engine,'review readiness explicit keyboard refresh, timestamp, clock boundary/rollback, stop remount and backup parity',flush=True)
+            print('PASS',engine,'plan explicit keyboard refresh, timestamp, due boundary/rollback, active free-round isolation, focus, route and JSON parity',flush=True)
             # Actual bundled runtime must validate the exported state.
             assert page.evaluate("""({saved,catalog})=>{
                 const api=globalThis.PVTReviewRuntime;
