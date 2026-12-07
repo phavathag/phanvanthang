@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 from checkpoint_host_qa import nonlocal_contract
+from checkpoint_history_qa import prepare_history, verify_restored_history
 
 ROOT=Path(__file__).resolve().parents[1]
 DB='pvt-study-preview-v3'
@@ -90,12 +91,19 @@ def contract(browser,base):
         a.get_by_role('button',name='Hiện đáp án').click()
         a.get_by_role('region',name='Thẻ ôn').get_by_role('button',name='Tốt',exact=False).click()
         expect(a.get_by_test_id('study-summary')).to_contain_text('1 lượt ôn FSRS')
+        lesson=json.loads((ROOT/'content/foundation.json').read_text(encoding='utf-8'))['lessons'][0]
+        scores=prepare_history(a,lesson)
         before=export_state(a)
         assert len(before['reviewLog'])==1
+        assert before['completed']==[] and len(before['seen'])==1
+        assert [(x['lessonId'],x['score'],x['total'],x['mistakes']) for x in before['attempts']]==[
+            (lesson['id'],score,len(lesson['questions']),
+             [] if score else [q['id'] for q in lesson['questions']]) for score in scores]
         assert raw(a,DB) is None,'Implicit checkpoint write'
         save(a)
         expect(a.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 1 · Phiên đã được lưu')
-        assert raw(a,DB)['state']==before
+        saved_history=raw(a,DB)
+        assert saved_history['state']==before
         expect(a.get_by_test_id('global-save-state')).to_contain_text('Đã lưu tiến độ.')
         a.get_by_role('link',name='Về Hôm nay (giữ phiên trong bộ nhớ)').click()
         expect(a).to_have_url(base+'#/')
@@ -107,7 +115,10 @@ def contract(browser,base):
         assert a.url==url and export_state(a)==before and raw(a,DB)['state']==before
         a.reload()
         resume(a)
+        verify_restored_history(a,lesson,scores)
+        assert raw(a,DB)==saved_history,'History navigation modified saved checkpoint'
         assert export_state(a)==before,'Checkpoint reload lost data'
+        print('PASS checkpoint recorded history, draft-free restore, page reset, UI-only navigation and FSRS parity',flush=True)
         b=new_page()
         resume(b)
         minutes(a,25)
