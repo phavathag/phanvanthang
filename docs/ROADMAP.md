@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 written speech review request
+
+- [x] Export ten neutral written sentences; 6/6 local tests PASS and 8 blocked controls; keep separate from cloze review.
+- [ ] Obtain actual separate AI responses; preserve raw response and provenance before comparison; verify exact CI and source/rights/device gates.
+- No approval, score, audio test, import, runtime bump, merge or deploy. See [procedure](HSK1_GUIDED_SPEECH_01_BLIND_REVIEW.md).
+
 ## 2026-12-07 — HSK1 guided grammar batch 01 — lexical speech-context screening
 
 - [x] Extend pinned read-only Pinyin checker with opt-in lexical adjacency flags; 8/8 local tests and repeatable private report PASS. Preserve both 学生 readings and mark third-tone grouping for review; no surface pronunciation prediction.

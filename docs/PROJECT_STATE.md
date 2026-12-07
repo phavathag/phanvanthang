@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-07 — HSK1 guided grammar batch 01 — separate written speech review request
+
+New pinned read-only speech exporter, 6/6 self-tests PASS, 8/8 blocked CLI controls, two byte-identical exports, ten neutral written sentences without editorial Pinyin; see [procedure](HSK1_GUIDED_SPEECH_01_BLIND_REVIEW.md). Keep speech reviewer separate from cloze reviewer; no actual independent response or audio assessment. Exact parent #768/#769 test jobs PASS, browser jobs pending at observation. New exact CI pending. Dev.20.93, draft/learner data and production unchanged. See [HANDOFF](HANDOFF.md).
+
 ## 2026-12-07 — HSK1 guided grammar batch 01 — lexical speech-context screening
 
 Read-only opt-in `--private-dir ... --speech-context` extends `scripts/check-hsk1-guided-grammar-pinyin.py`. Local Python 3.13.5 exact blob be670cd92c9730f12573558acf469478d07a06d3c82e0cfc4ced4e7690bec458: 8/8 tests PASS; private report byte-identical to prior run, default private_source_checks:null; 36 locators, 39/41 matching selected readings, 2 retained differences, 52 syllables, 2 third-tone runs, 4 adjacent third-tone edges, 1 不 before fourth tone, 7 vs 5 neutral syllables. Lexical screening only; no surface-tone prediction, approval, import or scoring. Exact parent #766/#767 all 4/4 jobs PASS including PWA artifact readback; new exact CI pending. Runtime Dev.20.93 and production unchanged; no merge/deploy. Remaining independent AI review, source/rights, physical device/audio/IME/native accessibility gates stay open. See [HANDOFF](HANDOFF.md) for evidence and next steps.

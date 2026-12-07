@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — HSK1 written speech review request
+
+- Added pinned read-only written speech review exporter and CI self-test. Ten neutral sentences, no editorial Pinyin, no packet or response committed; 6/6 local tests and repeat export PASS, 8 blocked CLI controls. No runtime change or approval. See [procedure](docs/HSK1_GUIDED_SPEECH_01_BLIND_REVIEW.md).
+
 ## 2026-12-07 — HSK1 guided grammar batch 01 — lexical speech-context screening
 
 - Added optional `--speech-context` to the existing pinned private Pinyin audit; lexical third-tone adjacency, neutral-tone counts and 不 + fourth-tone flags, not spoken-tone predictions. Default output unchanged; 8/8 local tests PASS and private report byte-identical on recheck.
