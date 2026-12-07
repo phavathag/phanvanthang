@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 task bridge 04 — CT06 traditional food menu and preference exchange
+
+- [x] CT06 group XV: 11 source headwords/readings, five menu entries, 6/6 cards, 12 model cases and menu matches; 31 lines/73 tokens, 21/21 V8 negative controls, one deliberate R2 question reuse; neutral packet byte-verified.
+- [x] #818/#819 4/4 jobs PASS; #820/#821 CT05 test and exact ZIP check PASS; browser pending at observation.
+- [ ] Verify new exact CI, actual CT06 textual response, device/audio/rights and owner gates. No import/score/approval. [CT06](HSK1_TASK_BRIDGE_04.md).
+
 ## 2026-12-08 — HSK1 CT05 — actual text review adjudication and listening-record field kit
 
 - [x] Actual CT05 review: 8/8 row and fact/basis comparisons, 8 exact model wordings, 7+1 observations; private receipt hash-bound, independence unverified.
