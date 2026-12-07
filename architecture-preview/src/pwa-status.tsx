@@ -1,6 +1,6 @@
 /** Local isolated build registration. No force-update or automatic reload. */
-import {useEffect,useState} from 'react';
-import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate} from './pwa-registration';
+import {useEffect,useRef,useState} from 'react';
+import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate,focusPwaUpdateStatus} from './pwa-registration';
 declare const __PVT_PWA_BUILD_ID__:string;
 type Status='preparing'|'ready'|'waiting'|'error'|'unsupported';
 const messages:Record<Status,string>={
@@ -14,8 +14,10 @@ export function PwaStatus(){
   const [status,setStatus]=useState<Status>('preparing');
   const [checking,setChecking]=useState(false);
   const [checkMessage,setCheckMessage]=useState('');
-  async function checkUpdate(){
+  const statusRef=useRef<HTMLParagraphElement>(null);
+  async function checkUpdate(origin:HTMLButtonElement){
     if(checking||status!=='ready')return;
+    focusPwaUpdateStatus(origin,statusRef.current);
     setChecking(true);setCheckMessage('');
     try{
       const scope=new URL('./',location.href);
@@ -84,8 +86,8 @@ export function PwaStatus(){
   },[]);
   return <aside className="notice">
     <p data-testid="pwa-build-id">PWA build: {__PVT_PWA_BUILD_ID__}</p>
-    <p aria-live="polite" data-testid="pwa-state">{messages[status]}</p>
-    {status==='ready'&&<button disabled={checking} onClick={()=>void checkUpdate()}>Kiểm tra cập nhật</button>}
+    <p ref={statusRef} role="status" aria-live="polite" aria-atomic="true" tabIndex={-1} data-testid="pwa-state">{checking&&status==='ready'?'Đang kiểm tra cập nhật. Bản hiện tại không bị buộc tải lại.':messages[status]}</p>
+    {status==='ready'&&<button type="button" disabled={checking} onClick={event=>void checkUpdate(event.currentTarget)}>Kiểm tra cập nhật</button>}
     {checkMessage&&<p role="status">{checkMessage}</p>}
   </aside>;
 }

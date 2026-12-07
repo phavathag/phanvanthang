@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate} from '../architecture-preview/src/pwa-registration.ts';
+import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate,focusPwaUpdateStatus} from '../architecture-preview/src/pwa-registration.ts';
 
 const scope='http://127.0.0.1:1234/dist-pwa/';
 const worker=scope+'pvt-architecture-sw.js';
@@ -33,4 +33,48 @@ test('manual update requires owned active controller and no waiting worker',()=>
   for(const value of [null,reg({waiting:owned}),reg({installing:foreign}),reg({active:null,installing:owned})])assert.equal(can(value),false);
   assert.equal(can(reg(),null),false);
   assert.equal(can(reg(),foreign),false);
+});
+
+function updateFocusFixture(){
+  const calls=[],doc={activeElement:null},other={};
+  const status={ownerDocument:doc,isConnected:true,tabIndex:-1,matches:s=>s==='[role="status"]',
+    focus(options){calls.push(['focus',options]);doc.activeElement=this},scrollIntoView(options){calls.push(['scroll',options])}};
+  const panel={contains:n=>n===status};
+  const button={ownerDocument:doc,isConnected:true,disabled:false,matches:()=>false,closest:s=>s==='aside'?panel:null};
+  doc.activeElement=button;
+  return {calls,doc,other,status,panel,button};
+}
+test('focused update button transfers focus to its own status before disabling',()=>{
+  const {calls,doc,status,button}=updateFocusFixture();
+  assert.equal(focusPwaUpdateStatus(button,status),true);
+  assert.equal(doc.activeElement,status);
+  assert.deepEqual(calls,[['focus',{preventScroll:true}],['scroll',{block:'nearest'}]]);
+  assert.equal(focusPwaUpdateStatus(button,status),false);
+  assert.equal(calls.length,2);
+});
+test('unfocused, disabled, detached or wrong status targets do not steal focus',()=>{
+  for(const kind of ['other','disabled','inherited-disabled','detached-button','detached-status','foreign','outside','no-panel','tabindex','role','missing']){
+    const {calls,doc,other,status,panel,button}=updateFocusFixture();
+    if(kind==='other')doc.activeElement=other;
+    if(kind==='disabled')button.disabled=true;
+    if(kind==='inherited-disabled')button.matches=s=>s===':disabled';
+    if(kind==='detached-button')button.isConnected=false;
+    if(kind==='detached-status')status.isConnected=false;
+    if(kind==='foreign')status.ownerDocument={};
+    if(kind==='outside')panel.contains=()=>false;
+    if(kind==='no-panel')button.closest=()=>null;
+    if(kind==='tabindex')status.tabIndex=0;
+    if(kind==='role')status.matches=()=>false;
+    const before=doc.activeElement;
+    assert.equal(focusPwaUpdateStatus(button,kind==='missing'?null:status),false,kind);
+    assert.equal(doc.activeElement,before);
+    assert.deepEqual(calls,[]);
+  }
+});
+test('failed focus never scrolls the PWA status',()=>{
+  const {calls,doc,status,button}=updateFocusFixture();
+  status.focus=options=>calls.push(['focus',options]);
+  assert.equal(focusPwaUpdateStatus(button,status),false);
+  assert.equal(doc.activeElement,button);
+  assert.deepEqual(calls,[['focus',{preventScroll:true}]]);
 });

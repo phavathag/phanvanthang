@@ -15,3 +15,16 @@ export function acceptsPreviewController(controller:WorkerView|null,worker:strin
 export function canCheckPreviewUpdate(reg:RegistrationView|null|undefined,controller:WorkerView|null,scope:string,worker:string):boolean {
   return ownsPreviewRegistration(reg,scope,worker)&&reg.active?.scriptURL===worker&&controller?.scriptURL===worker&&!reg.waiting;
 }
+
+/** Before a manual check disables its button, recover only its current focus. */
+export function focusPwaUpdateStatus(origin:HTMLButtonElement,status:HTMLElement|null):boolean {
+  if(!origin.isConnected||origin.disabled||origin.matches(':disabled'))return false;
+  const doc=origin.ownerDocument;
+  const panel=origin.closest('aside');
+  if(doc.activeElement!==origin||!panel||!status||!status.isConnected||status.ownerDocument!==doc||
+    !panel.contains(status)||status.tabIndex!==-1||!status.matches('[role="status"]'))return false;
+  status.focus({preventScroll:true});
+  if(doc.activeElement!==status)return false;
+  status.scrollIntoView({block:'nearest'});
+  return true;
+}

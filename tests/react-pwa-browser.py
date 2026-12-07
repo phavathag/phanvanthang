@@ -165,6 +165,66 @@ def offline_practice(page,saved):
     print('PASS offline formative 3/3 with matching clear/reselect, mocked listening remote refusal/skip/completion/clear/reselect, unchanged revision/checkpoint/backup; actual audio NOT RUN',flush=True)
 
 
+def manual_update_focus(page,base,engine):
+    # Delay only the update() result; keep the actual registration, controller
+    # and ownership checks. This is focus/feedback QA, not a native update.
+    page.evaluate("""async base=>{
+        const reg=await navigator.serviceWorker.getRegistration(base);
+        const proto=Object.getPrototypeOf(reg);
+        const original=Object.getOwnPropertyDescriptor(proto,'update');
+        if(!original||typeof original.value!=='function')throw Error('Missing update method');
+        const qa={calls:0,settle:null,restore:()=>Object.defineProperty(proto,'update',original)};
+        Object.defineProperty(proto,'update',{...original,value:function(){
+            qa.calls++;
+            const current=this;
+            return new Promise((resolve,reject)=>{
+                qa.settle=ok=>{qa.settle=null;ok?resolve(current):reject(Error('Synthetic update rejection'))};
+            });
+        }});
+        window.__pvtUpdateFocusQA=qa;
+    }""",base)
+    status=page.get_by_test_id('pwa-state')
+    update=page.get_by_role('button',name='Kiểm tra cập nhật',exact=True)
+    unrelated=page.get_by_role('navigation',name='Điều hướng chính').get_by_role('link',name='Hôm nay',exact=True)
+    url=page.url
+    try:
+        expect(status).to_have_attribute('role','status')
+        expect(status).to_have_attribute('tabindex','-1')
+        unrelated.focus()
+        update.evaluate('el=>el.click()')
+        page.wait_for_function('window.__pvtUpdateFocusQA.calls===1')
+        expect(update).to_be_disabled()
+        expect(status).to_contain_text('Đang kiểm tra cập nhật')
+        expect(unrelated).to_be_focused()
+        update.evaluate('el=>el.click()')
+        assert page.evaluate('window.__pvtUpdateFocusQA.calls')==1
+        page.evaluate('window.__pvtUpdateFocusQA.settle(true)')
+        expect(update).to_be_enabled()
+        expect(unrelated).to_be_focused()
+        expect(status).to_contain_text('Service Worker đang điều khiển')
+        expect(page.get_by_text('Đã kiểm tra. Nếu có phiên bản mới',exact=False)).to_be_visible()
+        update.focus()
+        page.keyboard.press('Enter')
+        page.wait_for_function('window.__pvtUpdateFocusQA.calls===2')
+        expect(update).to_be_disabled()
+        expect(status).to_be_focused()
+        expect(status).to_contain_text('Đang kiểm tra cập nhật')
+        unrelated.focus()
+        page.evaluate('window.__pvtUpdateFocusQA.settle(false)')
+        expect(update).to_be_enabled()
+        expect(status).to_contain_text('Service Worker đang điều khiển')
+        expect(page.get_by_text('Không kiểm tra được cập nhật.',exact=False)).to_be_visible()
+        expect(unrelated).to_be_focused()
+        assert page.url==url
+        assert page.evaluate('window.__pvtUpdateFocusQA.calls')==2
+        print('PASS',engine,'manual PWA update focus, unrelated focus, busy and rejection feedback; mocked update result',flush=True)
+    finally:
+        page.evaluate("""()=>{
+            window.__pvtUpdateFocusQA.restore();
+            delete window.__pvtUpdateFocusQA;
+        }""")
+
+
 def contract(browser,engine):
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(PreviewHandler,directory=ROOT))
     Thread(target=server.serve_forever,daemon=True).start()
@@ -208,6 +268,7 @@ def contract(browser,engine):
         assert check.get('actual')==EXPECTED,check
         assert page.evaluate("""async()=>await (await (await caches.open('pvt-unrelated-qa')).match('/unrelated-sentinel')).text()==='keep'""")
         print('PASS',engine,'exact SW scope, relative manifest, SHA-256 of all precached build files',flush=True)
+        manual_update_focus(page,base,engine)
         sibling=context.new_page()
         sibling.goto(origin+'/architecture-preview/dist/')
         expect(sibling.get_by_role('heading',name='Hôm nay',exact=True)).to_be_visible()
