@@ -1,5 +1,10 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 task bridge 03 — CT05 illness notification, intended medical visit and caring dialogue
+
+- [x] CT05 group X: 22/22 lexical rows/readings, 4 cards (full 2×2), 8 model cases, 5 fixed turns; 23 lines/92 tokens, 22/22 V8 negative controls, 7 long lines/0 exact pilot collisions; neutral packet byte-verified.
+- [ ] Exact CI, actual CT05 independent review, pronunciation/audio, physical/rights and release gates; no import/score/approval. [CT05](HSK1_TASK_BRIDGE_03.md).
+
 ## 2026-12-08 — HSK1 task bridge 02 — actual revision 4 review adjudication and field kit
 
 - [x] Actual R4 report: 32/32 row interpretations, 64/64 facts/bases, 8+2 observations, private receipt bound to actual raw SHA-256; exposure declaration, independence unverified.

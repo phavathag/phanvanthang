@@ -1,0 +1,619 @@
+{
+  "format": "pvt-hsk1-task-bridge-03-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activityId": "CT05",
+  "titleVi": "Báo bị bệnh, hỏi dự định đi khám và thăm hỏi",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "taskPdfPage": 7,
+    "taskPrintedPage": 4,
+    "taskGroup": 10,
+    "grammarPdfPages": [
+      386,
+      387,
+      388
+    ],
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "pilotPins": [
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_01.json",
+        "gitBlob": "5fe12fff3a1313e8ed3185868f4f9bd80c55f9d2237c9a1b929505456166fabb"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_02.json",
+        "gitBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_03.json",
+        "gitBlob": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_04.json",
+        "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_02.json",
+        "gitBlob": "8da94e84366a3f3b879fbb3e7648f0ea0ef07a78e4136b75ba74bf940713c468"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_03.json",
+        "gitBlob": "4fad866af7227723d50c005e4445a77f0029e094bfcb20d32934da67ecde09be"
+      }
+    ]
+  },
+  "scenarioRuleVi": "Hai người bạn đang nói chuyện trong tình huống hoàn toàn giả định. Vai người bệnh báo mình bị bệnh và muốn đi bệnh viện khám; vai người bạn hỏi ngày và giờ dự định. Mỗi thẻ chỉ nêu một ngày và một giờ mong muốn, không phải lịch hẹn đã xác nhận hay lời khuyên nên chờ đến lúc đó. Không suy ra bệnh cụ thể, mức độ bệnh hoặc cách điều trị.",
+  "roleInstructionVi": "Chỉ người bệnh nhận một thẻ A–D, người bạn không nhìn thẻ hoặc các đáp án mẫu. Người bệnh nói lời báo bệnh và ý định, người bạn hỏi Q1 rồi Q2; Q1 hỏi ngày (không cần giờ), Q2 hỏi cả buổi và giờ. Sau đó người bạn bày tỏ ý định thăm và nói lời an ủi, người bệnh cảm ơn. Không đưa ngày/giờ đi khám vào lời mở đầu. Không yêu cầu lịch thăm cụ thể hay coi ý định là cam kết. Các câu cố định chỉ là gợi ý giao tiếp, không phải đáp án cho hai câu hỏi.",
+  "vocabulary": [
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "你",
+      "officialSerial": 146,
+      "pdfPage": 83,
+      "pinyin": "nǐ",
+      "cedictLine": 7533,
+      "cedictReading": "ni3",
+      "meaningVi": "bạn"
+    },
+    {
+      "hanzi": "生病",
+      "officialSerial": 183,
+      "pdfPage": 84,
+      "pinyin": "shēngbìng",
+      "cedictLine": 74725,
+      "cedictReading": "sheng1 bing4",
+      "meaningVi": "bị bệnh"
+    },
+    {
+      "hanzi": "了",
+      "officialSerial": 108,
+      "pdfPage": 82,
+      "pinyin": "le",
+      "cedictLine": 4607,
+      "cedictReading": "le5",
+      "meaningVi": "trợ từ cuối câu biểu thị tình trạng mới trong mẫu này"
+    },
+    {
+      "hanzi": "想",
+      "officialSerial": 233,
+      "pdfPage": 85,
+      "pinyin": "xiǎng",
+      "cedictLine": 42623,
+      "cedictReading": "xiang3",
+      "meaningVi": "muốn, có ý định"
+    },
+    {
+      "hanzi": "去",
+      "officialSerial": 167,
+      "pdfPage": 84,
+      "pinyin": "qù",
+      "cedictLine": 18111,
+      "cedictReading": "qu4",
+      "meaningVi": "đi"
+    },
+    {
+      "hanzi": "医院",
+      "officialSerial": 261,
+      "pdfPage": 86,
+      "pinyin": "yīyuàn",
+      "cedictLine": 110896,
+      "cedictReading": "yi1 yuan4",
+      "meaningVi": "bệnh viện"
+    },
+    {
+      "hanzi": "看病",
+      "officialSerial": 100,
+      "pdfPage": 82,
+      "pinyin": "kànbìng",
+      "cedictLine": 78462,
+      "cedictReading": "kan4 bing4",
+      "meaningVi": "đi khám bệnh (vai người bệnh)"
+    },
+    {
+      "hanzi": "哪",
+      "officialSerial": 131,
+      "pdfPage": 83,
+      "pinyin": "nǎ",
+      "cedictLine": 21855,
+      "cedictReading": "na3",
+      "meaningVi": "nào"
+    },
+    {
+      "hanzi": "天",
+      "officialSerial": 207,
+      "pdfPage": 85,
+      "pinyin": "tiān",
+      "cedictLine": 28724,
+      "cedictReading": "tian1",
+      "meaningVi": "ngày"
+    },
+    {
+      "hanzi": "几",
+      "officialSerial": 85,
+      "pdfPage": 82,
+      "pinyin": "jǐ",
+      "cedictLine": 38273,
+      "cedictReading": "ji3",
+      "meaningVi": "mấy"
+    },
+    {
+      "hanzi": "点",
+      "officialSerial": 33,
+      "pdfPage": 80,
+      "pinyin": "diǎn",
+      "cedictLine": 124758,
+      "cedictReading": "dian3",
+      "meaningVi": "giờ (đơn vị giờ)"
+    },
+    {
+      "hanzi": "今天",
+      "officialSerial": 94,
+      "pdfPage": 82,
+      "pinyin": "jīntiān",
+      "cedictLine": 6126,
+      "cedictReading": "jin1 tian1",
+      "meaningVi": "hôm nay"
+    },
+    {
+      "hanzi": "明天",
+      "officialSerial": 130,
+      "pdfPage": 83,
+      "pinyin": "míngtiān",
+      "cedictLine": 53100,
+      "cedictReading": "ming2 tian1",
+      "meaningVi": "ngày mai"
+    },
+    {
+      "hanzi": "上午",
+      "officialSerial": 178,
+      "pdfPage": 84,
+      "pinyin": "shàngwǔ",
+      "cedictLine": 1621,
+      "cedictReading": "shang4 wu3",
+      "meaningVi": "buổi sáng"
+    },
+    {
+      "hanzi": "下午",
+      "officialSerial": 229,
+      "pdfPage": 85,
+      "pinyin": "xiàwǔ",
+      "cedictLine": 1930,
+      "cedictReading": "xia4 wu3",
+      "meaningVi": "buổi chiều"
+    },
+    {
+      "hanzi": "九",
+      "officialSerial": 95,
+      "pdfPage": 82,
+      "pinyin": "jiǔ",
+      "cedictLine": 4291,
+      "cedictReading": "jiu3",
+      "meaningVi": "chín"
+    },
+    {
+      "hanzi": "三",
+      "officialSerial": 173,
+      "pdfPage": 84,
+      "pinyin": "sān",
+      "cedictLine": 1189,
+      "cedictReading": "san1",
+      "meaningVi": "ba"
+    },
+    {
+      "hanzi": "看",
+      "officialSerial": 99,
+      "pdfPage": 82,
+      "pinyin": "kàn",
+      "cedictLine": 78396,
+      "cedictReading": "kan4",
+      "meaningVi": "thăm (trong 看你)"
+    },
+    {
+      "hanzi": "多",
+      "officialSerial": 46,
+      "pdfPage": 81,
+      "pinyin": "duō",
+      "cedictLine": 27366,
+      "cedictReading": "duo1",
+      "meaningVi": "nhiều hơn (trong lời an ủi 多休息)"
+    },
+    {
+      "hanzi": "休息",
+      "officialSerial": 246,
+      "pdfPage": 86,
+      "pinyin": "xiūxi",
+      "cedictLine": 6903,
+      "cedictReading": "xiu1 xi5",
+      "meaningVi": "nghỉ ngơi"
+    },
+    {
+      "hanzi": "谢谢",
+      "officialSerial": 241,
+      "pdfPage": 86,
+      "pinyin": "xièxie",
+      "cedictLine": 102317,
+      "cedictReading": "xie4 xie5",
+      "meaningVi": "cảm ơn"
+    }
+  ],
+  "fixedTurns": [
+    {
+      "id": "CT05-S1",
+      "role": "patient",
+      "function": "disclose",
+      "line": {
+        "zh": "我生病了。",
+        "pinyin": "Wǒ shēngbìng le.",
+        "meaningVi": "Tôi bị bệnh rồi.",
+        "tokens": [
+          "我",
+          "生病",
+          "了"
+        ]
+      }
+    },
+    {
+      "id": "CT05-S2",
+      "role": "patient",
+      "function": "intent",
+      "line": {
+        "zh": "我想去医院看病。",
+        "pinyin": "Wǒ xiǎng qù yīyuàn kànbìng.",
+        "meaningVi": "Tôi muốn đến bệnh viện khám bệnh.",
+        "tokens": [
+          "我",
+          "想",
+          "去",
+          "医院",
+          "看病"
+        ]
+      }
+    },
+    {
+      "id": "CT05-S3",
+      "role": "friend",
+      "function": "visit-intent",
+      "line": {
+        "zh": "我想去看你。",
+        "pinyin": "Wǒ xiǎng qù kàn nǐ.",
+        "meaningVi": "Tôi muốn đến thăm bạn.",
+        "tokens": [
+          "我",
+          "想",
+          "去",
+          "看",
+          "你"
+        ]
+      }
+    },
+    {
+      "id": "CT05-S4",
+      "role": "friend",
+      "function": "comfort",
+      "line": {
+        "zh": "多休息。",
+        "pinyin": "Duō xiūxi.",
+        "meaningVi": "Nghỉ ngơi nhiều nhé. (Lời an ủi trong hội thoại giả định.)",
+        "tokens": [
+          "多",
+          "休息"
+        ]
+      }
+    },
+    {
+      "id": "CT05-S5",
+      "role": "patient",
+      "function": "thanks",
+      "line": {
+        "zh": "谢谢！",
+        "pinyin": "Xièxie!",
+        "meaningVi": "Cảm ơn!",
+        "tokens": [
+          "谢谢"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "CT05-Q1",
+      "purpose": "retrieve-day",
+      "line": {
+        "zh": "你想哪天去看病？",
+        "pinyin": "Nǐ xiǎng nǎ tiān qù kànbìng?",
+        "meaningVi": "Bạn muốn đi khám vào ngày nào?",
+        "tokens": [
+          "你",
+          "想",
+          "哪",
+          "天",
+          "去",
+          "看病"
+        ]
+      }
+    },
+    {
+      "id": "CT05-Q2",
+      "purpose": "retrieve-clock",
+      "line": {
+        "zh": "你想几点去看病？",
+        "pinyin": "Nǐ xiǎng jǐ diǎn qù kànbìng?",
+        "meaningVi": "Bạn muốn đi khám lúc mấy giờ?",
+        "tokens": [
+          "你",
+          "想",
+          "几",
+          "点",
+          "去",
+          "看病"
+        ]
+      }
+    }
+  ],
+  "sequence": [
+    "CT05-S1",
+    "CT05-S2",
+    "CT05-Q1",
+    "answer-Q1",
+    "CT05-Q2",
+    "answer-Q2",
+    "CT05-S3",
+    "CT05-S4",
+    "CT05-S5"
+  ],
+  "variants": [
+    {
+      "id": "A",
+      "day": "今天",
+      "period": "上午",
+      "hour": "九",
+      "rows": [
+        {
+          "zh": "今天",
+          "pinyin": "Jīntiān",
+          "meaningVi": "Hôm nay",
+          "tokens": [
+            "今天"
+          ]
+        },
+        {
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT05-Q1",
+          "line": {
+            "zh": "我想今天去看病。",
+            "pinyin": "Wǒ xiǎng jīntiān qù kànbìng.",
+            "meaningVi": "Tôi muốn đi khám hôm nay.",
+            "tokens": [
+              "我",
+              "想",
+              "今天",
+              "去",
+              "看病"
+            ]
+          }
+        },
+        {
+          "questionId": "CT05-Q2",
+          "line": {
+            "zh": "我想上午九点去看病。",
+            "pinyin": "Wǒ xiǎng shàngwǔ jiǔ diǎn qù kànbìng.",
+            "meaningVi": "Tôi muốn đi khám lúc 9 giờ sáng.",
+            "tokens": [
+              "我",
+              "想",
+              "上午",
+              "九",
+              "点",
+              "去",
+              "看病"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "day": "今天",
+      "period": "下午",
+      "hour": "三",
+      "rows": [
+        {
+          "zh": "今天",
+          "pinyin": "Jīntiān",
+          "meaningVi": "Hôm nay",
+          "tokens": [
+            "今天"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT05-Q1",
+          "line": {
+            "zh": "我想今天去看病。",
+            "pinyin": "Wǒ xiǎng jīntiān qù kànbìng.",
+            "meaningVi": "Tôi muốn đi khám hôm nay.",
+            "tokens": [
+              "我",
+              "想",
+              "今天",
+              "去",
+              "看病"
+            ]
+          }
+        },
+        {
+          "questionId": "CT05-Q2",
+          "line": {
+            "zh": "我想下午三点去看病。",
+            "pinyin": "Wǒ xiǎng xiàwǔ sān diǎn qù kànbìng.",
+            "meaningVi": "Tôi muốn đi khám lúc 3 giờ chiều.",
+            "tokens": [
+              "我",
+              "想",
+              "下午",
+              "三",
+              "点",
+              "去",
+              "看病"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "day": "明天",
+      "period": "上午",
+      "hour": "九",
+      "rows": [
+        {
+          "zh": "明天",
+          "pinyin": "Míngtiān",
+          "meaningVi": "Ngày mai",
+          "tokens": [
+            "明天"
+          ]
+        },
+        {
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT05-Q1",
+          "line": {
+            "zh": "我想明天去看病。",
+            "pinyin": "Wǒ xiǎng míngtiān qù kànbìng.",
+            "meaningVi": "Tôi muốn đi khám ngày mai.",
+            "tokens": [
+              "我",
+              "想",
+              "明天",
+              "去",
+              "看病"
+            ]
+          }
+        },
+        {
+          "questionId": "CT05-Q2",
+          "line": {
+            "zh": "我想上午九点去看病。",
+            "pinyin": "Wǒ xiǎng shàngwǔ jiǔ diǎn qù kànbìng.",
+            "meaningVi": "Tôi muốn đi khám lúc 9 giờ sáng.",
+            "tokens": [
+              "我",
+              "想",
+              "上午",
+              "九",
+              "点",
+              "去",
+              "看病"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "day": "明天",
+      "period": "下午",
+      "hour": "三",
+      "rows": [
+        {
+          "zh": "明天",
+          "pinyin": "Míngtiān",
+          "meaningVi": "Ngày mai",
+          "tokens": [
+            "明天"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT05-Q1",
+          "line": {
+            "zh": "我想明天去看病。",
+            "pinyin": "Wǒ xiǎng míngtiān qù kànbìng.",
+            "meaningVi": "Tôi muốn đi khám ngày mai.",
+            "tokens": [
+              "我",
+              "想",
+              "明天",
+              "去",
+              "看病"
+            ]
+          }
+        },
+        {
+          "questionId": "CT05-Q2",
+          "line": {
+            "zh": "我想下午三点去看病。",
+            "pinyin": "Wǒ xiǎng xiàwǔ sān diǎn qù kànbìng.",
+            "meaningVi": "Tôi muốn đi khám lúc 3 giờ chiều.",
+            "tokens": [
+              "我",
+              "想",
+              "下午",
+              "三",
+              "点",
+              "去",
+              "看病"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

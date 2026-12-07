@@ -128,6 +128,13 @@ jobs:
       - run: node scripts/export-hsk1-task-bridge-02-sheets.mjs --self-test
       - run: node scripts/export-hsk1-task-bridge-02-review.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-02-revision4.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-03.mjs --self-test
+      - name: Verify CT05 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-03.mjs --packet > "$review_tmp/ct05.json"
+          printf '%s  %s\n' '7afffb71caf09c66a09f1d67ea43501dbebd00f4c13a171e93dcb197686231de' "$review_tmp/ct05.json" | sha256sum --check
       - run: node scripts/export-hsk1-task-bridge-02-revision4.mjs --self-test
       - name: Verify HSK1 revision 4 exported bytes
         run: |
