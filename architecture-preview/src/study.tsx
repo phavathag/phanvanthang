@@ -17,6 +17,7 @@ import type {FormativeRound} from './formative-round';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
+import {lessonProgress} from './lesson-progress';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
 import {MAX_BACKUP_BYTES} from '../../src/backup-input';
@@ -294,6 +295,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const [lessonId,setLessonId]=useState(catalog.lessons[0].id);
   const [lessonAttempt,setLessonAttempt]=useState(0);
   const [lessonFocusRequest,setLessonFocusRequest]=useState(0);
+  const pathPrefix=useId();
   const state=base.state;
   const progress=learningProjection(catalog,state);
   const plan=planSession(catalog,progress,Date.now());
@@ -345,7 +347,17 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       {!plan.lessonId&&!plan.reviewIds.length&&!pendingAssessment&&<button onClick={()=>setTab('learn')}>Xem bài học</button>}
     </section>}
     {tab==='learn'&&<>
-      <section className="panel"><h2>Lộ trình phiên học</h2>{catalog.lessons.map(l=><p key={l.id}><button disabled={!isUnlocked(catalog,progress,l.id)} onClick={()=>openLesson(l.id)}>{l.title}{state.completed.includes(l.id)?' · Hoàn thành':!isUnlocked(catalog,progress,l.id)?' · Đang khóa':''}</button></p>)}</section>
+      <section className="panel" aria-label="Lộ trình phiên học"><h2>Lộ trình phiên học</h2>
+        <p>Tiến độ phản ánh mẫu từ đã gặp, thẻ ôn hiện có và trạng thái hoàn thành bài trong phiên; không phải mức độ thành thạo hay số thẻ đến hạn.</p>
+        {catalog.lessons.map(l=>{
+          const unlocked=isUnlocked(catalog,progress,l.id),summary=lessonProgress(l,state,unlocked);
+          const current=lessonId===l.id,descriptionId=pathPrefix+'-'+l.id;
+          return <div key={l.id} data-testid="study-path-row" data-lesson-id={l.id}>
+            <button disabled={!unlocked} aria-current={current?'true':undefined} aria-describedby={descriptionId} onClick={()=>openLesson(l.id)}>{l.title}{summary.status==='completed'?' · Hoàn thành':summary.status==='locked'?' · Đang khóa':''}</button>
+            <p id={descriptionId} data-testid="study-path-progress">{current?'Đang xem · ':''}{summary.text}</p>
+          </div>;
+        })}
+      </section>
     </>}
     {lesson&&<StudyLesson key={lesson.id+':'+lessonAttempt} catalog={catalog} store={store} base={base} lesson={lesson} active={tab==='learn'} focusRequest={lessonFocusRequest}/>}
     <SmartReview catalog={catalog} store={store} active={tab==='review'} baseRevision={base.revision}/>

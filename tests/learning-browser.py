@@ -80,8 +80,28 @@ try:
             expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision)
             assert page.url==route
             expect(page.get_by_role('button',name=SECOND['title']+' · Đang khóa',exact=True)).to_be_disabled()
-            for _ in FIRST['words']:
+            path_region=page.get_by_role('region',name='Lộ trình phiên học',exact=True)
+            def path_row(lesson):
+                return path_region.locator('[data-lesson-id="'+lesson['id']+'"]')
+            def expect_path(lesson,status,seen,scheduled,current=False):
+                row=path_row(lesson)
+                button=row.get_by_role('button')
+                summary=row.get_by_test_id('study-path-progress')
+                size=len(lesson['words'])
+                prefix='Đang xem · ' if current else ''
+                expect(summary).to_have_text(f'{prefix}{status} · Đã gặp {seen}/{size} mẫu từ · Có thẻ ôn {scheduled}/{size}.')
+                expect(button).to_have_attribute('aria-describedby',summary.get_attribute('id'))
+                if current:
+                    expect(button).to_have_attribute('aria-current','true')
+                else:
+                    expect(button).not_to_have_attribute('aria-current','true')
+                expect(path_region.locator('button[aria-current="true"]')).to_have_count(1)
+            expect_path(FIRST,'Chưa bắt đầu',0,0,True)
+            expect_path(SECOND,'Đang khóa',0,0)
+            for count,_ in enumerate(FIRST['words'],1):
                 page.get_by_role('button',name='Đánh dấu đã học',exact=True).first.click()
+                expect_path(FIRST,'Đã gặp đủ từ, chưa hoàn thành' if count==len(FIRST['words']) else 'Đang học',count,count,True)
+                expect_path(SECOND,'Đang khóa',0,0)
             expect(page.get_by_test_id('study-summary')).to_contain_text('Đã gặp 6 mẫu từ')
             revision=page.locator('p').filter(has_text='Revision phiên ').inner_text()
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
@@ -240,6 +260,8 @@ try:
             expect(result_status).to_have_attribute('tabindex','-1')
             expect(result_status).to_be_focused()
             expect(backup_status).to_have_text('')
+            expect_path(FIRST,'Đã gặp đủ từ, chưa hoàn thành',len(FIRST['words']),len(FIRST['words']),True)
+            expect_path(SECOND,'Đang khóa',0,0)
             first_grade=export_state()
             assert len(first_grade['state']['attempts'])==len(before_answers['state']['attempts'])+1, 'Double activation recorded duplicate attempts'
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
@@ -306,6 +328,8 @@ try:
             expect(result_status).to_be_focused()
             expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
             expect(page.get_by_role('button',name=SECOND['title'],exact=True)).to_be_enabled()
+            expect_path(FIRST,'Hoàn thành',len(FIRST['words']),len(FIRST['words']),True)
+            expect_path(SECOND,'Chưa bắt đầu',0,0)
             after_grade=export_state()
             reset=page.get_by_role('button',name='Làm lại bài trong phiên',exact=True)
             retry_order = retry_with_known_order(page, fields, reset, FIRST['id'])
@@ -324,6 +348,8 @@ try:
             # An actual lesson change starts a new draft, even when returning to the old lesson.
             page.get_by_role('button',name=SECOND['title'],exact=True).press('Enter')
             expect(page.get_by_test_id('study-lesson').get_by_role('heading',name=SECOND['title'],exact=True)).to_be_focused()
+            expect_path(FIRST,'Hoàn thành',len(FIRST['words']),len(FIRST['words']))
+            expect_path(SECOND,'Chưa bắt đầu',0,0,True)
             expect(progress).to_contain_text('Đã trả lời 0/')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             page.get_by_role('button',name=FIRST['title']+' · Hoàn thành',exact=True).press('Enter')
@@ -333,6 +359,9 @@ try:
             assert export_state()==after_grade
             print('PASS',engine,'assessment draft and result across tabs, one write, explicit retry and lesson boundary, keyboard choice and backup parity',flush=True)
             print('PASS',engine,'explicit lesson entry focus, generic tab focus, same-lesson draft and backup parity',flush=True)
+            expect_path(FIRST,'Hoàn thành',len(FIRST['words']),len(FIRST['words']),True)
+            expect_path(SECOND,'Chưa bắt đầu',0,0)
+            print('PASS',engine,'per-lesson progress, actual completion, selected lesson and backup parity',flush=True)
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('0 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             expect(notebook.locator('article[data-question-id]')).to_have_count(0)
