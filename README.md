@@ -4,6 +4,7 @@ Website: https://phavathag.github.io/phanvanthang/
 Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
 ## Bắt đầu tại đây (DEV — 2026-12-07)
+- [HSK1 chính tả Pinyin và đề xuất G08](docs/HSK1_GUIDED_GRAMMAR_01_DICTIONARY_EVIDENCE.md): đối chiếu 10 câu với GB/T 16159-2012, 7/7 locator/cách đọc CC-CEDICT cho đề xuất sửa trùng ví dụ, chưa áp dụng. #788/#789 4/4 jobs PASS; Dev.20.96 giữ nguyên, chưa phản biện độc lập hoặc nhập.
 - [Kiểm định cặp ZIP bằng công cụ đã ghim](docs/HANDOFF.md): Dev.20.19 và 20.20 riêng, pinned verify-pair CLI 2/2 PASS, HTTP 138/138 GET PASS, hai bộ ZIP kiểm định/launcher bàn giao qua chat. Chưa nghiệm thu thiết bị. Dev.20.96 giữ nguyên; #788/#789 312/312 core mỗi job, browser PWA pending.
 - Dev.20.96 — chỉ báo PWA sẵn sàng khi worker active và controller thuộc đúng bản; 12/12 local tests, strict helper TS PASS; #784/#785 4/4 jobs PASS, kiểm thử browser mới pending. Không đổi candidate/dữ liệu. [HANDOFF](docs/HANDOFF.md).
 - [Khôi phục ZIP nghiệm thu đã ghim](docs/HANDOFF.md): tải đủ 4 ZIP Dev.20.19/20.20, kiểm SHA-256/CRC/inventory 71/71 mỗi ZIP; người dùng cần lưu riêng trước hạn, chưa chạy verify-pair ghim trên máy nghiệm thu. #782/#783 4/4 jobs PASS, Dev.20.95 giữ nguyên.

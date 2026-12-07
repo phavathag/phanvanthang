@@ -139,3 +139,51 @@ Hai mục giữ nguyên khóa và câu trong bản nháp đã ghim. Cần phản
 Actual local Python 3.13.5: exact checker Git blob `c2833310c848b680a876806672c6b66fe622ee10f7441da0904d044b60ff80a0` (16506 bytes), 9/9 unittest PASS; actual `--private-dir /mnt/data --all-options` output byte-identical to prior 695-byte report SHA-256 `f45afa5f2f095d2f9e772b00ae84fb16d1d4ee3aedb954d237e3e9ddc046bfcf`. Exact draft SHA-256 `df7af821135d51d50217a2e868cbd84ccd537a6f86fda1c5b2ce8f6fb4c24acd`; 36/36 locators, 30 fills, 123 token occurrences, 153 selected numbered dictionary units, 39/41 candidate token readings match; two known 学生 differences retained. No new PDF read, no audio or physical device test. No independent response received in this session; this is same-exposed author-side work. No draft, tool, catalog or runtime changes; do not publish private sources/packets/response or raw definitions.
 
 Exact parent `d942f0c6669a7d024162979f1851a8605b708adba72b07595920c8ed26b13887` [#778](https://github.com/phavathag/phanvanthang/actions/runs/47808966614)/[#779](https://github.com/phavathag/phanvanthang/actions/runs/47808978301) 4/4 jobs completed/success (test 146594140309/146594180851, browser 146594139443/146594181399), Pinyin self-test/default, receipt self-test/template smoke, accessibility, learning, PWA normal/update and artifact readback steps PASS. Exact preceding #776/#777 likewise 4/4 jobs PASS. New exact CI pending. Runtime Dev.20.94 unchanged. No approval/import/score/merge/deploy/migration or additional cost. See [HANDOFF](HANDOFF.md).
+
+## 8. Chính tả Pinyin theo GB/T 16159-2012 — 2026-12-07
+
+AUTHOR-SIDE / SAME EXPOSED AI SESSION / NOT INDEPENDENT / NOT IMPORTED / NOT APPROVED / NO SCORE. Có nội dung khóa và phương án sửa, không gửi cho reviewer Q/S trước khi capture phản hồi.
+
+### 8.1. Nguồn truy xuất và giới hạn
+
+- [Cơ sở dữ liệu tiêu chuẩn SAMR](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5645BD8DB9D8D73053AD3A2397E15E74) ghi GB/T 16159-2012 《汉语拼音正词法基本规则》 hiện hành (发布日期 2012-06-29, 实施日期 2012-10-01). [Hồ sơ tiêu chuẩn quốc gia](https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=71F772D7E196D3A7E05397BE0A0AB82A) xác nhận loại tiêu chuẩn khuyến nghị. [Thông báo Bộ Giáo dục Trung Quốc 2012-07-17](https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/201207/t20120717_139437.html) xác nhận phạm vi chính tả và bản thay thế 1996.
+- Đọc nội dung điều khoản qua [bản chép HTML BabelStone](https://www.babelstone.co.uk/CJK/GBT16159-2012.html) và đối chiếu [trang Đại học Sư phạm Hà Nam](https://www.htu.edu.cn/yw/2018/1008/c14252a129573/page.htm). Các số điều dưới đây theo bản chép thứ nhất; trang trường đánh số riêng (ví dụ 6.1.9.1 tương ứng mục 1.9.1). Cả hai truy xuất ngày 2026-12-07. Đây là hai bản trình bày cùng tiêu chuẩn, không phải hai chuẩn độc lập; chưa xác minh byte hoặc hình ảnh bản PDF tiêu chuẩn chính thức. Không phân phối bản sao tiêu chuẩn.
+- Phân biệt chính tả theo từ với phân đoạn locator kỹ thuật, thanh từ điển với thanh trong lời nói, và chuẩn chính tả với chuẩn cấp độ HSK. Không dùng tiêu chuẩn này để quyết định nghĩa, cách đọc ưu tiên theo vùng, phát âm âm thanh, độ khó, tính duy nhất của đáp án hoặc quyền sử dụng đề cương. Không đọc lại PDF HSK trong lượt này.
+
+### 8.2. Đối chiếu mười câu ứng viên
+
+| ID | Điều khoản trọng tâm | Nhận định biên tập có giới hạn |
+|---|---|---|
+| G01 | 5.1–5.2, 6.1.4.1 | Tách đại từ, hệ từ và danh từ; giữ cách viết liền từ chỉ học sinh. Khác biệt thanh thứ hai của 学生 giữa nguồn vẫn mở. |
+| G02 | 6.1.4.1, 6.1.2.3 | Tách đại từ và động từ; tách động từ với danh từ máy tính. Không đổi dấu thanh 3 theo một quy tắc máy móc. |
+| G03 | 6.1.4.1, 6.1.9.2, 6.5.1 | Trợ từ hỏi viết tách, không đánh dấu thanh nhẹ. |
+| G04 | 6.1.2.3, 6.1.4.1, 5.1, 6.5.1 | Đại từ nghi vấn đứng riêng với động từ; giữ hai âm tiết của 什么 trong cùng từ. |
+| G05 | 5.5, 6.1.4.1, 6.1.6 | Hậu tố 们 viết cùng đại từ; phó từ phạm vi viết tách với hệ từ. Khác biệt 学生 chưa phân xử. |
+| G06 | 6.1.7, 6.1.2.3 | Viết tách giới từ và địa điểm; viết tách 看 và 书 trong cách phân tích động từ–tân ngữ của câu này, không khẳng định mọi cách phân tích từ ghép đều sai. |
+| G07 | 5.1–5.2, 6.1.6, 6.1.2.3, 6.5.1 | 妹妹 và 正在 giữ nguyên từng đơn vị từ; phó từ, động từ và tân ngữ tách nhau. |
+| G08 | 6.1.9.1, 6.5.1 | Cách viết tách wǒ de phù hợp; cũng được phép viết wǒde sau đại từ một âm tiết. Phát hiện trùng câu minh họa tiêu chuẩn, xem 8.3. |
+| G09 | 6.1.5.6, 6.1.2.3 | Tách số từ và lượng từ; danh từ riêng một đơn vị. Bốn thanh 3 liên tiếp trong chuỗi ghi từ điển không xác lập bốn thanh bề mặt khi nói. |
+| G10 | 6.1.6, 6.5.2 | Giữ bù trong bản chính tả thanh gốc; bản phục vụ dạy phát âm có thể ghi biến điệu bú trước qù. Không ghi hai kiểu lẫn nhau trong một trường dữ liệu. |
+
+Đọc lại cả 10 dòng Pinyin của JSON tại exact parent `b4af8eec0d3a53051bbd57a48bd8125a092287c8a0a81973c0f669152ff5930f`, Git blob `77613ac5465ab0b97c13577f03cafdf09383e4aa10a43acf42aa47ace200e919`. Đối chiếu tay các điều trên: chưa thấy điểm bắt buộc sửa ranh giới từ trong 10 ứng viên theo cách phân tích hiện tại; có một lựa chọn viết liền hợp lệ ở G08. Kiểm tra JavaScript thực trên nội dung connector: 10/10 số đơn vị tách bằng khoảng trắng khớp stemIds (41 đơn vị tổng), 10/10 chữ đầu viết hoa, 10/10 dấu kết câu khớp (theo 6.3.1 và 6.7), 10/10 điền khóa tái tạo câu. Đây là kiểm cấu trúc và đối chiếu biên tập có giới hạn, không phải chứng minh chính tả/ngữ âm tuyệt đối. Không tạo auto-score hoặc thêm quy tắc chấm lựa chọn viết liền/tách.
+
+### 8.3. Trùng ví dụ và đề xuất sửa G08 — chưa áp dụng
+
+Câu G08 hiện hành và Pinyin viết tách trùng ví dụ minh họa tại 6.1.9.1 trong bản chép BabelStone và mục 1.9.1 trên trang trường. Câu ngắn thông dụng có thể được viết trùng độc lập; phát hiện trùng không chứng minh sao chép hoặc vi phạm bản quyền. Tuy vậy, không gọi câu này độc nhất/nguyên gốc theo nghĩa chưa xuất hiện ở nguồn khác. Đề nghị giữ hồ sơ ghim để đối chiếu và dùng phương án khác khi có quyết định sửa, sau phản biện. Chưa thực hiện rà trùng toàn bộ kho nguồn hoặc tìm kiếm toàn văn cả 10 câu.
+
+Đề xuất phía tác giả: giữ mục tiêu 结构助词 的1, thay danh từ 书 bằng 电脑 đã có sẵn trong lexicalEvidence (35). Chưa tạo phiên bản draft mới.
+
+| Trường | Đề xuất |
+|---|---|
+| instructionVi | Nói đây là máy tính của mình, dùng trợ từ nối người sở hữu với danh từ. |
+| cloze | 这是我_电脑。 |
+| sentence | 这是我的电脑。 |
+| pinyin | Zhè shì wǒ de diànnǎo. |
+| meaningVi | Đây là máy tính của tôi. |
+| explanationVi | 的 nối 我 với 电脑 thành cụm sở hữu; 吗 là trợ từ hỏi, 了 không diễn đạt quan hệ sở hữu ở vị trí này. |
+| stemIds | [279,188,221,null,35] |
+| optionIds, options, candidateAnswer | Giữ [115,108,30], thứ tự ba phương án và khóa cũ. |
+
+Kiểm JavaScript proposal trong bộ nhớ: stemIds tái tạo cloze chính xác, khóa tái tạo sentence, tất cả optionIds khớp đầu mục, năm đơn vị Pinyin, không trùng câu với chín ứng viên khác của lô, 0 ID từ vựng tham chiếu mới. Không lưu proposal vào JSON ghim. Python 3.13.5 `-I -B -S` đọc đúng CC-CEDICT 9884470 bytes, SHA-256 `0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c` trước/sau: 7/7 cặp locator/cách đọc chọn khớp (这 107959 zhe4; 是 53521 shi4; 我 43991 wo3; 的 77293 de5; 电脑 117437 dian4 nao3; 吗 23039 ma5; 了 4607 le5). Không sao chép nghĩa hoặc ví dụ từ điển. Các locator HSK của 电脑 (35, trang 80) và các từ khác giữ từ draft đã ghim; không tuyên bố kiểm lại trang nguồn chính thức. Phương án sửa vẫn cần kiểm tra nghĩa, nhiễu, độ tự nhiên, nguồn/rights và phản biện riêng; không bảo đảm câu mới chưa từng xuất hiện ở nơi khác.
+
+Bảo toàn draft, Q/S neutral packets và receipt tooling, không sửa khóa/gói đang chờ phản hồi; không gửi ghi chú này cho phiên phản biện. Nếu sau này duyệt một phiên bản sửa, tạo revision mới, tái lập gói và evidence tương ứng, không tự repin receipt cũ. Chưa có phản hồi AI độc lập hoặc audio thực; không nhập/chấm/phê duyệt.

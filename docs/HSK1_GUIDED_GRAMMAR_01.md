@@ -21,6 +21,8 @@
 
 ID G01–G10 là ID cục bộ bản nháp, không phải ID người học hay ID câu chính thức. Các số trong stemIds/optionIds chỉ tham chiếu hàng từ vựng trong PDF đã ghim. Không thay thế 16 câu nguồn bị cách ly hoặc 6 bản sửa trước đó.
 
+**Lưu ý biên tập 2026-12-07:** đối chiếu GB/T 16159-2012 phát hiện câu G08 trùng ví dụ minh họa của tiêu chuẩn; không suy diễn sao chép nhưng không khẳng định độc nhất. Xem [ghi chú chính tả và đề xuất sửa chưa áp dụng](HSK1_GUIDED_GRAMMAR_01_DICTIONARY_EVIDENCE.md#8-chính-tả-pinyin-theo-gbt-16159-2012--2026-12-07). Bản JSON và gói phản biện đã ghim giữ nguyên.
+
 ## Nguồn và kết quả đối chiếu
 
 - PDF Project 新版HSK考试大纲1219.pdf, SHA-256 d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad, 406 trang; trực quan trang vật lý 386–387 (trang in 383–384), 36 dải hàng từ vựng trên trang vật lý 80–87. Đếm trang từ 1.

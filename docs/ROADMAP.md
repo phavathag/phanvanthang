@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 orthography evidence and G08 proposal
+
+- [x] Compare ten pinned candidate sentences with selected GB/T 16159-2012 clauses; actual connector 10/10 structure checks, 41 word units, 7/7 exact private dictionary locator/reading checks for G08 proposal.
+- [x] Record G08 overlap with a short standard example and an unapplied alternate using existing reference ID; preserve draft, neutral packets and keys. No inference of copying or new approval.
+- [x] Exact #788/#789 4/4 jobs PASS, both readiness browser markers and artifact readback in actual logs.
+- [ ] Obtain actual separate AI reviews before comparing/adjudicating G08, 学生, oral tones; verify remaining #790/#791 and new exact CI, source/rights/device gates. No runtime or candidate change. See [evidence](HSK1_GUIDED_GRAMMAR_01_DICTIONARY_EVIDENCE.md).
+
 ## 2026-12-07 — pinned external pair verification and portable launch kits
 
 - [x] Re-run exact pinned verify-pair CLI on both separate original pairs; 2/2 PASS, 8/8 negative controls rejected.

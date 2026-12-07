@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 orthography evidence
+
+- Compare ten pinned sentences against selected GB/T 16159-2012 clauses; document G08 example overlap and an unapplied alternate; 10/10 structure and 7/7 exact dictionary locator/reading checks. No draft/key/packet change, independent review or approval.
+- Exact #788/#789 4/4 jobs PASS, Chromium/WebKit readiness and artifact readback markers. #790/#791 tests and accessibility/learning PASS at observation, PWA pending; Dev.20.96 unchanged. No import/merge/deploy.
+
 ## 2026-12-07 — pinned external pair verification
 
 - Exact pinned CLI and localhost launcher verified both original Dev.20.19 and separate Dev.20.20 pairs; 2/2 verify-pair, 138/138 GET and 8/8 negative CLI controls PASS; delivered two separate byte-checked portable verification/launcher kits in chat. Not full desktop kits or device approval.
