@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 task bridge 02 — neutral packet delivery and private receipt intake
+
+- Deliver exact 4406-byte neutral JSON in chat; add read-only hash-bound private receipt intake, 16 row interpretations/32 cases/8 observations, exposure declarations; actual local 2 positive +25 negative in-memory, 1+7 CLI synthetic controls PASS. No actual response or approval.
+- CI #806/#807 test jobs PASS, browsers pending at observation; new exact CI pending. Runtime and draft bytes unchanged.
+
 ## 2026-12-07 — HSK1 task bridge 02 — neutral review input
 
 - Add read-only `scripts/export-hsk1-task-bridge-02-review.mjs` and exact source pin, CI self-test. Neutral scenario/Hanzi only, 8 questions/8 cards/16 rows/32 cases, no models/gloss/Pinyin or author review; V8 18/18 negative controls, field isolation and deterministic PASS.

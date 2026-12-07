@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 task bridge 02 — neutral packet delivery and private receipt intake
+
+- [x] Exact neutral file 4406 bytes/hash reproduced and delivered; source/exporter Git blob pins recomputed.
+- [x] Private receipt checker: 16 interpretations/32 cases/8 question observations; 2+25 in-memory and 1+7 CLI synthetic controls PASS; blank receipt template rejected.
+- [x] #806/#807 exact test jobs PASS, 312 core/19 FSRS; 2/4 total at observation.
+- [ ] Verify remaining and new exact CI, actual separate response and manual transcription comparison, rights/physical/audio gates before integration. No score or approval. [Receipt intake](HSK1_TASK_BRIDGE_02.md#8-tiếp-nhận-phản-biện-riêng).
+
 ## 2026-12-07 — HSK1 task bridge 02 — neutral review input
 
 - [x] Exact prior #804/#805 4/4 jobs PASS; exporter CLI, browser and artifact verification complete.

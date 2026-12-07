@@ -127,6 +127,20 @@ jobs:
       - run: node scripts/check-hsk1-task-bridge-02.mjs --self-test
       - run: node scripts/export-hsk1-task-bridge-02-sheets.mjs --self-test
       - run: node scripts/export-hsk1-task-bridge-02-review.mjs --self-test
+      - name: Check HSK1 task bridge review receipt intake
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/export-hsk1-task-bridge-02-review.mjs --packet > "$review_tmp/packet.json"
+          python3 -I -B -S scripts/check-hsk1-task-bridge-02-receipt.py --self-test "$review_tmp/packet.json"
+          python3 -I -B -S scripts/check-hsk1-task-bridge-02-receipt.py --template "$review_tmp/packet.json" > "$review_tmp/template.json"
+          python3 -I -B -S -c 'import json,sys; d=json.load(open(sys.argv[1],encoding="utf-8")); assert d["status"]=="TEMPLATE_NOT_SUBMITTED" and d["rawResponseSha256"] is None and len(d["cards"])==8 and sum(len(c["answers"]) for c in d["cards"])==32 and len(d["questions"])==8 and all(a["outcome"] is None for c in d["cards"] for a in c["answers"])' "$review_tmp/template.json"
+          printf '%s\n' 'SYNTHETIC TEST ONLY' > "$review_tmp/raw.txt"
+          if python3 -I -B -S scripts/check-hsk1-task-bridge-02-receipt.py --check "$review_tmp/packet.json" "$review_tmp/raw.txt" "$review_tmp/template.json"; then
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
       - run: python3 -S scripts/check-hsk-sample-archive.py --self-test
       - run: node scripts/check-hsk1-l3-quantity-candidate.mjs
       - run: node scripts/check-hsk1-l3-quantity-weather-candidate.mjs
