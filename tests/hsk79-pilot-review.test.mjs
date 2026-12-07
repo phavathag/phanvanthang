@@ -1,5 +1,11 @@
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import assert from "node:assert/strict";
+import { packetFingerprint } from "../scripts/hsk79-review-receipt.mjs";
 import { extractBlindReview } from "../scripts/prepare-hsk79-pilot-review.mjs";
 
 function runPilotTests(markdown) {
@@ -34,4 +40,35 @@ test("actual pilot blind packet and malformed-input rejection", () => {
   const markdown = readFileSync(new URL("../docs/HSK79_READING_REMEDIATION_PILOT.md", import.meta.url), "utf8");
   const count = runPilotTests(markdown);
   if (count !== 24) throw new Error("Unexpected assertion count");
+});
+
+test("CLI emits exact packet fingerprint and verifies synthetic receipt without answer key", () => {
+  const markdown = readFileSync(new URL("../docs/HSK79_READING_REMEDIATION_PILOT.md", import.meta.url), "utf8");
+  const packet = extractBlindReview(markdown);
+  const sha = packetFingerprint(packet);
+  const cli = fileURLToPath(new URL("../scripts/prepare-hsk79-pilot-review.mjs", import.meta.url));
+  const run = (...args) => spawnSync(process.execPath, [cli, ...args], {encoding:"utf8"});
+  const output = run();
+  assert.equal(output.status,0);
+  assert.equal(output.stderr,"");
+  assert.equal(output.stdout,"Packet SHA-256: "+sha+"\n\n"+packet);
+  const blocks = packet.split(/^## (PILOT-[AB])\n\n/m);
+  const receipt = {packetSha256:sha,responses:[1,3].flatMap(i=>[1,2,3].map(question=>({pilot:blocks[i],question,answer:"A",evidence:blocks[i+1].split("\n\n")[0],ambiguity:"Synthetic only",distractors:"Synthetic only",language:"Synthetic only"})))};
+  const dir = mkdtempSync(join(tmpdir(),"pvt-hsk79-receipt-"));
+  try {
+    const path = join(dir,"receipt.json");
+    writeFileSync(path,JSON.stringify(receipt));
+    const valid = run("--verify-receipt",path);
+    assert.equal(valid.status,0);
+    assert.equal(valid.stderr,"");
+    assert.deepEqual(JSON.parse(valid.stdout),{questions:6,unanswered:0,status:"STRUCTURE_ONLY_NOT_APPROVED"});
+    receipt.packetSha256="0".repeat(64);
+    writeFileSync(path,JSON.stringify(receipt));
+    const invalid = run("--verify-receipt",path);
+    assert.equal(invalid.status,1);
+    assert.equal(invalid.stdout,"");
+    assert.equal(invalid.stderr,"BLOCKED: invalid or unavailable pilot source or receipt\n");
+  } finally {
+    rmSync(dir,{recursive:true,force:true});
+  }
 });

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { packetFingerprint, validatePhaseAReceipt } from "./hsk79-review-receipt.mjs";
 
 // Fixed Markdown format of the two original teaching drafts; not a general parser.
 export function extractBlindReview(markdown) {
@@ -43,11 +44,18 @@ export function extractBlindReview(markdown) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    if (process.argv.length !== 2) throw new Error("No arguments accepted");
+    const verify = process.argv.length === 4 && process.argv[2] === "--verify-receipt";
+    if (process.argv.length !== 2 && !verify) throw new Error("Invalid arguments");
     const source = readFileSync(new URL("../docs/HSK79_READING_REMEDIATION_PILOT.md", import.meta.url), "utf8");
-    process.stdout.write(extractBlindReview(source));
+    const packet = extractBlindReview(source);
+    if (verify) {
+      const receipt = JSON.parse(readFileSync(process.argv[3], "utf8"));
+      process.stdout.write(JSON.stringify(validatePhaseAReceipt(packet, receipt)) + "\n");
+    } else {
+      process.stdout.write("Packet SHA-256: " + packetFingerprint(packet) + "\n\n" + packet);
+    }
   } catch {
-    process.stderr.write("BLOCKED: invalid or unavailable pilot source\n");
+    process.stderr.write("BLOCKED: invalid or unavailable pilot source or receipt\n");
     process.exitCode = 1;
   }
 }
