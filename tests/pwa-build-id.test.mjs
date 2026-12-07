@@ -29,3 +29,40 @@ test('checked-out PWA build ID matches the application constant for both variant
   assert.equal(pwaBuildId(source),PREVIEW_BUILD_ID);
   assert.equal(pwaBuildId(source,'1'),PREVIEW_BUILD_ID+'-update-qa');
 });
+
+
+// Guard the active continuation paths, not historical candidate versions or CI evidence.
+function assertHandoffContinuation(body,expected) {
+  const current=body.match(/^- Current milestone — [^\r\n]+/gm)??[];
+  const runtime=body.match(/^- Runtime DEV hiện tại[^\r\n]*/gm)??[];
+  const next=body.match(/^1\. Kiểm HEAD\/PR #2 và CI[^\r\n]*/gm)??[];
+  if(current.length!==1||runtime.length!==1||next.length!==1)throw Error('Expected one current milestone, runtime pointer and next CI step');
+  const runtimeMilestone=/^- Current milestone — (dev\.\d+\.\d+):/i.exec(current[0]);
+  if(runtimeMilestone&&runtimeMilestone[1].toLowerCase()!==expected)throw Error('Current runtime milestone does not match PREVIEW_BUILD_ID');
+  for(const line of [runtime[0],next[0]]){
+    if(/\bdev\.\d+\.\d+\b/i.test(line)||!line.includes('mục 1')||!line.includes('PREVIEW_BUILD_ID'))throw Error('Continuation must refer to section 1 and source build ID, not a copied runtime version');
+  }
+}
+
+test('HANDOFF current runtime and continuation pointers follow the checked-out source',()=>{
+  const handoff=readFileSync(new URL('../docs/HANDOFF.md',import.meta.url),'utf8');
+  assertHandoffContinuation(handoff,PREVIEW_BUILD_ID);
+});
+
+test('HANDOFF permits a content-only checkpoint while retaining source-derived runtime',()=>{
+  const fixture=(id="Dev.20.79")=>`- Current milestone — ${id}: runtime milestone\n- Runtime DEV hiện tại: PREVIEW_BUILD_ID, mục 1\n1. Kiểm HEAD/PR #2 và CI theo mục 1, PREVIEW_BUILD_ID\n`;
+  const expected='dev.20.79';
+  assert.doesNotThrow(()=>assertHandoffContinuation(fixture(),expected));
+  assert.doesNotThrow(()=>assertHandoffContinuation(fixture().replace('Dev.20.79: runtime milestone','HSK content-only checkpoint: runtime unchanged'),expected));
+});
+
+test('HANDOFF rejects stale copied runtime versions and missing or duplicate continuation pointers',()=>{
+  const fixture=(id="Dev.20.79")=>`- Current milestone — ${id}: runtime milestone\n- Runtime DEV hiện tại: PREVIEW_BUILD_ID, mục 1\n1. Kiểm HEAD/PR #2 và CI theo mục 1, PREVIEW_BUILD_ID\n`;
+  const good=fixture();
+  for(const source of [fixture('Dev.20.66'),good.replace('PREVIEW_BUILD_ID, mục 1','dev.20.66, PREVIEW_BUILD_ID, mục 1'),
+    good.replace('CI theo mục 1','CI Dev.20.66 theo mục 1'),
+    good.replace('- Runtime DEV hiện tại: PREVIEW_BUILD_ID, mục 1\n',''),good+good,
+    good.replace('mục 1, PREVIEW_BUILD_ID','mục 1'),good.replace('PREVIEW_BUILD_ID, mục 1','PREVIEW_BUILD_ID')]){
+    assert.throws(()=>assertHandoffContinuation(source,'dev.20.79'));
+  }
+});
