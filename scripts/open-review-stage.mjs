@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {reviewOverview,reviewDeclarationCounts} from './review-overview.mjs';
+import {reviewChoiceDiagnostics} from './review-choice-diagnostics.mjs';
 export const PACKAGES={
   "foundation": {
     "code": "FOUNDATION-05-06-REVIEW-20261205-V1",
@@ -149,13 +150,16 @@ function main(args){
   return;
  }
  const statusDetails=command==='--status'&&rest.length===2&&rest[1]==='--details';
+ const statusChoices=command==='--status'&&rest.length===2&&rest[1]==='--choices';
  if(!Object.hasOwn(PACKAGES,key)||!['--status','--phase'].includes(command)||
-   (command==='--status'?rest.length!==1&&!statusDetails:rest.length!==2))throw Error('Invalid arguments');
+   (command==='--status'?rest.length!==1&&!statusDetails&&!statusChoices:rest.length!==2)||
+   (statusChoices&&!['hsk1-l3','hsk2-gap'].includes(key)))throw Error('Invalid arguments');
  const pack=PACKAGES[key],dir=command==='--status'?rest[0]:rest[1];
  if(!dir||dir.startsWith('-'))throw Error('Invalid directory');
  const result=checkedReceipt(pack,dir);
  if(command==='--status'){
-   console.log(JSON.stringify(statusDetails?detailedReviewStatus(result,pack):nextReviewPhase(result,pack)));
+   const status=statusDetails?detailedReviewStatus(result,pack):nextReviewPhase(result,pack);
+   console.log(JSON.stringify(statusChoices?{...status,choiceDiagnostics:reviewChoiceDiagnostics(key,result.phases[1])}:status));
    return;
  }
  const packet=selectReviewPhase(result,pack,rest[0]);

@@ -67,6 +67,17 @@ node scripts/open-review-stage.mjs --status foundation "D:\pvt-review\foundation
 
 Thay foundation bằng một trong bốn mã đã liệt kê. Lệnh giữ toàn bộ trường của --status cũ và thêm declarations tổng của bộ cùng phases (A/B/C), mỗi pha có state, expectedRecords, receivedRecords và declarations. Chỉ xuất năm số đếm đã kiểm từ receipt hợp lệ. Pha MISSING có receivedRecords:0 nhưng declarations:null (chưa có nhận định); tổng của prefix rỗng vẫn là 0. Nếu hồ sơ thiếu cặp tệp, sai thứ tự/hash hoặc số đếm không hợp lệ, lệnh trả 2 và không in JSON. Không in đường dẫn, nội dung phản hồi, bằng chứng hay ID từng record. Không đổi --overview, --phase, receipt, quy trình phản biện hoặc cổng phê duyệt. Các số đếm là khai báo, không phải kết luận về độ chính xác hay tính độc lập; HSK3 A/B vẫn riêng.
 
+## Chẩn đoán lựa chọn của giai đoạn B (2026-12-07)
+
+Hai bộ có thống kê lựa chọn riêng từ validator gốc. Xem chúng sau khi chạy CI đúng SHA, không mở gói mới:
+
+~~~sh
+node scripts/open-review-stage.mjs --status hsk1-l3 "D:\pvt-review\hsk1-l3" --choices
+node scripts/open-review-stage.mjs --status hsk2-gap "D:\pvt-review\hsk2-gap" --choices
+~~~
+
+Tùy chọn này giữ trạng thái receipt cũ và thêm `choiceDiagnostics` với phase B, expectedQuestionRecords và counts. Nếu B chưa nhận, counts:null (không phải không có vấn đề). HSK1 L3 có 6 câu ảnh-hội thoại trong 7 record B (record bank không phải câu); hai lượt riêng có Missing, NoMatch, Ambiguous, Single. changedChoiceSets và secondPassRepeatedSingletons là chẩn đoán chồng lấp, không cộng vào tổng câu. HSK2 gap có 29 câu, phân hoạch missing/noMatch/single/multiple. Một lựa chọn không chứng minh đúng đáp án chính thức; nhiều lựa chọn không tự động chứng minh câu lỗi. Đối chiếu nguồn, ngữ cảnh và finding thật trước đề xuất sửa. Không in đáp án, ID, finding, evidence hoặc đường dẫn. Không thay validator, receipt, packet, quy trình A/B/C hay cổng phê duyệt. Chỉ hai bộ trên hỗ trợ --choices; không kết hợp --details hoặc --phase. Nếu hồ sơ hoặc số đếm không hợp lệ, exit 2, không in JSON. Chưa nhận phản hồi thực mới.
+
 ## Bảo vệ và giới hạn
 
 - Dùng danh sách bốn bộ cố định, chạy validator receipt gốc qua Node không qua shell, kiểm lại mã bộ, số lượng record, thứ tự và trạng thái chưa duyệt. Kiểm Git SHA-256 của Markdown trước khi in.

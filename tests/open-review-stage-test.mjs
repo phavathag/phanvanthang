@@ -237,3 +237,39 @@ test('real status details isolates each Foundation phase, preserves legacy JSON 
  writeFileSync(join(dir,'A.txt'),marker+' altered');
  const changed=snapshot(dir);run(['--status',key,dir,'--details'],2);assert.deepEqual(snapshot(dir),changed);
 }));
+
+test('choice status exposes only validated B diagnostics for picture and gap reviews',()=>temporary(dir=>{
+ for(const [key,questions] of [['hsk1-l3',6],['hsk2-gap',29]]){
+  const target=join(dir,key);mkdirSync(target);
+  const report=()=>JSON.parse(run(['--status',key,target,'--choices']));
+  const check=(counts)=>{
+   const before=snapshot(target),legacy=run(['--status',key,target]);
+   const {choiceDiagnostics,...base}=report();
+   assert.equal(JSON.stringify(base)+'\n',legacy.toString());
+   assert.deepEqual(choiceDiagnostics,{phase:'B',expectedQuestionRecords:questions,counts});
+   assert.equal(base.approved,false);assert.deepEqual(snapshot(target),before);
+  };
+  check(null);receipt(key,'A',target);check(null);receipt(key,'B',target);
+  const path=join(target,'B.json'),b=JSON.parse(readFileSync(path,'utf8'));
+  if(key==='hsk1-l3'){
+   const q=b.records.filter(r=>Object.hasOwn(r,'firstPass'));
+   assert.equal(q.length,6);
+   Object.assign(q[0],{firstPass:['A','B'],secondPass:['B']});
+   Object.assign(q[1],{firstPass:[],secondPass:[]});
+   Object.assign(q[2],{firstPass:['B'],secondPass:['B']});
+   Object.assign(q[3],{firstPass:['C','D'],secondPass:['D','C']});
+   Object.assign(q[4],{firstPass:['E'],secondPass:null});
+   writeFileSync(path,JSON.stringify(b));
+   check({firstPassMissing:1,secondPassMissing:2,firstPassNoMatch:1,secondPassNoMatch:1,firstPassAmbiguous:2,secondPassAmbiguous:1,changedChoiceSets:1,secondPassRepeatedSingletons:1,firstPassSingle:2,secondPassSingle:2});
+  }else{
+   b.records[0].plausibleChoices=['B','A'];b.records[1].plausibleChoices=[];b.records[2].plausibleChoices=['C'];b.records[3].plausibleChoices=['A','B','C'];
+   writeFileSync(path,JSON.stringify(b));
+   check({missing:25,noMatch:1,single:1,multiple:2});
+  }
+  writeFileSync(join(target,'B.txt'),marker+' changed');
+  const before=snapshot(target);run(['--status',key,target,'--choices'],2);assert.deepEqual(snapshot(target),before);
+ }
+ for(const key of ['foundation','hsk2-evidence'])run(['--status',key,dir,'--choices'],2);
+ run(['--status','hsk1-l3',dir,'--choices','--details'],2);
+ run(['--phase','hsk1-l3','A',dir,'--choices'],2);
+}));
