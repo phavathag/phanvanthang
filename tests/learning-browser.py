@@ -321,7 +321,7 @@ try:
             for i,q in enumerate(FIRST['questions']):
                 expect(fields.nth(i).get_by_text('Đáp án đúng: '+q['options'][q['answer']],exact=True)).to_be_visible()
             expect(fields.first.get_by_role('radio').first).to_be_disabled()
-            result_status=page.get_by_text('Kết quả phiên: 0/6 · Chưa hoàn thành bài',exact=True)
+            result_status=page.get_by_text('Kết quả phiên: 0/6 · Lần này chưa đạt ngưỡng kiểm tra. Trạng thái bài đã ghi: Chưa hoàn thành bài.',exact=True)
             expect(result_status).to_be_visible()
             expect(result_status).to_have_attribute('tabindex','-1')
             expect(result_status).to_be_focused()
@@ -578,7 +578,7 @@ try:
             assert export_state()==first_grade
             print('PASS',engine,'explicit same-lesson notebook retry clears formative and assessment drafts without writing',flush=True)
             answer(True)
-            result_status=page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)
+            result_status=page.get_by_text('Kết quả phiên: 6/6 · Lần này đạt ngưỡng kiểm tra. Trạng thái bài đã ghi: Đã hoàn thành bài.',exact=True)
             expect(result_status).to_be_visible()
             expect(result_status).to_have_attribute('tabindex','-1')
             expect(result_status).to_be_focused()
@@ -1485,6 +1485,23 @@ try:
             assert page.url==route_before and export_state()==after_page_grade
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Next lesson mobile overflow'
             print('PASS',engine,'next lesson after recorded completion, keyboard focus, draft boundary, revision and backup parity',flush=True)
+            # A genuine failed retake cannot revoke earlier completion or obscure this attempt's grade.
+            answer(False)
+            status=page.get_by_test_id('study-assessment-result')
+            expect(status).to_have_text(f'Kết quả phiên: 0/{size} · Lần này chưa đạt ngưỡng kiểm tra. Trạng thái bài đã ghi: Đã hoàn thành bài.')
+            expect(status).to_be_focused()
+            expect(status).to_have_attribute('role','status')
+            expect(status).to_have_attribute('aria-atomic','true')
+            expect(next_lesson_button).to_be_enabled()
+            after_failed_retake=export_state()
+            assert after_failed_retake['state']['attempts'][:-1]==after_page_grade['state']['attempts']
+            assert len(after_failed_retake['state']['attempts'])==len(after_page_grade['state']['attempts'])+1
+            assert after_failed_retake['state']['attempts'][-1]['score']==0
+            assert set(after_failed_retake['state']['attempts'][-1]['mistakes'])=={q['id'] for q in FIRST['questions']}
+            assert {k:v for k,v in after_failed_retake['state'].items() if k!='attempts'}=={k:v for k,v in after_page_grade['state'].items() if k!='attempts'}
+            expect(page.get_by_role('button',name=FIRST['title']+' · Hoàn thành',exact=True)).to_be_enabled()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Assessment result mobile overflow'
+            print('PASS',engine,'failed retake grade distinct from recorded completion; unlock and prior state preserved',flush=True)
             page.once('dialog',lambda d:d.accept())
             page.get_by_role('button',name='Kết thúc phiên học').click()
             print('PASS',engine,'paged assessment history, legacy detail, tab and lesson boundaries, newest after submission, backup parity',flush=True)

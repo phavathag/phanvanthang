@@ -22,6 +22,7 @@ import {reviewReadiness} from './review-readiness';
 import {lessonProgress} from './lesson-progress';
 import {wordEnrolled,nextEnrollmentWord,focusWordEnrollment} from './lesson-vocabulary-navigation';
 import {nextLessonAfterAssessment} from './next-lesson';
+import {assessmentResultText} from './assessment-result';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
 import {notebookSelection} from './notebook-selection';
@@ -155,7 +156,7 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
     <p data-testid="assessment-draft-help">Bản nháp kiểm tra giữ trong RAM khi chuyển chức năng trong cùng phiên học và cùng bài. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp; JSON không chứa đáp án chưa ghi. Luyện tập giữ bản nháp riêng trong RAM; luyện nghe bắt đầu lại khi rời khu vực học.</p>
     <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>{if(active&&submission.canEdit())setAnswers(old=>({...old,[id]:n}))}} onClear={id=>{if(active&&result===null&&submission.canEdit())setAnswers(old=>clearAssessmentChoice(old,id))}}/>
-    {result?<><p role="status" tabIndex={-1} ref={resultFocus}>Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={retryAssessment}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
+    {result?<><p role="status" aria-atomic="true" tabIndex={-1} ref={resultFocus} data-testid="study-assessment-result">{assessmentResultText(result,state.completed.includes(lesson.id))}</p><button onClick={retryAssessment}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
     {nextLesson&&<div className="study-actions" data-testid="next-lesson-after-completion">
       <p id={nextLessonDescription}>Bài kế tiếp đã mở khóa: {nextLesson.title}. Hãy ôn từ đến hạn trước khi học tiếp.</p>
       <button type="button" aria-describedby={nextLessonDescription} onClick={()=>onOpenLesson(nextLesson.id)}>Học bài kế tiếp</button>

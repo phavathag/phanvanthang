@@ -73,7 +73,7 @@ def contract(browser,old_catalog):
                 choice=q['answer']
                 page.locator('fieldset').nth(i).locator(f'input[type=radio][value="{choice}"]').check()
             page.get_by_role('button',name='Ghi kết quả bài thử').click()
-            expect(page.get_by_text('Kết quả phiên: 6/6 · Đã hoàn thành bài',exact=True)).to_be_visible()
+            expect(page.get_by_text('Kết quả phiên: 6/6 · Lần này đạt ngưỡng kiểm tra. Trạng thái bài đã ghi: Đã hoàn thành bài.',exact=True)).to_be_visible()
             group.get_by_role('button',name='Kế hoạch',exact=True).click()
             expect(page.get_by_role('button',name='Tiếp tục bài để kiểm tra',exact=True)).to_have_count(0)
             group.get_by_role('button',name='Học bài',exact=True).click()

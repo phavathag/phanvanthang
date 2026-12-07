@@ -27,7 +27,12 @@ def prepare_history(page, lesson):
             choice = question['answer'] if score else (question['answer']+1)%len(question['options'])
             fields.nth(i).locator(f'input[type=radio][value="{choice}"]').check()
         page.get_by_role('button', name='Ghi kết quả bài thử', exact=True).click()
-        expect(page.get_by_text(f'Kết quả phiên: {score}/{size} · Chưa hoàn thành bài', exact=True)).to_be_visible()
+        threshold = 'Lần này đạt ngưỡng kiểm tra' if score >= lesson['passCount'] else 'Lần này chưa đạt ngưỡng kiểm tra'
+        guidance = ' Cần học đủ mẫu từ và đạt ngưỡng trong lần kiểm tra tiếp theo để ghi hoàn thành.' if score >= lesson['passCount'] else ''
+        status = page.get_by_test_id('study-assessment-result')
+        expect(status).to_have_text(f'Kết quả phiên: {score}/{size} · {threshold}. Trạng thái bài đã ghi: Chưa hoàn thành bài.{guidance}')
+        expect(status).to_be_focused()
+        expect(page.get_by_role('button', name='Học bài kế tiếp', exact=True)).to_have_count(0)
         page.get_by_role('button', name='Làm lại bài trong phiên', exact=True).click()
     history = expect_history(page, lesson, scores, 1)
     history.get_by_role('button', name='Xem bản ghi cũ hơn', exact=True).click()
