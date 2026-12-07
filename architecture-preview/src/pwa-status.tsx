@@ -1,6 +1,6 @@
 /** Local isolated build registration. No force-update or automatic reload. */
 import {useEffect,useRef,useState} from 'react';
-import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate,focusPwaUpdateStatus} from './pwa-registration';
+import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate,focusPwaUpdateStatus,createPwaUpdateGate} from './pwa-registration';
 declare const __PVT_PWA_BUILD_ID__:string;
 type Status='preparing'|'ready'|'waiting'|'error'|'unsupported';
 const messages:Record<Status,string>={
@@ -15,11 +15,14 @@ export function PwaStatus(){
   const [checking,setChecking]=useState(false);
   const [checkMessage,setCheckMessage]=useState('');
   const statusRef=useRef<HTMLParagraphElement>(null);
+  const updateGate=useRef(createPwaUpdateGate());
   async function checkUpdate(origin:HTMLButtonElement){
     if(checking||status!=='ready')return;
-    focusPwaUpdateStatus(origin,statusRef.current);
-    setChecking(true);setCheckMessage('');
+    const release=updateGate.current.acquire();
+    if(!release)return;
     try{
+      focusPwaUpdateStatus(origin,statusRef.current);
+      setChecking(true);setCheckMessage('');
       const scope=new URL('./',location.href);
       const worker=new URL('pvt-architecture-sw.js',scope).href;
       const reg=await navigator.serviceWorker.getRegistration(scope.href);
@@ -27,7 +30,7 @@ export function PwaStatus(){
       await reg.update();
       setCheckMessage('Đã kiểm tra. Nếu có phiên bản mới, Service Worker sẽ chuẩn bị bản cập nhật.');
     }catch{setCheckMessage('Không kiểm tra được cập nhật. Bản hiện tại không bị buộc tải lại.')}
-    finally{setChecking(false)}
+    finally{release();setChecking(false)}
   }
   useEffect(()=>{
     const scope=new URL('./',location.href);

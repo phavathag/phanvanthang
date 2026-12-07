@@ -203,10 +203,22 @@ def manual_update_focus(page,base,engine):
         expect(unrelated).to_be_focused()
         expect(status).to_contain_text('Service Worker đang điều khiển')
         expect(page.get_by_text('Đã kiểm tra. Nếu có phiên bản mới',exact=False)).to_be_visible()
+        # A focus listener can reenter the click handler before React commits
+        # checking=true. The synchronous gate must prevent duplicate requests.
+        status.evaluate("""el=>{
+            const qa=window.__pvtUpdateFocusQA;
+            qa.reentries=0;
+            el.addEventListener('focus',()=>{
+                qa.reentries++;
+                el.closest('aside').querySelector('button').click();
+            },{once:true});
+        }""")
         update.focus()
         page.keyboard.press('Enter')
-        page.wait_for_function('window.__pvtUpdateFocusQA.calls===2')
+        page.wait_for_function('window.__pvtUpdateFocusQA.calls>=2')
         expect(update).to_be_disabled()
+        assert page.evaluate('window.__pvtUpdateFocusQA.reentries')==1
+        assert page.evaluate('window.__pvtUpdateFocusQA.calls')==2
         expect(status).to_be_focused()
         expect(status).to_contain_text('Đang kiểm tra cập nhật')
         unrelated.focus()
@@ -218,6 +230,7 @@ def manual_update_focus(page,base,engine):
         assert page.url==url
         assert page.evaluate('window.__pvtUpdateFocusQA.calls')==2
         print('PASS',engine,'manual PWA update focus, unrelated focus, busy and rejection feedback; mocked update result',flush=True)
+        print('PASS',engine,'manual PWA update reentrant focus click blocked; mocked update result',flush=True)
     finally:
         page.evaluate("""()=>{
             window.__pvtUpdateFocusQA.restore();

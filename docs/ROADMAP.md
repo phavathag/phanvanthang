@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — Dev.20.95 — manual PWA update guard
+
+- [x] Add synchronous per-owner lock before focus/async work; 4/4 local tests and helper strict TypeScript PASS.
+- [ ] Verify new exact CI and reentrant focus browser marker in Chromium/WebKit; physical device/audio/IME/native accessibility and real independent review stay separate.
+- Exact #780/#781 4/4 jobs PASS. No storage/schema changes, forced reload, import, migration, merge or deploy. See [HANDOFF](HANDOFF.md).
+
 ## 2026-12-07 — HSK1 distractor source completion
 
 - [x] Verify three remaining exact Chinese-Chinese headwords; cumulative 10/10 distractor-only IDs have entry evidence; preserve regional and erhua caveats. 9/9 local tests PASS, exact prior report unchanged.

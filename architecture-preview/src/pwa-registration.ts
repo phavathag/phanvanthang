@@ -28,3 +28,16 @@ export function focusPwaUpdateStatus(origin:HTMLButtonElement,status:HTMLElement
   status.scrollIntoView({block:'nearest'});
   return true;
 }
+
+/** Acquire before focus or async work; a stale release cannot unlock a later check. */
+export function createPwaUpdateGate(){
+  let active:object|null=null;
+  return {
+    acquire():null|(()=>void){
+      if(active)return null;
+      const token={};
+      active=token;
+      return ()=>{if(active===token)active=null};
+    }
+  };
+}

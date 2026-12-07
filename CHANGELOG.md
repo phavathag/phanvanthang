@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Dev.20.95 — manual PWA update guard
+
+- Prevent duplicate reentrant update requests before React commits checking state; token-based release in finally, existing ownership and focus guards unchanged.
+- 4/4 new local gate tests and strict helper TypeScript PASS; new mocked browser regression added to CI, not run locally. Prior #780/#781 4/4 jobs PASS. No forced reload, storage/data/schema/dependency changes, migration, merge or deploy.
+
 ## 2026-12-07 — HSK1 outstanding distractor headword lookups
 
 - Add exact Chinese-Chinese evidence for 对/谁/哪儿 and G04/G06 contextual editorial proposals; preserve dictionary variation, no draft/answer changes.
