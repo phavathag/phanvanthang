@@ -16,7 +16,7 @@ import {emptyFormativeDraft} from './formative-draft';
 import type {FormativeRound} from './formative-round';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
-import {reviewProgress,reviewOutcome} from './review-presentation';
+import {reviewProgress,reviewOutcome,reviewUnfinished} from './review-presentation';
 import {reviewRatingSummary} from './review-rating-summary';
 import {reviewReadiness} from './review-readiness';
 import {lessonProgress} from './lesson-progress';
@@ -272,6 +272,7 @@ function SmartReview({catalog,store,active,baseRevision,projection}:{catalog:Cat
     :undefined;
   const progress=view?reviewProgress(view):null;
   const ratingSummary=view&&(view.done||stopped)?reviewRatingSummary(view):null;
+  const unfinished=view&&stopped?reviewUnfinished(view):null;
   // Retain only round state within the mounted StudyHub. Unmount speech and all controls while away.
   if(!active)return null;
   return <section className="panel">
@@ -287,6 +288,7 @@ function SmartReview({catalog,store,active,baseRevision,projection}:{catalog:Cat
         {progress.total>0&&<progress aria-label="Tiến độ lượt ôn" max={progress.total} value={progress.completed}/>}
       </div>}
       {view.done||stopped?<><p role="status" tabIndex={-1} ref={doneFocus}>{stopped?'Đã kết thúc lượt ôn.':view.total===0?'Không có thẻ phù hợp.':'Đã hoàn thành phiên ôn.'}</p><p data-testid="review-outcome">{reviewOutcome(view)}</p>
+        {unfinished&&<p data-testid="review-unfinished">{unfinished}</p>}
         {ratingSummary&&<section aria-label="Tự đánh giá lượt ôn" data-testid="review-rating-summary">
           <h3>Tự đánh giá trong lượt ôn này</h3>
           <ul aria-label="Số lượt theo mức tự đánh giá">

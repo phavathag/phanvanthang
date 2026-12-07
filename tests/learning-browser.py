@@ -57,6 +57,9 @@ try:
             next_due=page.get_by_test_id('review-next-due')
             estimate_at=page.get_by_test_id('review-estimate-at')
             rating_summary=page.get_by_test_id('review-rating-summary')
+            unfinished=page.get_by_test_id('review-unfinished')
+            def unfinished_text(n):
+                return f'Còn {n} thẻ chưa hoàn tất trong lượt đã kết thúc. Lượt mới sẽ được xác định lại khi bắt đầu.'
             estimate_status=page.get_by_test_id('review-readiness-status')
             refresh_estimate=page.get_by_role('button',name='Cập nhật ước tính',exact=True)
             expect(estimate_status).to_have_attribute('role','status')
@@ -84,6 +87,7 @@ try:
                 expect(page.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/0 thẻ.')
                 expect(page.get_by_role('progressbar',name='Tiến độ lượt ôn')).to_have_count(0)
                 expect(rating_summary).to_have_count(0)
+                expect(unfinished).to_have_count(0)
                 expect_modes(False)
             expect(page.get_by_test_id('study-summary')).to_contain_text('0 lượt ôn FSRS')
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
@@ -750,6 +754,7 @@ try:
             expect(due_estimate).to_have_text('Có 6 thẻ đến hạn; dự kiến 6 thẻ trong lượt mới.')
             expect(card.get_by_test_id('review-outcome')).to_contain_text('Đã ghi 0 lượt đánh giá vào phiên thử')
             expect(rating_summary).to_have_count(0)
+            expect(unfinished).to_have_text(unfinished_text(6))
             expect(answer_group).to_have_count(0)
             assert export_state()==before_stop, 'Stopping an unrated due card changed progress'
             expect_modes(False)
@@ -775,6 +780,7 @@ try:
             page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
             for n,label in enumerate(['Quên','Khó','Tốt','Dễ','Tốt','Dễ']):
                 expect(rating_summary).to_have_count(0)
+                expect(unfinished).to_have_count(0)
                 expect(card.get_by_test_id('review-progress')).to_have_text(f'Đã hoàn tất {n}/6 thẻ.')
                 expect(progress_bar).to_have_attribute('value',str(n))
                 expect(speech).to_have_count(0)
@@ -808,6 +814,7 @@ try:
             expect_modes(False)
             expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 6/6 thẻ.')
             expect(progress_bar).to_have_attribute('value','6')
+            expect(unfinished).to_have_count(0)
             expect(card.get_by_test_id('review-outcome')).to_contain_text('Đã ghi 6 lượt đánh giá vào phiên thử')
             expect(page.get_by_test_id('study-summary')).to_contain_text('6 lượt ôn FSRS')
             saved=export_state()
@@ -947,6 +954,7 @@ try:
             expect_modes(False)
             expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
             expect(card.get_by_test_id('review-outcome')).to_have_text('Đã hoàn tất 1 thẻ luyện tự do. Không thay đổi lịch ôn.')
+            expect(unfinished).to_have_text(unfinished_text(5))
             expect(rating_summary).to_have_count(0)
             expect(speech).to_have_count(0)
             assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Stopping review did not cancel speech'
@@ -1377,6 +1385,83 @@ try:
             page.once('dialog',lambda d:d.accept())
             page.get_by_role('button',name='Kết thúc phiên học').click()
             print('PASS',engine,'paged assessment history, legacy detail, tab and lesson boundaries, newest after submission, backup parity',flush=True)
+            # Isolated copy of the earlier synthetic six-card state. Pin the
+            # clock to the last recorded due date so all six cards are due.
+            page.get_by_role('link',name='Chọn bản sao lưu').click()
+            page.get_by_label('Chọn tệp JSON').set_input_files({'name':'synthetic-partial-round.json','mimeType':'application/json','buffer':json.dumps(saved).encode()})
+            expect(page.get_by_text('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.',exact=True)).to_be_visible()
+            page.get_by_role('link',name='Mở phiên học thử',exact=True).click()
+            page.get_by_role('button',name='Học thử từ bản sao').click()
+            before_partial=export_state()
+            assert before_partial['state']==saved['state']
+            original_cards=before_partial['state']['cards']
+            assert len(original_cards)==6
+            pinned=max(c['due'] for c in original_cards.values())
+            page.evaluate("""(at)=>{
+                window.__pvtPartialRoundClock=Date.now;
+                Date.now=()=>at;
+            }""",pinned)
+            try:
+                page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+                expect(due_estimate).to_have_text('Có 6 thẻ đến hạn; dự kiến 6 thẻ trong lượt mới.')
+                page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+                expect(unfinished).to_have_count(0)
+                show.click()
+                expect(answer_group).to_be_focused()
+                card.get_by_role('group',name='Đánh giá mức nhớ').get_by_role('button',name='Tốt',exact=False).click()
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 1/6 thẻ.')
+                expect(show).to_be_focused()
+                after_partial=export_state()
+                after_state=after_partial['state']
+                prior_state=before_partial['state']
+                event=after_state['reviewLog'][-1]
+                rated_id=event['wordId']
+                assert event['rating']==3 and event['nextDue']>pinned
+                assert after_state['reviewLog'][:-1]==prior_state['reviewLog']
+                assert set(after_state['cards'])==set(original_cards)
+                assert after_state['cards'][rated_id]['due']==event['nextDue']
+                assert {k for k in original_cards if original_cards[k]!=after_state['cards'][k]}=={rated_id}
+                assert {k:v for k,v in after_state.items() if k not in ('cards','reviewLog')}=={k:v for k,v in prior_state.items() if k not in ('cards','reviewLog')}
+                # Revealing the second card does not record it. The captured
+                # round still has five unfinished cards after an explicit stop.
+                show.click()
+                expect(answer_group).to_be_focused()
+                expect(rating_summary).to_have_count(0)
+                expect(unfinished).to_have_count(0)
+                stop_revision=page.locator('p').filter(has_text='Revision phiên ').inner_text()
+                stop_review.press('Enter')
+                expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
+                expect(unfinished).to_have_text(unfinished_text(5))
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 1/6 thẻ.')
+                expect(rating_summary.get_by_role('listitem')).to_have_text(['Quên: 0 lượt','Khó: 0 lượt','Tốt: 1 lượt','Dễ: 0 lượt'])
+                recorded=page.evaluate("(at)=>new Date(at).toLocaleString('vi-VN')",event['nextDue'])
+                expect(rating_summary.get_by_test_id('review-rating-earliest')).to_have_text(f'Mốc ôn sớm nhất được ghi khi đánh giá trong lượt này: {recorded}.')
+                expect(due_estimate).to_have_text('Có 5 thẻ đến hạn; dự kiến 5 thẻ trong lượt mới.')
+                expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(stop_revision)
+                assert export_state()==after_partial, 'Stopping after one rating changed the committed state'
+                # The old summary must not leak into a new round; the new
+                # queue is rebuilt from the committed snapshot at the same clock.
+                page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/5 thẻ.')
+                expect(rating_summary).to_have_count(0)
+                expect(unfinished).to_have_count(0)
+                expect(answer_group).to_have_count(0)
+                assert export_state()==after_partial, 'Starting another round changed learner state'
+                stop_review.click()
+                expect(unfinished).to_have_text(unfinished_text(5))
+                expect(rating_summary).to_have_count(0)
+                assert export_state()==after_partial
+                expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(stop_revision)
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Partial review round mobile overflow'
+            finally:
+                page.evaluate("""()=>{
+                    Date.now=window.__pvtPartialRoundClock;
+                    delete window.__pvtPartialRoundClock;
+                }""")
+            page.once('dialog',lambda d:d.accept())
+            page.get_by_role('button',name='Kết thúc phiên học').click()
+            print('PASS',engine,'review partial rated stop, committed single-card delta, unfinished count, fresh due queue, focus and JSON parity',flush=True)
             assert not errors,errors
             assert all(u.startswith(base) or u.startswith('blob:'+base.split('/architecture-preview/')[0]) for u in requests),requests
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mobile overflow'
