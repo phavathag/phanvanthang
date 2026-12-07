@@ -20,6 +20,7 @@ import {reviewProgress,reviewOutcome,reviewUnfinished} from './review-presentati
 import {reviewRatingSummary} from './review-rating-summary';
 import {reviewReadiness} from './review-readiness';
 import {lessonProgress} from './lesson-progress';
+import {wordEnrolled,nextEnrollmentWord,focusWordEnrollment} from './lesson-vocabulary-navigation';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
 import {notebookSelection} from './notebook-selection';
@@ -89,6 +90,10 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
   if(!active)return null;
   if(!isUnlocked(catalog,progress,lesson.id))return <p role="alert">Bài học đang khóa.</p>;
   const history=assessmentHistoryPage(lesson.id,state.attempts,historyPage);
+  const vocabProgress=lessonProgress(lesson,state,true);
+  const nextWord=nextEnrollmentWord(lesson.words,state);
+  const enrollmentProgressId=headingPrefix+'-enrollment-progress';
+  const enrollmentId=(id:string)=>headingPrefix+'-enroll-'+id;
   function enroll(id:string) {
     setError('');
     try{store.commit(base,s=>enrollWord(catalog,s,id,Date.now()))}
@@ -128,12 +133,15 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
     {lesson.intro?.map((line,i)=><p key={i}>{line}</p>)}
     <h3 id={headings.words} tabIndex={-1} data-lesson-heading="">Từ vựng và nghe mẫu</h3>
     <LocalSpeech words={lesson.words}/>
-    <p>Đã gặp {lesson.words.filter(w=>state.seen.includes(w.id)).length}/{lesson.words.length} mẫu từ. Đánh dấu đã học để đưa từ vào lịch ôn.</p>
+    <p>Đã gặp {vocabProgress.seen}/{vocabProgress.total} mẫu từ. Đánh dấu đã học để đưa từ vào lịch ôn.</p>
+    <p id={enrollmentProgressId} role="status" aria-atomic="true" data-testid="study-vocab-enrollment">Đã đánh dấu {vocabProgress.scheduled}/{vocabProgress.total} mẫu từ.</p>
+    <p>Đi nhanh chỉ chuyển đến nút đánh dấu tiếp theo, không tự ghi tiến độ.</p>
+    <button type="button" aria-describedby={enrollmentProgressId} disabled={nextWord===null} onClick={()=>{if(nextWord!==null)focusWordEnrollment(lessonRoot.current,enrollmentId(nextWord));}}>Đến mẫu từ chưa đánh dấu</button>
     {lesson.words.map(w=><article className="study-word" key={w.id}>
-      <strong className="hanzi" lang="zh-Hans">{w.hanzi}</strong>
+      <strong id={headingPrefix+'-word-'+w.id} className="hanzi" lang="zh-Hans">{w.hanzi}</strong>
       {state.pinyin&&<p className="pinyin" lang="zh-Latn-pinyin">{w.pinyin}</p>}<p>{w.meaning} · {w.note}</p>
       <p><Link to={'/writing/'+w.id}>Luyện viết {w.hanzi}</Link></p>
-      <button disabled={state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)} onClick={()=>enroll(w.id)}>{state.seen.includes(w.id)&&Object.hasOwn(state.cards,w.id)?'Đã học':'Đánh dấu đã học'}</button>
+      <button id={enrollmentId(w.id)} data-word-enrollment="" aria-describedby={headingPrefix+'-word-'+w.id} disabled={wordEnrolled(state,w.id)} onClick={()=>enroll(w.id)}>{wordEnrolled(state,w.id)?'Đã học':'Đánh dấu đã học'}</button>
     </article>)}
     <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần từ vựng" onClick={returnTop}>Về đầu bài</button>
     <FormativePractice key={lesson.id+'-formative'} lesson={lesson} headingId={headings.practice} draft={formativeDraft}/>
