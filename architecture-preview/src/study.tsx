@@ -19,6 +19,7 @@ import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarg
 import {reviewProgress,reviewOutcome} from './review-presentation';
 import {lessonProgress} from './lesson-progress';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
+import {notebookCoverage} from './notebook-coverage';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
 import {MAX_BACKUP_BYTES} from '../../src/backup-input';
@@ -322,6 +323,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const stats=reviewStats(state,Date.now());
   const lesson=catalog.lessons.find(l=>l.id===lessonId);
   const mistakes=mistakeNotebook(catalog,progress);
+  const coverage=tab==='mistakes'?catalog.lessons.map(l=>({lesson:l,detail:notebookCoverage(l.id,state.attempts)})).filter(row=>row.detail.count>0):[];
   const [error,setError]=useState('');
   const [backupResult,setBackupResult]=useState<{revision:number;outcome:BackupRequestOutcome}|null>(null);
   const backupOutcome=backupResult?.revision===base.revision?backupResult.outcome:null;
@@ -381,6 +383,11 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
     <SmartReview catalog={catalog} store={store} active={tab==='review'} baseRevision={base.revision}/>
     {tab==='mistakes'&&<section className="panel" aria-label="Sổ tay lỗi sai"><h2>Sổ tay lỗi sai</h2>
       <p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>
+      <h3>Phạm vi dữ liệu lỗi sai</h3>
+      <p>Chỉ liệt kê bài có bản ghi. Không có chi tiết không đồng nghĩa với không mắc lỗi.</p>
+      {coverage.length===0?<p data-testid="notebook-coverage-empty">Chưa có lần kiểm tra đã ghi.</p>:<ul aria-label="Dữ liệu lỗi sai theo bài">
+        {coverage.map(({lesson:l,detail})=><li key={l.id} data-testid="notebook-coverage-row" data-lesson-id={l.id}><strong>{l.title}</strong><p>{detail.text}</p></li>)}
+      </ul>}
       {mistakes.length>0&&<p>Thử nhớ đáp án trước khi mở giải thích. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}
       {mistakes.map(({lessonId,lessonTitle,question})=><MistakePractice key={question.id} lessonTitle={lessonTitle} question={question} retry={()=>openLesson(lessonId,true)}/>)}
     </section>}

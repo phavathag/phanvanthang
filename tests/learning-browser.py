@@ -298,6 +298,8 @@ try:
             expect(retry_panel).to_have_count(0)
             expect(page.get_by_text('6 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             notebook=page.get_by_role('region',name='Sổ tay lỗi sai')
+            expect(notebook.get_by_test_id('notebook-coverage-row')).to_have_count(1)
+            expect(notebook.get_by_test_id('notebook-coverage-row').locator('p')).to_have_text(f"Lần 1/1: đã ghi {len(FIRST['questions'])} câu sai.")
             cards=notebook.locator('article[data-question-id]')
             expect(cards).to_have_count(len(FIRST['questions']))
             before=export_state()
@@ -396,6 +398,8 @@ try:
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('0 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             expect(notebook.locator('article[data-question-id]')).to_have_count(0)
+            expect(notebook.get_by_test_id('notebook-coverage-row')).to_have_count(1)
+            expect(notebook.get_by_test_id('notebook-coverage-row').locator('p')).to_have_text('Lần 2/2: đã ghi 0 câu sai.')
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
             expect(page.get_by_text('15 phút · 6 thẻ ôn · 6 từ mới',exact=True)).to_be_visible()
             page.get_by_role('button',name='Ôn trước',exact=True).click()
@@ -1022,6 +1026,19 @@ try:
             assert original['state']==paged['state']
             revision_before=page.locator('p').filter(has_text='Revision phiên ').inner_text()
             route_before=page.url
+            page.get_by_role('button',name='Lỗi sai',exact=True).click()
+            coverage=notebook.get_by_test_id('notebook-coverage-row')
+            expect(coverage).to_have_count(2)
+            expect(coverage.nth(0)).to_have_attribute('data-lesson-id',FIRST['id'])
+            expect(coverage.nth(0).locator('p')).to_have_text('Lần 2/7: đã ghi 0 câu sai. Có 5 bản ghi mới hơn không có chi tiết lỗi sai.')
+            expect(coverage.nth(1)).to_have_attribute('data-lesson-id',SECOND['id'])
+            expect(coverage.nth(1).locator('p')).to_have_text('Có 1 bản ghi nhưng chưa có chi tiết lỗi sai.')
+            expect(notebook.locator('article[data-question-id]')).to_have_count(0)
+            assert export_state()==original and page.url==route_before
+            expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Notebook coverage mobile overflow'
+            page.get_by_role('button',name='Học bài',exact=True).click()
+            print('PASS',engine,'notebook coverage: legacy unknown, recorded zero, later missing detail and backup parity',flush=True)
             recent=[f'Lần {n}: {score}/{size} câu'+legacy_suffix for n,score in ((7,5),(6,4),(5,3))]
             middle=[f'Lần {n}: {score}/{size} câu'+legacy_suffix for n,score in ((4,2),(3,1))]+[f'Lần 2: {size}/{size} câu · Đã ghi 0 câu sai']
             oldest=[f'Lần 1: 0/{size} câu · Đã ghi {size} câu sai']
