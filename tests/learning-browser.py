@@ -107,7 +107,7 @@ try:
                     region=page.get_by_role('region',name='Lịch sử kiểm tra đã ghi',exact=True)
                     expect(region.get_by_test_id('assessment-history-summary')).to_have_text(summary)
                     if scores:
-                        expected=[f'Lần {count-i}: {score}/{size} câu' for i,score in enumerate(reversed(scores[-3:]))]
+                        expected=[f'Lần {count-i}: {score}/{size} câu · Đã ghi {size-score} câu sai' for i,score in enumerate(reversed(scores[-3:]))]
                         expect(region.get_by_test_id('assessment-history-recent').locator('li')).to_have_text(expected)
                     else:
                         expect(region.get_by_test_id('assessment-history-recent')).to_have_count(0)
@@ -1023,8 +1023,8 @@ try:
             revision_before=page.locator('p').filter(has_text='Revision phiên ').inner_text()
             route_before=page.url
             recent=[f'Lần {n}: {score}/{size} câu'+legacy_suffix for n,score in ((7,5),(6,4),(5,3))]
-            middle=[f'Lần {n}: {score}/{size} câu'+legacy_suffix for n,score in ((4,2),(3,1))]+[f'Lần 2: {size}/{size} câu']
-            oldest=[f'Lần 1: 0/{size} câu']
+            middle=[f'Lần {n}: {score}/{size} câu'+legacy_suffix for n,score in ((4,2),(3,1))]+[f'Lần 2: {size}/{size} câu · Đã ghi 0 câu sai']
+            oldest=[f'Lần 1: 0/{size} câu · Đã ghi {size} câu sai']
             history_page(1,recent)
             expect(newer).to_be_disabled()
             expect(older).to_be_enabled()
@@ -1056,7 +1056,7 @@ try:
             assert export_state()==original
             # A new actual submission resets to the newest page, exactly one new attempt.
             answer(True)
-            history_page(1,[f'Lần 8: {size}/{size} câu']+recent[:2],8,size)
+            history_page(1,[f'Lần 8: {size}/{size} câu · Đã ghi 0 câu sai']+recent[:2],8,size)
             after_page_grade=export_state()
             assert after_page_grade['state']['attempts'][:-1]==original['state']['attempts']
             assert len(after_page_grade['state']['attempts'])==len(original['state']['attempts'])+1

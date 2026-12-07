@@ -11,7 +11,7 @@ def expect_history(page, lesson, scores, number):
     expect(history.get_by_test_id('assessment-history-page')).to_have_text(
         f'Trang {number}/{(count+2)//3}')
     start = (number-1)*3
-    expected = [f'Lần {count-i}: {scores[count-i-1]}/{size} câu'
+    expected = [f'Lần {count-i}: {scores[count-i-1]}/{size} câu · Đã ghi {size-scores[count-i-1]} câu sai'
                 for i in range(start, min(start+3, count))]
     expect(history.get_by_test_id('assessment-history-recent').locator('li')).to_have_text(expected)
     return history

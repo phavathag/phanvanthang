@@ -32,7 +32,7 @@ test('legacy score-only records and detailed zero-mistake records stay distinct'
   const rows=frozen([attempt('a',6,1),attempt('a',6,1,[])]);
   const summary=assessmentHistory('a',rows);
   assert.deepEqual(summary.recent.map(r=>r.hasDetails),[true,false]);
-  assert.equal(summary.recent[0].text,'Lần 2: 6/6 câu');
+  assert.equal(summary.recent[0].text,'Lần 2: 6/6 câu · Đã ghi 0 câu sai');
   assert.equal(summary.recent[1].text,'Lần 1: 6/6 câu · Bản ghi không có chi tiết lỗi sai');
   assert.ok(!JSON.stringify(summary).includes('mistakes'));
 });

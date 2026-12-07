@@ -4,7 +4,7 @@ type AttemptInput={lessonId:string;score:number;total:number;mistakes?:readonly 
 const PAGE_SIZE=3;
 const describeAttempt=(a:AttemptInput,number:number)=>({number:number,score:a.score,total:a.total,
     hasDetails:a.mistakes!==undefined,
-    text:`Lần ${number}: ${a.score}/${a.total} câu${a.mistakes===undefined?' · Bản ghi không có chi tiết lỗi sai':''}`});
+    text:`Lần ${number}: ${a.score}/${a.total} câu${a.mistakes===undefined?' · Bản ghi không có chi tiết lỗi sai':` · Đã ghi ${a.mistakes.length} câu sai`}`});
 
 export function assessmentHistory(lessonId:string,attempts:readonly AttemptInput[]){
   let count=0;
