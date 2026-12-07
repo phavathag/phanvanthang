@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 written speech receipt intake
+
+- [x] Add private read-only intake with exact packet/raw response pins, ten ordered S IDs and seven core field diagnostics; 8/8 local tests and 13 blocked CLI controls PASS. CI self-test and ephemeral template smoke added.
+- [ ] Obtain actual separate AI responses, preserve raw and exposure declarations; manually compare receipt to raw before author-side adjudication. Verify exact CI and device/source/rights gates.
+- Dev.20.94 unchanged; #774/#775 test/accessibility/learning steps PASS, PWA pending at observation. No scoring, approval, import, merge or deploy. See [procedure](HSK1_GUIDED_SPEECH_01_BLIND_REVIEW.md).
+
 ## 2026-12-07 — Dev.20.94 — speech lifecycle
 
 - [x] Handle pagehide and hidden visibilitychange for both local speech panels, refuse hidden playback, never auto-resume; preserve existing cancellation failure guard and lock ungraded listening. Local helper 4/4 tests and strict TS PASS.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 written speech receipt intake
+
+- Add pinned private written-speech receipt checker, blank template, aggregate and per-item declaration diagnostics; no reviewer text in report. 8/8 local tests, 13 blocked CLI controls and deterministic output PASS; CI self-test and ephemeral template smoke added.
+- No actual review or audio verification, no runtime version bump (Dev.20.94), approval/import/score or changes to learner data/dependencies. See [procedure](docs/HSK1_GUIDED_SPEECH_01_BLIND_REVIEW.md).
+
 ## 2026-12-07 — Dev.20.94 — stop local speech when hidden
 
 - Cancel local vocabulary/listening audio when document becomes hidden, ignore hidden play requests, never auto-resume or steal focus while hidden. Reset ungraded listening draft/permission on successful stop, preserve completed graded/skipped result and fail-closed cancellation semantics. No new score or storage writes.
