@@ -24,6 +24,7 @@ import {wordEnrolled,nextEnrollmentWord,focusWordEnrollment} from './lesson-voca
 import {nextLessonAfterAssessment} from './next-lesson';
 import {assessmentResultText} from './assessment-result';
 import {assessmentVocabularyRequirement} from './assessment-vocabulary';
+import {focusEnrolledWord} from './enrollment-focus';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
 import {notebookSelection} from './notebook-selection';
@@ -101,10 +102,12 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson
   const assessmentVocabularyId=headingPrefix+'-assessment-vocabulary';
   const assessmentWords=assessmentVocabularyRequirement(lesson.words,state.seen);
   const enrollmentId=(id:string)=>headingPrefix+'-enroll-'+id;
-  function enroll(id:string) {
+  function enroll(id:string,origin:HTMLButtonElement) {
+    const wasFocused=origin.ownerDocument.activeElement===origin;
     setError('');
     try{store.commit(base,s=>enrollWord(catalog,s,id,Date.now()))}
-    catch{setError('Không cập nhật được phiên. Hãy thử lại.')}
+    catch{setError('Không cập nhật được phiên. Hãy thử lại.');return;}
+    focusEnrolledWord(lessonRoot.current,origin,wasFocused);
   }
   function submit(){
     if(!active||result!==null||!submission.canEdit()||lesson.questions.some(q=>answers[q.id]===undefined))return;
@@ -145,10 +148,10 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson
     <p>Đi nhanh chỉ chuyển đến nút đánh dấu tiếp theo, không tự ghi tiến độ.</p>
     <button type="button" aria-describedby={enrollmentProgressId} disabled={nextWord===null} onClick={()=>{if(nextWord!==null)focusWordEnrollment(lessonRoot.current,enrollmentId(nextWord));}}>Đến mẫu từ chưa đánh dấu</button>
     {lesson.words.map(w=><article className="study-word" key={w.id}>
-      <strong id={headingPrefix+'-word-'+w.id} className="hanzi" lang="zh-Hans">{w.hanzi}</strong>
+      <strong id={headingPrefix+'-word-'+w.id} className="hanzi" lang="zh-Hans" tabIndex={-1} data-enrollment-focus="">{w.hanzi}</strong>
       {state.pinyin&&<p className="pinyin" lang="zh-Latn-pinyin">{w.pinyin}</p>}<p>{w.meaning} · {w.note}</p>
       <p><Link to={'/writing/'+w.id}>Luyện viết {w.hanzi}</Link></p>
-      <button id={enrollmentId(w.id)} data-word-enrollment="" aria-describedby={headingPrefix+'-word-'+w.id} disabled={wordEnrolled(state,w.id)} onClick={()=>enroll(w.id)}>{wordEnrolled(state,w.id)?'Đã học':'Đánh dấu đã học'}</button>
+      <button id={enrollmentId(w.id)} data-word-enrollment="" aria-describedby={headingPrefix+'-word-'+w.id} disabled={wordEnrolled(state,w.id)} onClick={event=>enroll(w.id,event.currentTarget)}>{wordEnrolled(state,w.id)?'Đã học':'Đánh dấu đã học'}</button>
     </article>)}
     <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần từ vựng" onClick={returnTop}>Về đầu bài</button>
     <FormativePractice key={lesson.id+'-formative'} lesson={lesson} headingId={headings.practice} draft={formativeDraft}/>
@@ -157,7 +160,7 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson
     <button className="lesson-return" type="button" aria-label="Về đầu bài từ phần luyện nghe" onClick={returnTop}>Về đầu bài</button>
     <h3 id={headings.assessment} tabIndex={-1} data-lesson-heading="">Kiểm tra cuối bài</h3>
     <p>Hoàn thành khi đã học đủ từ và đạt ít nhất {lesson.passCount}/{lesson.questions.length} câu. Chỉ ghi vào phiên thử.</p>
-    <p id={assessmentVocabularyId} role="status" aria-atomic="true" data-testid="assessment-vocabulary-requirement">Điều kiện từ vựng: Đã gặp {assessmentWords.seen}/{assessmentWords.total} mẫu từ. {assessmentWords.missing>0?`Còn thiếu ${assessmentWords.missing} mẫu từ. Bạn vẫn có thể làm kiểm tra.`:'Đã đủ điều kiện từ vựng; chưa xác nhận đạt ngưỡng kiểm tra.'}</p>
+    <p id={assessmentVocabularyId} role="status" aria-atomic="true" data-testid="assessment-vocabulary-requirement">Điều kiện từ vựng: Đã gặp {assessmentWords.seen}/{assessmentWords.total} mẫu từ. {assessmentWords.missing>0?`Còn thiếu ${assessmentWords.missing} mẫu từ. Bạn vẫn có thể làm kiểm tra.`:'Đã đủ điều kiện từ vựng; điều kiện điểm được xét riêng.'}</p>
     {assessmentWords.firstUnseenId!==null&&<button type="button" aria-describedby={assessmentVocabularyId} onClick={()=>{const id=assessmentWords.firstUnseenId;if(id!==null)focusWordEnrollment(lessonRoot.current,enrollmentId(id));}}>Đến mẫu từ chưa gặp</button>}
     <p data-testid="assessment-draft-help">Bản nháp kiểm tra giữ trong RAM khi chuyển chức năng trong cùng phiên học và cùng bài. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp; JSON không chứa đáp án chưa ghi. Luyện tập giữ bản nháp riêng trong RAM; luyện nghe bắt đầu lại khi rời khu vực học.</p>
     <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>{if(active&&submission.canEdit())setAnswers(old=>({...old,[id]:n}))}} onClear={id=>{if(active&&result===null&&submission.canEdit())setAnswers(old=>clearAssessmentChoice(old,id))}}/>

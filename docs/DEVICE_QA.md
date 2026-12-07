@@ -55,6 +55,8 @@ Chỉ sang mục 2 khi PASS hai digest, exact source, sealed inventory 71 files/
 
 Dev.20.20 chỉ là bộ riêng; xem [DEV2020_DESKTOP_QA_KIT](DEV2020_DESKTOP_QA_KIT.md), không trộn với #118/#119.
 
+**Kiểm lại 2026-12-07 (chỉ cặp chính Dev.20.19):** metadata #118/#119 xác nhận cả hai artifact còn `expired=false`, đúng ID, source SHA, digest và kích thước 332857 byte mỗi ZIP như mục 1. Hạn tải 17/12/2026 lúc 19:59:52 / 20:00:26 giờ Việt Nam. Đây chỉ là kiểm tra metadata, chưa tải ZIP/verify-pair mới hoặc nghiệm thu thiết bị. Giữ cặp ZIP gốc trước hạn; không tự repin. Dev.20.20 chưa kiểm lại trong lượt này.
+
 ## 1.00. Candidate baseline Dev.20.18 — CI PASS, external verify-pair pending
 
 Dev.20.18 source `bdb39358b04ca230aee96df0bce82622ab5521d61bf912088b9e18b3669b7920`, [push #116](https://github.com/phavathag/phanvanthang/actions/runs/47109581086)/[PR #117](https://github.com/phavathag/phanvanthang/actions/runs/47109592240) completed/success; 4/4 jobs (144264414481/144264414814/144264453650/144264454037), 8/8 readbacks, Node 107/107 + Vitest 16/16 mỗi test job, audit 0, assessment focus PASS hai engine. PWA revision `b44b91e67b4f36981baa15a3e1a2141c2f1bb8d35d57f0165ec70a94c9a3cee5`, 71 files/1010055 bytes, ZIP 332688 bytes mỗi file. Push [15722086538](https://github.com/phavathag/phanvanthang/actions/runs/47109581086/artifacts/15722086538) digest `eea59a220e0abe863148764998ff352bafb8a46c6d9da56e7c95e67ce28b7ba3`, expiry 2026-12-17 12:55:30 UTC; PR [15719429547](https://github.com/phavathag/phanvanthang/actions/runs/47109592240/artifacts/15719429547) digest `a303bd3b3310e22d73740f7996a6b771cf9b55d9c7552e5661cb233d668a633b`, expiry 2026-12-17 12:54:51 UTC. Chỉ baseline, không chứa Smart Review focus mới. External verify-pair NOT RUN.

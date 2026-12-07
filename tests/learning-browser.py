@@ -152,7 +152,7 @@ try:
             def expect_requirement(lesson,seen):
                 size=len(lesson['words'])
                 suffix=(f'Còn thiếu {size-seen} mẫu từ. Bạn vẫn có thể làm kiểm tra.' if seen<size
-                        else 'Đã đủ điều kiện từ vựng; chưa xác nhận đạt ngưỡng kiểm tra.')
+                        else 'Đã đủ điều kiện từ vựng; điều kiện điểm được xét riêng.')
                 expect(requirement).to_have_text(f'Điều kiện từ vựng: Đã gặp {seen}/{size} mẫu từ. '+suffix)
                 expect(missing_jump).to_have_count(1 if seen<size else 0)
             expect_requirement(FIRST,0)
@@ -195,11 +195,22 @@ try:
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Vocabulary jump mobile overflow'
                 target.press('Enter')
                 expect(target).to_be_disabled()
+                word_focus=vocab_words.nth(count-1).locator('strong[data-enrollment-focus]')
+                expect(word_focus).to_be_focused()
+                expect(word_focus).to_have_attribute('tabindex','-1')
                 expect(vocab_status).to_have_text(f"Đã đánh dấu {count}/{len(FIRST['words'])} mẫu từ.")
+                after_enroll=revision_text.inner_text()
+                page.keyboard.press('Enter')
+                expect(word_focus).to_be_focused()
+                expect(revision_text).to_have_text(after_enroll)
+                expect(vocab_status).to_have_text(f"Đã đánh dấu {count}/{len(FIRST['words'])} mẫu từ.")
+                assert page.url==route
                 expect_requirement(FIRST,count)
                 expect_path(FIRST,'Đã gặp đủ từ, chưa hoàn thành' if count==len(FIRST['words']) else 'Đang học',count,count,True)
                 expect_path(SECOND,'Đang khóa',0,0)
             expect(vocab_jump).to_be_disabled()
+            expect(vocab_words.last.locator('strong[data-enrollment-focus]')).to_be_focused()
+            print('PASS',engine,'enrollment focus returns to same word; repeated Enter does not enroll another word or change revision',flush=True)
             page.set_viewport_size({'width':375,'height':812})
             expect(page.get_by_test_id('study-summary')).to_contain_text('Đã gặp 6 mẫu từ')
             revision=page.locator('p').filter(has_text='Revision phiên ').inner_text()
