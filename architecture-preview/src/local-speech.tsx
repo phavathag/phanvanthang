@@ -1,6 +1,7 @@
 import {useEffect,useId,useRef,useState} from 'react';
 import type {Lesson} from '../../src/core/learning';
 import {localSpeech,type SpeechNotice} from './local-speech-engine';
+import {focusSpeechTerminal} from './speech-focus';
 
 const messages:Record<SpeechNotice['kind'],string>={
   playing:'Đã yêu cầu phát giọng cục bộ.',
@@ -19,10 +20,15 @@ export function LocalSpeech({words}:{words:Lesson['words']}){
   const [playing,setPlaying]=useState(false);
   const [message,setMessage]=useState('');
   const owner=useRef({});
+  const stopButton=useRef<HTMLButtonElement>(null);
+  const playbackStatus=useRef<HTMLParagraphElement>(null);
+  const hiding=useRef(false);
   useEffect(()=>{
     const token=owner.current;
     function onPageHide(){
-      if(localSpeech.stop(token)){setPlaying(false);setMessage('')}
+      hiding.current=true;
+      try{if(localSpeech.stop(token)){setPlaying(false);setMessage('')}}
+      finally{hiding.current=false;}
     }
     window.addEventListener('pagehide',onPageHide);
     return ()=>{
@@ -31,13 +37,17 @@ export function LocalSpeech({words}:{words:Lesson['words']}){
     };
   },[]);
   function stop(){
-    if(localSpeech.stop(owner.current)){setPlaying(false);setMessage(messages.stopped);return true}
+    if(localSpeech.stop(owner.current)){
+      focusSpeechTerminal(stopButton.current,playbackStatus.current,false);
+      setPlaying(false);setMessage(messages.stopped);return true;
+    }
     return false;
   }
   function play(rate:1|0.75){
     const word=words.find(w=>w.id===wordId);
     if(!word){setMessage('Hãy chọn một mẫu từ trong bài.');return}
     localSpeech.play(owner.current,word.hanzi,rate,notice=>{
+      if(!hiding.current)focusSpeechTerminal(stopButton.current,playbackStatus.current,notice.active);
       setPlaying(notice.active);setMessage(messages[notice.kind]);
     },window);
   }
@@ -51,8 +61,8 @@ export function LocalSpeech({words}:{words:Lesson['words']}){
     <div className="study-actions">
       <button type="button" disabled={!wordId} onClick={()=>play(1)}>Nghe mẫu</button>
       <button type="button" disabled={!wordId} onClick={()=>play(0.75)}>Nghe chậm</button>
-      <button type="button" disabled={!playing} onClick={stop}>Dừng nghe</button>
+      <button type="button" ref={stopButton} disabled={!playing} onClick={stop}>Dừng nghe</button>
     </div>
-    <p role="status">{message}</p>
+    <p role="status" aria-atomic="true" tabIndex={-1} ref={playbackStatus}>{message}</p>
   </section>;
 }

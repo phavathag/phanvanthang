@@ -2,6 +2,7 @@ import * as React from 'react';
 import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
 import {localSpeech,type SpeechNotice} from './local-speech-engine';
+import {focusSpeechTerminal} from './speech-focus';
 import {answerListening,beginListening,listeningReady,listeningWord,noticeListening,skipListening,revealSkippedListening,startListening,clearListeningChoice,type ListeningRound,type ListeningDraft} from './listening-round';
 
 const messages:Record<SpeechNotice['kind'],string>={
@@ -19,6 +20,9 @@ type UIState=ListeningDraft;
 export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?:string},UIState>{
   state:UIState={round:null,choice:null};
   private owner={};
+  private stopButton=React.createRef<HTMLButtonElement>();
+  private playbackStatus=React.createRef<HTMLParagraphElement>();
+  private hiding=false;
   private focusNode:HTMLElement|null=null;
   private captureFocus=(node:HTMLElement|null)=>{this.focusNode=node;};
   componentDidMount(){window.addEventListener('pagehide',this.hide)}
@@ -27,7 +31,9 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
     if(old.round?.task!==this.state.round?.task||old.round?.result!==this.state.round?.result||!!old.round!==!!this.state.round)this.focusNode?.focus();
   }
   private hide=()=>{
-    if(localSpeech.stop(this.owner))this.setState(old=>old.round&&!old.round.result?{round:beginListening(old.round),choice:null}:null);
+    this.hiding=true;
+    try{if(localSpeech.stop(this.owner))this.setState(old=>old.round&&!old.round.result?{round:beginListening(old.round),choice:null}:null);}
+    finally{this.hiding=false;}
   };
   private start=()=>{
     if(!localSpeech.stop(this.owner))return;
@@ -39,6 +45,9 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
     if(!word)return;
     this.setState(old=>old.round&&old.round.task===round.task&&!old.round.result?{round:beginListening(old.round),choice:null}:null);
     localSpeech.play(this.owner,word.hanzi,rate,notice=>{
+      const current=this.state.round;
+      if(!this.hiding&&current&&current.task===round.task&&!current.result)
+        focusSpeechTerminal(this.stopButton.current,this.playbackStatus.current,notice.active);
       this.setState(old=>old.round&&old.round.task===round.task&&!old.round.result?{...old,round:noticeListening(old.round,notice)}:null);
     },window);
   }
@@ -84,9 +93,9 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
         <div className="study-actions">
           <button type="button" onClick={()=>this.play(round,1)}>Nghe câu hỏi</button>
           <button type="button" onClick={()=>this.play(round,0.75)}>Nghe câu hỏi chậm</button>
-          <button type="button" disabled={!round.notice?.active} onClick={this.stop}>Dừng câu nghe</button>
+          <button type="button" ref={this.stopButton} disabled={!round.notice?.active} onClick={this.stop}>Dừng câu nghe</button>
         </div>
-        <p role="status" data-testid="listening-playback">{round.notice?messages[round.notice.kind]:'Chọn Nghe câu hỏi để bắt đầu.'}</p>
+        <p role="status" aria-atomic="true" tabIndex={-1} ref={this.playbackStatus} data-testid="listening-playback">{round.notice?messages[round.notice.kind]:'Chọn Nghe câu hỏi để bắt đầu.'}</p>
         <form onSubmit={e=>{e.preventDefault();this.submit(round)}}>
           <fieldset disabled={!listeningReady(round)}><legend>Chọn nghĩa tiếng Việt</legend>
             {task.options.map((option,i)=><label className="option" key={i}><input type="radio" name="listening-meaning" value={i} checked={choice===i} onChange={()=>this.setState(old=>old.round===round&&listeningReady(round)?{...old,choice:i}:null)}/><span lang="vi">{option}</span></label>)}
