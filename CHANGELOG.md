@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 task bridge 02
+
+- Draft CT03B schedule and CT04 location/size, 13 terms checked against syllabus/CC-CEDICT, 4 cards, 8 prompts/16 model cases, 12/12 JS controls; no scoring/import. Correct active HSK1 slot description to 20 listening +20 reading.
+- #794/#795 4/4 jobs PASS, #796/#797 both test jobs/pilot map checker PASS; new exact CI pending. Dev.20.96 unchanged; no catalog/data/schema change, merge or deploy.
+
 ## 2026-12-07 — HSK1 pilot task map
 
 - Map seven original draft pilot JSONs to syllabus task groups: 40 slots +7 demos, 19 focus/21 support; 12/12 core negative controls, read-only Node checker added to CI. Distinguish topic support from intended understanding; no acceptance or new items.

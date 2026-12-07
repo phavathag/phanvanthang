@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 task bridge 02
+
+- [x] Reopen pinned syllabus pp6–8,386–388 and 13 selected vocabulary rows; actual CC-CEDICT 13/13 selected locators/reading checks.
+- [x] Draft CT03B/CT04, 4 variants/8 rows, 8 prompts/16 model cases, 32 lines/135 tokens; all terms in prerequisites or 13 additions, 12/12 JS negative controls. Correct active HANDOFF wording to 20 listening +20 reading, not 40 listening.
+- [x] #794/#795 4/4 jobs PASS; #796/#797 exact test jobs + pilot map checker PASS, 4/4 total at observation.
+- [ ] Verify exact new checker/CI; independent feedback, source/rights/audio/device evidence before integration. See [activities](HSK1_TASK_BRIDGE_02.md). No approval/import/score/runtime change.
+
 ## 2026-12-07 — HSK1 pilot task map
 
 - [x] Reopen syllabus pp5–8 and seven pinned pilot JSONs; map all 40 slots and 7 demos, 19 focus/21 support, without counting incidental contexts or overlays.
