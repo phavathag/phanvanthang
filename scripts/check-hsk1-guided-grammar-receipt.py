@@ -83,7 +83,31 @@ def template(pin):
                  'repairZh': None, 'sourcesConsulted': [], 'uncertaintyVi': None} for qid in IDS]}
 
 
-def verify(pin, raw, receipt):
+def receipt_details(rows):
+    """Project validated declarations only; never echo reviewer text or hashes."""
+    output = []
+    for row in rows:
+        preferred = row['preferredPositions']
+        plausible = [opt['position'] for opt in row['options']
+                     if opt['grammar'] in PLAUSIBLE and opt['intent'] in PLAUSIBLE]
+        options = []
+        for opt in row['options']:
+            unresolved = [dim for dim in DIMENSIONS if opt[dim] == 'unresolved']
+            contextual = [dim for dim in DIMENSIONS if opt[dim] == 'context-dependent']
+            missing = [field for field in ('pinyin', 'translationVi', 'speechNotesVi')
+                       if opt['position'] in preferred and opt[field] is None]
+            options.append({'position': opt['position'], 'unresolvedDimensions': unresolved,
+                            'contextDependentDimensions': contextual,
+                            'missingContextForContextDependent': bool(contextual and opt['contextVi'] is None),
+                            'missingPreferredLanguageFields': missing})
+        output.append({'itemId': row['itemId'], 'declaredPlausiblePositions': plausible,
+                       'declaredPreferredPositions': preferred.copy(),
+                       'hasDeclaredSources': bool(row['sourcesConsulted']),
+                       'options': options})
+    return output
+
+
+def verify(pin, raw, receipt, *, details=False):
     require(bool(raw.decode('utf-8').strip()) and digest(raw) != pin)
     shape = template(pin)
     keys(receipt, shape)
@@ -131,7 +155,7 @@ def verify(pin, raw, receipt):
         sources_count += bool(sources)
         preferred_incomplete += sum(any(options[pos - 1][field] is None for field in
                                         ('pinyin', 'translationVi', 'speechNotesVi')) for pos in preferred)
-    return {'status': 'STRUCTURE_ONLY_NOT_APPROVED', 'approved': False,
+    report = {'status': 'STRUCTURE_ONLY_NOT_APPROVED', 'approved': False,
             'items': 10, 'options': 30, 'dimensionDeclarations': counts,
             'itemsWithMultipleDeclaredPlausibleOptions': multiple,
             'itemsWithNoDeclaredPlausibleOption': none,
@@ -139,6 +163,9 @@ def verify(pin, raw, receipt):
             'itemsWithDeclaredSources': sources_count,
             'preferredOptionsWithMissingLanguageNotes': preferred_incomplete,
             'declaredPriorExposure': receipt['priorExposure']}
+    if details:
+        report['itemDiagnostics'] = receipt_details(rows)
+    return report
 
 
 def read_private(name, limit):
@@ -196,6 +223,47 @@ class Tests(unittest.TestCase):
             self.assertEqual(report['declaredPriorExposure'], 'seen')
         row['options'][1].update(pinyin='fixture', translationVi='fixture', speechNotesVi='fixture')
         self.assertEqual(verify(self.pin, self.raw, self.receipt)['preferredOptionsWithMissingLanguageNotes'], 1)
+
+    def test_details_projection_and_aggregate_parity(self):
+        row = self.receipt['responses'][0]
+        row['options'][0].update(grammar='acceptable', naturalness='acceptable', intent='unacceptable')
+        row['options'][1].update(grammar='acceptable', naturalness='context-dependent', intent='acceptable',
+                                 pinyin='PRIVATE-FIXTURE')
+        row['options'][2].update(grammar='context-dependent', naturalness='unresolved', intent='context-dependent',
+                                 contextVi='PRIVATE-FIXTURE')
+        row.update(preferredPositions=[2], sourcesConsulted=['PRIVATE-FIXTURE'])
+        before = copy.deepcopy(self.receipt)
+        baseline = verify(self.pin, self.raw, self.receipt)
+        report = verify(self.pin, self.raw, self.receipt, details=True)
+        detail = report.pop('itemDiagnostics')
+        self.assertEqual(report, baseline)
+        self.assertEqual([r['itemId'] for r in detail], list(IDS))
+        self.assertEqual(detail[0]['declaredPlausiblePositions'], [2, 3])
+        self.assertEqual(detail[0]['declaredPreferredPositions'], [2])
+        self.assertTrue(detail[0]['hasDeclaredSources'])
+        opts = detail[0]['options']
+        self.assertEqual(opts[0]['missingPreferredLanguageFields'], [])
+        self.assertEqual(opts[1]['contextDependentDimensions'], ['naturalness'])
+        self.assertTrue(opts[1]['missingContextForContextDependent'])
+        self.assertEqual(opts[1]['missingPreferredLanguageFields'], ['translationVi', 'speechNotesVi'])
+        self.assertEqual(opts[2]['unresolvedDimensions'], ['naturalness'])
+        self.assertFalse(opts[2]['missingContextForContextDependent'])
+        for item in detail[1:]:
+            self.assertFalse(item['hasDeclaredSources'])
+            self.assertEqual(item['declaredPlausiblePositions'], [])
+            self.assertEqual(item['declaredPreferredPositions'], [])
+            self.assertEqual([o['position'] for o in item['options']], list(POSITIONS))
+            for opt in item['options']:
+                self.assertEqual(opt['unresolvedDimensions'], list(DIMENSIONS))
+                self.assertFalse(opt['missingContextForContextDependent'])
+        serialized = json.dumps(detail)
+        for secret in ('PRIVATE-FIXTURE', 'Synthetic', self.pin, digest(self.raw)):
+            self.assertNotIn(secret, serialized)
+        detail[0]['declaredPreferredPositions'].append(3)
+        self.assertEqual(self.receipt, before)
+        self.receipt['responses'][0]['options'][0]['position'] = True
+        with self.assertRaises(ValueError):
+            verify(self.pin, self.raw, self.receipt, details=True)
 
     def test_mutations(self):
         edits = [lambda r: r.update(approved=True), lambda r: r.update(status='APPROVED'),
@@ -272,14 +340,18 @@ def main(argv):
         suite = unittest.defaultTestLoader.loadTestsFromTestCase(Tests)
         return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
     try:
-        require(len(argv) in (2, 4))
+        details = len(argv) == 5 and argv[-1] == '--details'
+        if details:
+            argv = argv[:-1]
+        require(len(argv) in (2, 4) and (not details or (len(argv) == 4 and argv[0] == '--check')))
         pin = check_packet(read_private(argv[1], PIN[0]))
         if len(argv) == 2 and argv[0] == '--template':
             output = template(pin)
         else:
             require(len(argv) == 4 and argv[0] == '--check')
             distinct(argv[1:])
-            output = verify(pin, read_private(argv[2], 1048576), decode(read_private(argv[3], 262144)))
+            output = verify(pin, read_private(argv[2], 1048576), decode(read_private(argv[3], 262144)),
+                            details=details)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
         print('BLOCKED: invalid private packet or receipt', file=sys.stderr)
         return 2
