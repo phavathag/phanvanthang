@@ -17,6 +17,7 @@ import type {FormativeRound} from './formative-round';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
+import {reviewReadiness} from './review-readiness';
 import {lessonProgress} from './lesson-progress';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
@@ -163,7 +164,7 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
   </section>;
 }
 
-function SmartReview({catalog,store,active,baseRevision}:{catalog:Catalog;store:StudyStore;active:boolean;baseRevision:number}) {
+function SmartReview({catalog,store,active,baseRevision,readiness}:{catalog:Catalog;store:StudyStore;active:boolean;baseRevision:number;readiness:ReturnType<typeof reviewReadiness>|null}) {
   const [session,setSession]=useState<ReturnType<typeof createSession>|null>(null);
   const [view,setView]=useState<ReviewView|null>(null);
   const [choices,setChoices]=useState<{rating:Rating;due:number}[]>([]);
@@ -257,6 +258,12 @@ function SmartReview({catalog,store,active,baseRevision}:{catalog:Catalog;store:
   return <section className="panel">
     <h2>Smart Review · FSRS-6</h2>
     <p>Ôn đến hạn dùng lịch thật từ ts-fsrs 5.4.2 trong phiên thử. Luyện tự do không đổi lịch. Chuyển chức năng trong phiên này giữ lượt ôn trong RAM; nếu tiến độ thay đổi, cần kết thúc lượt cũ. Rời màn hình Phiên học thử hoặc tải lại trang không khôi phục lượt ôn. Các đánh giá đã ghi vẫn được giữ khi kết thúc lượt.</p>
+    {!startBlocked&&readiness&&<div data-testid="review-readiness">
+      <p data-testid="review-due-estimate">Có {readiness.due} thẻ đến hạn; dự kiến {readiness.planned} thẻ trong lượt mới.</p>
+      {readiness.remaining>0&&<p>Còn {readiness.remaining} thẻ đến hạn ngoài lượt dự kiến.</p>}
+      {readiness.due===0&&<p data-testid="review-next-due">{readiness.nextDue===null?'Chưa có thẻ ôn đủ điều kiện.':`Lịch ôn tiếp theo: ${date(readiness.nextDue)}.`}</p>}
+      <p>Ước tính theo thời điểm hiển thị; lượt ôn được xác định lại khi bắt đầu. Luyện tự do không phụ thuộc ngày đến hạn.</p>
+    </div>}
     <p id={modeHelpId} data-testid="review-mode-help">{startBlocked?'Hãy hoàn tất hoặc kết thúc lượt ôn hiện tại trước khi bắt đầu lượt mới.':'Chọn chế độ để bắt đầu lượt ôn.'}</p>
     <div className="study-actions" role="group" aria-label="Bắt đầu lượt ôn" aria-describedby={modeHelpId}><button disabled={startBlocked} onClick={()=>start('due')}>Ôn đến hạn</button><button disabled={startBlocked} onClick={()=>start('free')}>Luyện tự do</button></div>
     {view&&<section className="review-card" aria-label="Thẻ ôn" ref={cardRef}>
@@ -387,12 +394,14 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const pathPrefix=useId();
   const state=base.state;
   const progress=learningProjection(catalog,state);
-  const plan=planSession(catalog,progress,Date.now());
+  const now=Date.now();
+  const plan=planSession(catalog,progress,now);
+  const readiness=tab==='review'?reviewReadiness(plan,progress.cards,now):null;
   // A lesson with no unseen words can still need its assessment before the
   // next lesson unlocks. Keep the planner and persisted state unchanged.
   const pendingAssessment=catalog.lessons.find(l=>isUnlocked(catalog,progress,l.id)&&
     !state.completed.includes(l.id)&&l.words.every(w=>state.seen.includes(w.id)));
-  const stats=reviewStats(state,Date.now());
+  const stats=reviewStats(state,now);
   const lesson=catalog.lessons.find(l=>l.id===lessonId);
   const mistakes=tab==='mistakes'?mistakeNotebook(catalog,progress):[];
   const coverage=tab==='mistakes'?catalog.lessons.map(l=>({lesson:l,detail:notebookCoverage(l.id,state.attempts)})).filter(row=>row.detail.count>0):[];
@@ -453,7 +462,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       </section>
     </>}
     {lesson&&<StudyLesson key={lesson.id+':'+lessonAttempt} catalog={catalog} store={store} base={base} lesson={lesson} active={tab==='learn'} focusRequest={lessonFocusRequest}/>}
-    <SmartReview catalog={catalog} store={store} active={tab==='review'} baseRevision={base.revision}/>
+    <SmartReview catalog={catalog} store={store} active={tab==='review'} baseRevision={base.revision} readiness={readiness}/>
     {tab==='mistakes'&&<section className="panel" aria-label="Sổ tay lỗi sai"><h2>Sổ tay lỗi sai</h2>
       <p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>
       <h3>Phạm vi dữ liệu lỗi sai</h3>
