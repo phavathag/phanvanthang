@@ -4,6 +4,7 @@ Website: https://phavathag.github.io/phanvanthang/
 Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
 ## Bắt đầu tại đây (DEV — 2026-12-07)
+- [HSK1 đối chiếu bổ sung ngữ pháp 01](docs/HSK1_GUIDED_GRAMMAR_01_DICTIONARY_EVIDENCE.md): 36/36 CC-CEDICT locators khớp, bổ sung 7 target với từ điển Trung–Trung, cùng phiên tác giả; không duyệt/nhập. #760/#761 4/4 jobs PASS, #762/#763 test 301/301 core, 19/19 FSRS; browser pending at observation. Runtime Dev.20.93 giữ nguyên.
 - Dev.20.93 — Giữ focus đúng ô chọn JSON khi hủy hoặc xóa bản xem, không chiếm focus khác; 4/4 local tests PASS, strict TS PASS; #760/#761 test jobs 297/297 core, 19/19 FSRS, browser pending at observation. CI mới pending; xem HANDOFF.
 - Dev.20.92 — Giữ focus và thông báo trạng thái khi kiểm tra cập nhật PWA; 9/9 local tests PASS, strict TS PASS; #758/#759 4/4 jobs PASS, 294/294 core, 19/19 FSRS. New exact CI pending; xem HANDOFF. Không tự kích hoạt/tải lại hay thay dữ liệu học.
 - [HSK1 chuyển gói phản biện riêng](docs/HSK1_GUIDED_GRAMMAR_01_BLIND_REVIEW.md#chuyển-gói-sang-phiên-phản-biện-riêng--2026-12-07): đã tạo tệp trung lập riêng đúng SHA-256, 10 câu/30 phương án; chưa có phản hồi. #756/#757 test PASS, 294/294 core và 19/19 FSRS, CLI marker PASS, browser pending at observation. Docs-only; Dev.20.91 giữ nguyên.
