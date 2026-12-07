@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 task bridge 02 — neutral review input
+
+- Add read-only `scripts/export-hsk1-task-bridge-02-review.mjs` and exact source pin, CI self-test. Neutral scenario/Hanzi only, 8 questions/8 cards/16 rows/32 cases, no models/gloss/Pinyin or author review; V8 18/18 negative controls, field isolation and deterministic PASS.
+- Exact prior #804/#805 4/4 jobs PASS, 312 core/19 FSRS each, new exact CI pending. No review receipt or approval/import/score/runtime change.
+
 ## 2026-12-07 — HSK1 role-separated practice sheets
 
 - Read-only pinned exporter for 28 CT03B/CT04 revision 3 sheets: Hanzi-only role cards separated from hints and model responses, 28/28 V8 projections and 22/22 mutation/argument controls. Exact output bundle verified via local reconstructed SHA-256; offline ZIP 30/30 entries and 29/29 checksums. Delivered in chat, not committed.

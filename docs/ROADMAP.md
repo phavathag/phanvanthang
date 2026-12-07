@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 task bridge 02 — neutral review input
+
+- [x] Exact prior #804/#805 4/4 jobs PASS; exporter CLI, browser and artifact verification complete.
+- [x] Neutral read-only projection: 8 questions, 8 cards/16 rows, 32 cases; V8 18/18 invalid controls rejected, nonprojected field isolation and deterministic PASS.
+- [ ] Verify new exact Node CLI CI and obtain actual independent feedback; preserve draft/no-score gate, device/audio/rights evidence and all existing review stages. [Review input](HSK1_TASK_BRIDGE_02.md#7-gói-phản-biện-văn-bản-tách-phiên--revision-3).
+
 ## 2026-12-07 — HSK1 role-separated practice sheets
 
 - [x] Exact #800/#801 and #802/#803 all 8/8 jobs PASS; actual revision 3 checker logs 56 Pinyin lines/237 tokens/23 controls.
