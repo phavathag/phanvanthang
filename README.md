@@ -3,7 +3,8 @@ Website: https://phavathag.github.io/phanvanthang/
 
 Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
-## Bắt đầu tại đây (DEV — 2026-12-07)
+## Bắt đầu tại đây (DEV — 2026-12-08)
+- [CT03B/CT04 Revision 4 phản biện thực nhận và bộ thực hành bổ sung](docs/HSK1_TASK_BRIDGE_02_REVISION4.md#5-tiếp-nhận-phản-biện-r4-và-bổ-sung-tổ-chức): 64/64 dữ kiện khớp, 48 cách diễn đạt khác mẫu, 32/32 diễn giải. Giữ 16 thẻ và toàn bộ phiếu gốc; bổ sung thứ tự hỏi, sơ đồ trống và mẫu quan sát. #812–#815 8/8 jobs PASS; chưa thử người học, chưa nhập/duyệt; Dev.20.97 giữ nguyên.
 - [CT03B/CT04 Revision 4 thực hành và phản biện](docs/HSK1_TASK_BRIDGE_02_REVISION4.md#4-phiếu-thực-hành-và-gói-phản-biện-revision-4): 52 phiếu, 16 thẻ/64 trường hợp; gói JSON và ZIP giao riêng qua chat, 52/52 V8 projections, 18/18 controls, 54/54 ZIP readback. CI mới pending; Dev.20.97 và bản gốc bảo toàn, chưa nhập/duyệt.
 - [CT03B/CT04 tiếp nhận phản biện và Revision 4](docs/HSK1_TASK_BRIDGE_02_REVISION4.md): 32/32 dữ kiện khớp, 16 cách diễn đạt khác mẫu, 8 nhận xét; đề xuất 16 thẻ/64 trường hợp, giữ bản gốc và không nhập/chấm. 16/16 V8 negative controls, CI mới pending. Dev.20.97 giữ nguyên.
 - Dev.20.97 — Đi nhanh từ đầu bài kiểm tra, hiển thị số câu còn trống; 4/4 V8 targeted tests, 8191 masks. CI mới pending, không thay tiến độ/điểm; xem [HANDOFF](docs/HANDOFF.md).

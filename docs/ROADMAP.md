@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 task bridge 02 — actual revision 4 review adjudication and field kit
+
+- [x] Actual R4 report: 32/32 row interpretations, 64/64 facts/bases, 8+2 observations, private receipt bound to actual raw SHA-256; exposure declaration, independence unverified.
+- [x] Retain 16 cards and 64 cases; explicit fixed order and role visibility; shared blank CT04 reference and blank observation template. ZIP 57/57 readback, 56/56 checksums, original 52/52 sheets unchanged.
+- [x] #812–#815 8/8 jobs PASS; exact new CI pending.
+- [ ] Actual role-play/device/audio/rights evidence; no approval or import. Continue other unresolved draft work. [Field kit](HSK1_TASK_BRIDGE_02_REVISION4.md#5-tiếp-nhận-phản-biện-r4-và-bổ-sung-tổ-chức)
+
 ## 2026-12-07 — HSK1 task bridge 02 — revision 4 role sheets and neutral re-review delivery
 
 - [x] 52 role sheets and neutral packet for 64 cases; V8 52 projections, 18/18 negative controls, independent reconstruction matched exact SHA-256, offline ZIP 54/54 readback and 53/53 checksums.
