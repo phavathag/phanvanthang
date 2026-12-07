@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — Dev.20.96 — PWA active-worker readiness
+
+- [x] Align ready with exact active-worker/controller ownership guard, keep waiting and error branches; 12/12 local tests, 81 combinations and strict helper TypeScript PASS.
+- [ ] Verify exact CI and synthetic missing-active/recovery marker on Chromium/WebKit. Actual physical/audio/IME/native accessibility and separate content review stay pending.
+- Exact #784/#785 4/4 jobs PASS; #786/#787 tests and normal PWA PASS, final browser pending. No changes to candidate/learner data/schema, approval/import/migration/merge/deploy. See [HANDOFF](HANDOFF.md).
+
 ## 2026-12-07 — preserve pinned device QA archives
 
 - [x] Download all four exact original ZIPs; verify raw pinned SHA-256, CRC and 71/71 inventory per archive; compare manifest bytes within each pair. Deliver originals in chat, not repo.

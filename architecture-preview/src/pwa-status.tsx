@@ -1,6 +1,6 @@
 /** Local isolated build registration. No force-update or automatic reload. */
 import {useEffect,useRef,useState} from 'react';
-import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate,focusPwaUpdateStatus,createPwaUpdateGate} from './pwa-registration';
+import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate,focusPwaUpdateStatus,createPwaUpdateGate,previewRegistrationStatus} from './pwa-registration';
 declare const __PVT_PWA_BUILD_ID__:string;
 type Status='preparing'|'ready'|'waiting'|'error'|'unsupported';
 const messages:Record<Status,string>={
@@ -46,13 +46,7 @@ export function PwaStatus(){
     let observed:ServiceWorker|null=null;
     const refresh=()=>{
       if(cancelled)return;
-      if(!acceptsPreviewController(sw.controller,worker)||
-        (registration&&!ownsPreviewRegistration(registration,scope.href,worker))){setStatus('error');return}
-      if(!registration){setStatus('preparing');return}
-      if(registration.waiting){setStatus('waiting');return}
-      if(sw.controller?.scriptURL===worker){setStatus('ready');return}
-      if(observed?.state==='redundant'){setStatus('error');return}
-      setStatus('preparing');
+      setStatus(previewRegistrationStatus(registration,sw.controller,scope.href,worker,observed?.state));
     };
     function observe(){
       observed?.removeEventListener('statechange',refresh);

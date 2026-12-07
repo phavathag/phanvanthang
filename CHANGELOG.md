@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Dev.20.96 — PWA active-worker readiness
+
+- Require owned active worker for ready, using same guard as explicit manual update; preserve waiting/error/initial setup, no reload or registration-policy change.
+- 12/12 local registration tests (3 new; 81 combinations) and strict helper TS PASS; synthetic browser regression added, not run locally. Exact #784/#785 4/4 jobs PASS. No learner/schema/dependency changes, import/merge/deploy.
+
 ## 2026-12-07 — preserve pinned device QA archives
 
 - Recover four original Dev.20.19/20.20 archives by pinned IDs; independently verify all raw digests, CRC, 71/71 inventory per ZIP and exact manifest pair parity. Delivered in chat, owner storage pending; not a fresh pinned verify-pair run or physical QA.

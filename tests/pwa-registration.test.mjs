@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate,focusPwaUpdateStatus} from '../architecture-preview/src/pwa-registration.ts';
+import {ownsPreviewRegistration,acceptsPreviewController,canCheckPreviewUpdate,previewRegistrationStatus,focusPwaUpdateStatus} from '../architecture-preview/src/pwa-registration.ts';
 
 const scope='http://127.0.0.1:1234/dist-pwa/';
 const worker=scope+'pvt-architecture-sw.js';
@@ -33,6 +33,36 @@ test('manual update requires owned active controller and no waiting worker',()=>
   for(const value of [null,reg({waiting:owned}),reg({installing:foreign}),reg({active:null,installing:owned})])assert.equal(can(value),false);
   assert.equal(can(reg(),null),false);
   assert.equal(can(reg(),foreign),false);
+});
+
+const statusOf=(value,controller=owned,state)=>previewRegistrationStatus(value,controller,scope,worker,state);
+
+test('matching controller without an active registration worker is not ready',()=>{
+  const installing=reg({active:null,installing:owned});
+  assert.equal(statusOf(installing,owned,'installing'),'preparing');
+  assert.equal(statusOf(installing,owned,'activated'),'preparing');
+  assert.equal(statusOf(installing,owned,'redundant'),'error');
+  assert.equal(statusOf(reg(),owned,'activated'),'ready');
+});
+test('readiness preserves setup, waiting, error and valid active-worker states',()=>{
+  for(const value of [null,undefined])assert.equal(statusOf(value),'preparing');
+  assert.equal(statusOf(reg(),null),'preparing');
+  assert.equal(statusOf(reg(),null,'redundant'),'error');
+  assert.equal(statusOf(reg(),foreign),'error');
+  assert.equal(statusOf(null,foreign),'error');
+  assert.equal(statusOf(reg({scope:scope+'nested/'})),'error');
+  assert.equal(statusOf(reg({active:null})),'error');
+  assert.equal(statusOf(reg({waiting:foreign})),'error');
+  assert.equal(statusOf(reg({waiting:owned})),'waiting');
+  assert.equal(statusOf(reg({active:null,waiting:owned}),null),'waiting');
+  assert.equal(statusOf(reg({installing:owned}),owned,'redundant'),'ready');
+});
+test('ready and manual-update eligibility agree across registration snapshots',()=>{
+  const states=[null,owned,foreign];
+  for(const active of states)for(const waiting of states)for(const installing of states)for(const controller of states){
+    const value=reg({active,waiting,installing});
+    assert.equal(statusOf(value,controller)==='ready',can(value,controller));
+  }
 });
 
 function updateFocusFixture(){

@@ -16,6 +16,16 @@ export function canCheckPreviewUpdate(reg:RegistrationView|null|undefined,contro
   return ownsPreviewRegistration(reg,scope,worker)&&reg.active?.scriptURL===worker&&controller?.scriptURL===worker&&!reg.waiting;
 }
 
+/** Report readiness only when the same ownership guard permits a manual check. */
+export type PreviewRegistrationStatus='preparing'|'ready'|'waiting'|'error';
+export function previewRegistrationStatus(reg:RegistrationView|null|undefined,controller:WorkerView|null,scope:string,worker:string,observedState?:ServiceWorkerState):PreviewRegistrationStatus {
+  if(!acceptsPreviewController(controller,worker)||(reg&&!ownsPreviewRegistration(reg,scope,worker)))return 'error';
+  if(!reg)return 'preparing';
+  if(reg.waiting)return 'waiting';
+  if(canCheckPreviewUpdate(reg,controller,scope,worker))return 'ready';
+  return observedState==='redundant'?'error':'preparing';
+}
+
 /** Before a manual check disables its button, recover only its current focus. */
 export function focusPwaUpdateStatus(origin:HTMLButtonElement,status:HTMLElement|null):boolean {
   if(!origin.isConnected||origin.disabled||origin.matches(':disabled'))return false;

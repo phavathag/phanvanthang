@@ -165,6 +165,53 @@ def offline_practice(page,saved):
     print('PASS offline formative 3/3 with matching clear/reselect, mocked listening remote refusal/skip/completion/clear/reselect, unchanged revision/checkpoint/backup; actual audio NOT RUN',flush=True)
 
 
+def active_worker_readiness(page,base,engine):
+    # Keep the real controller and registration. Simulate only the exposed
+    # registration slots during a transition; never alter the native worker.
+    status=page.get_by_test_id('pwa-state')
+    update=page.get_by_role('button',name='Kiểm tra cập nhật',exact=True)
+    unrelated=page.get_by_role('navigation',name='Điều hướng chính').get_by_role('link',name='Hôm nay',exact=True)
+    unrelated.focus()
+    page.evaluate("""async base=>{
+        const sw=navigator.serviceWorker;
+        const reg=await sw.getRegistration(base);
+        if(!reg?.active||reg.waiting||reg.installing||!sw.controller)throw Error('Expected stable active registration');
+        const proto=Object.getPrototypeOf(reg);
+        const active=Object.getOwnPropertyDescriptor(proto,'active');
+        const installing=Object.getOwnPropertyDescriptor(proto,'installing');
+        if(!active?.configurable||!active.get||!installing?.configurable||!installing.get)
+            throw Error('Missing configurable worker getters');
+        const savedActive=reg.active;
+        const restore=()=>{
+            Object.defineProperty(proto,'active',active);
+            Object.defineProperty(proto,'installing',installing);
+            delete window.__pvtActiveWorkerQA;
+            sw.dispatchEvent(new Event('controllerchange'));
+        };
+        try{
+            Object.defineProperty(proto,'active',{...active,get(){
+                return this.scope===base?null:active.get.call(this);
+            }});
+            Object.defineProperty(proto,'installing',{...installing,get(){
+                return this.scope===base?savedActive:installing.get.call(this);
+            }});
+            window.__pvtActiveWorkerQA={restore};
+            sw.dispatchEvent(new Event('controllerchange'));
+        }catch(error){restore();throw error}
+    }""",base)
+    try:
+        expect(status).to_contain_text('Đang chuẩn bị Service Worker')
+        expect(update).to_have_count(0)
+        expect(unrelated).to_be_focused()
+        assert page.evaluate('navigator.serviceWorker.controller !== null')
+    finally:
+        page.evaluate('window.__pvtActiveWorkerQA.restore()')
+    expect(status).to_contain_text('Service Worker đang điều khiển')
+    expect(update).to_be_enabled()
+    expect(unrelated).to_be_focused()
+    print('PASS',engine,'PWA readiness requires active registration worker; synthetic slots and actual controller',flush=True)
+
+
 def manual_update_focus(page,base,engine):
     # Delay only the update() result; keep the actual registration, controller
     # and ownership checks. This is focus/feedback QA, not a native update.
@@ -281,6 +328,7 @@ def contract(browser,engine):
         assert check.get('actual')==EXPECTED,check
         assert page.evaluate("""async()=>await (await (await caches.open('pvt-unrelated-qa')).match('/unrelated-sentinel')).text()==='keep'""")
         print('PASS',engine,'exact SW scope, relative manifest, SHA-256 of all precached build files',flush=True)
+        active_worker_readiness(page,base,engine)
         manual_update_focus(page,base,engine)
         sibling=context.new_page()
         sibling.goto(origin+'/architecture-preview/dist/')

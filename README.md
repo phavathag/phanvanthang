@@ -4,6 +4,7 @@ Website: https://phavathag.github.io/phanvanthang/
 Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
 ## Bắt đầu tại đây (DEV — 2026-12-07)
+- Dev.20.96 — chỉ báo PWA sẵn sàng khi worker active và controller thuộc đúng bản; 12/12 local tests, strict helper TS PASS; #784/#785 4/4 jobs PASS, kiểm thử browser mới pending. Không đổi candidate/dữ liệu. [HANDOFF](docs/HANDOFF.md).
 - [Khôi phục ZIP nghiệm thu đã ghim](docs/HANDOFF.md): tải đủ 4 ZIP Dev.20.19/20.20, kiểm SHA-256/CRC/inventory 71/71 mỗi ZIP; người dùng cần lưu riêng trước hạn, chưa chạy verify-pair ghim trên máy nghiệm thu. #782/#783 4/4 jobs PASS, Dev.20.95 giữ nguyên.
 - [Bàn giao để nghiệm thu và phản biện thật](docs/HANDOFF.md): hai gói Q/S nguyên byte, hai phiên riêng, 8/8 S receipt tests; cả 4 artifact pin còn hạn theo API, lưu Dev.20.19 trước 17/12/2026 19:59:52 ICT. Dev.20.95 giữ nguyên, #782/#783 test PASS, browser pending tại lần kiểm.
 - Dev.20.95 — khóa đồng bộ chống yêu cầu cập nhật PWA lặp trong lúc chuyển focus; 4/4 local tests, strict TS helper PASS, #780/#781 4/4 jobs PASS; browser mới chờ CI. Không tự tải lại, không đổi dữ liệu. [HANDOFF](docs/HANDOFF.md).
