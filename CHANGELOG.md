@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 entry communicative task bridge
+
+- Visually inspect two Project PDFs, task map 15 groups/59 bullets for first 10 lessons only; add three unimported contextual activities CT01–CT03 (27 card/model lines, 90 tokens, 0 new ordinary vocabulary after prerequisite checks). No official assessment/approval claim.
+- Exact #790/#791 4/4 jobs PASS; #792/#793 tests PASS, browser pending. Dev.20.96 unchanged; no data/schema changes, import/merge/deploy.
+
 ## 2026-12-07 — HSK1 orthography evidence
 
 - Compare ten pinned sentences against selected GB/T 16159-2012 clauses; document G08 example overlap and an unapplied alternate; 10/10 structure and 7/7 exact dictionary locator/reading checks. No draft/key/packet change, independent review or approval.

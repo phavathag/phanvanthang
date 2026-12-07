@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 entry communicative task bridge
+
+- [x] Visually inspect both pinned Project PDFs (ability p1, task pp5–8); count 15 task groups / 59 bullets. Map six Foundation and four unimported draft lessons only; distinguish F/D/S/N, not learner coverage.
+- [x] Draft CT01–CT03 contextual role/reading/communication activities, 27 card/model lines, 90 tokens; JS prerequisite/word lookup against 60 existing/draft entries, 0 ordinary-word additions, no score or import.
+- [x] Exact #790/#791 4/4 jobs PASS; #792/#793 test jobs PASS, browser pending at observation.
+- [ ] Compare other HSK1 draft banks with task map before adding content, obtain separate review, check exact CI and physical/audio/rights gates. See [task map](HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md). Runtime Dev.20.96 unchanged.
+
 ## 2026-12-07 — HSK1 orthography evidence and G08 proposal
 
 - [x] Compare ten pinned candidate sentences with selected GB/T 16159-2012 clauses; actual connector 10/10 structure checks, 41 word units, 7/7 exact private dictionary locator/reading checks for G08 proposal.
