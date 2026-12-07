@@ -21,6 +21,7 @@ import {reviewRatingSummary} from './review-rating-summary';
 import {reviewReadiness} from './review-readiness';
 import {lessonProgress} from './lesson-progress';
 import {wordEnrolled,nextEnrollmentWord,focusWordEnrollment} from './lesson-vocabulary-navigation';
+import {nextLessonAfterAssessment} from './next-lesson';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
 import {notebookSelection} from './notebook-selection';
@@ -66,7 +67,7 @@ export function StudyGuard({store,savedLocalRevision,available,enabled,busy,erro
     }}>Kiểm tra trạng thái lưu</Link>
   </aside>;
 }
-function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson;active:boolean;focusRequest:number}) {
+function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson;active:boolean;focusRequest:number;onOpenLesson:(id:string)=>void}) {
   const lessonRoot=useRef<HTMLElement>(null);
   const headingPrefix=useId();
   const headings={top:headingPrefix+'-top',words:headingPrefix+'-words',practice:headingPrefix+'-practice',listen:headingPrefix+'-listen',assessment:headingPrefix+'-assessment'};
@@ -92,6 +93,8 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
   const history=assessmentHistoryPage(lesson.id,state.attempts,historyPage);
   const vocabProgress=lessonProgress(lesson,state,true);
   const nextWord=nextEnrollmentWord(lesson.words,state);
+  const nextLesson=nextLessonAfterAssessment(catalog.lessons,lesson.id,state.completed,result!==null,id=>isUnlocked(catalog,progress,id));
+  const nextLessonDescription=headingPrefix+'-next-lesson';
   const enrollmentProgressId=headingPrefix+'-enrollment-progress';
   const enrollmentId=(id:string)=>headingPrefix+'-enroll-'+id;
   function enroll(id:string) {
@@ -153,6 +156,10 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
     <p data-testid="assessment-draft-help">Bản nháp kiểm tra giữ trong RAM khi chuyển chức năng trong cùng phiên học và cùng bài. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp; JSON không chứa đáp án chưa ghi. Luyện tập giữ bản nháp riêng trong RAM; luyện nghe bắt đầu lại khi rời khu vực học.</p>
     <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>{if(active&&submission.canEdit())setAnswers(old=>({...old,[id]:n}))}} onClear={id=>{if(active&&result===null&&submission.canEdit())setAnswers(old=>clearAssessmentChoice(old,id))}}/>
     {result?<><p role="status" tabIndex={-1} ref={resultFocus}>Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={retryAssessment}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
+    {nextLesson&&<div className="study-actions" data-testid="next-lesson-after-completion">
+      <p id={nextLessonDescription}>Bài kế tiếp đã mở khóa: {nextLesson.title}. Hãy ôn từ đến hạn trước khi học tiếp.</p>
+      <button type="button" aria-describedby={nextLessonDescription} onClick={()=>onOpenLesson(nextLesson.id)}>Học bài kế tiếp</button>
+    </div>}
     <section aria-label="Lịch sử kiểm tra đã ghi">
       <h4>Lịch sử kiểm tra đã ghi</h4>
       <p data-testid="assessment-history-summary">{history.text}</p>
@@ -498,7 +505,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
         })}
       </section>
     </>}
-    {lesson&&<StudyLesson key={lesson.id+':'+lessonAttempt} catalog={catalog} store={store} base={base} lesson={lesson} active={tab==='learn'} focusRequest={lessonFocusRequest}/>}
+    {lesson&&<StudyLesson key={lesson.id+':'+lessonAttempt} catalog={catalog} store={store} base={base} lesson={lesson} active={tab==='learn'} focusRequest={lessonFocusRequest} onOpenLesson={openLesson}/>}
     <SmartReview catalog={catalog} store={store} active={tab==='review'} baseRevision={base.revision} projection={progress}/>
     {tab==='mistakes'&&<section className="panel" aria-label="Sổ tay lỗi sai"><h2>Sổ tay lỗi sai</h2>
       <p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>

@@ -325,6 +325,8 @@ try:
             expect(result_status).to_be_visible()
             expect(result_status).to_have_attribute('tabindex','-1')
             expect(result_status).to_be_focused()
+            next_lesson_button=page.get_by_role('button',name='Học bài kế tiếp',exact=True)
+            expect(next_lesson_button).to_have_count(0)
             expect(backup_status).to_have_text('')
             expect_path(FIRST,'Đã gặp đủ từ, chưa hoàn thành',len(FIRST['words']),len(FIRST['words']),True)
             expect_path(SECOND,'Đang khóa',0,0)
@@ -580,6 +582,10 @@ try:
             expect(result_status).to_be_visible()
             expect(result_status).to_have_attribute('tabindex','-1')
             expect(result_status).to_be_focused()
+            expect(next_lesson_button).to_be_enabled()
+            next_lesson_region=page.get_by_test_id('next-lesson-after-completion')
+            expect(next_lesson_region.locator('p')).to_contain_text(SECOND['title'])
+            expect(next_lesson_button).to_have_attribute('aria-describedby',next_lesson_region.locator('p').get_attribute('id'))
             expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
             expect(page.get_by_role('button',name=SECOND['title'],exact=True)).to_be_enabled()
             expect_path(FIRST,'Hoàn thành',len(FIRST['words']),len(FIRST['words']),True)
@@ -589,6 +595,7 @@ try:
             after_grade=export_state()
             reset=page.get_by_role('button',name='Làm lại bài trong phiên',exact=True)
             retry_order = retry_with_known_order(page, fields, reset, FIRST['id'])
+            expect(next_lesson_button).to_have_count(0)
             expect(fields.first.get_by_role('radio').first).to_be_focused()
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
@@ -1459,6 +1466,25 @@ try:
             assert after_page_grade['state']['reviewLog']==original['state']['reviewLog']
             assert after_page_grade['state']['completed']==original['state']['completed']
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'History paging mobile overflow'
+            # Navigate from a displayed result only; the original sequential unlock guard remains authoritative.
+            expect(next_lesson_button).to_be_enabled()
+            assert next_lesson_button.bounding_box()['height']>=44
+            next_revision=page.locator('p').filter(has_text='Revision phiên ').inner_text()
+            next_lesson_button.press('Enter')
+            expect(page.get_by_test_id('study-lesson').get_by_role('heading',name=SECOND['title'],exact=True)).to_be_focused()
+            expect(next_lesson_button).to_have_count(0)
+            expect(progress).to_contain_text('Đã trả lời 0/')
+            expect(page.locator('input[type=radio]:checked')).to_have_count(0)
+            expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(next_revision)
+            assert page.url==route_before
+            page.get_by_role('button',name=FIRST['title']+' · Hoàn thành',exact=True).press('Enter')
+            expect(page.get_by_test_id('study-lesson').get_by_role('heading',name=FIRST['title'],exact=True)).to_be_focused()
+            expect(next_lesson_button).to_have_count(0)
+            history_page(1,[f'Lần 8: {size}/{size} câu · Đã ghi 0 câu sai']+recent[:2],8,size)
+            expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(next_revision)
+            assert page.url==route_before and export_state()==after_page_grade
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Next lesson mobile overflow'
+            print('PASS',engine,'next lesson after recorded completion, keyboard focus, draft boundary, revision and backup parity',flush=True)
             page.once('dialog',lambda d:d.accept())
             page.get_by_role('button',name='Kết thúc phiên học').click()
             print('PASS',engine,'paged assessment history, legacy detail, tab and lesson boundaries, newest after submission, backup parity',flush=True)
