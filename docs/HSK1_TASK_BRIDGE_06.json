@@ -1,0 +1,569 @@
+{
+  "format": "pvt-hsk1-task-bridge-06-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activityId": "CT08",
+  "titleVi": "Đọc tin nhắn và hồi đáp lời yêu cầu",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "taskPdfPage": 6,
+    "taskPrintedPage": 3,
+    "taskGroup": 6,
+    "grammarPdfPages": [
+      386,
+      387
+    ],
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "pins": [
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+        "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+      },
+      {
+        "path": "content/foundation.json",
+        "gitBlob": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529"
+      },
+      {
+        "path": "docs/HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md",
+        "gitBlob": "a8600ce20bee1a8ea7bb51fbe2561ea97864655568696915c235f855fe61ed40"
+      },
+      {
+        "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+        "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+      },
+      {
+        "path": "docs/HSK1_GUIDED_GRAMMAR_01.json",
+        "gitBlob": "77613ac5465ab0b97c13577f03cafdf09383e4aa10a43acf42aa47ace200e919"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_03.json",
+        "gitBlob": "4101b0cf2fe1de785103f975a53886028dffc627d506a34662fcf2b88f28fed5"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_04.json",
+        "gitBlob": "cafabafe3edacecad6b5358547ae01026ee3369e8536e1840a720655d6aa31a6"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_05.json",
+        "gitBlob": "49e141b487cbc11feb6d903bce27f778e44c05fa05f91989179e2e3509e986ef"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      }
+    ]
+  },
+  "scenarioRuleVi": "Hai bạn trong một phòng học giả định nhắn tin cho nhau. Người gửi muốn người nhận đưa một đồ vật để dùng trong hoạt động, không xác định cho mượn hay tặng, không có giao dịch thật. Mỗi thẻ riêng của người nhận cho biết có đồ vật sẵn để đưa hay không; nếu có thì đồng ý trong lượt mô phỏng, nếu không thì báo không có. Đây là quy ước nhiệm vụ, không phải nghĩa bắt buộc của 有 hoặc quy tắc ứng xử ngoài đời.",
+  "roleInstructionVi": "Người tổ chức chọn kín một tin nhắn và một thẻ người nhận, độc lập, tránh thứ tự cố định. Người gửi xem tin nhắn của mình, không thấy thẻ người nhận. Người nhận chỉ thấy tin nhắn được gửi và thẻ của mình, không xem các tin/thẻ khác hoặc mẫu. Tự đọc tin nhắn Hán tự trước, ghi lời lịch sự và vật/số lượng được yêu cầu, ai đưa cho ai, chưa phải việc đã xảy ra; ghi phần đọc được/suy ra/chưa rõ và trợ giúp. Sau đó đọc thẻ riêng và trả lời theo tình huống, không bắt buộc nguyên văn. Người gửi ghi hiểu đồng ý/từ chối, đối chiếu sau lượt thử. Có thể diễn lại bằng lời ở lượt riêng, ghi đã tiếp xúc nội dung; không coi nghe lại tin đã đọc là nghe độc lập. Không chấm điểm, không ghi thông tin cá nhân.",
+  "vocabulary": [
+    {
+      "hanzi": "你好",
+      "officialSerial": 147,
+      "pdfPage": 83,
+      "pinyin": "nǐ hǎo",
+      "cedictLine": 7536,
+      "cedictReading": "ni3 hao3",
+      "meaningVi": "xin chào"
+    },
+    {
+      "hanzi": "你",
+      "officialSerial": 146,
+      "pdfPage": 83,
+      "pinyin": "nǐ",
+      "cedictLine": 7533,
+      "cedictReading": "ni3",
+      "meaningVi": "bạn"
+    },
+    {
+      "hanzi": "能",
+      "officialSerial": 145,
+      "pdfPage": 83,
+      "pinyin": "néng",
+      "cedictLine": 90753,
+      "cedictReading": "neng2",
+      "meaningVi": "có thể (điều kiện/khả năng)"
+    },
+    {
+      "hanzi": "给",
+      "officialSerial": 61,
+      "pdfPage": 81,
+      "pinyin": "gěi",
+      "cedictLine": 85985,
+      "cedictReading": "gei3",
+      "meaningVi": "đưa, cho (động từ chuyển vật)"
+    },
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "一",
+      "officialSerial": 254,
+      "pdfPage": 86,
+      "pinyin": "yī",
+      "cedictLine": 372,
+      "cedictReading": "yi1",
+      "meaningVi": "một"
+    },
+    {
+      "hanzi": "本",
+      "officialSerial": 10,
+      "pdfPage": 80,
+      "pinyin": "běn",
+      "cedictLine": 55849,
+      "cedictReading": "ben3",
+      "meaningVi": "lượng từ cho sách"
+    },
+    {
+      "hanzi": "书",
+      "officialSerial": 190,
+      "pdfPage": 84,
+      "pinyin": "shū",
+      "cedictLine": 54575,
+      "cedictReading": "shu1",
+      "meaningVi": "sách"
+    },
+    {
+      "hanzi": "吗",
+      "officialSerial": 115,
+      "pdfPage": 82,
+      "pinyin": "ma",
+      "cedictLine": 23039,
+      "cedictReading": "ma5",
+      "meaningVi": "trợ từ hỏi có/không"
+    },
+    {
+      "hanzi": "谢谢",
+      "officialSerial": 241,
+      "pdfPage": 86,
+      "pinyin": "xièxie",
+      "cedictLine": 102317,
+      "cedictReading": "xie4 xie5",
+      "meaningVi": "cảm ơn"
+    },
+    {
+      "hanzi": "个",
+      "officialSerial": 60,
+      "pdfPage": 81,
+      "pinyin": "gè",
+      "cedictLine": 8581,
+      "cedictReading": "ge4",
+      "meaningVi": "lượng từ (trong mẫu một cái cốc)"
+    },
+    {
+      "hanzi": "杯子",
+      "officialSerial": 9,
+      "pdfPage": 80,
+      "pinyin": "bēizi",
+      "cedictLine": 56379,
+      "cedictReading": "bei1 zi5",
+      "meaningVi": "cốc, ly"
+    },
+    {
+      "hanzi": "可以",
+      "officialSerial": 102,
+      "pdfPage": 82,
+      "pinyin": "kěyǐ",
+      "cedictLine": 19194,
+      "cedictReading": "ke3 yi3",
+      "meaningVi": "được, có thể"
+    },
+    {
+      "hanzi": "对不起",
+      "officialSerial": 45,
+      "pdfPage": 81,
+      "pinyin": "duìbuqǐ",
+      "cedictLine": 34228,
+      "cedictReading": "dui4 bu5 qi3",
+      "meaningVi": "xin lỗi"
+    },
+    {
+      "hanzi": "没有",
+      "officialSerial": 122,
+      "pdfPage": 83,
+      "pinyin": "méiyǒu",
+      "cedictLine": 63387,
+      "cedictReading": "mei2 you3",
+      "meaningVi": "không có"
+    },
+    {
+      "hanzi": "有",
+      "officialSerial": 263,
+      "pdfPage": 86,
+      "pinyin": "yǒu",
+      "cedictLine": 55013,
+      "cedictReading": "you3",
+      "meaningVi": "có"
+    }
+  ],
+  "messages": [
+    {
+      "id": "M1",
+      "item": "book",
+      "lines": [
+        {
+          "zh": "你好！",
+          "pinyin": "Nǐ hǎo!",
+          "meaningVi": "Xin chào!",
+          "tokens": [
+            "你好"
+          ]
+        },
+        {
+          "zh": "你能给我一本书吗？",
+          "pinyin": "Nǐ néng gěi wǒ yī běn shū ma?",
+          "meaningVi": "Bạn có thể đưa cho tôi một quyển sách không?",
+          "tokens": [
+            "你",
+            "能",
+            "给",
+            "我",
+            "一",
+            "本",
+            "书",
+            "吗"
+          ]
+        },
+        {
+          "zh": "谢谢！",
+          "pinyin": "Xièxie!",
+          "meaningVi": "Cảm ơn!",
+          "tokens": [
+            "谢谢"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "item": "cup",
+      "lines": [
+        {
+          "zh": "你好！",
+          "pinyin": "Nǐ hǎo!",
+          "meaningVi": "Xin chào!",
+          "tokens": [
+            "你好"
+          ]
+        },
+        {
+          "zh": "你能给我一个杯子吗？",
+          "pinyin": "Nǐ néng gěi wǒ yī gè bēizi ma?",
+          "meaningVi": "Bạn có thể đưa cho tôi một cái cốc không?",
+          "tokens": [
+            "你",
+            "能",
+            "给",
+            "我",
+            "一",
+            "个",
+            "杯子",
+            "吗"
+          ]
+        },
+        {
+          "zh": "谢谢！",
+          "pinyin": "Xièxie!",
+          "meaningVi": "Cảm ơn!",
+          "tokens": [
+            "谢谢"
+          ]
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "A",
+      "rows": [
+        {
+          "item": "book",
+          "available": true,
+          "line": {
+            "zh": "有书。",
+            "pinyin": "Yǒu shū.",
+            "meaningVi": "Có sách sẵn để đưa (quy ước thẻ).",
+            "tokens": [
+              "有",
+              "书"
+            ]
+          }
+        },
+        {
+          "item": "cup",
+          "available": true,
+          "line": {
+            "zh": "有杯子。",
+            "pinyin": "Yǒu bēizi.",
+            "meaningVi": "Có cốc sẵn để đưa (quy ước thẻ).",
+            "tokens": [
+              "有",
+              "杯子"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "rows": [
+        {
+          "item": "book",
+          "available": true,
+          "line": {
+            "zh": "有书。",
+            "pinyin": "Yǒu shū.",
+            "meaningVi": "Có sách sẵn để đưa (quy ước thẻ).",
+            "tokens": [
+              "有",
+              "书"
+            ]
+          }
+        },
+        {
+          "item": "cup",
+          "available": false,
+          "line": {
+            "zh": "没有杯子。",
+            "pinyin": "Méiyǒu bēizi.",
+            "meaningVi": "Không có cốc sẵn để đưa (quy ước thẻ).",
+            "tokens": [
+              "没有",
+              "杯子"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "rows": [
+        {
+          "item": "book",
+          "available": false,
+          "line": {
+            "zh": "没有书。",
+            "pinyin": "Méiyǒu shū.",
+            "meaningVi": "Không có sách sẵn để đưa (quy ước thẻ).",
+            "tokens": [
+              "没有",
+              "书"
+            ]
+          }
+        },
+        {
+          "item": "cup",
+          "available": true,
+          "line": {
+            "zh": "有杯子。",
+            "pinyin": "Yǒu bēizi.",
+            "meaningVi": "Có cốc sẵn để đưa (quy ước thẻ).",
+            "tokens": [
+              "有",
+              "杯子"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "rows": [
+        {
+          "item": "book",
+          "available": false,
+          "line": {
+            "zh": "没有书。",
+            "pinyin": "Méiyǒu shū.",
+            "meaningVi": "Không có sách sẵn để đưa (quy ước thẻ).",
+            "tokens": [
+              "没有",
+              "书"
+            ]
+          }
+        },
+        {
+          "item": "cup",
+          "available": false,
+          "line": {
+            "zh": "没有杯子。",
+            "pinyin": "Méiyǒu bēizi.",
+            "meaningVi": "Không có cốc sẵn để đưa (quy ước thẻ).",
+            "tokens": [
+              "没有",
+              "杯子"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "messageId": "M1",
+      "cardId": "A",
+      "outcome": "accept",
+      "lines": [
+        {
+          "zh": "可以。",
+          "pinyin": "Kěyǐ.",
+          "meaningVi": "Được.",
+          "tokens": [
+            "可以"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "M1",
+      "cardId": "B",
+      "outcome": "accept",
+      "lines": [
+        {
+          "zh": "可以。",
+          "pinyin": "Kěyǐ.",
+          "meaningVi": "Được.",
+          "tokens": [
+            "可以"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "M1",
+      "cardId": "C",
+      "outcome": "decline",
+      "lines": [
+        {
+          "zh": "对不起！",
+          "pinyin": "Duìbuqǐ!",
+          "meaningVi": "Xin lỗi!",
+          "tokens": [
+            "对不起"
+          ]
+        },
+        {
+          "zh": "我没有书。",
+          "pinyin": "Wǒ méiyǒu shū.",
+          "meaningVi": "Tôi không có sách.",
+          "tokens": [
+            "我",
+            "没有",
+            "书"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "M1",
+      "cardId": "D",
+      "outcome": "decline",
+      "lines": [
+        {
+          "zh": "对不起！",
+          "pinyin": "Duìbuqǐ!",
+          "meaningVi": "Xin lỗi!",
+          "tokens": [
+            "对不起"
+          ]
+        },
+        {
+          "zh": "我没有书。",
+          "pinyin": "Wǒ méiyǒu shū.",
+          "meaningVi": "Tôi không có sách.",
+          "tokens": [
+            "我",
+            "没有",
+            "书"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "M2",
+      "cardId": "A",
+      "outcome": "accept",
+      "lines": [
+        {
+          "zh": "可以。",
+          "pinyin": "Kěyǐ.",
+          "meaningVi": "Được.",
+          "tokens": [
+            "可以"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "M2",
+      "cardId": "B",
+      "outcome": "decline",
+      "lines": [
+        {
+          "zh": "对不起！",
+          "pinyin": "Duìbuqǐ!",
+          "meaningVi": "Xin lỗi!",
+          "tokens": [
+            "对不起"
+          ]
+        },
+        {
+          "zh": "我没有杯子。",
+          "pinyin": "Wǒ méiyǒu bēizi.",
+          "meaningVi": "Tôi không có cốc.",
+          "tokens": [
+            "我",
+            "没有",
+            "杯子"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "M2",
+      "cardId": "C",
+      "outcome": "accept",
+      "lines": [
+        {
+          "zh": "可以。",
+          "pinyin": "Kěyǐ.",
+          "meaningVi": "Được.",
+          "tokens": [
+            "可以"
+          ]
+        }
+      ]
+    },
+    {
+      "messageId": "M2",
+      "cardId": "D",
+      "outcome": "decline",
+      "lines": [
+        {
+          "zh": "对不起！",
+          "pinyin": "Duìbuqǐ!",
+          "meaningVi": "Xin lỗi!",
+          "tokens": [
+            "对不起"
+          ]
+        },
+        {
+          "zh": "我没有杯子。",
+          "pinyin": "Wǒ méiyǒu bēizi.",
+          "meaningVi": "Tôi không có cốc.",
+          "tokens": [
+            "我",
+            "没有",
+            "杯子"
+          ]
+        }
+      ]
+    }
+  ]
+}
