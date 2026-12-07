@@ -71,6 +71,19 @@ def backup_preview_cancel_contract(page, field, v2, v3):
         expect(replacement).to_have_count(0)
         expect(alert).to_have_count(0)
 
+        # An unfocused programmatic dismissal must preserve the navigation focus.
+        navigation=page.get_by_role('navigation').get_by_role('link',name='Cá nhân',exact=True)
+        hold('hold-preview-unfocused.json',v2)
+        navigation.focus()
+        cancel.evaluate('el=>el.click()')
+        expect(cancelled).to_be_visible()
+        expect(field).to_be_enabled()
+        expect(cancel).to_have_count(0)
+        expect(navigation).to_be_focused()
+        release('hold-preview-unfocused.json')
+        expect(prior).to_be_visible()
+        expect(navigation).to_be_focused()
+
         hold('hold-preview-error.json',v3)
         cancel_read()
         hold('hold-preview-new.json',v2)
@@ -89,8 +102,11 @@ def backup_preview_cancel_contract(page, field, v2, v3):
 
         # Clear remains a distinct action and cannot be undone by a late result.
         hold('hold-preview-clear.json',v3)
-        clear.click()
+        clear.focus()
+        page.keyboard.press('Enter')
+        expect(field).to_be_focused()
         release('hold-preview-clear.json')
+        expect(field).to_be_focused()
         expect(prior).to_have_count(0)
         expect(replacement).to_have_count(0)
         expect(success).to_have_count(0)
@@ -102,6 +118,23 @@ def backup_preview_cancel_contract(page, field, v2, v3):
         expect(success).to_be_visible()
         expect(prior).to_be_visible()
         expect(alert).to_have_count(0)
+
+        # Dismissal while idle is also scoped to the focused clear button.
+        clear.focus()
+        page.keyboard.press('Enter')
+        expect(clear).to_have_count(0)
+        expect(field).to_be_focused()
+        expect(prior).to_have_count(0)
+        select('synthetic-v3-again.json',v3)
+        expect(prior).to_be_visible()
+        navigation.focus()
+        clear.evaluate('el=>el.click()')
+        expect(clear).to_have_count(0)
+        expect(prior).to_have_count(0)
+        expect(navigation).to_be_focused()
+        select('synthetic-v3-final.json',v3)
+        expect(prior).to_be_visible()
+        expect(alert).to_have_count(0)
     finally:
         page.evaluate('() => {window.__pvtBackupCancelQA.restore();delete window.__pvtBackupCancelQA;}')
-    print('PASS backup preview cancel retains prior state, ignores late success/error, clear stays empty and valid recovery',flush=True)
+    print('PASS backup preview cancel retains prior state, ignores late success/error, clear stays empty and valid recovery; focused dismissal and unrelated focus isolation',flush=True)

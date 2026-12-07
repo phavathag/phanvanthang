@@ -6,6 +6,7 @@ import { gradeLesson, readCatalog, type Lesson } from '../../src/core/learning';
 import { reviewStats, type StateV3 } from '../../src/review/state';
 import { MAX_BACKUP_BYTES, parseStrict, validatePreserved } from '../../src/backup-input';
 import { createBackupPreviewReader } from './backup-file-read';
+import {captureBackupDismissFocus,restoreBackupDismissFocus,type BackupDismissFocus} from './backup-preview-focus';
 import logo from '../../assets/app-icon.svg';
 import {createStudyStore,type StudyStore} from './study-store';
 import {StudyGuard,StudyHub} from './study';
@@ -188,10 +189,12 @@ type PreviewControls = {
 
 function Profile({preview,busy,message,error,open,clear,cancel}: PreviewControls) {
   const fileInput=useRef<HTMLInputElement>(null);
-  const focusAfterCancel=useRef(false);
+  const dismissFocus=useRef<BackupDismissFocus|null>(null);
   useEffect(()=>{
-    if(!busy&&focusAfterCancel.current){focusAfterCancel.current=false;fileInput.current?.focus()}
-  },[busy]);
+    const request=dismissFocus.current;
+    dismissFocus.current=null;
+    if(!busy)restoreBackupDismissFocus(fileInput.current,request);
+  },[busy,preview,error]);
   return <><h1>Cá nhân</h1><section className="panel"><h2>{PREVIEW_BUILD_ID.toUpperCase()} Architecture Preview</h2>
     <p>Không tài khoản, không theo dõi. Kho học cũ không được đọc hoặc ghi. Phiên học có tùy chọn lưu vào kho thử nghiệm riêng trên localhost. {import.meta.env.MODE==='pwa'?'PWA thử nghiệm: xem trạng thái Service Worker.':'Bản build này không đăng ký PWA.'}</p>
     </section>
@@ -203,11 +206,11 @@ function Profile({preview,busy,message,error,open,clear,cancel}: PreviewControls
         e.currentTarget.value='';
         if(file)void open(file);
       }}/>
-      {busy && <><p role="status">Đang kiểm tra tệp...</p><p><button type="button" onClick={()=>{focusAfterCancel.current=true;cancel()}}>Hủy kiểm tra tệp</button></p><p>Hủy chỉ bỏ qua kết quả đang chờ; trình duyệt có thể vẫn đang đọc tệp. Không xóa bản xem trước.</p></>}
+      {busy && <><p role="status">Đang kiểm tra tệp...</p><p><button type="button" onClick={e=>{dismissFocus.current=captureBackupDismissFocus(e.currentTarget,fileInput.current);cancel()}}>Hủy kiểm tra tệp</button></p><p>Hủy chỉ bỏ qua kết quả đang chờ; trình duyệt có thể vẫn đang đọc tệp. Không xóa bản xem trước.</p></>}
       {message && <p role="status">{message}</p>}
       {error && <p role="alert">{error}</p>}
       {preview && <><p>Đã gặp {preview.seen.length} mẫu từ · {preview.reviewLog.length} lượt ôn FSRS.</p><Link to="/review">Xem lịch ôn</Link></>}
-      {(preview || busy || error) && <p><button type="button" onClick={clear}>Xóa bản xem</button></p>}
+      {(preview || busy || error) && <p><button type="button" onClick={e=>{dismissFocus.current=captureBackupDismissFocus(e.currentTarget,fileInput.current);clear()}}>Xóa bản xem</button></p>}
     </section>
   </>;
 }
