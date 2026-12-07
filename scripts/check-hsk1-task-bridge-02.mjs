@@ -369,13 +369,15 @@ const EXPECTED={
 };
 const nums={"1":["一","yī","Hai"],"2":["二","èr","Ba"],"3":["三","sān"],"8":["八","bā"],"9":["九","jiǔ"]},dayP={"1":"xīngqīyī","2":"xīngqī'èr"},periodP={"上午":"shàngwǔ","下午":"xiàwǔ"},periodV={"上午":"sáng","下午":"chiều"},placeP={"学校":"xuéxiào","书店":"shūdiàn"},placeV={"学校":"Trường học","书店":"Hiệu sách"},markerP={"这儿":"zhèr","那儿":"nàr"},markerV={"这儿":"ở đây","那儿":"ở kia"},sizeP={"大":"dà","小":"xiǎo"},sizeV={"大":"lớn","小":"nhỏ"};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
+// Editorial choice for beginner clock hours, not a ban on all uses of 二点.
+function clockNumber(hour){return hour===2?["两","liǎng"]:nums[hour]}
 function renderLine(tokens,pinyin,meaningVi,punct="。",zh=null){return {zh:zh??tokens.join("")+punct,tokens,pinyin,meaningVi}}
-function scheduleRow(day,period,hour){let n=nums[day][0],h=nums[hour][0];return {day,period,hour,course:"汉语",line:renderLine(["星期",n,period,h,"点","汉语","课"],cap(dayP[day])+" | "+periodP[period]+" "+nums[hour][1]+" diǎn | Hànyǔ kè","Thứ "+nums[day][2]+", "+hour+" giờ "+periodV[period]+", tiết tiếng Trung.","",`星期${n}｜${period}${h}点｜汉语课`)}}
+function scheduleRow(day,period,hour){let n=nums[day][0],h=clockNumber(hour)[0];return {day,period,hour,course:"汉语",line:renderLine(["星期",n,period,h,"点","汉语","课"],cap(dayP[day])+" | "+periodP[period]+" "+clockNumber(hour)[1]+" diǎn | Hànyǔ kè","Thứ "+nums[day][2]+", "+hour+" giờ "+periodV[period]+", tiết tiếng Trung.","",`星期${n}｜${period}${h}点｜汉语课`)}}
 function locationRow(marker,place,size){return {marker,place,size,line:renderLine([marker,place,size],cap(markerP[marker])+" | "+placeP[place]+" | "+sizeP[size],(marker==="这儿"?"Chỗ này":"Chỗ kia")+" — "+placeV[place].toLowerCase()+" — "+sizeV[size]+".","",`${marker}｜${place}｜${size}`)}}
 function modelResponse(q,rows){
 if(q.kind==="time"||q.kind==="has-morning"||q.kind==="course"){
  const r=rows.find(x=>x.day===q.day);if(!r)throw Error("missing schedule row");
- if(q.kind==="time")return {questionId:q.id,fact:{day:r.day,period:r.period,hour:r.hour},line:renderLine(["星期",nums[r.day][0],r.period,nums[r.hour][0],"点","上课"],cap(dayP[r.day])+" "+periodP[r.period]+" "+nums[r.hour][1]+" diǎn shàngkè.","Thứ "+nums[r.day][2]+" học lúc "+r.hour+" giờ "+periodV[r.period]+".")};
+ if(q.kind==="time")return {questionId:q.id,fact:{day:r.day,period:r.period,hour:r.hour},line:renderLine(["星期",nums[r.day][0],r.period,clockNumber(r.hour)[0],"点","上课"],cap(dayP[r.day])+" "+periodP[r.period]+" "+clockNumber(r.hour)[1]+" diǎn shàngkè.","Thứ "+nums[r.day][2]+" học lúc "+r.hour+" giờ "+periodV[r.period]+".")};
  if(q.kind==="has-morning"){const yes=r.period==="上午";return {questionId:q.id,fact:{day:r.day,hasMorning:yes},line:renderLine(["星期",nums[r.day][0],"上午",yes?"有":"没有","课"],cap(dayP[r.day])+" shàngwǔ "+(yes?"yǒu":"méiyǒu")+" kè.","Sáng thứ "+nums[r.day][2]+" "+(yes?"có":"không có")+" tiết học.")}}
  return {questionId:q.id,fact:{day:r.day,course:r.course},line:renderLine([r.course,"课"],"Hànyǔ kè.","Tiết tiếng Trung.")};
 }
@@ -386,12 +388,39 @@ throw Error("unknown question");
 }
 function baselineWords(texts){
  const m=new Map();
- function add(w,id,lesson){if(m.has(w))throw Error("duplicate baseline word "+w);m.set(w,{id,lesson})}
+ function add(w,id,lesson,pinyin){if(m.has(w))throw Error("duplicate baseline word "+w);m.set(w,{id,lesson,pinyin})}
  const catalog=JSON.parse(texts[0]);
- for(const l of catalog.lessons)for(const w of l.words)add(w.hanzi,w.id,l.id);
- for(let i=1;i<=2;i++)for(const x of texts[i].matchAll(/^\| (hsk1-draft-0[1-4]-[a-z]+) \| ([^\s·|]+) · /gm))add(x[2],x[1],x[1].split("-").slice(0,3).join("-"));
+ for(const l of catalog.lessons)for(const w of l.words)add(w.hanzi,w.id,l.id,w.pinyin);
+ for(let i=1;i<=2;i++)for(const x of texts[i].matchAll(/^\| (hsk1-draft-0[1-4]-[a-z]+) \| ([^\s·|]+) · ([^|]+)\|/gm))add(x[2],x[1],x[1].split("-").slice(0,3).join("-"),x[3].trim());
  if(m.size!==60)throw Error("baseline scope changed");
  return m;
+}
+// Derive lexical Pinyin from pinned lesson entries and this draft's 13 lexical
+// evidence entries, independently of the schedule/location text generators.
+// This is deliberately scoped to these 56 lines; it is not a general segmenter.
+function projectedPinyin(line,readings){
+ const end=line.zh.endsWith("？")?"?":line.zh.endsWith("。")?".":"";
+ const segments=(end?line.zh.slice(0,-1):line.zh).split("｜");
+ let index=0;
+ const result=segments.map(segment=>{
+   const words=[];let remain=segment;
+   while(remain.length){
+     const token=line.tokens[index++];
+     if(!token||!remain.startsWith(token))throw Error("token/segment mismatch");
+     remain=remain.slice(token.length);
+     const p=readings.get(token);
+     if(typeof p!=="string"||!p.trim())throw Error("missing lexical Pinyin "+token);
+     if(token==="星期"&&["一","二"].includes(line.tokens[index])){
+       const n=line.tokens[index++];
+       if(!remain.startsWith(n))throw Error("weekday boundary");
+       remain=remain.slice(n.length);
+       words.push(p+(n==="二"?"'":"")+readings.get(n));
+     }else words.push(p);
+   }
+   return words.join(" ");
+ });
+ if(index!==line.tokens.length)throw Error("unused Pinyin token");
+ return cap(result.join(" | "))+end;
 }
 function validate(d,texts,expected){
  const req=(ok,m)=>{if(!ok)throw Error("bridge02: "+m)},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -400,6 +429,8 @@ function validate(d,texts,expected){
  req(eq(d.sourcePins,expected.sourcePins)&&d.syllabusSha256===expected.syllabusSha256&&d.cedictSha256===expected.cedictSha256,"source pins");
  req(eq(d.vocabulary,expected.vocabulary),"vocabulary evidence changed");
  const baseline=baselineWords(texts);
+ const readings=new Map([...baseline].map(([w,v])=>[w,v.pinyin]));
+ for(const w of d.vocabulary)readings.set(w.hanzi,w.pinyin);
  const allNew=new Set(d.vocabulary.map(w=>w.hanzi));
  req(allNew.size===13&&[...allNew].every(w=>!baseline.has(w)),"new terms relative to first 10");
  req(Array.isArray(d.activities)&&d.activities.length===2,"activity count");
@@ -414,6 +445,7 @@ function validate(d,texts,expected){
   req(exact(l,"zh|tokens|pinyin|meaningVi")&&typeof l.zh==="string"&&typeof l.pinyin==="string"&&l.pinyin.trim().length>0&&typeof l.meaningVi==="string"&&l.meaningVi.trim().length>0&&Array.isArray(l.tokens)&&l.tokens.length>0,"line shape");
   req(l.zh.replace(/[。？｜]/gu,"")===l.tokens.join(""),"line reconstruction");
   for(const w of l.tokens){req(allow.has(w),"undeclared word "+w);if(own.has(w)){seen.add(w);used.add(w)}else oldUsed.add(w)}
+  req(l.pinyin===projectedPinyin(l,readings),"lexical Pinyin projection");
   lines++;tokens+=l.tokens.length;
  }
  req(Array.isArray(a.questions)&&a.questions.length===4,"question count");
@@ -424,12 +456,12 @@ function validate(d,texts,expected){
   req(exact(v,"id|rows|models")&&Array.isArray(v.rows)&&v.rows.length===2&&Array.isArray(v.models)&&v.models.length===4,"variant shape");
   if(i===0){
    req(v.rows.map(r=>r.day).join(",")==="1,2"&&new Set(v.rows.map(r=>r.period)).size===2,"schedule days/one morning and one afternoon");
-   for(const r of v.rows){req(exact(r,"day|period|hour|course|line")&&((r.period==="上午"&&[8,9].includes(r.hour))||(r.period==="下午"&&[2,3].includes(r.hour)))&&r.course==="汉语","schedule values");req(eq(r,scheduleRow(r.day,r.period,r.hour)),"schedule row facts/text");checkLine(r.line)}
+   for(const r of v.rows){req(exact(r,"day|period|hour|course|line")&&((r.period==="上午"&&[8,9].includes(r.hour))||(r.period==="下午"&&[2,3].includes(r.hour)))&&r.course==="汉语","schedule values");checkLine(r.line);req(eq(r,scheduleRow(r.day,r.period,r.hour)),"schedule row facts/text")}
   }else{
    req(v.rows.map(r=>r.marker).join(",")==="这儿,那儿"&&new Set(v.rows.map(r=>r.place)).size===2&&new Set(v.rows.map(r=>r.size)).size===2,"location markers/places/sizes");
-   for(const r of v.rows){req(exact(r,"marker|place|size|line")&&["学校","书店"].includes(r.place)&&["大","小"].includes(r.size),"location values");req(eq(r,locationRow(r.marker,r.place,r.size)),"location row facts/text");checkLine(r.line)}
+   for(const r of v.rows){req(exact(r,"marker|place|size|line")&&["学校","书店"].includes(r.place)&&["大","小"].includes(r.size),"location values");checkLine(r.line);req(eq(r,locationRow(r.marker,r.place,r.size)),"location row facts/text")}
   }
-  for(let j=0;j<4;j++){const m=v.models[j];req(eq(m,modelResponse(a.questions[j],v.rows)),"model/card fact mismatch");checkLine(m.line)}
+  for(let j=0;j<4;j++){const m=v.models[j];checkLine(m.line);req(eq(m,modelResponse(a.questions[j],v.rows)),"model/card fact mismatch")}
  }
  // A/B still differ as before, but four cards must span the full designed combinations.
  const changed=a.variants[0].models.filter((m,j)=>!eq(m.fact,a.variants[1].models[j].fact)).length;
@@ -442,7 +474,7 @@ function validate(d,texts,expected){
  summary.push({activity:a.id,lines,tokens,introducedWords:own.size,prerequisiteWords:oldUsed.size,variants:4,questions:4,modelCases:16,changedFactsAB:changed,distinctCombinationsPerTarget:byTarget.map(x=>new Set(x).size)});
  }
  req(used.size===13&&questionIds.size===8,"totals");
- return {status:"NOT IMPORTED / NOT APPROVED / NO SCORE",baselineWords:baseline.size,introducedWords:used.size,activities:2,variants:8,cardRows:16,questions:8,modelCases:32,lines:summary.reduce((n,s)=>n+s.lines,0),tokens:summary.reduce((n,s)=>n+s.tokens,0),summary};
+ return {status:"NOT IMPORTED / NOT APPROVED / NO SCORE",baselineWords:baseline.size,introducedWords:used.size,activities:2,variants:8,cardRows:16,questions:8,modelCases:32,lexicalPinyinLines:summary.reduce((n,s)=>n+s.lines,0),lines:summary.reduce((n,s)=>n+s.lines,0),tokens:summary.reduce((n,s)=>n+s.tokens,0),summary};
 }
 function controls(d,texts,e){const clone=x=>JSON.parse(JSON.stringify(x));const muts=[
  x=>x.approved=true,x=>x.scorePolicy="points",x=>x.sourcePins[0].gitBlob="0".repeat(64),x=>x.vocabulary[0].officialNumber=999,x=>x.activities[0].questions[0].line.tokens[0]="英语",x=>x.activities[0].variants[0].models[0].fact.hour=3,x=>x.activities[0].variants[0].rows.pop(),x=>x.activities[0].questions[1]=clone(x.activities[0].questions[0]),x=>x.activities[0].variants[1]=clone(x.activities[0].variants[0]),x=>x.activities[1].variants[0].models[0].line.zh="学校在那儿。",x=>x.activities[1].introducedWords.pop(),x=>x.activities[1].variants[0].rows[1].place="学校",
@@ -451,7 +483,14 @@ function controls(d,texts,e){const clone=x=>JSON.parse(JSON.stringify(x));const 
  x=>{const a=x.activities[1];for(const v of a.variants){v.rows=v.rows.map(r=>locationRow(r.marker,r.place,r.marker==="这儿"?"大":"小"));v.models=a.questions.map(q=>modelResponse(q,v.rows))}},
  x=>x.activities[0].scenarioRuleVi="Lịch có thể chưa đầy đủ.",
  x=>x.activities[1].titleVi="Đã phê duyệt",
- x=>{const a=x.activities[0],v=a.variants[2];v.rows=[scheduleRow(1,"上午",8),scheduleRow(2,"上午",9)];v.models=a.questions.map(q=>modelResponse(q,v.rows))}
+ x=>{const a=x.activities[0],v=a.variants[2];v.rows=[scheduleRow(1,"上午",8),scheduleRow(2,"上午",9)];v.models=a.questions.map(q=>modelResponse(q,v.rows))},
+ // Synchronized old rendering remains valid Mandarin in some usage; reject it
+ // only as a regression of this draft's chosen beginner presentation.
+ x=>{const a=x.activities[0];for(const v of a.variants)for(const l of [...v.rows.map(r=>r.line),...v.models.map(m=>m.line)]){if(l.zh.includes("两点")){l.zh=l.zh.replace("两点","二点");const j=l.tokens.indexOf("两");l.tokens[j]="二";l.pinyin=l.pinyin.replace("liǎng diǎn","èr diǎn")}}},
+ x=>x.activities[0].questions[1].line.pinyin="Xīngqīèr jǐ diǎn shàngkè?",
+ x=>{const l=x.activities[0].variants[2].rows[1].line;l.pinyin=l.pinyin.replace("liǎng diǎn","liáng diǎn")},
+ x=>{const l=x.activities[0].variants[0].models[0].line;l.pinyin=l.pinyin.replace("jiǔ diǎn","jiǔdiǎn")},
+ x=>{const l=x.activities[0].questions[1].line;l.zh=l.zh.replace("星期二","星期两");l.tokens[1]="两";l.pinyin=l.pinyin.replace("Xīngqī'èr","Xīngqīliǎng")}
  ];for(const mutate of muts){let x=clone(d);mutate(x);let rejected=false;try{validate(x,texts,e)}catch{rejected=true}if(!rejected)throw Error("mutation accepted")}
  if(JSON.stringify(validate(d,texts,e))!==JSON.stringify(validate(clone(d),[...texts],clone(e))))throw Error("nondeterministic");
  return muts.length;

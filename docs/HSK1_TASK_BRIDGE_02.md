@@ -1,8 +1,8 @@
 # HSK1 — cầu nối giao tiếp 02: thời khóa biểu và địa điểm
 
-2026-12-07 · Revision 2 · AI-AUTHORED DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE.
+2026-12-07 · Revision 3 · AI-AUTHORED DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE.
 
-Phần 1–2 ghi bằng chứng nguồn từ revision 1, không phải lần đọc lại PDF/CC-CEDICT ở revision 2. [Bản gốc đã lưu theo commit](https://github.com/phavathag/phanvanthang/blob/0185a945bba5d5a5bf60a6ae70e1c6fde183fbcab17d6d80e5abe0526dd523dc/docs/HSK1_TASK_BRIDGE_02.md).
+Phần 1–2 ghi bằng chứng nguồn từ revision 1, không phải lần đọc lại PDF/CC-CEDICT ở revision 2–3. Revision 3 chỉ kiểm thêm một số mục CC-CEDICT và nguồn ngôn ngữ ở mục 5. [Bản gốc đã lưu theo commit](https://github.com/phavathag/phanvanthang/blob/0185a945bba5d5a5bf60a6ae70e1c6fde183fbcab17d6d80e5abe0526dd523dc/docs/HSK1_TASK_BRIDGE_02.md).
 
 ## 1. Phạm vi nguồn và mục tiêu
 
@@ -34,7 +34,7 @@ Kế thừa [CT03](HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md) và [bản đồ 40 slo
 
 Ngữ pháp: PDF 386 liệt kê 上课 là từ ly hợp, 几/哪儿 là đại từ nghi vấn, 这儿/那儿 là chỉ thị, 点 chỉ thời gian, 很 chỉ mức độ; p387 có trạng ngữ thời gian/nơi chốn, câu hỏi có/không và hỏi đặc chỉ, vị ngữ động từ/tính từ; p388 có cách nói ngày/thứ và giờ. Dùng mô hình đơn giản: [thứ + buổi + giờ] + 上课; [nơi] + 在 + [điểm chỉ]; [nơi] + 很 + [tính từ], và câu hỏi [nơi] + 大 + 吗. 在 ở đây là động từ vị trí, được hỗ trợ bởi POS động từ tại hàng 272 và nghĩa chọn CC-CEDICT; không gán nó thành giới từ chỉ vì xuất hiện trong hàng giới từ p386. Câu hỏi 哪儿 không cần thêm 吗. Pinyin từ điển, tách khỏi biến điệu; giữ apostrophe trong xīngqī'èr và ghi chú erhua. Không tuyên bố đã rà toàn bộ chính tả theo GB/T hoặc phát âm thực.
 
-## 3. Hoạt động và thẻ revision 2
+## 3. Hoạt động và thẻ revision 3
 
 Mỗi cặp dùng dữ kiện giả lập, không cần thông tin thật, tài khoản, ghi âm hoặc tự phát TTS. Chỉ cho người học xem đúng thẻ/câu hỏi của vai; ẩn bảng gợi ý và câu mẫu trước lượt thử, mở khi cần hỗ trợ. Tự đóng hai vai không phải giao tiếp hai người hay đánh giá nghe độc lập. Tự kiểm riêng đọc/hỏi/đáp theo “đã thử / cần trợ giúp / chưa thử”; không chấm điểm, không ép nói đúng nguyên văn.
 
@@ -52,8 +52,8 @@ Người hỏi giữ bốn câu hỏi, người cung cấp thông tin giữ mộ
 |---|---|---|
 | A | 星期一｜上午九点｜汉语课 | 星期二｜下午三点｜汉语课 |
 | B | 星期一｜下午三点｜汉语课 | 星期二｜上午九点｜汉语课 |
-| C | 星期一｜上午八点｜汉语课 | 星期二｜下午二点｜汉语课 |
-| D | 星期一｜下午二点｜汉语课 | 星期二｜上午八点｜汉语课 |
+| C | 星期一｜上午八点｜汉语课 | 星期二｜下午两点｜汉语课 |
+| D | 星期一｜下午两点｜汉语课 | 星期二｜上午八点｜汉语课 |
 
 **Câu hỏi (chỉ đưa cho người hỏi; Pinyin và nghĩa là gợi ý tùy chọn):**
 
@@ -77,11 +77,11 @@ Thẻ B:
 Thẻ C:
 
 - 星期一｜上午八点｜汉语课 — Xīngqīyī | shàngwǔ bā diǎn | Hànyǔ kè — Thứ Hai, 8 giờ sáng, tiết tiếng Trung.
-- 星期二｜下午二点｜汉语课 — Xīngqī'èr | xiàwǔ èr diǎn | Hànyǔ kè — Thứ Ba, 2 giờ chiều, tiết tiếng Trung.
+- 星期二｜下午两点｜汉语课 — Xīngqī'èr | xiàwǔ liǎng diǎn | Hànyǔ kè — Thứ Ba, 2 giờ chiều, tiết tiếng Trung.
 
 Thẻ D:
 
-- 星期一｜下午二点｜汉语课 — Xīngqīyī | xiàwǔ èr diǎn | Hànyǔ kè — Thứ Hai, 2 giờ chiều, tiết tiếng Trung.
+- 星期一｜下午两点｜汉语课 — Xīngqīyī | xiàwǔ liǎng diǎn | Hànyǔ kè — Thứ Hai, 2 giờ chiều, tiết tiếng Trung.
 - 星期二｜上午八点｜汉语课 — Xīngqī'èr | shàngwǔ bā diǎn | Hànyǔ kè — Thứ Ba, 8 giờ sáng, tiết tiếng Trung.
 
 **Câu trả lời mẫu — chỉ mở sau khi đã thử, không phải khóa duy nhất:**
@@ -103,13 +103,13 @@ Thẻ B:
 Thẻ C:
 
 - CT03B-Q1: 星期一上午八点上课。 — Xīngqīyī shàngwǔ bā diǎn shàngkè. — Thứ Hai học lúc 8 giờ sáng.
-- CT03B-Q2: 星期二下午二点上课。 — Xīngqī'èr xiàwǔ èr diǎn shàngkè. — Thứ Ba học lúc 2 giờ chiều.
+- CT03B-Q2: 星期二下午两点上课。 — Xīngqī'èr xiàwǔ liǎng diǎn shàngkè. — Thứ Ba học lúc 2 giờ chiều.
 - CT03B-Q3: 星期二上午没有课。 — Xīngqī'èr shàngwǔ méiyǒu kè. — Sáng thứ Ba không có tiết học.
 - CT03B-Q4: 汉语课。 — Hànyǔ kè. — Tiết tiếng Trung.
 
 Thẻ D:
 
-- CT03B-Q1: 星期一下午二点上课。 — Xīngqīyī xiàwǔ èr diǎn shàngkè. — Thứ Hai học lúc 2 giờ chiều.
+- CT03B-Q1: 星期一下午两点上课。 — Xīngqīyī xiàwǔ liǎng diǎn shàngkè. — Thứ Hai học lúc 2 giờ chiều.
 - CT03B-Q2: 星期二上午八点上课。 — Xīngqī'èr shàngwǔ bā diǎn shàngkè. — Thứ Ba học lúc 8 giờ sáng.
 - CT03B-Q3: 星期二上午有课。 — Xīngqī'èr shàngwǔ yǒu kè. — Sáng thứ Ba có tiết học.
 - CT03B-Q4: 汉语课。 — Hànyǔ kè. — Tiết tiếng Trung.
@@ -220,3 +220,19 @@ node scripts/check-hsk1-task-bridge-02.mjs --report
 ```
 
 No independent review, actual audio or device evidence, source rights clearance, new official PDF/dictionary check, score, import or approval. Do not expose author evidence to prior blind Q/S/L3 reviewers. All pending release gates remain. Prioritize real separate review and device acceptance before integration.
+
+## 5. Revision 3 — nói giờ với 二/两 và kiểm Pinyin theo đầu mục
+
+Bản revision 2 được giữ tại [exact commit](https://github.com/phavathag/phanvanthang/blob/90a773ab5d9f5939eac48a9f2c16d054db4fcfb4df9164b83d3a1ab1191bc6ff/docs/HSK1_TASK_BRIDGE_02.md), JSON blob `2170a5c80e3c8fcabdb95c0594eceea3f5f290d0dfeb852faeaaf091770143d7`, checker blob `27618c99bb9c03959dceff1cd326f62f52afb2a18ef89a5fe51fe6711942b764`. Đọc lại toàn bộ 56 dòng thẻ/câu hỏi/mẫu. Phát hiện lựa chọn biên soạn chưa tối ưu: dùng 二 trước 点 trong hai thẻ C/D và hai mẫu đáp. Đối chiếu các nguồn truy cập ngày 2026-12-07:
+
+- [HSK 标准教程 1, bài 11 qua bản HTML AiboChinese](https://aibochinese.com/zh/article/640) và [Elementary Mandarin II, LibreTexts](https://human.libretexts.org/Bookshelves/Languages/Chinese/CHN102_Elementary_Mandarin_II_Textbook/05%3A_Ordering_Food_and_Drink/5.10%3A_Lesson_4_Grammar_-_Structure_of_times) hướng dẫn dùng 两 khi nói 2 giờ. Không coi HSK Standard Course 1 cũ là căn cứ cấp độ HSK 3.0 hiện tại.
+- [Oxford CTCFL, grammar database, Telling the time (20)](https://www.ctcfl.ox.ac.uk/materials_lang-work_grammar-database_grammar-database/) chấp nhận cả 二点 và 两点. Không suy diễn rằng mọi trường hợp 二点 sai hoặc bắt buộc chấm sai người học. Chọn 两点 làm cách trình bày nhất quán cho người mới học Phổ thông; không thay đổi chính sách chấm (không chấm nói).
+- [Bản HTML GB/T 16159-2012 tại Đại học Sư phạm Hà Nam](https://www.htu.edu.cn/yw/2018/1008/c14029a129573/page.htm), mục 1.5.6 (đối chiếu mục 6.1.5.6 trong [BabelStone](https://www.babelstone.co.uk/CJK/GBT16159-2012.html)), số từ và lượng từ viết tách; cách viết Pinyin của giáo trình giữ thanh từ điển. Hai trang là hai bản trình bày cùng tiêu chuẩn, không phải hai tiêu chuẩn độc lập; không xác minh lại PDF chính thức. Giữ 星期二 / xīngqī'èr, không áp dụng 两 cho thứ tự ngày; hai thanh 3 trong liǎng diǎn không phải lời khẳng định cả hai luôn phát âm thanh 3 đầy đủ trong lời nói. Trong cách đọc liên tục thông thường, liǎng có thể biến điệu gần thanh 2 trước diǎn; không trộn vào trường lexical Pinyin, chưa kiểm âm thanh.
+
+Python thực đọc CC-CEDICT Project 9.884.470 bytes, SHA-256 `0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c`: các dòng 4714 二 [er4], 11503 两 [liang3], 53325 星期 [xing1 qi1], 53328 星期二 [Xing1 qi1 er4], 124758 点 [dian3] khớp. Đọc lại đầu mục 两 trong D03, `hsk1-draft-03-liang`, liǎng đã có; không thêm từ hoặc ID, không đọc lại PDF HSK ở lượt này. Không dùng cách ghi tách âm tiết kỹ thuật CC-CEDICT để quyết định mọi ranh giới chính tả.
+
+Sửa chính xác 4/56 đối tượng line trong JSON (2 hàng thẻ C/D +2 mẫu giờ tương ứng); thay token giờ 二 thành 两, Pinyin èr thành liǎng; nghĩa tiếng Việt, dữ kiện số giờ 2, 8 câu hỏi, A/B, toàn bộ CT04, 13 mục evidence, 5 source pins giữ nguyên. Trong Markdown, hàng thẻ Hanzi-only xuất hiện thêm lần nữa nên sửa 6 lần chuỗi Hán tự, 4 lần Pinyin. Không thay 星期二. Không thay format schema v2 của JSON (revision nội dung 3); không phát sinh learner schema/ID.
+
+Tách hàm tạo giờ (`clockNumber`) khỏi số thứ. Thêm kiểm Pinyin theo 60 đầu mục đã ghim +13 evidence entries: tra token, ghép riêng cụm 星期一/星期二, phục hồi ranh giới trường thẻ, dấu câu/chữ đầu; so với Pinyin trên từng dòng độc lập với bộ tạo câu mẫu. Đây là phép chiếu từ dữ liệu đầu mục và hai quy tắc cố định, **không** phải đánh giá toàn bộ chính tả hoặc phát âm tiếng Trung. Actual V8 core chạy lại trên 5 nguồn connector đúng pin: 56/56 lexical Pinyin projections, 237 token, 27 token types, 8 thẻ/16 hàng, 8 câu hỏi/32 mẫu; 23/23 negative controls bị chặn (5 mới: rendering cũ nhất quán nhưng không đúng quy ước hiện tại, thiếu apostrophe, trộn thanh bề mặt vào lexical Pinyin, bỏ khoảng trắng trước 点, thay 二 của ngày bằng 两). Dữ kiện trước/sau deep-equal. Baseline revision 2 core cũng chạy thực 18/18. Node byte loader/CLI và browser mới chưa chạy local; CI exact mới chờ kết quả.
+
+Giữ DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE. Không có phản hồi reviewer tách phiên, không nghiệm thu thiết bị/audio, không quyền nguồn mới. Không sao chép bài mẫu từ nguồn, không mở rộng ngân hàng chỉ để tăng số lượng. Mục 4 ghi kết quả lịch sử revision 2; mục 5 là trạng thái hiện hành.

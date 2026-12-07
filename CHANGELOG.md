@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 task bridge 02 revision 3
+
+- Prefer 两点 in 4 existing card/model lines while retaining 星期二; note source variation and no global rejection of 二点. Add 56/56 lexical Pinyin projection and 23/23 JS controls; unchanged facts/vocabulary/IDs/schema.
+- #800/#801 original exact test jobs PASS, 2/4 jobs at observation. Dev.20.96 unchanged; new exact CI pending, no approval/import/merge/deploy.
+
 ## 2026-12-07 — HSK1 task bridge 02 revision 2
 
 - Remove fixed period/hour and marker/size shortcut in CT03B/CT04 via C/D variants and complete-card rules. A/B and 8 prompts unchanged, 8 cards/32 model cases, 18/18 JS mutation controls. Editorial draft format v2 only; no new vocabulary or runtime data changes.

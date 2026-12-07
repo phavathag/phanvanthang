@@ -552,17 +552,17 @@
               "hour": 2,
               "course": "汉语",
               "line": {
-                "zh": "星期二｜下午二点｜汉语课",
+                "zh": "星期二｜下午两点｜汉语课",
                 "tokens": [
                   "星期",
                   "二",
                   "下午",
-                  "二",
+                  "两",
                   "点",
                   "汉语",
                   "课"
                 ],
-                "pinyin": "Xīngqī'èr | xiàwǔ èr diǎn | Hànyǔ kè",
+                "pinyin": "Xīngqī'èr | xiàwǔ liǎng diǎn | Hànyǔ kè",
                 "meaningVi": "Thứ Ba, 2 giờ chiều, tiết tiếng Trung."
               }
             }
@@ -597,16 +597,16 @@
                 "hour": 2
               },
               "line": {
-                "zh": "星期二下午二点上课。",
+                "zh": "星期二下午两点上课。",
                 "tokens": [
                   "星期",
                   "二",
                   "下午",
-                  "二",
+                  "两",
                   "点",
                   "上课"
                 ],
-                "pinyin": "Xīngqī'èr xiàwǔ èr diǎn shàngkè.",
+                "pinyin": "Xīngqī'èr xiàwǔ liǎng diǎn shàngkè.",
                 "meaningVi": "Thứ Ba học lúc 2 giờ chiều."
               }
             },
@@ -656,17 +656,17 @@
               "hour": 2,
               "course": "汉语",
               "line": {
-                "zh": "星期一｜下午二点｜汉语课",
+                "zh": "星期一｜下午两点｜汉语课",
                 "tokens": [
                   "星期",
                   "一",
                   "下午",
-                  "二",
+                  "两",
                   "点",
                   "汉语",
                   "课"
                 ],
-                "pinyin": "Xīngqīyī | xiàwǔ èr diǎn | Hànyǔ kè",
+                "pinyin": "Xīngqīyī | xiàwǔ liǎng diǎn | Hànyǔ kè",
                 "meaningVi": "Thứ Hai, 2 giờ chiều, tiết tiếng Trung."
               }
             },
@@ -700,16 +700,16 @@
                 "hour": 2
               },
               "line": {
-                "zh": "星期一下午二点上课。",
+                "zh": "星期一下午两点上课。",
                 "tokens": [
                   "星期",
                   "一",
                   "下午",
-                  "二",
+                  "两",
                   "点",
                   "上课"
                 ],
-                "pinyin": "Xīngqīyī xiàwǔ èr diǎn shàngkè.",
+                "pinyin": "Xīngqīyī xiàwǔ liǎng diǎn shàngkè.",
                 "meaningVi": "Thứ Hai học lúc 2 giờ chiều."
               }
             },

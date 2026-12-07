@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 task bridge 02 revision 3
+
+- [x] Compare actual time-expression sources including differing Oxford guidance; prefer 两点 in four draft lines, keep 星期二, all facts/IDs and evidence pins. 5/5 selected CC-CEDICT locators.
+- [x] Independent-of-generator lexical projection 56/56 lines, 23/23 V8 core negative controls; no audio or complete orthography review. #800/#801 exact test jobs PASS, 2/4 total at observation.
+- [ ] Verify exact new CI and separate reviewer/rights/device/audio gates; no approval, import or score. See [activities](HSK1_TASK_BRIDGE_02.md).
+
 ## 2026-12-07 — HSK1 task bridge 02 revision 2
 
 - [x] Reproduce original validator acceptance of synchronized out-of-design hours; identify two shortcuts. Preserve old A/B and prompts, add C/D and explicit scenario rule.
