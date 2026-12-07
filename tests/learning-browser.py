@@ -55,6 +55,14 @@ try:
             readiness=page.get_by_test_id('review-readiness')
             due_estimate=page.get_by_test_id('review-due-estimate')
             next_due=page.get_by_test_id('review-next-due')
+            estimate_at=page.get_by_test_id('review-estimate-at')
+            estimate_status=page.get_by_test_id('review-readiness-status')
+            refresh_estimate=page.get_by_role('button',name='Cập nhật ước tính',exact=True)
+            expect(estimate_status).to_have_attribute('role','status')
+            expect(estimate_status).to_have_attribute('aria-atomic','true')
+            expect(estimate_at).to_contain_text('Tính lúc:')
+            expect(refresh_estimate).to_be_enabled()
+            assert refresh_estimate.bounding_box()['height']>=44
             expect(due_estimate).to_have_text('Có 0 thẻ đến hạn; dự kiến 0 thẻ trong lượt mới.')
             expect(next_due).to_have_text('Chưa có thẻ ôn đủ điều kiện.')
             def expect_modes(blocked):
@@ -607,6 +615,7 @@ try:
             expect(show).to_be_visible()
             expect(show).to_be_focused()
             expect(readiness).to_have_count(0)
+            expect(refresh_estimate).to_have_count(0)
             expect(answer_group).to_have_count(0)
             expect(card.get_by_role('button',name='Quên')).to_have_count(0)
             # Speech must not expose hints before explicit reveal in either mode.
@@ -819,11 +828,35 @@ try:
                 expect(due_estimate).to_have_text('Có 0 thẻ đến hạn; dự kiến 0 thẻ trong lượt mới.')
                 formatted=page.evaluate("(at)=>new Date(at).toLocaleString('vi-VN')",earliest)
                 expect(next_due).to_have_text(f'Lịch ôn tiếp theo: {formatted}.')
+                before_text=page.evaluate("(at)=>new Date(at).toLocaleString('vi-VN')",earliest-1)
+                expect(estimate_at).to_have_text(f'Tính lúc: {before_text}.')
                 page.evaluate("(at)=>window.__pvtReadinessClock.at=at",earliest)
-                page.get_by_role('button',name='Kế hoạch',exact=True).click()
-                page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+                # No timer, no tab switch: update only on the explicit action.
+                expect(due_estimate).to_have_text('Có 0 thẻ đến hạn; dự kiến 0 thẻ trong lượt mới.')
+                refresh_estimate.focus()
+                refresh_estimate.press('Enter')
+                expect(refresh_estimate).to_be_focused()
                 expect(due_estimate).to_have_text(f'Có {at_boundary} thẻ đến hạn; dự kiến {at_boundary} thẻ trong lượt mới.')
+                expect(estimate_at).to_have_text(f'Tính lúc: {formatted}.')
                 expect(next_due).to_have_count(0)
+                # Roll back to a point with no due card, then start a read-only
+                # free round. Crossing the boundary during that round must not
+                # change its captured queue; stopping refreshes the estimate.
+                page.evaluate("(at)=>window.__pvtReadinessClock.at=at",earliest-1)
+                refresh_estimate.click()
+                expect(due_estimate).to_have_text('Có 0 thẻ đến hạn; dự kiến 0 thẻ trong lượt mới.')
+                expect(estimate_at).to_have_text(f'Tính lúc: {before_text}.')
+                page.get_by_role('button',name='Luyện tự do',exact=True).click()
+                expect(readiness).to_have_count(0)
+                expect(refresh_estimate).to_have_count(0)
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+                page.evaluate("(at)=>window.__pvtReadinessClock.at=at",earliest)
+                expect(card.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/6 thẻ.')
+                stop_review.click()
+                expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
+                expect(due_estimate).to_have_text(f'Có {at_boundary} thẻ đến hạn; dự kiến {at_boundary} thẻ trong lượt mới.')
+                expect(estimate_at).to_have_text(f'Tính lúc: {formatted}.')
+                expect(refresh_estimate).to_be_enabled()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Review readiness overflow'
             finally:
                 page.evaluate("""()=>{
@@ -835,6 +868,7 @@ try:
             expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(review_revision)
             assert export_state()==saved, 'Review readiness changed learner state'
             print('PASS',engine,'review readiness empty/due/future boundary, active-round isolation, 320px and backup parity',flush=True)
+            print('PASS',engine,'review readiness explicit keyboard refresh, timestamp, clock boundary/rollback, stop remount and backup parity',flush=True)
             # Actual bundled runtime must validate the exported state.
             assert page.evaluate("""({saved,catalog})=>{
                 const api=globalThis.PVTReviewRuntime;
