@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — Dev.20.97 — đi nhanh từ đầu bài kiểm tra
+
+- [x] Thêm hai nút đi nhanh ở đầu bài kiểm tra; 4/4 V8 targeted tests (8191 masks), giữ nguyên dữ liệu.
+- [x] #806/#807 4/4 PASS; #808/#809 test và accessibility/learning PASS, PWA pending tại thời điểm kiểm tra.
+- [ ] Xác minh CI đúng commit mới, browser/PWA và thiết bị thật; phản biện HSK1 vẫn chờ phản hồi thực.
+
 ## 2026-12-07 — HSK1 task bridge 02 — neutral packet delivery and private receipt intake
 
 - [x] Exact neutral file 4406 bytes/hash reproduced and delivered; source/exporter Git blob pins recomputed.

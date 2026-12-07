@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {clearAssessmentChoice} from '../architecture-preview/src/assessment-draft.ts';
+import {clearAssessmentChoice,assessmentDraftNavigation,focusAssessmentQuestion} from '../architecture-preview/src/assessment-draft.ts';
 
 test('clear removes a canonical zero choice, preserving other choices and the original draft',()=>{
   const draft=Object.freeze({'q-one':0,'q-two':2,'q-three':1});
@@ -128,4 +128,52 @@ test('real Foundation catalog: shuffled assessment clear/reselect preserves grad
   }
   assert.ok(total.paths>0&&total.passed>0&&total.failed>0);
   console.log('Real Foundation assessment paths:',JSON.stringify(total));
+});
+
+test('assessment navigation covers every partial draft without changing its choices',()=>{
+  let cases=0;
+  for(let size=0;size<=12;size++){
+    const qs=Object.freeze(Array.from({length:size},(_,i)=>Object.freeze({id:'q-'+i})));
+    for(let mask=0;mask<(1<<size);mask++){
+      const choices=Object.freeze(Object.fromEntries(qs.flatMap((q,i)=>mask&(1<<i)?[[q.id,i%3]]:[])));
+      const before=JSON.stringify(choices);
+      const expected=qs.filter(q=>choices[q.id]!==undefined).length;
+      assert.deepEqual(assessmentDraftNavigation(qs,choices),{answered:expected,next:qs.findIndex(q=>choices[q.id]===undefined),remaining:size-expected,last:size-1});
+      assert.equal(JSON.stringify(choices),before);cases++;
+    }
+  }
+  assert.equal(cases,8191);
+});
+test('assessment navigation does not count off-roster choices and handles clearing or canonical zero',()=>{
+  const qs=[{id:'q-a'},{id:'q-b'}],draft=Object.freeze({'q-a':0,'other':2});
+  assert.deepEqual(assessmentDraftNavigation(qs,draft),{answered:1,next:1,remaining:1,last:1});
+  assert.deepEqual(assessmentDraftNavigation(qs,clearAssessmentChoice(draft,'q-a')),{answered:0,next:0,remaining:2,last:1});
+});
+test('assessment focus stays within target field and prefers a checked radio only when requested',()=>{
+  const doc={activeElement:null};let calls=0;
+  const first={ownerDocument:doc,focus(){doc.activeElement=this;calls++;}};
+  const checked={ownerDocument:doc,focus(){doc.activeElement=this;calls++;}};
+  const selectors=[];
+  const field={disabled:false,querySelector(s){selectors.push(s);return s.includes(':checked')?checked:first;}};
+  assert.equal(focusAssessmentQuestion([null,field],1),true);
+  assert.equal(doc.activeElement,first);
+  assert.equal(focusAssessmentQuestion([null,field],1,true),true);
+  assert.equal(doc.activeElement,checked);
+  assert.equal(calls,2);
+  assert.deepEqual(selectors,['input[type="radio"]:not(:disabled)','input[type="radio"]:checked:not(:disabled)']);
+});
+test('assessment focus falls back to first enabled radio and rejects absent or disabled fields',()=>{
+  const doc={activeElement:null};let calls=0;
+  const first={ownerDocument:doc,focus(){doc.activeElement=this;calls++;}};
+  const field={disabled:false,querySelector(s){return s.includes(':checked')?null:first;}};
+  assert.equal(focusAssessmentQuestion([field],0,true),true);
+  const disabled={disabled:true,querySelector(){throw Error('disabled field queried');}};
+  for(const index of [-1,1,0.5,NaN,Infinity])assert.equal(focusAssessmentQuestion([field],index),false);
+  assert.equal(focusAssessmentQuestion([null],0),false);
+  assert.equal(focusAssessmentQuestion([disabled],0),false);
+  assert.equal(focusAssessmentQuestion([{disabled:false,querySelector:()=>null}],0,true),false);
+  assert.equal(calls,1);
+  const noFocus={ownerDocument:doc,focus(){}};
+  assert.equal(focusAssessmentQuestion([{disabled:false,querySelector:()=>noFocus}],0),false);
+  assert.equal(doc.activeElement,first);
 });

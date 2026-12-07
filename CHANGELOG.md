@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 — Dev.20.97 — đi nhanh từ đầu bài kiểm tra
+
+Dev.20.97: shared assessment UI shows remaining questions at the top, jump to first unanswered and last question (prefer checked radio), keep existing bottom progress/jump and result/reset behavior. Pure navigation and focus helper; no synthetic click/choice, no grading, no attempt/backup or data/schema change. Actual V8 run of exact new helper bodies with TS annotations removed and four new targeted tests PASS, 8191 partial masks plus off-roster/zero/clear and fake focus controls. Node CLI/strict TS/full app/browser not run locally; git ls-remote DNS failure. Browser regressions added to both standalone and study tests (initial/partial/complete, focus, backup parity, hide on grade, retry). PREVIEW_BUILD_ID dev.20.97 only; existing dependency/lockfiles, original drafts and neutral packets, owner-pinned Dev.20.19/20.20 artifacts, MASTER BLUEPRINT, main/production unchanged. No actual separate review, physical/audio/IME/native accessibility/rights evidence, no approval/import/migration/merge/deploy; 0 VND additional.
+
+Exact #806/#807 on 355b5f563deb1c46de712448e8b8f8c02699b9d1925bd8a46ddcf3655c0141ce 4/4 jobs completed/success incl accessibility, learning, PWA update and artifact readback. Exact parent 200afc4bfcaac5f1dd0c8f46ecd588a8d78f060048117b0d67638d5386b34939 [#808](https://github.com/phavathag/phanvanthang/actions/runs/47856887374)/[#809](https://github.com/phavathag/phanvanthang/actions/runs/47856901726), test jobs 146760155451/146760206393 completed/success incl receipt intake; browser 146760156041/146760205707 accessibility and learning success, PWA update/readback pending at observation (2/4 whole jobs PASS). New exact CI pending.
+
+Next: verify exact new CI incl browser focus and PWA artifact; obtain actual separate reviewer response and device evidence, preserve release gates.
+
 ## 2026-12-07 — HSK1 task bridge 02 — neutral packet delivery and private receipt intake
 
 - Deliver exact 4406-byte neutral JSON in chat; add read-only hash-bound private receipt intake, 16 row interpretations/32 cases/8 observations, exposure declarations; actual local 2 positive +25 negative in-memory, 1+7 CLI synthetic controls PASS. No actual response or approval.

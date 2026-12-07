@@ -4,6 +4,7 @@ Website: https://phavathag.github.io/phanvanthang/
 Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
 ## Bắt đầu tại đây (DEV — 2026-12-07)
+- Dev.20.97 — Đi nhanh từ đầu bài kiểm tra, hiển thị số câu còn trống; 4/4 V8 targeted tests, 8191 masks. CI mới pending, không thay tiến độ/điểm; xem [HANDOFF](docs/HANDOFF.md).
 - [CT03B/CT04 bộ phiếu tách vai](docs/HSK1_TASK_BRIDGE_02.md#6-phiếu-thực-hành-tách-vai--revision-3): 28 phiếu UTF-8, 28/28 projection, 22/22 negative controls JS, ZIP ngoại tuyến kiểm 30 entries/29 checksums giao qua chat; #800–#803 8/8 jobs PASS. Dev.20.96 và draft giữ nguyên; chưa phản biện/nhập/chấm.
 - [CT03B/CT04 revision 3](docs/HSK1_TASK_BRIDGE_02.md): chọn 两点 trong 4 dòng, giữ 星期二; 56/56 lexical Pinyin, 23/23 V8 controls; dữ kiện/8 thẻ/32 mẫu giữ nguyên, #800/#801 test PASS. Dev.20.96 giữ nguyên, chưa nhập/duyệt.
 - [CT03B/CT04 revision 2](docs/HSK1_TASK_BRIDGE_02.md): thêm C/D để loại đường tắt buổi/giờ và gần/lớn, 8 thẻ/32 mẫu, 18/18 JS controls; giữ A/B, từ, câu hỏi. #798/#799 4/4 jobs PASS, Dev.20.96 giữ nguyên; chưa nhập/duyệt.
