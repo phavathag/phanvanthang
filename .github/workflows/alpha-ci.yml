@@ -128,6 +128,14 @@ jobs:
       - run: node scripts/export-hsk1-task-bridge-02-sheets.mjs --self-test
       - run: node scripts/export-hsk1-task-bridge-02-review.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-02-revision4.mjs --self-test
+      - run: node scripts/export-hsk1-task-bridge-02-revision4.mjs --self-test
+      - name: Verify HSK1 revision 4 exported bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/export-hsk1-task-bridge-02-revision4.mjs --packet > "$review_tmp/packet.json"
+          node scripts/export-hsk1-task-bridge-02-revision4.mjs --bundle > "$review_tmp/bundle.json"
+          printf '%s  %s\n' 'c540385763d03abc6814f204f7863fc0f308328474b90fafea9e05b571362506' "$review_tmp/packet.json" 'c8c167713032cace555d15ee4192382d3ac65c2ad50bd6a6e4d7217c66f20221' "$review_tmp/bundle.json" | sha256sum --check
       - name: Check HSK1 task bridge review receipt intake
         run: |
           review_tmp=$(mktemp -d)

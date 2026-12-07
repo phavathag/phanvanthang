@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 task bridge 02 — revision 4 role sheets and neutral re-review delivery
+
+- [x] 52 role sheets and neutral packet for 64 cases; V8 52 projections, 18/18 negative controls, independent reconstruction matched exact SHA-256, offline ZIP 54/54 readback and 53/53 checksums.
+- [x] #810/#811 4/4 PASS; #812/#813 test jobs PASS incl exact Revision 4 checker, browsers pending at observation.
+- [ ] Verify new exact Node export/CI; receive actual Revision 4 feedback separately, preserve R3 receipt and private data, device/audio/rights gates before any integration. [Delivery](HSK1_TASK_BRIDGE_02_REVISION4.md#4-phiếu-thực-hành-và-gói-phản-biện-revision-4).
+
 ## 2026-12-07 — HSK1 task bridge 02 — actual review intake and revision 4 proposal
 
 - [x] Actual user-supplied report received: 16/16 row interpretations and 32/32 fact-compatible cases, 8 question reviews, private receipt structure/hash PASS, independence not authenticated.
