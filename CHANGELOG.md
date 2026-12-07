@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — pinned external pair verification
+
+- Exact pinned CLI and localhost launcher verified both original Dev.20.19 and separate Dev.20.20 pairs; 2/2 verify-pair, 138/138 GET and 8/8 negative CLI controls PASS; delivered two separate byte-checked portable verification/launcher kits in chat. Not full desktop kits or device approval.
+- #786/#787 4/4 jobs PASS; Dev.20.96 #788/#789 312/312 core each, remaining browser PWA pending. No runtime, content, data, dependency, candidate, deployment or approval change.
+
 ## 2026-12-07 — Dev.20.96 — PWA active-worker readiness
 
 - Require owned active worker for ready, using same guard as explicit manual update; preserve waiting/error/initial setup, no reload or registration-policy change.

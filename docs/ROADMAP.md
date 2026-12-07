@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — pinned external pair verification and portable launch kits
+
+- [x] Re-run exact pinned verify-pair CLI on both separate original pairs; 2/2 PASS, 8/8 negative controls rejected.
+- [x] Run exact loopback launcher for each; 138/138 GET, 2/2 HEAD, 2/2 query, 16/16 rejected paths/Host, both shut down. Package and read back two separate portable verification/launcher kits; extracted-kit CLI 2/2 PASS.
+- [x] Exact #786/#787 4/4 jobs PASS; Dev.20.96 #788/#789 test jobs 312/312 core each, browser accessibility/learning PASS.
+- [ ] Verify #788/#789 remaining browser/PWA/readback, new exact CI; owner saves original archives and reruns verification on actual QA machine, completes physical/audio/timing/native accessibility and separate AI reviews. Not full D01-D10 kits, no approval or candidate repin. See [HANDOFF](HANDOFF.md).
+
 ## 2026-12-07 — Dev.20.96 — PWA active-worker readiness
 
 - [x] Align ready with exact active-worker/controller ownership guard, keep waiting and error branches; 12/12 local tests, 81 combinations and strict helper TypeScript PASS.
