@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — preserve pinned device QA archives
+
+- [x] Download all four exact original ZIPs; verify raw pinned SHA-256, CRC and 71/71 inventory per archive; compare manifest bytes within each pair. Deliver originals in chat, not repo.
+- [x] Exact #782/#783 4/4 jobs PASS; both engines' reentrant focus click marker and PWA artifact readback verified in actual logs.
+- [ ] Save archives on owner machine before expiry; run pinned verify-pair on actual QA machine, then actual physical/audio/IME/native accessibility. Complete #785 and new exact docs CI; obtain separate AI reviews. No candidate change or approval. See [HANDOFF](HANDOFF.md).
+
 ## 2026-12-07 — operator handoff recovery
 
 - [x] Restore/verify exact Q and S neutral packets and S receipt blank; 8/8 S receipt checker tests and exact regenerated template PASS. Keep reviewers separate.

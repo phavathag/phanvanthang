@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — preserve pinned device QA archives
+
+- Recover four original Dev.20.19/20.20 archives by pinned IDs; independently verify all raw digests, CRC, 71/71 inventory per ZIP and exact manifest pair parity. Delivered in chat, owner storage pending; not a fresh pinned verify-pair run or physical QA.
+- #782/#783 4/4 jobs PASS including both Chromium/WebKit reentrant update markers; #784 2/2 and #785 test PASS, #785 final browser pending. Dev.20.95 unchanged; no content/schema changes, import, merge or deploy.
+
 ## 2026-12-07 — operator handoff recovery
 
 - Recovered two exact private HSK1 review packets; verified original digests and S blank template regeneration (8/8 local tests). Clarified separate reviewers and artifact preservation deadlines in active handoff. No packet or review published.
