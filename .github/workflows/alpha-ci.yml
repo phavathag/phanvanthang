@@ -71,6 +71,7 @@ jobs:
       - run: python3 tests/hsk-reference-test.py
       - run: python3 -I -B -S tests/private-hsk-source-test.py
       - run: python3 -I -B -S tests/hsk3-reading-audit-test.py
+      - run: python3 -I -B -S tests/hsk-identity-audit-test.py
       - run: python3 tests/hsk-mock-intake-test.py
       - run: python3 tests/hsk-mock-level1-test.py
       - run: node --test tests/hsk3-exam-format-test.mjs
