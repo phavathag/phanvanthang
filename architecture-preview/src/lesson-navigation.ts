@@ -17,3 +17,11 @@ export function focusStudyStatus(root:HTMLElement|null,target:unknown):boolean {
   if(target!=='save'&&target!=='backup')return false;
   return focusLessonHeading(root,target==='save'?'study-save-heading':'study-backup-heading');
 }
+
+/** Consume an explicit lesson-open request once; ordinary tab resumes do not focus. */
+export function focusRequestedLesson(root:HTMLElement|null,id:string,active:boolean,request:number,handled:number):number {
+  if(!active||request<=handled)return handled;
+  focusLessonHeading(root,id);
+  // A missing or unfocusable target must not cause a later unsolicited focus.
+  return request;
+}

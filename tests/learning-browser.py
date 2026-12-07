@@ -72,11 +72,23 @@ try:
                 expect_modes(False)
             expect(page.get_by_test_id('study-summary')).to_contain_text('0 lượt ôn FSRS')
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
-            page.get_by_role('button',name='Học bài được đề xuất').click()
+            revision=page.locator('p').filter(has_text='Revision phiên ').inner_text()
+            route=page.url
+            page.get_by_role('button',name='Học bài được đề xuất').press('Enter')
+            lesson_heading=page.get_by_test_id('study-lesson').get_by_role('heading',name=FIRST['title'],exact=True)
+            expect(lesson_heading).to_be_focused()
+            expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision)
+            assert page.url==route
             expect(page.get_by_role('button',name=SECOND['title']+' · Đang khóa',exact=True)).to_be_disabled()
             for _ in FIRST['words']:
                 page.get_by_role('button',name='Đánh dấu đã học',exact=True).first.click()
             expect(page.get_by_test_id('study-summary')).to_contain_text('Đã gặp 6 mẫu từ')
+            revision=page.locator('p').filter(has_text='Revision phiên ').inner_text()
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            page.get_by_role('button',name='Tiếp tục bài để kiểm tra',exact=True).press('Enter')
+            expect(lesson_heading).to_be_focused()
+            expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision)
+            assert page.url==route
             def answer(correct, double=False):
                 for i,q in enumerate(FIRST['questions']):
                     choice=q['answer'] if correct else (q['answer']+1)%len(q['options'])
@@ -171,6 +183,13 @@ try:
                 choice=(q['answer']+1)%len(q['options'])
                 fields.nth(i).locator(f'input[type=radio][value="{choice}"]').check()
             expect(progress).to_have_text(f'Đã trả lời 2/{total} câu.')
+            picked=fields.locator('input[type=radio]:checked').evaluate_all('(nodes)=>nodes.map(n=>[n.name,n.value])')
+            page.get_by_role('button',name=FIRST['title'],exact=True).press('Enter')
+            expect(lesson_heading).to_be_focused()
+            expect(progress).to_have_text(f'Đã trả lời 2/{total} câu.')
+            assert fields.locator('input[type=radio]:checked').evaluate_all('(nodes)=>nodes.map(n=>[n.name,n.value])')==picked
+            assert option_snapshot()==initial_order
+            assert page.url==route
             jump.focus()
             page.keyboard.press('Enter')
             expect(fields.nth(1).get_by_role('radio').first).to_be_focused()
@@ -272,7 +291,8 @@ try:
             expect(page.get_by_test_id('study-summary')).to_have_text(before_summary)
             assert export_state()==before, 'Mistake recall changed progress'
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mistake notebook mobile overflow'
-            page.get_by_role('button',name='Luyện lại bài').first.click()
+            page.get_by_role('button',name='Luyện lại bài').first.press('Enter')
+            expect(lesson_heading).to_be_focused()
             expect_cleared_formative_draft(retry_panel)
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
@@ -302,14 +322,17 @@ try:
             assert radio_order(fields) == retry_order
             assert export_state()==after_grade, 'Retry selection wrote progress before submission'
             # An actual lesson change starts a new draft, even when returning to the old lesson.
-            page.get_by_role('button',name=SECOND['title'],exact=True).click()
+            page.get_by_role('button',name=SECOND['title'],exact=True).press('Enter')
+            expect(page.get_by_test_id('study-lesson').get_by_role('heading',name=SECOND['title'],exact=True)).to_be_focused()
             expect(progress).to_contain_text('Đã trả lời 0/')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
-            page.get_by_role('button',name=FIRST['title']+' · Hoàn thành',exact=True).click()
+            page.get_by_role('button',name=FIRST['title']+' · Hoàn thành',exact=True).press('Enter')
+            expect(lesson_heading).to_be_focused()
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             assert export_state()==after_grade
             print('PASS',engine,'assessment draft and result across tabs, one write, explicit retry and lesson boundary, keyboard choice and backup parity',flush=True)
+            print('PASS',engine,'explicit lesson entry focus, generic tab focus, same-lesson draft and backup parity',flush=True)
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('0 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             expect(notebook.locator('article[data-question-id]')).to_have_count(0)

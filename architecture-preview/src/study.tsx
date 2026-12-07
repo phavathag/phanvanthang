@@ -15,7 +15,7 @@ import {FormativePractice} from './formative-practice';
 import {emptyFormativeDraft} from './formative-draft';
 import type {FormativeRound} from './formative-round';
 import {ListeningPractice} from './listening-practice';
-import {focusLessonHeading,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
+import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
@@ -57,7 +57,7 @@ export function StudyGuard({store,savedLocalRevision,available,enabled,busy,erro
     }}>Kiểm tra trạng thái lưu</Link>
   </aside>;
 }
-function StudyLesson({catalog,store,base,lesson,active}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson;active:boolean}) {
+function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Catalog;store:StudyStore;base:Snapshot;lesson:Lesson;active:boolean;focusRequest:number}) {
   const lessonRoot=useRef<HTMLElement>(null);
   const headingPrefix=useId();
   const headings={top:headingPrefix+'-top',words:headingPrefix+'-words',practice:headingPrefix+'-practice',listen:headingPrefix+'-listen',assessment:headingPrefix+'-assessment'};
@@ -69,6 +69,10 @@ function StudyLesson({catalog,store,base,lesson,active}:{catalog:Catalog;store:S
   const [answers,setAnswers]=useState<Record<string,number>>({});
   const [result,setResult]=useState<ReturnType<typeof gradeLesson>|null>(null);
   const resultFocus=useAssessmentResultFocus<HTMLParagraphElement>(result);
+  const handledLessonFocus=useRef(0);
+  useEffect(()=>{
+    handledLessonFocus.current=focusRequestedLesson(lessonRoot.current,headings.top,active,focusRequest,handledLessonFocus.current);
+  },[active,focusRequest,headings.top]);
   const [error,setError]=useState('');
   const state=base.state;
   const progress=learningProjection(catalog,state);
@@ -289,6 +293,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const [tab,setTab]=useState<'plan'|'learn'|'review'|'mistakes'|'settings'>('plan');
   const [lessonId,setLessonId]=useState(catalog.lessons[0].id);
   const [lessonAttempt,setLessonAttempt]=useState(0);
+  const [lessonFocusRequest,setLessonFocusRequest]=useState(0);
   const state=base.state;
   const progress=learningProjection(catalog,state);
   const plan=planSession(catalog,progress,Date.now());
@@ -302,6 +307,14 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
   const [error,setError]=useState('');
   const [backupResult,setBackupResult]=useState<{revision:number;outcome:BackupRequestOutcome}|null>(null);
   const backupOutcome=backupResult?.revision===base.revision?backupResult.outcome:null;
+  // Only explicit lesson-entry actions request focus. Generic tab changes retain their focus.
+  function openLesson(id:string,retry=false){
+    if(!isUnlocked(catalog,progress,id))return;
+    setLessonId(id);
+    if(retry)setLessonAttempt(n=>n+1);
+    setLessonFocusRequest(n=>n+1);
+    setTab('learn');
+  }
   function exportBackup(){
     const outcome=requestStudyBackup(state,MAX_BACKUP_BYTES);
     setBackupResult({revision:base.revision,outcome});
@@ -324,22 +337,22 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
       <p>{state.minutes} phút · {plan.reviewIds.length} thẻ ôn · {plan.newIds.length} từ mới</p>
       <p>Còn {plan.remainingDue} thẻ đến hạn ngoài kế hoạch. Đây là ước tính theo Learning Planner, không phải điểm trình độ.</p>
       {plan.reviewIds.length>0&&<button onClick={()=>setTab('review')}>Ôn trước</button>}
-      {plan.lessonId&&<button onClick={()=>{setLessonId(plan.lessonId!);setTab('learn')}}>Học bài được đề xuất</button>}
+      {plan.lessonId&&<button onClick={()=>openLesson(plan.lessonId!)}>Học bài được đề xuất</button>}
       {pendingAssessment&&<div>
         <p>Đã gặp đủ mẫu từ của {pendingAssessment.title} nhưng chưa hoàn thành bài. Hãy ôn từ đến hạn trước khi kiểm tra.</p>
-        <button onClick={()=>{setLessonId(pendingAssessment.id);setTab('learn')}}>Tiếp tục bài để kiểm tra</button>
+        <button onClick={()=>openLesson(pendingAssessment.id)}>Tiếp tục bài để kiểm tra</button>
       </div>}
       {!plan.lessonId&&!plan.reviewIds.length&&!pendingAssessment&&<button onClick={()=>setTab('learn')}>Xem bài học</button>}
     </section>}
     {tab==='learn'&&<>
-      <section className="panel"><h2>Lộ trình phiên học</h2>{catalog.lessons.map(l=><p key={l.id}><button disabled={!isUnlocked(catalog,progress,l.id)} onClick={()=>setLessonId(l.id)}>{l.title}{state.completed.includes(l.id)?' · Hoàn thành':!isUnlocked(catalog,progress,l.id)?' · Đang khóa':''}</button></p>)}</section>
+      <section className="panel"><h2>Lộ trình phiên học</h2>{catalog.lessons.map(l=><p key={l.id}><button disabled={!isUnlocked(catalog,progress,l.id)} onClick={()=>openLesson(l.id)}>{l.title}{state.completed.includes(l.id)?' · Hoàn thành':!isUnlocked(catalog,progress,l.id)?' · Đang khóa':''}</button></p>)}</section>
     </>}
-    {lesson&&<StudyLesson key={lesson.id+':'+lessonAttempt} catalog={catalog} store={store} base={base} lesson={lesson} active={tab==='learn'}/>}
+    {lesson&&<StudyLesson key={lesson.id+':'+lessonAttempt} catalog={catalog} store={store} base={base} lesson={lesson} active={tab==='learn'} focusRequest={lessonFocusRequest}/>}
     <SmartReview catalog={catalog} store={store} active={tab==='review'} baseRevision={base.revision}/>
     {tab==='mistakes'&&<section className="panel" aria-label="Sổ tay lỗi sai"><h2>Sổ tay lỗi sai</h2>
       <p>{mistakes.length} câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.</p>
       {mistakes.length>0&&<p>Thử nhớ đáp án trước khi mở giải thích. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}
-      {mistakes.map(({lessonId,lessonTitle,question})=><MistakePractice key={question.id} lessonTitle={lessonTitle} question={question} retry={()=>{setLessonId(lessonId);setLessonAttempt(n=>n+1);setTab('learn')}}/>)}
+      {mistakes.map(({lessonId,lessonTitle,question})=><MistakePractice key={question.id} lessonTitle={lessonTitle} question={question} retry={()=>openLesson(lessonId,true)}/>)}
     </section>}
     {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
     <section className="panel" aria-label="Lưu tiến độ"><h2 id="study-save-heading" tabIndex={-1} data-lesson-heading="">Lưu tiến độ trên thiết bị</h2>
