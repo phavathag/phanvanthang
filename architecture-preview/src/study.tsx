@@ -294,6 +294,7 @@ function MistakePractice({lessonTitle,question,retry}:{lessonTitle:string;questi
   const [revealed,setRevealed]=useState(false);
   const [choice,setChoice]=useState<number|null>(null);
   const answerId=useId();
+  const questionId=answerId+'-question',hintId=answerId+'-hint';
   const feedback=mistakeRecallFeedback(choice,question.answer,revealed);
   function toggleAnswer(){
     if(revealed)setChoice(null);
@@ -301,17 +302,20 @@ function MistakePractice({lessonTitle,question,retry}:{lessonTitle:string;questi
   }
   return <article className="study-word" data-question-id={question.id}>
     <strong>{lessonTitle}</strong>
-    <p>{question.prompt}</p>
-    <fieldset disabled={revealed}>
-      <legend>Chọn đáp án để tự kiểm tra (không bắt buộc)</legend>
-      <ol>{question.options.map((option,i)=><li key={i}><label><input type="radio" name={answerId+'-choice'} checked={choice===i} onChange={()=>setChoice(i)}/> {option}</label></li>)}</ol>
+    <fieldset className="mistake-options" aria-describedby={hintId} disabled={revealed}>
+      <legend id={questionId}>{question.prompt}</legend>
+      <p id={hintId}>Chọn đáp án để tự kiểm tra (không bắt buộc)</p>
+      <ol>{question.options.map((option,i)=><li key={i}><label className="option"><input type="radio" name={answerId+'-choice'} value={i} checked={choice===i} onChange={()=>setChoice(i)}/><span>{option}</span></label></li>)}</ol>
     </fieldset>
     <div className="study-actions">
-      <button type="button" aria-expanded={revealed} aria-controls={answerId} onClick={toggleAnswer}>{revealed?'Ẩn đáp án và giải thích':'Hiện đáp án và giải thích'}</button>
-      <button type="button" onClick={retry}>Luyện lại bài</button>
+      <button type="button" aria-expanded={revealed} aria-controls={answerId} aria-describedby={questionId} onClick={toggleAnswer}>{revealed?'Ẩn đáp án và giải thích':'Hiện đáp án và giải thích'}</button>
+      <button type="button" aria-describedby={questionId} onClick={retry}>Luyện lại bài</button>
+    </div>
+    <div role="status" aria-atomic="true" data-testid="mistake-recall-status">
+      {feedback&&<p data-testid="mistake-recall-feedback">{feedback}</p>}
     </div>
     <div id={answerId} hidden={!revealed}>
-      {revealed&&<>{feedback&&<p data-testid="mistake-recall-feedback">{feedback}</p>}<p>Đáp án: {question.options[question.answer]}</p><p>{question.explanation}</p></>}
+      {revealed&&<><p>Đáp án: {question.options[question.answer]}</p><p>{question.explanation}</p></>}
     </div>
   </article>;
 }

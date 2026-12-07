@@ -44,6 +44,9 @@ input[type=file]{display:block;width:100%;height:auto;min-height:44px;max-width:
 .option span{min-width:0;overflow-wrap:anywhere}
 .study-actions button small{display:block;font-size:.75rem;font-weight:400}
 .study-word{padding:12px 0;border-top:1px solid var(--blue-gray)}
+.mistake-options{min-width:0;margin-inline:0}
+.mistake-options ol{padding-inline-start:1.4rem;margin-block:0}
+.mistake-options:disabled .option{cursor:default}
 .review-card{background:var(--cream);padding:16px;border-radius:12px;margin-top:12px}
 select{font:inherit;min-height:44px;max-width:100%}
 
