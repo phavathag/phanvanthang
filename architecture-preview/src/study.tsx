@@ -21,6 +21,7 @@ import {lessonProgress} from './lesson-progress';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {notebookCoverage} from './notebook-coverage';
 import {notebookSelection} from './notebook-selection';
+import {notebookFocus} from './notebook-focus';
 import {mistakeRecallFeedback} from './mistake-recall';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
@@ -328,6 +329,53 @@ function MistakePractice({lessonTitle,question,retry}:{lessonTitle:string;questi
   </article>;
 }
 
+/** A presentation-only mode; remount on scope/tab changes, never persist a cursor. */
+function NotebookPractice({items,countText,detailText,totalMistakes,retry}:{items:ReturnType<typeof mistakeNotebook>;countText:string;detailText:string;totalMistakes:number;retry:(id:string)=>void}){
+  const [single,setSingle]=useState(false);
+  const [index,setIndex]=useState(0);
+  const positionRef=useRef<HTMLParagraphElement>(null);
+  const requestFocus=useRef(false);
+  const focus=notebookFocus(items,index);
+  const visible=single?(focus.item?[focus.item]:[]):items;
+  useEffect(()=>{
+    if(requestFocus.current){
+      requestFocus.current=false;
+      positionRef.current?.focus();
+    }
+  },[focus.index]);
+  function changeMode(next:boolean){
+    if(next===single)return;
+    setIndex(0);
+    setSingle(next);
+  }
+  function move(step:-1|1){
+    if(step===-1?!focus.canPrevious:!focus.canNext)return;
+    requestFocus.current=true;
+    setIndex(focus.index+step);
+  }
+  return <>
+    <div role="status" aria-atomic="true" data-testid="notebook-filter-status">
+      <p>{single&&items.length>0?`Phạm vi lọc: ${items.length}/${totalMistakes} câu lỗi sai.`:countText}</p>{detailText&&<p>{detailText}</p>}
+    </div>
+    {items.length>0&&<>
+      <p>Thử nhớ hoặc chọn đáp án trước khi mở giải thích. Ẩn đáp án để thử lại từ đầu. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>
+      <div className="study-actions" role="group" aria-label="Cách xem câu lỗi sai">
+        <button type="button" aria-pressed={!single} onClick={()=>changeMode(false)}>Hiện tất cả câu</button>
+        <button type="button" aria-pressed={single} onClick={()=>changeMode(true)}>Ôn từng câu</button>
+      </div>
+      {single&&<>
+        <p>Chuyển câu hoặc chế độ sẽ bỏ lựa chọn và phần giải thích đang mở.</p>
+        <p ref={positionRef} tabIndex={-1} role="status" aria-atomic="true" data-testid="notebook-focus-position">Câu {focus.index+1}/{focus.total} trong phạm vi lọc</p>
+        <div className="study-actions" role="group" aria-label="Điều hướng ôn từng câu">
+          <button type="button" disabled={!focus.canPrevious} onClick={()=>move(-1)}>Câu trước</button>
+          <button type="button" disabled={!focus.canNext} onClick={()=>move(1)}>Câu tiếp</button>
+        </div>
+      </>}
+      {visible.map(({lessonId,lessonTitle,question})=><MistakePractice key={JSON.stringify([single,lessonId,question.id])} lessonTitle={lessonTitle} question={question} retry={()=>retry(lessonId)}/>)}
+    </>}
+  </>;
+}
+
 type CheckpointControls={available:boolean;busy:boolean;revision:number;localRevision:number|null;message:string;error:string;save:()=>Promise<void>;autoSave:boolean;toggleAutoSave:(enabled:boolean)=>void};
 export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:StudyStore;end:()=>void;checkpoint:CheckpointControls}) {
   const base=useSyncExternalStore(store.subscribe,store.getSnapshot);
@@ -417,11 +465,7 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
         <option value="">Tất cả bài</option>
         {coverage.map(({lesson:l})=><option key={l.id} value={l.id}>{l.title}</option>)}
       </select></label>}
-      <div role="status" aria-atomic="true" data-testid="notebook-filter-status">
-        <p>{notebook.countText}</p>{notebook.detailText&&<p>{notebook.detailText}</p>}
-      </div>
-      {notebook.visible.length>0&&<p>Thử nhớ hoặc chọn đáp án trước khi mở giải thích. Ẩn đáp án để thử lại từ đầu. Tự luyện ở đây không ghi điểm hay thay đổi lịch ôn.</p>}
-      {notebook.visible.map(({lessonId,lessonTitle,question})=><MistakePractice key={JSON.stringify([notebook.lessonId,lessonId,question.id])} lessonTitle={lessonTitle} question={question} retry={()=>openLesson(lessonId,true)}/>)}
+      <NotebookPractice key={notebook.lessonId} items={notebook.visible} countText={notebook.countText} detailText={notebook.detailText} totalMistakes={mistakes.length} retry={id=>openLesson(id,true)}/>
     </section>}
     {tab==='settings'&&<section className="panel"><h2>Cài đặt phiên</h2><label>Phút mỗi buổi <select value={state.minutes} onChange={e=>settings({minutes:Number(e.target.value)})}>{[10,15,20,25,30].map(n=><option key={n} value={n}>{n}</option>)}</select></label><label className="toggle"><input type="checkbox" checked={state.pinyin} onChange={e=>settings({pinyin:e.target.checked})}/> Hiện Pinyin trong bài học</label>{error&&<p role="alert">{error}</p>}</section>}
     <section className="panel" aria-label="Lưu tiến độ"><h2 id="study-save-heading" tabIndex={-1} data-lesson-heading="">Lưu tiến độ trên thiết bị</h2>
