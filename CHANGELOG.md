@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 role-separated practice sheets
+
+- Read-only pinned exporter for 28 CT03B/CT04 revision 3 sheets: Hanzi-only role cards separated from hints and model responses, 28/28 V8 projections and 22/22 mutation/argument controls. Exact output bundle verified via local reconstructed SHA-256; offline ZIP 30/30 entries and 29/29 checksums. Delivered in chat, not committed.
+- Exact #800/#801 and #802/#803 8/8 jobs PASS including original revision 3 checker. New exporter CLI pending CI. Dev.20.96 unchanged; no draft/learner data/approval/import/merge/deploy.
+
 ## 2026-12-07 — HSK1 task bridge 02 revision 3
 
 - Prefer 两点 in 4 existing card/model lines while retaining 星期二; note source variation and no global rejection of 二点. Add 56/56 lexical Pinyin projection and 23/23 JS controls; unchanged facts/vocabulary/IDs/schema.

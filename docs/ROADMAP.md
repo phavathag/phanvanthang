@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 role-separated practice sheets
+
+- [x] Exact #800/#801 and #802/#803 all 8/8 jobs PASS; actual revision 3 checker logs 56 Pinyin lines/237 tokens/23 controls.
+- [x] Export 28 separate UTF-8 sheets with pinned draft; V8 28/28 projection, 22/22 controls, deterministic. Package verified 30-entry offline ZIP with 29/29 SHA256SUMS and exact reconstructed bundle; delivered in chat, not repo.
+- [ ] Verify exact new Node exporter CI; actual separate AI feedback, owner saves/tries draft sheets, rights/audio/device gates before integration. No score or approval. See [practice sheets](HSK1_TASK_BRIDGE_02.md#6-phiếu-thực-hành-tách-vai--revision-3).
+
 ## 2026-12-07 — HSK1 task bridge 02 revision 3
 
 - [x] Compare actual time-expression sources including differing Oxford guidance; prefer 两点 in four draft lines, keep 星期二, all facts/IDs and evidence pins. 5/5 selected CC-CEDICT locators.

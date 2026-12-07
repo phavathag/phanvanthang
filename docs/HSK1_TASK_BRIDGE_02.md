@@ -236,3 +236,40 @@ Sửa chính xác 4/56 đối tượng line trong JSON (2 hàng thẻ C/D +2 m�
 Tách hàm tạo giờ (`clockNumber`) khỏi số thứ. Thêm kiểm Pinyin theo 60 đầu mục đã ghim +13 evidence entries: tra token, ghép riêng cụm 星期一/星期二, phục hồi ranh giới trường thẻ, dấu câu/chữ đầu; so với Pinyin trên từng dòng độc lập với bộ tạo câu mẫu. Đây là phép chiếu từ dữ liệu đầu mục và hai quy tắc cố định, **không** phải đánh giá toàn bộ chính tả hoặc phát âm tiếng Trung. Actual V8 core chạy lại trên 5 nguồn connector đúng pin: 56/56 lexical Pinyin projections, 237 token, 27 token types, 8 thẻ/16 hàng, 8 câu hỏi/32 mẫu; 23/23 negative controls bị chặn (5 mới: rendering cũ nhất quán nhưng không đúng quy ước hiện tại, thiếu apostrophe, trộn thanh bề mặt vào lexical Pinyin, bỏ khoảng trắng trước 点, thay 二 của ngày bằng 两). Dữ kiện trước/sau deep-equal. Baseline revision 2 core cũng chạy thực 18/18. Node byte loader/CLI và browser mới chưa chạy local; CI exact mới chờ kết quả.
 
 Giữ DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE. Không có phản hồi reviewer tách phiên, không nghiệm thu thiết bị/audio, không quyền nguồn mới. Không sao chép bài mẫu từ nguồn, không mở rộng ngân hàng chỉ để tăng số lượng. Mục 4 ghi kết quả lịch sử revision 2; mục 5 là trạng thái hiện hành.
+
+## 6. Phiếu thực hành tách vai — Revision 3
+
+2026-12-07 · DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE. Không sửa JSON hay các câu hỏi, không thêm một bank mới. Dùng đúng JSON blob `0884de7676d641caef3a4c529312bed9c8283570c46906a714899d56bf825253` từ commit `ee0eb888d592b993ec64fcdfa62299ec718350d4333472a9d5fd3b7c57a6a331`; exporter [read-only](../scripts/export-hsk1-task-bridge-02-sheets.mjs) `403798c4bde761147b92e7efc17d46763cb359aa1b38a9f55f4b0181dd0b141d`. Tách file vật lý để không vô tình hiện Pinyin, nghĩa hoặc câu mẫu trong lượt thử. Đây là ranh giới sư phạm, **không phải kiểm soát truy cập**; người nhận cả ZIP vẫn có thể đọc mẫu.
+
+### Cách sử dụng bộ ZIP đã giao trong chat
+
+Giải nén rồi chọn CT03B hoặc CT04. Chỉ đưa `01-nguoi-hoi` của hoạt động tương ứng cho người hỏi. Người đáp nhận **một** thẻ A–D trong `02-the-nguoi-dap`. Hai người thống nhất quy ước tình huống; CT04 thống nhất hai ô gần/xa. Hỏi theo chữ Hán, đọc thông tin trên thẻ và tự trả lời. Gợi ý mở khi cần ở `03-goi-y`, mẫu đúng thẻ ở `04-mau-sau-luot-thu` chỉ mở sau lượt thử. Sau đó đổi vai/thẻ. Không gửi cả ZIP cho người hỏi. Tự đóng hai vai có thể luyện truy hồi, không gọi là đánh giá nghe độc lập. Không yêu cầu thiết bị thu âm, đăng nhập, mạng hoặc thông tin cá nhân.
+
+| Loại | Số tệp | Nội dung |
+|---|---:|---|
+| ask | 2 | 4 câu hỏi Hán tự mỗi hoạt động và chỗ ghi dữ kiện |
+| card | 8 | 2 hàng Hán tự đúng thẻ đang dùng |
+| ask-hint | 2 | Pinyin/nghĩa của câu hỏi, không có dữ kiện thẻ |
+| card-hint | 8 | Pinyin/nghĩa đúng thẻ đang dùng |
+| model | 8 | 4 mẫu tham khảo đúng thẻ, không phải khóa chấm |
+
+Tổng 28 phiếu UTF-8, mỗi phiếu có cảnh báo draft, quy ước chung, hướng dẫn vai và dữ kiện giả lập. Tự kiểm đọc/hỏi/đáp, không chấm điểm hoặc buộc trả lời nguyên văn.
+
+### Tạo lại từ checkout tin cậy
+
+```sh
+node scripts/export-hsk1-task-bridge-02-sheets.mjs --self-test
+node scripts/export-hsk1-task-bridge-02-sheets.mjs --list
+node scripts/export-hsk1-task-bridge-02-sheets.mjs --sheet CT03B ask
+node scripts/export-hsk1-task-bridge-02-sheets.mjs --sheet CT03B card C
+node scripts/export-hsk1-task-bridge-02-sheets.mjs --sheet CT03B card-hint C
+node scripts/export-hsk1-task-bridge-02-sheets.mjs --sheet CT03B model C
+```
+
+`ask` và `ask-hint` không có tham số thẻ; `card`, `card-hint`, `model` yêu cầu A/B/C/D. Có thể chuyển stdout UTF-8 vào tệp riêng ngoài repository; Windows dùng cmd.exe/PowerShell 7.4+ native redirection. `--bundle` chỉ dành cho người tổ chức, xuất toàn bộ phiếu dạng JSON trên stdout, không giao cho người hỏi. Exporter không gọi mạng, không ghi vào đĩa, không chấm/nhập/phê duyệt; pin byte nguồn phải khớp, exit 2 khi nguồn/đối số sai. Không tự repin nếu nội dung đổi, phải rà và cập nhật evidence.
+
+### Kiểm thử thực tế
+
+- Chạy V8 core từ exact source connector: 28/28 projection checks (Hanzi theo đúng vai/thẻ, gợi ý tách riêng); 12/12 invalid args +10/10 source mutations bị từ chối; deterministic. Tạo bundle 26387 bytes UTF-8, Git SHA-256 `f2a418a8e6360729ccb4105b8b72fcd77dd5ed832a3fd06cebea805c4d3ad1a3`. Script CLI byte loader mới chưa chạy cục bộ; DNS raw.githubusercontent.com lỗi exit6, không có full checkout. CI mới sẽ chạy `--self-test` trên bytes đã commit, không tự gán PASS.
+- Python dựng lại bundle từ các giá trị projection đọc từ connector, kiểm khớp exact Git blob; tạo `PVT-HSK1-CT03B-CT04-revision3-practice.zip`, 22568 bytes, SHA-256 `448be973208465a146c35e43ded1fdbf236a95ce7c25b72f37761ca01ae3624c`. 30 entries (28 phiếu, README-VI, SHA256SUMS), CRC/byte readback 30/30, SHA256SUMS 29/29, giải nén 28 phiếu tái tạo bundle byte-identical, hai lần pack khớp byte. Không commit ZIP hoặc dữ liệu người học; bàn giao qua chat, chưa xác nhận người dùng lưu dài hạn.
+- Exact revision 3 CI #802/#803 4/4 jobs PASS (actual logs: 56 lexical Pinyin lines, 237 tokens, 23 controls; browsers incl PWA update and seal/readback). Đây là kiểm thuật toán và tệp, không phải nghiệm thu học tập/thiết bị hoặc phê duyệt nội dung. Không tra lại PDF/CC-CEDICT trong lượt này, không mở gate quyền nguồn, phát âm, độc lập, audio, thiết bị. Không đưa bản mẫu/evidence vào gói blind Q/S/L3 trước capture.

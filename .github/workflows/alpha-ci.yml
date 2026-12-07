@@ -125,6 +125,7 @@ jobs:
       - run: node scripts/check-hsk1-readiness.mjs --self-test
       - run: node scripts/check-hsk1-pilot-task-map.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-02.mjs --self-test
+      - run: node scripts/export-hsk1-task-bridge-02-sheets.mjs --self-test
       - run: python3 -S scripts/check-hsk-sample-archive.py --self-test
       - run: node scripts/check-hsk1-l3-quantity-candidate.mjs
       - run: node scripts/check-hsk1-l3-quantity-weather-candidate.mjs
