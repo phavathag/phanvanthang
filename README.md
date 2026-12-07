@@ -4,6 +4,7 @@ Website: https://phavathag.github.io/phanvanthang/
 Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
 ## Bắt đầu tại đây (DEV — 2026-12-07)
+- [HSK1 kiểm tra toàn bộ 30 phương án](docs/HSK1_GUIDED_GRAMMAR_01_DICTIONARY_EVIDENCE.md): 36 locator, 123 lượt token, 153 đơn vị đọc số (không phải âm tiết thực tế); 9/9 local tests PASS, không sửa khóa hoặc draft. #774/#775 4/4 jobs PASS, Dev.20.94 giữ nguyên; chưa có phản hồi AI riêng.
 - [Tiếp nhận phản biện phát âm HSK1](docs/HSK1_GUIDED_SPEECH_01_BLIND_REVIEW.md): 10 câu, 7 trường core, 8/8 local tests, 13 blocked CLI controls PASS; mẫu trống không phải phản hồi. Dev.20.94 giữ nguyên; #774/#775 test và accessibility/learning PASS, PWA pending lúc kiểm.
 - Dev.20.94 — Yêu cầu dừng TTS khi ẩn trang; không tự phát lại; khóa câu nghe chưa kiểm tra. 4/4 local lifecycle tests và strict TS helper PASS; #770–#773 8/8 jobs PASS, CI mới pending. Không kiểm âm thanh thật; xem [HANDOFF](docs/HANDOFF.md).
 - [Checkpoint gọn và lịch sử nguyên vẹn](docs/HANDOFF.md): nhật ký hoạt động giữ 20 mốc trước gần nhất, HANDOFF giữ 8 mốc trước và chỉ dẫn vận hành; toàn bộ lịch sử cũ có snapshot Git blob nguyên vẹn, không mất tiến độ. Dev.20.93 giữ nguyên.

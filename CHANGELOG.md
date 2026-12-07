@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 guided grammar all-option lexical audit
+
+- Extend pinned read-only Pinyin checker with --all-options, 30 fills reconstructed and aggregate selected numbered-unit counts, no distractor sentence pronunciation or validity claim. 9/9 local tests PASS; previous modes byte-identical.
+- Add author-side dictionary evidence and context caveats for distractors; no change to draft, runtime Dev.20.94, score, source rights, learner data or release status. See [evidence](docs/HSK1_GUIDED_GRAMMAR_01_DICTIONARY_EVIDENCE.md).
+
 ## 2026-12-07 — HSK1 written speech receipt intake
 
 - Add pinned private written-speech receipt checker, blank template, aggregate and per-item declaration diagnostics; no reviewer text in report. 8/8 local tests, 13 blocked CLI controls and deterministic output PASS; CI self-test and ephemeral template smoke added.

@@ -148,7 +148,37 @@ def speech_context(items, readings, exceptions):
             'items': rows}
 
 
-def audit(draft, raw, include_speech_context=False):
+def all_options(items, readings):
+    """Reconstruct every fill; selected dictionary tokens, not sentence Pinyin."""
+    counts = dict.fromkeys(('candidate_options', 'distractor_options',
+                            'candidate_tokens', 'distractor_tokens',
+                            'candidate_numbered_units', 'distractor_numbered_units'), 0)
+    candidate_ids, all_ids = set(), set()
+    for row in items:
+        stem, options, ids = row['stemIds'], row['options'], row['optionIds']
+        key, cloze = row['candidateAnswer'], row['cloze']
+        require(len(options) == len(ids) == 3 and len(set(ids)) == 3)
+        require(type(key) is int and 1 <= key <= 3 and stem.count(None) == 1)
+        require(cloze.count('_') == 1 and cloze[-1:] in ('\u3002', '\uff1f'))
+        require(all(type(i) is int and i in readings for i in [*ids, *(x for x in stem if x is not None)]))
+        for pos, (option, idx) in enumerate(zip(options, ids), 1):
+            require(option == readings[idx][0])
+            filled = [idx if x is None else x for x in stem]
+            sentence = ''.join(readings[x][0] for x in filled) + cloze[-1]
+            require(sentence == cloze.replace('_', option))
+            kind = 'candidate' if pos == key else 'distractor'
+            if pos == key:
+                require(sentence == row['sentence'])
+                candidate_ids.update(filled)
+            all_ids.update(filled)
+            counts[kind + '_options'] += 1
+            counts[kind + '_tokens'] += len(filled)
+            counts[kind + '_numbered_units'] += sum(len(readings[x][1].split()) for x in filled)
+    return {'interpretation': 'selected numbered dictionary units; not sentence Pinyin, spoken syllables or validity',
+            **counts, 'distinct_ids': len(all_ids), 'distractor_only_ids': len(all_ids-candidate_ids)}
+
+
+def audit(draft, raw, include_speech_context=False, include_all_options=False):
     ledger, items = draft['lexicalEvidence'], draft['items']
     require(len(ledger) == 36 and [r['id'] for r in items] == [f'G{i:02d}' for i in range(1,11)])
     readings = locators(ledger, raw.decode('utf-8').splitlines())
@@ -158,6 +188,8 @@ def audit(draft, raw, include_speech_context=False):
               'sentences_without_selected_reading_difference': len(items)-len({q for q,_ in exceptions}), **counts}
     if include_speech_context:
         report['speech_context'] = speech_context(items, readings, exceptions)
+    if include_all_options:
+        report['all_options'] = all_options(items, readings)
     return report
 
 
@@ -247,17 +279,33 @@ class Checks(unittest.TestCase):
         self.assertEqual(report['totals']['third_tone_runs'],0)
 
 
+    def test_all_options_reconstruct_and_count(self):
+        row = {'cloze':'\u6211_\u3002','stemIds':[1,None], 'options':['\u6765','\u53bb','\u8bfb'],
+               'optionIds':[2,3,4], 'candidateAnswer':2, 'sentence':'\u6211\u53bb\u3002'}
+        readings = {1:('\u6211','wo3'),2:('\u6765','lai2'),3:('\u53bb','qu4'),4:('\u8bfb','du2')}
+        report = all_options([row], readings)
+        self.assertEqual({k:v for k,v in report.items() if k!='interpretation'},
+                         {'candidate_options':1, 'distractor_options':2, 'candidate_tokens':2,
+                          'distractor_tokens':4, 'candidate_numbered_units':2,
+                          'distractor_numbered_units':4, 'distinct_ids':4,'distractor_only_ids':2})
+        self.assertNotIn('wo3',json.dumps(report))
+        for patch in ({'optionIds':[2,3,3]}, {'options':['\u53bb','\u6765','\u8bfb']},
+                      {'cloze':'\u4f60_\u3002'}, {'cloze':'\u6211__\u3002'}, {'candidateAnswer':True},
+                      {'sentence':'\u6211\u6765\u3002'}, {'stemIds':[True,None]}, {'optionIds':[2,3,5]}):
+            with self.assertRaises(ValueError): all_options([dict(row,**patch)], readings)
+
+
 def main(args):
     try:
         require(not args or (len(args) in (2, 3) and args[0]=='--private-dir'
-                             and (len(args)==2 or args[2]=='--speech-context')))
+                             and (len(args)==2 or args[2] in ('--speech-context','--all-options'))))
         draft=json.loads(read_pinned(ROOT/'docs',DRAFT))
         require(draft['status']=='draft-not-imported' and draft['approved'] is False and draft['scorePolicy']=='none')
         report={'status':'AUTHOR-SIDE CHECK / NOT IMPORTED / NOT APPROVED', 'approved':False,'private_source_checks':None}
         if args:
             root=Path(args[1]).resolve(strict=True)
             require(root.is_dir() and root!=ROOT and ROOT not in root.parents)
-            report['private_source_checks']=audit(draft,read_pinned(root,CEDICT),len(args)==3)
+            report['private_source_checks']=audit(draft,read_pinned(root,CEDICT),args[2:]==['--speech-context'],args[2:]==['--all-options'])
         print(json.dumps(report,sort_keys=True))
         return 0
     except (OSError, UnicodeError, ValueError, TypeError, KeyError, IndexError, RuntimeError):

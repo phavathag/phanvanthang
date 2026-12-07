@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 guided grammar all-option lexical audit
+
+- [x] Reconstruct all 30 fills; 36 locators, 123 repeated tokens, 153 numbered dictionary units (not spoken syllables), 10 distractor-only IDs; 9/9 local tests PASS, prior CLI output unchanged.
+- [x] Record ten selected entries and contextual risks, seven exact MOE entries and one related phrase, without changing keys or draft.
+- [ ] Verify exact CI; obtain actual separate AI responses, compare after preservation, retain source/rights and physical device/audio gates. No approval/import/score/merge/deploy; Dev.20.94 unchanged. See [evidence](HSK1_GUIDED_GRAMMAR_01_DICTIONARY_EVIDENCE.md).
+
 ## 2026-12-07 — HSK1 written speech receipt intake
 
 - [x] Add private read-only intake with exact packet/raw response pins, ten ordered S IDs and seven core field diagnostics; 8/8 local tests and 13 blocked CLI controls PASS. CI self-test and ephemeral template smoke added.
