@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Dev.20.94 — stop local speech when hidden
+
+- Cancel local vocabulary/listening audio when document becomes hidden, ignore hidden play requests, never auto-resume or steal focus while hidden. Reset ungraded listening draft/permission on successful stop, preserve completed graded/skipped result and fail-closed cancellation semantics. No new score or storage writes.
+- 4/4 isolated Node tests and helper strict TS PASS; two real React synthetic browser regressions added to existing CI. Exact #770–#773 8/8 jobs PASS; new exact CI pending. No physical audio/device tests, schema/data/dependency changes or merge/deploy.
+
 ## 2026-12-07 — Compact active journals, preserve exact history
 
 Maintenance only: preserve full pre-compaction files at unique snapshot names with unchanged Git SHA-256 blobs; keep the latest 20 prior journal sections in their original order and text, plus this entry. Older entries and fragment anchors are available in the exact snapshot; older status is historical, not current. HANDOFF retains the latest 8 prior milestone lines plus its operational sections 2–5. Current runtime Dev.20.93, draft PR #2, owner-pinned Dev.20.19 candidate, MASTER BLUEPRINT, content, learner IDs/schema, FSRS, dependencies and main/production unchanged. Exact #768/#769 completed/success (4/4 jobs); exact parent #770/#771 test jobs completed/success including new written speech exporter; browser jobs in progress at observation. No cross-SHA PASS, independent AI response, physical device/audio/IME/native accessibility test or new source research. No approval/import/migration/merge/deploy; 0 VND additional. Next: verify exact CI, obtain real separate AI reviews; retain all source/rights and device gates. See HANDOFF for current recovery.

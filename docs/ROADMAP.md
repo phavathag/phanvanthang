@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — Dev.20.94 — speech lifecycle
+
+- [x] Handle pagehide and hidden visibilitychange for both local speech panels, refuse hidden playback, never auto-resume; preserve existing cancellation failure guard and lock ungraded listening. Local helper 4/4 tests and strict TS PASS.
+- [ ] Verify new exact CI, both real React panel synthetic visibility tests on Chromium/WebKit; physical mobile/audio/native accessibility remain separate.
+- Exact #770–#773 8/8 jobs PASS; no cross-SHA PASS, no curriculum import/approval, migration, merge or deploy. See [HANDOFF](HANDOFF.md).
+
 ## 2026-12-07 — Compact active journals, preserve exact history
 
 Maintenance only: preserve full pre-compaction files at unique snapshot names with unchanged Git SHA-256 blobs; keep the latest 20 prior journal sections in their original order and text, plus this entry. Older entries and fragment anchors are available in the exact snapshot; older status is historical, not current. HANDOFF retains the latest 8 prior milestone lines plus its operational sections 2–5. Current runtime Dev.20.93, draft PR #2, owner-pinned Dev.20.19 candidate, MASTER BLUEPRINT, content, learner IDs/schema, FSRS, dependencies and main/production unchanged. Exact #768/#769 completed/success (4/4 jobs); exact parent #770/#771 test jobs completed/success including new written speech exporter; browser jobs in progress at observation. No cross-SHA PASS, independent AI response, physical device/audio/IME/native accessibility test or new source research. No approval/import/migration/merge/deploy; 0 VND additional. Next: verify exact CI, obtain real separate AI reviews; retain all source/rights and device gates. See HANDOFF for current recovery.

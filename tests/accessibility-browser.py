@@ -149,6 +149,36 @@ def speech_contract(page):
     stop.click()
     expect(stop).to_be_disabled()
     expect(status).to_contain_text('Đã dừng')
+    # Hiding the document cancels vocabulary audio, not just route changes.
+    play.click()
+    expect(stop).to_be_enabled()
+    play.focus()
+    before_calls = page.evaluate('window.__pvtSpeechQA.calls.length')
+    before_cancels = page.evaluate('window.__pvtSpeechQA.cancels')
+    try:
+        page.evaluate("""() => {
+            window.__pvtSpeechQA.hiddenWord=window.__pvtSpeechQA.last;
+            Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});
+            document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+        expect(stop).to_be_disabled()
+        expect(play).to_be_focused()
+        expect(status).to_have_text('')
+        play.evaluate('(el) => el.click()')
+        page.evaluate('() => { const u=window.__pvtSpeechQA.hiddenWord;u.onend();u.onerror(); }')
+        assert page.evaluate('window.__pvtSpeechQA.calls.length') == before_calls
+        assert page.evaluate('window.__pvtSpeechQA.cancels') == before_cancels + 1
+    finally:
+        page.evaluate("""() => {
+            delete document.visibilityState;
+            document.dispatchEvent(new Event('visibilitychange'));
+            delete window.__pvtSpeechQA.hiddenWord;
+        }""")
+    expect(stop).to_be_disabled()
+    expect(status).to_have_text('')
+    assert page.evaluate('window.__pvtSpeechQA.calls.length') == before_calls
+    assert page.evaluate('window.__pvtSpeechQA.cancels') == before_cancels + 1
+    print('PASS hidden vocabulary speech cancel, no hidden play, no auto-resume, no focus steal; synthetic visibility', flush=True)
     # Leave a request active so route change exercises cleanup.
     play.click()
     return page.evaluate('window.__pvtSpeechQA.cancels')

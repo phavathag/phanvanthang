@@ -104,7 +104,64 @@ def listening_speech_failure_contract(page, panel, summary, revision):
         assert [r.input_value() for r in radios.all()] == options
         expect(summary).to_have_text(before)
         expect(revision).to_have_text(before_revision)
+
+        # Simulate a hidden document without requiring a physical tab switch.
+        # A completed but ungraded draft is locked again, and a hidden click
+        # cannot start speech. Returning visible never resumes automatically.
+        def visibility(hidden):
+            page.evaluate("""hidden => {
+                if(hidden) Object.defineProperty(document,'visibilityState',{
+                    configurable:true,value:'hidden'});
+                else delete document.visibilityState;
+                document.dispatchEvent(new Event('visibilitychange'));
+            }""", hidden)
+
+        radios.first.check()
+        expect(check).to_be_enabled()
+        mode('normal')
+        visibility(True)
+        blocked(False)
+        play.evaluate('(el) => el.click()')
+        counts(4, 4)
+        visibility(False)
+        blocked(False)
+        counts(4, 4)
+
+        # Hide during a live request. The canceled utterance cannot unlock it.
+        play.click()
+        expect(stop).to_be_enabled()
+        page.evaluate('() => { window.__pvtSpeechQA.hiddenUtterance=window.__pvtSpeechQA.last; }')
+        counts(5, 4)
+        visibility(True)
+        blocked(False)
+        counts(5, 5)
+        page.evaluate('() => { const u=window.__pvtSpeechQA.hiddenUtterance;u.onend();u.onerror(); }')
+        visibility(False)
+        blocked(False)
+        counts(5, 5)
+
+        # Failed native cancellation retains ownership until an explicit
+        # successful stop. A visibility change cannot grant a completion.
+        play.click()
+        expect(stop).to_be_enabled()
+        mode('normal', True)
+        visibility(True)
+        expect(playback).to_contain_text('Không dừng được giọng đọc')
+        blocked(True)
+        counts(6, 6)
+        visibility(False)
+        blocked(True)
+        mode('normal')
+        stop.click()
+        blocked(False)
+        counts(6, 7)
+        print('PASS hidden listening locks ungraded draft, refuses hidden play, ignores stale completion, no auto-resume or writes; synthetic visibility', flush=True)
     finally:
+        page.evaluate("""() => {
+            delete document.visibilityState;
+            document.dispatchEvent(new Event('visibilitychange'));
+            delete window.__pvtSpeechQA.hiddenUtterance;
+        }""")
         mode('normal')
         page.evaluate('() => { delete window.__pvtSpeechQA.failedUtterance; }')
     print('PASS listening synchronous speech failure, blocked grade/skip, explicit recovery, same task/revision; synthetic audio only', flush=True)

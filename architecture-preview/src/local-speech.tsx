@@ -2,6 +2,7 @@ import {useEffect,useId,useRef,useState} from 'react';
 import type {Lesson} from '../../src/core/learning';
 import {localSpeech,type SpeechNotice} from './local-speech-engine';
 import {focusSpeechTerminal} from './speech-focus';
+import {bindSpeechPageLifecycle} from './speech-page-lifecycle';
 
 const messages:Record<SpeechNotice['kind'],string>={
   playing:'Đã yêu cầu phát giọng cục bộ.',
@@ -30,9 +31,9 @@ export function LocalSpeech({words}:{words:Lesson['words']}){
       try{if(localSpeech.stop(token)){setPlaying(false);setMessage('')}}
       finally{hiding.current=false;}
     }
-    window.addEventListener('pagehide',onPageHide);
+    const detach=bindSpeechPageLifecycle(window,onPageHide);
     return ()=>{
-      window.removeEventListener('pagehide',onPageHide);
+      detach();
       localSpeech.stop(token,true);
     };
   },[]);
@@ -44,16 +45,17 @@ export function LocalSpeech({words}:{words:Lesson['words']}){
     return false;
   }
   function play(rate:1|0.75){
+    if(document.visibilityState==='hidden')return;
     const word=words.find(w=>w.id===wordId);
     if(!word){setMessage('Hãy chọn một mẫu từ trong bài.');return}
     localSpeech.play(owner.current,word.hanzi,rate,notice=>{
-      if(!hiding.current)focusSpeechTerminal(stopButton.current,playbackStatus.current,notice.active);
+      if(!hiding.current&&document.visibilityState!=='hidden')focusSpeechTerminal(stopButton.current,playbackStatus.current,notice.active);
       setPlaying(notice.active);setMessage(messages[notice.kind]);
     },window);
   }
   return <section className="panel local-speech" aria-label="Nghe từ vựng">
     <h3>Nghe từ vựng</h3>
-    <p>Giọng tổng hợp (TTS) do thiết bị cung cấp, chỉ dùng giọng Quan thoại được trình duyệt báo là cục bộ. Có thể thiếu giọng hoặc phát âm chưa chuẩn ngữ cảnh; không chấm nói.</p>
+    <p>Giọng tổng hợp (TTS) do thiết bị cung cấp, chỉ dùng giọng Quan thoại được trình duyệt báo là cục bộ. Có thể thiếu giọng hoặc phát âm chưa chuẩn ngữ cảnh; không chấm nói. Khi ẩn trang, ứng dụng yêu cầu dừng giọng đọc; quay lại không tự phát.</p>
     <label htmlFor={control}>Từ để nghe</label>
     <select id={control} value={wordId} onChange={e=>{const value=e.currentTarget.value;if(!localSpeech.stop(owner.current))return;setPlaying(false);setWordId(value);setMessage('')}}>
       {words.map(w=><option key={w.id} value={w.id} lang="zh-Hans">{w.hanzi}</option>)}

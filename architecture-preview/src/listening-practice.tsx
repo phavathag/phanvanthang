@@ -3,6 +3,7 @@ import type {Lesson} from '../../src/core/learning';
 import {newAssessmentSeed} from './assessment-order';
 import {localSpeech,type SpeechNotice} from './local-speech-engine';
 import {focusSpeechTerminal} from './speech-focus';
+import {bindSpeechPageLifecycle} from './speech-page-lifecycle';
 import {focusClearedListeningChoice} from './listening-choice-focus';
 import {answerListening,beginListening,listeningReady,listeningWord,noticeListening,skipListening,revealSkippedListening,startListening,clearListeningChoice,type ListeningRound,type ListeningDraft} from './listening-round';
 
@@ -24,10 +25,11 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
   private stopButton=React.createRef<HTMLButtonElement>();
   private playbackStatus=React.createRef<HTMLParagraphElement>();
   private hiding=false;
+  private detachLifecycle:(()=>void)|undefined;
   private focusNode:HTMLElement|null=null;
   private captureFocus=(node:HTMLElement|null)=>{this.focusNode=node;};
-  componentDidMount(){window.addEventListener('pagehide',this.hide)}
-  componentWillUnmount(){window.removeEventListener('pagehide',this.hide);localSpeech.stop(this.owner,true)}
+  componentDidMount(){this.detachLifecycle=bindSpeechPageLifecycle(window,this.hide)}
+  componentWillUnmount(){this.detachLifecycle?.();localSpeech.stop(this.owner,true)}
   componentDidUpdate(_props:{lesson:Lesson},old:UIState){
     if(old.round?.task!==this.state.round?.task||old.round?.result!==this.state.round?.result||!!old.round!==!!this.state.round)this.focusNode?.focus();
   }
@@ -41,13 +43,13 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
     this.setState(old=>({round:startListening(this.props.lesson,newAssessmentSeed(old.round?.seed)),choice:null}));
   };
   private play(round:ListeningRound,rate:1|0.75){
-    if(this.state.round!==round||round.result||!round.task)return;
+    if(document.visibilityState==='hidden'||this.state.round!==round||round.result||!round.task)return;
     const word=listeningWord(this.props.lesson,round);
     if(!word)return;
     this.setState(old=>old.round&&old.round.task===round.task&&!old.round.result?{round:beginListening(old.round),choice:null}:null);
     localSpeech.play(this.owner,word.hanzi,rate,notice=>{
       const current=this.state.round;
-      if(!this.hiding&&current&&current.task===round.task&&!current.result)
+      if(!this.hiding&&document.visibilityState!=='hidden'&&current&&current.task===round.task&&!current.result)
         focusSpeechTerminal(this.stopButton.current,this.playbackStatus.current,notice.active);
       this.setState(old=>old.round&&old.round.task===round.task&&!old.round.result?{...old,round:noticeListening(old.round,notice)}:null);
     },window);
@@ -78,7 +80,7 @@ export class ListeningPractice extends React.Component<{lesson:Lesson;headingId?
     const {round,choice}=this.state,task=round?.task,word=round?listeningWord(this.props.lesson,round):undefined;
     return <section className="panel listening-practice" aria-label="Luyện nghe không ghi điểm">
       <h3 id={this.props.headingId} tabIndex={-1} data-lesson-heading="">Luyện nghe không ghi điểm</h3>
-      <p>Nghe từ bằng giọng tổng hợp Quan thoại cục bộ, chọn nghĩa tiếng Việt. Không ghi tiến độ hoặc điểm HSK; sự kiện kết thúc phát không bảo đảm bạn đã nghe được. Nếu không nghe được, hãy bỏ qua. Sau khi bỏ qua, bạn có thể xem đáp án mẫu mà không phát âm thanh hay chấm điểm.</p>
+      <p>Nghe từ bằng giọng tổng hợp Quan thoại cục bộ, chọn nghĩa tiếng Việt. Không ghi tiến độ hoặc điểm HSK; sự kiện kết thúc phát không bảo đảm bạn đã nghe được. Khi ẩn trang, ứng dụng yêu cầu dừng giọng đọc và khóa lại câu chưa kiểm tra; hãy chủ động nghe lại. Nếu không nghe được, hãy bỏ qua. Sau khi bỏ qua, bạn có thể xem đáp án mẫu mà không phát âm thanh hay chấm điểm.</p>
       {!round?<button type="button" ref={this.captureFocus} onClick={this.start}>Bắt đầu luyện nghe</button>:!task||!word?<>
         <h4 tabIndex={-1} ref={this.captureFocus}>Không có câu nghe phù hợp trong bài này.</h4>
         <button type="button" onClick={this.start}>Luyện nghe lại</button>
