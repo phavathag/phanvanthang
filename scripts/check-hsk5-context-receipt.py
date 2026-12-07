@@ -2,9 +2,11 @@
 """Check private HSK5 review receipt structure, not linguistic accuracy or independence."""
 import copy
 import hashlib
+from itertools import combinations
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 PACKET_PIN = (2147, '9b242e52a57e51063a3ac3814af78ad985c8eb3a32f2f468c4a69d38de118812')
@@ -65,6 +67,7 @@ def template(packet_hash):
 
 def verify(packet_hash, raw, receipt):
     require(bool(raw.decode('utf-8').strip()))
+    require(digest(raw) != packet_hash)
     keys(receipt, template(packet_hash))
     require(receipt['status'] == RESPONSE and receipt['packetSha256'] == packet_hash)
     require(receipt['rawResponseSha256'] == digest(raw))
@@ -104,6 +107,10 @@ def read_private(name, limit):
         raw = stream.read(limit + 1)
     require(0 < len(raw) <= limit)
     return raw
+
+
+def require_distinct_inputs(names):
+    require(all(not a.samefile(b) for a, b in combinations(map(Path, names), 2)))
 
 
 class ReceiptTests(unittest.TestCase):
@@ -155,6 +162,32 @@ class ReceiptTests(unittest.TestCase):
             with self.subTest(index=index), self.assertRaises(ValueError):
                 verify(self.pin, self.raw, value)
 
+    def test_packet_bytes_are_not_a_response(self):
+        packet_hash = digest(self.raw)
+        self.receipt['packetSha256'] = packet_hash
+        with self.assertRaises(ValueError):
+            verify(packet_hash, self.raw, self.receipt)
+
+    def test_distinct_files_and_aliases(self):
+        with tempfile.TemporaryDirectory() as directory:
+            files = [Path(directory) / name for name in ('packet', 'raw', 'receipt')]
+            for path in files:
+                path.write_bytes(b'identical synthetic bytes')
+            require_distinct_inputs(files)
+            for a, b in combinations(range(3), 2):
+                duplicate = files.copy()
+                duplicate[b] = files[a]
+                with self.subTest(a=a, b=b, kind='same path'), self.assertRaises(ValueError):
+                    require_distinct_inputs(duplicate)
+                alias = Path(directory) / 'alias'
+                alias.hardlink_to(files[a])
+                try:
+                    duplicate[b] = alias
+                    with self.subTest(a=a, b=b, kind='hard link'), self.assertRaises(ValueError):
+                        require_distinct_inputs(duplicate)
+                finally:
+                    alias.unlink()
+
     def test_modified_raw_and_bad_json_rejected(self):
         with self.assertRaises(ValueError):
             verify(self.pin, self.raw + b'!', self.receipt)
@@ -175,7 +208,7 @@ def main(argv):
             result = template(packet_hash)
         else:
             require(len(argv) == 4 and argv[0] == '--check')
-            require(Path(argv[2]).resolve() != Path(argv[3]).resolve())
+            require_distinct_inputs(argv[1:])
             result = verify(packet_hash, read_private(argv[2], 1048576), decode(read_private(argv[3], 131072)))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
         print('BLOCKED: invalid private packet or receipt', file=sys.stderr)
