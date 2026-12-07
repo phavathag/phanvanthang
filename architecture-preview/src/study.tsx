@@ -18,6 +18,7 @@ import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
 import {lessonProgress} from './lesson-progress';
+import {assessmentHistory} from './assessment-history';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
 import {MAX_BACKUP_BYTES} from '../../src/backup-input';
@@ -80,6 +81,7 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
   // Retain assessment and the parked formative draft; unmount DOM, speech and IME.
   if(!active)return null;
   if(!isUnlocked(catalog,progress,lesson.id))return <p role="alert">Bài học đang khóa.</p>;
+  const history=assessmentHistory(lesson.id,state.attempts);
   function enroll(id:string) {
     setError('');
     try{store.commit(base,s=>enrollWord(catalog,s,id,Date.now()))}
@@ -136,6 +138,12 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
     <p data-testid="assessment-draft-help">Bản nháp kiểm tra giữ trong RAM khi chuyển chức năng trong cùng phiên học và cùng bài. Đổi bài, luyện lại từ sổ tay lỗi sai, rời màn hình hoặc tải lại sẽ bỏ bản nháp; JSON không chứa đáp án chưa ghi. Luyện tập giữ bản nháp riêng trong RAM; luyện nghe bắt đầu lại khi rời khu vực học.</p>
     <AssessmentQuestions lesson={lesson} answers={answers} result={result} seed={seed} namePrefix="study-" onAnswer={(id,n)=>{if(active&&submission.canEdit())setAnswers(old=>({...old,[id]:n}))}} onClear={id=>{if(active&&result===null&&submission.canEdit())setAnswers(old=>clearAssessmentChoice(old,id))}}/>
     {result?<><p role="status" tabIndex={-1} ref={resultFocus}>Kết quả phiên: {result.score}/{result.total} · {state.completed.includes(lesson.id)?'Đã hoàn thành bài':'Chưa hoàn thành bài'}</p><button onClick={retryAssessment}>Làm lại bài trong phiên</button></>:<button disabled={lesson.questions.some(q=>answers[q.id]===undefined)} onClick={submit}>Ghi kết quả bài thử</button>}
+    <section aria-label="Lịch sử kiểm tra đã ghi">
+      <h4>Lịch sử kiểm tra đã ghi</h4>
+      <p data-testid="assessment-history-summary">{history.text}</p>
+      {history.count>0&&<><p>Tối đa 3 lần ghi gần nhất, theo thứ tự bản ghi. Đây không phải điểm thi HSK.</p>
+        <ul data-testid="assessment-history-recent">{history.recent.map(entry=><li key={entry.number}>{entry.text}</li>)}</ul></>}
+    </section>
     {error&&<p role="alert">{error}</p>}
     <ContentFeedback lesson={lesson} kind="word"/>
     <ContentFeedback lesson={lesson} kind="question"/>
@@ -351,10 +359,12 @@ export function StudyHub({catalog,store,end,checkpoint}:{catalog:Catalog;store:S
         <p>Tiến độ phản ánh mẫu từ đã gặp, thẻ ôn hiện có và trạng thái hoàn thành bài trong phiên; không phải mức độ thành thạo hay số thẻ đến hạn.</p>
         {catalog.lessons.map(l=>{
           const unlocked=isUnlocked(catalog,progress,l.id),summary=lessonProgress(l,state,unlocked);
-          const current=lessonId===l.id,descriptionId=pathPrefix+'-'+l.id;
+          const history=assessmentHistory(l.id,state.attempts);
+          const current=lessonId===l.id,descriptionId=pathPrefix+'-'+l.id,historyId=descriptionId+'-assessment';
           return <div key={l.id} data-testid="study-path-row" data-lesson-id={l.id}>
-            <button disabled={!unlocked} aria-current={current?'true':undefined} aria-describedby={descriptionId} onClick={()=>openLesson(l.id)}>{l.title}{summary.status==='completed'?' · Hoàn thành':summary.status==='locked'?' · Đang khóa':''}</button>
+            <button disabled={!unlocked} aria-current={current?'true':undefined} aria-describedby={descriptionId+' '+historyId} onClick={()=>openLesson(l.id)}>{l.title}{summary.status==='completed'?' · Hoàn thành':summary.status==='locked'?' · Đang khóa':''}</button>
             <p id={descriptionId} data-testid="study-path-progress">{current?'Đang xem · ':''}{summary.text}</p>
+            <p id={historyId} data-testid="study-path-assessment">{history.text}</p>
           </div>;
         })}
       </section>

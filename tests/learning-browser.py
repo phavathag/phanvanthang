@@ -90,14 +90,31 @@ try:
                 size=len(lesson['words'])
                 prefix='Đang xem · ' if current else ''
                 expect(summary).to_have_text(f'{prefix}{status} · Đã gặp {seen}/{size} mẫu từ · Có thẻ ôn {scheduled}/{size}.')
-                expect(button).to_have_attribute('aria-describedby',summary.get_attribute('id'))
+                history=row.get_by_test_id('study-path-assessment')
+                expect(button).to_have_attribute('aria-describedby',summary.get_attribute('id')+' '+history.get_attribute('id'))
                 if current:
                     expect(button).to_have_attribute('aria-current','true')
                 else:
                     expect(button).not_to_have_attribute('aria-current','true')
                 expect(path_region.locator('button[aria-current="true"]')).to_have_count(1)
+            def expect_history(lesson,scores,current=False):
+                size=len(lesson['questions'])
+                count=len(scores)
+                summary=(f'Đã ghi {count} lần kiểm tra · Kết quả ghi gần nhất: {scores[-1]}/{size} câu.'
+                         if scores else 'Chưa có lần kiểm tra đã ghi.')
+                expect(path_row(lesson).get_by_test_id('study-path-assessment')).to_have_text(summary)
+                if current:
+                    region=page.get_by_role('region',name='Lịch sử kiểm tra đã ghi',exact=True)
+                    expect(region.get_by_test_id('assessment-history-summary')).to_have_text(summary)
+                    if scores:
+                        expected=[f'Lần {count-i}: {score}/{size} câu' for i,score in enumerate(reversed(scores[-3:]))]
+                        expect(region.get_by_test_id('assessment-history-recent').locator('li')).to_have_text(expected)
+                    else:
+                        expect(region.get_by_test_id('assessment-history-recent')).to_have_count(0)
             expect_path(FIRST,'Chưa bắt đầu',0,0,True)
             expect_path(SECOND,'Đang khóa',0,0)
+            expect_history(FIRST,[],True)
+            expect_history(SECOND,[])
             for count,_ in enumerate(FIRST['words'],1):
                 page.get_by_role('button',name='Đánh dấu đã học',exact=True).first.click()
                 expect_path(FIRST,'Đã gặp đủ từ, chưa hoàn thành' if count==len(FIRST['words']) else 'Đang học',count,count,True)
@@ -216,6 +233,7 @@ try:
             expect(page.locator('input[type=radio]:checked')).to_have_count(2)
             expect(submit).to_be_disabled()
             expect(page.get_by_text('Đáp án đúng:',exact=True)).to_have_count(0)
+            expect_history(FIRST,[],True)
             assert export_state()==before_answers, 'Assessment navigation or choices changed backup before submission'
             assert option_snapshot()==initial_order, 'Choice order changed during selection or export'
             # Clearing a choice changes only this RAM draft, not the attempt or backup.
@@ -262,6 +280,8 @@ try:
             expect(backup_status).to_have_text('')
             expect_path(FIRST,'Đã gặp đủ từ, chưa hoàn thành',len(FIRST['words']),len(FIRST['words']),True)
             expect_path(SECOND,'Đang khóa',0,0)
+            expect_history(FIRST,[0],True)
+            expect_history(SECOND,[])
             first_grade=export_state()
             assert len(first_grade['state']['attempts'])==len(before_answers['state']['attempts'])+1, 'Double activation recorded duplicate attempts'
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
@@ -319,6 +339,7 @@ try:
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             expect(submit).to_be_disabled()
+            expect_history(FIRST,[0],True)
             assert export_state()==first_grade
             print('PASS',engine,'explicit same-lesson notebook retry clears formative and assessment drafts without writing',flush=True)
             answer(True)
@@ -330,6 +351,8 @@ try:
             expect(page.get_by_role('button',name=SECOND['title'],exact=True)).to_be_enabled()
             expect_path(FIRST,'Hoàn thành',len(FIRST['words']),len(FIRST['words']),True)
             expect_path(SECOND,'Chưa bắt đầu',0,0)
+            expect_history(FIRST,[0,6],True)
+            expect_history(SECOND,[])
             after_grade=export_state()
             reset=page.get_by_role('button',name='Làm lại bài trong phiên',exact=True)
             retry_order = retry_with_known_order(page, fields, reset, FIRST['id'])
@@ -337,6 +360,7 @@ try:
             expect(progress).to_have_text(f'Đã trả lời 0/{total} câu.')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             expect(submit).to_be_disabled()
+            expect_history(FIRST,[0,6],True)
             assert export_state()==after_grade, 'Resetting answers changed recorded attempt'
             fields.first.get_by_role('radio').first.focus()
             first_value = retry_order[0]
@@ -350,6 +374,8 @@ try:
             expect(page.get_by_test_id('study-lesson').get_by_role('heading',name=SECOND['title'],exact=True)).to_be_focused()
             expect_path(FIRST,'Hoàn thành',len(FIRST['words']),len(FIRST['words']))
             expect_path(SECOND,'Chưa bắt đầu',0,0,True)
+            expect_history(FIRST,[0,6])
+            expect_history(SECOND,[],True)
             expect(progress).to_contain_text('Đã trả lời 0/')
             expect(page.locator('input[type=radio]:checked')).to_have_count(0)
             page.get_by_role('button',name=FIRST['title']+' · Hoàn thành',exact=True).press('Enter')
@@ -362,6 +388,11 @@ try:
             expect_path(FIRST,'Hoàn thành',len(FIRST['words']),len(FIRST['words']),True)
             expect_path(SECOND,'Chưa bắt đầu',0,0)
             print('PASS',engine,'per-lesson progress, actual completion, selected lesson and backup parity',flush=True)
+            expect_history(FIRST,[0,6],True)
+            expect_history(SECOND,[])
+            assert export_state()==after_grade
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Assessment history mobile overflow'
+            print('PASS',engine,'recorded assessment history, draft isolation, retry and backup parity',flush=True)
             page.get_by_role('button',name='Lỗi sai',exact=True).click()
             expect(page.get_by_text('0 câu cần luyện lại từ lần kiểm tra gần nhất có dữ liệu chi tiết.',exact=True)).to_be_visible()
             expect(notebook.locator('article[data-question-id]')).to_have_count(0)
