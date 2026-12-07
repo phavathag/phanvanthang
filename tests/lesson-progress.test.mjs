@@ -36,3 +36,53 @@ test('all words seen does not fabricate a pass or unlock a locked lesson',()=>{
   assert.equal(lessonProgress(lesson,{...state,completed:['lesson-a']},true).text,'Hoàn thành · Đã gặp 4/4 mẫu từ · Có thẻ ôn 0/4.');
   assert.deepEqual(state.completed,[]);
 });
+
+import {readFileSync} from 'node:fs';
+
+test('Foundation roadmap isolates all current-lesson masks and recorded completion transitions',()=>{
+  const {lessons}=JSON.parse(readFileSync(new URL('../content/foundation.json',import.meta.url),'utf8'));
+  assert.equal(lessons.length,6);
+  const words=lessons.map(l=>l.words.map(w=>w.id));
+  assert.ok(words.every(ids=>ids.length===6));
+  assert.equal(new Set(words.flat()).size,36);
+  const card=Object.freeze({due:10});
+  const select=(items,mask)=>items.filter((_,i)=>mask&(1<<i));
+  const labels={locked:'Đang khóa',completed:'Hoàn thành',assessment:'Đã gặp đủ từ, chưa hoàn thành',learning:'Đang học',new:'Chưa bắt đầu'};
+  let snapshots=0,transitions=0,summaries=0;
+  for(let frontier=0;frontier<lessons.length;frontier++){
+    const earlier=words.slice(0,frontier).flat();
+    const earlierCards=words.slice(0,frontier).flatMap(ids=>select(ids,21));
+    const laterCards=words.slice(frontier+1).flatMap(ids=>select(ids,42));
+    const completed=Object.freeze(lessons.slice(0,frontier).map(l=>l.id));
+    for(let seenMask=0;seenMask<64;seenMask++)for(let cardMask=0;cardMask<64;cardMask++){
+      const state=Object.freeze({seen:Object.freeze([...earlier,...select(words[frontier],seenMask)]),
+        cards:Object.freeze(Object.fromEntries([...earlierCards,...select(words[frontier],cardMask),...laterCards].map(id=>[id,card]))),completed});
+      const before=JSON.stringify(state);
+      function checkRoadmap(snapshot,advanced){
+        for(const [i,l] of lessons.entries()){
+          // Supply explicit expected unlock flags; the unlock engine is tested elsewhere.
+          const unlocked=i<=frontier+(advanced?1:0);
+          const status=i<frontier?'completed':i===frontier?(advanced?'completed':seenMask===63?'assessment':seenMask===0?'new':'learning'):unlocked?'new':'locked';
+          const seen=i<frontier?6:i===frontier?pop(seenMask):0;
+          const scheduled=i<frontier?3:i===frontier?pop(seenMask&cardMask):0;
+          assert.deepEqual(lessonProgress(l,snapshot,unlocked),{total:6,seen,scheduled,status,
+            text:`${labels[status]} · Đã gặp ${seen}/6 mẫu từ · Có thẻ ôn ${scheduled}/6.`});
+          summaries++;
+        }
+      }
+      checkRoadmap(state,false);snapshots++;
+      if(seenMask===63){
+        // Represent an already recorded pass; this presentation test never grades or writes it.
+        const advanced=Object.freeze({...state,completed:Object.freeze([...completed,lessons[frontier].id])});
+        const advancedBefore=JSON.stringify(advanced);
+        checkRoadmap(advanced,true);transitions++;
+        assert.equal(JSON.stringify(advanced),advancedBefore);
+      }
+      assert.equal(JSON.stringify(state),before);
+    }
+  }
+  assert.equal(snapshots,24576);
+  assert.equal(transitions,384);
+  assert.equal(summaries,149760);
+  console.log(`Foundation progress: ${snapshots} synthetic snapshots / ${transitions} recorded-completion transitions / ${summaries} read-only summaries`);
+});
