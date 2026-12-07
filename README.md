@@ -4,6 +4,7 @@ Website: https://phavathag.github.io/phanvanthang/
 Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
 ## Bắt đầu tại đây (DEV — 2026-12-08)
+- [CT07 — dự định sau giờ học](docs/HSK1_TASK_BRIDGE_05.md): nhóm XIII, 20 từ/cách đọc, lịch chung và 4 thẻ/8 trường hợp, 20 controls PASS; gói phản biện riêng, CI mới pending. Chưa nhập/duyệt; Dev.20.97 giữ nguyên.
 - [CT06 — phản biện thực nhận và bộ thực hành](docs/HSK1_TASK_BRIDGE_04.md#6-tiếp-nhận-phản-biện-và-bộ-thực-hành-ct06): 12/12 đáp án và mã thực đơn khớp, 8 nhận xét; hai bố cục, ghi nhận nghe trước đối chiếu, 28 tệp ZIP, 27 checksums, 8 controls PASS cục bộ. Chưa thử người học hoặc phê duyệt; Dev.20.97 giữ nguyên.
 - [CT06 — đọc thực đơn và hỏi sở thích](docs/HSK1_TASK_BRIDGE_04.md): nhóm XV, 11 từ/cách đọc đối chiếu nguồn, 5 mục thực đơn, 6 thẻ/12 trường hợp; 21 controls PASS, gói phản biện giao riêng. Một câu R2 dùng lại có chủ đích. Chưa nhập/duyệt, CI mới pending; Dev.20.97 giữ nguyên.
 - [CT05 — phản biện thực nhận và bộ thực hành](docs/HSK1_TASK_BRIDGE_03.md#5-tiếp-nhận-phản-biện-và-thực-hành-ct05): 8/8 dữ kiện/đáp án khớp, 7+1 nhận xét, giữ nguyên bốn thẻ; bổ sung nhãn quan tâm và ghi nhận nghe trước đối chiếu. ZIP 19 tệp, 16/16 projections, 8/8 controls; chưa thử người học, chưa nhập/duyệt. Dev.20.97 giữ nguyên.

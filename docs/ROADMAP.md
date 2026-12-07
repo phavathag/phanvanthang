@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 task bridge 05 — CT07 after-class plans and schedule
+
+- [x] CT07 group XIII: 20 source words/readings, one shared schedule, 4/4 private cards, 8 model cases, 19 lines/91 tokens, 20/20 V8 negative controls, exact packet verified; comparison of 10 pinned files, no exact complete sentence collision.
+- [x] #824/#825 exact test jobs PASS including CT06 kit, browser pending at observation.
+- [ ] Verify new CI, actual CT07 review, broader group coverage audit and release gates; no import/score/approval. [CT07](HSK1_TASK_BRIDGE_05.md).
+
 ## 2026-12-08 — HSK1 CT06 — actual text review adjudication and menu practice field kit
 
 - [x] Actual CT06 review: 12/12 interpretations, bases, exact answers and menu IDs; 2+5+1 reviews; private receipt hash-bound, independence not authenticated.
