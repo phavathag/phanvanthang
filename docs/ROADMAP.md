@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 CT07 — actual text review adjudication and schedule/listening field kit
+
+- [x] Actual pasted CT07 review: 1/1 schedule, 8/8 interpretations, bases and exact answer wordings; 3+1 reviews; structured private receipt, no raw report hash or authenticated independence.
+- [x] Preserve source; individual reading and separate heard/inferred records, clarification protocol, 17/17 projections, 9/9 controls, ZIP 21/21 and 20/20 checksums locally PASS.
+- [x] #824/#825 4/4 PASS; #826/#827 test jobs PASS, browsers pending at observation; new CI pending.
+- [ ] Consolidated 15-group coverage audit, actual learner/audio/device/rights and owner gates; no import/approval. [CT07 field kit](HSK1_TASK_BRIDGE_05.md#6-tiếp-nhận-phản-biện-và-bộ-thực-hành-ct07)
+
 ## 2026-12-08 — HSK1 task bridge 05 — CT07 after-class plans and schedule
 
 - [x] CT07 group XIII: 20 source words/readings, one shared schedule, 4/4 private cards, 8 model cases, 19 lines/91 tokens, 20/20 V8 negative controls, exact packet verified; comparison of 10 pinned files, no exact complete sentence collision.
