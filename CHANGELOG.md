@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — operator handoff recovery
+
+- Recovered two exact private HSK1 review packets; verified original digests and S blank template regeneration (8/8 local tests). Clarified separate reviewers and artifact preservation deadlines in active handoff. No packet or review published.
+- Rechecked four pinned artifact metadata entries; no download or new physical QA. Dev.20.95 unchanged; #782/#783 test jobs PASS, browser pending. No schema/content/release change.
+
 ## 2026-12-07 — Dev.20.95 — manual PWA update guard
 
 - Prevent duplicate reentrant update requests before React commits checking state; token-based release in finally, existing ownership and focus guards unchanged.

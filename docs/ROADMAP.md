@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — operator handoff recovery
+
+- [x] Restore/verify exact Q and S neutral packets and S receipt blank; 8/8 S receipt checker tests and exact regenerated template PASS. Keep reviewers separate.
+- [x] Recheck both pinned artifact pair listings, all four unexpired at observation, no archive download.
+- [ ] Obtain actual raw reviews and real physical QA; preserve exact original archives before expiry. Verify full exact #782/#783 and new docs-only CI. Runtime Dev.20.95 unchanged; no approval/import/merge/deploy. See [HANDOFF](HANDOFF.md).
+
 ## 2026-12-07 — Dev.20.95 — manual PWA update guard
 
 - [x] Add synchronous per-owner lock before focus/async work; 4/4 local tests and helper strict TypeScript PASS.
