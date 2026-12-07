@@ -31,3 +31,17 @@ Remaining five target senses checked against selected CC-CEDICT entries and the 
 
 ## Gates
 Official source revision dispute and rights gates remain unresolved. No public redistribution of private course or vocabulary JSON. Native speaker/independent review, supporting-word sense/POS, full Pinyin and spoken realization, and source index mapping remain required before any proposed import. 1590 of the 1600 templated source rows have no new replacement in this batch. No learner data, schema, runtime, release candidate or existing catalog change; no import/merge/deploy. Local Git DNS failed exit 128; no full application/browser/PWA execution in this milestone. Check exact CI separately.
+
+## Reproducible pinned audit (2026-12-07)
+
+The draft itself remains byte-identical to the first batch. From exact checkout, run:
+```sh
+python3 -I -B -S tests/hsk5-context-batch01-test.py
+python3 -I -B -S scripts/check-hsk5-context-batch01.py
+python3 -I -B -S scripts/check-hsk5-context-batch01.py --private-dir /path/to/private-hsk
+```
+Windows: use py -3 -I -B -S and a private directory outside checkout. No arguments checks only pinned draft bytes and structural constraints; private_source_checks:null means NOT RUN, not zero findings. The optional directory checks the three exact pinned private snapshots, 32 lesson/1600 ID projection, copied fields, all 1600 template matches, ten draft target IDs/order, token Hanzi and normalized Pinyin, and both target and supporting primary CC-CEDICT reading matches. Checks require regular pinned files, bounded read, before/after fingerprint and hash; changed, missing, wrong directory or malformed data returns exit 2 with generic stderr. Trusted source directory only, not an adversarial filesystem sandbox. No network, writes, source uploads, data import or approval. Output is aggregate only; do not commit private source files.
+
+Actual local Python 3.13.5, six unittest methods PASS, including malformed metadata/IDs, invalid JSON, mismatched pinned bytes, wrong directory, scoped sandhi, exact target locator and support-reading controls. Private mode executed twice with identical stdout SHA-256 a7aa16011493515119f9d1a510306f605b4b4bcca9d3f7a09ecd3edb177e1681. Result: 57 distinct reference IDs, 56 exact primary readings and one scoped sandhi (ID 2075; line 2853 only). 65 occurrences: 64 exact, one sandhi. Reference-level occurrence distribution 1:31, 2:8, 3:9, 4:3, 5:14. These are manually selected token sequences, not an independent tokenizer, lexical-sense or official-level audit. Word boundary, punctuation, pronunciation, full grammar, meaning and rights still require separate review. Selected target lines 9 exact and 1 sandhi. No new examples or approval.
+
+Exact locally executed script Git blob 992315a345125ed1541f08d3ae70ff3a422b66b1537bebda8411e9069e716248 (9261 bytes), test blob aceaa0633083437137288564df4157201f06e8a10ac94b217e1a48f6aa1ea971 (5827 bytes) match created blobs. Draft blob cefae96ac9f7cb5eaab205b27fab64bccda8ff8e02439c4937c737158e3e9d91 unchanged. CI now invokes only public draft/fixture tests, not private audit. Local git ls-remote failed DNS exit128; isolated exact three-file test harness, no full local checkout/build/browser/physical audio/IME. New CI pending. Existing independent review, official-source and rights gates stay open. No merge/deploy/import/migrate.
