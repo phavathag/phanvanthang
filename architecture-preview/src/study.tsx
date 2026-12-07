@@ -17,6 +17,7 @@ import type {FormativeRound} from './formative-round';
 import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
+import {reviewRatingSummary} from './review-rating-summary';
 import {reviewReadiness} from './review-readiness';
 import {lessonProgress} from './lesson-progress';
 import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
@@ -270,6 +271,7 @@ function SmartReview({catalog,store,active,baseRevision,projection}:{catalog:Cat
     ?catalog.lessons.flatMap(l=>l.words).find(w=>w.id===view.word?.id)
     :undefined;
   const progress=view?reviewProgress(view):null;
+  const ratingSummary=view&&(view.done||stopped)?reviewRatingSummary(view):null;
   // Retain only round state within the mounted StudyHub. Unmount speech and all controls while away.
   if(!active)return null;
   return <section className="panel">
@@ -284,7 +286,15 @@ function SmartReview({catalog,store,active,baseRevision,projection}:{catalog:Cat
         <p data-testid="review-progress">{progress.text}</p>
         {progress.total>0&&<progress aria-label="Tiến độ lượt ôn" max={progress.total} value={progress.completed}/>}
       </div>}
-      {view.done||stopped?<><p role="status" tabIndex={-1} ref={doneFocus}>{stopped?'Đã kết thúc lượt ôn.':view.total===0?'Không có thẻ phù hợp.':'Đã hoàn thành phiên ôn.'}</p><p data-testid="review-outcome">{reviewOutcome(view)}</p></>:<>
+      {view.done||stopped?<><p role="status" tabIndex={-1} ref={doneFocus}>{stopped?'Đã kết thúc lượt ôn.':view.total===0?'Không có thẻ phù hợp.':'Đã hoàn thành phiên ôn.'}</p><p data-testid="review-outcome">{reviewOutcome(view)}</p>
+        {ratingSummary&&<section aria-label="Tự đánh giá lượt ôn" data-testid="review-rating-summary">
+          <h3>Tự đánh giá trong lượt ôn này</h3>
+          <ul aria-label="Số lượt theo mức tự đánh giá">
+            {ratings.map(([rating,label])=><li key={rating} data-rating={rating}>{label}: {ratingSummary.counts[rating]} lượt</li>)}
+          </ul>
+          <p data-testid="review-rating-earliest">Mốc ôn sớm nhất được ghi khi đánh giá trong lượt này: {date(ratingSummary.earliestDue)}.</p>
+          <p>Đây là các mức nhớ bạn đã chọn, không phải điểm trình độ hay lịch ôn hiện tại của toàn bộ thẻ.</p>
+        </section>}</>:<>
         <p>Thẻ {view.index+1}/{view.total}</p>
         <div className="hanzi" lang="zh-Hans">{view.word?.hanzi}</div>
         {!view.revealed?<button ref={nextFocus} disabled={busy||unavailable} onClick={reveal}>Hiện đáp án</button>:<>

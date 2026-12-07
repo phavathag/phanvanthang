@@ -248,6 +248,7 @@ def contract(browser,engine):
         expect(speech).to_have_count(0)
         expect(review.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 1/1 thẻ.')
         expect(review.get_by_test_id('review-outcome')).to_contain_text('Đã ghi 1 lượt đánh giá vào phiên thử')
+        expect(review.get_by_test_id('review-rating-summary').get_by_role('listitem')).to_have_text(['Quên: 0 lượt','Khó: 0 lượt','Tốt: 1 lượt','Dễ: 0 lượt'])
         expect(page.get_by_test_id('study-summary')).to_contain_text('1 lượt ôn FSRS')
         page.get_by_role('button',name='Lưu tiến độ trên thiết bị',exact=True).click()
         expect(page.get_by_test_id('checkpoint-state')).to_have_text('Revision đã lưu: 1 · Phiên đã được lưu',timeout=15000)

@@ -56,6 +56,7 @@ try:
             due_estimate=page.get_by_test_id('review-due-estimate')
             next_due=page.get_by_test_id('review-next-due')
             estimate_at=page.get_by_test_id('review-estimate-at')
+            rating_summary=page.get_by_test_id('review-rating-summary')
             estimate_status=page.get_by_test_id('review-readiness-status')
             refresh_estimate=page.get_by_role('button',name='Cập nhật ước tính',exact=True)
             expect(estimate_status).to_have_attribute('role','status')
@@ -82,6 +83,7 @@ try:
                 expect(page.get_by_role('button',name='Hiện đáp án',exact=True)).to_have_count(0)
                 expect(page.get_by_test_id('review-progress')).to_have_text('Đã hoàn tất 0/0 thẻ.')
                 expect(page.get_by_role('progressbar',name='Tiến độ lượt ôn')).to_have_count(0)
+                expect(rating_summary).to_have_count(0)
                 expect_modes(False)
             expect(page.get_by_test_id('study-summary')).to_contain_text('0 lượt ôn FSRS')
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
@@ -747,6 +749,7 @@ try:
             expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
             expect(due_estimate).to_have_text('Có 6 thẻ đến hạn; dự kiến 6 thẻ trong lượt mới.')
             expect(card.get_by_test_id('review-outcome')).to_contain_text('Đã ghi 0 lượt đánh giá vào phiên thử')
+            expect(rating_summary).to_have_count(0)
             expect(answer_group).to_have_count(0)
             assert export_state()==before_stop, 'Stopping an unrated due card changed progress'
             expect_modes(False)
@@ -771,6 +774,7 @@ try:
             expect_modes(False)
             page.get_by_role('button',name='Ôn đến hạn',exact=True).click()
             for n,label in enumerate(['Quên','Khó','Tốt','Dễ','Tốt','Dễ']):
+                expect(rating_summary).to_have_count(0)
                 expect(card.get_by_test_id('review-progress')).to_have_text(f'Đã hoàn tất {n}/6 thẻ.')
                 expect(progress_bar).to_have_attribute('value',str(n))
                 expect(speech).to_have_count(0)
@@ -812,6 +816,21 @@ try:
             assert [x['rating'] for x in state['reviewLog']]==[1,2,3,4,3,4]
             assert len(state['attempts'])==2 and state['completed']==[FIRST['id']]
             assert all(c['engine']=='fsrs-6' and c['version']=='5.4.2' for c in state['cards'].values())
+            # A completed round reports committed results, not preview dates.
+            expect(rating_summary.get_by_role('heading',name='Tự đánh giá trong lượt ôn này',exact=True)).to_be_visible()
+            expect(rating_summary.get_by_role('list',name='Số lượt theo mức tự đánh giá').get_by_role('listitem')).to_have_text(['Quên: 1 lượt','Khó: 1 lượt','Tốt: 2 lượt','Dễ: 2 lượt'])
+            recorded_min=min(event['nextDue'] for event in state['reviewLog'])
+            recorded_text=page.evaluate("(at)=>new Date(at).toLocaleString('vi-VN')",recorded_min)
+            expect(rating_summary.get_by_test_id('review-rating-earliest')).to_have_text(f'Mốc ôn sớm nhất được ghi khi đánh giá trong lượt này: {recorded_text}.')
+            expect(rating_summary).to_contain_text('không phải điểm trình độ')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Review rating summary overflow'
+            rating_revision=page.locator('p').filter(has_text='Revision phiên ').inner_text()
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            expect(rating_summary).to_have_count(0)
+            page.get_by_role('button',name='Ôn FSRS',exact=True).click()
+            expect(rating_summary.get_by_role('listitem')).to_have_text(['Quên: 1 lượt','Khó: 1 lượt','Tốt: 2 lượt','Dễ: 2 lượt'])
+            expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(rating_revision)
+            assert export_state()==saved, 'Reading rating summary changed progress'
             # Read-only readiness uses the render-time clock, not an active
             # round's captured queue. Pin the boundary without rating any card.
             earliest=min(c['due'] for c in state['cards'].values())
@@ -928,9 +947,11 @@ try:
             expect_modes(False)
             expect(card.get_by_text('Đã kết thúc lượt ôn.',exact=True)).to_be_focused()
             expect(card.get_by_test_id('review-outcome')).to_have_text('Đã hoàn tất 1 thẻ luyện tự do. Không thay đổi lịch ôn.')
+            expect(rating_summary).to_have_count(0)
             expect(speech).to_have_count(0)
             assert page.evaluate('window.__pvtReviewSpeechQA.cancels')==cancels+1, 'Stopping review did not cancel speech'
             assert export_state()==saved, 'Stopping free review changed progress'
+            print('PASS',engine,'review rating summary committed counts, recorded due, no mastery claim, free/empty isolation, 320px and backup parity',flush=True)
             review_round_boundary_contract(page, base, export_state, saved, expect_modes, hear_review)
             print('PASS',engine,'review progress/empty/complete, stop without rating, free-stop audio cleanup, restart and mobile rating grid',flush=True)
             assert export_state()==saved, 'Free practice or speech changed progress'
