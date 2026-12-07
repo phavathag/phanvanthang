@@ -83,3 +83,39 @@ CT05 DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE. Actual Project PDF 新版HS
 Prior #812–#815 8/8 jobs PASS on their exact R4 SHAs (documented previously). Exact parent 02c6c6da4bd42c95b68bc1582b08e1715b0cf30cd1094423ca09d529332363b0 push/PR run queries returned no runs at observation; do not infer PASS for this SHA. New exact CI pending.
 
 Next: verify exact new CI and receive actual separate AI textual review of CT05 if available, with exposure declaration; preserve raw response privately. Teach lexical prerequisites before role-play; independently verify pronunciation/audio, physical device, accessibility, rights and owner release gates. Continue other curriculum gaps without automatic approval.
+
+
+## 5. Tiếp nhận phản biện và thực hành CT05
+
+2026-12-08 · REVIEW RECEIVED / NOT IMPORTED / NOT APPROVED / NO SCORE.
+
+Actual user-supplied CT05 report, private pasted copy, 14378 UTF-8 bytes / 315 lines, SHA-256 5e31e107c1bcf6efeb30b69b36e7da0497b9c4e34c570f140c8c24c1abb2e75e. Actual local neutral packet 4064 bytes SHA-256 7afffb71caf09c66a09f1d67ea43501dbebd00f4c13a171e93dcb197686231de verified. Reconstructed exact source JSON from connector values, 15800 bytes, Git SHA-256 4101b0cf2fe1de785103f975a53886028dffc627d506a34662fcf2b88f28fed5 matched; exact model projection matched parsed reviewer response. Actual Python parsed 8/8 row interpretations, 8/8 answer facts, 8/8 bases, 8/8 exact model wordings, 7 utterance/question reviews, 1 design review, raw line pointers. Reviewer notes short context-appropriate answers also acceptable; no exact-match score. Private receipt HSK1_CT05_receipt_received.json 15454 bytes SHA-256 294f4c2d49d2fb669fbcb55267378b6f1e7ee04836af486d813a42cc2701143a, JSON readback PASS; author-side comparison, not expert review or independent verification. Reviewer declares no prior content access, separate session unknown/unverified; raw and receipt kept outside repo and delivered privately in chat only; user storage not verified.
+
+### Quyết định biên tập
+
+| Phát hiện trong phản biện thật | Xử lý |
+|---|---|
+| 8/8 câu trả lời đúng dữ kiện; cách đáp ngắn có thể chấp nhận | Giữ câu mẫu để tham khảo, không bắt buộc khớp chuỗi |
+| S4 多休息 thiên về nhắc nhở thể hiện quan tâm | Giữ nguyên câu và Pinyin. Trong bộ thực hành, nghĩa hiển thị là Nghỉ ngơi nhiều nhé; chú thích vai trò là lời nhắc thể hiện quan tâm trong tình huống giả định, không phải chỉ định điều trị. Không sửa ngược nhãn cũ trong nguồn đã ghim |
+| Q2 几点 không bắt buộc nói buổi trong tiếng Trung tự nhiên | Giữ nguyên câu hỏi, nêu rõ buổi + giờ là yêu cầu riêng của nhiệm vụ. Thiếu buổi là thiếu dữ kiện yêu cầu, không tự kết luận sai ngữ pháp |
+| Buổi và số giờ phụ thuộc nhau trong bốn thẻ | Giữ 2×2 ngày/thời điểm, không tuyên bố 2×2×2 độc lập; ghi rõ hạn chế. Không mở rộng thêm thẻ chỉ để tăng số lượng |
+| Hoàn thành S3/S4 chưa chứng minh nghe đúng Q1/Q2 | Thêm phiếu ghi ngày, buổi và giờ trước khi mở thẻ; phân biệt nghe được/suy ra/chưa rõ; ghi nhận trợ giúp và tiết lộ sớm; đối chiếu sau lượt thử, không sửa ngược |
+
+Quyền nhìn thẻ và thứ tự đã có trong gói trung lập, được cụ thể hóa trong phiếu riêng. Chỉ người tổ chức giữ ZIP; người bạn không nhìn thẻ/mã thẻ/câu mẫu. Gợi ý mở khi cần, mẫu sau khi đã ghi nhận nghe. Phiếu trống không phải bằng chứng thực nghiệm; hoàn thành hội thoại, tự luyện hoặc đối chiếu đúng không tự chứng minh khả năng nghe độc lập. Chưa thử phát âm, thiết bị, quyền hoặc người học. Không dùng dữ kiện giả lập như lịch hẹn hoặc tư vấn y tế.
+
+### Bộ thực hành ngoại tuyến
+
+Tái tạo từ checkout tin cậy, Python chuẩn, không gọi mạng hoặc ghi dữ liệu người học; giữ pin nguồn. ZIP lưu ngoài repository.
+
+```sh
+python3 -I -B -S scripts/export-hsk1-ct05-field-kit.py --self-test
+python3 -I -B -S scripts/export-hsk1-ct05-field-kit.py --zip > /tmp/PVT-HSK1-CT05-practice-field-kit.zip
+```
+
+Tệp ZIP đã giao trong chat gồm 16 phiếu thực hành, hướng dẫn người tổ chức, phiếu ghi nhận trống, SHA256SUMS.txt. Không gửi toàn bộ ZIP cho người đang thực hiện vai hỏi. Không gửi receipt hoặc báo cáo gốc lên GitHub. Chưa cần phản biện lại nguyên văn CT05 vì không đổi chữ Hán hay thẻ; nếu sửa nội dung tiếng Trung hoặc mở rộng mục tiêu, rà soát lại phần thay đổi. Phiếu bổ sung chưa được reviewer độc lập xem hoặc người học thử.
+
+CT05 text review adjudication: retain exact four cards, five fixed utterances, two questions, eight variable model answers and all source bytes; no new Chinese content or vocabulary. S4 多休息 is a caring reminder rather than pure consolation: editorial display gloss omits old parenthetical label; source unchanged, retain original wording/Pinyin, no medical advice. Q2 几点 naturally asks time, explicit period+hour is task requirement; keep question and reinforce instructions, do not declare bare hour linguistically wrong. Full 2 day x 2 complete time factorial remains; period/hour themselves linked (上午 with 九, 下午 with 三), not independent; no expansion solely for count. Listening: friend writes date, period and hour before revealing card/models; classify heard/inferred/unclear and note premature disclosure, prompts or visibility; comparison separately after recording, no score or evidence claim from completion alone. New read-only Python field kit exporter scripts/export-hsk1-ct05-field-kit.py exact Git blob 66a51f3a217f73108c69715203837b608d9c0da3a8204e4ad85f16ec8f496c54 matches locally executed bytes; source pin checked. Actual local Python isolated CLI self-test and --zip: 16/16 role/card/model projections, 8/8 invalid data controls rejected, 19/19 ZIP entries CRC/readback, 18/18 manifest SHA-256, deterministic ZIP. PVT-HSK1-CT05-practice-field-kit.zip 21986 bytes SHA-256 a672635ea04389574cb4ff8a047c2a4e9193571b87742ea55dbb006571c806dd delivered via chat. 2 role sheets,4 cards,6 hint sheets,4 complete models, organizer guide, blank listening record, checksum file. No actual learner observations, audio, pronunciation, physical/IME/native accessibility or rights checks. CI adds isolated exporter self-test and ZIP exact-byte check, new CI pending. Preserve original CT05 source/checker/neutral packet and prior R4 review/kit pins. Runtime Dev.20.97, MASTER BLUEPRINT, FSRS, schema, learner data, deps, main/production unchanged. No import, approval, score, migrate, merge or deploy; 0 VND additional.
+
+Exact #816/#817 on 02c6c6da4bd42c95b68bc1582b08e1715b0cf30cd1094423ca09d529332363b0 [#816](https://github.com/phavathag/phanvanthang/actions/runs/47903690631)/[#817](https://github.com/phavathag/phanvanthang/actions/runs/47903787200) 4/4 jobs completed/success, accessibility/learning/PWA update and artifact readback PASS. Exact parent 4b722ca1fb0feeb265a8c68d439271131f787e36a7210d61bbd96d7a8298eb67 [#818](https://github.com/phavathag/phanvanthang/actions/runs/47904454042)/[#819](https://github.com/phavathag/phanvanthang/actions/runs/47904474599): tests 146925373385/146925440593 completed/success including CT05 checker and exact neutral packet SHA; browsers 146925373963/146925440018 in_progress at observation, both accessibility and learning success, PWA update and sealed artifact readback pending; 2/4 whole jobs PASS. New exact CI pending; no cross-SHA PASS.
+
+Next: verify exact CI, retain private reports; CT05 unchanged-text review cycle closed, continue other unresolved curriculum gaps rather than repeating same review. Actual two-role/learner/audio/device/rights evidence and owner release gates still required; do not auto-approve.

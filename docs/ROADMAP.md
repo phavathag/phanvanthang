@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 CT05 — actual text review adjudication and listening-record field kit
+
+- [x] Actual CT05 review: 8/8 row and fact/basis comparisons, 8 exact model wordings, 7+1 observations; private receipt hash-bound, independence unverified.
+- [x] Preserve original text and four cards; care-label display overlay, explicit period+hour, heard/inferred/unclear record before reveal. 16/16 projections, 8/8 invalid controls, ZIP 19/19 and manifest 18/18 PASS locally.
+- [x] #816/#817 4/4 PASS; #818/#819 exact test jobs and accessibility/learning PASS, PWA pending at observation.
+- [ ] Verify exact new CI; actual learner/device/audio/rights and owner gates; continue other curriculum gaps. [CT05 field kit](HSK1_TASK_BRIDGE_03.md#5-tiếp-nhận-phản-biện-và-thực-hành-ct05)
+
 ## 2026-12-08 — HSK1 task bridge 03 — CT05 illness notification, intended medical visit and caring dialogue
 
 - [x] CT05 group X: 22/22 lexical rows/readings, 4 cards (full 2×2), 8 model cases, 5 fixed turns; 23 lines/92 tokens, 22/22 V8 negative controls, 7 long lines/0 exact pilot collisions; neutral packet byte-verified.
