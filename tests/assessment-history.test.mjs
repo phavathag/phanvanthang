@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assessmentHistory} from '../architecture-preview/src/assessment-history.ts';
+import {assessmentHistory,assessmentHistoryPage} from '../architecture-preview/src/assessment-history.ts';
 import {readCatalog,readBackup,recordAttempt,mistakeNotebook,emptyState,isUnlocked} from '../src/core/learning.ts';
 import {readV3Backup} from '../src/review/state.ts';
 
@@ -146,4 +146,53 @@ test('invalid V2/V3 attempts fail before any history projection and leave input 
     assert.throws(()=>readV3Backup(raw,compatCatalog),/Invalid attempt|Invalid mistake/);
     assert.deepEqual(raw,before);
   }
+});
+
+
+test('all pages are bounded, contiguous and lesson-isolated; summary always describes last record',()=>{
+  let cases=0;
+  for(let count=0;count<=48;count++){
+    const own=Array.from({length:count},(_,i)=>attempt('a',i%7,100-i,i%2?[]:undefined));
+    const rows=frozen(own.flatMap((a,i)=>[attempt('b',i%7,200-i),a]));
+    const before=structuredClone(rows),summary=assessmentHistory('a',rows);
+    const pages=Math.ceil(count/3),all=[];
+    for(let page=0;page<=pages+2;page++){
+      const actual=assessmentHistoryPage('a',rows,page),index=Math.min(page,Math.max(0,pages-1));
+      assert.equal(actual.page,index);assert.equal(actual.pageCount,pages);
+      assert.equal(actual.text,summary.text);assert.equal(actual.count,count);
+      const expected=own.slice().reverse().slice(index*3,index*3+3);
+      assert.deepEqual(actual.recent.map(r=>[r.number,r.score,r.total,r.hasDetails]),
+        expected.map((a,i)=>[count-index*3-i,a.score,a.total,a.mistakes!==undefined]));
+      if(page<pages)all.push(...actual.recent.map(r=>r.number));
+      assert.deepEqual(rows,before);cases++;
+    }
+    assert.deepEqual(all,Array.from({length:count},(_,i)=>count-i));
+  }
+  assert.ok(cases>500);
+  console.log(`Assessment history paging: ${cases} bounded page projections`);
+});
+
+test('invalid page requests fall back to newest; oversize valid requests clamp to oldest',()=>{
+  const rows=frozen(Array.from({length:7},(_,i)=>attempt('a',i,100-i,[])));
+  const first=assessmentHistoryPage('a',rows);
+  for(const invalid of [-1,1.5,NaN,Infinity,-Infinity,Number.MAX_SAFE_INTEGER+1,'1',null]){
+    assert.deepEqual(assessmentHistoryPage('a',rows,invalid),first);
+  }
+  const last=assessmentHistoryPage('a',rows,Number.MAX_SAFE_INTEGER);
+  assert.equal(last.page,2);assert.deepEqual(last.recent.map(r=>r.number),[1]);
+  assert.deepEqual(assessmentHistoryPage('missing',rows,999),{
+    ...assessmentHistory('missing',rows),page:0,pageCount:0});
+});
+
+test('paging actual restored legacy records preserves original JSON and unavailable details',()=>{
+  const fixture=legacyFixture();
+  fixture.state.attempts=Array.from({length:8},(_,i)=>({time:8-i,score:i%4}));
+  const before=structuredClone(fixture),state=readV3Backup(fixture,compatCatalog),saved=structuredClone(state);
+  const firstPage=assessmentHistoryPage(first.id,state.attempts),oldest=assessmentHistoryPage(first.id,state.attempts,2);
+  assert.equal(firstPage.count,8);assert.equal(firstPage.pageCount,3);
+  assert.deepEqual(firstPage.recent.map(r=>[r.number,r.score,r.hasDetails]),[[8,3,false],[7,2,false],[6,1,false]]);
+  assert.deepEqual(oldest.recent.map(r=>[r.number,r.score,r.hasDetails]),[[2,1,false],[1,0,false]]);
+  assert.equal(oldest.text,firstPage.text);
+  assert.deepEqual(state,saved);assert.deepEqual(fixture,before);
+  assert.deepEqual(readV3Backup(roundTrip(state),compatCatalog),state);
 });

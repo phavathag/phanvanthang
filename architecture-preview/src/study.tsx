@@ -18,7 +18,7 @@ import {ListeningPractice} from './listening-practice';
 import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
 import {reviewProgress,reviewOutcome} from './review-presentation';
 import {lessonProgress} from './lesson-progress';
-import {assessmentHistory} from './assessment-history';
+import {assessmentHistory,assessmentHistoryPage} from './assessment-history';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
 import {MAX_BACKUP_BYTES} from '../../src/backup-input';
@@ -70,6 +70,7 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
   const formativeDraft=useRef(emptyFormativeDraft<FormativeRound>());
   const [answers,setAnswers]=useState<Record<string,number>>({});
   const [result,setResult]=useState<ReturnType<typeof gradeLesson>|null>(null);
+  const [historyPage,setHistoryPage]=useState(0);
   const resultFocus=useAssessmentResultFocus<HTMLParagraphElement>(result);
   const handledLessonFocus=useRef(0);
   useEffect(()=>{
@@ -81,7 +82,7 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
   // Retain assessment and the parked formative draft; unmount DOM, speech and IME.
   if(!active)return null;
   if(!isUnlocked(catalog,progress,lesson.id))return <p role="alert">Bài học đang khóa.</p>;
-  const history=assessmentHistory(lesson.id,state.attempts);
+  const history=assessmentHistoryPage(lesson.id,state.attempts,historyPage);
   function enroll(id:string) {
     setError('');
     try{store.commit(base,s=>enrollWord(catalog,s,id,Date.now()))}
@@ -100,7 +101,7 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
         });
         return grade;
       });
-      if(written.ok)setResult(written.result);
+      if(written.ok){setResult(written.result);setHistoryPage(0);}
     }catch{setError('Không ghi được bài kiểm tra vào phiên. Hãy thử lại.')}
   }
   function retryAssessment(){
@@ -141,8 +142,15 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest}:{catalog:Ca
     <section aria-label="Lịch sử kiểm tra đã ghi">
       <h4>Lịch sử kiểm tra đã ghi</h4>
       <p data-testid="assessment-history-summary">{history.text}</p>
-      {history.count>0&&<><p>Tối đa 3 lần ghi gần nhất, theo thứ tự bản ghi. Đây không phải điểm thi HSK.</p>
-        <ul data-testid="assessment-history-recent">{history.recent.map(entry=><li key={entry.number}>{entry.text}</li>)}</ul></>}
+      {history.count>0&&<><p>Tối đa 3 bản ghi mỗi trang, từ lần ghi mới nhất đến cũ nhất. Đây không phải điểm thi HSK.</p>
+        <ul data-testid="assessment-history-recent">{history.recent.map(entry=><li key={entry.number}>{entry.text}</li>)}</ul>
+        {history.pageCount>1&&<>
+          <p role="status" aria-atomic="true" data-testid="assessment-history-page">Trang {history.page+1}/{history.pageCount}</p>
+          <div className="study-actions" role="group" aria-label="Chuyển trang lịch sử kiểm tra">
+            <button type="button" disabled={history.page===0} onClick={()=>setHistoryPage(history.page-1)}>Xem bản ghi mới hơn</button>
+            <button type="button" disabled={history.page+1>=history.pageCount} onClick={()=>setHistoryPage(history.page+1)}>Xem bản ghi cũ hơn</button>
+          </div>
+        </>}</>}
     </section>
     {error&&<p role="alert">{error}</p>}
     <ContentFeedback lesson={lesson} kind="word"/>

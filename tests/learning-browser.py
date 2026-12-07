@@ -991,6 +991,83 @@ try:
             page.get_by_role('link',name='Tiếp tục phiên học',exact=True).click()
             page.once('dialog',lambda d:d.accept())
             page.get_by_role('button',name='Kết thúc phiên học').click()
+            # Exercise older pages in a separately restored synthetic copy.
+            paged=json.loads(json.dumps(saved))
+            size=len(FIRST['questions'])
+            paged['state']['attempts'].extend(
+                {'lessonId':FIRST['id'],'time':0,'score':score,'total':size}
+                for score in (1,2,3,4,5))
+            paged['state']['attempts'].append(
+                {'lessonId':SECOND['id'],'time':0,'score':len(SECOND['questions']),'total':len(SECOND['questions'])})
+            page.get_by_role('link',name='Chọn bản sao lưu').click()
+            page.get_by_label('Chọn tệp JSON').set_input_files({'name':'synthetic-history-pages.json','mimeType':'application/json','buffer':json.dumps(paged).encode()})
+            expect(page.get_by_text('Bản sao hợp lệ. Chỉ xem trong bộ nhớ.',exact=True)).to_be_visible()
+            page.get_by_role('link',name='Mở phiên học thử',exact=True).click()
+            page.get_by_role('button',name='Học thử từ bản sao').click()
+            page.get_by_role('button',name='Học bài',exact=True).click()
+            region=page.get_by_role('region',name='Lịch sử kiểm tra đã ghi',exact=True)
+            history_status=region.get_by_test_id('assessment-history-page')
+            newer=region.get_by_role('button',name='Xem bản ghi mới hơn',exact=True)
+            older=region.get_by_role('button',name='Xem bản ghi cũ hơn',exact=True)
+            items=region.get_by_test_id('assessment-history-recent').locator('li')
+            legacy_suffix=' · Bản ghi không có chi tiết lỗi sai'
+            def history_page(number,labels,count=7,latest=5):
+                expect(history_status).to_have_text(f'Trang {number}/3')
+                expect(history_status).to_have_attribute('role','status')
+                expect(region.get_by_test_id('assessment-history-summary')).to_have_text(
+                    f'Đã ghi {count} lần kiểm tra · Kết quả ghi gần nhất: {latest}/{size} câu.')
+                expect(items).to_have_text(labels)
+            page.set_viewport_size({'width':320,'height':812})
+            original=export_state()
+            assert original['state']==paged['state']
+            revision_before=page.locator('p').filter(has_text='Revision phiên ').inner_text()
+            route_before=page.url
+            recent=[f'Lần {n}: {score}/{size} câu'+legacy_suffix for n,score in ((7,5),(6,4),(5,3))]
+            middle=[f'Lần {n}: {score}/{size} câu'+legacy_suffix for n,score in ((4,2),(3,1))]+[f'Lần 2: {size}/{size} câu']
+            oldest=[f'Lần 1: 0/{size} câu']
+            history_page(1,recent)
+            expect(newer).to_be_disabled()
+            expect(older).to_be_enabled()
+            older.press('Enter')
+            history_page(2,middle)
+            expect(newer).to_be_enabled()
+            expect(older).to_be_enabled()
+            older.press('Enter')
+            history_page(3,oldest)
+            expect(older).to_be_disabled()
+            expect(newer).to_be_enabled()
+            assert page.url==route_before and export_state()==original
+            expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
+            page.get_by_role('button',name='Kế hoạch',exact=True).click()
+            page.get_by_role('button',name='Học bài',exact=True).click()
+            history_page(3,oldest)
+            newer.press('Enter')
+            history_page(2,middle)
+            page.get_by_role('button',name=SECOND['title'],exact=True).click()
+            expect(region.get_by_test_id('assessment-history-summary')).to_have_text(
+                f"Đã ghi 1 lần kiểm tra · Kết quả ghi gần nhất: {len(SECOND['questions'])}/{len(SECOND['questions'])} câu.")
+            expect(history_status).to_have_count(0)
+            expect(older).to_have_count(0)
+            page.get_by_role('button',name=FIRST['title']+' · Hoàn thành',exact=True).click()
+            history_page(1,recent)
+            older.click()
+            older.click()
+            history_page(3,oldest)
+            assert export_state()==original
+            # A new actual submission resets to the newest page, exactly one new attempt.
+            answer(True)
+            history_page(1,[f'Lần 8: {size}/{size} câu']+recent[:2],8,size)
+            after_page_grade=export_state()
+            assert after_page_grade['state']['attempts'][:-1]==original['state']['attempts']
+            assert len(after_page_grade['state']['attempts'])==len(original['state']['attempts'])+1
+            assert after_page_grade['state']['attempts'][-1]['score']==size
+            assert after_page_grade['state']['cards']==original['state']['cards']
+            assert after_page_grade['state']['reviewLog']==original['state']['reviewLog']
+            assert after_page_grade['state']['completed']==original['state']['completed']
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'History paging mobile overflow'
+            page.once('dialog',lambda d:d.accept())
+            page.get_by_role('button',name='Kết thúc phiên học').click()
+            print('PASS',engine,'paged assessment history, legacy detail, tab and lesson boundaries, newest after submission, backup parity',flush=True)
             assert not errors,errors
             assert all(u.startswith(base) or u.startswith('blob:'+base.split('/architecture-preview/')[0]) for u in requests),requests
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'Mobile overflow'
