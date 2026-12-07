@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget} from '../architecture-preview/src/lesson-navigation.ts';
+import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget,focusHistoryBoundary} from '../architecture-preview/src/lesson-navigation.ts';
 
 function fixture({contained=true,heading=true,tabIndex=-1,focusWorks=true,expectedId=':r1:-practice'}={}){
   const calls=[],document={activeElement:null,getElementById(id){calls.push(['lookup',id]);return id===expectedId?target:null}};
@@ -74,4 +74,47 @@ test('an unsuccessful explicit request never refocuses on a later tab resume',()
     assert.deepEqual(calls,before);
   }
   assert.equal(focusRequestedLesson(null,'missing',true,1,0),1);
+});
+
+function historyFixture({focused=true,disabled=false,connected=true,statusConnected=true,sameDocument=true,tabIndex=-1,focusWorks=true}={}){
+  const calls=[],doc={activeElement:null};
+  const origin={ownerDocument:doc,disabled,isConnected:connected};
+  const status={ownerDocument:sameDocument?doc:{},tabIndex,isConnected:statusConnected,
+    focus(options){calls.push(['focus',options]);if(focusWorks)doc.activeElement=status},
+    scrollIntoView(options){calls.push(['scroll',options])}};
+  doc.activeElement=focused?origin:{};
+  return {origin,status,doc,calls};
+}
+test('history navigation moves focus only when the focused control reaches a page edge',()=>{
+  let cases=0;
+  for(let count=0;count<=32;count++)for(let page=-1;page<=count;page++)for(const step of [-1,1]){
+    const {origin,status,doc,calls}=historyFixture();
+    const next=page+step,valid=page>=0&&page<count&&next>=0&&next<count;
+    const expected=valid&&(step===-1?next===0:next===count-1);
+    assert.equal(focusHistoryBoundary(status,origin,page,count,step),expected);
+    assert.equal(doc.activeElement,expected?status:origin);
+    assert.deepEqual(calls,expected?[['focus',{preventScroll:true}],['scroll',{block:'nearest'}]]:[]);
+    cases++;
+  }
+  assert.equal(cases,1188);
+});
+test('history boundary focus rejects invalid coordinates and unrelated or unavailable controls',()=>{
+  for(const [page,count,step] of [[NaN,3,1],[1,Infinity,1],[1.5,3,1],[1,3,0],[1,3,2]]){
+    const {origin,status,calls}=historyFixture();
+    assert.equal(focusHistoryBoundary(status,origin,page,count,step),false);
+    assert.deepEqual(calls,[]);
+  }
+  for(const options of [{focused:false},{disabled:true},{connected:false},{statusConnected:false},{sameDocument:false},{tabIndex:0}]){
+    const {origin,status,doc,calls}=historyFixture(options),before=doc.activeElement;
+    assert.equal(focusHistoryBoundary(status,origin,1,2,-1),false);
+    assert.equal(doc.activeElement,before);assert.deepEqual(calls,[]);
+  }
+  const {origin,calls}=historyFixture();
+  assert.equal(focusHistoryBoundary(null,origin,0,2,1),false);assert.deepEqual(calls,[]);
+});
+test('history boundary focus never scrolls if the status refuses focus',()=>{
+  const {origin,status,doc,calls}=historyFixture({focusWorks:false});
+  assert.equal(focusHistoryBoundary(status,origin,0,2,1),false);
+  assert.equal(doc.activeElement,origin);
+  assert.deepEqual(calls,[['focus',{preventScroll:true}]]);
 });

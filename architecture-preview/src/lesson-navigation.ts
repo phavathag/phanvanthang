@@ -25,3 +25,16 @@ export function focusRequestedLesson(root:HTMLElement|null,id:string,active:bool
   // A missing or unfocusable target must not cause a later unsolicited focus.
   return request;
 }
+
+/** Move focus before a focused history control becomes disabled at a page edge. */
+export function focusHistoryBoundary(status:HTMLElement|null,origin:HTMLButtonElement,page:number,pageCount:number,step:-1|1):boolean {
+  if(!Number.isSafeInteger(page)||!Number.isSafeInteger(pageCount)||pageCount<2||page<0||page>=pageCount||(step!==-1&&step!==1))return false;
+  const next=page+step;
+  if(next<0||next>=pageCount||next!==(step===-1?0:pageCount-1))return false;
+  const doc=origin.ownerDocument;
+  if(!status||status.ownerDocument!==doc||status.tabIndex!==-1||!status.isConnected||!origin.isConnected||origin.disabled||doc.activeElement!==origin)return false;
+  status.focus({preventScroll:true});
+  if(doc.activeElement!==status)return false;
+  status.scrollIntoView({block:'nearest'});
+  return true;
+}

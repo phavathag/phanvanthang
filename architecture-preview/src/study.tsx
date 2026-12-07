@@ -15,7 +15,7 @@ import {FormativePractice} from './formative-practice';
 import {emptyFormativeDraft} from './formative-draft';
 import type {FormativeRound} from './formative-round';
 import {ListeningPractice} from './listening-practice';
-import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget} from './lesson-navigation';
+import {focusLessonHeading,focusRequestedLesson,focusStudyStatus,studyStatusTarget,focusHistoryBoundary} from './lesson-navigation';
 import {reviewProgress,reviewOutcome,reviewUnfinished} from './review-presentation';
 import {reviewRatingSummary} from './review-rating-summary';
 import {reviewReadiness} from './review-readiness';
@@ -82,6 +82,7 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson
   const [answers,setAnswers]=useState<Record<string,number>>({});
   const [result,setResult]=useState<ReturnType<typeof gradeLesson>|null>(null);
   const [historyPage,setHistoryPage]=useState(0);
+  const historyStatusRef=useRef<HTMLParagraphElement>(null);
   const resultFocus=useAssessmentResultFocus<HTMLParagraphElement>(result);
   const handledLessonFocus=useRef(0);
   useEffect(()=>{
@@ -94,6 +95,12 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson
   if(!active)return null;
   if(!isUnlocked(catalog,progress,lesson.id))return <p role="alert">Bài học đang khóa.</p>;
   const history=assessmentHistoryPage(lesson.id,state.attempts,historyPage);
+  function moveHistory(step:-1|1,origin:HTMLButtonElement){
+    const next=history.page+step;
+    if(next<0||next>=history.pageCount)return;
+    focusHistoryBoundary(historyStatusRef.current,origin,history.page,history.pageCount,step);
+    setHistoryPage(next);
+  }
   const vocabProgress=lessonProgress(lesson,state,true);
   const nextWord=nextEnrollmentWord(lesson.words,state);
   const nextLesson=nextLessonAfterAssessment(catalog.lessons,lesson.id,state.completed,result!==null,id=>isUnlocked(catalog,progress,id));
@@ -175,10 +182,10 @@ function StudyLesson({catalog,store,base,lesson,active,focusRequest,onOpenLesson
       {history.count>0&&<><p>Tối đa 3 bản ghi mỗi trang, từ lần ghi mới nhất đến cũ nhất. Đây không phải điểm thi HSK.</p>
         <ul data-testid="assessment-history-recent">{history.recent.map(entry=><li key={entry.number}>{entry.text}</li>)}</ul>
         {history.pageCount>1&&<>
-          <p role="status" aria-atomic="true" data-testid="assessment-history-page">Trang {history.page+1}/{history.pageCount}</p>
+          <p role="status" aria-atomic="true" ref={historyStatusRef} tabIndex={-1} data-testid="assessment-history-page">Trang {history.page+1}/{history.pageCount}</p>
           <div className="study-actions" role="group" aria-label="Chuyển trang lịch sử kiểm tra">
-            <button type="button" disabled={history.page===0} onClick={()=>setHistoryPage(history.page-1)}>Xem bản ghi mới hơn</button>
-            <button type="button" disabled={history.page+1>=history.pageCount} onClick={()=>setHistoryPage(history.page+1)}>Xem bản ghi cũ hơn</button>
+            <button type="button" disabled={history.page===0} onClick={event=>moveHistory(-1,event.currentTarget)}>Xem bản ghi mới hơn</button>
+            <button type="button" disabled={history.page+1>=history.pageCount} onClick={event=>moveHistory(1,event.currentTarget)}>Xem bản ghi cũ hơn</button>
           </div>
         </>}</>}
     </section>

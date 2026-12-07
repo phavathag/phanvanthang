@@ -4,6 +4,7 @@ Website: https://phavathag.github.io/phanvanthang/
 Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
 ## Bắt đầu tại đây (DEV — 2026-12-07)
+- Dev.20.86 — Giữ focus khi chuyển tới trang đầu/cuối lịch sử kiểm tra; 10/10 local navigation tests PASS (1188 page/step cases), strict TS PASS; #726/#727 273/273 core, receipt 7/7 PASS, learning-browser steps success, final PWA pending. New exact CI pending. See HANDOFF.
 - QA HSK5: reject packet reuse and input aliases; 7/7 local tests PASS, seven synthetic negative CLI controls blocked; #724/#725 4/4 jobs PASS, 273/273 core. New CI pending; Dev.20.85 unchanged. See HANDOFF.
 - QA HSK5 lô 01 — [Tiếp nhận phản biện riêng](docs/HSK5_CONTEXT_EXAMPLES_01_BLIND_REVIEW.md): kiểm tra cấu trúc 10 mục và hash phản hồi gốc; 5/5 local tests PASS, template/synthetic CLI PASS, 6 negative controls blocked. Chưa có phản hồi thật, không phê duyệt. Dev.20.85 không đổi; #722/#723 test jobs 273/273 PASS, browser pending at observation. See HANDOFF.
 - Dev.20.85 — Giữ focus tại chữ Hán vừa đánh dấu; không tự đánh dấu từ khác. 4/4 local helper tests PASS, strict TypeScript PASS. New exact CI pending; #720/#721 4/4 jobs success (269/269 core, Chromium/WebKit, PWA readback). See HANDOFF.

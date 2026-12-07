@@ -1483,10 +1483,19 @@ try:
             history_page(2,middle)
             expect(newer).to_be_enabled()
             expect(older).to_be_enabled()
+            expect(older).to_be_focused()
             older.press('Enter')
             history_page(3,oldest)
             expect(older).to_be_disabled()
             expect(newer).to_be_enabled()
+            expect(history_status).to_have_attribute('tabindex','-1')
+            expect(history_status).to_be_focused()
+            page.keyboard.press('Enter')
+            history_page(3,oldest)
+            expect(history_status).to_be_focused()
+            page.keyboard.press('Tab')
+            expect(newer).to_be_focused()
+            assert newer.bounding_box()['height']>=44
             assert page.url==route_before and export_state()==original
             expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
             page.get_by_role('button',name='Kế hoạch',exact=True).click()
@@ -1494,6 +1503,20 @@ try:
             history_page(3,oldest)
             newer.press('Enter')
             history_page(2,middle)
+            expect(newer).to_be_focused()
+            newer.press('Enter')
+            history_page(1,recent)
+            expect(newer).to_be_disabled()
+            expect(history_status).to_be_focused()
+            page.keyboard.press('Enter')
+            history_page(1,recent)
+            page.keyboard.press('Tab')
+            expect(older).to_be_focused()
+            assert older.bounding_box()['height']>=44
+            assert page.url==route_before and export_state()==original
+            expect(page.locator('p').filter(has_text='Revision phiên ')).to_have_text(revision_before)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),'History paging focus mobile overflow'
+            print('PASS',engine,'history boundary focus, stable middle controls, keyboard and backup parity',flush=True)
             page.get_by_role('button',name=SECOND['title'],exact=True).click()
             expect(region.get_by_test_id('assessment-history-summary')).to_have_text(
                 f"Đã ghi 1 lần kiểm tra · Kết quả ghi gần nhất: {len(SECOND['questions'])}/{len(SECOND['questions'])} câu.")
