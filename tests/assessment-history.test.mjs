@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assessmentHistory} from '../architecture-preview/src/assessment-history.ts';
+import {readCatalog,readBackup,recordAttempt,mistakeNotebook,emptyState,isUnlocked} from '../src/core/learning.ts';
+import {readV3Backup} from '../src/review/state.ts';
 
 const attempt=(lessonId,score,time,mistakes)=>Object.freeze({lessonId,score,total:6,time,
   ...(mistakes===undefined?{}:{mistakes:Object.freeze(mistakes)})});
@@ -50,4 +52,98 @@ test('mixed record sequences preserve count, lesson isolation, order and immutab
     }
   }
   assert.equal(cases,4096);
+});
+
+// Exercise the real V1/V2/V3 readers and assessment core with synthetic data only.
+const compatCatalog=readCatalog({schema:1,sources:[{title:'Fixture',url:'https://example.invalid/'}],
+  lessons:['foundation-01','foundation-02'].map((id,i)=>({id,title:'Fixture',objective:'Fixture',
+    status:'ai-reviewed-draft',version:'fixture',passCount:2,
+    words:[{id:`${id}-word`,hanzi:'A',pinyin:'a',meaning:'A',note:'Fixture',source:[0]}],
+    questions:Array.from({length:3-i},(_,q)=>({id:`${id}-q${q+1}`,word:`${id}-word`,prompt:'Fixture',
+      options:['A','B'],answer:0,explanation:'Fixture'}))}))});
+const [first,second]=compatCatalog.lessons;
+const envelope=state=>({app:'phanvanthang',state});
+const roundTrip=state=>JSON.parse(JSON.stringify(envelope(state)));
+const legacyFixture=()=>envelope({schema:1,seen:[first.words[0].id],
+  cards:{[first.words[0].id]:{stage:2,due:1000}},completed:true,pinyin:false,minutes:20,
+  attempts:[{time:100,score:3},{time:90,score:0}]});
+const historyRows=(state,lesson)=>assessmentHistory(lesson.id,state.attempts).recent
+  .map(r=>[r.number,r.score,r.total,r.hasDetails]);
+const notebookIds=state=>mistakeNotebook(compatCatalog,state).map(r=>r.question.id);
+
+test('real V1/V2/V3 readers preserve legacy scores, missing details, schedules and record order',()=>{
+  const original=legacyFixture(),before=structuredClone(original);
+  const v2=readBackup(original,compatCatalog),fromV1=readV3Backup(original,compatCatalog);
+  assert.deepEqual(original,before);
+  const fromV2=readV3Backup(roundTrip(v2),compatCatalog),fromV3=readV3Backup(roundTrip(fromV2),compatCatalog);
+  assert.deepEqual(fromV1,fromV2);assert.deepEqual(fromV2,fromV3);
+  for(const state of [v2,fromV1,fromV2,fromV3]){
+    const saved=structuredClone(state);
+    assert.deepEqual(historyRows(state,first),[[2,0,3,false],[1,3,3,false]]);
+    assert.equal(assessmentHistory(first.id,state.attempts).count,2);
+    assert.equal(assessmentHistory(second.id,state.attempts).count,0);
+    assert.deepEqual(notebookIds(state),[]);
+    assert.deepEqual(state.completed,[first.id]);
+    assert.deepEqual(state,saved);
+  }
+  assert.deepEqual(fromV3.cards,{[first.words[0].id]:{engine:'legacy-v2',stage:2,due:1000}});
+  assert.deepEqual(fromV3.reviewLog,[]);
+  assert.deepEqual(original,before);
+});
+
+test('real grading and V3 readback preserve per-lesson history and latest detailed mistakes separately',()=>{
+  const legacy=legacyFixture(),initial=readBackup(legacy,compatCatalog),before=structuredClone(initial);
+  let state=recordAttempt(compatCatalog,initial,first.id,[1,1,1],90,true).state;
+  assert.deepEqual(state.completed,[first.id]);
+  state=recordAttempt(compatCatalog,state,second.id,[0,0],10,false).state;
+  assert.deepEqual(historyRows(state,second),[[1,2,2,true]]);
+  assert.deepEqual(notebookIds(state),first.questions.map(q=>q.id));
+  // A score-only record can be last in an accepted V2 backup. It is not detailed evidence.
+  const mixed={...state,attempts:[...state.attempts,{lessonId:first.id,time:1,score:3,total:3}]};
+  const restored=readBackup(roundTrip(mixed),compatCatalog),v3=readV3Backup(roundTrip(restored),compatCatalog);
+  assert.deepEqual(historyRows(v3,first),[[4,3,3,false],[3,0,3,true],[2,0,3,false]]);
+  assert.equal(assessmentHistory(first.id,v3.attempts).count,4);
+  assert.deepEqual(notebookIds(v3),first.questions.map(q=>q.id));
+  assert.deepEqual(v3.completed,[first.id]);
+  // A new detailed success clears the actual notebook without losing old scores.
+  const next=recordAttempt(compatCatalog,restored,first.id,[0,0,0],1,true).state;
+  const final=readV3Backup(roundTrip(next),compatCatalog),readback=readV3Backup(roundTrip(final),compatCatalog);
+  const saved=structuredClone(readback);
+  assert.deepEqual(readback,final);
+  assert.deepEqual(historyRows(readback,first),[[5,3,3,true],[4,3,3,false],[3,0,3,true]]);
+  assert.deepEqual(historyRows(readback,second),[[1,2,2,true]]);
+  assert.equal(assessmentHistory(first.id,readback.attempts).count,5);
+  assert.equal(readback.attempts.length,6);
+  assert.deepEqual(notebookIds(readback),[]);
+  assert.deepEqual(readback.completed,[first.id]);
+  assert.deepEqual(readback.cards,v3.cards);assert.deepEqual(readback.reviewLog,v3.reviewLog);
+  assert.deepEqual(readback,saved);assert.deepEqual(initial,before);
+});
+
+test('recorded perfect scores in quiz-only or incomplete learning never unlock the next lesson',()=>{
+  const initial=emptyState(),before=structuredClone(initial);
+  for(const learning of [false,true]){
+    const next=recordAttempt(compatCatalog,initial,first.id,[0,0,0],0,learning).state;
+    const restored=readV3Backup(roundTrip(next),compatCatalog);
+    assert.deepEqual(historyRows(restored,first),[[1,3,3,true]]);
+    assert.deepEqual(restored.completed,[]);
+    assert.equal(isUnlocked(compatCatalog,next,second.id),false);
+    assert.deepEqual(historyRows(restored,second),[]);
+    assert.deepEqual(restored.cards,{});assert.deepEqual(restored.reviewLog,[]);
+  }
+  assert.deepEqual(initial,before);
+});
+
+test('invalid V2/V3 attempts fail before any history projection and leave input unchanged',()=>{
+  const v2=readBackup(legacyFixture(),compatCatalog),v3=readV3Backup(roundTrip(v2),compatCatalog);
+  const invalid=[{lessonId:first.id,time:0,score:4,total:3},
+    {lessonId:first.id,time:0,score:2,total:3,mistakes:[second.questions[0].id]},
+    {lessonId:first.id,time:0,score:3,total:3,mistakes:[first.questions[0].id]},
+    {lessonId:'missing',time:0,score:0,total:1},
+    {lessonId:second.id,time:0,score:2,total:3}];
+  for(const state of [v2,v3])for(const attempt of invalid){
+    const raw=roundTrip({...state,attempts:[...state.attempts,attempt]}),before=structuredClone(raw);
+    assert.throws(()=>readV3Backup(raw,compatCatalog),/Invalid attempt|Invalid mistake/);
+    assert.deepEqual(raw,before);
+  }
 });
