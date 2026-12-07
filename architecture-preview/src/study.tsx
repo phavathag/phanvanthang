@@ -30,6 +30,7 @@ import {notebookCoverage} from './notebook-coverage';
 import {notebookSelection} from './notebook-selection';
 import {notebookFocus} from './notebook-focus';
 import {mistakeRecallFeedback} from './mistake-recall';
+import {focusClearedChoice} from './choice-clear-focus';
 import {reviewStartBlocked,reviewRoundStale,reviewPredictionAllowed,readReviewPredictions} from './review-controls';
 import {requestStudyBackup,type BackupRequestOutcome} from './study-backup';
 import {MAX_BACKUP_BYTES} from '../../src/backup-input';
@@ -356,14 +357,12 @@ function SmartReview({catalog,store,active,baseRevision,projection}:{catalog:Cat
 function MistakePractice({lessonTitle,question,retry}:{lessonTitle:string;question:Lesson['questions'][number];retry:()=>void}) {
   const [revealed,setRevealed]=useState(false);
   const [choice,setChoice]=useState<number|null>(null);
-  const optionsRef=useRef<HTMLFieldSetElement>(null);
   const answerId=useId();
   const questionId=answerId+'-question',hintId=answerId+'-hint';
   const feedback=mistakeRecallFeedback(choice,question.answer,revealed);
-  function clearChoice(){
+  function clearChoice(button:HTMLButtonElement){
     if(revealed||choice===null)return;
-    // Restore focus before the now-empty clear control becomes disabled.
-    optionsRef.current?.querySelector<HTMLInputElement>('input[type="radio"]:not(:disabled)')?.focus();
+    focusClearedChoice(button,'radio');
     setChoice(null);
   }
   function toggleAnswer(){
@@ -372,11 +371,11 @@ function MistakePractice({lessonTitle,question,retry}:{lessonTitle:string;questi
   }
   return <article className="study-word" data-question-id={question.id}>
     <strong>{lessonTitle}</strong>
-    <fieldset ref={optionsRef} className="mistake-options" aria-describedby={hintId} disabled={revealed}>
+    <fieldset className="mistake-options" aria-describedby={hintId} disabled={revealed}>
       <legend id={questionId}>{question.prompt}</legend>
       <p id={hintId}>Chọn đáp án để tự kiểm tra (không bắt buộc)</p>
       <ol>{question.options.map((option,i)=><li key={i}><label className="option"><input type="radio" name={answerId+'-choice'} value={i} checked={choice===i} onChange={()=>setChoice(i)}/><span>{option}</span></label></li>)}</ol>
-      <button type="button" aria-describedby={questionId} disabled={choice===null||revealed} onClick={clearChoice}>Bỏ chọn đáp án</button>
+      <button type="button" aria-describedby={questionId} disabled={choice===null||revealed} onClick={e=>clearChoice(e.currentTarget)}>Bỏ chọn đáp án</button>
     </fieldset>
     <div className="study-actions">
       <button type="button" aria-expanded={revealed} aria-controls={answerId} aria-describedby={questionId} onClick={toggleAnswer}>{revealed?'Ẩn đáp án và giải thích':'Hiện đáp án và giải thích'}</button>

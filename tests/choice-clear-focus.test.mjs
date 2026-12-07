@@ -47,3 +47,29 @@ test('all modes avoid scrolling when focus fails',()=>{
     assert.ok(calls.every(([name])=>name!=='scroll'));
   }
 });
+
+test('two notebook question groups retain independent focus and never select an answer',()=>{
+  const mode=modes[0],a=fixture(mode),b=fixture(mode);
+  const doc=a.doc;
+  b.origin.ownerDocument=doc;
+  b.target.ownerDocument=doc;
+  // Rebind the second group's focus mock to the shared document.
+  b.target.focus=options=>{b.calls.push(['focus',options]);doc.activeElement=b.target};
+  a.target.checked=false;
+  b.target.checked=true;
+  doc.activeElement=b.target;
+  assert.equal(focusClearedChoice(a.origin,'radio'),false);
+  assert.equal(doc.activeElement,b.target);
+  assert.deepEqual(a.calls,[]);
+  doc.activeElement=a.origin;
+  assert.equal(focusClearedChoice(a.origin,'radio'),true);
+  assert.equal(doc.activeElement,a.target);
+  assert.deepEqual(b.calls,[]);
+  assert.equal(a.target.checked,false);
+  assert.equal(b.target.checked,true);
+  doc.activeElement=b.origin;
+  assert.equal(focusClearedChoice(b.origin,'radio'),true);
+  assert.equal(doc.activeElement,b.target);
+  assert.equal(a.target.checked,false);
+  assert.equal(b.target.checked,true);
+});
