@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 pilot task map
+
+- [x] Reopen syllabus pp5–8 and seven pinned pilot JSONs; map all 40 slots and 7 demos, 19 focus/21 support, without counting incidental contexts or overlays.
+- [x] Add read-only map, JS core 12/12 negative controls, deterministic; wire same validator + byte-pinned loader into CI, not yet run locally.
+- [x] #792/#793 4/4 jobs PASS; #794/#795 3/4 jobs PASS, final browser pending at observation.
+- [ ] Verify exact new CI; obtain separate AI feedback and actual source/rights/audio/device evidence; extend CT03 calendar-to-class schedule and group V only after prerequisite checks. See [task map](HSK1_PILOT_TASK_MAP.md). No new items, import or approval.
+
 ## 2026-12-07 — HSK1 entry communicative task bridge
 
 - [x] Visually inspect both pinned Project PDFs (ability p1, task pp5–8); count 15 task groups / 59 bullets. Map six Foundation and four unimported draft lessons only; distinguish F/D/S/N, not learner coverage.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 pilot task map
+
+- Map seven original draft pilot JSONs to syllabus task groups: 40 slots +7 demos, 19 focus/21 support; 12/12 core negative controls, read-only Node checker added to CI. Distinguish topic support from intended understanding; no acceptance or new items.
+- #792/#793 4/4 jobs PASS, #794/#795 3/4 jobs PASS at observation. Dev.20.96 unchanged; no draft/key/schema change, import/merge/deploy.
+
 ## 2026-12-07 — HSK1 entry communicative task bridge
 
 - Visually inspect two Project PDFs, task map 15 groups/59 bullets for first 10 lessons only; add three unimported contextual activities CT01–CT03 (27 card/model lines, 90 tokens, 0 new ordinary vocabulary after prerequisite checks). No official assessment/approval claim.
