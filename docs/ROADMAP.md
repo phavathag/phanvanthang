@@ -1,5 +1,10 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-07 — HSK1 distractor source completion
+
+- [x] Verify three remaining exact Chinese-Chinese headwords; cumulative 10/10 distractor-only IDs have entry evidence; preserve regional and erhua caveats. 9/9 local tests PASS, exact prior report unchanged.
+- [ ] Obtain actual separate AI feedback; verify new exact CI and source/rights/physical device gates. Dev.20.94 unchanged; no approval, import, score, merge or deploy. See [evidence](HSK1_GUIDED_GRAMMAR_01_DICTIONARY_EVIDENCE.md).
+
 ## 2026-12-07 — HSK1 guided grammar all-option lexical audit
 
 - [x] Reconstruct all 30 fills; 36 locators, 123 repeated tokens, 153 numbered dictionary units (not spoken syllables), 10 distractor-only IDs; 9/9 local tests PASS, prior CLI output unchanged.

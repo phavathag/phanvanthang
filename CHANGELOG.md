@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — HSK1 outstanding distractor headword lookups
+
+- Add exact Chinese-Chinese evidence for 对/谁/哪儿 and G04/G06 contextual editorial proposals; preserve dictionary variation, no draft/answer changes.
+- Recheck pinned private source: 9/9 tests PASS and byte-identical report. Exact #776–#779 8/8 jobs PASS. Dev.20.94 unchanged; no independent response, approval, import, audio test or release.
+
 ## 2026-12-07 — HSK1 guided grammar all-option lexical audit
 
 - Extend pinned read-only Pinyin checker with --all-options, 30 fills reconstructed and aggregate selected numbered-unit counts, no distractor sentence pronunciation or validity claim. 9/9 local tests PASS; previous modes byte-identical.

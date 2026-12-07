@@ -111,3 +111,31 @@ Nhận định biên tập dự kiến, không phải phản biện độc lập
 ### 6.3. Kiểm thử
 
 Công cụ hiện có thêm tùy chọn `--all-options` (không thay mặc định hoặc `--speech-context`); chỉ xuất số đếm, không in câu/entry/định nghĩa. Actual local Python 3.13.5: 9/9 unittest PASS, gồm tám mutation của all-options test; hai báo cáo mới byte-identical, mặc định và speech-context byte-identical so với trước. Exact 16506-byte script Git SHA-256 blob c2833310c848b680a876806672c6b66fe622ee10f7441da0904d044b60ff80a0. Private source pin verified. CI hiện có tự chạy self-test và draft pin mặc định; không đọc dictionary private. Không đổi draft, gói phản biện, khóa đáp án, learner IDs hoặc runtime, không phê duyệt, nhập hay chấm. Chưa có phản hồi AI riêng thật hoặc nghiệm thu nguồn/rights/thiết bị/âm thanh.
+
+
+## 7. Bổ sung ba mục từ còn thiếu — 2026-12-07
+
+AUTHOR-SIDE / SAME EXPOSED AI SESSION / NOT INDEPENDENT / NOT IMPORTED / NOT APPROVED. Kết quả mới bổ sung, không sửa lịch sử mục 6.1. Không chuyển tài liệu có khóa cho reviewer trước capture.
+
+Đã đọc lại exact CC-CEDICT Project 9884470 bytes SHA-256 `0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c`, đúng ba entry chọn. Đã truy xuất nội dung mục từ Trung–Trung sau đây qua web ngày 2026-12-07; ghi kết luận giới hạn, không sao chép định nghĩa/ví dụ.
+
+| Mục | Locator CC-CEDICT | Đối chiếu Trung–Trung và giới hạn |
+|---|---|---|
+| 对 (44) | 34223, dui4 | [MOE 對, mục giới từ và các nghĩa khác](https://dict.revised.moe.edu.tw/dictView.jsp?ID=2366&word=%3D%E5%B0%8D): duì, có nghĩa liên quan tới đối tượng tác động và các nghĩa hướng/đúng khác. Phân biệt với 在 chỉ địa điểm sự kiện; không suy rộng mọi chức năng thành một cấp HSK. |
+| 谁 (181) | 101738, shei2, ghi thêm shui2 | [MOE 誰, giản biên](https://dict.concised.moe.edu.tw/dictView.jsp?ID=34016&la=0&powerMode=0) ghi shéi; [MOE 誰, tu đính](https://dict.revised.moe.edu.tw/dictView.jsp?ID=9162&la=0&powerMode=0) ghi shéi (語音) và shuí (讀音). Hai mục hỗ trợ chức năng hỏi người; có chức năng phi nghi vấn khác. Đề xuất shéi cho mẫu hội thoại, chấp nhận ghi chú biến thể shuí, không áp quy ước Đài Loan thành quy tắc bắt buộc trên đại lục. |
+| 哪儿 (134) | 21863, na3 r5 | [Hán Điển, mục 哪儿](https://zdic.net/hans/%E5%93%AA%E5%84%BF): phần giải thích từ ngữ chính ghi nǎr và chức năng hỏi nơi; phần tổng hợp bách khoa cùng trang lại ghi nǎ ér. Ghi rõ sự khác biệt nội bộ, không dùng phần tổng hợp làm chuẩn phát âm. Giữ raw locator na3 r5 và trình bày nǎr cho dạng cuốn lưỡi; không tính r5 là âm tiết nói riêng. [MOE cụm 哪兒的話](https://dict.revised.moe.edu.tw/dictView.jsp?ID=56176&la=0&powerMode=0) chỉ hỗ trợ cách ghi nǎr trong cụm khác; không tìm được exact headword 哪兒 của MOE trong đợt này. |
+
+Như vậy cả 10 mục chỉ xuất hiện trong nhiễu đều có ít nhất một mục từ Trung–Trung exact headword đã truy xuất ở mục 6.1/7 (9 có MOE, 哪儿 có Hán Điển). Đây là độ bao phủ tra cứu, không phải 10 mục đã được duyệt. Nguồn đại lục chính thức về cách đọc theo từng nghĩa vẫn cần xác minh nếu có bất đồng.
+
+### 7.1. Đề xuất biên tập G04/G06 (không áp dụng vào JSON)
+
+- G04, hỏi **thứ uống**: giữ mục tiêu phân biệt 什么 với 谁/哪儿. Câu đề xuất 你喝什么？ Nǐ hē shénme? có ý định hỏi đồ uống. Hai ví dụ AI tự viết để minh họa chức năng khác (không thêm vào ngân hàng): 你和谁喝茶？ Nǐ hé shéi hē chá? hỏi người uống cùng; 你在哪儿喝茶？ Nǐ zài nǎr hē chá? hỏi nơi uống. Không biến các ví dụ này thành đáp án cho cùng chỗ trống hoặc tuyên bố mọi cách dùng 谁/哪儿 khác đều sai. Chưa đối chiếu cấp từng ví dụ mới.
+- G06, nói nơi đọc sách: 在 trường học dẫn nơi diễn ra sự kiện; 对 có thể dẫn đối tượng/thái độ trong câu khác, 和 có thể nối hoặc dẫn người cùng thực hiện. Ví dụ AI tự viết: 我对汉语感兴趣。 Wǒ duì Hànyǔ gǎn xìngqù. (Tôi quan tâm đến tiếng Trung.) Đây là minh họa chức năng khác, không gắn cấp HSK 1, không đưa vào bài nháp. Không lấy tính đa nghĩa từ điển làm bằng chứng uniqueness của câu trắc nghiệm.
+
+Hai mục giữ nguyên khóa và câu trong bản nháp đã ghim. Cần phản biện riêng từng lựa chọn, nghĩa, mức tự nhiên, cách đọc và nguồn; giữ cả bất đồng trước khi quyết định sửa.
+
+### 7.2. Xác minh lại công cụ và phạm vi
+
+Actual local Python 3.13.5: exact checker Git blob `c2833310c848b680a876806672c6b66fe622ee10f7441da0904d044b60ff80a0` (16506 bytes), 9/9 unittest PASS; actual `--private-dir /mnt/data --all-options` output byte-identical to prior 695-byte report SHA-256 `f45afa5f2f095d2f9e772b00ae84fb16d1d4ee3aedb954d237e3e9ddc046bfcf`. Exact draft SHA-256 `df7af821135d51d50217a2e868cbd84ccd537a6f86fda1c5b2ce8f6fb4c24acd`; 36/36 locators, 30 fills, 123 token occurrences, 153 selected numbered dictionary units, 39/41 candidate token readings match; two known 学生 differences retained. No new PDF read, no audio or physical device test. No independent response received in this session; this is same-exposed author-side work. No draft, tool, catalog or runtime changes; do not publish private sources/packets/response or raw definitions.
+
+Exact parent `d942f0c6669a7d024162979f1851a8605b708adba72b07595920c8ed26b13887` [#778](https://github.com/phavathag/phanvanthang/actions/runs/47808966614)/[#779](https://github.com/phavathag/phanvanthang/actions/runs/47808978301) 4/4 jobs completed/success (test 146594140309/146594180851, browser 146594139443/146594181399), Pinyin self-test/default, receipt self-test/template smoke, accessibility, learning, PWA normal/update and artifact readback steps PASS. Exact preceding #776/#777 likewise 4/4 jobs PASS. New exact CI pending. Runtime Dev.20.94 unchanged. No approval/import/score/merge/deploy/migration or additional cost. See [HANDOFF](HANDOFF.md).
