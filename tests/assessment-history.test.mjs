@@ -196,3 +196,59 @@ test('paging actual restored legacy records preserves original JSON and unavaila
   assert.deepEqual(state,saved);assert.deepEqual(fixture,before);
   assert.deepEqual(readV3Backup(roundTrip(state),compatCatalog),state);
 });
+
+test('recorded mistake counts survive real partial grades, legacy rows and V2/V3 round trips',()=>{
+  const raw=legacyFixture(),original=structuredClone(raw);
+  let state=readBackup(raw,compatCatalog);
+  const expected=new Map([[first.id,[{score:3},{score:0}]],[second.id,[]]]);
+  const addGrade=(lesson,mask,time)=>{
+    const picks=lesson.questions.map((q,i)=>(mask&(1<<i))?q.answer:(q.answer+1)%q.options.length);
+    const wrong=lesson.questions.filter((_,i)=>!(mask&(1<<i))).map(q=>q.id);
+    const prior=structuredClone(state);
+    const next=recordAttempt(compatCatalog,state,lesson.id,picks,time,false);
+    assert.deepEqual(state,prior);
+    assert.deepEqual(next.grade.mistakes,wrong);
+    expected.get(lesson.id).push({score:lesson.questions.length-wrong.length,wrong:wrong.length});
+    state=next.state;
+  };
+  for(let mask=0;mask<8;mask++){
+    addGrade(first,mask,20-mask);
+    if(mask<4)addGrade(second,mask,20-mask);
+  }
+  // A later score-only import must not erase the last detailed record or
+  // manufacture a mistake count, even when its score implies wrong answers.
+  for(const lesson of [first,second]){
+    state={...state,attempts:[...state.attempts,{lessonId:lesson.id,time:0,score:1,total:lesson.questions.length}]};
+    expected.get(lesson.id).push({score:1});
+  }
+  const v2=readBackup(roundTrip(state),compatCatalog);
+  const v3=readV3Backup(roundTrip(v2),compatCatalog);
+  const restored=readV3Backup(roundTrip(v3),compatCatalog);
+  assert.deepEqual(restored,v3);
+  assert.deepEqual(restored.cards,{[first.words[0].id]:{engine:'legacy-v2',stage:2,due:1000}});
+  assert.deepEqual(restored.reviewLog,[]);
+  assert.deepEqual(restored.completed,[first.id]);
+  assert.deepEqual(restored.attempts,v2.attempts);
+  assert.deepEqual(notebookIds(restored),[]);
+  let pages=0;
+  for(const snapshot of [v2,v3,restored]){
+    const before=structuredClone(snapshot);
+    const exported=JSON.stringify(envelope(snapshot));
+    for(const lesson of [first,second]){
+      const rows=expected.get(lesson.id),count=rows.length,size=lesson.questions.length;
+      for(let page=0;page<Math.ceil(count/3);page++){
+        const history=assessmentHistoryPage(lesson.id,snapshot.attempts,page);
+        assert.equal(history.count,count);
+        assert.equal(history.text,`Đã ghi ${count} lần kiểm tra · Kết quả ghi gần nhất: 1/${size} câu.`);
+        assert.deepEqual(history.recent.map(r=>r.text),rows.slice().reverse().slice(page*3,page*3+3).map((row,i)=>
+          `Lần ${count-page*3-i}: ${row.score}/${size} câu`+(row.wrong===undefined?' · Bản ghi không có chi tiết lỗi sai':` · Đã ghi ${row.wrong} câu sai`)));
+        pages++;
+      }
+    }
+    assert.deepEqual(snapshot,before);
+    assert.equal(JSON.stringify(envelope(snapshot)),exported);
+    assert.deepEqual(notebookIds(snapshot),[]);
+  }
+  assert.equal(pages,18);
+  assert.deepEqual(raw,original);
+});
