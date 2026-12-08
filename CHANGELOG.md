@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P03/P04 author-side lesson draft
+
+- [Lessons](docs/HSK1_SEQUENCE_P03_P04.md) / [JSON](docs/HSK1_SEQUENCE_P03_P04.json): 16 source-checked vocab, 13 recognition/5 shared writing, 27 model lines, 16 questions, 8 transfer cards, 17 V8 controls. 92/300 initial content, not approval. #878/#879 PASS; #880/#881 tests PASS, browser pending; new CI pending. No runtime/import/merge/deploy. Next bounded review.
+
 ## 2026-12-08 — HSK1 P01/P02 R2 author-side recheck
 
 - [R2](docs/HSK1_SEQUENCE_P01_P02.md#7-r2--rà-soát-nguồn-pinyin-và-chuyển-giao): 17 exact vocab/11 recognition/6 writing/6 stroke checks, 2 usage and 8 question clarifications (keys stable); 20 Pinyin candidates, 5 transfer lines, 8 role cards; 15 rejects. No independent/audio/learner evidence; #878/#879 exact tests PASS, browser pending, R2 CI pending. Next P03/P04; no import/approval/runtime/merge/deploy.

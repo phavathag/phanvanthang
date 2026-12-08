@@ -24,8 +24,10 @@
 - [x] #876/#877 exact sequence commit 4/4 jobs PASS; no cross-SHA PASS.
 - [x] [P01/P02 draft](HSK1_SEQUENCE_P01_P02.md): 17 words, 17 lexical examples/3 additional lines/17 written checks, 11 recognition/6 shared writing, listening scripts/open practice; source and structural check only.
 - [x] [P01/P02 R2](HSK1_SEQUENCE_P01_P02.md#7-r2--rà-soát-nguồn-pinyin-và-chuyển-giao): source/linguistic/orthography candidate review and 8 transfer cards, same-author only; 2 test jobs #878/#879 PASS; no full PASS at observation.
-- [ ] Verify exact #878/#879 browser completion and R2 CI; actual independent evidence before new packets; rights/audio/device/owner gates open.
-- [ ] P03/P04 bounded draft after prerequisite review; no automatic CT17 or import.
+- [x] #878/#879 exact 4/4 jobs PASS; #880/#881 exact tests PASS, browser pending at observation.
+- [x] [P03/P04 draft](HSK1_SEQUENCE_P03_P04.md): 16 source-checked words, 27 lines, 16 written checks, 13 recognition/5 shared writing, 8 transfer cards; no audio/approval.
+- [ ] Verify exact #880/#881 browser completion and P03/P04 CI; bounded P03/P04 linguistic/Pinyin/usage review, actual independent evidence before new packets.
+- [ ] P05/P06 bounded source/prerequisite draft after review; no automatic CT17 or import.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 
 [Chi tiết](PROJECT_STATE.md) · [HANDOFF](HANDOFF.md).
