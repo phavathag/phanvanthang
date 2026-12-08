@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P29/P30 bounded author draft
+
+[Lessons](HSK1_SEQUENCE_P29_P30.md) / [JSON](HSK1_SEQUENCE_P29_P30.json): 15/9/0 source rows, 76 lines (68 utterances + 8 labels)/15 keys, 76 lexical Pinyin projections, 28 roles/14 pairs, 12 reading/43 checks, 6 R1 checks/1 checkpoint, 12 context contrasts, 35 V8 rejects. 295/300 initial content, not approval. [#932](https://github.com/phavathag/phanvanthang/actions/runs/48058029210)/[#933](https://github.com/phavathag/phanvanthang/actions/runs/48058039858) exact parent test/browser PASS; new CI pending. 病 noun/verb, 看病 patient/doctor roles, 时候 and subject–predicate phrase, leisure preference vs plan, no medical advice/real data, no overlay/runtime/import/approval/independent/audio/learner. Next P29/P30 R2 after exact CI; P31 after R2 gate.
+
 ## 2026-12-08 — HSK1 P27/P28 R2 author-side review
 
 [R2](HSK1_SEQUENCE_P27_P28.md) / [JSON](HSK1_SEQUENCE_P27_P28.json): 12/9/0 source rows, 74 lines (66 utterances + 8 labels; 66 old stable)/12 keys, 74 lexical Pinyin projections, 26 roles/13 pairs, 15 reading/59 checks, 6 R1 checks/1 checkpoint, 12 context contrasts, 29 V8 rejects. 280/300 initial content, not approval. [#930](https://github.com/phavathag/phanvanthang/actions/runs/48054489189)/[#931](https://github.com/phavathag/phanvanthang/actions/runs/48054496048) exact parent PASS; R2 CI pending. R2 clarifies residence/current location, retrospective/current rain, separate snow panel, independent plan/arrival labels; adds shared preference-role scene. No runtime/import/approval/independent/audio/learner. Next P29/P30 after exact R2 CI.

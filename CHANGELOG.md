@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P29/P30 illness, visiting and leisure draft
+
+[Lessons](docs/HSK1_SEQUENCE_P29_P30.md) / [JSON](docs/HSK1_SEQUENCE_P29_P30.json): 15/9/0 source rows, 76 lines (68 utterances + 8 labels)/15 keys, 76 lexical Pinyin projections, 28 roles/14 pairs, 12 reading/43 checks, 6 R1 checks/1 checkpoint, 12 context contrasts, 35 V8 rejects. 295/300 initial content, not approval. [#932](https://github.com/phavathag/phanvanthang/actions/runs/48058029210)/[#933](https://github.com/phavathag/phanvanthang/actions/runs/48058039858) exact parent PASS; new CI pending. 病 noun/verb, 看病 patient/doctor, 时候 and 主谓短语, leisure preferences, plans and labels. Artificial medical dialogues only; no CT17/runtime/import/approval/independent/audio/learner/merge/deploy.
+
 ## 2026-12-08 — HSK1 P27/P28 R2 location, transport and weather
 
 [R2](docs/HSK1_SEQUENCE_P27_P28.md): 12/9/0 source rows, 74 lines (66 utterances + 8 labels; 66 old stable)/12 keys, 74 lexical Pinyin projections, 26 roles/13 pairs, 15 reading/59 checks, 6 R1 checks/1 checkpoint, 12 context contrasts, 29 V8 rejects. 280/300 initial content, not approval. [#930](https://github.com/phavathag/phanvanthang/actions/runs/48054489189)/[#931](https://github.com/phavathag/phanvanthang/actions/runs/48054496048) exact parent PASS; R2 CI pending. Clarify residence/current location, retrospective/current rain, separate snow panel, independent plan/arrival labels and shared preference-role scene. No runtime/import/approval/independent/audio/learner/merge/deploy.
