@@ -1,0 +1,512 @@
+{
+  "format": "pvt-hsk1-task-bridge-07-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activityId": "CT09",
+  "titleVi": "Hỏi đáp và đọc thông tin thời tiết",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "taskPdfPages": [
+      5,
+      6
+    ],
+    "taskPrintedPages": [
+      2,
+      3
+    ],
+    "taskGroup": 4,
+    "grammarPdfPages": [
+      386,
+      387,
+      388
+    ],
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "pins": [
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+        "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+      },
+      {
+        "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+        "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+      },
+      {
+        "path": "docs/HSK1_GUIDED_GRAMMAR_01.json",
+        "gitBlob": "77613ac5465ab0b97c13577f03cafdf09383e4aa10a43acf42aa47ace200e919"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_03.json",
+        "gitBlob": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_02.json",
+        "gitBlob": "8da94e84366a3f3b879fbb3e7648f0ea0ef07a78e4136b75ba74bf940713c468"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_03.json",
+        "gitBlob": "4fad866af7227723d50c005e4445a77f0029e094bfcb20d32934da67ecde09be"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_05.json",
+        "gitBlob": "49e141b487cbc11feb6d903bce27f778e44c05fa05f91989179e2e3509e986ef"
+      }
+    ]
+  },
+  "scenarioRuleVi": "Hai bạn giả định ở hai nơi khác nhau và trao đổi từ xa. Tất cả dữ kiện thời tiết và sở thích đều là hư cấu tại thời điểm đang nói, không phải dự báo hay thời tiết thật. 那儿 trong câu hỏi là nơi người đáp ở; 这儿 trong câu trả lời và bản tin là nơi người viết/nói đang ở. Mỗi thẻ ghi một mức nóng/lạnh, một tình trạng mưa ngay lúc này và một sở thích chung đối với trời mưa. Không suy không mưa là trời nắng, không suy sở thích từ tình trạng mưa.",
+  "roleInstructionVi": "Người tổ chức chọn kín một thẻ A–H. Chỉ người đáp xem thẻ, người hỏi không xem mã, bản tin hoặc mẫu. Q1 hỏi tình hình thời tiết; người đáp nói cả nóng/lạnh và đang mưa/không mưa tại nơi mình ở, chưa nói sở thích. Q2 hỏi sở thích đối với trời mưa, không phải đánh giá toàn bộ thời tiết hiện tại. Người hỏi ghi trước khi xem thẻ: nơi quy chiếu, thời điểm, nóng/lạnh, mưa và sở thích; ghi nghe được/suy ra/chưa rõ, gợi ý và tiếp xúc trước. Sau lượt nói, người tổ chức có thể chọn riêng một bản tin chữ Hán R1–R4 để người học đọc và ghi nơi, thời điểm, nóng/lạnh, mưa trước khi xem nghĩa; ghi nếu đã nghe/đọc trước. Bản tin dùng lại câu mẫu nên không chứng minh đọc độc lập ngữ liệu mới. Không bắt buộc nguyên văn, không chấm điểm.",
+  "vocabulary": [
+    {
+      "hanzi": "你",
+      "officialSerial": 146,
+      "pdfPage": 83,
+      "pinyin": "nǐ",
+      "cedictLine": 7533,
+      "cedictReading": "ni3",
+      "meaningVi": "bạn"
+    },
+    {
+      "hanzi": "那儿",
+      "officialSerial": 140,
+      "pdfPage": 83,
+      "pinyin": "nàr",
+      "cedictLine": 109863,
+      "cedictReading": "na4 r5",
+      "meaningVi": "ở đó, chỗ đó"
+    },
+    {
+      "hanzi": "现在",
+      "officialSerial": 232,
+      "pdfPage": 85,
+      "pinyin": "xiànzài",
+      "cedictLine": 73581,
+      "cedictReading": "xian4 zai4",
+      "meaningVi": "bây giờ"
+    },
+    {
+      "hanzi": "天气",
+      "officialSerial": 208,
+      "pdfPage": 85,
+      "pinyin": "tiānqì",
+      "cedictLine": 28897,
+      "cedictReading": "tian1 qi4",
+      "meaningVi": "thời tiết"
+    },
+    {
+      "hanzi": "怎么样",
+      "officialSerial": 277,
+      "pdfPage": 86,
+      "pinyin": "zěnmeyàng",
+      "cedictLine": 41489,
+      "cedictReading": "zen3 me5 yang4",
+      "meaningVi": "thế nào"
+    },
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "这儿",
+      "officialSerial": 283,
+      "pdfPage": 87,
+      "pinyin": "zhèr",
+      "cedictLine": 107969,
+      "cedictReading": "zhe4 r5",
+      "meaningVi": "ở đây, chỗ này"
+    },
+    {
+      "hanzi": "很",
+      "officialSerial": 79,
+      "pdfPage": 81,
+      "pinyin": "hěn",
+      "cedictLine": 40074,
+      "cedictReading": "hen3",
+      "meaningVi": "rất; phó từ mức độ, không luôn nhấn mạnh"
+    },
+    {
+      "hanzi": "冷",
+      "officialSerial": 109,
+      "pdfPage": 82,
+      "pinyin": "lěng",
+      "cedictLine": 12768,
+      "cedictReading": "leng3",
+      "meaningVi": "lạnh"
+    },
+    {
+      "hanzi": "热",
+      "officialSerial": 169,
+      "pdfPage": 84,
+      "pinyin": "rè",
+      "cedictLine": 70874,
+      "cedictReading": "re4",
+      "meaningVi": "nóng"
+    },
+    {
+      "hanzi": "在",
+      "officialSerial": 272,
+      "pdfPage": 86,
+      "pinyin": "zài",
+      "cedictLine": 24966,
+      "cedictReading": "zai4",
+      "meaningVi": "đang (phó từ trước động từ)"
+    },
+    {
+      "hanzi": "下雨",
+      "officialSerial": 230,
+      "pdfPage": 85,
+      "pinyin": "xià yǔ",
+      "cedictLine": 2104,
+      "cedictReading": "xia4 yu3",
+      "meaningVi": "trời mưa"
+    },
+    {
+      "hanzi": "没有",
+      "officialSerial": 122,
+      "pdfPage": 83,
+      "pinyin": "méiyǒu",
+      "cedictLine": 63387,
+      "cedictReading": "mei2 you3",
+      "meaningVi": "không (phủ định sự việc trong ngữ cảnh)"
+    },
+    {
+      "hanzi": "喜欢",
+      "officialSerial": 225,
+      "pdfPage": 85,
+      "pinyin": "xǐhuan",
+      "cedictLine": 22665,
+      "cedictReading": "xi3 huan5",
+      "meaningVi": "thích"
+    },
+    {
+      "hanzi": "吗",
+      "officialSerial": 115,
+      "pdfPage": 82,
+      "pinyin": "ma",
+      "cedictLine": 23039,
+      "cedictReading": "ma5",
+      "meaningVi": "trợ từ hỏi có/không"
+    },
+    {
+      "hanzi": "不",
+      "officialSerial": 13,
+      "pdfPage": 80,
+      "pinyin": "bù",
+      "cedictLine": 2130,
+      "cedictReading": "bu4",
+      "meaningVi": "không (phủ định sở thích trong bài)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "CT09-Q1",
+      "purpose": "retrieve-current-weather",
+      "line": {
+        "zh": "你那儿现在天气怎么样？",
+        "pinyin": "Nǐ nàr xiànzài tiānqì zěnmeyàng?",
+        "meaningVi": "Chỗ bạn bây giờ thời tiết thế nào?",
+        "tokens": [
+          "你",
+          "那儿",
+          "现在",
+          "天气",
+          "怎么样"
+        ]
+      }
+    },
+    {
+      "id": "CT09-Q2",
+      "purpose": "retrieve-rain-preference",
+      "line": {
+        "zh": "你喜欢下雨吗？",
+        "pinyin": "Nǐ xǐhuan xià yǔ ma?",
+        "meaningVi": "Bạn có thích trời mưa không?",
+        "tokens": [
+          "你",
+          "喜欢",
+          "下雨",
+          "吗"
+        ]
+      }
+    }
+  ],
+  "reports": [
+    {
+      "id": "R1",
+      "temp": "cold",
+      "rain": true,
+      "lines": [
+        {
+          "zh": "我这儿现在很冷。",
+          "pinyin": "Wǒ zhèr xiànzài hěn lěng.",
+          "meaningVi": "Chỗ tôi bây giờ trời lạnh.",
+          "tokens": [
+            "我",
+            "这儿",
+            "现在",
+            "很",
+            "冷"
+          ]
+        },
+        {
+          "zh": "现在在下雨。",
+          "pinyin": "Xiànzài zài xià yǔ.",
+          "meaningVi": "Bây giờ trời đang mưa.",
+          "tokens": [
+            "现在",
+            "在",
+            "下雨"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "temp": "cold",
+      "rain": false,
+      "lines": [
+        {
+          "zh": "我这儿现在很冷。",
+          "pinyin": "Wǒ zhèr xiànzài hěn lěng.",
+          "meaningVi": "Chỗ tôi bây giờ trời lạnh.",
+          "tokens": [
+            "我",
+            "这儿",
+            "现在",
+            "很",
+            "冷"
+          ]
+        },
+        {
+          "zh": "现在没有下雨。",
+          "pinyin": "Xiànzài méiyǒu xià yǔ.",
+          "meaningVi": "Bây giờ trời không mưa.",
+          "tokens": [
+            "现在",
+            "没有",
+            "下雨"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "temp": "hot",
+      "rain": true,
+      "lines": [
+        {
+          "zh": "我这儿现在很热。",
+          "pinyin": "Wǒ zhèr xiànzài hěn rè.",
+          "meaningVi": "Chỗ tôi bây giờ trời nóng.",
+          "tokens": [
+            "我",
+            "这儿",
+            "现在",
+            "很",
+            "热"
+          ]
+        },
+        {
+          "zh": "现在在下雨。",
+          "pinyin": "Xiànzài zài xià yǔ.",
+          "meaningVi": "Bây giờ trời đang mưa.",
+          "tokens": [
+            "现在",
+            "在",
+            "下雨"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "temp": "hot",
+      "rain": false,
+      "lines": [
+        {
+          "zh": "我这儿现在很热。",
+          "pinyin": "Wǒ zhèr xiànzài hěn rè.",
+          "meaningVi": "Chỗ tôi bây giờ trời nóng.",
+          "tokens": [
+            "我",
+            "这儿",
+            "现在",
+            "很",
+            "热"
+          ]
+        },
+        {
+          "zh": "现在没有下雨。",
+          "pinyin": "Xiànzài méiyǒu xià yǔ.",
+          "meaningVi": "Bây giờ trời không mưa.",
+          "tokens": [
+            "现在",
+            "没有",
+            "下雨"
+          ]
+        }
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "id": "P1",
+      "likesRain": true,
+      "line": {
+        "zh": "我喜欢下雨。",
+        "pinyin": "Wǒ xǐhuan xià yǔ.",
+        "meaningVi": "Tôi thích trời mưa.",
+        "tokens": [
+          "我",
+          "喜欢",
+          "下雨"
+        ]
+      }
+    },
+    {
+      "id": "P2",
+      "likesRain": false,
+      "line": {
+        "zh": "我不喜欢下雨。",
+        "pinyin": "Wǒ bù xǐhuan xià yǔ.",
+        "meaningVi": "Tôi không thích trời mưa.",
+        "tokens": [
+          "我",
+          "不",
+          "喜欢",
+          "下雨"
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "A",
+      "reportId": "R1",
+      "preferenceId": "P1",
+      "models": [
+        {
+          "questionId": "CT09-Q1",
+          "reportId": "R1"
+        },
+        {
+          "questionId": "CT09-Q2",
+          "preferenceId": "P1"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "reportId": "R1",
+      "preferenceId": "P2",
+      "models": [
+        {
+          "questionId": "CT09-Q1",
+          "reportId": "R1"
+        },
+        {
+          "questionId": "CT09-Q2",
+          "preferenceId": "P2"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "reportId": "R2",
+      "preferenceId": "P1",
+      "models": [
+        {
+          "questionId": "CT09-Q1",
+          "reportId": "R2"
+        },
+        {
+          "questionId": "CT09-Q2",
+          "preferenceId": "P1"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "reportId": "R2",
+      "preferenceId": "P2",
+      "models": [
+        {
+          "questionId": "CT09-Q1",
+          "reportId": "R2"
+        },
+        {
+          "questionId": "CT09-Q2",
+          "preferenceId": "P2"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "reportId": "R3",
+      "preferenceId": "P1",
+      "models": [
+        {
+          "questionId": "CT09-Q1",
+          "reportId": "R3"
+        },
+        {
+          "questionId": "CT09-Q2",
+          "preferenceId": "P1"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "reportId": "R3",
+      "preferenceId": "P2",
+      "models": [
+        {
+          "questionId": "CT09-Q1",
+          "reportId": "R3"
+        },
+        {
+          "questionId": "CT09-Q2",
+          "preferenceId": "P2"
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "reportId": "R4",
+      "preferenceId": "P1",
+      "models": [
+        {
+          "questionId": "CT09-Q1",
+          "reportId": "R4"
+        },
+        {
+          "questionId": "CT09-Q2",
+          "preferenceId": "P1"
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "reportId": "R4",
+      "preferenceId": "P2",
+      "models": [
+        {
+          "questionId": "CT09-Q1",
+          "reportId": "R4"
+        },
+        {
+          "questionId": "CT09-Q2",
+          "preferenceId": "P2"
+        }
+      ]
+    }
+  ]
+}

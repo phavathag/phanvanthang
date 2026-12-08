@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 task bridge 07 — CT09 local weather and rain preference
+
+- [x] CT09 group IV source: 16 words/readings, 4 reports, 8 cards full 2×2×2, 16 model cases, 12 source lines/24 projections, 21 V8 negative controls, exact packet checked.
+- [x] Exact #834/#835 4/4 whole jobs PASS including CT08 kit.
+- [ ] Verify new exact CI, actual CT09 textual review, CT10 product labels, learner/audio/device/rights and owner gates. [CT09](HSK1_TASK_BRIDGE_07.md).
+
 ## 2026-12-08 — HSK1 CT08 — actual text review adjudication and message practice field kit
 
 - [x] CT08 actual review: 2/2 messages, 8/8 rows, replies and bases compatible; four expanded acceptances, four punctuation-only differences; private hash-bound receipt, no authenticated independence.
