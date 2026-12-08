@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P05/P06 R2 author-side recheck
+
+[R2](HSK1_SEQUENCE_P05_P06.md#9-r2--rà-soát-và-mốc-chỉ-định): 16/13/0 source rows and 11 previous writing IDs, 28 lines/16 keys stable, 6 usage/10 line/5 question clarifications, one shared scene/10 transfer cards, 4 reading cards/12 checks, 3 grammar checks; 23 V8 rejects. #884/#885 exact full PASS; #886/#887 tests PASS browser pending; R2 CI pending. 108/300 initial content. Next P07/P08, no independent/audio/learner/rights/device/owner approval or runtime/import.
+
 ## 2026-12-08 — HSK1 P05/P06 author-side lesson draft
 
 [Lessons](HSK1_SEQUENCE_P05_P06.md) / [JSON](HSK1_SEQUENCE_P05_P06.json): 16 rendered source/CC-CEDICT rows, 14 汉典 + 2 MOE; 13 recognition/0 new shared writing, 28 lines/16 questions, 8 transfer cards, 4 reading cards/10 checks, 3 R1 grammar checks, 92 earlier anchors, 一些 P24 support, 22 negatives. 108/300 initial content, not completion. #882/#883 exact full PASS; #884/#885 tests PASS browser pending; new CI pending. Next P05/P06 linguistic review then P07/P08, no runtime/approval/import or gates closed.

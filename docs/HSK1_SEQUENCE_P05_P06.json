@@ -24,7 +24,7 @@
       "readingRaw": "yi1 xie1",
       "plannedAfter": "P24",
       "kind": "formula-pre-exposure",
-      "noteVi": "Mục riêng trong PDF, không tính vào P06. Dùng để thấy 些 trong ngữ cảnh số lượng bất định; một số quy tắc Pinyin cho phép ghi biến điệu khi dạy, âm thường yìxiē. Không kiểm riêng mục 一些 trước P24."
+      "noteVi": "Mục riêng P24; chỉ minh họa thành tố 些 ở P06. PDF yìxiē, CEDICT yi1 xie1; GB/T 6.1.3.2 cho ví dụ yīxiē, 6.5.2 giữ thanh gốc và cho phép ghi biến điệu khi dạy. Không kiểm riêng 一些 hoặc tính thêm từ mới."
     }
   ],
   "words": [
@@ -76,7 +76,7 @@
       },
       "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=46470&q=1&word=%E9%9B%BB",
       "meaningVi": "Máy tính.",
-      "usageVi": "Chỉ máy tính, không mặc định máy để bàn. Lượng từ thường gặp 台 chưa tới lượt học; dùng nhận diện và mô tả, không ép đếm bằng 个.",
+      "usageVi": "Chỉ máy tính, không mặc định máy để bàn. Lượng từ 台 không phải mục học P05/P06; dùng nhận diện và mô tả, không ép đếm bằng 个.",
       "review": "author-source-checked-draft"
     },
     {
@@ -93,7 +93,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/手机",
       "meaningVi": "Điện thoại di động.",
-      "usageVi": "Không đồng nhất với 电话 (từ học sau) trong mọi ngữ cảnh. Dùng mẫu sở hữu; lượng từ 部/台 chưa dạy.",
+      "usageVi": "Không đồng nhất với 电话 (mục học sau) trong mọi ngữ cảnh. Dùng mẫu sở hữu; 部/台 là ghi chú tham khảo ngoài bài, không kiểm như từ mới.",
       "review": "author-source-checked-draft"
     },
     {
@@ -110,7 +110,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/椅子",
       "meaningVi": "Ghế.",
-      "usageVi": "Trong mẫu chỉ ghế ngồi; lượng từ chuyên dùng 把 chưa học, không kiểm đếm ghế.",
+      "usageVi": "Trong mẫu chỉ ghế ngồi; 把/张 là lượng từ tham khảo ngoài bài, không kiểm đếm ghế.",
       "review": "author-source-checked-draft"
     },
     {
@@ -127,7 +127,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/桌子",
       "meaningVi": "Bàn.",
-      "usageVi": "Bàn để đồ/học/làm việc; 张 thường dùng để đếm, chưa học, không kiểm đếm bàn.",
+      "usageVi": "Bàn để đồ/học/làm việc; 张 là lượng từ tham khảo ngoài bài, không kiểm đếm bàn.",
       "review": "author-source-checked-draft"
     },
     {
@@ -144,7 +144,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/东西",
       "meaningVi": "Đồ vật, thứ, đồ đạc.",
-      "usageVi": "Chọn nghĩa sự vật, xi thanh nhẹ. Dōngxī chỉ đông–tây là entry khác, không đưa vào mục tiêu HSK1 bài này. Không dùng để gọi người.",
+      "usageVi": "Chọn nghĩa sự vật, xi thanh nhẹ. Dōngxī chỉ đông–tây là entry khác, không đưa vào mục tiêu bài này. 东西 cũng có thể chỉ người trong ngữ cảnh đặc biệt, thường có sắc thái đánh giá; không dùng nó làm cách gọi người trung tính trong bài.",
       "review": "author-source-checked-draft"
     },
     {
@@ -263,7 +263,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/些",
       "meaningVi": "Một số, vài (lượng từ bất định).",
-      "usageVi": "Biểu thị lượng không xác định; dùng trong 这些/那些/哪些 và 一些. Không gán số cụ thể; không ghép 两些 như mẫu đếm thông thường. 一些 là mục riêng P24, chỉ hỗ trợ trước.",
+      "usageVi": "Lượng từ biểu thị số lượng không xác định (có thể chỉ nhiều vật đếm được hoặc một lượng chất/vật không đếm riêng). Trong bài dùng 这些/那些/哪些 và 一些 với sách; không gán số cụ thể, không dùng 两些 như mẫu số + lượng từ thông thường. 一些 là mục riêng P24, chỉ hỗ trợ trước.",
       "review": "author-source-checked-draft"
     },
     {
@@ -333,7 +333,7 @@
       "hanzi": "我有两本书。",
       "pinyinOrthographyCandidate": "Wǒ yǒu liǎng běn shū.",
       "pinyinTeaching": "Wǒ yǒu liǎng běn shū.",
-      "speechNoteVi": "yǒu liǎng běn có ba thanh 3 liền nhau; cách biến điệu theo nhóm nhịp, không chuyển máy móc cả chuỗi. Giữ chữ gốc.",
+      "speechNoteVi": "wǒ yǒu liǎng běn có bốn thanh 3 liền nhau trong văn bản; ngắt theo cụm chủ-vị và cụm số lượng, biến điệu phụ thuộc nhịp. Không chuyển cả chuỗi máy móc thành thanh 2.",
       "meaningVi": "Tôi có hai quyển sách.",
       "contextVi": "Phiếu số lượng hư cấu; không dùng 个 để dạy lượng từ sách.",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -428,9 +428,9 @@
       "hanzi": "这是什么东西？",
       "pinyinOrthographyCandidate": "Zhè shì shénme dōngxi?",
       "pinyinTeaching": "Zhè shì shénme dōngxi?",
-      "speechNoteVi": "me và xi nhẹ; không đọc dōngxī trong nghĩa đồ vật.",
+      "speechNoteVi": "me và xi nhẹ theo PDF. Dōngxī là cách đọc nghĩa đông–tây khác; không dùng âm đó cho nghĩa đồ vật đang học.",
       "meaningVi": "Đây là vật gì?",
-      "contextVi": "Vật chưa được nhận ra; không hỏi khi đã biết tên.",
+      "contextVi": "Người nói chưa nhận ra một vật đã được chỉ rõ. Không dùng câu này để hỏi danh tính người.",
       "orthographyStatus": "author-rule-aligned-candidate",
       "targetOfficialNumber": 40,
       "targetRole": "token"
@@ -448,9 +448,9 @@
       "hanzi": "我有两件东西。",
       "pinyinOrthographyCandidate": "Wǒ yǒu liǎng jiàn dōngxi.",
       "pinyinTeaching": "Wǒ yǒu liǎng jiàn dōngxi.",
-      "speechNoteVi": "yǒu liǎng có thể biến điệu; jiàn thanh 4, xi nhẹ.",
+      "speechNoteVi": "wǒ yǒu liǎng có ba thanh 3 liền nhau; biến điệu phụ thuộc cụm nhịp. jiàn thanh 4, xi nhẹ.",
       "meaningVi": "Tôi có hai món đồ.",
-      "contextVi": "Vai hư cấu có hai món đồ trong một tập hợp đã định.",
+      "contextVi": "Vai hư cấu có hai món đồ trong tập hợp đã thống nhất. 件 là mẫu mục tiêu; 个 cũng có thể dùng với 东西, không xem mọi cách khác là sai.",
       "orthographyStatus": "author-rule-aligned-candidate",
       "targetOfficialNumber": 89,
       "targetRole": "token"
@@ -468,7 +468,7 @@
       "hanzi": "你喜欢哪本书？",
       "pinyinOrthographyCandidate": "Nǐ xǐhuan nǎ běn shū?",
       "pinyinTeaching": "Nǐ xǐhuan nǎ běn shū?",
-      "speechNoteVi": "nǐ xǐ- và nǎ běn biến điệu theo nhịp; giữ thanh gốc.",
+      "speechNoteVi": "nǐ xǐ- và nǎ běn có thanh 3 liền nhau, biến điệu theo nhịp. Giữ nǎ běn shū tách theo GB/T 6.1.4.2.",
       "meaningVi": "Bạn thích quyển sách nào?",
       "contextVi": "Hai quyển sách có vị trí đã thống nhất; vai hỏi chưa biết lựa chọn.",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -510,7 +510,7 @@
       "pinyinTeaching": "Nǎxiē shì nǐ de shū?",
       "speechNoteVi": "xiē thanh 1; câu hỏi không ấn định số lượng chính xác.",
       "meaningVi": "Những quyển nào là sách của bạn?",
-      "contextVi": "Hai nhóm sách gần/xa; một nhóm thuộc vai đáp, mỗi nhóm có nhiều quyển.",
+      "contextVi": "Hai nhóm sách đều có nhiều quyển, chỉ một nhóm thuộc vai đáp. Có thể chỉ tay vào nhóm; câu hỏi 哪些 ngoài tình huống này không quy định số chính xác.",
       "orthographyStatus": "author-rule-aligned-candidate",
       "targetOfficialNumber": 135,
       "targetRole": "token"
@@ -566,7 +566,7 @@
       "hanzi": "我有一些书。",
       "pinyinOrthographyCandidate": "Wǒ yǒu yīxiē shū.",
       "pinyinTeaching": "Wǒ yǒu yìxiē shū.",
-      "speechNoteVi": "PDF ghi yìxiē; CEDICT yi1 xie1. Ở lời nói 一 trước xiē thường thành yì. Chính tả ứng viên giữ yī.",
+      "speechNoteVi": "PDF no.258 ghi yìxiē, CEDICT yi1 xie1. GB/T 6.1.3.2 có yīxiē nối, 6.5.2 ghi thanh gốc và cho phép biến điệu khi dạy. Giữ Wǒ yǒu yīxiē shū. ở lớp chính tả, yìxiē ở lớp dạy âm.",
       "meaningVi": "Tôi có một số sách.",
       "contextVi": "Nhận diện 些 trong 一些; mục 一些 được giải nghĩa trước, không hỏi số cụ thể.",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -627,7 +627,7 @@
       "hanzi": "你有几本书？",
       "pinyinOrthographyCandidate": "Nǐ yǒu jǐ běn shū?",
       "pinyinTeaching": "Nǐ yǒu jǐ běn shū?",
-      "speechNoteVi": "nǐ yǒu jǐ běn là chuỗi thanh 3; chia theo nhịp, không áp đặt một biến điệu duy nhất.",
+      "speechNoteVi": "nǐ yǒu jǐ běn là bốn thanh 3 trong chữ; biến điệu theo cụm nhịp, chưa có audio. Không áp đặt một đường cao độ.",
       "meaningVi": "Bạn có mấy quyển sách?",
       "contextVi": "Vai hỏi chưa biết số sách.",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -663,7 +663,7 @@
       "hanzi": "你有几件东西？",
       "pinyinOrthographyCandidate": "Nǐ yǒu jǐ jiàn dōngxi?",
       "pinyinTeaching": "Nǐ yǒu jǐ jiàn dōngxi?",
-      "speechNoteVi": "nǐ yǒu jǐ có biến điệu theo nhịp; xi nhẹ.",
+      "speechNoteVi": "nǐ yǒu jǐ có ba thanh 3; biến điệu theo nhóm nhịp, xi nhẹ.",
       "meaningVi": "Bạn có mấy món đồ?",
       "contextVi": "Một tập hợp đồ vật đã xác định.",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -771,10 +771,10 @@
       "hanzi": "你是哪国人？",
       "pinyinOrthographyCandidate": "Nǐ shì nǎ guó rén?",
       "pinyinTeaching": "Nǐ shì nǎ guó rén?",
-      "speechNoteVi": "Cách tách nǎ guó rén là ứng viên phân đoạn; cần review chính tả riêng. Chỉ 中国人 đã học, không hạn chế câu trả lời hợp lệ ngoài bài.",
+      "speechNoteVi": "GB/T 6.1.4.2 tách 哪 với danh từ; OpenLearn có mẫu nǎ guó rén. Giữ cách tách ứng viên, không chấm khoảng trắng. Chỉ 中国人 đã học, không hạn chế các câu trả lời hợp lệ ngoài bài.",
       "meaningVi": "Bạn là người nước nào?",
       "contextVi": "Vai hư cấu đã đồng ý nói quốc tịch; mở lại mẫu hỏi quốc tịch P02, không đòi dữ kiện thật.",
-      "orthographyStatus": "segmentation-review-pending"
+      "orthographyStatus": "source-supported-candidate-not-certification"
     },
     {
       "id": "D10",
@@ -788,7 +788,7 @@
       "hanzi": "我是中国人。",
       "pinyinOrthographyCandidate": "Wǒ shì Zhōngguórén.",
       "pinyinTeaching": "Wǒ shì Zhōngguó rén.",
-      "speechNoteVi": "Zhōngguórén ứng viên nối theo policy P01/P02 R2, không kiểm khoảng trắng.",
+      "speechNoteVi": "CEDICT dòng3334 có mục 中国人, bản GB/T 1996 có ví dụ Zhōngguórén (đã được thay thế bởi 2012). OpenLearn và giáo trình dùng phân đoạn khác; giữ ứng viên nối theo P01/P02 R2 và lớp token Zhōngguó rén. Không chứng nhận cách nối duy nhất.",
       "meaningVi": "Tôi là người Trung Quốc.",
       "contextVi": "Một vai hư cấu có thông tin này; tái dùng mẫu P02, không suy quốc tịch pháp lý.",
       "orthographyStatus": "joined-candidate-not-certification"
@@ -853,7 +853,7 @@
         "个"
       ],
       "correctIndex": 1,
-      "feedbackVi": "本 là lượng từ đếm sách; không quy mọi danh từ dùng 个.",
+      "feedbackVi": "本 là lượng từ chuyên dùng cho sách/vở đóng quyển trong mẫu này. Không kết luận 个 luôn sai trong mọi ngữ cảnh; yêu cầu chọn lượng từ chuyên dùng.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     },
@@ -916,14 +916,14 @@
     {
       "id": "Q07",
       "targetOfficialNumber": 40,
-      "stemVi": "Từ nào mang nghĩa đồ vật, đọc dōngxi trong bài?",
+      "stemVi": "Chọn từ có nghĩa khái quát đồ vật, thứ, đồ đạc và đọc dōngxi ở bài này.",
       "options": [
         "东西",
         "手机",
         "杯子"
       ],
       "correctIndex": 0,
-      "feedbackVi": "东西 đọc dōngxi với xi nhẹ trong nghĩa đồ vật; không phải dōngxī chỉ phương hướng.",
+      "feedbackVi": "东西 là từ nghĩa khái quát, xi nhẹ. 手机/杯子 cũng là đồ vật nhưng gọi tên loại vật cụ thể; dōngxī chỉ đông–tây ở entry khác.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     },
@@ -937,21 +937,21 @@
         "个"
       ],
       "correctIndex": 1,
-      "feedbackVi": "件 là jiàn. 个 cũng có thể dùng với 东西 nhưng không đọc jiàn; không chấm câu thiếu điều kiện.",
+      "feedbackVi": "件 là jiàn và dùng được với 东西. 个 cũng có thể đếm 东西 nhưng không đọc jiàn; đây là nhận diện lượng từ có điều kiện âm/chữ, không phải bài đo năng lực dùng lượng từ tự phát.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     },
     {
       "id": "Q09",
       "targetOfficialNumber": 131,
-      "stemVi": "Chọn đại từ hỏi nào trong mẫu ___本书？",
+      "stemVi": "Muốn hỏi quyển sách nào, điền đại từ nghi vấn vào ___本书？",
       "options": [
         "这",
         "那",
         "哪"
       ],
       "correctIndex": 2,
-      "feedbackVi": "哪 hỏi lựa chọn; 这/那 chỉ đối tượng.",
+      "feedbackVi": "哪 mang ý hỏi lựa chọn; 这/那 có thể tạo câu xác nhận hoặc mảnh câu với ngữ điệu hỏi, nhưng không có nghĩa hỏi quyển nào.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     },
@@ -1021,7 +1021,7 @@
         "本"
       ],
       "correctIndex": 1,
-      "feedbackVi": "些 biểu thị lượng bất định, không suy số cụ thể.",
+      "feedbackVi": "些 biểu thị lượng bất định; 个 và 本 thường đếm đơn vị riêng. Không gán 些 bằng một số cố định, không suy 一些 = đúng một món.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     },
@@ -1218,7 +1218,15 @@
           "的",
           "我"
         ],
-        "policyVi": "Ôn viết chữ đã gặp trong danh mục chung, không tính chữ viết mới; nhận hình chữ mới trong từ; không gán điểm thi viết HSK1."
+        "policyVi": "Ôn viết chữ đã gặp trong danh mục chung, không tính chữ viết mới; nhận hình chữ mới trong từ; không gán điểm thi viết HSK1.",
+        "reviewSharedWritingNos": [
+          67,
+          90,
+          44,
+          59,
+          13,
+          77
+        ]
       }
     },
     {
@@ -1322,7 +1330,17 @@
           "个",
           "是"
         ],
-        "policyVi": "Ôn viết chữ đã gặp trong danh mục chung, không tính chữ viết mới; nhận hình chữ mới trong từ; không gán điểm thi viết HSK1."
+        "policyVi": "Ôn viết chữ đã gặp trong danh mục chung, không tính chữ viết mới; nhận hình chữ mới trong từ; không gán điểm thi viết HSK1.",
+        "reviewSharedWritingNos": [
+          77,
+          53,
+          13,
+          67,
+          95,
+          52,
+          21,
+          66
+        ]
       }
     }
   ],
@@ -1347,7 +1365,8 @@
       "modelLineIds": [
         "E02"
       ],
-      "openResponse": true
+      "openResponse": true,
+      "activity": "quantity"
     },
     {
       "id": "P05-X2",
@@ -1369,7 +1388,8 @@
       "modelLineIds": [
         "D02"
       ],
-      "openResponse": true
+      "openResponse": true,
+      "activity": "quantity"
     },
     {
       "id": "P05-X3",
@@ -1391,7 +1411,8 @@
       "modelLineIds": [
         "E08"
       ],
-      "openResponse": true
+      "openResponse": true,
+      "activity": "quantity"
     },
     {
       "id": "P05-X4",
@@ -1413,7 +1434,8 @@
       "modelLineIds": [
         "D04"
       ],
-      "openResponse": true
+      "openResponse": true,
+      "activity": "quantity"
     },
     {
       "id": "P06-X1",
@@ -1437,7 +1459,13 @@
         "D07",
         "E16"
       ],
-      "openResponse": true
+      "openResponse": true,
+      "sceneId": "P06-S01",
+      "activity": "ownership",
+      "responderObjectIds": {
+        "cup": "C1",
+        "books": "S1"
+      }
     },
     {
       "id": "P06-X2",
@@ -1461,7 +1489,13 @@
         "D07",
         "E13"
       ],
-      "openResponse": true
+      "openResponse": true,
+      "sceneId": "P06-S01",
+      "activity": "ownership",
+      "responderObjectIds": {
+        "cup": "C1",
+        "books": "S2"
+      }
     },
     {
       "id": "P06-X3",
@@ -1485,7 +1519,13 @@
         "D08",
         "E16"
       ],
-      "openResponse": true
+      "openResponse": true,
+      "sceneId": "P06-S01",
+      "activity": "ownership",
+      "responderObjectIds": {
+        "cup": "C2",
+        "books": "S1"
+      }
     },
     {
       "id": "P06-X4",
@@ -1509,6 +1549,62 @@
         "D08",
         "E13"
       ],
+      "openResponse": true,
+      "sceneId": "P06-S01",
+      "activity": "ownership",
+      "responderObjectIds": {
+        "cup": "C2",
+        "books": "S2"
+      }
+    },
+    {
+      "id": "P06-X5",
+      "planId": "P06",
+      "activity": "choice",
+      "sceneId": "P06-S01",
+      "sharedContextVi": "Cùng mốc M, hai quyển B1 gần/B2 xa; vai đáp thích một trong hai theo phiếu giả định. Không lộ sở thích trước lượt.",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E09"
+        ]
+      },
+      "responderPrivate": {
+        "preferredBookPosition": "near"
+      },
+      "fact": {
+        "preferredBookPosition": "near"
+      },
+      "responderObjectIds": {
+        "book": "B1"
+      },
+      "modelLineIds": [
+        "D05"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P06-X6",
+      "planId": "P06",
+      "activity": "choice",
+      "sceneId": "P06-S01",
+      "sharedContextVi": "Cùng mốc M, hai quyển B1 gần/B2 xa; vai đáp thích một trong hai theo phiếu giả định. Không lộ sở thích trước lượt.",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E09"
+        ]
+      },
+      "responderPrivate": {
+        "preferredBookPosition": "far"
+      },
+      "fact": {
+        "preferredBookPosition": "far"
+      },
+      "responderObjectIds": {
+        "book": "B2"
+      },
+      "modelLineIds": [
+        "D06"
+      ],
       "openResponse": true
     }
   ],
@@ -1518,7 +1614,7 @@
     "audio": null,
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "instructionsVi": "Chỉ cho người hỏi phần hỏi, người đáp phần dữ kiện, cả hai cùng mốc chỉ định ở P06. Không lộ model/fact trước lượt. Tự học đã xem mẫu ghi guided. Ghi câu thực, nghĩa nghe được/suy ra/chưa rõ và cho hỏi lại, chấp nhận câu đáp khác đúng ý. Không kiểm âm đơn lẻ để suy vị trí hoặc chữ."
+    "instructionsVi": "Chỉ cho người hỏi phần hỏi, người đáp phần dữ kiện, cả hai cùng mốc chỉ định ở P06. Không lộ model/fact trước lượt. Tự học đã xem mẫu ghi guided. Ghi câu thực, nghĩa nghe được/suy ra/chưa rõ và cho hỏi lại, chấp nhận câu đáp khác đúng ý. Không kiểm âm đơn lẻ để suy vị trí hoặc chữ. P06 dùng sharedScenes để xác định mốc; chỉ phần responderObjectIds/fact của từng thẻ dành cho người đáp và tổ chức, không hiển thị cho vai hỏi. X5/X6 kiểm lựa chọn một quyển, không gán sở thích qua kích thước."
   },
   "readingCards": [
     {
@@ -1704,6 +1800,32 @@
       ],
       "mode": "reading-open-fact",
       "scorePolicy": "none"
+    },
+    {
+      "id": "RC11",
+      "cardId": "P06-R-A",
+      "field": "cupOwner",
+      "promptVi": "Phiếu của A cho biết cốc được mô tả thuộc về ai không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E15",
+        "E13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC12",
+      "cardId": "P06-R-B",
+      "field": "cupOwner",
+      "promptVi": "Phiếu của B cho biết cốc được mô tả thuộc về ai không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E12",
+        "E16"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
     }
   ],
   "readingPolicy": {
@@ -1732,7 +1854,7 @@
       "lineId": "D05",
       "promptVi": "Trong 这本书, phần nào giới hạn phạm vi, phần nào là danh từ trung tâm?",
       "expectedVi": "这本 giới hạn quyển được nói đến; 书 là danh từ trung tâm.",
-      "analysisVi": "Cụm thiên chính với phần chỉ định + lượng từ và danh từ trung tâm.",
+      "analysisVi": "[这本] thành phần hạn định (这 + 本), [书] trung tâm; cả 这本书 làm tân ngữ của 喜欢, không gán 这本 là từ vựng riêng.",
       "status": "draft",
       "mode": "guided-written-grammar",
       "scorePolicy": "none"
@@ -1754,7 +1876,7 @@
       "lineId": "E15",
       "promptVi": "Trong 这个杯子, từ nào làm định ngữ? Danh từ trung tâm là gì?",
       "expectedVi": "这个 làm định ngữ chỉ định, 杯子 là trung tâm.",
-      "analysisVi": "这个杯子 là cụm danh từ làm chủ ngữ; 很小 là vị ngữ.",
+      "analysisVi": "[这个] định ngữ chỉ định, [杯子] trung tâm. Cả 这个杯子 làm chủ ngữ; 很小 là vị ngữ. Không gán mọi 这个 luôn là định ngữ.",
       "status": "draft",
       "mode": "guided-written-grammar",
       "scorePolicy": "none"
@@ -1768,5 +1890,428 @@
     "owner": "pending",
     "hanViet": "not-verified-not-required",
     "actualLearnerEvidence": null
+  },
+  "sharedScenes": [
+    {
+      "id": "P06-S01",
+      "status": "author-design-not-administered",
+      "view": "same-side-fixed-anchor",
+      "anchor": {
+        "id": "M",
+        "x": 0,
+        "y": 0,
+        "role": "shared-reference"
+      },
+      "objects": [
+        {
+          "id": "C1",
+          "kind": "cup",
+          "x": 1,
+          "y": 1,
+          "position": "near"
+        },
+        {
+          "id": "C2",
+          "kind": "cup",
+          "x": 4,
+          "y": 1,
+          "position": "far"
+        },
+        {
+          "id": "S1",
+          "kind": "book-group",
+          "x": 1,
+          "y": 2,
+          "position": "near",
+          "count": null
+        },
+        {
+          "id": "S2",
+          "kind": "book-group",
+          "x": 4,
+          "y": 2,
+          "position": "far",
+          "count": null
+        },
+        {
+          "id": "B1",
+          "kind": "book",
+          "x": 1,
+          "y": 3,
+          "position": "near"
+        },
+        {
+          "id": "B2",
+          "kind": "book",
+          "x": 4,
+          "y": 3,
+          "position": "far"
+        }
+      ],
+      "policyVi": "Sơ đồ ký hiệu, không phải khoảng cách đo thực tế. Cả hai vai cùng phía M, không đổi mốc khi đổi vai. Chỉ hiện ID/ký hiệu vật và vị trí chung; không hiện chủ sở hữu/sở thích của người đáp, không lấy kích thước/ màu làm dấu hiệu đáp án. Nhóm sách có nhiều quyển nhưng số chính xác không được cho. Người tổ chức có thể bố trí vật thật hoặc đọc nhãn, ghi hỗ trợ nếu đã xem mẫu."
+    }
+  ],
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "2a3693d563fba4ce0e1789547a8c68547b06fc83ed7e3e0a07e6a2f908cde6fa",
+    "previousGitBlob": "6f0306a356f8573420430f92528fd0341257d1e2e203640e5a1d55c81175ff5a",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "sourceRecheck": {
+      "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+      "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+      "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+      "wordRows": 16,
+      "recognitionRows": 13,
+      "sharedWritingNew": 0,
+      "earlierWritingRows": 11,
+      "supportRows": 1,
+      "method": "local actual coordinate text and CEDICT lines, two grammar pages rendered/viewed, selected public dictionary and orthography checks",
+      "sources": [
+        "https://pinyin.info/rules/GBT16159-2012.html",
+        "https://zdic.net/hans/本",
+        "https://zdic.net/hans/件",
+        "https://zdic.net/hans/东西",
+        "https://zdic.net/hans/哪",
+        "https://zdic.net/hans/那些",
+        "https://zdic.net/hans/些",
+        "https://zdic.net/hans/哪个",
+        "https://www.open.edu/openlearn/mod/oucontent/view.php?id=106502&section=5.1",
+        "https://edu.sh.gov.cn/yywz_zcfg_flfg/20150719/0015-yywz_1992.html"
+      ],
+      "unavailableThisTurn": [
+        "https://zdic.net/hans/一些",
+        "https://dict.revised.moe.edu.tw/dictView.jsp?ID=14757",
+        "https://dict.revised.moe.edu.tw/dictView.jsp?ID=46470&q=1&word=%E9%9B%BB",
+        "HSK Standard Course 1 excerpt PDF screenshot unavailable; not relied upon as visual evidence"
+      ],
+      "chinaPersonCedictLine": 3334
+    },
+    "wordAudit": [
+      {
+        "officialNumber": 9,
+        "decision": "retain-draft",
+        "noteVi": "杯子 là vật đựng; 杯 là lượng từ vay mượn trong grammar, không gộp hai mục."
+      },
+      {
+        "officialNumber": 10,
+        "decision": "retain-draft",
+        "noteVi": "本1 là locator nghĩa lượng từ; đếm sách/vở đóng quyển; không mở nghĩa khác."
+      },
+      {
+        "officialNumber": 35,
+        "decision": "clarified",
+        "noteVi": "电脑 là máy tính, 台 là classifier được CEDICT ghi; không dạy ngoài phạm vi."
+      },
+      {
+        "officialNumber": 189,
+        "decision": "clarified",
+        "noteVi": "手机 là thiết bị, không đồng nghĩa số điện thoại hay số lượng điện thoại."
+      },
+      {
+        "officialNumber": 262,
+        "decision": "clarified",
+        "noteVi": "CEDICT 把/张 dùng với ghế; không kiểm đếm ghế tại đây."
+      },
+      {
+        "officialNumber": 295,
+        "decision": "clarified",
+        "noteVi": "CEDICT 张/套 dùng với bàn; không dạy như lượng từ mục tiêu."
+      },
+      {
+        "officialNumber": 40,
+        "decision": "clarified",
+        "noteVi": "CEDICT hai dòng dōngxī/dōngxi; gloss nghĩa person ở dòng56587. Chỉ dạy nghĩa đồ vật, không cấm mọi cách dùng chỉ người."
+      },
+      {
+        "officialNumber": 89,
+        "decision": "retain-draft",
+        "noteVi": "件 và 个 cùng có căn cứ trong entry 东西; điều kiện Q08 giữ khóa hợp lệ."
+      },
+      {
+        "officialNumber": 131,
+        "decision": "retain-draft",
+        "noteVi": "哪 nǎ và variant něi CEDICT; chọn nǎ theo PDF. 哪国人 có mẫu trực tiếp không cần lượng từ."
+      },
+      {
+        "officialNumber": 132,
+        "decision": "retain-draft",
+        "noteVi": "哪个 nǎge theo PDF, 汉典 nǎ ge/něi gè; dùng mẫu ưu tiên 哪本书 cho sách."
+      },
+      {
+        "officialNumber": 135,
+        "decision": "retain-draft",
+        "noteVi": "哪些 hỏi tập hợp; không tự suy số thành viên, không đánh đồng chỉ số nhiều với số xác định."
+      },
+      {
+        "officialNumber": 138,
+        "decision": "retain-draft",
+        "noteVi": "那个 nàge, alternate nèige trong CEDICT; giới hạn chỉ định, không mở từ đệm."
+      },
+      {
+        "officialNumber": 141,
+        "decision": "retain-draft",
+        "noteVi": "那些 nàxiē theo PDF; không lẫn 哪些 nǎxiē. Mốc gần/xa là tình huống giả định."
+      },
+      {
+        "officialNumber": 239,
+        "decision": "clarified",
+        "noteVi": "些 lượng bất định; 汉典 có nhiều nghĩa, giữ nghĩa lượng từ và không đưa các nghĩa so sánh vào bài."
+      },
+      {
+        "officialNumber": 281,
+        "decision": "retain-draft",
+        "noteVi": "这个 zhège theo PDF; GB/T có ví dụ nối zhègè với ge thanh 4; giữ ge nhẹ nguồn từ vựng."
+      },
+      {
+        "officialNumber": 284,
+        "decision": "retain-draft",
+        "noteVi": "这些 zhèxiē chỉ nhóm trong bối cảnh, không ấn định số. Không tuyệt đối hóa mọi tổ hợp sau 些."
+      }
+    ],
+    "lineAudit": [
+      {
+        "id": "E01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E02",
+        "decision": "clarified",
+        "noteVi": "wǒ yǒu liǎng běn có bốn thanh 3 liền nhau trong văn bản; ngắt theo cụm chủ-vị và cụm số lượng, biến điệu phụ thuộc nhịp. Không chuyển cả chuỗi máy móc thành thanh 2."
+      },
+      {
+        "id": "E03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E07",
+        "decision": "clarified",
+        "noteVi": "me và xi nhẹ theo PDF. Dōngxī là cách đọc nghĩa đông–tây khác; không dùng âm đó cho nghĩa đồ vật đang học."
+      },
+      {
+        "id": "E08",
+        "decision": "clarified",
+        "noteVi": "wǒ yǒu liǎng có ba thanh 3 liền nhau; biến điệu phụ thuộc cụm nhịp. jiàn thanh 4, xi nhẹ."
+      },
+      {
+        "id": "E09",
+        "decision": "clarified",
+        "noteVi": "nǐ xǐ- và nǎ běn có thanh 3 liền nhau, biến điệu theo nhịp. Giữ nǎ běn shū tách theo GB/T 6.1.4.2."
+      },
+      {
+        "id": "E10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E11",
+        "decision": "clarified",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E13",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E14",
+        "decision": "clarified",
+        "noteVi": "PDF no.258 ghi yìxiē, CEDICT yi1 xie1. GB/T 6.1.3.2 có yīxiē nối, 6.5.2 ghi thanh gốc và cho phép biến điệu khi dạy. Giữ Wǒ yǒu yīxiē shū. ở lớp chính tả, yìxiē ở lớp dạy âm."
+      },
+      {
+        "id": "E15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "E16",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "D01",
+        "decision": "clarified",
+        "noteVi": "nǐ yǒu jǐ běn là bốn thanh 3 trong chữ; biến điệu theo cụm nhịp, chưa có audio. Không áp đặt một đường cao độ."
+      },
+      {
+        "id": "D02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "D03",
+        "decision": "clarified",
+        "noteVi": "nǐ yǒu jǐ có ba thanh 3; biến điệu theo nhóm nhịp, xi nhẹ."
+      },
+      {
+        "id": "D04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "D05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "D06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "D07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "D08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "D09",
+        "decision": "clarified",
+        "noteVi": "GB/T 6.1.4.2 tách 哪 với danh từ; OpenLearn có mẫu nǎ guó rén. Giữ cách tách ứng viên, không chấm khoảng trắng. Chỉ 中国人 đã học, không hạn chế các câu trả lời hợp lệ ngoài bài."
+      },
+      {
+        "id": "D10",
+        "decision": "clarified",
+        "noteVi": "CEDICT dòng3334 có mục 中国人, bản GB/T 1996 có ví dụ Zhōngguórén (đã được thay thế bởi 2012). OpenLearn và giáo trình dùng phân đoạn khác; giữ ứng viên nối theo P01/P02 R2 và lớp token Zhōngguó rén. Không chứng nhận cách nối duy nhất."
+      },
+      {
+        "id": "R01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      },
+      {
+        "id": "R02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chữ/Pinyin và nghĩa trong ngữ cảnh cụ thể; chưa kiểm âm thực."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q02",
+        "decision": "clarified",
+        "intendedAnswerIndex": 1,
+        "noteVi": "本 là lượng từ chuyên dùng cho sách/vở đóng quyển trong mẫu này. Không kết luận 个 luôn sai trong mọi ngữ cảnh; yêu cầu chọn lượng từ chuyên dùng."
+      },
+      {
+        "id": "Q03",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q06",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q07",
+        "decision": "clarified",
+        "intendedAnswerIndex": 0,
+        "noteVi": "东西 là từ nghĩa khái quát, xi nhẹ. 手机/杯子 cũng là đồ vật nhưng gọi tên loại vật cụ thể; dōngxī chỉ đông–tây ở entry khác."
+      },
+      {
+        "id": "Q08",
+        "decision": "clarified",
+        "intendedAnswerIndex": 1,
+        "noteVi": "件 là jiàn và dùng được với 东西. 个 cũng có thể đếm 东西 nhưng không đọc jiàn; đây là nhận diện lượng từ có điều kiện âm/chữ, không phải bài đo năng lực dùng lượng từ tự phát."
+      },
+      {
+        "id": "Q09",
+        "decision": "clarified",
+        "intendedAnswerIndex": 2,
+        "noteVi": "哪 mang ý hỏi lựa chọn; 这/那 có thể tạo câu xác nhận hoặc mảnh câu với ngữ điệu hỏi, nhưng không có nghĩa hỏi quyển nào."
+      },
+      {
+        "id": "Q10",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q11",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q12",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q13",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q14",
+        "decision": "clarified",
+        "intendedAnswerIndex": 1,
+        "noteVi": "些 biểu thị lượng bất định; 个 và 本 thường đếm đơn vị riêng. Không gán 些 bằng một số cố định, không suy 一些 = đúng một món."
+      },
+      {
+        "id": "Q15",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q16",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Khóa phù hợp yêu cầu với ba lựa chọn; chưa phản biện độc lập."
+      }
+    ],
+    "limits": [
+      "Pinyin candidates, not exclusive segmentation or pronunciation certification",
+      "Prior Chinese dictionary references retained; selected pages reopened, MOE fallback pages and 一些 inaccessible this turn",
+      "No independent response supplied, no actual learner/audio, rights, owner or device acceptance"
+    ]
   }
 }
