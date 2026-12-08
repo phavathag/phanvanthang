@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 task bridge 10 — CT12 signs, location confirmation and place introduction
+
+- [x] CT12 source checked: 17 official entries + 2 derived forms, 6 questions, 8 cards/24 replies/8 introductions, 8 mock signs; 26 negative controls V8 core PASS; 6 pins match; neutral packet locally reconstructed/readback.
+- [x] #846/#847 whole jobs PASS; #848/#849 coverage delta CLI PASS, browsers pending at observation.
+- [ ] Verify exact CI including packet byte hash; obtain actual CT12 separate textual review, consider field kit. Preserve baseline/delta, learner/audio/device/rights/owner gates. [CT12](HSK1_TASK_BRIDGE_10.md).
+
+
 ## 2026-12-08 — HSK1 bounded communicative coverage delta CT08–CT11
 
 - [x] Reopen official task pages and CT08–11; preserve baseline; 16 overlay entries, 8 upgrades, 49P/9S/1G; 9 pins matched, 37 source-section refs, 20 negative controls PASS JS core.
