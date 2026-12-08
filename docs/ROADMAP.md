@@ -5,8 +5,10 @@
 - [x] Exact prior #858/#859 4/4 whole jobs PASS, CT13 field kit and PWA readback.
 - [x] CT13 overlay 54P/5S/0G: T02.3/4 S→P, seven pins and 21 negative controls in V8; no approval.
 - [x] Remove four byte-identical historical copies with immutable Git history, compact active journals, retain source/QA files; add reusable overlay checker and CI guard.
-- [ ] Verify new exact SHA CI (full filesystem/pins, retired references and browser jobs). If failure, inspect logs and repair; do not mark cross-SHA PASS.
-- [ ] CT14: T14.1–3 work information; preflight PDF8, D01/DEMO-L4/S27/S29/GP09 done; lexical/grammar audit before draft, then separate review and kit.
+- [x] #860/#861 exact test jobs PASS (Node chain, retired reference guard).
+- [ ] Verify remaining browser PWA/readback on exact parent, and exact CT14 CI; do not mark cross-SHA PASS.
+- [x] CT14: T14.1–3 source-checked draft, 22 terms/4 questions/8 cards, shared response sentences; [details](HSK1_TASK_BRIDGE_12.md).
+- [ ] CT14 actual separate review, adjudication, kit and bounded overlay (54P/5S/0G unchanged meanwhile).
 - [ ] CT15 T07.3, CT16 T13.3; reassess bounded coverage without implying full HSK1 readiness.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 

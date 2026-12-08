@@ -152,6 +152,13 @@ jobs:
       - run: node scripts/check-hsk1-task-bridge-09.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-10.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-11.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-12.mjs --self-test
+      - name: Verify CT14 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-12.mjs --packet > "$review_tmp/ct14.json"
+          printf '%s  %s\n' '10a32000672b31815c7c440ac76ed7f8ba41ca682fbf7011f21a7ac8994f1995' "$review_tmp/ct14.json" | sha256sum --check
       - run: python3 -I -B -S scripts/export-hsk1-ct13-field-kit.py --self-test
       - name: Verify CT13 field kit exact ZIP bytes
         run: |

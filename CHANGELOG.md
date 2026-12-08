@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — CT14 work information draft
+
+- Add [CT14](docs/HSK1_TASK_BRIDGE_12.md) for T14.1–3: 22 official words, 4 questions, 8 cards, 32 responses reused for listening and introduction, no separate duplicate transcript. 20 controls V8 PASS, 8 pins, exact neutral projection; audio:null, no review/approval/import yet.
+- #860/#861 exact test jobs passed including cumulative checker and retired-reference guard; browser PWA/readback pending. New CI pending. Runtime and pinned baseline/overlays unchanged; no merge/deploy.
+
+
 ## 2026-12-08 — CT13 coverage and repository housekeeping
 
 - Editorial coverage: CT13 T02.3/T02.4 S→P, 54P/5S/0G; unchanged draft, source/checker/kit and prior overlays. Reusable overlay chain and 21 negative controls in V8. Exact new CLI/CI pending.

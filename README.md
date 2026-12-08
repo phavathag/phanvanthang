@@ -5,9 +5,9 @@ Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thi�
 
 ## Bắt đầu tại đây (DEV — 2026-12-08)
 
-- [HANDOFF — điểm tiếp nối](docs/HANDOFF.md): đọc trước khi tiếp tục. Dev.20.97, PR #2 Draft; không merge/deploy/import. CI #858/#859 4/4 jobs PASS đúng commit trước lần dọn; CI mới pending.
+- [HANDOFF — điểm tiếp nối](docs/HANDOFF.md): đọc trước khi tiếp tục. Dev.20.97, PR #2 Draft; không merge/deploy/import. CI #860/#861 test jobs và guard dọn tệp PASS; browser PWA/readback còn chạy ở lần kiểm.
 - [PROJECT_STATE](docs/PROJECT_STATE.md) · [ROADMAP](docs/ROADMAP.md) · [CHANGELOG](CHANGELOG.md) · [AGENTS](AGENTS.md) · [CONTENT_RULES](docs/CONTENT_RULES.md).
-- HSK1: [baseline 59 mục](docs/HSK1_COMMUNICATIVE_COVERAGE.json), [CT08–11](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.md), [CT12](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.md), [CT13](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT13.json). 54P/5S/0G chỉ là thiết kế trực tiếp từng phần/hỗ trợ, không phải năng lực người học hay tỷ lệ hoàn thành. [CT13 nội dung và bộ thực hành](docs/HSK1_TASK_BRIDGE_11.md); CT14 tiếp theo.
+- HSK1: [baseline 59 mục](docs/HSK1_COMMUNICATIVE_COVERAGE.json), [CT08–11](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.md), [CT12](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.md), [CT13](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT13.json). 54P/5S/0G chỉ là thiết kế trực tiếp từng phần/hỗ trợ, không phải năng lực người học hay tỷ lệ hoàn thành. [CT13 nội dung và bộ thực hành](docs/HSK1_TASK_BRIDGE_11.md); [CT14 dự thảo công việc](docs/HSK1_TASK_BRIDGE_12.md), chờ phản biện riêng, chưa audio/kit.
 - [Bản đồ ngân hàng nghe/đọc](docs/HSK1_PILOT_TASK_MAP.md) · [Bản đồ giao tiếp](docs/HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md) · [HSK1 review gate](docs/HSK1_REVIEW_GATE.md). Không import khi chưa qua gate.
 - [DEVICE_QA](docs/DEVICE_QA.md) · [RC_ACCEPTANCE](docs/RC_ACCEPTANCE.md) · [RELEASE_QA](docs/RELEASE_QA.md) · [MIGRATION_PREFLIGHT](docs/MIGRATION_PREFLIGHT.md). Candidate Dev.20.19 ghim riêng, Dev.20.20 kit riêng; không trộn artifact hoặc tự đổi candidate.
 - React/TypeScript/Vite, local/offline-first; FSRS-6, Dexie/Zod, PWA và Hanzi Writer. Không backend, API trả phí, tài khoản bắt buộc, quảng cáo hoặc tracking. Tệp nguồn riêng, backup, báo cáo, gói neutral và receipt giữ ngoài repo. Không coi CI là nghiệm thu thiết bị, âm thanh hoặc chuyên gia.
