@@ -1,0 +1,1233 @@
+{
+  "format": "pvt-hsk1-task-bridge-09-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activityId": "CT11",
+  "titleVi": "Hỏi đáp, giới thiệu kế hoạch đi lại và đọc thông tin chuyến",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "taskPdfPages": [
+      6,
+      7
+    ],
+    "taskPrintedPages": [
+      3,
+      4
+    ],
+    "taskGroup": 8,
+    "grammarPdfPages": [
+      386,
+      387,
+      388
+    ],
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "pins": [
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+        "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_02.json",
+        "gitBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_03.json",
+        "gitBlob": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_04.json",
+        "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      },
+      {
+        "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+        "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_05.json",
+        "gitBlob": "49e141b487cbc11feb6d903bce27f778e44c05fa05f91989179e2e3509e986ef"
+      }
+    ]
+  },
+  "scenarioRuleVi": "Hai người đang trao đổi kế hoạch đi lại ngày mai trong vùng giả định, nơi cả taxi và tàu hỏa đều là cách đi khả thi đến khu vực trường hoặc bệnh viện. Nơi đến và phương tiện chính không hàm ý tuyến trực tiếp; giờ được quy ước là lúc bắt đầu lượt đi, không phải giờ đến hay xác nhận vé.",
+  "readingRuleVi": "Mỗi phiếu đọc là thông tin chuyến giả định: dòng 1 phương tiện; dòng 2 buổi và giờ khởi hành theo lịch. Không có ngày, điểm đi/đến, mã chuyến, giờ đến hay thông tin vé. Không liên hệ với thẻ hội thoại.",
+  "vocabulary": [
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "你",
+      "officialSerial": 146,
+      "pdfPage": 83,
+      "pinyin": "nǐ",
+      "cedictLine": 7533,
+      "cedictReading": "ni3",
+      "meaningVi": "bạn"
+    },
+    {
+      "hanzi": "明天",
+      "officialSerial": 130,
+      "pdfPage": 83,
+      "pinyin": "míngtiān",
+      "cedictLine": 53100,
+      "cedictReading": "ming2 tian1",
+      "meaningVi": "ngày mai"
+    },
+    {
+      "hanzi": "上午",
+      "officialSerial": 178,
+      "pdfPage": 84,
+      "pinyin": "shàngwǔ",
+      "cedictLine": 1621,
+      "cedictReading": "shang4 wu3",
+      "meaningVi": "buổi sáng"
+    },
+    {
+      "hanzi": "晚上",
+      "officialSerial": 217,
+      "pdfPage": 85,
+      "pinyin": "wǎnshang",
+      "cedictLine": 53727,
+      "cedictReading": "wan3 shang5",
+      "meaningVi": "buổi tối"
+    },
+    {
+      "hanzi": "七",
+      "officialSerial": 160,
+      "pdfPage": 83,
+      "pinyin": "qī",
+      "cedictLine": 1098,
+      "cedictReading": "qi1",
+      "meaningVi": "bảy"
+    },
+    {
+      "hanzi": "八",
+      "officialSerial": 2,
+      "pdfPage": 80,
+      "pinyin": "bā",
+      "cedictLine": 11615,
+      "cedictReading": "ba1",
+      "meaningVi": "tám"
+    },
+    {
+      "hanzi": "点",
+      "officialSerial": 33,
+      "pdfPage": 80,
+      "pinyin": "diǎn",
+      "cedictLine": 124758,
+      "cedictReading": "dian3",
+      "meaningVi": "giờ (đơn vị chỉ mốc giờ; 点1)"
+    },
+    {
+      "hanzi": "怎么",
+      "officialSerial": 276,
+      "pdfPage": 86,
+      "pinyin": "zěnme",
+      "cedictLine": 41484,
+      "cedictReading": "zen3 me5",
+      "meaningVi": "như thế nào, bằng cách nào"
+    },
+    {
+      "hanzi": "去",
+      "officialSerial": 167,
+      "pdfPage": 84,
+      "pinyin": "qù",
+      "cedictLine": 18111,
+      "cedictReading": "qu4",
+      "meaningVi": "đi, đến"
+    },
+    {
+      "hanzi": "哪里",
+      "officialSerial": 133,
+      "pdfPage": 83,
+      "pinyin": "nǎlǐ",
+      "cedictLine": 21871,
+      "cedictReading": "na3 li3",
+      "meaningVi": "ở đâu, đâu"
+    },
+    {
+      "hanzi": "坐",
+      "officialSerial": 298,
+      "pdfPage": 87,
+      "pinyin": "zuò",
+      "cedictLine": 25378,
+      "cedictReading": "zuo4",
+      "meaningVi": "đi bằng, sử dụng phương tiện"
+    },
+    {
+      "hanzi": "出租车",
+      "officialSerial": 22,
+      "pdfPage": 80,
+      "pinyin": "chūzūchē",
+      "cedictLine": 13303,
+      "cedictReading": "chu1 zu1 che1",
+      "meaningVi": "taxi"
+    },
+    {
+      "hanzi": "火车",
+      "officialSerial": 83,
+      "pdfPage": 82,
+      "pinyin": "huǒchē",
+      "cedictLine": 69238,
+      "cedictReading": "huo3 che1",
+      "meaningVi": "tàu hỏa"
+    },
+    {
+      "hanzi": "飞机",
+      "officialSerial": 53,
+      "pdfPage": 81,
+      "pinyin": "fēijī",
+      "cedictLine": 119973,
+      "cedictReading": "fei1 ji1",
+      "meaningVi": "máy bay"
+    },
+    {
+      "hanzi": "学校",
+      "officialSerial": 250,
+      "pdfPage": 86,
+      "pinyin": "xuéxiào",
+      "cedictLine": 31820,
+      "cedictReading": "xue2 xiao4",
+      "meaningVi": "trường học"
+    },
+    {
+      "hanzi": "医院",
+      "officialSerial": 261,
+      "pdfPage": 86,
+      "pinyin": "yīyuàn",
+      "cedictLine": 110896,
+      "cedictReading": "yi1 yuan4",
+      "meaningVi": "bệnh viện"
+    },
+    {
+      "hanzi": "几",
+      "officialSerial": 85,
+      "pdfPage": 82,
+      "pinyin": "jǐ",
+      "cedictLine": 38273,
+      "cedictReading": "ji3",
+      "meaningVi": "mấy, bao nhiêu (hỏi)"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "purpose": "destination",
+      "line": {
+        "zh": "你明天去哪里？",
+        "pinyin": "Nǐ míngtiān qù nǎlǐ?",
+        "meaningVi": "Ngày mai bạn đi đâu?",
+        "tokens": [
+          "你",
+          "明天",
+          "去",
+          "哪里"
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "purpose": "transport",
+      "line": {
+        "zh": "你怎么去？",
+        "pinyin": "Nǐ zěnme qù?",
+        "meaningVi": "Bạn đi bằng cách nào?",
+        "tokens": [
+          "你",
+          "怎么",
+          "去"
+        ]
+      }
+    },
+    {
+      "id": "Q3",
+      "purpose": "departure",
+      "line": {
+        "zh": "你几点去？",
+        "pinyin": "Nǐ jǐ diǎn qù?",
+        "meaningVi": "Bạn đi lúc mấy giờ?",
+        "tokens": [
+          "你",
+          "几",
+          "点",
+          "去"
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "A",
+      "destination": "学校",
+      "transport": "出租车",
+      "hour": 7,
+      "fields": [
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "出租车",
+          "pinyin": "Chūzūchē",
+          "meaningVi": "taxi",
+          "tokens": [
+            "出租车"
+          ]
+        },
+        {
+          "zh": "上午七点",
+          "pinyin": "Shàngwǔ qī diǎn",
+          "meaningVi": "7 giờ sáng",
+          "tokens": [
+            "上午",
+            "七",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1",
+          "line": {
+            "zh": "我去学校。",
+            "pinyin": "Wǒ qù xuéxiào.",
+            "meaningVi": "Tôi đi đến trường học.",
+            "tokens": [
+              "我",
+              "去",
+              "学校"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2",
+          "line": {
+            "zh": "坐出租车。",
+            "pinyin": "Zuò chūzūchē.",
+            "meaningVi": "Đi bằng taxi.",
+            "tokens": [
+              "坐",
+              "出租车"
+            ]
+          }
+        },
+        {
+          "questionId": "Q3",
+          "line": {
+            "zh": "上午七点。",
+            "pinyin": "Shàngwǔ qī diǎn.",
+            "meaningVi": "7 giờ sáng.",
+            "tokens": [
+              "上午",
+              "七",
+              "点"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "我明天上午七点坐出租车去学校。",
+        "pinyin": "Wǒ míngtiān shàngwǔ qī diǎn zuò chūzūchē qù xuéxiào.",
+        "meaningVi": "Ngày mai tôi đi đến trường học bằng taxi lúc 7 giờ sáng.",
+        "tokens": [
+          "我",
+          "明天",
+          "上午",
+          "七",
+          "点",
+          "坐",
+          "出租车",
+          "去",
+          "学校"
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "destination": "学校",
+      "transport": "出租车",
+      "hour": 8,
+      "fields": [
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "出租车",
+          "pinyin": "Chūzūchē",
+          "meaningVi": "taxi",
+          "tokens": [
+            "出租车"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1",
+          "line": {
+            "zh": "我去学校。",
+            "pinyin": "Wǒ qù xuéxiào.",
+            "meaningVi": "Tôi đi đến trường học.",
+            "tokens": [
+              "我",
+              "去",
+              "学校"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2",
+          "line": {
+            "zh": "坐出租车。",
+            "pinyin": "Zuò chūzūchē.",
+            "meaningVi": "Đi bằng taxi.",
+            "tokens": [
+              "坐",
+              "出租车"
+            ]
+          }
+        },
+        {
+          "questionId": "Q3",
+          "line": {
+            "zh": "上午八点。",
+            "pinyin": "Shàngwǔ bā diǎn.",
+            "meaningVi": "8 giờ sáng.",
+            "tokens": [
+              "上午",
+              "八",
+              "点"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "我明天上午八点坐出租车去学校。",
+        "pinyin": "Wǒ míngtiān shàngwǔ bā diǎn zuò chūzūchē qù xuéxiào.",
+        "meaningVi": "Ngày mai tôi đi đến trường học bằng taxi lúc 8 giờ sáng.",
+        "tokens": [
+          "我",
+          "明天",
+          "上午",
+          "八",
+          "点",
+          "坐",
+          "出租车",
+          "去",
+          "学校"
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "destination": "学校",
+      "transport": "火车",
+      "hour": 7,
+      "fields": [
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "火车",
+          "pinyin": "Huǒchē",
+          "meaningVi": "tàu hỏa",
+          "tokens": [
+            "火车"
+          ]
+        },
+        {
+          "zh": "上午七点",
+          "pinyin": "Shàngwǔ qī diǎn",
+          "meaningVi": "7 giờ sáng",
+          "tokens": [
+            "上午",
+            "七",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1",
+          "line": {
+            "zh": "我去学校。",
+            "pinyin": "Wǒ qù xuéxiào.",
+            "meaningVi": "Tôi đi đến trường học.",
+            "tokens": [
+              "我",
+              "去",
+              "学校"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2",
+          "line": {
+            "zh": "坐火车。",
+            "pinyin": "Zuò huǒchē.",
+            "meaningVi": "Đi bằng tàu hỏa.",
+            "tokens": [
+              "坐",
+              "火车"
+            ]
+          }
+        },
+        {
+          "questionId": "Q3",
+          "line": {
+            "zh": "上午七点。",
+            "pinyin": "Shàngwǔ qī diǎn.",
+            "meaningVi": "7 giờ sáng.",
+            "tokens": [
+              "上午",
+              "七",
+              "点"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "我明天上午七点坐火车去学校。",
+        "pinyin": "Wǒ míngtiān shàngwǔ qī diǎn zuò huǒchē qù xuéxiào.",
+        "meaningVi": "Ngày mai tôi đi đến trường học bằng tàu hỏa lúc 7 giờ sáng.",
+        "tokens": [
+          "我",
+          "明天",
+          "上午",
+          "七",
+          "点",
+          "坐",
+          "火车",
+          "去",
+          "学校"
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "destination": "学校",
+      "transport": "火车",
+      "hour": 8,
+      "fields": [
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "火车",
+          "pinyin": "Huǒchē",
+          "meaningVi": "tàu hỏa",
+          "tokens": [
+            "火车"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1",
+          "line": {
+            "zh": "我去学校。",
+            "pinyin": "Wǒ qù xuéxiào.",
+            "meaningVi": "Tôi đi đến trường học.",
+            "tokens": [
+              "我",
+              "去",
+              "学校"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2",
+          "line": {
+            "zh": "坐火车。",
+            "pinyin": "Zuò huǒchē.",
+            "meaningVi": "Đi bằng tàu hỏa.",
+            "tokens": [
+              "坐",
+              "火车"
+            ]
+          }
+        },
+        {
+          "questionId": "Q3",
+          "line": {
+            "zh": "上午八点。",
+            "pinyin": "Shàngwǔ bā diǎn.",
+            "meaningVi": "8 giờ sáng.",
+            "tokens": [
+              "上午",
+              "八",
+              "点"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "我明天上午八点坐火车去学校。",
+        "pinyin": "Wǒ míngtiān shàngwǔ bā diǎn zuò huǒchē qù xuéxiào.",
+        "meaningVi": "Ngày mai tôi đi đến trường học bằng tàu hỏa lúc 8 giờ sáng.",
+        "tokens": [
+          "我",
+          "明天",
+          "上午",
+          "八",
+          "点",
+          "坐",
+          "火车",
+          "去",
+          "学校"
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "destination": "医院",
+      "transport": "出租车",
+      "hour": 7,
+      "fields": [
+        {
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "zh": "出租车",
+          "pinyin": "Chūzūchē",
+          "meaningVi": "taxi",
+          "tokens": [
+            "出租车"
+          ]
+        },
+        {
+          "zh": "上午七点",
+          "pinyin": "Shàngwǔ qī diǎn",
+          "meaningVi": "7 giờ sáng",
+          "tokens": [
+            "上午",
+            "七",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1",
+          "line": {
+            "zh": "我去医院。",
+            "pinyin": "Wǒ qù yīyuàn.",
+            "meaningVi": "Tôi đi đến bệnh viện.",
+            "tokens": [
+              "我",
+              "去",
+              "医院"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2",
+          "line": {
+            "zh": "坐出租车。",
+            "pinyin": "Zuò chūzūchē.",
+            "meaningVi": "Đi bằng taxi.",
+            "tokens": [
+              "坐",
+              "出租车"
+            ]
+          }
+        },
+        {
+          "questionId": "Q3",
+          "line": {
+            "zh": "上午七点。",
+            "pinyin": "Shàngwǔ qī diǎn.",
+            "meaningVi": "7 giờ sáng.",
+            "tokens": [
+              "上午",
+              "七",
+              "点"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "我明天上午七点坐出租车去医院。",
+        "pinyin": "Wǒ míngtiān shàngwǔ qī diǎn zuò chūzūchē qù yīyuàn.",
+        "meaningVi": "Ngày mai tôi đi đến bệnh viện bằng taxi lúc 7 giờ sáng.",
+        "tokens": [
+          "我",
+          "明天",
+          "上午",
+          "七",
+          "点",
+          "坐",
+          "出租车",
+          "去",
+          "医院"
+        ]
+      }
+    },
+    {
+      "id": "F",
+      "destination": "医院",
+      "transport": "出租车",
+      "hour": 8,
+      "fields": [
+        {
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "zh": "出租车",
+          "pinyin": "Chūzūchē",
+          "meaningVi": "taxi",
+          "tokens": [
+            "出租车"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1",
+          "line": {
+            "zh": "我去医院。",
+            "pinyin": "Wǒ qù yīyuàn.",
+            "meaningVi": "Tôi đi đến bệnh viện.",
+            "tokens": [
+              "我",
+              "去",
+              "医院"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2",
+          "line": {
+            "zh": "坐出租车。",
+            "pinyin": "Zuò chūzūchē.",
+            "meaningVi": "Đi bằng taxi.",
+            "tokens": [
+              "坐",
+              "出租车"
+            ]
+          }
+        },
+        {
+          "questionId": "Q3",
+          "line": {
+            "zh": "上午八点。",
+            "pinyin": "Shàngwǔ bā diǎn.",
+            "meaningVi": "8 giờ sáng.",
+            "tokens": [
+              "上午",
+              "八",
+              "点"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "我明天上午八点坐出租车去医院。",
+        "pinyin": "Wǒ míngtiān shàngwǔ bā diǎn zuò chūzūchē qù yīyuàn.",
+        "meaningVi": "Ngày mai tôi đi đến bệnh viện bằng taxi lúc 8 giờ sáng.",
+        "tokens": [
+          "我",
+          "明天",
+          "上午",
+          "八",
+          "点",
+          "坐",
+          "出租车",
+          "去",
+          "医院"
+        ]
+      }
+    },
+    {
+      "id": "G",
+      "destination": "医院",
+      "transport": "火车",
+      "hour": 7,
+      "fields": [
+        {
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "zh": "火车",
+          "pinyin": "Huǒchē",
+          "meaningVi": "tàu hỏa",
+          "tokens": [
+            "火车"
+          ]
+        },
+        {
+          "zh": "上午七点",
+          "pinyin": "Shàngwǔ qī diǎn",
+          "meaningVi": "7 giờ sáng",
+          "tokens": [
+            "上午",
+            "七",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1",
+          "line": {
+            "zh": "我去医院。",
+            "pinyin": "Wǒ qù yīyuàn.",
+            "meaningVi": "Tôi đi đến bệnh viện.",
+            "tokens": [
+              "我",
+              "去",
+              "医院"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2",
+          "line": {
+            "zh": "坐火车。",
+            "pinyin": "Zuò huǒchē.",
+            "meaningVi": "Đi bằng tàu hỏa.",
+            "tokens": [
+              "坐",
+              "火车"
+            ]
+          }
+        },
+        {
+          "questionId": "Q3",
+          "line": {
+            "zh": "上午七点。",
+            "pinyin": "Shàngwǔ qī diǎn.",
+            "meaningVi": "7 giờ sáng.",
+            "tokens": [
+              "上午",
+              "七",
+              "点"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "我明天上午七点坐火车去医院。",
+        "pinyin": "Wǒ míngtiān shàngwǔ qī diǎn zuò huǒchē qù yīyuàn.",
+        "meaningVi": "Ngày mai tôi đi đến bệnh viện bằng tàu hỏa lúc 7 giờ sáng.",
+        "tokens": [
+          "我",
+          "明天",
+          "上午",
+          "七",
+          "点",
+          "坐",
+          "火车",
+          "去",
+          "医院"
+        ]
+      }
+    },
+    {
+      "id": "H",
+      "destination": "医院",
+      "transport": "火车",
+      "hour": 8,
+      "fields": [
+        {
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "zh": "火车",
+          "pinyin": "Huǒchē",
+          "meaningVi": "tàu hỏa",
+          "tokens": [
+            "火车"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1",
+          "line": {
+            "zh": "我去医院。",
+            "pinyin": "Wǒ qù yīyuàn.",
+            "meaningVi": "Tôi đi đến bệnh viện.",
+            "tokens": [
+              "我",
+              "去",
+              "医院"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2",
+          "line": {
+            "zh": "坐火车。",
+            "pinyin": "Zuò huǒchē.",
+            "meaningVi": "Đi bằng tàu hỏa.",
+            "tokens": [
+              "坐",
+              "火车"
+            ]
+          }
+        },
+        {
+          "questionId": "Q3",
+          "line": {
+            "zh": "上午八点。",
+            "pinyin": "Shàngwǔ bā diǎn.",
+            "meaningVi": "8 giờ sáng.",
+            "tokens": [
+              "上午",
+              "八",
+              "点"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "我明天上午八点坐火车去医院。",
+        "pinyin": "Wǒ míngtiān shàngwǔ bā diǎn zuò huǒchē qù yīyuàn.",
+        "meaningVi": "Ngày mai tôi đi đến bệnh viện bằng tàu hỏa lúc 8 giờ sáng.",
+        "tokens": [
+          "我",
+          "明天",
+          "上午",
+          "八",
+          "点",
+          "坐",
+          "火车",
+          "去",
+          "医院"
+        ]
+      }
+    }
+  ],
+  "reading": [
+    {
+      "id": "L1",
+      "transport": "火车",
+      "period": "上午",
+      "hour": 7,
+      "display": [
+        "火车",
+        "上午7点"
+      ],
+      "reading": [
+        {
+          "zh": "火车",
+          "pinyin": "Huǒchē",
+          "meaningVi": "tàu hỏa",
+          "tokens": [
+            "火车"
+          ]
+        },
+        {
+          "zh": "上午七点",
+          "pinyin": "Shàngwǔ qī diǎn",
+          "meaningVi": "7 giờ sáng",
+          "tokens": [
+            "上午",
+            "七",
+            "点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "transport": "火车",
+      "period": "上午",
+      "hour": 8,
+      "display": [
+        "火车",
+        "上午8点"
+      ],
+      "reading": [
+        {
+          "zh": "火车",
+          "pinyin": "Huǒchē",
+          "meaningVi": "tàu hỏa",
+          "tokens": [
+            "火车"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "transport": "火车",
+      "period": "晚上",
+      "hour": 7,
+      "display": [
+        "火车",
+        "晚上7点"
+      ],
+      "reading": [
+        {
+          "zh": "火车",
+          "pinyin": "Huǒchē",
+          "meaningVi": "tàu hỏa",
+          "tokens": [
+            "火车"
+          ]
+        },
+        {
+          "zh": "晚上七点",
+          "pinyin": "Wǎnshang qī diǎn",
+          "meaningVi": "7 giờ tối",
+          "tokens": [
+            "晚上",
+            "七",
+            "点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "transport": "火车",
+      "period": "晚上",
+      "hour": 8,
+      "display": [
+        "火车",
+        "晚上8点"
+      ],
+      "reading": [
+        {
+          "zh": "火车",
+          "pinyin": "Huǒchē",
+          "meaningVi": "tàu hỏa",
+          "tokens": [
+            "火车"
+          ]
+        },
+        {
+          "zh": "晚上八点",
+          "pinyin": "Wǎnshang bā diǎn",
+          "meaningVi": "8 giờ tối",
+          "tokens": [
+            "晚上",
+            "八",
+            "点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "transport": "飞机",
+      "period": "上午",
+      "hour": 7,
+      "display": [
+        "飞机",
+        "上午7点"
+      ],
+      "reading": [
+        {
+          "zh": "飞机",
+          "pinyin": "Fēijī",
+          "meaningVi": "máy bay",
+          "tokens": [
+            "飞机"
+          ]
+        },
+        {
+          "zh": "上午七点",
+          "pinyin": "Shàngwǔ qī diǎn",
+          "meaningVi": "7 giờ sáng",
+          "tokens": [
+            "上午",
+            "七",
+            "点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "transport": "飞机",
+      "period": "上午",
+      "hour": 8,
+      "display": [
+        "飞机",
+        "上午8点"
+      ],
+      "reading": [
+        {
+          "zh": "飞机",
+          "pinyin": "Fēijī",
+          "meaningVi": "máy bay",
+          "tokens": [
+            "飞机"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "transport": "飞机",
+      "period": "晚上",
+      "hour": 7,
+      "display": [
+        "飞机",
+        "晚上7点"
+      ],
+      "reading": [
+        {
+          "zh": "飞机",
+          "pinyin": "Fēijī",
+          "meaningVi": "máy bay",
+          "tokens": [
+            "飞机"
+          ]
+        },
+        {
+          "zh": "晚上七点",
+          "pinyin": "Wǎnshang qī diǎn",
+          "meaningVi": "7 giờ tối",
+          "tokens": [
+            "晚上",
+            "七",
+            "点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "transport": "飞机",
+      "period": "晚上",
+      "hour": 8,
+      "display": [
+        "飞机",
+        "晚上8点"
+      ],
+      "reading": [
+        {
+          "zh": "飞机",
+          "pinyin": "Fēijī",
+          "meaningVi": "máy bay",
+          "tokens": [
+            "飞机"
+          ]
+        },
+        {
+          "zh": "晚上八点",
+          "pinyin": "Wǎnshang bā diǎn",
+          "meaningVi": "8 giờ tối",
+          "tokens": [
+            "晚上",
+            "八",
+            "点"
+          ]
+        }
+      ]
+    }
+  ]
+}

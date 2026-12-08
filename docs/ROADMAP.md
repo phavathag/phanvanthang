@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 task bridge 09 — CT11 transport information and trip introduction
+
+- [x] CT11 18 exact lexical locators, 8 cards/24 replies/8 introductions, 8 separate reading displays; exact reconstructed Node core 75 lines/219 tokens and 24 negative controls PASS; 7 connector pins match; neutral packet byte hash.
+- [x] Exact parent #842/#843 4/4 jobs PASS including CT10 field kit and PWA/readback.
+- [ ] Verify new exact CI (full CLI/pin check), actual CT11 textual review and consider field kit and bounded coverage delta; learner/audio/device/rights/owner gates remain. [CT11](HSK1_TASK_BRIDGE_09.md).
+
+
 ## 2026-12-08 — HSK1 CT10 — actual text review adjudication and purchase/label practice field kit
 
 - [x] Actual CT10 pasted review: 6/6 prompts, 24/24 rows, 16/16 expanded replies and bases compatible, 8/8 labels/24 fields; structured private receipt, no raw hash or authenticated independence.
