@@ -134,6 +134,18 @@ jobs:
       - run: node scripts/check-hsk1-communicative-coverage.mjs --self-test
       - run: node scripts/check-hsk1-coverage-delta-ct08-11.mjs --self-test
       - run: node scripts/check-hsk1-coverage-delta-ct12.mjs --self-test
+      - run: node scripts/check-hsk1-coverage-chain.mjs --self-test
+      - name: Verify retired duplicate history paths stay absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(git ls-files -- '*_HISTORY_2026-12-07_0e8bcdf.md')"
+          if git grep -n -F -e '_HISTORY_2026-12-07_0e8bcdf' -- . ':!.github/workflows/alpha-ci.yml'; then
+            echo "Retired local history reference found; use immutable checkpoint URL."
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
       - run: node scripts/check-hsk1-task-bridge-06.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-07.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-08.mjs --self-test

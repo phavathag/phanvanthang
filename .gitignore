@@ -1,0 +1,16 @@
+# Local/generated material only; keep project source and pinned fixtures tracked.
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+/.local/
+/private-hsk/
+/reports-local/
+/artifacts-local/
+/.env
+/.env.local
