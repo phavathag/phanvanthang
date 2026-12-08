@@ -1,8 +1,12 @@
 # PROJECT_STATE
 
+## 2026-12-08 — CT16 compact school and after-class introduction draft
+
+[CT16 nguồn và bằng chứng](HSK1_TASK_BRIDGE_14.md): 21 official entries, 8 shared fact/model pairs, 16 cards/64 projections; 16 unique lines, 82 lexical token occurrences, 22 negative controls V8 PASS, 10 pins and exact neutral packet 6520 bytes. Chưa phản biện/kit, audio:null, chưa nhập/duyệt. Giữ 58P/1S/0G. Exact parent `d6b75469bca3561960740db5b71fb62c0793656d34a70975e5eb372b55bdc160` [#868](https://github.com/phavathag/phanvanthang/actions/runs/47976037315)/[#869](https://github.com/phavathag/phanvanthang/actions/runs/47976043126) 4/4 whole jobs completed/success: test 147173513142/147173529865, browser 147173512810/147173530274. Real Node coverage-chain, retired-file guard, CT15 exporter/exact ZIP and packet, accessibility/learning/PWA normal/update and sealed artifact readback PASS. New exact CI pending. Next actual CT16 review, compact kit, overlay, then bounded residual audit within 59 objectives.
+
 ## 2026-12-08 — CT15 review, compact field kit and coverage
 
-CT15 actual report received: 10/10 original pairs compatible, 16/16 cards, 80/80 fields, 16 sequence reviews; reviewer independence unverified. All flagged words HSK1; 面条儿 no.127 retained, accept 面条 as equivalent in context only, no extra mandatory vocabulary. Source/checker/packet unchanged, audio:null. [CT15 details](HSK1_TASK_BRIDGE_13.md#5-phản-biện-thực-nhận-bộ-thực-hành-tinh-gọn-và-độ-bao-phủ). Compact 26-entry kit, 12233 bytes, 59 projections/15 controls/25 hashes PASS local; 10 shared models and card map, no repeated model sheets; raw/receipt/ZIP outside repo. [CT15 overlay](HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT15.json): 58P/1S/0G, T07.3 S→P direct partial design only, T13.3 remains S. Shared checker core V8 PASS with 59 IDs/15 groups, 21 legacy controls +8 CT15 mutations rejected; exact new filesystem/pin CLI pending CI. Exact #864–867 all jobs PASS; #866/#867 exact CT15 Node/packet, chain, retired-file guard, browser PWA normal/update/sealed readback PASS. New exact CI pending. Next CT16 T13.3 (official scope and CT07/D02/GP03 audit), then bounded residual audit within all 59 objectives. No actual learner/audio/device/rights/owner acceptance, no import/approval/scoring/migration/merge/deploy.
+[Nguyên văn tại checkpoint d6b75469bca3](https://github.com/phavathag/phanvanthang/blob/d6b75469bca3561960740db5b71fb62c0793656d34a70975e5eb372b55bdc160/docs/PROJECT_STATE.md#2026-12-08--ct15-review-compact-field-kit-and-coverage).
 
 ## 2026-12-08 — CT15 compact meal and cooking-ability introduction draft
 

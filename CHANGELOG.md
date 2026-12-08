@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — CT16 compact school and after-class introduction draft
+
+- [CT16](docs/HSK1_TASK_BRIDGE_14.md): 21 terms, 8 shared pairs stored once, 16 cards/64 references; 22 controls V8 PASS, 10 pins and exact packet. No review/kit/audio/approval yet; 58P/1S/0G unchanged.
+- Exact parent `d6b75469bca3561960740db5b71fb62c0793656d34a70975e5eb372b55bdc160` [#868](https://github.com/phavathag/phanvanthang/actions/runs/47976037315)/[#869](https://github.com/phavathag/phanvanthang/actions/runs/47976043126) 4/4 whole jobs completed/success: test 147173513142/147173529865, browser 147173512810/147173530274. Real Node coverage-chain, retired-file guard, CT15 exporter/exact ZIP and packet, accessibility/learning/PWA normal/update and sealed artifact readback PASS. New exact CI pending. Runtime and prior pins unchanged; no merge/deploy.
+
 ## 2026-12-08 — CT15 review, compact field kit and coverage
 
 - CT15 actual report: 10 pairs/16 cards/80 fields compatible; retain 面条儿 official form and accept 面条 in context; no mandatory edits. Compact 26-entry kit exporter 59/15/25 checks PASS local. [Overlay CT15](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT15.json) 58P/1S/0G, shared checker V8 21 existing +8 target mutations PASS, no extra checker.
