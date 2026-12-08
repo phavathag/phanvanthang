@@ -1,0 +1,105 @@
+{
+  "format": "pvt-hsk1-communicative-coverage-delta-ct12-v1",
+  "status": "editorial-audit-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baseRevision": "c81bc2f6b5219c4b8247cc5ec664d07e3c2c19537c9b4d8465304e7b74b55601",
+  "scopeVi": "Bổ sung riêng CT12 trên baseline và overlay CT08–CT11 đã ghim. Không rà lại toàn bộ corpus, không đánh giá người học.",
+  "pins": [
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+      "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+      "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_10.json",
+      "gitBlob": "f6e738bda3aab3c37d1c2095b0012c48c1df408922ba2b6a6aa91fd3bb24b19e"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_10.md",
+      "gitBlob": "86904f7411347402caf03cce59c0bfddcb2f2dd0c307a2f96dc04b6ab307ebaf"
+    },
+    {
+      "path": "scripts/check-hsk1-task-bridge-10.mjs",
+      "gitBlob": "4db10747f9f60acd49ae09f0157405054dfb035c93c5e5745a6269c0371492c4"
+    },
+    {
+      "path": "scripts/export-hsk1-ct12-field-kit.py",
+      "gitBlob": "3994f80db1e98e760a1b717c8c14ecbb63150225fd69a60543dff67ab614a83a"
+    }
+  ],
+  "baselineCounts": {
+    "P": 41,
+    "S": 14,
+    "G": 4
+  },
+  "priorCounts": {
+    "P": 49,
+    "S": 9,
+    "G": 1
+  },
+  "effectiveCounts": {
+    "P": 52,
+    "S": 7,
+    "G": 0
+  },
+  "records": [
+    {
+      "id": "T05.3",
+      "activity": "CT12",
+      "from": "S",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "cards"
+      ],
+      "addedVi": "Lượt giới thiệu nơi chốn riêng từ một trong tám thẻ, có tên, mốc/phương vị trước–sau và kích thước.",
+      "remainingVi": "Dữ kiện cho sẵn, có thể đã tiếp xúc ở lượt hỏi; không đo nói tự phát hoặc sở thích, không đủ mọi đặc điểm nơi chốn."
+    },
+    {
+      "id": "T05.4",
+      "activity": "CT12",
+      "from": "G",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "signs"
+      ],
+      "addedVi": "Đọc riêng tám biển thông tin hai dòng, ba trường: nơi đích, mốc, phương vị; hai lựa chọn cho mỗi trường.",
+      "remainingVi": "Mẫu giả lập cần quy ước, không xác thực biển thật; bố cục, mã và tiếp xúc trước có thể gợi đáp; không có đa dạng hình thức hoặc lộ trình."
+    },
+    {
+      "id": "T08.4",
+      "activity": "CT12",
+      "from": "S",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "questions",
+        "cards"
+      ],
+      "addedVi": "Hỏi mở hoặc xác nhận vị trí trong bối cảnh tìm nơi; khi dự đoán sai, đáp và sửa vị trí theo thẻ kín.",
+      "remainingVi": "Chỉ bốn cấu hình vị trí; nơi cần tìm và mốc trường học cung cấp sẵn; một dạng hỏi/lượt, không ba dữ kiện độc lập; không đường nhiều bước, audio hoặc thử người học."
+    }
+  ],
+  "remainingNonDirect": [
+    "T02.3",
+    "T02.4",
+    "T07.3",
+    "T13.3",
+    "T14.1",
+    "T14.2",
+    "T14.3"
+  ],
+  "next": {
+    "activity": "CT13",
+    "targets": [
+      "T02.3",
+      "T02.4"
+    ],
+    "scopeVi": "Giới thiệu sự kiện và đọc thông báo công cộng giả lập; phân biệt lịch sự kiện với lịch học, dữ kiện cho sẵn và ngữ liệu độc lập. Chưa soạn."
+  }
+}

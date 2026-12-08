@@ -1,5 +1,13 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 bounded CT12 coverage delta and CT13 preflight
+
+- [x] #852/#853 whole jobs 4/4 PASS including CT12 exact field kit/packet and PWA/readback.
+- [x] CT12 bounded overlay 3 transitions, 52P/7S/0G; preserve baseline and CT08–11; 6 pins, 20 negative controls V8 core PASS.
+- [x] CT13 official group II and CT03/D04/GP03/S25/S40/CT03B preflight.
+- [ ] Verify exact CI; author CT13 T02.3/4 after exact lexical/grammar audit, neutral review and kit. Learner/audio/device/rights/owner gates remain. [CT12 delta](HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.md).
+
+
 ## 2026-12-08 — HSK1 CT12 — actual text review adjudication and location practice field kit
 
 - [x] Actual CT12 report, exact source/packet, private receipt; 6 questions, 24 fields/replies, 8 alternate introductions, 8 signs/24 fields compatible; independence unverified.

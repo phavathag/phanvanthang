@@ -133,6 +133,7 @@ jobs:
       - run: node scripts/check-hsk1-task-bridge-05.mjs --self-test
       - run: node scripts/check-hsk1-communicative-coverage.mjs --self-test
       - run: node scripts/check-hsk1-coverage-delta-ct08-11.mjs --self-test
+      - run: node scripts/check-hsk1-coverage-delta-ct12.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-06.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-07.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-08.mjs --self-test
