@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 CT12 — actual text review adjudication and location practice field kit
+
+- [x] Actual CT12 report, exact source/packet, private receipt; 6 questions, 24 fields/replies, 8 alternate introductions, 8 signs/24 fields compatible; independence unverified.
+- [x] Preserve original data; 58-file practice kit, 52 checks/14 controls/57 hashes PASS locally; #848–851 completed/success at workflow level.
+- [ ] Verify exact new CI; bounded CT12 delta, then CT13 event announcements after source/prior-material check. Learner/audio/device/rights/owner gates remain. [CT12 field kit](HSK1_TASK_BRIDGE_10.md#8-tiếp-nhận-phản-biện-và-bộ-thực-hành-ct12).
+
+
 ## 2026-12-08 — HSK1 task bridge 10 — CT12 signs, location confirmation and place introduction
 
 - [x] CT12 source checked: 17 official entries + 2 derived forms, 6 questions, 8 cards/24 replies/8 introductions, 8 mock signs; 26 negative controls V8 core PASS; 6 pins match; neutral packet locally reconstructed/readback.

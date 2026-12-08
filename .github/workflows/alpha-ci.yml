@@ -138,6 +138,13 @@ jobs:
       - run: node scripts/check-hsk1-task-bridge-08.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-09.mjs --self-test
       - run: node scripts/check-hsk1-task-bridge-10.mjs --self-test
+      - run: python3 -I -B -S scripts/export-hsk1-ct12-field-kit.py --self-test
+      - name: Verify CT12 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct12-field-kit.py --zip > "$kit_tmp/ct12.zip"
+          printf '%s  %s\n' '6ba86656c323f7b182969aa1e34339380e7e735e725937091083df1b3fe0d626' "$kit_tmp/ct12.zip" | sha256sum --check
       - name: Verify CT12 neutral review packet bytes
         run: |
           review_tmp=$(mktemp -d)
