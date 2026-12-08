@@ -1,10 +1,16 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 I5 partial semantic audit
+
+- [x] Exact I4 #950/#951 PASS (286/67 each).
+- [x] [I5 P01–P08](HSK1_SEMANTIC_AUDIT_I5_P01_P08.md): 66/300 author rechecked; 117 lines, 51/51 selected negative controls, all proposals unapplied.
+- [ ] Verify exact I5 tranche CI, then P09–P10 and subsequent batches; resolve contextual Pinyin and multi-POS scope, independent AI review (neutral packets separate), rights/audio/learner/IME/device/owner. No CT17/import/score/approve/migrate/merge/deploy. Dev.20.97, MASTER BLUEPRINT, 300/300 initial vocabulary, 246/246 recognition, 95/100 shared writing evidence, 66 R1 checks +8 candidates, 59P/0S/0G and release candidate unchanged.
+
 ## 2026-12-08 — HSK1 I4 integrated task evidence
 
 - [x] Exact I3 `74d94b4c0b4f3a94de0c11df148f8abf4829a1f98bfe70181b9df09a54b70cbd`: [#948 attempt 2](https://github.com/phavathag/phanvanthang/actions/runs/48081200126/attempts/2) / [#949 attempt 1](https://github.com/phavathag/phanvanthang/actions/runs/48081212982/attempts/1) both completed success (286 test / 67 browser steps each), native backup download, Hanzi normal/PWA, PWA update and sealed artifact readback. #948 attempt 1 cancelled during WebKit system dependency fetch before application regression; history retained. [Issue #3](https://github.com/phavathag/phanvanthang/issues/3) closed as verified QA mitigation; #944/#588 retained, historical root cause not proven. I4 CI pending at commit.
 - [x] [I4](HSK1_INTEGRATED_TASK_EVIDENCE_I4.md): 38/59 explicit task tags unchanged; 21 untagged IDs have bounded anchors (19 D, 2 H: T01.3/T12.3); 62 groups/175 reference occurrences, 10/10 negative controls, 30 source pins and 16 I1 batch pins rechecked. One preflight GP05 pin transcription corrected against exact Git blob; no source edits. Overlay replay 26 records/18 changes ends 59P/0S/0G unchanged. No tag application or overlay change.
-- [ ] Exact I4 CI; semantic/Pinyin/grammar review, independent AI and all release gates. P01–P04 author preflight local only; P05–P06 next. No CT17.
+- [x] Exact I4 #950/#951 PASS. Author semantic audit begun; independent and release gates remain pending.
 
 ## 2026-12-08 — HSK1 I3 evidence audit
 
