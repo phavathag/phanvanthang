@@ -1,8 +1,12 @@
 # PROJECT_STATE
 
+## 2026-12-08 — CT15 compact meal and cooking-ability introduction draft
+
+[CT15 nguồn và bằng chứng](HSK1_TASK_BRIDGE_13.md): 15 official entries, 10 shared fact/model pairs, 16 cards/80 projections; 20 unique lines, 22 negative controls V8 PASS, 9 pins, exact neutral packet 6436 bytes. Chưa phản biện, audio:null, chưa kit/nhập/duyệt. Giữ 57P/2S/0G. Exact parent `2ea8b7701431dd7ee5ce02017b8639420a48728dd0d252573f3a5d1b42004f39`, [#864](https://github.com/phavathag/phanvanthang/actions/runs/47972839900)/[#865](https://github.com/phavathag/phanvanthang/actions/runs/47972846413): 3/4 jobs completed/success at observation. test 147162931753 completed/success; browser 147162932147 in_progress; test 147162954870 completed/success; browser 147162955318 completed/success. Both test jobs PASS cumulative coverage-chain, retired history guard, CT14 exporter, exact kit ZIP and neutral packet. Browser jobs not all complete; no cross-SHA PASS. New exact CI pending. Next actual CT15 review, compact kit, overlay, then CT16.
+
 ## 2026-12-08 — CT14 review, compact field kit and coverage
 
-CT14 actual report received: 4 questions, 32 facts/models exact and compatible, 8 intro reviews; reviewer independence unverified. 上班 confirmed HSK1 official no.176 PDF84. Original source/checker/packet unchanged, audio:null. Read-only exporter and compact 30-entry kit (15048 bytes, 45 checks/14 controls/29 hashes PASS local); raw/receipt/ZIP outside repo. [CT14 details](HSK1_TASK_BRIDGE_12.md#5-phản-biện-thực-nhận-bộ-thực-hành-tinh-gọn-và-độ-bao-phủ). [CT14 overlay](HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT14.json) 57P/2S/0G, direct partial design only, including scripted listening not performed. Exact existing chain checker core run with CT13/14, 59 IDs/15 groups, 21 legacy controls +7 CT14 mutations rejected in V8; full new filesystem/pin CLI pending CI. No separate coverage checker. Exact #860/#861 4/4 whole jobs PASS; #862 whole jobs PASS, #863 test and browser accessibility/learning/PWA normal PASS, update/readback pending at last observation. New exact CI pending. Next CT15 T07.3, then CT16 T13.3. No actual learner/audio/device/rights/owner acceptance, no import/approval/scoring/migration/merge/deploy.
+[Nguyên văn tại checkpoint 2ea8b7701431](https://github.com/phavathag/phanvanthang/blob/2ea8b7701431dd7ee5ce02017b8639420a48728dd0d252573f3a5d1b42004f39/docs/PROJECT_STATE.md#2026-12-08--ct14-review-compact-field-kit-and-coverage).
 
 ## 2026-12-08 — CT14 work information draft
 

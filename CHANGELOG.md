@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — CT15 compact meal and cooking-ability introduction draft
+
+- [CT15](docs/HSK1_TASK_BRIDGE_13.md): 15 terms, 10 fact/model pairs stored once, 16 cards/80 references; 22 controls V8 PASS, 9 pins and exact neutral projection. No audio, kit, review or approval yet; 57P/2S/0G unchanged.
+- Exact parent `2ea8b7701431dd7ee5ce02017b8639420a48728dd0d252573f3a5d1b42004f39`, [#864](https://github.com/phavathag/phanvanthang/actions/runs/47972839900)/[#865](https://github.com/phavathag/phanvanthang/actions/runs/47972846413): 3/4 jobs completed/success at observation. test 147162931753 completed/success; browser 147162932147 in_progress; test 147162954870 completed/success; browser 147162955318 completed/success. Both test jobs PASS cumulative coverage-chain, retired history guard, CT14 exporter, exact kit ZIP and neutral packet. Browser jobs not all complete; no cross-SHA PASS. New exact CI pending. Runtime and earlier pins unchanged; no merge/deploy.
+
 ## 2026-12-08 — CT14 review, compact field kit and coverage
 
 - CT14 received report, 上班 confirmed HSK1; preserve exact source/checker/packet. Add compact 30-entry kit exporter, 45/14/29 checks PASS local. Add [CT14 overlay](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT14.json), 57P/2S/0G, shared checker V8 PASS (21 existing and 7 CT14 mutations); no extra checker.
