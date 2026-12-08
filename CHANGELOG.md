@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P09/P10 author-side lesson draft
+
+- [Lessons](docs/HSK1_SEQUENCE_P09_P10.md) / [JSON](docs/HSK1_SEQUENCE_P09_P10.json): 16 targets/7 recognition/5 writing, 34 lines, 16 questions, 14 time/ordinal projections, 8 role cards, 4 reading/12 checks/7 grammar checks, 27 negative controls. 141/300 initial content only. #892/#893 full PASS, new CI pending. Next P09/P10 R2; no import/approval/runtime/merge/deploy.
+
 ## 2026-12-08 — HSK1 P07/P08 R2 number and position review
 
 - [R2](docs/HSK1_SEQUENCE_P07_P08.md#9-r2--rà-soát-số-lượng-và-phương-vị): 17 vocab/15 recognition/10 shared writing, 33 lines/17 numeral examples, 4 half cases, 10 role cards/2 scenes, 4 reading cards/12 checks and 6 grammar checks; neutral context, stable options/keys; 27 negatives. #888–891 full PASS, new CI pending. No independent/audio/learner/approval/import. Next P09/P10.

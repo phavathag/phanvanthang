@@ -36,8 +36,10 @@
 - [x] [P07/P08 draft](HSK1_SEQUENCE_P07_P08.md): 17 words/31 lines/11 numeral examples/17 questions/8 role cards, 15 recognition/10 shared writing, 4 reading/12 checks/6 R1 checks.
 - [x] #888/#889 and #890/#891 exact full PASS, 8/8 jobs.
 - [x] [P07/P08 R2](HSK1_SEQUENCE_P07_P08.md#9-r2--rà-soát-số-lượng-và-phương-vị): 33 lines, 17 numeral examples, 4 half cases, 10 transfer cards/2 scenes, 4 reading cards/12 checks, 6 grammar checks; same-author only.
-- [ ] Verify R2 exact CI; actual independent evidence before new packets.
-- [ ] P09/P10 bounded source/prerequisite draft after review; no automatic CT17 or import.
+- [x] #892/#893 P07/P08 R2 exact full PASS, 4/4 jobs.
+- [x] [P09/P10 draft](HSK1_SEQUENCE_P09_P10.md): 16 words/34 lines/16 questions/8 role cards, 7 recognition/5 writing, 14 time/ordinal projections, 4 reading/12 checks/7 R1 checks.
+- [ ] Verify P09/P10 exact CI and bounded R2 linguistic/Pinyin/time/location review; actual independent evidence before new packets.
+- [ ] P11/P12 bounded source/prerequisite draft after review; no automatic CT17 or import.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 
 [Chi tiết](PROJECT_STATE.md) · [HANDOFF](HANDOFF.md).
