@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P13/P14 bounded sequence
+
+- [x] P11/P12 R2 exact #900/#901 and prior #898/#899 test/browser PASS.
+- [x] [P13/P14](HSK1_SEQUENCE_P13_P14.md) 17 source rows, 37 lines/17 keys, 8 roles/4 reading/12 checks/7 grammar, 28 V8 rejects; 174/300 initial content only.
+- [ ] Verify exact CI for this commit; same-author R2 before next bounded draft. Independent/rights/audio/learner/IME/device/owner gates pending; no import, approval or runtime change.
+
 ## 2026-12-08 — CT13 coverage and repository housekeeping
 
 - [x] Exact prior #858/#859 4/4 whole jobs PASS, CT13 field kit and PWA readback.
