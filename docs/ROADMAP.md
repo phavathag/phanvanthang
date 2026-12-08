@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 CT13 — actual text review adjudication, lexical level control and event practice field kit
+
+- [x] Actual CT13 report, source/packet and private receipt; 64 fields/64 bases, 16 context-compatible introductions, 8 notices/32 fields; 一起 HSK2, 见面 HSK3 verified official rows; no new mandatory model.
+- [x] Original source unchanged; 82-file practice kit, 76 checks/16 controls/81 hashes PASS locally; no above-level alternatives in kit. #856/#857 exact checker/packet PASS, browser pending at observation.
+- [ ] Verify both exact CI revisions; assess bounded CT13 overlay, then CT14 T14.1–3 after source and prior-material check. Learner/audio/device/rights/owner gates remain. [CT13 field kit](HSK1_TASK_BRIDGE_11.md#7-phản-biện-thực-nhận-kiểm-soát-cấp-từ-và-bộ-thực-hành-ct13).
+
+
 ## 2026-12-08 — HSK1 task bridge 11 — CT13 event introduction and public invitation notices
 
 - [x] CT13 source/lexical checks: 25 entries, 16 cards/64 fields/16 introductions, 8 notices/32 fields; 26 negative controls V8 PASS; 9 source pins, exact neutral byte projection/readback.
