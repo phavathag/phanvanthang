@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P25/P26 R2 arrival, taxi and ownership
+
+[R2](docs/HSK1_SEQUENCE_P25_P26.md): 15/17/1 source rows, 1 stroke code, 96 lines/15 stable keys (77 old), 96 lexical Pinyin projections, 45 selected boundary checks, 32 roles/16 pairs, 17 reading/65 checks, 16 R1 checks/3 checkpoints, 13 context contrasts, 40 V8 rejects. 268/300 initial content, not approval. #926/#927 exact test/browser PASS; R2 CI pending. Corrected morning arrival and taxi pair; ownership, garment price and location confirmation. Next P27/P28 after exact CI; no runtime/import/approval/merge/deploy.
+
 ## 2026-12-08 — HSK1 P25/P26 clothing, pets, travel and directions draft
 
 [Lessons](docs/HSK1_SEQUENCE_P25_P26.md) / [JSON](docs/HSK1_SEQUENCE_P25_P26.json): 15/17/1 source rows, 1 stroke code, 77 lines (67 utterances + 10 labels)/15 keys, 77 lexical Pinyin projections, 34 selected boundary checks, 26 roles/13 pairs, 10 reading/37 checks, 11 R1 checks/3 checkpoints, 9 context contrasts, 34 V8 rejects. 268/300 initial content, not approval. #924/#925 exact test/browser PASS; new CI pending. Next R2; no runtime/import/approval/merge/deploy.

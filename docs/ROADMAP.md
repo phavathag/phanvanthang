@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P25/P26 R2 review
+
+- [x] Exact #926/#927 test/browser PASS.
+- [x] [R2](HSK1_SEQUENCE_P25_P26.md): 15/17/1 source rows, 1 stroke code, 96 lines/15 stable keys (77 old), 96 lexical Pinyin projections, 45 selected boundary checks, 32 roles/16 pairs, 17 reading/65 checks, 16 R1 checks/3 checkpoints, 13 context contrasts, 40 V8 rejects. 268/300 initial content, not approval. #926/#927 exact test/browser PASS; R2 CI pending.
+- [ ] Verify exact R2 CI before P27/P28. Independent/rights/audio/learner/IME/device/owner gates pending; no import/runtime changes.
+
 ## 2026-12-08 — HSK1 P25/P26 bounded sequence
 
 - [x] Exact #924/#925 test/browser PASS.
