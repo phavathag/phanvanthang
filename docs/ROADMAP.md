@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 task bridge 08 — CT10 purchase intention, price, stock and labels
+
+- [x] CT10 IX: 19 words/readings, two buyer sheets, eight seller cards/16 replies and eight separate labels/24 fields, 23 V8 controls PASS; exact neutral packet.
+- [x] #836/#837 4/4 PASS; #838/#839 tests PASS, browsers pending at observation.
+- [ ] Verify new CI and actual CT10 textual review; CT11 transport, learner/audio/device/rights and owner gates. [CT10](HSK1_TASK_BRIDGE_08.md).
+
 ## 2026-12-08 — HSK1 CT09 — actual text review adjudication and weather practice field kit
 
 - [x] Actual CT09 review: 2/2 questions, 4/4 reports, 24/24 rows, 16/16 exact replies and bases compatible; private hash-bound receipt, independence not authenticated.

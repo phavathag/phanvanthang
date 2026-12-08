@@ -1,0 +1,655 @@
+{
+  "format": "pvt-hsk1-task-bridge-08-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activityId": "CT10",
+  "titleVi": "Hỏi giá, còn hàng và đọc nhãn",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "taskPdfPage": 7,
+    "taskPrintedPage": 4,
+    "taskGroup": 9,
+    "grammarPdfPages": [
+      386,
+      387,
+      388
+    ],
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "pins": [
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+        "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+      },
+      {
+        "path": "docs/HSK1_GUIDED_GRAMMAR_01.json",
+        "gitBlob": "77613ac5465ab0b97c13577f03cafdf09383e4aa10a43acf42aa47ace200e919"
+      },
+      {
+        "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+        "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_02.json",
+        "gitBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_04.json",
+        "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_02.json",
+        "gitBlob": "8da94e84366a3f3b879fbb3e7648f0ea0ef07a78e4136b75ba74bf940713c468"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_05.json",
+        "gitBlob": "49e141b487cbc11feb6d903bce27f778e44c05fa05f91989179e2e3509e986ef"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_06.json",
+        "gitBlob": "548dd7b8e364ab84e5e2d721e5db77b12b9759fdcc1d0f714ca3320f75e9d569"
+      }
+    ]
+  },
+  "scenarioRuleVi": "Cửa hàng giả định có một mẫu sách và một mẫu cốc. Mỗi lượt chỉ hỏi một mẫu đã được xác định chung; người mua muốn tìm mua một đơn vị, người bán có bảng giá niêm yết và tình trạng hàng riêng. Giá vẫn có thể được báo khi mẫu hết hàng; không suy giá từ tồn kho, không có giao dịch thật. Lượt đọc nhãn tách riêng: ba dòng lần lượt là tên hàng, giá một đơn vị bằng nhân dân tệ và ngày cập nhật nhãn giả định (không có năm). Không suy là ngày sản xuất, hạn dùng hoặc hôm nay. Nhãn không cho biết tồn kho; không suy còn hàng từ giá.",
+  "roleInstructionVi": "Người tổ chức chọn kín một thẻ A–H; người mua chỉ nhận tên mẫu cần hỏi và phiếu của mẫu đó, người bán xem riêng toàn bộ thẻ. Người mua nói ý định mua, hỏi giá trước rồi hỏi còn hàng; người bán chỉ trả lời dữ kiện đang hỏi. Người mua ghi trước khi xem thẻ: giá, đơn vị, còn hàng/không, nguồn nghe được/suy ra/chưa rõ; ghi trợ giúp và tiết lộ sớm. Ý định mua không xác nhận đã mua. Sau đó chọn riêng một nhãn L1–L8, ưu tiên tên/giá khác lượt nghe nếu có thể; người học ghi tên, giá/đơn vị và tháng/ngày trước khi xem nghĩa, ghi đã biết trước và trợ giúp. Không đọc bảng tổng hợp; không chấm điểm hay ép nguyên văn. Lời nói và tên mẫu được gợi ý, không phải kiểm tra tự phát hoặc đọc độc lập ngữ liệu mới.",
+  "vocabulary": [
+    {
+      "hanzi": "书",
+      "officialSerial": 190,
+      "pdfPage": 84,
+      "pinyin": "shū",
+      "cedictLine": 54575,
+      "cedictReading": "shu1",
+      "meaningVi": "sách"
+    },
+    {
+      "hanzi": "杯子",
+      "officialSerial": 9,
+      "pdfPage": 80,
+      "pinyin": "bēizi",
+      "cedictLine": 56379,
+      "cedictReading": "bei1 zi5",
+      "meaningVi": "cốc, ly"
+    },
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "想",
+      "officialSerial": 233,
+      "pdfPage": 85,
+      "pinyin": "xiǎng",
+      "cedictLine": 42623,
+      "cedictReading": "xiang3",
+      "meaningVi": "muốn, có ý định"
+    },
+    {
+      "hanzi": "买",
+      "officialSerial": 116,
+      "pdfPage": 82,
+      "pinyin": "mǎi",
+      "cedictLine": 103705,
+      "cedictReading": "mai3",
+      "meaningVi": "mua"
+    },
+    {
+      "hanzi": "一",
+      "officialSerial": 254,
+      "pdfPage": 86,
+      "pinyin": "yī",
+      "cedictLine": 372,
+      "cedictReading": "yi1",
+      "meaningVi": "một"
+    },
+    {
+      "hanzi": "本",
+      "officialSerial": 10,
+      "pdfPage": 80,
+      "pinyin": "běn",
+      "cedictLine": 55849,
+      "cedictReading": "ben3",
+      "meaningVi": "lượng từ cho sách"
+    },
+    {
+      "hanzi": "个",
+      "officialSerial": 60,
+      "pdfPage": 81,
+      "pinyin": "gè",
+      "cedictLine": 8581,
+      "cedictReading": "ge4",
+      "meaningVi": "lượng từ cho cốc trong bài"
+    },
+    {
+      "hanzi": "多少",
+      "officialSerial": 47,
+      "pdfPage": 81,
+      "pinyin": "duōshao",
+      "cedictLine": 27436,
+      "cedictReading": "duo1 shao5",
+      "meaningVi": "bao nhiêu"
+    },
+    {
+      "hanzi": "钱",
+      "officialSerial": 164,
+      "pdfPage": 84,
+      "pinyin": "qián",
+      "cedictLine": 112453,
+      "cedictReading": "qian2",
+      "meaningVi": "tiền"
+    },
+    {
+      "hanzi": "有",
+      "officialSerial": 263,
+      "pdfPage": 86,
+      "pinyin": "yǒu",
+      "cedictLine": 55013,
+      "cedictReading": "you3",
+      "meaningVi": "có, còn hàng trong ngữ cảnh"
+    },
+    {
+      "hanzi": "没有",
+      "officialSerial": 122,
+      "pdfPage": 83,
+      "pinyin": "méiyǒu",
+      "cedictLine": 63387,
+      "cedictReading": "mei2 you3",
+      "meaningVi": "không có, không còn hàng trong ngữ cảnh"
+    },
+    {
+      "hanzi": "吗",
+      "officialSerial": 115,
+      "pdfPage": 82,
+      "pinyin": "ma",
+      "cedictLine": 23039,
+      "cedictReading": "ma5",
+      "meaningVi": "trợ từ hỏi có/không"
+    },
+    {
+      "hanzi": "五",
+      "officialSerial": 223,
+      "pdfPage": 85,
+      "pinyin": "wǔ",
+      "cedictLine": 4984,
+      "cedictReading": "wu3",
+      "meaningVi": "năm"
+    },
+    {
+      "hanzi": "八",
+      "officialSerial": 2,
+      "pdfPage": 80,
+      "pinyin": "bā",
+      "cedictLine": 11615,
+      "cedictReading": "ba1",
+      "meaningVi": "tám"
+    },
+    {
+      "hanzi": "元",
+      "officialSerial": 268,
+      "pdfPage": 86,
+      "pinyin": "yuán",
+      "cedictLine": 10361,
+      "cedictReading": "yuan2",
+      "meaningVi": "đơn vị tiền tệ nhân dân tệ trong bài"
+    },
+    {
+      "hanzi": "月",
+      "officialSerial": 269,
+      "pdfPage": 86,
+      "pinyin": "yuè",
+      "cedictLine": 54911,
+      "cedictReading": "yue4",
+      "meaningVi": "tháng"
+    },
+    {
+      "hanzi": "日",
+      "officialSerial": 172,
+      "pdfPage": 84,
+      "pinyin": "rì",
+      "cedictLine": 52683,
+      "cedictReading": "ri4",
+      "meaningVi": "ngày trong tháng"
+    },
+    {
+      "hanzi": "二",
+      "officialSerial": 49,
+      "pdfPage": 81,
+      "pinyin": "èr",
+      "cedictLine": 4714,
+      "cedictReading": "er4",
+      "meaningVi": "hai"
+    }
+  ],
+  "buyers": [
+    {
+      "id": "B1",
+      "item": "book",
+      "name": {
+        "zh": "书",
+        "pinyin": "Shū",
+        "meaningVi": "sách",
+        "tokens": [
+          "书"
+        ]
+      },
+      "intention": {
+        "zh": "我想买一本书。",
+        "pinyin": "Wǒ xiǎng mǎi yī běn shū.",
+        "meaningVi": "Tôi muốn mua một quyển sách.",
+        "tokens": [
+          "我",
+          "想",
+          "买",
+          "一",
+          "本",
+          "书"
+        ]
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "line": {
+            "zh": "一本书多少钱？",
+            "pinyin": "Yī běn shū duōshao qián?",
+            "meaningVi": "Một quyển sách giá bao nhiêu?",
+            "tokens": [
+              "一",
+              "本",
+              "书",
+              "多少",
+              "钱"
+            ]
+          }
+        },
+        {
+          "id": "Q2",
+          "line": {
+            "zh": "有书吗？",
+            "pinyin": "Yǒu shū ma?",
+            "meaningVi": "Có sách không?",
+            "tokens": [
+              "有",
+              "书",
+              "吗"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "item": "cup",
+      "name": {
+        "zh": "杯子",
+        "pinyin": "Bēizi",
+        "meaningVi": "cốc",
+        "tokens": [
+          "杯子"
+        ]
+      },
+      "intention": {
+        "zh": "我想买一个杯子。",
+        "pinyin": "Wǒ xiǎng mǎi yī gè bēizi.",
+        "meaningVi": "Tôi muốn mua một cái cốc.",
+        "tokens": [
+          "我",
+          "想",
+          "买",
+          "一",
+          "个",
+          "杯子"
+        ]
+      },
+      "questions": [
+        {
+          "id": "Q1",
+          "line": {
+            "zh": "一个杯子多少钱？",
+            "pinyin": "Yī gè bēizi duōshao qián?",
+            "meaningVi": "Một cái cốc giá bao nhiêu?",
+            "tokens": [
+              "一",
+              "个",
+              "杯子",
+              "多少",
+              "钱"
+            ]
+          }
+        },
+        {
+          "id": "Q2",
+          "line": {
+            "zh": "有杯子吗？",
+            "pinyin": "Yǒu bēizi ma?",
+            "meaningVi": "Có cốc không?",
+            "tokens": [
+              "有",
+              "杯子",
+              "吗"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "id": "P1",
+      "yuan": 5,
+      "line": {
+        "zh": "五元。",
+        "pinyin": "Wǔ yuán.",
+        "meaningVi": "5 tệ.",
+        "tokens": [
+          "五",
+          "元"
+        ]
+      }
+    },
+    {
+      "id": "P2",
+      "yuan": 8,
+      "line": {
+        "zh": "八元。",
+        "pinyin": "Bā yuán.",
+        "meaningVi": "8 tệ.",
+        "tokens": [
+          "八",
+          "元"
+        ]
+      }
+    }
+  ],
+  "stocks": [
+    {
+      "id": "S1",
+      "available": true,
+      "line": {
+        "zh": "有。",
+        "pinyin": "Yǒu.",
+        "meaningVi": "Có hàng.",
+        "tokens": [
+          "有"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "available": false,
+      "line": {
+        "zh": "没有。",
+        "pinyin": "Méiyǒu.",
+        "meaningVi": "Không có hàng.",
+        "tokens": [
+          "没有"
+        ]
+      }
+    }
+  ],
+  "dates": [
+    {
+      "id": "D1",
+      "month": 5,
+      "day": 1,
+      "display": "5月1日",
+      "reading": {
+        "zh": "五月一日",
+        "pinyin": "Wǔ yuè yī rì",
+        "meaningVi": "Ngày 1 tháng 5.",
+        "tokens": [
+          "五",
+          "月",
+          "一",
+          "日"
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "month": 5,
+      "day": 2,
+      "display": "5月2日",
+      "reading": {
+        "zh": "五月二日",
+        "pinyin": "Wǔ yuè èr rì",
+        "meaningVi": "Ngày 2 tháng 5.",
+        "tokens": [
+          "五",
+          "月",
+          "二",
+          "日"
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "A",
+      "buyerId": "B1",
+      "priceId": "P1",
+      "stockId": "S1",
+      "models": [
+        {
+          "questionId": "Q1",
+          "priceId": "P1"
+        },
+        {
+          "questionId": "Q2",
+          "stockId": "S1"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "buyerId": "B1",
+      "priceId": "P1",
+      "stockId": "S2",
+      "models": [
+        {
+          "questionId": "Q1",
+          "priceId": "P1"
+        },
+        {
+          "questionId": "Q2",
+          "stockId": "S2"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "buyerId": "B1",
+      "priceId": "P2",
+      "stockId": "S1",
+      "models": [
+        {
+          "questionId": "Q1",
+          "priceId": "P2"
+        },
+        {
+          "questionId": "Q2",
+          "stockId": "S1"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "buyerId": "B1",
+      "priceId": "P2",
+      "stockId": "S2",
+      "models": [
+        {
+          "questionId": "Q1",
+          "priceId": "P2"
+        },
+        {
+          "questionId": "Q2",
+          "stockId": "S2"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "buyerId": "B2",
+      "priceId": "P1",
+      "stockId": "S1",
+      "models": [
+        {
+          "questionId": "Q1",
+          "priceId": "P1"
+        },
+        {
+          "questionId": "Q2",
+          "stockId": "S1"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "buyerId": "B2",
+      "priceId": "P1",
+      "stockId": "S2",
+      "models": [
+        {
+          "questionId": "Q1",
+          "priceId": "P1"
+        },
+        {
+          "questionId": "Q2",
+          "stockId": "S2"
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "buyerId": "B2",
+      "priceId": "P2",
+      "stockId": "S1",
+      "models": [
+        {
+          "questionId": "Q1",
+          "priceId": "P2"
+        },
+        {
+          "questionId": "Q2",
+          "stockId": "S1"
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "buyerId": "B2",
+      "priceId": "P2",
+      "stockId": "S2",
+      "models": [
+        {
+          "questionId": "Q1",
+          "priceId": "P2"
+        },
+        {
+          "questionId": "Q2",
+          "stockId": "S2"
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "L1",
+      "buyerId": "B1",
+      "priceId": "P1",
+      "dateId": "D1",
+      "display": [
+        "书",
+        "5元",
+        "5月1日"
+      ]
+    },
+    {
+      "id": "L2",
+      "buyerId": "B1",
+      "priceId": "P1",
+      "dateId": "D2",
+      "display": [
+        "书",
+        "5元",
+        "5月2日"
+      ]
+    },
+    {
+      "id": "L3",
+      "buyerId": "B1",
+      "priceId": "P2",
+      "dateId": "D1",
+      "display": [
+        "书",
+        "8元",
+        "5月1日"
+      ]
+    },
+    {
+      "id": "L4",
+      "buyerId": "B1",
+      "priceId": "P2",
+      "dateId": "D2",
+      "display": [
+        "书",
+        "8元",
+        "5月2日"
+      ]
+    },
+    {
+      "id": "L5",
+      "buyerId": "B2",
+      "priceId": "P1",
+      "dateId": "D1",
+      "display": [
+        "杯子",
+        "5元",
+        "5月1日"
+      ]
+    },
+    {
+      "id": "L6",
+      "buyerId": "B2",
+      "priceId": "P1",
+      "dateId": "D2",
+      "display": [
+        "杯子",
+        "5元",
+        "5月2日"
+      ]
+    },
+    {
+      "id": "L7",
+      "buyerId": "B2",
+      "priceId": "P2",
+      "dateId": "D1",
+      "display": [
+        "杯子",
+        "8元",
+        "5月1日"
+      ]
+    },
+    {
+      "id": "L8",
+      "buyerId": "B2",
+      "priceId": "P2",
+      "dateId": "D2",
+      "display": [
+        "杯子",
+        "8元",
+        "5月2日"
+      ]
+    }
+  ]
+}
