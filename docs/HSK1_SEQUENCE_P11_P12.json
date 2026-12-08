@@ -1,0 +1,2155 @@
+{
+  "format": "pvt-hsk1-sequence-lesson-draft-v1",
+  "status": "author-reviewed-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "84e324b31b5c57cf2652eda9133bf907954fa7feb48d7cf1fd5eca36ab156e50",
+  "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+  "priorDraftPins": {
+    "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "P03P04": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+    "P05P06": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+    "P07P08": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+    "P09P10": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1"
+  },
+  "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+  "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+  "policyVi": "Official number là locator Project. Không learner ID, không nhập. 16 mục từ độc lập; năm/tháng/ngày và 星期+ số là tổ hợp, không thêm target. Pinyin ứng viên thanh gốc, ghi chú biến điệu chọn lọc, không chấm âm hoặc khoảng trắng. Lịch giả định, không thu ngày sinh thật.",
+  "support": [],
+  "words": [
+    {
+      "officialNumber": 149,
+      "hanzi": "年",
+      "sourceHeadword": "年",
+      "pinyin": "nián",
+      "pos": "名、量",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 38027,
+        "readingRaw": "nian2"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/年",
+      "meaningVi": "Năm.",
+      "usageVi": "Đơn vị năm (两年) hoặc mốc năm (二零二八年). Năm lịch đọc từng chữ số, thời lượng đọc theo số đếm; không dạy họ Nián.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 207,
+      "hanzi": "天",
+      "sourceHeadword": "天",
+      "pinyin": "tiān",
+      "pos": "名、量",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 28724,
+        "readingRaw": "tian1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/天",
+      "meaningVi": "Ngày; trời.",
+      "usageVi": "Trong bài dùng đơn vị số ngày (三天), và thành tố trong 今天/星期天; nghĩa trời chỉ nhận biết, chưa có mẫu sản xuất riêng. Không đồng nhất 三天 với ngày mùng ba.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 93,
+      "hanzi": "今年",
+      "sourceHeadword": "今年",
+      "pinyin": "jīnnián",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 6128,
+        "readingRaw": "jin1 nian2"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/今年",
+      "meaningVi": "Năm nay.",
+      "usageVi": "Năm của mốc nói đã cho; không tự gắn năm hiện tại thật. Năm giả định 2028 thì 今年 = 2028.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 129,
+      "hanzi": "明年",
+      "sourceHeadword": "明年",
+      "pinyin": "míngnián",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 53119,
+        "readingRaw": "ming2 nian2"
+      },
+      "chineseDictionaryUrl": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=4883",
+      "meaningVi": "Năm sau.",
+      "usageVi": "Năm lịch tiếp sau 今年, không phải đúng 365 ngày sau. PDF no.129, phân biệt 明天 no.130 đã học.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 168,
+      "hanzi": "去年",
+      "sourceHeadword": "去年",
+      "pinyin": "qùnián",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 18127,
+        "readingRaw": "qu4 nian2"
+      },
+      "chineseDictionaryUrl": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=25954",
+      "meaningVi": "Năm ngoái.",
+      "usageVi": "Năm lịch ngay trước năm mốc; không phải bất kỳ thời điểm quá khứ. Giữ nián thanh 2 theo PDF/CEDICT, có nguồn ghi biến thể nhẹ nian.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 172,
+      "hanzi": "日",
+      "sourceHeadword": "日",
+      "pinyin": "rì",
+      "pos": "量、（名）",
+      "levelLabel": "1（4）",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 52683,
+        "readingRaw": "ri4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/日",
+      "meaningVi": "Ngày (trong ngày tháng).",
+      "usageVi": "Dùng sau số ngày trong tháng; 日 thường gặp văn viết/lịch/thông báo, 号 thường gặp lời nói, cả hai có thể dùng. Danh từ cấp phụ 4, không mở nghĩa mặt trời hoặc nghĩa ngoài phạm vi.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 244,
+      "hanzi": "星期日",
+      "sourceHeadword": "星期日",
+      "pinyin": "xīngqīrì",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 53334,
+        "readingRaw": "Xing1 qi1 ri4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/星期日",
+      "meaningVi": "Chủ nhật.",
+      "usageVi": "Cùng ngày với 星期天; thường gặp lịch/thông báo, cũng có thể dùng trong nói. Không tự suy ngày nghỉ hoặc chọn ngày đầu/cuối tuần theo văn hóa. PDF qī, không đổi qí theo từ điển Đài Loan.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 245,
+      "hanzi": "星期天",
+      "sourceHeadword": "星期天",
+      "pinyin": "xīngqītiān",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 53332,
+        "readingRaw": "Xing1 qi1 tian1"
+      },
+      "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=110420&la=0&powerMode=0",
+      "meaningVi": "Chủ nhật.",
+      "usageVi": "Cùng nghĩa ngày trong tuần với 星期日, hay gặp hội thoại; không giới hạn riêng khẩu ngữ. Không dùng 星期七 làm dạng đích.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 5,
+      "hanzi": "白天",
+      "sourceHeadword": "白天",
+      "pinyin": "báitiān",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 76712,
+        "readingRaw": "bai2 tian1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/白天",
+      "meaningVi": "Ban ngày.",
+      "usageVi": "Khoảng có ánh sáng ban ngày, không đồng nghĩa chỉ buổi sáng; có thể bao gồm buổi trưa/chiều. Không quy định giờ cứng theo mọi mùa/nơi.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 178,
+      "hanzi": "上午",
+      "sourceHeadword": "上午",
+      "pinyin": "shàngwǔ",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 1621,
+        "readingRaw": "shang4 wu3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/上午",
+      "meaningVi": "Buổi sáng (trước trưa).",
+      "usageVi": "Dùng 上午八点 trong lịch; có vùng nghĩa chồng lấp 早上. Không bắt buộc ranh giới giờ giữa 早上/上午.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 229,
+      "hanzi": "下午",
+      "sourceHeadword": "下午",
+      "pinyin": "xiàwǔ",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 1930,
+        "readingRaw": "xia4 wu3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/下午",
+      "meaningVi": "Buổi chiều.",
+      "usageVi": "Dùng 下午三点 chỉ 15:00 trong cảnh thông thường; không gán ranh giới kết thúc cố định.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 217,
+      "hanzi": "晚上",
+      "sourceHeadword": "晚上",
+      "pinyin": "wǎnshang",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 53727,
+        "readingRaw": "wan3 shang5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/晚上",
+      "meaningVi": "Buổi tối, ban đêm (theo ngữ cảnh).",
+      "usageVi": "PDF/CEDICT âm cuối nhẹ shang; 汉典 header shàng, giữ dạng PDF và ghi biến thể. 晚上八点 = 20:00 trong lịch mẫu, không định nghĩa toàn bộ ban đêm.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 291,
+      "hanzi": "中午",
+      "sourceHeadword": "中午",
+      "pinyin": "zhōngwǔ",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 3309,
+        "readingRaw": "zhong1 wu3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/中午",
+      "meaningVi": "Buổi trưa, khoảng giữa ngày.",
+      "usageVi": "中午十二点 = 12:00 trong cảnh; 中午 là khoảng quanh giữa ngày, không chỉ đúng 12:00.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 273,
+      "hanzi": "早",
+      "sourceHeadword": "早",
+      "pinyin": "zǎo",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 52863,
+        "readingRaw": "zao3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/早",
+      "meaningVi": "Sớm.",
+      "usageVi": "Tính từ sớm so với mốc/kỳ vọng, 八点太早 trong lịch hẹn cụ thể. Không đồng nhất với danh từ 早上; chức năng khác của từ để ngoài bài.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 215,
+      "hanzi": "晚",
+      "sourceHeadword": "晚",
+      "pinyin": "wǎn",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 53726,
+        "readingRaw": "wan3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/晚",
+      "meaningVi": "Muộn, trễ.",
+      "usageVi": "Tính từ muộn so với mốc/kỳ vọng, 八点太晚 trong lịch khác. Không mặc định 8 giờ luôn muộn; không đồng nhất với 晚上.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 275,
+      "hanzi": "早上",
+      "sourceHeadword": "早上",
+      "pinyin": "zǎoshang",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 52865,
+        "readingRaw": "zao3 shang5"
+      },
+      "chineseDictionaryUrl": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=37147&la=0&powerMode=0",
+      "meaningVi": "Buổi sáng, sáng sớm.",
+      "usageVi": "PDF/CEDICT shang nhẹ; MOE ghi cả shàng/shang. Dùng 早上七点 trong cảnh thông thường, không cấm 上午七点.",
+      "review": "author-source-checked-draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E01",
+      "tokens": [
+        111,
+        149
+      ],
+      "hanzi": "两年",
+      "pinyinOrthographyCandidate": "Liǎng nián",
+      "pinyinTeaching": "Liǎng nián",
+      "meaningVi": "Hai năm.",
+      "contextVi": "Khoảng hai năm, không phải năm lịch có số 2.",
+      "speechNoteVi": "Số và đơn vị tách; liǎng thanh 3.",
+      "lineKind": "phrase",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 149,
+      "targetRole": "token"
+    },
+    {
+      "id": "E02",
+      "tokens": [
+        173,
+        207
+      ],
+      "hanzi": "三天",
+      "pinyinOrthographyCandidate": "Sān tiān",
+      "pinyinTeaching": "Sān tiān",
+      "meaningVi": "Ba ngày.",
+      "contextVi": "Khoảng ba ngày, không phải ngày mùng ba.",
+      "speechNoteVi": "sān/tiān thanh 1.",
+      "lineKind": "phrase",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 207,
+      "targetRole": "token"
+    },
+    {
+      "id": "E03",
+      "tokens": [
+        93,
+        188,
+        49,
+        112,
+        49,
+        2,
+        149,
+        "。"
+      ],
+      "hanzi": "今年是二零二八年。",
+      "pinyinOrthographyCandidate": "Jīnnián shì èr líng èr bā nián.",
+      "pinyinTeaching": "Jīnnián shì èr líng èr bā nián.",
+      "meaningVi": "Năm nay là năm 2028.",
+      "contextVi": "Mốc lịch giả định 2028; không phải năm hiện tại thật.",
+      "speechNoteVi": "Năm lịch đọc từng chữ số; dùng 二, không dùng 两 ở hàng chữ số.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 93,
+      "targetRole": "token"
+    },
+    {
+      "id": "E04",
+      "tokens": [
+        129,
+        221,
+        249,
+        69,
+        "。"
+      ],
+      "hanzi": "明年我学习汉语。",
+      "pinyinOrthographyCandidate": "Míngnián wǒ xuéxí Hànyǔ.",
+      "pinyinTeaching": "Míngnián wǒ xuéxí Hànyǔ.",
+      "meaningVi": "Năm sau tôi học tiếng Trung.",
+      "contextVi": "Kế hoạch năm sau của vai; không khẳng định đã thực hiện.",
+      "speechNoteVi": "míngnián thanh 2+2, phân biệt míngtiān.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 129,
+      "targetRole": "token"
+    },
+    {
+      "id": "E05",
+      "tokens": [
+        168,
+        221,
+        188,
+        248,
+        "。"
+      ],
+      "hanzi": "去年我是学生。",
+      "pinyinOrthographyCandidate": "Qùnián wǒ shì xuéshēng.",
+      "pinyinTeaching": "Qùnián wǒ shì xuéshēng.",
+      "meaningVi": "Năm ngoái tôi là học sinh.",
+      "contextVi": "Vai nói về năm trước; không suy hiện tại không còn là học sinh.",
+      "speechNoteVi": "qùnián 4+2 theo PDF; có nguồn nian nhẹ.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 168,
+      "targetRole": "token"
+    },
+    {
+      "id": "E06",
+      "tokens": [
+        94,
+        49,
+        269,
+        49,
+        184,
+        160,
+        172,
+        "。"
+      ],
+      "hanzi": "今天二月二十七日。",
+      "pinyinOrthographyCandidate": "Jīntiān èr yuè èrshíqī rì.",
+      "pinyinTeaching": "Jīntiān èr yuè èrshíqī rì.",
+      "meaningVi": "Hôm nay là ngày 27 tháng 2.",
+      "contextVi": "Lịch giả định 2028-02-27; câu không tự nêu năm.",
+      "speechNoteVi": "èrshíqī nối; rì thanh 4, không đọc tiếng Việt ri.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 172,
+      "targetRole": "token"
+    },
+    {
+      "id": "E07",
+      "tokens": [
+        94,
+        244,
+        "。"
+      ],
+      "hanzi": "今天星期日。",
+      "pinyinOrthographyCandidate": "Jīntiān xīngqīrì.",
+      "pinyinTeaching": "Jīntiān xīngqīrì.",
+      "meaningVi": "Hôm nay là chủ nhật.",
+      "contextVi": "Lịch giả định 2028-02-27.",
+      "speechNoteVi": "qī thanh 1 theo PDF/CEDICT; không dùng qí từ phương ngữ khác làm khóa sai.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 244,
+      "targetRole": "token"
+    },
+    {
+      "id": "E08",
+      "tokens": [
+        130,
+        245,
+        "。"
+      ],
+      "hanzi": "明天星期天。",
+      "pinyinOrthographyCandidate": "Míngtiān xīngqītiān.",
+      "pinyinTeaching": "Míngtiān xīngqītiān.",
+      "meaningVi": "Ngày mai là chủ nhật.",
+      "contextVi": "Lịch khác, mốc 2028-02-26; không ghép với cảnh E07 như cùng hôm nay.",
+      "speechNoteVi": "qī thanh 1; tiān thanh 1.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 245,
+      "targetRole": "token"
+    },
+    {
+      "id": "E09",
+      "tokens": [
+        5,
+        221,
+        272,
+        250,
+        "。"
+      ],
+      "hanzi": "白天我在学校。",
+      "pinyinOrthographyCandidate": "Báitiān wǒ zài xuéxiào.",
+      "pinyinTeaching": "Báitiān wǒ zài xuéxiào.",
+      "meaningVi": "Ban ngày tôi ở trường.",
+      "contextVi": "Vai nói lịch sinh hoạt ban ngày, không suy ở trường cả ngày.",
+      "speechNoteVi": "bái 2, tiān 1.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 5,
+      "targetRole": "token"
+    },
+    {
+      "id": "E10",
+      "tokens": [
+        222,
+        130,
+        178,
+        2,
+        33,
+        88,
+        "。"
+      ],
+      "hanzi": "我们明天上午八点见。",
+      "pinyinOrthographyCandidate": "Wǒmen míngtiān shàngwǔ bā diǎn jiàn.",
+      "pinyinTeaching": "Wǒmen míngtiān shàngwǔ bā diǎn jiàn.",
+      "meaningVi": "Ngày mai chúng ta gặp lúc tám giờ sáng.",
+      "contextVi": "Giờ hẹn 08:00 ngày mai, lịch hư cấu.",
+      "speechNoteVi": "shàngwǔ 4+3, men nhẹ.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 178,
+      "targetRole": "token"
+    },
+    {
+      "id": "E11",
+      "tokens": [
+        222,
+        130,
+        229,
+        173,
+        33,
+        88,
+        "。"
+      ],
+      "hanzi": "我们明天下午三点见。",
+      "pinyinOrthographyCandidate": "Wǒmen míngtiān xiàwǔ sān diǎn jiàn.",
+      "pinyinTeaching": "Wǒmen míngtiān xiàwǔ sān diǎn jiàn.",
+      "meaningVi": "Ngày mai chúng ta gặp lúc ba giờ chiều.",
+      "contextVi": "Giờ hẹn 15:00 ngày mai.",
+      "speechNoteVi": "xiàwǔ 4+3.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 229,
+      "targetRole": "token"
+    },
+    {
+      "id": "E12",
+      "tokens": [
+        222,
+        130,
+        217,
+        2,
+        33,
+        88,
+        "。"
+      ],
+      "hanzi": "我们明天晚上八点见。",
+      "pinyinOrthographyCandidate": "Wǒmen míngtiān wǎnshang bā diǎn jiàn.",
+      "pinyinTeaching": "Wǒmen míngtiān wǎnshang bā diǎn jiàn.",
+      "meaningVi": "Ngày mai chúng ta gặp lúc tám giờ tối.",
+      "contextVi": "Giờ hẹn 20:00 ngày mai.",
+      "speechNoteVi": "shang nhẹ theo PDF/CEDICT; không gán mọi 上 nhẹ.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 217,
+      "targetRole": "token"
+    },
+    {
+      "id": "E13",
+      "tokens": [
+        222,
+        130,
+        291,
+        184,
+        49,
+        33,
+        88,
+        "。"
+      ],
+      "hanzi": "我们明天中午十二点见。",
+      "pinyinOrthographyCandidate": "Wǒmen míngtiān zhōngwǔ shí'èr diǎn jiàn.",
+      "pinyinTeaching": "Wǒmen míngtiān zhōngwǔ shí'èr diǎn jiàn.",
+      "meaningVi": "Ngày mai chúng ta gặp lúc mười hai giờ trưa.",
+      "contextVi": "Giờ hẹn 12:00 ngày mai.",
+      "speechNoteVi": "shí'èr dùng dấu cách âm; zhōngwǔ 1+3.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 291,
+      "targetRole": "token"
+    },
+    {
+      "id": "E14",
+      "tokens": [
+        2,
+        33,
+        206,
+        273,
+        "。"
+      ],
+      "hanzi": "八点太早。",
+      "pinyinOrthographyCandidate": "Bā diǎn tài zǎo.",
+      "pinyinTeaching": "Bā diǎn tài zǎo.",
+      "meaningVi": "Tám giờ quá sớm.",
+      "contextVi": "Cảnh hẹn giả định: người nói chỉ thuận tiện sau 9 giờ sáng, đang nói về 8 giờ sáng.",
+      "speechNoteVi": "zǎo thanh 3; 太 + tính từ, không tự gán giờ 8 luôn sớm.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 273,
+      "targetRole": "token"
+    },
+    {
+      "id": "E15",
+      "tokens": [
+        2,
+        33,
+        206,
+        215,
+        "。"
+      ],
+      "hanzi": "八点太晚。",
+      "pinyinOrthographyCandidate": "Bā diǎn tài wǎn.",
+      "pinyinTeaching": "Bā diǎn tài wǎn.",
+      "meaningVi": "Tám giờ quá muộn.",
+      "contextVi": "Cảnh hẹn khác: người nói chỉ thuận tiện trước 7 giờ tối, đang nói về 8 giờ tối.",
+      "speechNoteVi": "wǎn thanh 3; không suy muộn từ số 8 nếu thiếu ngữ cảnh.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 215,
+      "targetRole": "token"
+    },
+    {
+      "id": "E16",
+      "tokens": [
+        221,
+        94,
+        275,
+        160,
+        33,
+        249,
+        "。"
+      ],
+      "hanzi": "我今天早上七点学习。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān zǎoshang qī diǎn xuéxí.",
+      "pinyinTeaching": "Wǒ jīntiān zǎoshang qī diǎn xuéxí.",
+      "meaningVi": "Hôm nay tôi học lúc bảy giờ sáng.",
+      "contextVi": "Kế hoạch của vai, chưa biết đã thực hiện.",
+      "speechNoteVi": "shang nhẹ theo PDF/CEDICT, MOE cũng ghi shàng.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 275,
+      "targetRole": "token"
+    }
+  ],
+  "additionalLines": [
+    {
+      "id": "D01",
+      "tokens": [
+        94,
+        85,
+        269,
+        85,
+        76,
+        "？"
+      ],
+      "hanzi": "今天几月几号？",
+      "pinyinOrthographyCandidate": "Jīntiān jǐ yuè jǐ hào?",
+      "pinyinTeaching": "Jīntiān jǐ yuè jǐ hào?",
+      "meaningVi": "Hôm nay là ngày mấy tháng mấy?",
+      "contextVi": "Hỏi ngày tháng của lịch giả định.",
+      "speechNoteVi": "jǐ yuè và jǐ hào; không hỏi năm.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D02",
+      "tokens": [
+        94,
+        49,
+        269,
+        49,
+        184,
+        95,
+        76,
+        "。"
+      ],
+      "hanzi": "今天二月二十九号。",
+      "pinyinOrthographyCandidate": "Jīntiān èr yuè èrshíjiǔ hào.",
+      "pinyinTeaching": "Jīntiān èr yuè èrshíjiǔ hào.",
+      "meaningVi": "Hôm nay là ngày 29 tháng 2.",
+      "contextVi": "Lịch giả định 2028-02-29, năm nhuận; câu không nêu năm.",
+      "speechNoteVi": "èrshíjiǔ nối; hào thanh 4.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D03",
+      "tokens": [
+        94,
+        243,
+        85,
+        "？"
+      ],
+      "hanzi": "今天星期几？",
+      "pinyinOrthographyCandidate": "Jīntiān xīngqī jǐ?",
+      "pinyinTeaching": "Jīntiān xīngqī jǐ?",
+      "meaningVi": "Hôm nay là thứ mấy?",
+      "contextVi": "Hỏi thứ của lịch giả định.",
+      "speechNoteVi": "xīngqī jǐ là ứng viên tách cụm.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D04",
+      "tokens": [
+        94,
+        243,
+        49,
+        "。"
+      ],
+      "hanzi": "今天星期二。",
+      "pinyinOrthographyCandidate": "Jīntiān xīngqī èr.",
+      "pinyinTeaching": "Jīntiān xīngqī èr.",
+      "meaningVi": "Hôm nay là thứ ba.",
+      "contextVi": "Lịch giả định 2028-02-29.",
+      "speechNoteVi": "qī thanh 1; èr thanh 4.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D05",
+      "tokens": [
+        221,
+        93,
+        184,
+        199,
+        "。"
+      ],
+      "hanzi": "我今年十岁。",
+      "pinyinOrthographyCandidate": "Wǒ jīnnián shí suì.",
+      "pinyinTeaching": "Wǒ jīnnián shí suì.",
+      "meaningVi": "Năm nay tôi mười tuổi.",
+      "contextVi": "Tuổi của nhân vật giả định, không thu tuổi thật.",
+      "speechNoteVi": "Số + 岁; danh ngữ làm vị ngữ.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D06",
+      "tokens": [
+        146,
+        93,
+        85,
+        199,
+        "？"
+      ],
+      "hanzi": "你今年几岁？",
+      "pinyinOrthographyCandidate": "Nǐ jīnnián jǐ suì?",
+      "pinyinTeaching": "Nǐ jīnnián jǐ suì?",
+      "meaningVi": "Năm nay bạn mấy tuổi?",
+      "contextVi": "Hỏi tuổi nhân vật, không yêu cầu tuổi thật.",
+      "speechNoteVi": "jǐ suì, không thêm 吗 vào mẫu hỏi thông tin.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D07",
+      "tokens": [
+        49,
+        112,
+        49,
+        2,
+        149,
+        49,
+        269,
+        49,
+        184,
+        95,
+        172
+      ],
+      "hanzi": "二零二八年二月二十九日",
+      "pinyinOrthographyCandidate": "Èr líng èr bā nián èr yuè èrshíjiǔ rì",
+      "pinyinTeaching": "Èr líng èr bā nián èr yuè èrshíjiǔ rì",
+      "meaningVi": "Ngày 29 tháng 2 năm 2028.",
+      "contextVi": "Nhãn ngày lịch, không phải câu.",
+      "speechNoteVi": "Đọc năm từng chữ số, tháng/ngày theo số đếm.",
+      "lineKind": "phrase",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D08",
+      "tokens": [
+        49,
+        112,
+        49,
+        160,
+        149,
+        184,
+        49,
+        269,
+        173,
+        184,
+        254,
+        172
+      ],
+      "hanzi": "二零二七年十二月三十一日",
+      "pinyinOrthographyCandidate": "Èr líng èr qī nián shí'èr yuè sānshíyī rì",
+      "pinyinTeaching": "Èr líng èr qī nián shí'èr yuè sānshíyī rì",
+      "meaningVi": "Ngày 31 tháng 12 năm 2027.",
+      "contextVi": "Nhãn ngày cuối năm giả định.",
+      "speechNoteVi": "shí'èr dùng dấu cách âm, sānshíyī nối; yī cuối số giữ thanh gốc.",
+      "lineKind": "phrase",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D09",
+      "tokens": [
+        49,
+        112,
+        49,
+        2,
+        149,
+        254,
+        269,
+        254,
+        172
+      ],
+      "hanzi": "二零二八年一月一日",
+      "pinyinOrthographyCandidate": "Èr líng èr bā nián yī yuè yī rì",
+      "pinyinTeaching": "Èr líng èr bā nián yī yuè yī rì",
+      "meaningVi": "Ngày 1 tháng 1 năm 2028.",
+      "contextVi": "Nhãn ngày đầu năm giả định.",
+      "speechNoteVi": "yī là thanh gốc; cách đọc tên tháng/ngày cần rà âm riêng, không chấm biến điệu duy nhất.",
+      "lineKind": "phrase",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D10",
+      "tokens": [
+        49,
+        112,
+        49,
+        2,
+        149,
+        173,
+        269,
+        254,
+        172
+      ],
+      "hanzi": "二零二八年三月一日",
+      "pinyinOrthographyCandidate": "Èr líng èr bā nián sān yuè yī rì",
+      "pinyinTeaching": "Èr líng èr bā nián sān yuè yī rì",
+      "meaningVi": "Ngày 1 tháng 3 năm 2028.",
+      "contextVi": "Nhãn ngày sau 29/2 năm nhuận.",
+      "speechNoteVi": "Giữ thanh gốc yī; chính tả ứng viên.",
+      "lineKind": "phrase",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D11",
+      "tokens": [
+        222,
+        130,
+        85,
+        33,
+        88,
+        "？"
+      ],
+      "hanzi": "我们明天几点见？",
+      "pinyinOrthographyCandidate": "Wǒmen míngtiān jǐ diǎn jiàn?",
+      "pinyinTeaching": "Wǒmen míngtiān jǐ diǎn jiàn?",
+      "meaningVi": "Ngày mai chúng ta gặp lúc mấy giờ?",
+      "contextVi": "Vai hỏi muốn biết buổi và mốc giờ hẹn; hướng dẫn ngoài câu yêu cầu nêu rõ buổi.",
+      "speechNoteVi": "jǐ diǎn có biến điệu theo nhịp.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D12",
+      "tokens": [
+        221,
+        94,
+        217,
+        249,
+        "。"
+      ],
+      "hanzi": "我今天晚上学习。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān wǎnshang xuéxí.",
+      "pinyinTeaching": "Wǒ jīntiān wǎnshang xuéxí.",
+      "meaningVi": "Hôm nay tôi học buổi tối.",
+      "contextVi": "Kế hoạch học của vai; không nêu giờ cụ thể.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D13",
+      "tokens": [
+        221,
+        94,
+        291,
+        263,
+        186,
+        "。"
+      ],
+      "hanzi": "我今天中午有时间。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān zhōngwǔ yǒu shíjiān.",
+      "pinyinTeaching": "Wǒ jīntiān zhōngwǔ yǒu shíjiān.",
+      "meaningVi": "Trưa nay tôi có thời gian.",
+      "contextVi": "Khoảng rảnh không định lượng.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D14",
+      "tokens": [
+        222,
+        272,
+        178,
+        2,
+        33,
+        88,
+        "。"
+      ],
+      "hanzi": "我们在上午八点见。",
+      "pinyinOrthographyCandidate": "Wǒmen zài shàngwǔ bā diǎn jiàn.",
+      "pinyinTeaching": "Wǒmen zài shàngwǔ bā diǎn jiàn.",
+      "meaningVi": "Chúng ta gặp lúc tám giờ sáng.",
+      "contextVi": "Giới thiệu mốc hẹn 08:00; trong cảnh này chưa nêu ngày. 在 dẫn thời gian, không phải tiến hành.",
+      "speechNoteVi": "zài 4; shàngwǔ 4+3.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D15",
+      "tokens": [
+        222,
+        178,
+        2,
+        33,
+        88,
+        "。"
+      ],
+      "hanzi": "我们上午八点见。",
+      "pinyinOrthographyCandidate": "Wǒmen shàngwǔ bā diǎn jiàn.",
+      "pinyinTeaching": "Wǒmen shàngwǔ bā diǎn jiàn.",
+      "meaningVi": "Chúng ta gặp lúc tám giờ sáng.",
+      "contextVi": "Cùng mốc giờ với D14; mẫu không 在, chưa nêu ngày.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D16",
+      "tokens": [
+        222,
+        272,
+        250,
+        88,
+        "。"
+      ],
+      "hanzi": "我们在学校见。",
+      "pinyinOrthographyCandidate": "Wǒmen zài xuéxiào jiàn.",
+      "pinyinTeaching": "Wǒmen zài xuéxiào jiàn.",
+      "meaningVi": "Chúng ta gặp ở trường.",
+      "contextVi": "Ở đây 在 dẫn nơi chốn của hành động 见; chưa biết giờ.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D17",
+      "tokens": [
+        94,
+        49,
+        269,
+        49,
+        184,
+        160,
+        76,
+        "。"
+      ],
+      "hanzi": "今天二月二十七号。",
+      "pinyinOrthographyCandidate": "Jīntiān èr yuè èrshíqī hào.",
+      "pinyinTeaching": "Jīntiān èr yuè èrshíqī hào.",
+      "meaningVi": "Hôm nay là ngày 27 tháng 2.",
+      "contextVi": "Cùng mốc E06, dùng 号 trong hội thoại; không coi 日 sai khi nói.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D18",
+      "tokens": [
+        130,
+        243,
+        254,
+        "。"
+      ],
+      "hanzi": "明天星期一。",
+      "pinyinOrthographyCandidate": "Míngtiān xīngqī yī.",
+      "pinyinTeaching": "Míngtiān xīngqī yī.",
+      "meaningVi": "Ngày mai là thứ hai.",
+      "contextVi": "Mốc 2028-02-27; thứ hai là 2028-02-28.",
+      "speechNoteVi": "yī trong tên thứ giữ thanh gốc trong ứng viên.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D19",
+      "tokens": [
+        94,
+        244,
+        "，",
+        222,
+        272,
+        250,
+        88,
+        "。"
+      ],
+      "hanzi": "今天星期日，我们在学校见。",
+      "pinyinOrthographyCandidate": "Jīntiān xīngqīrì, wǒmen zài xuéxiào jiàn.",
+      "pinyinTeaching": "Jīntiān xīngqīrì, wǒmen zài xuéxiào jiàn.",
+      "meaningVi": "Hôm nay là chủ nhật, chúng ta gặp ở trường.",
+      "contextVi": "Thông báo lịch hư cấu; chưa nêu giờ hẹn.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        221,
+        93,
+        184,
+        199,
+        "。"
+      ],
+      "hanzi": "我今年十岁。",
+      "pinyinOrthographyCandidate": "Wǒ jīnnián shí suì.",
+      "pinyinTeaching": "Wǒ jīnnián shí suì.",
+      "meaningVi": "Năm nay tôi mười tuổi.",
+      "contextVi": "Phiếu nhân vật; không nêu ngày sinh.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "targetOfficialNumber": 149,
+      "stemVi": "Chọn đơn vị chỉ năm trong 两___ (hai năm).",
+      "options": [
+        "天",
+        "年",
+        "日"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "年 là năm; 天 là ngày.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q02",
+      "targetOfficialNumber": 207,
+      "stemVi": "Chọn từ chỉ ngày trong khoảng ba ngày: 三___ (mẫu đếm ngày thông dụng).",
+      "options": [
+        "年",
+        "岁",
+        "天"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "三天 là ba ngày; khác 三日 trong một số văn cảnh, không có 三日 trong lựa chọn.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q03",
+      "targetOfficialNumber": 93,
+      "stemVi": "Chọn từ chỉ năm của mốc nói.",
+      "options": [
+        "今年",
+        "明年",
+        "去年"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "今年 năm nay theo mốc.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q04",
+      "targetOfficialNumber": 129,
+      "stemVi": "Chọn từ chỉ năm tiếp theo của mốc nói.",
+      "options": [
+        "明天",
+        "明年",
+        "今年"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "明年 năm sau; 明天 ngày mai.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q05",
+      "targetOfficialNumber": 168,
+      "stemVi": "Chọn từ chỉ năm lịch ngay trước năm mốc.",
+      "options": [
+        "明年",
+        "昨天",
+        "去年"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "去年 năm ngoái; 昨天 hôm qua.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q06",
+      "targetOfficialNumber": 172,
+      "stemVi": "Chọn đơn vị ngày trong lịch, đọc rì.",
+      "options": [
+        "日",
+        "号",
+        "天"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "日 đọc rì; 号 cũng chỉ ngày tháng nhưng đọc hào.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q07",
+      "targetOfficialNumber": 244,
+      "stemVi": "Chọn cách viết chủ nhật kết thúc bằng 日.",
+      "options": [
+        "星期天",
+        "星期日",
+        "星期"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "星期日 và 星期天 cùng nghĩa chủ nhật; câu chỉ hỏi chữ cuối.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q08",
+      "targetOfficialNumber": 245,
+      "stemVi": "Chọn cách viết chủ nhật kết thúc bằng 天.",
+      "options": [
+        "星期日",
+        "星期",
+        "星期天"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "星期天 và 星期日 đều đúng về nghĩa, câu hỏi chỉ phân biệt chữ cuối.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q09",
+      "targetOfficialNumber": 5,
+      "stemVi": "Chọn từ chỉ ban ngày nói chung, không chỉ buổi sáng.",
+      "options": [
+        "白天",
+        "早上",
+        "上午"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "白天 có phạm vi ban ngày, không đồng nhất một buổi.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q10",
+      "targetOfficialNumber": 178,
+      "stemVi": "Chọn danh từ buổi trước trưa có chữ 午 và 上.",
+      "options": [
+        "下午",
+        "上午",
+        "早上"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "上午 chỉ buổi sáng trước trưa; 早上 có vùng nghĩa chồng lấp nhưng không có 午.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q11",
+      "targetOfficialNumber": 229,
+      "stemVi": "Chọn từ chỉ buổi chiều sau trưa.",
+      "options": [
+        "中午",
+        "上午",
+        "下午"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "下午 chỉ buổi chiều.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q12",
+      "targetOfficialNumber": 217,
+      "stemVi": "Chọn danh từ chỉ buổi tối trong mẫu lịch hẹn.",
+      "options": [
+        "晚上",
+        "下午",
+        "早上"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "晚上 buổi tối; không đặt ranh giới giờ tuyệt đối.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q13",
+      "targetOfficialNumber": 291,
+      "stemVi": "Chọn từ chỉ buổi trưa, quanh giữa ngày.",
+      "options": [
+        "上午",
+        "中午",
+        "晚上"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "中午 buổi trưa, không chỉ đúng 12 giờ.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q14",
+      "targetOfficialNumber": 273,
+      "stemVi": "Chọn tính từ chỉ sớm hơn mốc/kỳ vọng.",
+      "options": [
+        "晚",
+        "早上",
+        "早"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "早 tính từ sớm; 早上 danh từ thời gian.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q15",
+      "targetOfficialNumber": 215,
+      "stemVi": "Chọn tính từ chỉ muộn/trễ so với mốc.",
+      "options": [
+        "晚",
+        "晚上",
+        "早"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "晚 là muộn; 晚上 buổi tối.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q16",
+      "targetOfficialNumber": 275,
+      "stemVi": "Chọn danh từ buổi sáng có chữ 早.",
+      "options": [
+        "上午",
+        "早上",
+        "早"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "早上 là buổi sáng; 上午 cũng có thể chỉ sáng, câu phân biệt chữ/từ loại.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    }
+  ],
+  "lessons": [
+    {
+      "planId": "P11",
+      "titleVi": "Năm, ngày và lịch",
+      "wordNos": [
+        149,
+        207,
+        93,
+        129,
+        168,
+        172,
+        244,
+        245
+      ],
+      "exampleIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 127,
+          "hanzi": "年",
+          "pinyinContext": "nián",
+          "sharedWritingNo": 54,
+          "strokeCategories": "311212",
+          "noteVi": "6 nét; đọc trong 今年/明年/去年."
+        },
+        {
+          "recognitionNo": 142,
+          "hanzi": "去",
+          "pinyinContext": "qù (去年)",
+          "sharedWritingNo": 56,
+          "strokeCategories": "12154",
+          "noteVi": "土 trên, 厶 dưới; 5 nét. Chỉ đọc trong 去年, chưa dạy động từ 去."
+        },
+        {
+          "recognitionNo": 146,
+          "hanzi": "日",
+          "pinyinContext": "rì",
+          "sharedWritingNo": 58,
+          "strokeCategories": "2511",
+          "noteVi": "4 nét; phân biệt 日 với 目 (ngoài bài)."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-13",
+          "R1-387-09",
+          "R1-387-16",
+          "R1-388-11"
+        ],
+        "noteVi": "Thời lượng năm/ngày, mốc năm/tháng/ngày, vị ngữ danh từ/số lượng; ôn mốc giờ/tuổi. Giữ checkpoint toàn nhóm; không suy toàn bộ chức năng đã được dạy."
+      },
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04"
+      ],
+      "additionalPracticeLineIds": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D17",
+        "D18"
+      ],
+      "readingCardIds": [
+        "P11-R-A",
+        "P11-R-B"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "D01",
+          "D17",
+          "D03",
+          "E07",
+          "D06",
+          "D05"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Hỏi ngày tháng hoặc thứ trên lịch giả định, người đáp giữ dữ kiện. Không lấy ngày thật, tuổi thật.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      }
+    },
+    {
+      "planId": "P12",
+      "titleVi": "Các buổi trong ngày",
+      "wordNos": [
+        5,
+        178,
+        229,
+        217,
+        291,
+        273,
+        215,
+        275
+      ],
+      "exampleIds": [
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "questionIds": [
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 5,
+          "hanzi": "白",
+          "pinyinContext": "bái (白天)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong 白天; không tính chữ viết chung."
+        },
+        {
+          "recognitionNo": 182,
+          "hanzi": "晚",
+          "pinyinContext": "wǎn",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "日 bên trái, 免 bên phải; nhận đọc."
+        },
+        {
+          "recognitionNo": 188,
+          "hanzi": "午",
+          "pinyinContext": "wǔ (上午/下午/中午)",
+          "sharedWritingNo": 79,
+          "strokeCategories": "3112",
+          "noteVi": "4 nét; phân biệt 午 với 牛 khi gặp."
+        },
+        {
+          "recognitionNo": 228,
+          "hanzi": "早",
+          "pinyinContext": "zǎo",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "日 trên, 十 dưới; nhận đọc."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-22"
+        ],
+        "noteVi": "在 dẫn thời gian/nơi chốn; đối chiếu mẫu có/không 在. Không gán tiến hành; 早/晚 là tính từ theo kỳ vọng, không định nghĩa giờ cứng."
+      },
+      "grammarCheckIds": [
+        "GC05"
+      ],
+      "additionalPracticeLineIds": [
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D19"
+      ],
+      "readingCardIds": [
+        "P12-R-A",
+        "P12-R-B"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "D11",
+          "E10",
+          "E11",
+          "E12",
+          "E13"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Hỏi giờ hẹn gồm buổi và mốc; không tiết lộ giờ hẹn trước. Đối chiếu 8 sáng với 8 tối.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      }
+    }
+  ],
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-386-13",
+      "lineId": "E01",
+      "promptVi": "两年 là mốc năm hay lượng thời gian?",
+      "expectedVi": "Hai năm thời lượng; 年 là 时量词 trong mẫu này. So sánh E03 mốc năm.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-387-09",
+      "lineId": "D05",
+      "promptVi": "Phần nào làm vị ngữ trong 我今年十岁？",
+      "expectedVi": "十岁 là cụm số lượng làm vị ngữ; 今年 chỉ thời gian. Chưa coi đã dạy mọi loại vị ngữ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-387-16",
+      "lineId": "E07",
+      "promptVi": "Câu 今天星期日 có cần 是 trong mẫu này không?",
+      "expectedVi": "Không cần 是; 星期日 là danh từ làm vị ngữ trong câu danh từ. 今天是星期日 cũng có thể đúng. Phủ định mẫu có thể dùng 不是, không gắn 不 trực tiếp vào danh từ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC04",
+      "checkpointId": "R1-388-11",
+      "lineId": "D07",
+      "promptVi": "Các phần năm/tháng/ngày theo thứ tự nào?",
+      "expectedVi": "2028 年, 2 月, 29 日. Năm đọc từng chữ số, tháng/ngày đọc số đếm; ngày hợp lệ trong năm nhuận.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC05",
+      "checkpointId": "R1-386-22",
+      "lineId": "D14",
+      "promptVi": "在 dẫn thời gian hay nơi chốn trong câu?",
+      "expectedVi": "在上午八点 là giới ngữ chỉ thời gian; so D16 在学校 dẫn nơi chốn. D15 bỏ 在 vẫn có thể đúng; không xem 在 luôn là tiến hành.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    }
+  ],
+  "dateCases": [
+    {
+      "id": "C1",
+      "lineId": "D07",
+      "date": "2028-02-29",
+      "weekday": 2,
+      "mode": "guided-calendar-date",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C2",
+      "lineId": "D08",
+      "date": "2027-12-31",
+      "weekday": 5,
+      "mode": "guided-calendar-date",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C3",
+      "lineId": "D09",
+      "date": "2028-01-01",
+      "weekday": 6,
+      "mode": "guided-calendar-date",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C4",
+      "lineId": "D10",
+      "date": "2028-03-01",
+      "weekday": 3,
+      "mode": "guided-calendar-date",
+      "scorePolicy": "none"
+    }
+  ],
+  "relativeCases": [
+    {
+      "id": "R1",
+      "lineId": "E06",
+      "anchor": "2028-02-27",
+      "relative": "today",
+      "date": "2028-02-27",
+      "weekday": 0,
+      "mode": "guided-relative-calendar",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "R2",
+      "lineId": "E07",
+      "anchor": "2028-02-27",
+      "relative": "today",
+      "date": "2028-02-27",
+      "weekday": 0,
+      "mode": "guided-relative-calendar",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "R3",
+      "lineId": "E08",
+      "anchor": "2028-02-26",
+      "relative": "tomorrow",
+      "date": "2028-02-27",
+      "weekday": 0,
+      "mode": "guided-relative-calendar",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "R4",
+      "lineId": "D02",
+      "anchor": "2028-02-29",
+      "relative": "today",
+      "date": "2028-02-29",
+      "weekday": 2,
+      "mode": "guided-relative-calendar",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "R5",
+      "lineId": "D04",
+      "anchor": "2028-02-29",
+      "relative": "today",
+      "date": "2028-02-29",
+      "weekday": 2,
+      "mode": "guided-relative-calendar",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "R6",
+      "lineId": "D17",
+      "anchor": "2028-02-27",
+      "relative": "today",
+      "date": "2028-02-27",
+      "weekday": 0,
+      "mode": "guided-relative-calendar",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "R7",
+      "lineId": "D18",
+      "anchor": "2028-02-27",
+      "relative": "tomorrow",
+      "date": "2028-02-28",
+      "weekday": 1,
+      "mode": "guided-relative-calendar",
+      "scorePolicy": "none"
+    }
+  ],
+  "yearCases": [
+    {
+      "id": "Y1",
+      "anchorYear": 2028,
+      "officialNumber": 168,
+      "hanzi": "去年",
+      "year": 2027,
+      "mode": "guided-year-reference",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Y2",
+      "anchorYear": 2028,
+      "officialNumber": 93,
+      "hanzi": "今年",
+      "year": 2028,
+      "mode": "guided-year-reference",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Y3",
+      "anchorYear": 2028,
+      "officialNumber": 129,
+      "hanzi": "明年",
+      "year": 2029,
+      "mode": "guided-year-reference",
+      "scorePolicy": "none"
+    }
+  ],
+  "dayPeriods": [
+    {
+      "id": "T1",
+      "lineId": "E10",
+      "periodOfficialNumber": 178,
+      "time24": "08:00",
+      "mode": "guided-period-clock",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T2",
+      "lineId": "E11",
+      "periodOfficialNumber": 229,
+      "time24": "15:00",
+      "mode": "guided-period-clock",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T3",
+      "lineId": "E12",
+      "periodOfficialNumber": 217,
+      "time24": "20:00",
+      "mode": "guided-period-clock",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T4",
+      "lineId": "E13",
+      "periodOfficialNumber": 291,
+      "time24": "12:00",
+      "mode": "guided-period-clock",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T5",
+      "lineId": "E16",
+      "periodOfficialNumber": 275,
+      "time24": "07:00",
+      "mode": "guided-period-clock",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T6",
+      "lineId": "D14",
+      "periodOfficialNumber": 178,
+      "time24": "08:00",
+      "mode": "guided-period-clock",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T7",
+      "lineId": "D15",
+      "periodOfficialNumber": 178,
+      "time24": "08:00",
+      "mode": "guided-period-clock",
+      "scorePolicy": "none"
+    }
+  ],
+  "calendarPolicy": {
+    "status": "author-design-not-administered",
+    "calendar": "Gregorian",
+    "anchorScope": "fixed-fictional",
+    "weekdayEncoding": "0=Sunday;1=Monday;...;6=Saturday",
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Không dùng ngày thật. Năm lịch đọc từng chữ số, khác số lượng năm; tháng/ngày đọc số đếm. Ngày phải hợp lệ, năm nhuận kiểm lịch; không suy năm hoặc thứ từ phiếu không có dữ kiện. Ngày đầu/cuối tuần là quy ước hiển thị, không đồng nhất ngày nghỉ. 星期日/星期天 chấp nhận tương đương về nghĩa; 日/号 theo ngữ cảnh. Chỉ dùng lịch Gregorian trong bài, không tuyên bố mọi cách viết khác sai."
+  },
+  "dayPeriodPolicy": {
+    "status": "author-design-not-administered",
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Các giờ 07:00/08:00/12:00/15:00/20:00 là ví dụ cụ thể, không phải ranh giới tuyệt đối của các buổi. Không suy 早上 và 上午 loại trừ nhau; 早/晚 phụ thuộc mốc. 08:00/20:00 có cùng mặt đồng hồ nhưng buổi khác."
+  },
+  "transferCards": [
+    {
+      "id": "P11-X1",
+      "planId": "P11",
+      "askerPrivate": {
+        "kind": "date",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "date",
+        "date": "2028-02-27"
+      },
+      "fact": {
+        "kind": "date",
+        "date": "2028-02-27"
+      },
+      "modelLineIds": [
+        "D17"
+      ],
+      "openResponse": true,
+      "noteVi": "Mỗi thẻ có hôm nay giả định riêng; vai hỏi không thấy ngày. Nếu hỏi ngày/tháng, không bắt buộc nói năm; nếu hỏi thứ, không bắt buộc đọc ngày."
+    },
+    {
+      "id": "P11-X2",
+      "planId": "P11",
+      "askerPrivate": {
+        "kind": "date",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "date",
+        "date": "2028-02-29"
+      },
+      "fact": {
+        "kind": "date",
+        "date": "2028-02-29"
+      },
+      "modelLineIds": [
+        "D02"
+      ],
+      "openResponse": true,
+      "noteVi": "Mỗi thẻ có hôm nay giả định riêng; vai hỏi không thấy ngày. Nếu hỏi ngày/tháng, không bắt buộc nói năm; nếu hỏi thứ, không bắt buộc đọc ngày."
+    },
+    {
+      "id": "P11-X3",
+      "planId": "P11",
+      "askerPrivate": {
+        "kind": "weekday",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "weekday",
+        "date": "2028-02-27"
+      },
+      "fact": {
+        "kind": "weekday",
+        "date": "2028-02-27"
+      },
+      "modelLineIds": [
+        "E07"
+      ],
+      "openResponse": true,
+      "noteVi": "Mỗi thẻ có hôm nay giả định riêng; vai hỏi không thấy ngày. Nếu hỏi ngày/tháng, không bắt buộc nói năm; nếu hỏi thứ, không bắt buộc đọc ngày."
+    },
+    {
+      "id": "P11-X4",
+      "planId": "P11",
+      "askerPrivate": {
+        "kind": "weekday",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "weekday",
+        "date": "2028-02-29"
+      },
+      "fact": {
+        "kind": "weekday",
+        "date": "2028-02-29"
+      },
+      "modelLineIds": [
+        "D04"
+      ],
+      "openResponse": true,
+      "noteVi": "Mỗi thẻ có hôm nay giả định riêng; vai hỏi không thấy ngày. Nếu hỏi ngày/tháng, không bắt buộc nói năm; nếu hỏi thứ, không bắt buộc đọc ngày."
+    },
+    {
+      "id": "P12-X1",
+      "planId": "P12",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D11"
+        ],
+        "instructionVi": "Hỏi giờ hẹn ngày mai; cần biết cả buổi và giờ."
+      },
+      "responderPrivate": {
+        "periodOfficialNumber": 178,
+        "time24": "08:00"
+      },
+      "fact": {
+        "periodOfficialNumber": 178,
+        "time24": "08:00"
+      },
+      "modelLineIds": [
+        "E10"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P12-X2",
+      "planId": "P12",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D11"
+        ],
+        "instructionVi": "Hỏi giờ hẹn ngày mai; cần biết cả buổi và giờ."
+      },
+      "responderPrivate": {
+        "periodOfficialNumber": 229,
+        "time24": "15:00"
+      },
+      "fact": {
+        "periodOfficialNumber": 229,
+        "time24": "15:00"
+      },
+      "modelLineIds": [
+        "E11"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P12-X3",
+      "planId": "P12",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D11"
+        ],
+        "instructionVi": "Hỏi giờ hẹn ngày mai; cần biết cả buổi và giờ."
+      },
+      "responderPrivate": {
+        "periodOfficialNumber": 217,
+        "time24": "20:00"
+      },
+      "fact": {
+        "periodOfficialNumber": 217,
+        "time24": "20:00"
+      },
+      "modelLineIds": [
+        "E12"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P12-X4",
+      "planId": "P12",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D11"
+        ],
+        "instructionVi": "Hỏi giờ hẹn ngày mai; cần biết cả buổi và giờ."
+      },
+      "responderPrivate": {
+        "periodOfficialNumber": 291,
+        "time24": "12:00"
+      },
+      "fact": {
+        "periodOfficialNumber": 291,
+        "time24": "12:00"
+      },
+      "modelLineIds": [
+        "E13"
+      ],
+      "openResponse": true
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "hideModelsUntilAttempt": true,
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "instructionsVi": "Vai hỏi chỉ biết loại dữ kiện cần hỏi. Vai đáp giữ ngày giả định hoặc giờ hẹn. Không hiển thị fact/model trước lượt. P11 chấp nhận 日/号, 星期日/星期天, câu trả lời tương đương; không ép đọc năm khi chỉ hỏi ngày/tháng. P12 yêu cầu rõ buổi + giờ; nếu chỉ nghe 八点 thì hỏi lại, không suy sáng/tối. Ghi lời thực nghe/ý suy ra/chưa rõ; nếu xem mẫu ghi guided. Không thu tuổi/lịch cá nhân."
+  },
+  "readingCards": [
+    {
+      "id": "P11-R-A",
+      "planId": "P11",
+      "speaker": "A",
+      "lineIds": [
+        "E06",
+        "E07"
+      ],
+      "facts": {
+        "monthDay": "02-27",
+        "weekday": 0
+      },
+      "contextVi": "Hai câu của cùng một ngày giả định."
+    },
+    {
+      "id": "P11-R-B",
+      "planId": "P11",
+      "speaker": "B",
+      "lineIds": [
+        "R01",
+        "E05"
+      ],
+      "facts": {
+        "age": 10,
+        "lastYearStudent": true
+      },
+      "contextVi": "Hai câu giới thiệu về một nhân vật."
+    },
+    {
+      "id": "P12-R-A",
+      "planId": "P12",
+      "speaker": "A",
+      "lineIds": [
+        "E10",
+        "D12"
+      ],
+      "facts": {
+        "meetingTime": "08:00",
+        "studyPeriod": "evening"
+      },
+      "contextVi": "Một lời hẹn và kế hoạch học của vai."
+    },
+    {
+      "id": "P12-R-B",
+      "planId": "P12",
+      "speaker": "B",
+      "lineIds": [
+        "E11",
+        "D13"
+      ],
+      "facts": {
+        "meetingTime": "15:00",
+        "freePeriod": "noon"
+      },
+      "contextVi": "Một lời hẹn và thông tin thời gian rảnh của vai."
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P11-R-A",
+      "field": "monthDay",
+      "promptVi": "Hôm nay là ngày mấy tháng mấy?",
+      "expected": "02-27",
+      "sourceLineIds": [
+        "E06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P11-R-A",
+      "field": "weekday",
+      "promptVi": "Phiếu ghi hôm nay là thứ mấy?",
+      "expected": 0,
+      "sourceLineIds": [
+        "E07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P11-R-A",
+      "field": "year",
+      "promptVi": "Hai câu có cho biết năm lịch cụ thể không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E06",
+        "E07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P11-R-B",
+      "field": "age",
+      "promptVi": "Năm nay B mấy tuổi?",
+      "expected": 10,
+      "sourceLineIds": [
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P11-R-B",
+      "field": "lastYearStudent",
+      "promptVi": "Năm ngoái B là học sinh phải không?",
+      "expected": true,
+      "sourceLineIds": [
+        "E05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P11-R-B",
+      "field": "currentStudent",
+      "promptVi": "Có biết năm nay B vẫn là học sinh không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R01",
+        "E05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P12-R-A",
+      "field": "meetingTime",
+      "promptVi": "Ngày mai hẹn lúc mấy giờ, buổi nào (24h)?",
+      "expected": "08:00",
+      "sourceLineIds": [
+        "E10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P12-R-A",
+      "field": "studyPeriod",
+      "promptVi": "Hôm nay A học buổi nào?",
+      "expected": "evening",
+      "sourceLineIds": [
+        "D12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P12-R-A",
+      "field": "studyClock",
+      "promptVi": "Có biết giờ bắt đầu học hôm nay không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E10",
+        "D12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P12-R-B",
+      "field": "meetingTime",
+      "promptVi": "Ngày mai hẹn lúc mấy giờ, buổi nào (24h)?",
+      "expected": "15:00",
+      "sourceLineIds": [
+        "E11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC11",
+      "cardId": "P12-R-B",
+      "field": "freePeriod",
+      "promptVi": "Hôm nay B có thời gian vào buổi nào?",
+      "expected": "noon",
+      "sourceLineIds": [
+        "D13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC12",
+      "cardId": "P12-R-B",
+      "field": "freeDuration",
+      "promptVi": "Có biết B rảnh bao nhiêu phút không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E11",
+        "D13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "meaningVi",
+      "sourceLineIds",
+      "lineContextVi",
+      "speechNoteVi",
+      "calendarAnchor"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Context cấp phiếu không cho trước đáp án. null = không có dữ kiện; Sunday 0 là dữ kiện thật trong schema, không phải unknown. Không cho lịch giả định năm 2028 của tác giả vào phiếu đọc A; năm không có trong câu."
+  },
+  "review": {
+    "independent": "pending",
+    "rights": "pending",
+    "audio": "pending",
+    "device": "pending",
+    "owner": "pending",
+    "hanViet": "not-verified-not-required",
+    "actualLearnerEvidence": null
+  }
+}

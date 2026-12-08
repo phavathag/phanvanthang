@@ -40,8 +40,10 @@
 - [x] [P09/P10 draft](HSK1_SEQUENCE_P09_P10.md): 16 words/34 lines/16 questions/8 role cards, 7 recognition/5 writing, 14 time/ordinal projections, 4 reading/12 checks/7 R1 checks.
 - [x] #894/#895 exact test jobs PASS, browser pending at observation.
 - [x] [P09/P10 R2](HSK1_SEQUENCE_P09_P10.md#10-r2--rà-soát-vị-trí-thời-lượng-và-thứ-tự): 39 lines, 5 explicit duration corrections, 18 projections/7 mixed/3 focus cases, 10 role cards, 14 reading checks, same-author only.
-- [ ] Verify #894/#895 browsers and new R2 exact CI; actual independent evidence before new packets.
-- [ ] P11/P12 bounded source/prerequisite draft after review; no automatic CT17 or import.
+- [x] #894/#895 exact full PASS, #896/#897 tests PASS browser pending at observation.
+- [x] [P11/P12 draft](HSK1_SEQUENCE_P11_P12.md): 16 words/36 lines/16 keys, 7 recognition/4 writing, 21 date/year/period projections, 8 role cards/4 reading/12 checks/5 grammar checks.
+- [ ] Verify #896/#897 browser and P11/P12 exact CI; bounded P11/P12 R2 date/period/linguistic/Pinyin review; actual independent evidence before new packets.
+- [ ] P13/P14 bounded source/prerequisite draft after review; no automatic CT17 or import.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 
 [Chi tiết](PROJECT_STATE.md) · [HANDOFF](HANDOFF.md).
