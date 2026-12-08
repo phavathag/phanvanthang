@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 task bridge 11 — CT13 event introduction and public invitation notices
+
+- [x] CT13 source/lexical checks: 25 entries, 16 cards/64 fields/16 introductions, 8 notices/32 fields; 26 negative controls V8 PASS; 9 source pins, exact neutral byte projection/readback.
+- [x] Exact #854/#855 whole jobs 4/4 PASS including CT12 delta CLI and PWA/readback.
+- [ ] Verify exact new CI; receive actual CT13 separate text review, adjudicate and consider field kit. Preserve 52P/7S/0G overlay until bounded delta; learner/audio/device/rights/owner gates remain. [CT13](HSK1_TASK_BRIDGE_11.md).
+
+
 ## 2026-12-08 — HSK1 bounded CT12 coverage delta and CT13 preflight
 
 - [x] #852/#853 whole jobs 4/4 PASS including CT12 exact field kit/packet and PWA/readback.
