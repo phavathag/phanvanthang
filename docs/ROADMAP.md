@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — Resolve native download CI blocker
+
+- [x] [#944](https://github.com/phavathag/phanvanthang/actions/runs/48074257491) failure preserved; [#945](https://github.com/phavathag/phanvanthang/actions/runs/48074267134) PASS; [Issue #3](https://github.com/phavathag/phanvanthang/issues/3) open.
+- [x] Reproduce unpaced 10 native files/11th timeout and controlled 40/40 paced native files; six probe tests PASS; test-driver pacing and safe bounded per-request diagnostics.
+- [ ] Verify exact new CI; keep issue open until evidence sufficient, then resume I3. No runtime, backup schema, content pin or release changes.
+
 ## 2026-12-08 — HSK1 source reconciliation I2
 
 - [x] [#942](https://github.com/phavathag/phanvanthang/actions/runs/48072264416)/[#943](https://github.com/phavathag/phanvanthang/actions/runs/48072272814) exact parent test/browser PASS.

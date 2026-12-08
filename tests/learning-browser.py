@@ -4,6 +4,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from time import monotonic, sleep
 from playwright.sync_api import sync_playwright, expect, Error as PlaywrightError, TimeoutError as PlaywrightTimeoutError
 from assessment_retry_qa import radio_order, retry_with_known_order
 from review_round_boundary_qa import review_round_boundary_contract
@@ -229,7 +230,24 @@ try:
                 else:
                     grade_button.focus()
                     page.keyboard.press('Enter')
+            download_qa={'nativeEvents':0,'lastEventAt':None,'lastCompletedAt':None,'ordinal':0}
+            def record_native_download(_download):
+                download_qa['nativeEvents']+=1
+                download_qa['lastEventAt']=monotonic()
+            page.on('download',record_native_download)
             def export_state():
+                # Chromium Blink LocalFrame throttles bursts above ten downloads
+                # in one second. Pace only the test driver, before a new user
+                # action, never retry a failed download or change app timing.
+                # https://chromium.googlesource.com/chromium/src/+/a1c9218b7404043e334327f5469a6dd290a37585/third_party/blink/renderer/core/frame/local_frame.cc
+                last=download_qa['lastCompletedAt']
+                if engine=='chromium' and last is not None:
+                    remaining=last+0.200-monotonic()
+                    if remaining>0:
+                        sleep(remaining)
+                started=monotonic()
+                download_qa['ordinal']+=1
+                native_before=download_qa['nativeEvents']
                 before=page.evaluate('window.__pvtStudyDownloadQA()')
                 errors_before=len(errors)
                 phase='button-click'
@@ -239,16 +257,23 @@ try:
                         phase='download-event'
                 except PlaywrightTimeoutError as exc:
                     delta=None
+                    lifecycle=None
                     if not page.is_closed():
                         try:
                             after=page.evaluate('window.__pvtStudyDownloadQA()')
                             delta={key:after[key]-value for key,value in before.items()}
+                            lifecycle=page.evaluate('window.__pvtStudyDownloadLifecycleQA()')
                         except PlaywrightError:
                             pass
                     # No retry or in-memory fallback: require a real browser download.
                     # Diagnostics contain only counters and test metadata, not JSON or blob URLs.
                     diagnostic={'engine':engine,'phase':phase,'pageClosed':page.is_closed(),
-                                'delta':delta,'pageErrors':len(errors)-errors_before}
+                                'delta':delta,'pageErrors':len(errors)-errors_before,
+                                'ordinal':download_qa['ordinal'],'viewportWidth':(page.viewport_size or {}).get('width'),
+                                'elapsedMs':round((monotonic()-started)*1000),
+                                'previousCompletedGapMs':None if last is None else round((started-last)*1000),
+                                'nativeEventsDelta':download_qa['nativeEvents']-native_before,
+                                'lifecycle':lifecycle}
                     raise AssertionError('Study backup download timeout: '+json.dumps(diagnostic,sort_keys=True)) from exc
                 download=pending.value
                 assert download.suggested_filename=='pvt-study-v3.json'
@@ -262,6 +287,12 @@ try:
                     assert delta[key]==0, f'Unexpected {key}: {delta}'
                 expect(page.get_by_test_id('study-backup-status')).to_contain_text('Đã gửi yêu cầu tải JSON.')
                 expect(page.get_by_test_id('study-backup-status')).to_contain_text('không xác nhận đã lưu tiến độ')
+                lifecycle=page.evaluate('window.__pvtStudyDownloadLifecycleQA()')
+                row=next((r for r in lifecycle['records'] if r['id']==before['jsonCreates']+1),None)
+                assert row is not None and row['anchorConnected'] is True and row['anchorReturnedAtMs'] is not None
+                assert row['anchorFailedAtMs'] is None
+                assert download_qa['nativeEvents']==native_before+1, 'Expected exactly one native download event'
+                download_qa['lastCompletedAt']=monotonic()
                 return data
             # Navigation and selection are UI-only until explicit submission.
             progress=page.get_by_test_id('assessment-progress')
