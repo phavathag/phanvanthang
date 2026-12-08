@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P07/P08 R2 number and position review
+
+- [R2](docs/HSK1_SEQUENCE_P07_P08.md#9-r2--rà-soát-số-lượng-và-phương-vị): 17 vocab/15 recognition/10 shared writing, 33 lines/17 numeral examples, 4 half cases, 10 role cards/2 scenes, 4 reading cards/12 checks and 6 grammar checks; neutral context, stable options/keys; 27 negatives. #888–891 full PASS, new CI pending. No independent/audio/learner/approval/import. Next P09/P10.
+
 ## 2026-12-08 — HSK1 P07/P08 author-side lesson draft
 
 - [Lessons](docs/HSK1_SEQUENCE_P07_P08.md) / [JSON](docs/HSK1_SEQUENCE_P07_P08.json): 17 targets, 15 recognition/10 shared writing, 31 token lines, 11 numeral examples, 17 questions, 8 role cards/4 reading cards/12 checks/6 grammar checks, 25 V8 rejects. 125/300 initial content, not completion. #886/#887 full PASS; #888/#889 tests PASS browser pending; new CI pending. Next P07/P08 review; no runtime/import/approval/merge/deploy.
