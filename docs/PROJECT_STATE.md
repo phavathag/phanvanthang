@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P27/P28 bounded author draft
+
+[Lessons](HSK1_SEQUENCE_P27_P28.md) / [JSON](HSK1_SEQUENCE_P27_P28.json): 12/9/0 source rows, 66 lines (58 utterances + 8 labels)/12 keys, 66 lexical Pinyin projections, 27 selected boundary checks, 24 roles/12 pairs, 10 reading/42 checks, 6 R1 checks/1 checkpoint, 8 context contrasts, 35 V8 rejects on initial stage and 3 targeted readback rejects after residence-pair correction. 280/300 initial content, not approval. #928/#929 exact test/browser PASS; new CI pending. Next R2 after exact CI. No runtime/import/approval/independent/audio/learner.
+
 ## 2026-12-08 — HSK1 P25/P26 R2 author-side review
 
 [R2](HSK1_SEQUENCE_P25_P26.md): 15/17/1 source rows, 1 stroke code, 96 lines/15 stable keys (77 old), 96 lexical Pinyin projections, 45 selected boundary checks, 32 roles/16 pairs, 17 reading/65 checks, 16 R1 checks/3 checkpoints, 13 context contrasts, 40 V8 rejects. 268/300 initial content, not approval. #926/#927 exact test/browser PASS; R2 CI pending. Explicit morning arrival; taxi yes/no, ownership and linked garment price, point of view, purpose vs means. Next P27/P28 after exact CI. No runtime/import/approval/independent/audio/learner.

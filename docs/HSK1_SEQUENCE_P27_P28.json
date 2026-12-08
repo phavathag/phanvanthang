@@ -1,0 +1,3708 @@
+{
+  "format": "pvt-hsk1-sequence-lesson-draft-v1",
+  "status": "author-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "0cc45a04290438792050374a49a0331197a3fd6aa0882ac66edc01310b742dab",
+  "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+  "priorDraftPins": {
+    "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "P03P04": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+    "P05P06": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+    "P07P08": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+    "P09P10": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1",
+    "P11P12": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c",
+    "P13P14": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f",
+    "P15P16": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844",
+    "P17P18": "9a75993853c37d4b6c6ccd99858aeb5d88dfe9b42b82de62adad86899e14af20",
+    "P19P20": "88efabf5347ac55ad1643dc456a74163c9b5975145dd09f52c499a074fc51e90",
+    "P21P22": "0421a633b9625e166014cb2512bbfc51bb0335bd50a2f0d1e42d05a040ce6ad4",
+    "P23P24": "d15fca7aaf9ca7965ab0d4bf1649ef872d999e3843adc6f7545c7389b3e24dec",
+    "P25P26": "75f22d233c8fa9a6917f00f2a76d9623c072b44a7489cf138f47fd6f1bde158a"
+  },
+  "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+  "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+  "policyVi": "12 mục theo Sequence V1; 下雨 giữ pos null và xià yǔ; 下雪 là tổ hợp 226+251, không thêm mục. Chỉ R1-387-29 mới ở P27, P28 ôn. Không CT17/import/điểm.",
+  "support": [],
+  "words": [
+    {
+      "officialNumber": 53,
+      "hanzi": "飞机",
+      "sourceHeadword": "飞机",
+      "pinyin": "fēijī",
+      "lexicalPinyinCandidate": "fēijī",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 119973,
+        "readingRaw": "fei1 ji1"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/飞机",
+      "meaningVi": "Máy bay.",
+      "usageVi": "坐飞机 đi bằng máy bay; không suy số chuyến, hãng, sân bay hay đã đi. 架 chưa học, không đưa lượng từ mới.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 83,
+      "hanzi": "火车",
+      "sourceHeadword": "火车",
+      "pinyin": "huǒchē",
+      "lexicalPinyinCandidate": "huǒchē",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 69238,
+        "readingRaw": "huo3 che1"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/火车",
+      "meaningVi": "Tàu hỏa.",
+      "usageVi": "坐火车 đi tàu; 火车开 khởi hành trong cảnh lịch. Không suy loại tàu/ga. 列、班 không mở nghĩa lượng từ mới.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 97,
+      "hanzi": "开",
+      "sourceHeadword": "开",
+      "pinyin": "kāi",
+      "lexicalPinyinCandidate": "kāi",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 113768,
+        "readingRaw": "kai1"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/开",
+      "meaningVi": "Mở; khởi hành, vận hành.",
+      "usageVi": "商店开了 báo mở cửa trong cảnh; 火车八点开 nêu giờ khởi hành. Không dùng 开 để chỉ máy bay cất cánh. Nhiều nghĩa khác, chỉ chọn hai cảnh này và nhận biết quan hệ 开车.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 98,
+      "hanzi": "开车",
+      "sourceHeadword": "开车",
+      "pinyin": "kāichē",
+      "lexicalPinyinCandidate": "kāichē",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 114043,
+        "readingRaw": "kai1 che1"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/开车",
+      "meaningVi": "Lái xe.",
+      "usageVi": "Người làm chủ ngữ 开车去 nêu việc tự lái, đối chiếu 坐车 là đi bằng xe. 汉典 tiêu đề kāi chē và phần giải nghĩa kāichē; giữ dạng viết liền đề cương, ứng viên chính tả cần rà R2. Cũng có nghĩa xe khởi hành theo cảnh, chưa luyện nghĩa lóng.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 294,
+      "hanzi": "住",
+      "sourceHeadword": "住",
+      "pinyin": "zhù",
+      "lexicalPinyinCandidate": "zhù",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 7251,
+        "readingRaw": "zhu4"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/住",
+      "meaningVi": "Sống, ở, lưu trú.",
+      "usageVi": "住在 + nơi: ở lâu dài hay tạm thời tùy cảnh; 现在在 + nơi chỉ vị trí hiện tại, không suy cư trú. Chưa luyện bổ ngữ 住 hoặc nghĩa dừng.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 52,
+      "hanzi": "房间",
+      "sourceHeadword": "房间",
+      "pinyin": "fángjiān",
+      "lexicalPinyinCandidate": "fángjiān",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 44354,
+        "readingRaw": "fang2 jian1"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/房间",
+      "meaningVi": "Căn phòng.",
+      "usageVi": "房间里 + 有 + vật, mô tả phòng; không mặc định phòng ngủ, chủ sở hữu, diện tích. CEDICT ghi lượng từ 间, chưa là mục riêng HSK1.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 208,
+      "hanzi": "天气",
+      "sourceHeadword": "天气",
+      "pinyin": "tiānqì",
+      "lexicalPinyinCandidate": "tiānqì",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 28897,
+        "readingRaw": "tian1 qi4"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/天气",
+      "meaningVi": "Thời tiết.",
+      "usageVi": "天气怎么样 hỏi nhận xét thời tiết của nơi/thời điểm đã xác định. 不好 không tự suy mưa hoặc lạnh. Không suy khí hậu từ một ngày.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 109,
+      "hanzi": "冷",
+      "sourceHeadword": "冷",
+      "pinyin": "lěng",
+      "lexicalPinyinCandidate": "lěng",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 12768,
+        "readingRaw": "leng3"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/冷",
+      "meaningVi": "Lạnh.",
+      "usageVi": "天气冷 nhiệt độ/cảm nhận thời tiết; 我觉得冷 là cảm nhận cá nhân, không suy nhiệt độ đo. Không dùng nghĩa lạnh nhạt hay họ Lěng.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 169,
+      "hanzi": "热",
+      "sourceHeadword": "热",
+      "pinyin": "rè",
+      "lexicalPinyinCandidate": "rè",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 70874,
+        "readingRaw": "re4"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/热",
+      "meaningVi": "Nóng.",
+      "usageVi": "天气热 hoặc 热水, không suy nhiệt độ cụ thể; không luyện nghĩa nổi tiếng, sốt hoặc làm nóng.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 267,
+      "hanzi": "雨",
+      "sourceHeadword": "雨",
+      "pinyin": "yǔ",
+      "lexicalPinyinCandidate": "yǔ",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 116869,
+        "readingRaw": "yu3"
+      },
+      "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=11790&ver=4",
+      "chineseDictionaryStatus": "汉典 direct unavailable; MOE dictionary entry yǔ accessed as indexed result",
+      "meaningVi": "Mưa.",
+      "usageVi": "雨很大 mô tả mưa lớn trong cảnh; 雨 là danh từ, không tự dùng như động từ mưa. Không học yù văn ngôn; 汉典 trực tiếp lỗi, MOE và CEDICT đối chiếu.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 230,
+      "hanzi": "下雨",
+      "sourceHeadword": "下雨",
+      "pinyin": "xià yǔ",
+      "lexicalPinyinCandidate": "xià yǔ",
+      "pos": null,
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 2104,
+        "readingRaw": "xia4 yu3"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/下雨",
+      "sourcePosStatus": "blank-in-official-row",
+      "pedagogicalFunctionVi": "Cụm động từ chỉ hiện tượng thời tiết",
+      "meaningVi": "Trời mưa.",
+      "usageVi": "PDF ghi tách xià yǔ, ô từ loại trống; lưu null, chức năng sử dụng là cụm động từ trong bài. 下雨了 báo bắt đầu/đã có mưa theo cảnh, 不下雨 dự đoán hoặc thói quen, 没下雨 phủ định đã xảy ra; không suy trời nắng.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 251,
+      "hanzi": "雪",
+      "sourceHeadword": "雪",
+      "pinyin": "xuě",
+      "lexicalPinyinCandidate": "xuě",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 116923,
+        "readingRaw": "xue3"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/雪",
+      "meaningVi": "Tuyết.",
+      "usageVi": "有雪 có tuyết, không nhất thiết đang rơi. 下雪 dùng 下 số 226 + 雪 số 251 theo mẫu đã học; CEDICT 2105 hỗ trợ, không tính là mục thứ 301. Không suy nhiệt độ hoặc độ dày tuyết.",
+      "review": "author-source-checked-draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E01",
+      "tokens": [
+        221,
+        130,
+        298,
+        53,
+        81,
+        86,
+        "。"
+      ],
+      "hanzi": "我明天坐飞机回家。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān zuò fēijī huí jiā.",
+      "pinyinTeaching": "Wǒ míngtiān zuò fēijī huí jiā.",
+      "meaningVi": "Ngày mai tôi về nhà bằng máy bay.",
+      "contextVi": "Kế hoạch, không suy đã về.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 53,
+      "targetRole": "token"
+    },
+    {
+      "id": "E02",
+      "tokens": [
+        114,
+        130,
+        298,
+        83,
+        106,
+        282,
+        "。"
+      ],
+      "hanzi": "妈妈明天坐火车来这里。",
+      "pinyinOrthographyCandidate": "Māma míngtiān zuò huǒchē lái zhèlǐ.",
+      "pinyinTeaching": "Māma míngtiān zuò huǒchē lái zhèlǐ.",
+      "meaningVi": "Ngày mai mẹ đi tàu hỏa đến đây.",
+      "contextVi": "Cảnh điểm hẹn, chưa xác nhận đến.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 83,
+      "targetRole": "token"
+    },
+    {
+      "id": "E03",
+      "tokens": [
+        83,
+        130,
+        275,
+        2,
+        33,
+        97,
+        "。"
+      ],
+      "hanzi": "火车明天早上八点开。",
+      "pinyinOrthographyCandidate": "Huǒchē míngtiān zǎoshang bā diǎn kāi.",
+      "pinyinTeaching": "Huǒchē míngtiān zǎoshang bā diǎn kāi.",
+      "meaningVi": "Tàu khởi hành lúc 8 giờ sáng mai.",
+      "contextVi": "Lịch giả định, không giờ đến.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 97,
+      "targetRole": "token"
+    },
+    {
+      "id": "E04",
+      "tokens": [
+        3,
+        98,
+        167,
+        174,
+        "。"
+      ],
+      "hanzi": "爸爸开车去商店。",
+      "pinyinOrthographyCandidate": "Bàba kāichē qù shāngdiàn.",
+      "pinyinTeaching": "Bàba kāichē qù shāngdiàn.",
+      "meaningVi": "Bố lái xe đến cửa hàng.",
+      "contextVi": "Phương thức lái; không biết xe của ai.",
+      "speechNoteVi": "开车 dạng nguồn kāichē, ranh giới ứng viên cần rà R2; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 98,
+      "targetRole": "token"
+    },
+    {
+      "id": "E05",
+      "tokens": [
+        221,
+        294,
+        272,
+        282,
+        "。"
+      ],
+      "hanzi": "我住在这里。",
+      "pinyinOrthographyCandidate": "Wǒ zhù zài zhèlǐ.",
+      "pinyinTeaching": "Wǒ zhù zài zhèlǐ.",
+      "meaningVi": "Tôi sống ở đây.",
+      "contextVi": "Hai vai đã thống nhất hai địa điểm đây/kia khác nhau; không hỏi địa chỉ thật.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 294,
+      "targetRole": "token"
+    },
+    {
+      "id": "E06",
+      "tokens": [
+        221,
+        30,
+        52,
+        79,
+        25,
+        "。"
+      ],
+      "hanzi": "我的房间很大。",
+      "pinyinOrthographyCandidate": "Wǒ de fángjiān hěn dà.",
+      "pinyinTeaching": "Wǒ de fángjiān hěn dà.",
+      "meaningVi": "Phòng của tôi rộng.",
+      "contextVi": "Mô tả tương đối, không suy diện tích.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 52,
+      "targetRole": "token"
+    },
+    {
+      "id": "E07",
+      "tokens": [
+        94,
+        208,
+        277,
+        "？"
+      ],
+      "hanzi": "今天天气怎么样？",
+      "pinyinOrthographyCandidate": "Jīntiān tiānqì zěnmeyàng?",
+      "pinyinTeaching": "Jīntiān tiānqì zěnmeyàng?",
+      "meaningVi": "Hôm nay thời tiết thế nào?",
+      "contextVi": "Cùng nơi đã xác định, hỏi mở.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 208,
+      "targetRole": "token"
+    },
+    {
+      "id": "E08",
+      "tokens": [
+        94,
+        282,
+        79,
+        109,
+        "。"
+      ],
+      "hanzi": "今天这里很冷。",
+      "pinyinOrthographyCandidate": "Jīntiān zhèlǐ hěn lěng.",
+      "pinyinTeaching": "Jīntiān zhèlǐ hěn lěng.",
+      "meaningVi": "Hôm nay ở đây lạnh.",
+      "contextVi": "Cảnh giả định, không suy độ C.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 109,
+      "targetRole": "token"
+    },
+    {
+      "id": "E09",
+      "tokens": [
+        94,
+        137,
+        79,
+        169,
+        "。"
+      ],
+      "hanzi": "今天那边很热。",
+      "pinyinOrthographyCandidate": "Jīntiān nàbiān hěn rè.",
+      "pinyinTeaching": "Jīntiān nàbiān hěn rè.",
+      "meaningVi": "Hôm nay ở đằng kia nóng.",
+      "contextVi": "Cảnh hai nơi đã chỉ, không suy thời tiết nơi người nói.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 169,
+      "targetRole": "token"
+    },
+    {
+      "id": "E10",
+      "tokens": [
+        94,
+        267,
+        79,
+        25,
+        "。"
+      ],
+      "hanzi": "今天雨很大。",
+      "pinyinOrthographyCandidate": "Jīntiān yǔ hěn dà.",
+      "pinyinTeaching": "Jīntiān yǔ hěn dà.",
+      "meaningVi": "Hôm nay mưa lớn.",
+      "contextVi": "Nhận xét mưa, không lượng mm.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 267,
+      "targetRole": "token"
+    },
+    {
+      "id": "E11",
+      "tokens": [
+        282,
+        286,
+        230,
+        "。"
+      ],
+      "hanzi": "这里正在下雨。",
+      "pinyinOrthographyCandidate": "Zhèlǐ zhèngzài xià yǔ.",
+      "pinyinTeaching": "Zhèlǐ zhèngzài xià yǔ.",
+      "meaningVi": "Ở đây đang mưa.",
+      "contextVi": "Hiện tượng trong cảnh giả định, không thời lượng.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 230,
+      "targetRole": "token"
+    },
+    {
+      "id": "E12",
+      "tokens": [
+        282,
+        263,
+        251,
+        "。"
+      ],
+      "hanzi": "这里有雪。",
+      "pinyinOrthographyCandidate": "Zhèlǐ yǒu xuě.",
+      "pinyinTeaching": "Zhèlǐ yǒu xuě.",
+      "meaningVi": "Ở đây có tuyết.",
+      "contextVi": "Có tuyết không nhất thiết tuyết đang rơi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 251,
+      "targetRole": "token"
+    }
+  ],
+  "additionalLines": [
+    {
+      "id": "D01",
+      "tokens": [
+        146,
+        130,
+        276,
+        81,
+        86,
+        "？"
+      ],
+      "hanzi": "你明天怎么回家？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān zěnme huí jiā?",
+      "pinyinTeaching": "Nǐ míngtiān zěnme huí jiā?",
+      "meaningVi": "Ngày mai bạn về nhà bằng cách nào?",
+      "contextVi": "Hỏi phương thức.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D02",
+      "tokens": [
+        221,
+        130,
+        298,
+        83,
+        81,
+        86,
+        "。"
+      ],
+      "hanzi": "我明天坐火车回家。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān zuò huǒchē huí jiā.",
+      "pinyinTeaching": "Wǒ míngtiān zuò huǒchē huí jiā.",
+      "meaningVi": "Ngày mai tôi về nhà bằng tàu hỏa.",
+      "contextVi": "Đáp khác E01.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D03",
+      "tokens": [
+        146,
+        276,
+        167,
+        250,
+        "？"
+      ],
+      "hanzi": "你怎么去学校？",
+      "pinyinOrthographyCandidate": "Nǐ zěnme qù xuéxiào?",
+      "pinyinTeaching": "Nǐ zěnme qù xuéxiào?",
+      "meaningVi": "Bạn đi đến trường bằng cách nào?",
+      "contextVi": "Cùng đích.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D04",
+      "tokens": [
+        221,
+        98,
+        167,
+        250,
+        "。"
+      ],
+      "hanzi": "我开车去学校。",
+      "pinyinOrthographyCandidate": "Wǒ kāichē qù xuéxiào.",
+      "pinyinTeaching": "Wǒ kāichē qù xuéxiào.",
+      "meaningVi": "Tôi lái xe đến trường.",
+      "contextVi": "Người nói lái.",
+      "speechNoteVi": "开车 dạng nguồn kāichē, ranh giới ứng viên cần rà R2; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D05",
+      "tokens": [
+        221,
+        298,
+        22,
+        167,
+        250,
+        "。"
+      ],
+      "hanzi": "我坐出租车去学校。",
+      "pinyinOrthographyCandidate": "Wǒ zuò chūzūchē qù xuéxiào.",
+      "pinyinTeaching": "Wǒ zuò chūzūchē qù xuéxiào.",
+      "meaningVi": "Tôi đi taxi đến trường.",
+      "contextVi": "Hành khách, không suy người lái.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D06",
+      "tokens": [
+        83,
+        130,
+        275,
+        85,
+        33,
+        97,
+        "？"
+      ],
+      "hanzi": "火车明天早上几点开？",
+      "pinyinOrthographyCandidate": "Huǒchē míngtiān zǎoshang jǐ diǎn kāi?",
+      "pinyinTeaching": "Huǒchē míngtiān zǎoshang jǐ diǎn kāi?",
+      "meaningVi": "Tàu khởi hành lúc mấy giờ sáng mai?",
+      "contextVi": "Cùng chuyến giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D07",
+      "tokens": [
+        83,
+        130,
+        275,
+        160,
+        33,
+        97,
+        "。"
+      ],
+      "hanzi": "火车明天早上七点开。",
+      "pinyinOrthographyCandidate": "Huǒchē míngtiān zǎoshang qī diǎn kāi.",
+      "pinyinTeaching": "Huǒchē míngtiān zǎoshang qī diǎn kāi.",
+      "meaningVi": "Tàu khởi hành lúc 7 giờ sáng mai.",
+      "contextVi": "Lịch khác E03.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D08",
+      "tokens": [
+        83,
+        130,
+        275,
+        95,
+        33,
+        29,
+        "。"
+      ],
+      "hanzi": "火车明天早上九点到。",
+      "pinyinOrthographyCandidate": "Huǒchē míngtiān zǎoshang jiǔ diǎn dào.",
+      "pinyinTeaching": "Huǒchē míngtiān zǎoshang jiǔ diǎn dào.",
+      "meaningVi": "Tàu đến lúc 9 giờ sáng mai.",
+      "contextVi": "Không có tên nơi đến.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D09",
+      "tokens": [
+        146,
+        294,
+        272,
+        134,
+        "？"
+      ],
+      "hanzi": "你住在哪儿？",
+      "pinyinOrthographyCandidate": "Nǐ zhù zài nǎr?",
+      "pinyinTeaching": "Nǐ zhù zài nǎr?",
+      "meaningVi": "Bạn sống/ở đâu?",
+      "contextVi": "Vai giả định, không hỏi địa chỉ thật.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D10",
+      "tokens": [
+        221,
+        294,
+        272,
+        137,
+        "。"
+      ],
+      "hanzi": "我住在那边。",
+      "pinyinOrthographyCandidate": "Wǒ zhù zài nàbiān.",
+      "pinyinTeaching": "Wǒ zhù zài nàbiān.",
+      "meaningVi": "Tôi sống ở đằng kia.",
+      "contextVi": "Mốc kia khác mốc đây trong cảnh; không hỏi địa chỉ thật.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D11",
+      "tokens": [
+        221,
+        94,
+        294,
+        272,
+        51,
+        "。"
+      ],
+      "hanzi": "我今天住在饭店。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān zhù zài fàndiàn.",
+      "pinyinTeaching": "Wǒ jīntiān zhù zài fàndiàn.",
+      "meaningVi": "Hôm nay tôi ở khách sạn.",
+      "contextVi": "Cảnh lưu trú, 饭店 nghĩa khách sạn, không suy đang ăn.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D12",
+      "tokens": [
+        146,
+        30,
+        52,
+        25,
+        115,
+        "？"
+      ],
+      "hanzi": "你的房间大吗？",
+      "pinyinOrthographyCandidate": "Nǐ de fángjiān dà ma?",
+      "pinyinTeaching": "Nǐ de fángjiān dà ma?",
+      "meaningVi": "Phòng của bạn rộng không?",
+      "contextVi": "Mô tả tương đối.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D13",
+      "tokens": [
+        221,
+        30,
+        52,
+        79,
+        234,
+        "。"
+      ],
+      "hanzi": "我的房间很小。",
+      "pinyinOrthographyCandidate": "Wǒ de fángjiān hěn xiǎo.",
+      "pinyinTeaching": "Wǒ de fángjiān hěn xiǎo.",
+      "meaningVi": "Phòng của tôi nhỏ.",
+      "contextVi": "Đáp khác E06.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D14",
+      "tokens": [
+        52,
+        110,
+        263,
+        295,
+        78,
+        262,
+        "。"
+      ],
+      "hanzi": "房间里有桌子和椅子。",
+      "pinyinOrthographyCandidate": "Fángjiān lǐ yǒu zhuōzi hé yǐzi.",
+      "pinyinTeaching": "Fángjiān lǐ yǒu zhuōzi hé yǐzi.",
+      "meaningVi": "Trong phòng có bàn và ghế.",
+      "contextVi": "Không số lượng.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D15",
+      "tokens": [
+        146,
+        30,
+        52,
+        110,
+        263,
+        262,
+        115,
+        "？"
+      ],
+      "hanzi": "你的房间里有椅子吗？",
+      "pinyinOrthographyCandidate": "Nǐ de fángjiān lǐ yǒu yǐzi ma?",
+      "pinyinTeaching": "Nǐ de fángjiān lǐ yǒu yǐzi ma?",
+      "meaningVi": "Trong phòng bạn có ghế không?",
+      "contextVi": "Hỏi có/không.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D16",
+      "tokens": [
+        263,
+        262,
+        "。"
+      ],
+      "hanzi": "有椅子。",
+      "pinyinOrthographyCandidate": "Yǒu yǐzi.",
+      "pinyinTeaching": "Yǒu yǐzi.",
+      "meaningVi": "Có ghế.",
+      "contextVi": "Không số.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D17",
+      "tokens": [
+        122,
+        262,
+        "。"
+      ],
+      "hanzi": "没有椅子。",
+      "pinyinOrthographyCandidate": "Méiyǒu yǐzi.",
+      "pinyinTeaching": "Méiyǒu yǐzi.",
+      "meaningVi": "Không có ghế.",
+      "contextVi": "Không suy có bàn.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D18",
+      "tokens": [
+        221,
+        232,
+        272,
+        51,
+        "。"
+      ],
+      "hanzi": "我现在在饭店。",
+      "pinyinOrthographyCandidate": "Wǒ xiànzài zài fàndiàn.",
+      "pinyinTeaching": "Wǒ xiànzài zài fàndiàn.",
+      "meaningVi": "Bây giờ tôi ở khách sạn/nhà hàng.",
+      "contextVi": "Chỉ vị trí hiện tại, ngữ cảnh chưa xác định lưu trú.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D19",
+      "tokens": [
+        221,
+        167,
+        191,
+        116,
+        190,
+        "。"
+      ],
+      "hanzi": "我去书店买书。",
+      "pinyinOrthographyCandidate": "Wǒ qù shūdiàn mǎi shū.",
+      "pinyinTeaching": "Wǒ qù shūdiàn mǎi shū.",
+      "meaningVi": "Tôi đi hiệu sách để mua sách.",
+      "contextVi": "Ôn R1-387-28 mục đích, không chuyển checkpoint.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D20",
+      "tokens": [
+        221,
+        98,
+        167,
+        191,
+        "。"
+      ],
+      "hanzi": "我开车去书店。",
+      "pinyinOrthographyCandidate": "Wǒ kāichē qù shūdiàn.",
+      "pinyinTeaching": "Wǒ kāichē qù shūdiàn.",
+      "meaningVi": "Tôi lái xe đến hiệu sách.",
+      "contextVi": "R1-387-29 phương thức.",
+      "speechNoteVi": "开车 dạng nguồn kāichē, ranh giới ứng viên cần rà R2; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D21",
+      "tokens": [
+        279,
+        86,
+        174,
+        97,
+        108,
+        "。"
+      ],
+      "hanzi": "这家商店开了。",
+      "pinyinOrthographyCandidate": "Zhè jiā shāngdiàn kāi le.",
+      "pinyinTeaching": "Zhè jiā shāngdiàn kāi le.",
+      "meaningVi": "Cửa hàng này mở cửa rồi.",
+      "contextVi": "Cảnh đến cửa hàng mua hàng, 了 cuối câu báo trạng thái mới.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D22",
+      "tokens": [
+        156,
+        130,
+        229,
+        173,
+        33,
+        298,
+        53,
+        106,
+        282,
+        "。"
+      ],
+      "hanzi": "朋友明天下午三点坐飞机来这里。",
+      "pinyinOrthographyCandidate": "Péngyou míngtiān xiàwǔ sān diǎn zuò fēijī lái zhèlǐ.",
+      "pinyinTeaching": "Péngyou míngtiān xiàwǔ sān diǎn zuò fēijī lái zhèlǐ.",
+      "meaningVi": "Bạn tôi chiều mai lúc 3 giờ đi máy bay đến đây.",
+      "contextVi": "Mốc gắn hoạt động đi, không xác định giờ máy bay cất cánh hay đến.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D23",
+      "tokens": [
+        94,
+        282,
+        208,
+        277,
+        "？"
+      ],
+      "hanzi": "今天这里天气怎么样？",
+      "pinyinOrthographyCandidate": "Jīntiān zhèlǐ tiānqì zěnmeyàng?",
+      "pinyinTeaching": "Jīntiān zhèlǐ tiānqì zěnmeyàng?",
+      "meaningVi": "Hôm nay thời tiết ở đây thế nào?",
+      "contextVi": "Cùng điểm chỉ giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D24",
+      "tokens": [
+        94,
+        282,
+        79,
+        169,
+        "。"
+      ],
+      "hanzi": "今天这里很热。",
+      "pinyinOrthographyCandidate": "Jīntiān zhèlǐ hěn rè.",
+      "pinyinTeaching": "Jīntiān zhèlǐ hěn rè.",
+      "meaningVi": "Hôm nay ở đây nóng.",
+      "contextVi": "Đáp khác E08.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D25",
+      "tokens": [
+        94,
+        137,
+        109,
+        115,
+        "？"
+      ],
+      "hanzi": "今天那边冷吗？",
+      "pinyinOrthographyCandidate": "Jīntiān nàbiān lěng ma?",
+      "pinyinTeaching": "Jīntiān nàbiān lěng ma?",
+      "meaningVi": "Hôm nay ở đằng kia lạnh không?",
+      "contextVi": "Cùng mốc chỉ.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D26",
+      "tokens": [
+        94,
+        137,
+        79,
+        109,
+        "。"
+      ],
+      "hanzi": "今天那边很冷。",
+      "pinyinOrthographyCandidate": "Jīntiān nàbiān hěn lěng.",
+      "pinyinTeaching": "Jīntiān nàbiān hěn lěng.",
+      "meaningVi": "Hôm nay ở đằng kia lạnh.",
+      "contextVi": "Nhận xét, không độ C.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D27",
+      "tokens": [
+        94,
+        137,
+        13,
+        109,
+        "。"
+      ],
+      "hanzi": "今天那边不冷。",
+      "pinyinOrthographyCandidate": "Jīntiān nàbiān bù lěng.",
+      "pinyinTeaching": "Jīntiān nàbiān bù lěng.",
+      "meaningVi": "Hôm nay ở đằng kia không lạnh.",
+      "contextVi": "Không nhất thiết nóng.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D28",
+      "tokens": [
+        94,
+        282,
+        230,
+        115,
+        "？"
+      ],
+      "hanzi": "今天这里下雨吗？",
+      "pinyinOrthographyCandidate": "Jīntiān zhèlǐ xià yǔ ma?",
+      "pinyinTeaching": "Jīntiān zhèlǐ xià yǔ ma?",
+      "meaningVi": "Hôm nay ở đây có mưa không?",
+      "contextVi": "Hỏi hiện tượng trong ngày, không chỉ khoảnh khắc.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D29",
+      "tokens": [
+        94,
+        282,
+        230,
+        108,
+        "。"
+      ],
+      "hanzi": "今天这里下雨了。",
+      "pinyinOrthographyCandidate": "Jīntiān zhèlǐ xià yǔ le.",
+      "pinyinTeaching": "Jīntiān zhèlǐ xià yǔ le.",
+      "meaningVi": "Hôm nay ở đây đã có mưa.",
+      "contextVi": "Báo đã có mưa, không suy còn mưa tại giờ hỏi.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D30",
+      "tokens": [
+        94,
+        282,
+        122,
+        230,
+        "。"
+      ],
+      "hanzi": "今天这里没有下雨。",
+      "pinyinOrthographyCandidate": "Jīntiān zhèlǐ méiyǒu xià yǔ.",
+      "pinyinTeaching": "Jīntiān zhèlǐ méiyǒu xià yǔ.",
+      "meaningVi": "Hôm nay ở đây chưa có mưa.",
+      "contextVi": "Cảnh báo đến lúc nói, không suy cả ngày tương lai.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D31",
+      "tokens": [
+        232,
+        282,
+        230,
+        115,
+        "？"
+      ],
+      "hanzi": "现在这里下雨吗？",
+      "pinyinOrthographyCandidate": "Xiànzài zhèlǐ xià yǔ ma?",
+      "pinyinTeaching": "Xiànzài zhèlǐ xià yǔ ma?",
+      "meaningVi": "Bây giờ ở đây có mưa không?",
+      "contextVi": "Hỏi lúc hiện tại.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D32",
+      "tokens": [
+        232,
+        282,
+        13,
+        230,
+        "。"
+      ],
+      "hanzi": "现在这里不下雨。",
+      "pinyinOrthographyCandidate": "Xiànzài zhèlǐ bù xià yǔ.",
+      "pinyinTeaching": "Xiànzài zhèlǐ bù xià yǔ.",
+      "meaningVi": "Bây giờ ở đây không mưa.",
+      "contextVi": "Không suy lúc trước.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D33",
+      "tokens": [
+        137,
+        263,
+        251,
+        115,
+        "？"
+      ],
+      "hanzi": "那边有雪吗？",
+      "pinyinOrthographyCandidate": "Nàbiān yǒu xuě ma?",
+      "pinyinTeaching": "Nàbiān yǒu xuě ma?",
+      "meaningVi": "Đằng kia có tuyết không?",
+      "contextVi": "Hỏi có tuyết, không hỏi đang rơi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D34",
+      "tokens": [
+        137,
+        263,
+        251,
+        "。"
+      ],
+      "hanzi": "那边有雪。",
+      "pinyinOrthographyCandidate": "Nàbiān yǒu xuě.",
+      "pinyinTeaching": "Nàbiān yǒu xuě.",
+      "meaningVi": "Đằng kia có tuyết.",
+      "contextVi": "Không biết đang rơi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D35",
+      "tokens": [
+        137,
+        122,
+        251,
+        "。"
+      ],
+      "hanzi": "那边没有雪。",
+      "pinyinOrthographyCandidate": "Nàbiān méiyǒu xuě.",
+      "pinyinTeaching": "Nàbiān méiyǒu xuě.",
+      "meaningVi": "Đằng kia không có tuyết.",
+      "contextVi": "Không suy nhiệt độ.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D36",
+      "tokens": [
+        232,
+        137,
+        286,
+        226,
+        251,
+        "。"
+      ],
+      "hanzi": "现在那边正在下雪。",
+      "pinyinOrthographyCandidate": "Xiànzài nàbiān zhèngzài xià xuě.",
+      "pinyinTeaching": "Xiànzài nàbiān zhèngzài xià xuě.",
+      "meaningVi": "Bây giờ đằng kia đang có tuyết rơi.",
+      "contextVi": "Mẫu 下 + 雪, không mục từ mới; CEDICT 2105.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D37",
+      "tokens": [
+        146,
+        225,
+        230,
+        115,
+        "？"
+      ],
+      "hanzi": "你喜欢下雨吗？",
+      "pinyinOrthographyCandidate": "Nǐ xǐhuan xià yǔ ma?",
+      "pinyinTeaching": "Nǐ xǐhuan xià yǔ ma?",
+      "meaningVi": "Bạn thích trời mưa không?",
+      "contextVi": "Sở thích giả định.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D38",
+      "tokens": [
+        221,
+        225,
+        230,
+        "。"
+      ],
+      "hanzi": "我喜欢下雨。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan xià yǔ.",
+      "pinyinTeaching": "Wǒ xǐhuan xià yǔ.",
+      "meaningVi": "Tôi thích trời mưa.",
+      "contextVi": "Không suy hôm nay mưa.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D39",
+      "tokens": [
+        221,
+        13,
+        225,
+        230,
+        "。"
+      ],
+      "hanzi": "我不喜欢下雨。",
+      "pinyinOrthographyCandidate": "Wǒ bù xǐhuan xià yǔ.",
+      "pinyinTeaching": "Wǒ bù xǐhuan xià yǔ.",
+      "meaningVi": "Tôi không thích trời mưa.",
+      "contextVi": "Không suy vì sao.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D40",
+      "tokens": [
+        221,
+        225,
+        251,
+        "。"
+      ],
+      "hanzi": "我喜欢雪。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan xuě.",
+      "pinyinTeaching": "Wǒ xǐhuan xuě.",
+      "meaningVi": "Tôi thích tuyết.",
+      "contextVi": "Không suy thích lạnh.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D41",
+      "tokens": [
+        221,
+        96,
+        265,
+        109,
+        "。"
+      ],
+      "hanzi": "我觉得有点儿冷。",
+      "pinyinOrthographyCandidate": "Wǒ juéde yǒudiǎnr lěng.",
+      "pinyinTeaching": "Wǒ juéde yǒudiǎnr lěng.",
+      "meaningVi": "Tôi cảm thấy hơi lạnh.",
+      "contextVi": "Cảm nhận cá nhân, không nhiệt độ đo.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D42",
+      "tokens": [
+        94,
+        282,
+        208,
+        79,
+        71,
+        "。"
+      ],
+      "hanzi": "今天这里天气很好。",
+      "pinyinOrthographyCandidate": "Jīntiān zhèlǐ tiānqì hěn hǎo.",
+      "pinyinTeaching": "Jīntiān zhèlǐ tiānqì hěn hǎo.",
+      "meaningVi": "Hôm nay thời tiết ở đây đẹp.",
+      "contextVi": "Đánh giá, không khẳng định trời nắng.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D43",
+      "tokens": [
+        94,
+        282,
+        79,
+        109,
+        "，",
+        221,
+        225,
+        251,
+        "。"
+      ],
+      "hanzi": "今天这里很冷，我喜欢雪。",
+      "pinyinOrthographyCandidate": "Jīntiān zhèlǐ hěn lěng, wǒ xǐhuan xuě.",
+      "pinyinTeaching": "Jīntiān zhèlǐ hěn lěng, wǒ xǐhuan xuě.",
+      "meaningVi": "Hôm nay ở đây lạnh, tôi thích tuyết.",
+      "contextVi": "Không suy hiện có tuyết.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D44",
+      "tokens": [
+        94,
+        137,
+        230,
+        "，",
+        221,
+        13,
+        225,
+        230,
+        "。"
+      ],
+      "hanzi": "今天那边下雨，我不喜欢下雨。",
+      "pinyinOrthographyCandidate": "Jīntiān nàbiān xià yǔ, wǒ bù xǐhuan xià yǔ.",
+      "pinyinTeaching": "Jīntiān nàbiān xià yǔ, wǒ bù xǐhuan xià yǔ.",
+      "meaningVi": "Hôm nay đằng kia mưa, tôi không thích trời mưa.",
+      "contextVi": "Cảnh địa điểm giả định và sở thích, không suy lý do.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D45",
+      "tokens": [
+        221,
+        233,
+        77,
+        169,
+        192,
+        "。"
+      ],
+      "hanzi": "我想喝热水。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng hē rè shuǐ.",
+      "pinyinTeaching": "Wǒ xiǎng hē rè shuǐ.",
+      "meaningVi": "Tôi muốn uống nước nóng.",
+      "contextVi": "热 mô tả nước; không suy thời tiết hay bệnh.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D46",
+      "tokens": [
+        94,
+        282,
+        208,
+        13,
+        71,
+        "。"
+      ],
+      "hanzi": "今天这里天气不好。",
+      "pinyinOrthographyCandidate": "Jīntiān zhèlǐ tiānqì bù hǎo.",
+      "pinyinTeaching": "Jīntiān zhèlǐ tiānqì bù hǎo.",
+      "meaningVi": "Hôm nay thời tiết ở đây không tốt.",
+      "contextVi": "Đánh giá, không suy có mưa/tuyết.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        83,
+        "：",
+        130,
+        275,
+        2,
+        33,
+        97
+      ],
+      "hanzi": "火车：明天早上八点开",
+      "pinyinOrthographyCandidate": "Huǒchē: míngtiān zǎoshang bā diǎn kāi",
+      "pinyinTeaching": "Huǒchē: míngtiān zǎoshang bā diǎn kāi",
+      "meaningVi": "Tàu: khởi hành 8 giờ sáng mai",
+      "contextVi": "Lịch minh họa, không số chuyến/ga.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R02",
+      "tokens": [
+        83,
+        "：",
+        130,
+        275,
+        95,
+        33,
+        29
+      ],
+      "hanzi": "火车：明天早上九点到",
+      "pinyinOrthographyCandidate": "Huǒchē: míngtiān zǎoshang jiǔ diǎn dào",
+      "pinyinTeaching": "Huǒchē: míngtiān zǎoshang jiǔ diǎn dào",
+      "meaningVi": "Tàu: đến 9 giờ sáng mai",
+      "contextVi": "Nhãn độc lập, không xác nhận cùng tàu R01.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R03",
+      "tokens": [
+        53,
+        "：",
+        130,
+        229,
+        173,
+        33,
+        29
+      ],
+      "hanzi": "飞机：明天下午三点到",
+      "pinyinOrthographyCandidate": "Fēijī: míngtiān xiàwǔ sān diǎn dào",
+      "pinyinTeaching": "Fēijī: míngtiān xiàwǔ sān diǎn dào",
+      "meaningVi": "Máy bay: đến 3 giờ chiều mai",
+      "contextVi": "Không giờ cất cánh.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R04",
+      "tokens": [
+        52
+      ],
+      "hanzi": "房间",
+      "pinyinOrthographyCandidate": "Fángjiān",
+      "pinyinTeaching": "Fángjiān",
+      "meaningVi": "Phòng",
+      "contextVi": "Nhãn loại nơi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R05",
+      "tokens": [
+        282,
+        "：",
+        94,
+        109
+      ],
+      "hanzi": "这里：今天冷",
+      "pinyinOrthographyCandidate": "Zhèlǐ: jīntiān lěng",
+      "pinyinTeaching": "Zhèlǐ: jīntiān lěng",
+      "meaningVi": "Ở đây: hôm nay lạnh",
+      "contextVi": "Bản tin giản lược giả định, không độ C.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R06",
+      "tokens": [
+        137,
+        "：",
+        94,
+        169
+      ],
+      "hanzi": "那边：今天热",
+      "pinyinOrthographyCandidate": "Nàbiān: jīntiān rè",
+      "pinyinTeaching": "Nàbiān: jīntiān rè",
+      "meaningVi": "Đằng kia: hôm nay nóng",
+      "contextVi": "Mốc chỉ giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R07",
+      "tokens": [
+        282,
+        "：",
+        130,
+        230
+      ],
+      "hanzi": "这里：明天下雨",
+      "pinyinOrthographyCandidate": "Zhèlǐ: míngtiān xià yǔ",
+      "pinyinTeaching": "Zhèlǐ: míngtiān xià yǔ",
+      "meaningVi": "Ở đây: ngày mai mưa",
+      "contextVi": "Dự báo giả định, không xác nhận mưa đã xảy ra.",
+      "speechNoteVi": "下雨 nguồn xià yǔ, giữ tách; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R08",
+      "tokens": [
+        137,
+        "：",
+        94,
+        263,
+        251
+      ],
+      "hanzi": "那边：今天有雪",
+      "pinyinOrthographyCandidate": "Nàbiān: jīntiān yǒu xuě",
+      "pinyinTeaching": "Nàbiān: jīntiān yǒu xuě",
+      "meaningVi": "Đằng kia: hôm nay có tuyết",
+      "contextVi": "Không xác nhận tuyết đang rơi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "targetOfficialNumber": 53,
+      "stemVi": "Chọn danh từ fēijī chỉ máy bay.",
+      "options": [
+        "火车",
+        "飞机",
+        "车"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Máy bay. 坐飞机 đi bằng máy bay; không suy số chuyến, hãng, sân bay hay đã đi. 架 chưa học, không đưa lượng từ mới.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q02",
+      "targetOfficialNumber": 83,
+      "stemVi": "Chọn danh từ huǒchē chỉ tàu hỏa.",
+      "options": [
+        "火车",
+        "飞机",
+        "出租车"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Tàu hỏa. 坐火车 đi tàu; 火车开 khởi hành trong cảnh lịch. Không suy loại tàu/ga. 列、班 không mở nghĩa lượng từ mới.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q03",
+      "targetOfficialNumber": 97,
+      "stemVi": "Chọn động từ một chữ kāi trong 火车八点… (giờ khởi hành).",
+      "options": [
+        "到",
+        "来",
+        "开"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Mở; khởi hành, vận hành. 商店开了 báo mở cửa trong cảnh; 火车八点开 nêu giờ khởi hành. Không dùng 开 để chỉ máy bay cất cánh. Nhiều nghĩa khác, chỉ chọn hai cảnh này và nhận biết quan hệ 开车.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q04",
+      "targetOfficialNumber": 98,
+      "stemVi": "Chọn động từ kāichē chỉ lái xe.",
+      "options": [
+        "开车",
+        "坐",
+        "去"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Lái xe. Người làm chủ ngữ 开车去 nêu việc tự lái, đối chiếu 坐车 là đi bằng xe. 汉典 tiêu đề kāi chē và phần giải nghĩa kāichē; giữ dạng viết liền đề cương, ứng viên chính tả cần rà R2. Cũng có nghĩa xe khởi hành theo cảnh, chưa luyện nghĩa lóng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q05",
+      "targetOfficialNumber": 294,
+      "stemVi": "Chọn động từ zhù chỉ ở/lưu trú.",
+      "options": [
+        "回",
+        "住",
+        "到"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Sống, ở, lưu trú. 住在 + nơi: ở lâu dài hay tạm thời tùy cảnh; 现在在 + nơi chỉ vị trí hiện tại, không suy cư trú. Chưa luyện bổ ngữ 住 hoặc nghĩa dừng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q06",
+      "targetOfficialNumber": 52,
+      "stemVi": "Chọn danh từ fángjiān chỉ căn phòng.",
+      "options": [
+        "学校",
+        "家",
+        "房间"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Căn phòng. 房间里 + 有 + vật, mô tả phòng; không mặc định phòng ngủ, chủ sở hữu, diện tích. CEDICT ghi lượng từ 间, chưa là mục riêng HSK1.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q07",
+      "targetOfficialNumber": 208,
+      "stemVi": "Chọn danh từ tiānqì chỉ thời tiết.",
+      "options": [
+        "天气",
+        "时间",
+        "房间"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Thời tiết. 天气怎么样 hỏi nhận xét thời tiết của nơi/thời điểm đã xác định. 不好 không tự suy mưa hoặc lạnh. Không suy khí hậu từ một ngày.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q08",
+      "targetOfficialNumber": 109,
+      "stemVi": "Chọn tính từ lěng chỉ lạnh.",
+      "options": [
+        "热",
+        "冷",
+        "小"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Lạnh. 天气冷 nhiệt độ/cảm nhận thời tiết; 我觉得冷 là cảm nhận cá nhân, không suy nhiệt độ đo. Không dùng nghĩa lạnh nhạt hay họ Lěng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q09",
+      "targetOfficialNumber": 169,
+      "stemVi": "Chọn tính từ rè chỉ nóng.",
+      "options": [
+        "冷",
+        "大",
+        "热"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Nóng. 天气热 hoặc 热水, không suy nhiệt độ cụ thể; không luyện nghĩa nổi tiếng, sốt hoặc làm nóng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q10",
+      "targetOfficialNumber": 267,
+      "stemVi": "Chọn danh từ yǔ chỉ mưa.",
+      "options": [
+        "雨",
+        "雪",
+        "水"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Mưa. 雨很大 mô tả mưa lớn trong cảnh; 雨 là danh từ, không tự dùng như động từ mưa. Không học yù văn ngôn; 汉典 trực tiếp lỗi, MOE và CEDICT đối chiếu.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q11",
+      "targetOfficialNumber": 230,
+      "stemVi": "Chọn mục xià yǔ chỉ hiện tượng trời mưa.",
+      "options": [
+        "雨",
+        "下雨",
+        "雪"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Trời mưa. PDF ghi tách xià yǔ, ô từ loại trống; lưu null, chức năng sử dụng là cụm động từ trong bài. 下雨了 báo bắt đầu/đã có mưa theo cảnh, 不下雨 dự đoán hoặc thói quen, 没下雨 phủ định đã xảy ra; không suy trời nắng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q12",
+      "targetOfficialNumber": 251,
+      "stemVi": "Chọn danh từ xuě chỉ tuyết.",
+      "options": [
+        "雨",
+        "水",
+        "雪"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Tuyết. 有雪 có tuyết, không nhất thiết đang rơi. 下雪 dùng 下 số 226 + 雪 số 251 theo mẫu đã học; CEDICT 2105 hỗ trợ, không tính là mục thứ 301. Không suy nhiệt độ hoặc độ dày tuyết.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    }
+  ],
+  "lessons": [
+    {
+      "planId": "P27",
+      "titleVi": "Phương tiện, chỗ ở",
+      "wordNos": [
+        53,
+        83,
+        97,
+        98,
+        294,
+        52
+      ],
+      "exampleIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 45,
+          "hanzi": "房",
+          "pinyinContext": "fáng (房间)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi nghĩa/âm; không thêm chữ viết chung."
+        },
+        {
+          "recognitionNo": 46,
+          "hanzi": "飞",
+          "pinyinContext": "fēi (飞机)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi nghĩa/âm; không thêm chữ viết chung."
+        },
+        {
+          "recognitionNo": 76,
+          "hanzi": "火",
+          "pinyinContext": "huǒ (火车)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi nghĩa/âm; không thêm chữ viết chung."
+        },
+        {
+          "recognitionNo": 89,
+          "hanzi": "开",
+          "pinyinContext": "kāi",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi nghĩa/âm; không thêm chữ viết chung."
+        },
+        {
+          "recognitionNo": 238,
+          "hanzi": "住",
+          "pinyinContext": "zhù",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi nghĩa/âm; không thêm chữ viết chung."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-387-29"
+        ],
+        "noteVi": "R1-387-29 连动句1 phương thức; ôn mục đích R1-387-28, 住在, nơi + 有."
+      },
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04",
+        "GC05",
+        "GC06"
+      ],
+      "additionalPracticeLineIds": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22"
+      ],
+      "readingLineIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "readingCardIds": [
+        "P27-R-A",
+        "P27-R-B",
+        "P27-R-C",
+        "P27-R-D",
+        "P27-R-E"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20",
+          "D21",
+          "D22"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Vai hỏi cách đi, giờ khởi hành, nơi ở, mô tả phòng và đọc nhãn chuyến giả định.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P27-C1",
+        "P27-C2",
+        "P27-C3",
+        "P27-C4"
+      ]
+    },
+    {
+      "planId": "P28",
+      "titleVi": "Thời tiết",
+      "wordNos": [
+        208,
+        109,
+        169,
+        267,
+        230,
+        251
+      ],
+      "exampleIds": [
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "questionIds": [
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 99,
+          "hanzi": "冷",
+          "pinyinContext": "lěng",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi nghĩa/âm; không thêm chữ viết chung."
+        },
+        {
+          "recognitionNo": 143,
+          "hanzi": "热",
+          "pinyinContext": "rè",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi nghĩa/âm; không thêm chữ viết chung."
+        },
+        {
+          "recognitionNo": 208,
+          "hanzi": "雪",
+          "pinyinContext": "xuě",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi nghĩa/âm; không thêm chữ viết chung."
+        },
+        {
+          "recognitionNo": 221,
+          "hanzi": "雨",
+          "pinyinContext": "yǔ",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi nghĩa/âm; không thêm chữ viết chung."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [],
+        "noteVi": "Không checkpoint mới; ôn tính từ vị ngữ, phó từ mức độ, câu hỏi, phủ định, 了, 正在, sở thích và mẫu 下 + 雪."
+      },
+      "grammarCheckIds": [],
+      "additionalPracticeLineIds": [
+        "D23",
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D28",
+        "D29",
+        "D30",
+        "D31",
+        "D32",
+        "D33",
+        "D34",
+        "D35",
+        "D36",
+        "D37",
+        "D38",
+        "D39",
+        "D40",
+        "D41",
+        "D42",
+        "D43",
+        "D44",
+        "D45",
+        "D46"
+      ],
+      "readingLineIds": [
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "readingCardIds": [
+        "P28-R-A",
+        "P28-R-B",
+        "P28-R-C",
+        "P28-R-D",
+        "P28-R-E"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E07",
+          "E08",
+          "E09",
+          "E10",
+          "E11",
+          "E12",
+          "D23",
+          "D24",
+          "D25",
+          "D26",
+          "D27",
+          "D28",
+          "D29",
+          "D30",
+          "D31",
+          "D32",
+          "D33",
+          "D34",
+          "D35",
+          "D36",
+          "D37",
+          "D38",
+          "D39",
+          "D40",
+          "D41",
+          "D42",
+          "D43",
+          "D44",
+          "D45",
+          "D46"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Vai hỏi thời tiết một nơi, mưa/tuyết và thích/không thích; giới thiệu hai nơi, đọc bản tin giả định.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P28-C1",
+        "P28-C2",
+        "P28-C3",
+        "P28-C4"
+      ]
+    }
+  ],
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-387-29",
+      "lineId": "E01",
+      "promptVi": "Trong 坐飞机回家, phần nào chỉ phương thức?",
+      "expectedVi": "坐飞机 phương thức; 回家 hành động chính trở về. Chưa xác nhận đi thật.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-387-29",
+      "lineId": "E02",
+      "promptVi": "Trong 坐火车来这里, phương thức và hướng đi là gì?",
+      "expectedVi": "坐火车 đi tàu, 来这里 hướng đến điểm hẹn; cùng chủ ngữ 妈妈.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-387-29",
+      "lineId": "E04",
+      "promptVi": "开车去商店 khác 坐车去 thế nào?",
+      "expectedVi": "开车 nêu chủ ngữ lái xe; 坐车 nêu đi bằng xe. Không suy quyền sở hữu.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC04",
+      "checkpointId": "R1-387-29",
+      "lineId": "D03",
+      "promptVi": "怎么 hỏi gì trong cảnh?",
+      "expectedVi": "Cách đi trường. D04/D05 cho phương thức trước 去学校.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC05",
+      "checkpointId": "R1-387-29",
+      "lineId": "D20",
+      "promptVi": "D20 và D19 khác vị trí biểu thị phương thức/mục đích thế nào?",
+      "expectedVi": "D20 开车 trước 去书店 là phương thức. D19 买书 sau 去书店 là mục đích (ôn R1-387-28).",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC06",
+      "checkpointId": "R1-387-29",
+      "lineId": "D22",
+      "promptVi": "Phương thức trong câu là gì, có biết giờ đến không?",
+      "expectedVi": "坐飞机; 下午三点 gắn mốc đi trong cảnh, không khẳng định giờ đến hay giờ cất cánh.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    }
+  ],
+  "transferCards": [
+    {
+      "id": "P27-X1",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "home-transport",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "home-transport",
+        "transport": "飞机"
+      },
+      "fact": {
+        "kind": "home-transport",
+        "transport": "飞机"
+      },
+      "modelLineIds": [
+        "E01"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai biết đích là nhà của B; B giữ phương thức."
+      }
+    },
+    {
+      "id": "P27-X2",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "home-transport",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "home-transport",
+        "transport": "火车"
+      },
+      "fact": {
+        "kind": "home-transport",
+        "transport": "火车"
+      },
+      "modelLineIds": [
+        "D02"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai biết đích là nhà của B; B giữ phương thức."
+      }
+    },
+    {
+      "id": "P27-X3",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "school-transport",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "school-transport",
+        "transport": "开车"
+      },
+      "fact": {
+        "kind": "school-transport",
+        "transport": "开车"
+      },
+      "modelLineIds": [
+        "D04"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai biết đích là trường; B giữ cách đi."
+      }
+    },
+    {
+      "id": "P27-X4",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "school-transport",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "school-transport",
+        "transport": "出租车"
+      },
+      "fact": {
+        "kind": "school-transport",
+        "transport": "出租车"
+      },
+      "modelLineIds": [
+        "D05"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai biết đích là trường; B giữ cách đi."
+      }
+    },
+    {
+      "id": "P27-X5",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "train-departure",
+        "questionLineIds": [
+          "D06"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "train-departure",
+        "departureTime24": "08:00"
+      },
+      "fact": {
+        "kind": "train-departure",
+        "departureTime24": "08:00"
+      },
+      "modelLineIds": [
+        "E03"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai nói về cùng một chuyến tàu giả định sáng mai; B biết giờ khởi hành."
+      }
+    },
+    {
+      "id": "P27-X6",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "train-departure",
+        "questionLineIds": [
+          "D06"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "train-departure",
+        "departureTime24": "07:00"
+      },
+      "fact": {
+        "kind": "train-departure",
+        "departureTime24": "07:00"
+      },
+      "modelLineIds": [
+        "D07"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai nói về cùng một chuyến tàu giả định sáng mai; B biết giờ khởi hành."
+      }
+    },
+    {
+      "id": "P27-X7",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "residence",
+        "questionLineIds": [
+          "D09"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "residence",
+        "residence": "这里"
+      },
+      "fact": {
+        "kind": "residence",
+        "residence": "这里"
+      },
+      "modelLineIds": [
+        "E05"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai đứng cùng mốc, đây/kia chỉ hai nơi giả định khác nhau; B giữ nơi ở."
+      }
+    },
+    {
+      "id": "P27-X8",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "residence",
+        "questionLineIds": [
+          "D09"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "residence",
+        "residence": "那边"
+      },
+      "fact": {
+        "kind": "residence",
+        "residence": "那边"
+      },
+      "modelLineIds": [
+        "D10"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai đứng cùng mốc, đây/kia chỉ hai nơi giả định khác nhau; B giữ nơi ở."
+      }
+    },
+    {
+      "id": "P27-X9",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "room-size",
+        "questionLineIds": [
+          "D12"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "room-size",
+        "roomSize": "大"
+      },
+      "fact": {
+        "kind": "room-size",
+        "roomSize": "大"
+      },
+      "modelLineIds": [
+        "E06"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B mô tả phòng giả định của mình."
+      }
+    },
+    {
+      "id": "P27-X10",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "room-size",
+        "questionLineIds": [
+          "D12"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "room-size",
+        "roomSize": "小"
+      },
+      "fact": {
+        "kind": "room-size",
+        "roomSize": "小"
+      },
+      "modelLineIds": [
+        "D13"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B mô tả phòng giả định của mình."
+      }
+    },
+    {
+      "id": "P27-X11",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "chair",
+        "questionLineIds": [
+          "D15"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "chair",
+        "chairPresent": true
+      },
+      "fact": {
+        "kind": "chair",
+        "chairPresent": true
+      },
+      "modelLineIds": [
+        "D16"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B mô tả phòng giả định của mình."
+      }
+    },
+    {
+      "id": "P27-X12",
+      "planId": "P27",
+      "askerPrivate": {
+        "kind": "chair",
+        "questionLineIds": [
+          "D15"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "chair",
+        "chairPresent": false
+      },
+      "fact": {
+        "kind": "chair",
+        "chairPresent": false
+      },
+      "modelLineIds": [
+        "D17"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B mô tả phòng giả định của mình."
+      }
+    },
+    {
+      "id": "P28-X1",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "local-temperature",
+        "questionLineIds": [
+          "D23"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "local-temperature",
+        "temperatureOpinion": "冷"
+      },
+      "fact": {
+        "kind": "local-temperature",
+        "temperatureOpinion": "冷"
+      },
+      "modelLineIds": [
+        "E08"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng dùng mốc giả định đây/kia; B biết tình hình nơi đang hỏi."
+      }
+    },
+    {
+      "id": "P28-X2",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "local-temperature",
+        "questionLineIds": [
+          "D23"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "local-temperature",
+        "temperatureOpinion": "热"
+      },
+      "fact": {
+        "kind": "local-temperature",
+        "temperatureOpinion": "热"
+      },
+      "modelLineIds": [
+        "D24"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng dùng mốc giả định đây/kia; B biết tình hình nơi đang hỏi."
+      }
+    },
+    {
+      "id": "P28-X3",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "remote-cold",
+        "questionLineIds": [
+          "D25"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "remote-cold",
+        "cold": true
+      },
+      "fact": {
+        "kind": "remote-cold",
+        "cold": true
+      },
+      "modelLineIds": [
+        "D26"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng dùng mốc giả định đây/kia; B biết tình hình nơi đang hỏi."
+      }
+    },
+    {
+      "id": "P28-X4",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "remote-cold",
+        "questionLineIds": [
+          "D25"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "remote-cold",
+        "cold": false
+      },
+      "fact": {
+        "kind": "remote-cold",
+        "cold": false
+      },
+      "modelLineIds": [
+        "D27"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng dùng mốc giả định đây/kia; B biết tình hình nơi đang hỏi."
+      }
+    },
+    {
+      "id": "P28-X5",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "today-rain",
+        "questionLineIds": [
+          "D28"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "today-rain",
+        "rainOccurredToday": true
+      },
+      "fact": {
+        "kind": "today-rain",
+        "rainOccurredToday": true
+      },
+      "modelLineIds": [
+        "D29"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B báo tình hình trong ngày tính đến lúc nói."
+      }
+    },
+    {
+      "id": "P28-X6",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "today-rain",
+        "questionLineIds": [
+          "D28"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "today-rain",
+        "rainOccurredToday": false
+      },
+      "fact": {
+        "kind": "today-rain",
+        "rainOccurredToday": false
+      },
+      "modelLineIds": [
+        "D30"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B báo tình hình trong ngày tính đến lúc nói."
+      }
+    },
+    {
+      "id": "P28-X7",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "now-rain",
+        "questionLineIds": [
+          "D31"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "now-rain",
+        "rainingNow": true
+      },
+      "fact": {
+        "kind": "now-rain",
+        "rainingNow": true
+      },
+      "modelLineIds": [
+        "E11"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng dùng mốc giả định đây/kia; B biết tình hình nơi đang hỏi."
+      }
+    },
+    {
+      "id": "P28-X8",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "now-rain",
+        "questionLineIds": [
+          "D31"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "now-rain",
+        "rainingNow": false
+      },
+      "fact": {
+        "kind": "now-rain",
+        "rainingNow": false
+      },
+      "modelLineIds": [
+        "D32"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng dùng mốc giả định đây/kia; B biết tình hình nơi đang hỏi."
+      }
+    },
+    {
+      "id": "P28-X9",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "snow-presence",
+        "questionLineIds": [
+          "D33"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "snow-presence",
+        "snowPresent": true
+      },
+      "fact": {
+        "kind": "snow-presence",
+        "snowPresent": true
+      },
+      "modelLineIds": [
+        "D34"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng dùng mốc giả định đây/kia; B biết tình hình nơi đang hỏi."
+      }
+    },
+    {
+      "id": "P28-X10",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "snow-presence",
+        "questionLineIds": [
+          "D33"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "snow-presence",
+        "snowPresent": false
+      },
+      "fact": {
+        "kind": "snow-presence",
+        "snowPresent": false
+      },
+      "modelLineIds": [
+        "D35"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng dùng mốc giả định đây/kia; B biết tình hình nơi đang hỏi."
+      }
+    },
+    {
+      "id": "P28-X11",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "rain-preference",
+        "questionLineIds": [
+          "D37"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "rain-preference",
+        "likesRain": true
+      },
+      "fact": {
+        "kind": "rain-preference",
+        "likesRain": true
+      },
+      "modelLineIds": [
+        "D38"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P28-X12",
+      "planId": "P28",
+      "askerPrivate": {
+        "kind": "rain-preference",
+        "questionLineIds": [
+          "D37"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "rain-preference",
+        "likesRain": false
+      },
+      "fact": {
+        "kind": "rain-preference",
+        "likesRain": false
+      },
+      "modelLineIds": [
+        "D39"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; đáp tương đương được chấp nhận; không thu địa chỉ, lịch đi, thời tiết hoặc sở thích thật.",
+      "scorePolicy": "none"
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "hideModelsUntilAttempt": true,
+    "showBeforeAnswer": [
+      "askerPrivate",
+      "sharedScene"
+    ],
+    "hideBeforeAnswer": [
+      "responderPrivate",
+      "fact",
+      "modelLineIds",
+      "expected"
+    ],
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "instructionsVi": "Cùng câu hỏi/cảnh, B giữ dữ kiện riêng; mẫu sau lượt. Đáp tương đương chấp nhận. Không thu dữ liệu thật. Mốc 24h có buổi sáng/chiều. Mốc đây/kia là hai nơi khác nhau theo cảnh chung, không suy địa chỉ thật."
+  },
+  "readingCards": [
+    {
+      "id": "P27-R-A",
+      "planId": "P27",
+      "speaker": "A/B",
+      "lineIds": [
+        "D06",
+        "E03"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "day": "明天",
+        "departureTime24": "08:00",
+        "vehicle": "火车"
+      },
+      "contextVi": "Hai người nói về một chuyến giả định.",
+      "reviewNoteVi": "Không giờ đến."
+    },
+    {
+      "id": "P27-R-B",
+      "planId": "P27",
+      "speaker": "Bảng giả định",
+      "displayKind": "guided-transport-labels",
+      "lineIds": [
+        "R03",
+        "R01",
+        "R04",
+        "R02"
+      ],
+      "labelRows": [
+        [
+          "R03",
+          "R01"
+        ],
+        [
+          "R04",
+          "R02"
+        ]
+      ],
+      "facts": {
+        "trainDeparture": "08:00",
+        "trainArrivalLabel": "09:00",
+        "planeArrival": "15:00",
+        "roomLabel": "房间"
+      },
+      "contextVi": "Bốn nhãn độc lập, không phải lịch chuyến thật.",
+      "reviewNoteVi": "Không khẳng định hai nhãn tàu là cùng chuyến, không suy thời lượng; không giờ cất cánh máy bay."
+    },
+    {
+      "id": "P27-R-C",
+      "planId": "P27",
+      "speaker": "A",
+      "lineIds": [
+        "E06",
+        "D14"
+      ],
+      "facts": {
+        "roomSize": "大",
+        "tablePresent": true,
+        "chairPresent": true
+      },
+      "contextVi": "A mô tả cùng một phòng giả định.",
+      "reviewNoteVi": "Không biết số ghế."
+    },
+    {
+      "id": "P27-R-D",
+      "planId": "P27",
+      "speaker": "A",
+      "lineIds": [
+        "D11"
+      ],
+      "facts": {
+        "day": "今天",
+        "residence": "饭店"
+      },
+      "contextVi": "A giới thiệu chỗ lưu trú.",
+      "reviewNoteVi": "Không khẳng định đã ăn hoặc số đêm."
+    },
+    {
+      "id": "P27-R-E",
+      "planId": "P27",
+      "speaker": "A",
+      "lineIds": [
+        "E02"
+      ],
+      "facts": {
+        "person": "妈妈",
+        "plannedDay": "明天",
+        "transport": "火车",
+        "destination": "这里"
+      },
+      "contextVi": "A nói về kế hoạch người thân.",
+      "reviewNoteVi": "Chưa biết giờ đến."
+    },
+    {
+      "id": "P28-R-A",
+      "planId": "P28",
+      "speaker": "A/B",
+      "lineIds": [
+        "D23",
+        "E08"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "day": "今天",
+        "place": "这里",
+        "temperatureOpinion": "冷"
+      },
+      "contextVi": "Hai vai cùng mốc giả định.",
+      "reviewNoteVi": "Không độ C."
+    },
+    {
+      "id": "P28-R-B",
+      "planId": "P28",
+      "speaker": "Bảng giả định",
+      "displayKind": "guided-weather-labels",
+      "lineIds": [
+        "R06",
+        "R08",
+        "R05",
+        "R07"
+      ],
+      "labelRows": [
+        [
+          "R06",
+          "R08"
+        ],
+        [
+          "R05",
+          "R07"
+        ]
+      ],
+      "facts": {
+        "hereToday": "冷",
+        "thereToday": "热",
+        "hereTomorrow": "下雨",
+        "thereSnowToday": true
+      },
+      "contextVi": "Bản tin giản lược giả định cho hai mốc đây/kia.",
+      "reviewNoteVi": "Ngày mai là dự báo; có tuyết không xác định đang rơi."
+    },
+    {
+      "id": "P28-R-C",
+      "planId": "P28",
+      "speaker": "A",
+      "lineIds": [
+        "D44"
+      ],
+      "facts": {
+        "day": "今天",
+        "place": "那边",
+        "rainToday": true,
+        "likesRain": false
+      },
+      "contextVi": "A mô tả một nơi và sở thích của mình.",
+      "reviewNoteVi": "Không biết lý do."
+    },
+    {
+      "id": "P28-R-D",
+      "planId": "P28",
+      "speaker": "A/B",
+      "lineIds": [
+        "D33",
+        "D34"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "place": "那边",
+        "snowPresent": true
+      },
+      "contextVi": "Hai người cùng mốc chỉ.",
+      "reviewNoteVi": "Không biết tuyết đang rơi."
+    },
+    {
+      "id": "P28-R-E",
+      "planId": "P28",
+      "speaker": "A",
+      "lineIds": [
+        "D30"
+      ],
+      "facts": {
+        "day": "今天",
+        "place": "这里",
+        "rainOccurredToday": false
+      },
+      "contextVi": "A báo tình hình đến lúc nói.",
+      "reviewNoteVi": "Không suy buổi sau hoặc nắng."
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P27-R-A",
+      "field": "day",
+      "promptVi": "Chuyến được nói tới ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "D06",
+        "E03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P27-R-A",
+      "field": "departureTime24",
+      "promptVi": "Khởi hành lúc mấy giờ (24h)?",
+      "expected": "08:00",
+      "sourceLineIds": [
+        "E03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P27-R-A",
+      "field": "vehicle",
+      "promptVi": "Phương tiện nào?",
+      "expected": "火车",
+      "sourceLineIds": [
+        "E03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P27-R-A",
+      "field": "arrivalTime24",
+      "promptVi": "Có biết giờ đến không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D06",
+        "E03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P27-R-B",
+      "field": "trainDeparture",
+      "promptVi": "Nhãn tàu khởi hành ghi giờ nào (24h)?",
+      "expected": "08:00",
+      "sourceLineIds": [
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P27-R-B",
+      "field": "trainArrivalLabel",
+      "promptVi": "Nhãn tàu đến ghi giờ nào (24h)?",
+      "expected": "09:00",
+      "sourceLineIds": [
+        "R02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P27-R-B",
+      "field": "planeArrival",
+      "promptVi": "Nhãn máy bay đến ghi giờ nào (24h)?",
+      "expected": "15:00",
+      "sourceLineIds": [
+        "R03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P27-R-B",
+      "field": "roomLabel",
+      "promptVi": "Chọn nhãn phòng.",
+      "expected": "房间",
+      "sourceLineIds": [
+        "R04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P27-R-B",
+      "field": "trainDuration",
+      "promptVi": "Có đủ dữ kiện tính thời lượng của một chuyến tàu không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R01",
+        "R02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P27-R-C",
+      "field": "roomSize",
+      "promptVi": "A nhận xét phòng thế nào?",
+      "expected": "大",
+      "sourceLineIds": [
+        "E06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC11",
+      "cardId": "P27-R-C",
+      "field": "tablePresent",
+      "promptVi": "Có bàn không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC12",
+      "cardId": "P27-R-C",
+      "field": "chairPresent",
+      "promptVi": "Có ghế không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC13",
+      "cardId": "P27-R-C",
+      "field": "chairCount",
+      "promptVi": "Có biết số ghế không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC14",
+      "cardId": "P27-R-D",
+      "field": "day",
+      "promptVi": "A nói lưu trú ngày nào?",
+      "expected": "今天",
+      "sourceLineIds": [
+        "D11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC15",
+      "cardId": "P27-R-D",
+      "field": "residence",
+      "promptVi": "A ở nơi nào?",
+      "expected": "饭店",
+      "sourceLineIds": [
+        "D11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC16",
+      "cardId": "P27-R-D",
+      "field": "ateMeal",
+      "promptVi": "Có xác nhận A đã ăn không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC17",
+      "cardId": "P27-R-E",
+      "field": "person",
+      "promptVi": "Nói về ai?",
+      "expected": "妈妈",
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC18",
+      "cardId": "P27-R-E",
+      "field": "plannedDay",
+      "promptVi": "Dự định ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC19",
+      "cardId": "P27-R-E",
+      "field": "transport",
+      "promptVi": "Đi phương tiện gì?",
+      "expected": "火车",
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC20",
+      "cardId": "P27-R-E",
+      "field": "destination",
+      "promptVi": "Đến phía nào?",
+      "expected": "这里",
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC21",
+      "cardId": "P27-R-E",
+      "field": "arrivalTime",
+      "promptVi": "Có biết giờ đến không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC22",
+      "cardId": "P28-R-A",
+      "field": "day",
+      "promptVi": "Nói về ngày nào?",
+      "expected": "今天",
+      "sourceLineIds": [
+        "D23",
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC23",
+      "cardId": "P28-R-A",
+      "field": "place",
+      "promptVi": "Ở nơi nào?",
+      "expected": "这里",
+      "sourceLineIds": [
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC24",
+      "cardId": "P28-R-A",
+      "field": "temperatureOpinion",
+      "promptVi": "B nhận xét nóng hay lạnh?",
+      "expected": "冷",
+      "sourceLineIds": [
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC25",
+      "cardId": "P28-R-A",
+      "field": "temperatureC",
+      "promptVi": "Có biết nhiệt độ cụ thể không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC26",
+      "cardId": "P28-R-B",
+      "field": "hereToday",
+      "promptVi": "Ở đây hôm nay nóng hay lạnh?",
+      "expected": "冷",
+      "sourceLineIds": [
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC27",
+      "cardId": "P28-R-B",
+      "field": "thereToday",
+      "promptVi": "Đằng kia hôm nay nóng hay lạnh?",
+      "expected": "热",
+      "sourceLineIds": [
+        "R06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC28",
+      "cardId": "P28-R-B",
+      "field": "hereTomorrow",
+      "promptVi": "Bản tin ngày mai ở đây ghi hiện tượng gì?",
+      "expected": "下雨",
+      "sourceLineIds": [
+        "R07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC29",
+      "cardId": "P28-R-B",
+      "field": "thereSnowToday",
+      "promptVi": "Đằng kia hôm nay có tuyết không?",
+      "expected": true,
+      "sourceLineIds": [
+        "R08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC30",
+      "cardId": "P28-R-B",
+      "field": "snowFallingNow",
+      "promptVi": "Có biết tuyết đang rơi không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC31",
+      "cardId": "P28-R-C",
+      "field": "day",
+      "promptVi": "Nói về ngày nào?",
+      "expected": "今天",
+      "sourceLineIds": [
+        "D44"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC32",
+      "cardId": "P28-R-C",
+      "field": "place",
+      "promptVi": "Nơi nào?",
+      "expected": "那边",
+      "sourceLineIds": [
+        "D44"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC33",
+      "cardId": "P28-R-C",
+      "field": "rainToday",
+      "promptVi": "Có mưa không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D44"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC34",
+      "cardId": "P28-R-C",
+      "field": "likesRain",
+      "promptVi": "A thích trời mưa không?",
+      "expected": false,
+      "sourceLineIds": [
+        "D44"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC35",
+      "cardId": "P28-R-C",
+      "field": "reason",
+      "promptVi": "Có biết lý do sở thích không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D44"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC36",
+      "cardId": "P28-R-D",
+      "field": "place",
+      "promptVi": "Hỏi nơi nào?",
+      "expected": "那边",
+      "sourceLineIds": [
+        "D33"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC37",
+      "cardId": "P28-R-D",
+      "field": "snowPresent",
+      "promptVi": "Có tuyết không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D34"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC38",
+      "cardId": "P28-R-D",
+      "field": "snowFallingNow",
+      "promptVi": "Có biết đang rơi không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D33",
+        "D34"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC39",
+      "cardId": "P28-R-E",
+      "field": "day",
+      "promptVi": "Nói về ngày nào?",
+      "expected": "今天",
+      "sourceLineIds": [
+        "D30"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC40",
+      "cardId": "P28-R-E",
+      "field": "place",
+      "promptVi": "Nơi nào?",
+      "expected": "这里",
+      "sourceLineIds": [
+        "D30"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC41",
+      "cardId": "P28-R-E",
+      "field": "rainOccurredToday",
+      "promptVi": "Tính đến lúc nói có mưa chưa?",
+      "expected": false,
+      "sourceLineIds": [
+        "D30"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC42",
+      "cardId": "P28-R-E",
+      "field": "sunny",
+      "promptVi": "Có đủ dữ kiện nói trời nắng không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D30"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi",
+      "speakerByLine",
+      "renderedLabelHanzi"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "meaningVi",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "sourceLineIds",
+      "labelRows",
+      "lineIds",
+      "lineContextVi",
+      "speechNoteVi",
+      "responderPrivate",
+      "modelLineIds",
+      "reviewNoteVi"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Chỉ cảnh ngắn/người nói/chữ Hán trước lượt; không lộ reviewNoteVi. Nhãn lịch độc lập, giờ rõ buổi; không tính thời lượng từ hai nhãn tàu. Bản tin giả định không phải dự báo thật; có tuyết không chứng minh đang rơi. False phủ định, null thiếu dữ kiện."
+  },
+  "contrastPractice": [
+    {
+      "id": "P27-C1",
+      "planId": "P27",
+      "lineIds": [
+        "E01",
+        "E02",
+        "D02",
+        "D04",
+        "D05"
+      ],
+      "promptVi": "坐飞机/坐火车/开车/坐出租车 khác nhau?",
+      "expectedVi": "坐 nêu phương tiện đi, 开车 nêu người lái; không suy chủ xe.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P27-C2",
+      "planId": "P27",
+      "lineIds": [
+        "E03",
+        "D07",
+        "D08",
+        "D21"
+      ],
+      "promptVi": "开 trong cảnh tàu và cửa hàng khác nhau?",
+      "expectedVi": "Tàu khởi hành, cửa hàng mở; 到 giờ đến. Không suy cùng chuyến hoặc thời lượng.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P27-C3",
+      "planId": "P27",
+      "lineIds": [
+        "E05",
+        "D10",
+        "D11",
+        "D18"
+      ],
+      "promptVi": "住在 và 现在在 khác nhau thế nào?",
+      "expectedVi": "住在 nêu nơi cư trú/lưu trú, 现在在 vị trí hiện tại; 饭店 có nghĩa nhà hàng/khách sạn, cần cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P27-C4",
+      "planId": "P27",
+      "lineIds": [
+        "D19",
+        "D20",
+        "E01",
+        "E04"
+      ],
+      "promptVi": "Mục đích và phương thức ở đâu?",
+      "expectedVi": "买书 sau 去书店 là mục đích; 开车/坐飞机 đứng trước hành động chính là phương thức.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P28-C1",
+      "planId": "P28",
+      "lineIds": [
+        "E08",
+        "E09",
+        "D24",
+        "D27",
+        "D41"
+      ],
+      "promptVi": "Nóng/lạnh và không lạnh khác gì?",
+      "expectedVi": "Nhận xét, không lạnh chưa chắc nóng; cảm nhận cá nhân không phải nhiệt độ đo.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P28-C2",
+      "planId": "P28",
+      "lineIds": [
+        "E10",
+        "E11",
+        "D29",
+        "D30",
+        "D32"
+      ],
+      "promptVi": "雨/下雨, đã có và đang mưa khác gì?",
+      "expectedVi": "雨 danh từ, 下雨 hiện tượng; D29 đã có mưa, E11 đang mưa, D30 chưa có tính đến lúc nói, D32 hiện không mưa.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P28-C3",
+      "planId": "P28",
+      "lineIds": [
+        "E12",
+        "D34",
+        "D35",
+        "D36"
+      ],
+      "promptVi": "Có tuyết và tuyết đang rơi khác gì?",
+      "expectedVi": "有雪 nói có tuyết, 正在下雪 nói đang rơi; không suy nhiệt độ.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P28-C4",
+      "planId": "P28",
+      "lineIds": [
+        "D38",
+        "D39",
+        "D40",
+        "D43",
+        "D44",
+        "D46"
+      ],
+      "promptVi": "Sở thích và nhận xét thời tiết có chứng minh hiện tượng không?",
+      "expectedVi": "Không. Thích tuyết không có nghĩa đang có tuyết; thời tiết không tốt không nhất thiết mưa.",
+      "scorePolicy": "none"
+    }
+  ],
+  "taskRehearsal": {
+    "status": "guided-partial-not-coverage-update",
+    "objectiveIds": [
+      "T04.1",
+      "T04.2",
+      "T04.3",
+      "T04.4",
+      "T08.1",
+      "T08.2",
+      "T08.3",
+      "T08.5",
+      "T05.2",
+      "T05.3"
+    ],
+    "noteVi": "PDF5–7 T04 hỏi/đáp thời tiết nơi chốn, giới thiệu mưa/tuyết/nóng/lạnh và sở thích, đọc bản tin. T08 phương thức/giờ/đích, nhãn tàu/máy bay đơn giản T08.5 bước đầu; không lịch thật, không đủ mã chuyến/ga/sân bay. T05 mô tả phòng và nơi ở. T08.4 ôn P26, không nâng coverage hoặc tích hợp đủ; chưa audio.",
+    "overlayChanged": false
+  },
+  "review": {
+    "independent": "pending",
+    "rights": "pending",
+    "audio": "pending",
+    "device": "pending",
+    "owner": "pending",
+    "hanViet": "not-verified-not-required",
+    "actualLearnerEvidence": null
+  },
+  "sourceRecheck": {
+    "date": "2026-12-08",
+    "mode": "same-author-source-checked-draft-not-independent",
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "wordRows": 12,
+    "recognitionRows": 9,
+    "sharedWritingRows": 0,
+    "strokeCategoryRows": 0,
+    "method": "Actual SHA-256 three Project files; PDF81–87 exact 12 rows via text and visually viewed composite, PDF356/357 nine recognition rows by text, PDF387 rendered and viewed; PDF5–7 tasks and ability p1. Exact CEDICT 12 entries plus 下雪 2105, 雨 alternate 116870, 冷/雪 surnames. Direct 汉典 11 entries accessible; 雨 direct unavailable, MOE indexed yǔ entry. Selected HTML grammar means and source GB/T page consulted, no definitive 开车 boundary resolution. No source bytes/crops committed.",
+    "sources": [
+      "https://www.zdic.net/hans/飞机",
+      "https://www.zdic.net/hans/火车",
+      "https://www.zdic.net/hans/开",
+      "https://www.zdic.net/hans/开车",
+      "https://www.zdic.net/hans/住",
+      "https://www.zdic.net/hans/房间",
+      "https://www.zdic.net/hans/天气",
+      "https://www.zdic.net/hans/冷",
+      "https://www.zdic.net/hans/热",
+      "https://dict.revised.moe.edu.tw/dictView.jsp?ID=11790&ver=4",
+      "https://www.zdic.net/hans/下雨",
+      "https://www.zdic.net/hans/雪",
+      "https://www.zdic.net/hans/雨",
+      "https://mandarintemple.com/chinese-grammar/hsk-1/serial-verbs-manner",
+      "https://learn-chinese.online/mod/page/view.php?id=17458",
+      "https://pinyin.info/rules/GBT16159-2012.html"
+    ],
+    "additionalLocators": {
+      "snowfall": {
+        "cedictLine": 2105,
+        "readingRaw": "xia4 xue3",
+        "tokens": [
+          226,
+          251
+        ]
+      },
+      "rainAlternate": {
+        "cedictLine": 116870,
+        "readingRaw": "yu4"
+      }
+    },
+    "limits": [
+      "雨 汉典 direct unavailable; MOE and CEDICT. 开车 PDF kāichē, 汉典 head kāi chē/definition kāichē, candidate retains source, unresolved general orthography. 下雨 source POS blank, not inferred official label.",
+      "T08.5 sample labels are artificial, lack full timetable fields; T04 forecast simplified, no real forecast. No 间/架/列 as new words. Residence pair uses explicitly distinct shared deictic locations here/there.",
+      "No independent/audio/rights/learner/IME/device/owner approval. No overlay/CT17, no runtime change."
+    ]
+  },
+  "authorQa": {
+    "status": "actual-v8-structural-self-check-not-semantic-validation",
+    "jsonRoundTrip": true,
+    "sourceWordRows": 12,
+    "recognitionRows": 9,
+    "sharedWritingRows": 0,
+    "strokeCategoryRows": 0,
+    "lines": 66,
+    "utterances": 58,
+    "readingLabelLines": 8,
+    "lexicalPinyinProjections": 66,
+    "selectedBoundaryChecks": 27,
+    "questionKeys": 12,
+    "roleCards": 24,
+    "roleContrastPairs": 12,
+    "readingCards": 10,
+    "readingChecks": 42,
+    "grammarChecks": 6,
+    "contrastCases": 8,
+    "negativeControlsRejected": 35,
+    "negativeControls": [
+      "approval",
+      "score",
+      "pin",
+      "hash",
+      "rain POS",
+      "rain source boundary",
+      "rain alternate",
+      "snow locator",
+      "word order",
+      "task",
+      "overlay",
+      "future token",
+      "Hanzi",
+      "Pinyin",
+      "boundary",
+      "duplicate",
+      "key",
+      "recognition",
+      "partition",
+      "audio",
+      "role leak",
+      "role time",
+      "role transport",
+      "role weather",
+      "duration",
+      "snowfall",
+      "sunny",
+      "false vs null",
+      "proof",
+      "reading leak",
+      "label layout",
+      "grammar",
+      "new checkpoint",
+      "review",
+      "learner"
+    ],
+    "limits": "Ephemeral V8 checks, exact source/plan pins, lexical projection, selected boundaries, roles/reading references and locks. Not persisted CI checker, independent semantics, full orthography, audio, or learner evidence.",
+    "readbackResidenceChecks": {
+      "status": "actual-v8-targeted-readback",
+      "negativeControlsRejected": 3,
+      "negativeControls": [
+        "same location",
+        "different shared scene",
+        "incorrect place Pinyin"
+      ],
+      "noteVi": "Hai dòng E05/D10 và hai vai X7/X8 được kiểm lại; không gọi là chạy lại toàn bộ 35 phép thử."
+    }
+  }
+}

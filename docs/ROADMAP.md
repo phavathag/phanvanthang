@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P27/P28 bounded sequence
+
+- [x] Exact #928/#929 test/browser PASS.
+- [x] [P27/P28](HSK1_SEQUENCE_P27_P28.md): 12/9/0 source rows, 66 lines (58 utterances + 8 labels)/12 keys, 66 lexical Pinyin projections, 27 selected boundary checks, 24 roles/12 pairs, 10 reading/42 checks, 6 R1 checks/1 checkpoint, 8 context contrasts, 35 V8 rejects on initial stage and 3 targeted readback rejects after residence-pair correction. 280/300 initial content, not approval. #928/#929 exact test/browser PASS; new CI pending.
+- [ ] Verify exact CI, R2 before P29/P30. Independent/rights/audio/learner/IME/device/owner gates pending; no import/runtime changes.
+
 ## 2026-12-08 — HSK1 P25/P26 R2 review
 
 - [x] Exact #926/#927 test/browser PASS.
