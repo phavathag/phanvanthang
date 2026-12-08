@@ -223,7 +223,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/很",
       "meaningVi": "Rất, khá; phó từ mức độ.",
-      "usageVi": "Trước tính từ hoặc một số động từ tâm lý như 喜欢; trong câu mô tả trung tính có thể không nhấn mạnh rất. Không quy tắc mọi tính từ bắt buộc 很.",
+      "usageVi": "Trước tính từ hoặc một số động từ tâm lý như 喜欢; câu mô tả trung tính có thể không nhấn mạnh rất. Không nhầm mức độ ngữ nghĩa với thanh nhẹ: hěn vẫn có thanh gốc 3. Không quy tắc mọi tính từ bắt buộc 很.",
       "review": "author-source-checked-draft"
     },
     {
@@ -257,7 +257,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/太",
       "meaningVi": "Quá; rất (cảm thán).",
-      "usageVi": "Ở mẫu sách quá to so với nhu cầu, 太 chỉ vượt mức phù hợp. 太好了 có thể khen, không phải mọi 太 đều tiêu cực. 了 trong mẫu là hỗ trợ công thức, chưa dạy toàn bộ trợ từ.",
+      "usageVi": "Ở mẫu sách quá to so với nhu cầu, 太 chỉ vượt mức phù hợp. 太好了 có thể khen, không phải mọi 太 đều tiêu cực. 了 cuối công thức có chức năng ngữ khí; không dịch máy móc là rồi hoặc suy hành động đã hoàn thành. Chưa dạy toàn bộ 了.",
       "review": "author-source-checked-draft"
     },
     {
@@ -380,7 +380,7 @@
       "hanzi": "她有两个孩子。",
       "pinyinOrthographyCandidate": "Tā yǒu liǎng gè háizi.",
       "pinyinTeaching": "Tā yǒu liǎng gè háizi.",
-      "speechNoteVi": "个 có thể đọc nhẹ ge trong cụm; yǒu liǎng có biến điệu thanh 3 theo nhịp; zi nhẹ.",
+      "speechNoteVi": "yǒu liǎng là hai thanh 3 liền nhau, có thể biến điệu trong cùng nhịp; 个 có thể nhẹ ge, zi nhẹ. Giữ yǒu liǎng gè trong chữ, không áp đặt toàn chuỗi một đường cao độ.",
       "meaningVi": "Cô ấy có hai người con.",
       "contextVi": "Phiếu vai ghi có hai con, không hỏi thông tin thật.",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -454,7 +454,7 @@
       "hanzi": "我家很大。",
       "pinyinOrthographyCandidate": "Wǒ jiā hěn dà.",
       "pinyinTeaching": "Wǒ jiā hěn dà.",
-      "speechNoteVi": "hěn có thể nhẹ về nghĩa, không nhất thiết nhấn rất.",
+      "speechNoteVi": "hěn có thể không nhấn mức độ cao về nghĩa; không phải vì vậy mà trở thành thanh nhẹ. hěn trước dà trong nhịp liền thường có dạng nửa thanh 3.",
       "meaningVi": "Nhà tôi lớn.",
       "contextVi": "Nói kích thước nơi ở, không nói số thành viên.",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -493,7 +493,7 @@
       "hanzi": "他是个好老师。",
       "pinyinOrthographyCandidate": "Tā shì gè hǎo lǎoshī.",
       "pinyinTeaching": "Tā shì gè hǎo lǎoshī.",
-      "speechNoteVi": "个 có thể đọc nhẹ ge; 好 ở đây tính từ.",
+      "speechNoteVi": "个 có thể nhẹ ge; hǎo lǎo là hai thanh 3 liền nhau, biến điệu nếu cùng nhịp; giữ hǎo lǎoshī trong chữ. 好 là tính từ.",
       "meaningVi": "Anh ấy là một giáo viên tốt.",
       "contextVi": "Đánh giá tích cực về giáo viên giả định.",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -512,7 +512,7 @@
       "hanzi": "我很喜欢汉语。",
       "pinyinOrthographyCandidate": "Wǒ hěn xǐhuan Hànyǔ.",
       "pinyinTeaching": "Wǒ hěn xǐhuan Hànyǔ.",
-      "speechNoteVi": "hěn xǐ- thường có biến điệu thanh 3; xǐhuan giữ thanh nhẹ.",
+      "speechNoteVi": "wǒ hěn xǐ là chuỗi ba thanh 3; cách biến điệu phụ thuộc nhóm nhịp và trọng âm, không thay cả chuỗi máy móc thành thanh 2. huan nhẹ; chữ giữ wǒ hěn xǐhuan.",
       "meaningVi": "Tôi rất thích tiếng Trung.",
       "contextVi": "Diễn tả sở thích mạnh trong ngữ cảnh.",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -550,9 +550,9 @@
       "hanzi": "书太大了。",
       "pinyinOrthographyCandidate": "Shū tài dà le.",
       "pinyinTeaching": "Shū tài dà le.",
-      "speechNoteVi": "le thanh nhẹ; 太 ở đây vượt mức phù hợp, không quy mọi 太 là tiêu cực.",
-      "meaningVi": "Sách quá to rồi.",
-      "contextVi": "Cuốn sách không vừa nhu cầu kích thước đã nêu; 了 được giải nghĩa sẵn như công thức, chưa kiểm riêng.",
+      "speechNoteVi": "le thanh nhẹ, tách ở cuối câu; 太…了 là công thức cảm thán trong bài. Không dịch 了 máy móc là rồi hoặc hoàn thành.",
+      "meaningVi": "Sách to quá!",
+      "contextVi": "Cuốn sách vượt kích thước phù hợp; người nói cảm thán ngay khi nhìn sách. Không cung cấp dữ kiện sách thay đổi kích thước.",
       "orthographyStatus": "author-rule-aligned-candidate",
       "targetOfficialNumber": 206,
       "targetRole": "token"
@@ -678,7 +678,7 @@
       "hanzi": "我不喜欢书。",
       "pinyinOrthographyCandidate": "Wǒ bù xǐhuan shū.",
       "pinyinTeaching": "Wǒ bù xǐhuan shū.",
-      "speechNoteVi": "Giữ thanh gốc trong Pinyin; chưa có audio.",
+      "speechNoteVi": "不 trước xǐ thanh 3 giữ bù. huan nhẹ.",
       "meaningVi": "Tôi không thích sách.",
       "contextVi": "Vai hư cấu không thích sách.",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -697,9 +697,9 @@
       "hanzi": "我今天和同学学习汉语。",
       "pinyinOrthographyCandidate": "Wǒ jīntiān hé tóngxué xuéxí Hànyǔ.",
       "pinyinTeaching": "Wǒ jīntiān hé tóngxué xuéxí Hànyǔ.",
-      "speechNoteVi": "Phân biệt với 和 nối hai thành phần danh từ. Chưa ghi âm.",
+      "speechNoteVi": "Đối chiếu E16: 和 ở đây giới thiệu người cùng hành động sau cụm thời gian, không nối hai chủ ngữ trong cách phân tích được dạy.",
       "meaningVi": "Hôm nay tôi học tiếng Trung cùng bạn học.",
-      "contextVi": "Chủ ngữ 我; 今天 là thời gian, 和同学 là cụm giới thiệu người cùng học.",
+      "contextVi": "Chủ ngữ 我, thời gian 今天, 和同学 giới thiệu người cùng học. Hai người học cùng nhau; không có vai dạy–học giữa họ.",
       "orthographyStatus": "author-rule-aligned-candidate"
     },
     {
@@ -781,9 +781,41 @@
       "hanzi": "书很小。",
       "pinyinOrthographyCandidate": "Shū hěn xiǎo.",
       "pinyinTeaching": "Shū hěn xiǎo.",
-      "speechNoteVi": "hěn xiǎo: thường phát âm hén xiǎo; giữ hěn trên chữ.",
+      "speechNoteVi": "hěn xiǎo: khi đọc liền, hěn thường thành hén; giữ hěn xiǎo trong chính tả.",
       "meaningVi": "Sách nhỏ.",
       "contextVi": "Đánh giá kích thước trong bối cảnh đã cho.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D12",
+      "tokens": [
+        190,
+        13,
+        25,
+        "。"
+      ],
+      "hanzi": "书不大。",
+      "pinyinOrthographyCandidate": "Shū bù dà.",
+      "pinyinTeaching": "Shū bù dà.",
+      "speechNoteVi": "不 trước dà thanh 4 thường đọc bú; chính tả giữ bù.",
+      "meaningVi": "Sách không to.",
+      "contextVi": "Đáp phủ định cho câu hỏi 书大吗; không suy chắc chắn là rất nhỏ.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D13",
+      "tokens": [
+        206,
+        71,
+        108,
+        "！"
+      ],
+      "hanzi": "太好了！",
+      "pinyinOrthographyCandidate": "Tài hǎo le!",
+      "pinyinTeaching": "Tài hǎo le!",
+      "speechNoteVi": "le thanh nhẹ và tách cuối câu; không mặc định dịch rồi.",
+      "meaningVi": "Tuyệt quá!",
+      "contextVi": "Một vai vừa nghe tin vui, cảm thán tích cực; 了 chỉ là hỗ trợ công thức.",
       "orthographyStatus": "author-rule-aligned-candidate"
     }
   ],
@@ -813,7 +845,7 @@
         "有"
       ],
       "correctIndex": 1,
-      "feedbackVi": "明天见 là ngày mai gặp nhé; 爱 và 有 không mang ý hẹn gặp.",
+      "feedbackVi": "明天见 là lời hẹn gặp ngày mai. Trong ngữ cảnh lời hẹn đã cho, 爱/有 không diễn đạt lời hẹn đó; không kết luận 明天有 luôn sai trong câu khác.",
       "scorePolicy": "none"
     },
     {
@@ -862,14 +894,14 @@
       "id": "Q06",
       "targetOfficialNumber": 235,
       "mode": "written-recognition",
-      "stemVi": "Từ nào dùng để chỉ hoặc gọi một em nhỏ, bạn nhỏ trong tình huống đã cho?",
+      "stemVi": "Chọn từ mà nghĩa từ vựng trực tiếp chỉ/gọi trẻ em, không chỉ vai trò bạn học hoặc quan hệ yêu đương.",
       "options": [
         "女朋友",
         "同学",
         "小朋友"
       ],
       "correctIndex": 2,
-      "feedbackVi": "小朋友 là cách chỉ/gọi trẻ em. Không xác định quan hệ yêu đương.",
+      "feedbackVi": "小朋友 trực tiếp chỉ/gọi trẻ em; 同学 chỉ quan hệ học cùng, 女朋友 trong bài chỉ quan hệ yêu đương.",
       "scorePolicy": "none"
     },
     {
@@ -939,7 +971,7 @@
         "小"
       ],
       "correctIndex": 1,
-      "feedbackVi": "好 ở đây là tốt; 大/小 không nói chất lượng như yêu cầu.",
+      "feedbackVi": "好 ở đây đánh giá tốt. 大/小 có thể mang nghĩa khác trong cụm với danh từ, nhưng không mang ý đánh giá tốt như yêu cầu.",
       "scorePolicy": "none"
     },
     {
@@ -974,14 +1006,14 @@
       "id": "Q14",
       "targetOfficialNumber": 206,
       "mode": "written-recognition",
-      "stemVi": "Trong ngữ cảnh sách lớn vượt kích thước phù hợp, chọn từ có thể biểu thị quá mức.",
+      "stemVi": "Chọn từ có nghĩa từ vựng quá/vượt mức trong mẫu sách lớn hơn kích thước phù hợp.",
       "options": [
         "很",
         "太",
         "非常"
       ],
       "correctIndex": 1,
-      "feedbackVi": "太 có thể chỉ vượt mức phù hợp; 很/非常 chỉ mức độ cao, không tự xác định vượt giới hạn.",
+      "feedbackVi": "太 có nghĩa quá/vượt mức trong mẫu này; 很/非常 nêu mức độ cao và có thể đi với tình huống quá mức, nhưng không trực tiếp mang nghĩa quá như yêu cầu. Không coi mọi 太 đều tiêu cực.",
       "scorePolicy": "none"
     },
     {
@@ -1128,7 +1160,12 @@
         "promptVi": "Đổi phiếu sở thích hư cấu: hỏi 汉语 hoặc 书; người đáp xác nhận hoặc phủ định. Không hỏi quan hệ tình cảm thật.",
         "scorePolicy": "none",
         "actualLearnerEvidence": null
-      }
+      },
+      "readingCardIds": [
+        "P03-R-A",
+        "P03-R-B"
+      ],
+      "grammarCheckIds": []
     },
     {
       "planId": "P04",
@@ -1244,7 +1281,18 @@
         "promptVi": "Hỏi chủ sở hữu và kích thước của cuốn sách giả định. Người hỏi chỉ biết sách được chỉ, người đáp biết chủ và cỡ; ghi nghĩa trước khi mở mẫu.",
         "scorePolicy": "none",
         "actualLearnerEvidence": null
-      }
+      },
+      "readingCardIds": [
+        "P04-R-A",
+        "P04-R-B"
+      ],
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04",
+        "GC05"
+      ]
     }
   ],
   "transferCards": [
@@ -1382,7 +1430,8 @@
         "owner": "self",
         "size": "small"
       },
-      "openResponse": true
+      "openResponse": true,
+      "sizeResponseNoteVi": "D11 là mẫu chính mô tả nhỏ. D12 cũng là câu đáp phủ định cho D09, nhưng không tự chứng minh sách nhỏ; nếu cần lấy dữ kiện nhỏ, hỏi lại hoặc dùng D11."
     },
     {
       "id": "P04-X3",
@@ -1430,7 +1479,8 @@
         "owner": "third-person",
         "size": "small"
       },
-      "openResponse": true
+      "openResponse": true,
+      "sizeResponseNoteVi": "D11 là mẫu chính mô tả nhỏ. D12 cũng là câu đáp phủ định cho D09, nhưng không tự chứng minh sách nhỏ; nếu cần lấy dữ kiện nhỏ, hỏi lại hoặc dùng D11."
     }
   ],
   "transferPolicy": {
@@ -1449,5 +1499,652 @@
     "owner": "pending",
     "hanViet": "not-verified-not-required",
     "actualLearnerEvidence": null
+  },
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        221,
+        263,
+        111,
+        60,
+        68,
+        "。"
+      ],
+      "hanzi": "我有两个孩子。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu liǎng gè háizi.",
+      "pinyinTeaching": "Wǒ yǒu liǎng gè háizi.",
+      "speechNoteVi": "yǒu liǎng có thể biến điệu theo nhịp; 个 có thể nhẹ; zi nhẹ.",
+      "meaningVi": "Tôi có hai người con.",
+      "contextVi": "Phiếu của người trưởng thành giả định A.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R02",
+      "tokens": [
+        221,
+        122,
+        68,
+        "。"
+      ],
+      "hanzi": "我没有孩子。",
+      "pinyinOrthographyCandidate": "Wǒ méiyǒu háizi.",
+      "pinyinTeaching": "Wǒ méiyǒu háizi.",
+      "speechNoteVi": "méiyǒu là mục đã học; zi nhẹ.",
+      "meaningVi": "Tôi không có con.",
+      "contextVi": "Phiếu của người trưởng thành giả định B.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "readingCards": [
+    {
+      "id": "P03-R-A",
+      "planId": "P03",
+      "speaker": "A",
+      "lineIds": [
+        "E08",
+        "R01"
+      ],
+      "facts": {
+        "likesChinese": true,
+        "childCount": 2
+      },
+      "contextVi": "Lời tự giới thiệu hư cấu của A."
+    },
+    {
+      "id": "P03-R-B",
+      "planId": "P03",
+      "speaker": "B",
+      "lineIds": [
+        "D02",
+        "R02"
+      ],
+      "facts": {
+        "likesChinese": false,
+        "childCount": 0
+      },
+      "contextVi": "Lời tự giới thiệu hư cấu của B."
+    },
+    {
+      "id": "P04-R-A",
+      "planId": "P04",
+      "speaker": "A",
+      "lineIds": [
+        "E15",
+        "D11"
+      ],
+      "facts": {
+        "ownerRole": "A",
+        "size": "small"
+      },
+      "contextVi": "Phiếu do A nói; 我 chỉ A; sách đang được chỉ rõ."
+    },
+    {
+      "id": "P04-R-B",
+      "planId": "P04",
+      "speaker": "B",
+      "lineIds": [
+        "D08",
+        "D10"
+      ],
+      "facts": {
+        "ownerRole": "C",
+        "size": "large"
+      },
+      "contextVi": "Phiếu do B nói; 他 chỉ vai C đã xác định bằng nhãn chữ viết, không đoán giới từ âm/ảnh."
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P03-R-A",
+      "field": "likesChinese",
+      "promptVi": "A có thích tiếng Trung không?",
+      "expected": true,
+      "sourceLineIds": [
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P03-R-A",
+      "field": "childCount",
+      "promptVi": "A có mấy người con?",
+      "expected": 2,
+      "sourceLineIds": [
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P03-R-B",
+      "field": "likesChinese",
+      "promptVi": "B có thích tiếng Trung không?",
+      "expected": false,
+      "sourceLineIds": [
+        "D02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P03-R-B",
+      "field": "childCount",
+      "promptVi": "B có mấy người con?",
+      "expected": 0,
+      "sourceLineIds": [
+        "R02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P03-R-A",
+      "field": "childAge",
+      "promptVi": "Phiếu cho biết tuổi các con của A không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E08",
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P04-R-A",
+      "field": "ownerRole",
+      "promptVi": "Sách thuộc vai A, B hay C?",
+      "expected": "A",
+      "sourceLineIds": [
+        "E15"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P04-R-A",
+      "field": "size",
+      "promptVi": "Sách được mô tả to hay nhỏ?",
+      "expected": "small",
+      "sourceLineIds": [
+        "D11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P04-R-B",
+      "field": "ownerRole",
+      "promptVi": "Sách thuộc vai A, B hay C?",
+      "expected": "C",
+      "sourceLineIds": [
+        "D08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P04-R-B",
+      "field": "size",
+      "promptVi": "Sách được mô tả to hay nhỏ?",
+      "expected": "large",
+      "sourceLineIds": [
+        "D10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P04-R-B",
+      "field": "price",
+      "promptVi": "Phiếu cho biết giá cuốn sách không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D08",
+        "D10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "meaningVi",
+      "sourceLineIds"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Chỉ hiện nhãn vai, ngữ cảnh và chữ Hán. Pinyin/bản dịch là hỗ trợ sau lượt hoặc nếu người học yêu cầu thì ghi có hỗ trợ. null = không có dữ kiện, không phải 0/false. Đây là đọc hiểu theo dữ kiện, không tự chấm câu mở hay coi là năng lực."
+  },
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-386-23",
+      "lineId": "D06",
+      "promptVi": "Trong câu này, 和同学 cho biết người cùng thực hiện hành động nào?",
+      "expectedVi": "Cùng bạn học học tiếng Trung; 和同学 giới thiệu đối tượng cùng hành động.",
+      "analysisVi": "[我] chủ ngữ [今天] thời gian [和同学] giới ngữ [学习汉语] vị ngữ.",
+      "mode": "guided-written-grammar",
+      "scorePolicy": "none",
+      "status": "draft"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-386-25",
+      "lineId": "E16",
+      "promptVi": "和 nối hai danh từ nào?",
+      "expectedVi": "爸爸 và 妈妈.",
+      "analysisVi": "Hai danh từ đồng chức năng; 和 là liên từ.",
+      "mode": "guided-written-grammar",
+      "scorePolicy": "none",
+      "status": "draft"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-386-26",
+      "lineId": "E15",
+      "promptVi": "Trong 我的书, ai là chủ sở hữu và danh từ trung tâm là gì?",
+      "expectedVi": "我 là người sở hữu, 书 là danh từ trung tâm.",
+      "analysisVi": "[我] + 的 + [书]; không phân tích như 的 tỉnh lược.",
+      "mode": "guided-written-grammar",
+      "scorePolicy": "none",
+      "status": "draft"
+    },
+    {
+      "id": "GC04",
+      "checkpointId": "R1-387-01",
+      "lineId": "E16",
+      "promptVi": "Cụm nào làm chủ ngữ liên hợp?",
+      "expectedVi": "爸爸和妈妈.",
+      "analysisVi": "Cụm hai danh từ nối bằng 和 làm chủ ngữ của 是老师.",
+      "mode": "guided-written-grammar",
+      "scorePolicy": "none",
+      "status": "draft"
+    },
+    {
+      "id": "GC05",
+      "checkpointId": "R1-387-15",
+      "lineId": "E09",
+      "promptVi": "Cụm nào làm vị ngữ mô tả kích thước, có cần 是 không?",
+      "expectedVi": "很大; không cần 是 trong mẫu này.",
+      "analysisVi": "[我家] chủ ngữ [很大] vị ngữ tính từ; không tuyệt đối hóa 很.",
+      "mode": "guided-written-grammar",
+      "scorePolicy": "none",
+      "status": "draft"
+    }
+  ],
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "80f54dd5ac80209ef8ae1442abb076f884457f20fecbb367e194bc34204623d8",
+    "previousGitBlob": "d1bced3366cd27a60fe89eec804f463548006a55f5aab8137ad6b906a745f837",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "sourceRecheck": {
+      "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+      "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+      "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+      "wordRows": 16,
+      "recognitionRows": 13,
+      "sharedWritingRows": 5,
+      "strokeCategoryRows": 5,
+      "supportRows": 1,
+      "method": "actual local coordinate text, CEDICT lines, grammar page render, public metadata",
+      "sources": [
+        "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5645BD8DB9D8D73053AD3A2397E15E74",
+        "https://pinyin.info/rules/GBT16159-2012.html",
+        "https://manage.eblcu.cn/specls/cls/201073/coures/unit02/02_6_B_3.html",
+        "https://www.sxftc.edu.cn/cjc/info/1228/2998.htm",
+        "https://link.springer.com/article/10.1007/s10831-021-09225-z",
+        "https://zdic.net/hans/和",
+        "https://zdic.net/hans/太",
+        "https://zdic.net/hans/了",
+        "https://zdic.net/hans/的",
+        "https://zdic.net/hans/很",
+        "https://dict.revised.moe.edu.tw/dictView.jsp?ID=80056&la=0&powerMode=0"
+      ]
+    },
+    "wordAudit": [
+      {
+        "officialNumber": 171,
+        "decision": "retain-draft",
+        "noteVi": "Quen/biết một người hoặc nhận ra; không đồng nghĩa đã thân thiết. rènshi theo PDF."
+      },
+      {
+        "officialNumber": 88,
+        "decision": "retain-draft",
+        "noteVi": "见 jiàn ở đây là gặp; lời hẹn 明天见, không dạy cách đọc/ý nghĩa xiàn."
+      },
+      {
+        "officialNumber": 143,
+        "decision": "retain-draft",
+        "noteVi": "CEDICT you nhẹ; nghĩa người yêu nam trong vai cụ thể; không phủ nhận cách dùng khác."
+      },
+      {
+        "officialNumber": 154,
+        "decision": "retain-draft",
+        "noteVi": "CEDICT you nhẹ; nghĩa người yêu nữ trong vai cụ thể; không suy giới tính của người nói."
+      },
+      {
+        "officialNumber": 68,
+        "decision": "retain-draft",
+        "noteVi": "MOE revised có nghĩa trẻ em và con; không suy tuổi con khi chỉ số con, zi nhẹ."
+      },
+      {
+        "officialNumber": 235,
+        "decision": "retain-draft",
+        "noteVi": "PDF và CEDICT yǒu thanh 3; gọi/chỉ trẻ em, không tự đổi sang thanh nhẹ."
+      },
+      {
+        "officialNumber": 1,
+        "decision": "retain-draft",
+        "noteVi": "Yêu/thương, có thể thích hoạt động ở ngữ cảnh khác, không đặt thang tuyệt đối với 喜欢."
+      },
+      {
+        "officialNumber": 225,
+        "decision": "retain-draft",
+        "noteVi": "Sở thích; 不喜欢 không nhất thiết ghét, huan nhẹ theo nguồn ghim."
+      },
+      {
+        "officialNumber": 25,
+        "decision": "retain-draft",
+        "noteVi": "Kích thước; không đồng nhất nhà lớn với gia đình đông người."
+      },
+      {
+        "officialNumber": 234,
+        "decision": "retain-draft",
+        "noteVi": "Kích thước; 小朋友 là tổ hợp đã học, checkpoint tiền tố P10."
+      },
+      {
+        "officialNumber": 71,
+        "decision": "retain-draft",
+        "noteVi": "Từ loại chính cấp 1 là 形, giữ 好 là tính từ; không mở POS cấp phụ."
+      },
+      {
+        "officialNumber": 79,
+        "decision": "clarified",
+        "noteVi": "Phó từ, mức độ phụ thuộc ngữ cảnh; không mặc định bắt buộc 很 hoặc thanh nhẹ."
+      },
+      {
+        "officialNumber": 54,
+        "decision": "retain-draft",
+        "noteVi": "Phó từ mức độ; không dùng như lựa chọn duy nhất chỉ vì bản dịch rất."
+      },
+      {
+        "officialNumber": 206,
+        "decision": "clarified",
+        "noteVi": "太 có thể chỉ vượt mức hoặc cảm thán; 了 cuối công thức không nhất thiết đánh dấu hoàn thành/thay đổi."
+      },
+      {
+        "officialNumber": 30,
+        "decision": "retain-draft",
+        "noteVi": "的1 kết cấu, ví dụ sở hữu; không bắt buộc tất cả sở hữu có 的; không mở tỉnh lược."
+      },
+      {
+        "officialNumber": 78,
+        "decision": "retain-draft",
+        "noteVi": "和1 trong bảng từ vựng, hai chức năng 和1/和2 trong bảng grammar; phân biệt qua cấu trúc/ngữ cảnh, không đếm thêm mục."
+      }
+    ],
+    "lineAudit": [
+      {
+        "id": "E01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E05",
+        "decision": "clarified",
+        "noteVi": "yǒu liǎng là hai thanh 3 liền nhau, có thể biến điệu trong cùng nhịp; 个 có thể nhẹ ge, zi nhẹ. Giữ yǒu liǎng gè trong chữ, không áp đặt toàn chuỗi một đường cao độ."
+      },
+      {
+        "id": "E06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E09",
+        "decision": "clarified",
+        "noteVi": "hěn có thể không nhấn mức độ cao về nghĩa; không phải vì vậy mà trở thành thanh nhẹ. hěn trước dà trong nhịp liền thường có dạng nửa thanh 3."
+      },
+      {
+        "id": "E10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E11",
+        "decision": "clarified",
+        "noteVi": "个 có thể nhẹ ge; hǎo lǎo là hai thanh 3 liền nhau, biến điệu nếu cùng nhịp; giữ hǎo lǎoshī trong chữ. 好 là tính từ."
+      },
+      {
+        "id": "E12",
+        "decision": "clarified",
+        "noteVi": "wǒ hěn xǐ là chuỗi ba thanh 3; cách biến điệu phụ thuộc nhóm nhịp và trọng âm, không thay cả chuỗi máy móc thành thanh 2. huan nhẹ; chữ giữ wǒ hěn xǐhuan."
+      },
+      {
+        "id": "E13",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E14",
+        "decision": "clarified",
+        "noteVi": "le thanh nhẹ, tách ở cuối câu; 太…了 là công thức cảm thán trong bài. Không dịch 了 máy móc là rồi hoặc hoàn thành."
+      },
+      {
+        "id": "E15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "E16",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "D01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "D02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "D03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "D04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "D05",
+        "decision": "clarified",
+        "noteVi": "不 trước xǐ thanh 3 giữ bù. huan nhẹ."
+      },
+      {
+        "id": "D06",
+        "decision": "clarified",
+        "noteVi": "Đối chiếu E16: 和 ở đây giới thiệu người cùng hành động sau cụm thời gian, không nối hai chủ ngữ trong cách phân tích được dạy."
+      },
+      {
+        "id": "D07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "D08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "D09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "D10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ câu/Pinyin ứng viên; nghĩa và ngữ cảnh phù hợp phạm vi đã nêu, chưa kiểm âm thật."
+      },
+      {
+        "id": "D11",
+        "decision": "clarified",
+        "noteVi": "hěn xiǎo: khi đọc liền, hěn thường thành hén; giữ hěn xiǎo trong chính tả."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q02",
+        "decision": "clarified",
+        "intendedAnswerIndex": 1,
+        "noteVi": "明天见 là lời hẹn gặp ngày mai. Trong ngữ cảnh lời hẹn đã cho, 爱/有 không diễn đạt lời hẹn đó; không kết luận 明天有 luôn sai trong câu khác."
+      },
+      {
+        "id": "Q03",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q06",
+        "decision": "clarified",
+        "intendedAnswerIndex": 2,
+        "noteVi": "小朋友 trực tiếp chỉ/gọi trẻ em; 同学 chỉ quan hệ học cùng, 女朋友 trong bài chỉ quan hệ yêu đương."
+      },
+      {
+        "id": "Q07",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q08",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q09",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q10",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q11",
+        "decision": "clarified",
+        "intendedAnswerIndex": 1,
+        "noteVi": "好 ở đây đánh giá tốt. 大/小 có thể mang nghĩa khác trong cụm với danh từ, nhưng không mang ý đánh giá tốt như yêu cầu."
+      },
+      {
+        "id": "Q12",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q13",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q14",
+        "decision": "clarified",
+        "intendedAnswerIndex": 1,
+        "noteVi": "太 có nghĩa quá/vượt mức trong mẫu này; 很/非常 nêu mức độ cao và có thể đi với tình huống quá mức, nhưng không trực tiếp mang nghĩa quá như yêu cầu. Không coi mọi 太 đều tiêu cực."
+      },
+      {
+        "id": "Q15",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      },
+      {
+        "id": "Q16",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Đọc cả ba lựa chọn: khóa phù hợp ý định trong phạm vi câu hỏi, không khẳng định các nhiễu luôn sai."
+      }
+    ],
+    "limits": [
+      "No independent review; no newly supplied response",
+      "No full all-word public dictionary re-open this turn; local CEDICT recheck all 16, selected Chinese dictionary plus 5 strokes",
+      "No audio, learner, rights, owner, device or IME acceptance",
+      "No full pronunciation transcription; orthography candidates only"
+    ]
   }
 }

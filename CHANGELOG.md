@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P03/P04 R2 author-side recheck and structured reading
+
+- [R2](docs/HSK1_SEQUENCE_P03_P04.md#8-r2--rà-soát-và-đọc-hiểu-có-dữ-kiện): 16 vocab/13 recognition/5 writing/5 strokes rechecked, 2 word/8 line/4 question clarifications, 31 lines including 2 new reading-only and 2 teaching, 4 reading cards/10 checks, 5 grammar checks, 22 controls rejected. Keys/plan stable; #880/#881 full PASS, #882/#883 tests PASS browser pending; new CI pending. No independent/audio/learner or import/approval. Next P05/P06.
+
 ## 2026-12-08 — HSK1 P03/P04 author-side lesson draft
 
 - [Lessons](docs/HSK1_SEQUENCE_P03_P04.md) / [JSON](docs/HSK1_SEQUENCE_P03_P04.json): 16 source-checked vocab, 13 recognition/5 shared writing, 27 model lines, 16 questions, 8 transfer cards, 17 V8 controls. 92/300 initial content, not approval. #878/#879 PASS; #880/#881 tests PASS, browser pending; new CI pending. No runtime/import/merge/deploy. Next bounded review.

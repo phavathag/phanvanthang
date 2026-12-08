@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P03/P04 R2 author-side recheck
+
+[R2](HSK1_SEQUENCE_P03_P04.md#8-r2--rà-soát-và-đọc-hiểu-có-dữ-kiện): three exact local hashes, 16/13/5 source rows and 5 stroke metadata; 2 word/8 line/4 question clarifications, original Hanzi/Pinyin/keys stable; 2 teaching+2 reading lines, 4 reading cards/10 checks, 5 guided grammar checks, 8 role cards stable, 22 V8 rejects. R1-386-14 P25 correction, no plan mutation. #880/#881 exact full PASS; #882/#883 test jobs PASS, browser pending; R2 CI pending. Next P05/P06, no independent/audio/learner/rights/device/owner acceptance, no runtime/import/approval.
+
 ## 2026-12-08 — HSK1 P03/P04 author-side lesson draft
 
 [Lessons](HSK1_SEQUENCE_P03_P04.md) / [JSON](HSK1_SEQUENCE_P03_P04.json): 16 exact PDF rows rendered, CEDICT locators and Chinese dictionary, 13 recognition/5 shared writing, 16 examples+11 extra lines, 16 questions/8 role cards; 76 earlier anchors, 1 formula 了 support, 17 V8 negatives. 92/300 initial content only, no approval. #878/#879 exact 4/4 PASS; #880/#881 tests PASS browser pending; new CI pending. Sequence/R2 pins/runtime unchanged; next P03/P04 linguistic review then P05/P06. No audio/learner/independent/rights/device/owner gates closed.
