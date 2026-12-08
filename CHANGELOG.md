@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 source scope and curriculum sequence V1
+
+- [Plan](docs/HSK1_CURRICULUM_SEQUENCE.md) / [JSON](docs/HSK1_CURRICULUM_SEQUENCE.json): 41 intro slots, 300 vocab/246 recognition/100 shared writing HSK1–2, 74 R1/59 objectives, 235 bridge lexical rows. Direct PDF/hash checks, 300 headwords found (not meaning review), 9 V8 controls. Exact #874/#875 PASS; new CI pending. P01–P02 next; no runtime/approval/import/merge/deploy.
+
 ## 2026-12-08 — HSK1 residual scope audit after CT16
 
 - [Audit](docs/HSK1_COMMUNICATIVE_RESIDUAL_AUDIT.md): 59/59 rows, 11 A / 48 B, 26 transitions replayed, 59P/0S/0G unchanged; proposed transfer/evidence checks and prioritized reuse, not new learner content or approval. Exact parent #872/#873 4/4 jobs PASS, new CI pending. No runtime/merge/deploy/import.

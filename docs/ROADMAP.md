@@ -19,8 +19,10 @@
 - [x] [CT16 T13.3](HSK1_TASK_BRIDGE_14.md) source-checked compact draft, 8 pairs/16 cards/64 fields.
 - [x] CT16 actual review, compact kit and bounded terminal overlay 59P/0S/0G; direct partial design only, no approval/import/audio.
 - [x] [Residual audit](HSK1_COMMUNICATIVE_RESIDUAL_AUDIT.md): 59 rows/15 groups, 11 A / 48 B; replay 26 transitions, no coverage promotion. Separate guided/transfer/evidence, no learner/audio observation.
-- [ ] Verify exact audit commit CI; no cross-SHA PASS.
-- [ ] Reconcile official vocabulary/grammar/Hanzi, listening/speaking/reading/writing/pronunciation and sequence into full HSK1 curriculum; preserve original pins and release gates.
+- [x] #874/#875 exact audit commit 4/4 jobs PASS; no cross-SHA PASS.
+- [x] [Sequence V1](HSK1_CURRICULUM_SEQUENCE.md): 300 vocab, 246 recognition, 100 shared writing, 41 intro slots, 74 R1/59 objectives; bridge declared lexical prerequisites checked. Editorial plan only.
+- [ ] Verify exact sequence commit CI; no cross-SHA PASS.
+- [ ] P01–P02 source/rights/prerequisite and function review; actual independent evidence before new packets; develop and validate per-lesson examples, Hanzi, pronunciation and skill transfer.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 
 [Chi tiết](PROJECT_STATE.md) · [HANDOFF](HANDOFF.md).

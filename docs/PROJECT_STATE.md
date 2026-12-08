@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 source scope and curriculum sequence V1
+
+[Plan](HSK1_CURRICULUM_SEQUENCE.md) / [JSON](HSK1_CURRICULUM_SEQUENCE.json): Project PDF direct extraction/overview renders; 300 vocab/246 recognition/100 shared writing HSK1–2; 41 intro slots, 59 existing+241 planned, 95+5 writing exposure split, 74 R1/59 tasks/15 groups/11 A, 13 CT JSON/235 lexical rows matched. Dictionary existence only, 9 V8 controls rejected. 明天 locator and 店/饺 differences retained. Exact #874/#875 4/4 jobs PASS; new CI pending. Next P01–P02 source/prerequisite review and real evidence; no automatic CT17/import/approval, runtime/59P/0S/0G unchanged.
+
 ## 2026-12-08 — HSK1 residual scope audit after CT16
 
 [Residual audit](HSK1_COMMUNICATIVE_RESIDUAL_AUDIT.md): 59/59 objective rows, 15 groups, 11 A (specific missing/weak target action) / 48 B (scope/variation/transfer); 26 historical transitions replayed, 59P/0S/0G unchanged. Reviewed Project task text and existing bounded evidence maps; distinguishes supported from transfer, no new learner/audio observations or claims of independent review. Exact parent #872/#873 all 4 jobs PASS (run metadata + step summaries); new CI pending. Next reconcile official vocabulary/grammar/Hanzi and sequence before opening small new material; prioritize A by reuse, no automatic CT17. No runtime/content/approval/import/scoring/migration/merge/deploy.
