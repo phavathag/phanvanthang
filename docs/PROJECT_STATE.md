@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P23/P24 bounded author draft
+
+[Lessons](HSK1_SEQUENCE_P23_P24.md) / [JSON](HSK1_SEQUENCE_P23_P24.json): 17/13/1 source rows, 1 stroke code, 78 lines (66 utterances + 12 labels)/17 keys, 78 lexical Pinyin projections, 9 selected boundary checks, 20 roles/10 pairs, 9 reading/38 checks, 13 R1 checks/3 checkpoints, 8 context contrasts, 37 V8 rejects. 253/300 initial content, not approval. #920/#921 exact test/browser PASS; new CI pending. Next R2 after exact CI. No runtime/import/approval/independent/audio/learner.
+
 ## 2026-12-08 — HSK1 P21/P22 R2 author-side review
 
 [R2](HSK1_SEQUENCE_P21_P22.md#10-r2--rà-soát-ba-bữa-sở-thích-và-nấu-ăn): 16/8/1 source rows, 1 stroke code, 77 lines/16 stable keys (65 old), 77 lexical Pinyin projections, 23 selected boundary checks, 26 roles/13 pairs, 14 reading/49 checks, 12 R1 checks/3 checkpoints, 11 context contrasts, 39 V8 rejects. 236/300 initial content, not approval. #918/#919 exact test/browser PASS; R2 CI pending. Dining companions/place, cooking, size, 有一点儿; GC07 target 还 corrected, regional-food context separately sourced. Next P23/P24 after exact CI. No runtime/import/approval/independent/audio/learner.

@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P23/P24 bounded sequence
+
+- [x] Exact #920/#921 test/browser PASS.
+- [x] [P23/P24](HSK1_SEQUENCE_P23_P24.md): 17/13/1 source rows, 1 stroke code, 78 lines (66 utterances + 12 labels)/17 keys, 78 lexical Pinyin projections, 9 selected boundary checks, 20 roles/10 pairs, 9 reading/38 checks, 13 R1 checks/3 checkpoints, 8 context contrasts, 37 V8 rejects. 253/300 initial content, not approval. #920/#921 exact test/browser PASS; new CI pending.
+- [ ] Verify exact CI, R2 before P25/P26. Independent/rights/audio/learner/IME/device/owner gates pending; no import/runtime changes.
+
 ## 2026-12-08 — HSK1 P21/P22 R2 review
 
 - [x] Exact #918/#919 test/browser PASS.
