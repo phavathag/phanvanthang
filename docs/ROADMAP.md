@@ -1,5 +1,13 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 CT11 — actual text review adjudication and travel practice field kit
+
+- [x] Actual CT11 report and private receipt: 3 questions, 24 card fields, 24 expanded replies, 8 exact introductions, 8 reading displays/24 fields compatible; no authenticated independence.
+- [x] Source unchanged; 3 role sheets, 8 cards, 8 reading sheets, separate records; 45 checks, 12 negative controls, 51 ZIP entries/50 hashes PASS locally.
+- [x] #842/#843 whole jobs 4/4 PASS; #844/#845 full CT11 checker/packet PASS, browser pending at observation.
+- [ ] Verify exact CI; bounded coverage delta CT08–11; actual learner/audio/device/rights/owner gates. [CT11 field kit](HSK1_TASK_BRIDGE_09.md#8-tiếp-nhận-phản-biện-và-bộ-thực-hành-ct11).
+
+
 ## 2026-12-08 — HSK1 task bridge 09 — CT11 transport information and trip introduction
 
 - [x] CT11 18 exact lexical locators, 8 cards/24 replies/8 introductions, 8 separate reading displays; exact reconstructed Node core 75 lines/219 tokens and 24 negative controls PASS; 7 connector pins match; neutral packet byte hash.
