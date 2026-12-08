@@ -1,0 +1,1052 @@
+{
+  "format": "pvt-hsk1-semantic-audit-i5-part03-v1",
+  "date": "2026-12-09",
+  "status": "partial-author-audit-proposals-not-applied",
+  "baselineCommit": "dec8d63bab276539ff7a7e35c730215129bc1240566386d68eb472cd3bb8b5b1",
+  "runtime": "dev.20.97",
+  "approved": false,
+  "applied": false,
+  "scorePolicy": "none",
+  "actualLearnerEvidence": null,
+  "independentReview": "pending",
+  "pins": [
+    {
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "gitBlob": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "gitBlob": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P11_P12.md",
+      "gitBlob": "e6427c5b280e05ee7acd6cdc9e45713cbb1f30522f3fbdeb63492f912b617670"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P13_P14.md",
+      "gitBlob": "502599274b6802c0e61c494875065947363ff432b4fa73453ed80f56501e7bc1"
+    },
+    {
+      "path": "docs/HSK1_CURRICULUM_SEQUENCE.json",
+      "gitBlob": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_INVENTORY_AUDIT.json",
+      "gitBlob": "ec348ce1d5558e64c732749ad1240012448ff04b6210ad70625371987c752ed8"
+    },
+    {
+      "path": "docs/HSK1_SEMANTIC_AUDIT_I5_P09_P10.json",
+      "gitBlob": "8d679393ac89c1c3e8b5103deb88bef576c7b0f68986648733baef76134b092f"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_SOURCE_RECONCILIATION.json",
+      "gitBlob": "e583847f5c658ffdc72505a81c4845650e624f7a85b45be35f76984ccac7c7a2"
+    }
+  ],
+  "sourceHashes": {
+    "syllabus": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "ability": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedict": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c"
+  },
+  "sourceRecheck": {
+    "method": "Reuse I2 exact pinned lexical reconciliation and preceding source hashes; no redundant full hash/row rerun. Fresh targeted private file reads and public Chinese-Chinese/orthography references.",
+    "syllabusGrammarPagesRenderedViewed": [
+      386,
+      387,
+      388
+    ],
+    "syllabusVocabularyTextPagesSelected": [
+      81,
+      84,
+      85,
+      86,
+      87
+    ],
+    "cedictLinesReopened": [
+      6903,
+      102659,
+      53334,
+      53332,
+      68106,
+      18127,
+      52865,
+      53727
+    ],
+    "publicDictionaries": [
+      {
+        "target": "星期日",
+        "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=107923&ver=4",
+        "note": "qí variant and Sunday synonym"
+      },
+      {
+        "target": "星期天",
+        "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=110420&la=0&powerMode=0",
+        "note": "qí variant"
+      },
+      {
+        "target": "去年",
+        "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=103226&q=1&word=45",
+        "note": "qù nian"
+      },
+      {
+        "target": "早上",
+        "url": "https://zdic.net/hans/%E6%97%A9%E4%B8%8A",
+        "note": "shàng/shang"
+      },
+      {
+        "target": "起床",
+        "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=24597&la=0&powerMode=0",
+        "note": "leave bed"
+      },
+      {
+        "target": "休息",
+        "url": "https://zdic.net/hans/%E4%BC%91%E6%81%AF",
+        "note": "xī/xí; search result, direct www open unavailable"
+      },
+      {
+        "target": "休息",
+        "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=27163",
+        "note": "xiū xí"
+      },
+      {
+        "target": "上学",
+        "url": "https://www.zdic.net/hans/%E4%B8%8A%E5%AD%A6",
+        "note": "attend school"
+      },
+      {
+        "target": "上课",
+        "url": "https://www.zdic.net/hans/%E4%B8%8A%E8%AF%BE",
+        "note": "participate in/give class"
+      },
+      {
+        "target": "读书",
+        "url": "https://www.zdic.net/hans/%E8%AF%BB%E4%B9%A6",
+        "note": "read/study"
+      },
+      {
+        "target": "中文",
+        "url": "https://zdic.net/hans/%E4%B8%AD%E6%96%87",
+        "note": "language and writing"
+      },
+      {
+        "target": "汉字",
+        "url": "https://zdic.net/hans/%E6%B1%89%E5%AD%97",
+        "note": "writing symbols"
+      }
+    ],
+    "orthography": [
+      {
+        "url": "https://pinyin.info/rules/GBT16159-2012.html",
+        "note": "6.1.5.1/.2/.6 year digits and quantities; 6.3.2/.3 capitalization; 6.5.2 base-tone convention previously checked. No direct weekday name example cited from GB/T."
+      },
+      {
+        "url": "https://pinyin.info/readings/xinhua_pinxie_cidian/b03_numbers_classifiers.html",
+        "note": "Specific weekday spellings joined; capitalization convention differs from HSK source."
+      },
+      {
+        "url": "https://chingram.upol.cz/da/grammar/datoer-og-tidspunkter",
+        "note": "Joined weekday forms; secondary teaching reference."
+      },
+      {
+        "url": "https://pinyin.life/dictionary/days-of-the-week-in-chinese",
+        "note": "Contrasting split presentation; not normative evidence."
+      }
+    ],
+    "limits": [
+      "Eight selected CEDICT rows reopened, not all 33; existing locator evidence retained.",
+      "Vocabulary text extraction selected, not fresh visual verification of every row. No fresh full-file hash or official revision precedence check.",
+      "Some dictionary opens failed; search result or MOE alternative used for 休息/起床.",
+      "No raw PDF/dictionary extracts copied. No audio or expert review."
+    ]
+  },
+  "scope": {
+    "words": 33,
+    "lines": 90,
+    "keys": 33,
+    "transferCards": 22,
+    "readingCards": 10,
+    "readingChecks": 32,
+    "grammarChecks": 12,
+    "calendarPeriod": 29,
+    "earlyLate": 2,
+    "clarifications": 2,
+    "grammarContrasts": 2,
+    "routineSchedule": 9,
+    "contextContrasts": 4,
+    "cumulative": {
+      "distinctTargetWords": 115,
+      "lines": 246,
+      "keys": 115,
+      "transferCards": 68,
+      "readingChecks": 80,
+      "grammarChecks": 33,
+      "negativeControlTrials": 108
+    }
+  },
+  "batches": [
+    {
+      "batch": "P11_P12",
+      "gitBlob": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c",
+      "words": [
+        {
+          "officialNumber": 149,
+          "hanzi": "年",
+          "note": "Year as unit or calendar anchor."
+        },
+        {
+          "officialNumber": 207,
+          "hanzi": "天",
+          "note": "Day count; sky sense not extended."
+        },
+        {
+          "officialNumber": 93,
+          "hanzi": "今年",
+          "note": "Reference year."
+        },
+        {
+          "officialNumber": 129,
+          "hanzi": "明年",
+          "note": "Next calendar year, not 365 days."
+        },
+        {
+          "officialNumber": 168,
+          "hanzi": "去年",
+          "note": "Prior calendar year; retain source tone."
+        },
+        {
+          "officialNumber": 172,
+          "hanzi": "日",
+          "note": "Calendar day; POS secondary HSK4."
+        },
+        {
+          "officialNumber": 244,
+          "hanzi": "星期日",
+          "note": "Sunday; MOE qí, source qī."
+        },
+        {
+          "officialNumber": 245,
+          "hanzi": "星期天",
+          "note": "Sunday synonym, not guaranteed holiday."
+        },
+        {
+          "officialNumber": 5,
+          "hanzi": "白天",
+          "note": "Daylight, not morning only."
+        },
+        {
+          "officialNumber": 178,
+          "hanzi": "上午",
+          "note": "Before noon, overlaps 早上."
+        },
+        {
+          "officialNumber": 229,
+          "hanzi": "下午",
+          "note": "Afternoon, example 15:00."
+        },
+        {
+          "officialNumber": 217,
+          "hanzi": "晚上",
+          "note": "Evening/night source neutral tone."
+        },
+        {
+          "officialNumber": 291,
+          "hanzi": "中午",
+          "note": "Around midday, not exactly noon always."
+        },
+        {
+          "officialNumber": 273,
+          "hanzi": "早",
+          "note": "Early relative to expectation."
+        },
+        {
+          "officialNumber": 215,
+          "hanzi": "晚",
+          "note": "Late relative to expectation."
+        },
+        {
+          "officialNumber": 275,
+          "hanzi": "早上",
+          "note": "Morning, source neutral tone; full-tone variant."
+        }
+      ],
+      "lineGroups": [
+        {
+          "ids": [
+            "E01",
+            "E02"
+          ],
+          "note": "Years/days as duration, not a calendar label."
+        },
+        {
+          "ids": [
+            "E03",
+            "E04",
+            "E05",
+            "D05",
+            "D06",
+            "D25",
+            "R01"
+          ],
+          "note": "Fictional reference year, age and role; no present identity from last year."
+        },
+        {
+          "ids": [
+            "E06",
+            "E07",
+            "E08",
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D17",
+            "D18",
+            "D19",
+            "D20",
+            "D21",
+            "D22",
+            "D23",
+            "D28"
+          ],
+          "note": "Calendar dates, weekdays and boundaries; 2028 leap year; no inferred year; D19 question clarification; name spellings candidates."
+        },
+        {
+          "ids": [
+            "E09",
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E16",
+            "D11",
+            "D12",
+            "D13",
+            "D14",
+            "D15",
+            "D16",
+            "D24",
+            "D26",
+            "D27"
+          ],
+          "note": "Period and clock, location/time 在, time available vs duration, clarification; no fixed period edges."
+        },
+        {
+          "ids": [
+            "E14",
+            "E15"
+          ],
+          "note": "Same clock, different reference expectation."
+        }
+      ],
+      "checks": {
+        "counts": {
+          "keys": 16,
+          "date": 4,
+          "relative": 11,
+          "year": 6,
+          "period": 8,
+          "earlyLate": 2,
+          "clarify": 2,
+          "transfer": 10,
+          "grammarAnchor": 5,
+          "grammarContrast": 2,
+          "readingCards": 5,
+          "reading": 15
+        },
+        "failures": [],
+        "negativeTrials": [
+          {
+            "test": "invalid leap date",
+            "rejections": [
+              "date:C1"
+            ]
+          },
+          {
+            "test": "wrong weekday",
+            "rejections": [
+              "date:C1"
+            ]
+          },
+          {
+            "test": "year boundary",
+            "rejections": [
+              "relative:R9"
+            ]
+          },
+          {
+            "test": "leap boundary",
+            "rejections": [
+              "relative:R8"
+            ]
+          },
+          {
+            "test": "wrong past year",
+            "rejections": [
+              "year:Y1"
+            ]
+          },
+          {
+            "test": "am/pm swapped",
+            "rejections": [
+              "period:T3"
+            ]
+          },
+          {
+            "test": "wrong noon",
+            "rejections": [
+              "period:T4"
+            ]
+          },
+          {
+            "test": "wrong expectation",
+            "rejections": [
+              "earlyLate:P12-L1"
+            ]
+          },
+          {
+            "test": "invent initial period",
+            "rejections": [
+              "clarify:P12-C2"
+            ]
+          },
+          {
+            "test": "wrong clarification response",
+            "rejections": [
+              "clarify:P12-C2"
+            ]
+          },
+          {
+            "test": "wrong role date",
+            "rejections": [
+              "transfer:P11-X1"
+            ]
+          },
+          {
+            "test": "wrong age",
+            "rejections": [
+              "transfer:P11-X5"
+            ]
+          },
+          {
+            "test": "Sunday zero lost",
+            "rejections": [
+              "reading:RC02"
+            ]
+          },
+          {
+            "test": "invent year",
+            "rejections": [
+              "reading:RC03"
+            ]
+          },
+          {
+            "test": "infer present identity",
+            "rejections": [
+              "reading:RC06"
+            ]
+          },
+          {
+            "test": "invent duration",
+            "rejections": [
+              "reading:RC12"
+            ]
+          },
+          {
+            "test": "wrong grammar contrast",
+            "rejections": [
+              "grammarContrast:P12-G1"
+            ]
+          },
+          {
+            "test": "wrong key",
+            "rejections": [
+              "keys:Q01"
+            ]
+          }
+        ],
+        "negativeRejected": 18
+      }
+    },
+    {
+      "batch": "P13_P14",
+      "gitBlob": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f",
+      "words": [
+        {
+          "officialNumber": 161,
+          "hanzi": "起床",
+          "note": "Leave bed; not just awaken."
+        },
+        {
+          "officialNumber": 194,
+          "hanzi": "睡",
+          "note": "Sleep/go to bed in schedule."
+        },
+        {
+          "officialNumber": 195,
+          "hanzi": "睡觉",
+          "note": "Sleep/go to bed; jiào."
+        },
+        {
+          "officialNumber": 246,
+          "hanzi": "休息",
+          "note": "Rest not necessarily sleep; xiūxi source, xī/xí variants."
+        },
+        {
+          "officialNumber": 177,
+          "hanzi": "上课",
+          "note": "Class attendance/teaching; start in given scene."
+        },
+        {
+          "officialNumber": 228,
+          "hanzi": "下课",
+          "note": "End class/session, not entire school day."
+        },
+        {
+          "officialNumber": 179,
+          "hanzi": "上学",
+          "note": "Attend/go to school; not class start."
+        },
+        {
+          "officialNumber": 103,
+          "hanzi": "课",
+          "note": "Lesson/course, no invented subject."
+        },
+        {
+          "officialNumber": 42,
+          "hanzi": "读",
+          "note": "Read; contextual object."
+        },
+        {
+          "officialNumber": 43,
+          "hanzi": "读书",
+          "note": "Reading books or study; both senses."
+        },
+        {
+          "officialNumber": 247,
+          "hanzi": "学",
+          "note": "Learn, not proficiency."
+        },
+        {
+          "officialNumber": 70,
+          "hanzi": "汉字",
+          "note": "Characters; Hànzì per PDF."
+        },
+        {
+          "officialNumber": 296,
+          "hanzi": "字",
+          "note": "Character, not necessarily a word."
+        },
+        {
+          "officialNumber": 240,
+          "hanzi": "写",
+          "note": "Write; no stroke proficiency."
+        },
+        {
+          "officialNumber": 290,
+          "hanzi": "中文",
+          "note": "Chinese language/writing; Zhōngwén per PDF."
+        },
+        {
+          "officialNumber": 27,
+          "hanzi": "大学",
+          "note": "University, not ancient title."
+        },
+        {
+          "officialNumber": 28,
+          "hanzi": "大学生",
+          "note": "University student, no named institution."
+        }
+      ],
+      "lineGroups": [
+        {
+          "ids": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05",
+            "E06",
+            "E07",
+            "E08",
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D21",
+            "D22"
+          ],
+          "note": "Daily routine and school/class boundary; no implied sleep duration or course; D03 translation candidate."
+        },
+        {
+          "ids": [
+            "E09",
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E14",
+            "E15",
+            "D11",
+            "D12",
+            "D13",
+            "D20"
+          ],
+          "note": "Read/write/study; character vs language; two senses 读书; object pointer separately observed."
+        },
+        {
+          "ids": [
+            "E16",
+            "E17",
+            "D14",
+            "D15",
+            "D16",
+            "D17",
+            "D18",
+            "D19",
+            "D23"
+          ],
+          "note": "Education/status, location and noun/pronoun object; negative identity not other identity."
+        },
+        {
+          "ids": [
+            "R01",
+            "R02",
+            "R03",
+            "R04",
+            "R05"
+          ],
+          "note": "Table headers/rows, no class-end inference; joined weekday candidate."
+        }
+      ],
+      "checks": {
+        "counts": {
+          "keys": 17,
+          "schedule": 9,
+          "transferSpeechFact": 12,
+          "readRefMetadataOnly": 2,
+          "grammarAnchor": 7,
+          "contrastAnchor": 4,
+          "readingCards": 5,
+          "reading": 17
+        },
+        "failures": [],
+        "negativeTrials": [
+          {
+            "test": "wrong sleep time",
+            "rejections": [
+              "schedule:S02"
+            ]
+          },
+          {
+            "test": "school vs class",
+            "rejections": [
+              "schedule:S04"
+            ]
+          },
+          {
+            "test": "wrong role time",
+            "rejections": [
+              "transferSpeechFact:P13-X1"
+            ]
+          },
+          {
+            "test": "swap schedule model",
+            "rejections": [
+              "transferSpeechFact:P13-X2"
+            ]
+          },
+          {
+            "test": "swap written object",
+            "rejections": [
+              "transferSpeechFact:P14-X2"
+            ]
+          },
+          {
+            "test": "wrong read ref metadata",
+            "rejections": [
+              "readRefMetadataOnly:P14-X3",
+              "transferSpeechFact:P14-X3"
+            ]
+          },
+          {
+            "test": "invent other identity",
+            "rejections": [
+              "transferSpeechFact:P14-X6"
+            ]
+          },
+          {
+            "test": "negation lost",
+            "rejections": [
+              "transferSpeechFact:P14-X6"
+            ]
+          },
+          {
+            "test": "infer sleep duration",
+            "rejections": [
+              "reading:RC03"
+            ]
+          },
+          {
+            "test": "infer course subject",
+            "rejections": [
+              "reading:RC06"
+            ]
+          },
+          {
+            "test": "infer speaking level",
+            "rejections": [
+              "reading:RC09"
+            ]
+          },
+          {
+            "test": "invent school name",
+            "rejections": [
+              "reading:RC12"
+            ]
+          },
+          {
+            "test": "swap table row hours",
+            "rejections": [
+              "readingCards:P13-R-C",
+              "reading:RC13"
+            ]
+          },
+          {
+            "test": "wrong table source",
+            "rejections": [
+              "reading:RC13"
+            ]
+          },
+          {
+            "test": "invent class end",
+            "rejections": [
+              "reading:RC17"
+            ]
+          },
+          {
+            "test": "wrong key",
+            "rejections": [
+              "keys:Q01"
+            ]
+          },
+          {
+            "test": "wrong grammar line",
+            "rejections": [
+              "grammarAnchor:GC05"
+            ]
+          },
+          {
+            "test": "wrong contrast anchor",
+            "rejections": [
+              "contrastAnchor:P13-C1"
+            ]
+          }
+        ],
+        "negativeRejected": 18
+      }
+    }
+  ],
+  "method": "Actual bounded same-author V8 Gregorian strict dates/UTC weekdays, Hanzi date/time and activity parsers, model and reading field projections, table row derivation, manually reasoned answer keys and anchored grammar checks. ObjectRef check verifies metadata only, not actual pointing. Semantic/word judgment author-side; no general parser or independent reviewer.",
+  "proposals": [
+    {
+      "id": "I5-P11-01",
+      "batch": "P11_P12",
+      "anchors": [
+        "P11-R-C",
+        "RC13",
+        "D19"
+      ],
+      "kind": "question-clarification",
+      "noteVi": "D19 nói hôm nay là chủ nhật rồi nêu gặp ở trường; ngày diễn ra cuộc hẹn được suy theo mạch lời, không có trạng ngữ ngày gắn trực tiếp với 见. Hỏi đúng dữ kiện được nói, không chấm suy diễn như dữ kiện rõ.",
+      "candidates": [
+        {
+          "id": "RC13",
+          "field": "promptVi",
+          "before": "Cuộc hẹn được nêu vào thứ mấy?",
+          "after": "Theo tin nhắn, hôm nay là thứ mấy?",
+          "unchanged": {
+            "field": "weekday",
+            "expected": 0,
+            "sourceLineIds": [
+              "D19"
+            ]
+          }
+        }
+      ],
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P11-02",
+      "batch": "P11_P12+P13_P14",
+      "anchors": [
+        "P11:D04,D18",
+        "P13:R01,R02",
+        "P11:D03"
+      ],
+      "kind": "orthography-candidate",
+      "noteVi": "GB/T 16159-2012 quy tắc viết theo từ và dấu cách âm; Xinhua spelling reference và Chingram dùng tên ngày liền, nguồn dạy học khác tách hoặc không có dấu cách âm. Đề xuất dạng liền có apostrophe cho èr; dùng quy ước viết hoa nhất quán với 星期日/星期天 ở HSK PDF (viết hoa đầu câu/nhãn). Xinhua dùng viết hoa tất cả tên thứ, nên đây là ứng viên biên tập cần phản biện, không phải lỗi phát âm đã xác nhận. 星期几 là câu hỏi, chưa quyết định thay tách token.",
+      "candidates": [
+        {
+          "batch": "P11_P12",
+          "id": "D04",
+          "fields": [
+            "pinyinOrthographyCandidate",
+            "pinyinTeaching"
+          ],
+          "before": "Jīntiān xīngqī èr.",
+          "after": "Jīntiān xīngqī'èr.",
+          "condition": "Review word-boundary and capitalization policy; keep token teaching representation separately if needed."
+        },
+        {
+          "batch": "P11_P12",
+          "id": "D18",
+          "fields": [
+            "pinyinOrthographyCandidate",
+            "pinyinTeaching"
+          ],
+          "before": "Míngtiān xīngqī yī.",
+          "after": "Míngtiān xīngqīyī.",
+          "condition": "Review word-boundary and capitalization policy; keep token teaching representation separately if needed."
+        },
+        {
+          "batch": "P13_P14",
+          "id": "R01",
+          "fields": [
+            "pinyinOrthographyCandidate",
+            "pinyinTeaching"
+          ],
+          "before": "Xīngqī yī",
+          "after": "Xīngqīyī",
+          "condition": "Review word-boundary and capitalization policy; keep token teaching representation separately if needed."
+        },
+        {
+          "batch": "P13_P14",
+          "id": "R02",
+          "fields": [
+            "pinyinOrthographyCandidate",
+            "pinyinTeaching"
+          ],
+          "before": "Xīngqī èr",
+          "after": "Xīngqī'èr",
+          "condition": "Review word-boundary and capitalization policy; keep token teaching representation separately if needed."
+        }
+      ],
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P11-03",
+      "batch": "P11_P12",
+      "anchors": [
+        "149",
+        "207",
+        "172",
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04"
+      ],
+      "kind": "bounded-scope",
+      "noteVi": "Giữ 年/天 名、量; 日1（4） lượng từ trong ngày lịch, POS phụ cấp 4. Giữ năm lịch khác số lượng năm, ngày/thứ khác nhau, không suy năm từ phiếu chỉ tháng/ngày. GC01 và GC02/03 là ví dụ trực tiếp chứ chưa đủ toàn bộ 时量词/vị ngữ danh từ, đại từ, số từ.",
+      "candidates": [],
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P12-01",
+      "batch": "P11_P12",
+      "anchors": [
+        "168",
+        "244",
+        "245",
+        "217",
+        "275",
+        "E10",
+        "E12",
+        "E14",
+        "E15",
+        "D24",
+        "D26",
+        "D27"
+      ],
+      "kind": "source-variant-and-context",
+      "noteVi": "Giữ qùnián, xīngqīrì/xīngqītiān và wǎnshang/zǎoshang theo HSK/CEDICT; MOE qù nian, xīng qí; 汉典 zǎo shàng và zǎo shang. Không dạy ranh giới cứng 早上/上午 hoặc đồng nhất 中午 với đúng 12h; 早/晚 dựa kỳ vọng. Với 八点 chưa rõ buổi thì hỏi lại, đáp sửa buổi thay vì buộc đoán.",
+      "candidates": [],
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P13-01",
+      "batch": "P13_P14",
+      "anchors": [
+        "D03",
+        "E06",
+        "P13-X3",
+        "P13-R-B",
+        "P13-C1"
+      ],
+      "kind": "translation-clarification",
+      "noteVi": "D03 'tan học' có thể khiến người Việt hiểu hết ngày học. Hán ngữ 下课 ở đây chỉ hết buổi/tiết đã nêu, không đồng nhất 放学 hoặc giờ về nhà.",
+      "candidates": [
+        {
+          "id": "D03",
+          "field": "meaningVi",
+          "before": "Bạn tan học lúc mấy giờ sáng?",
+          "after": "Buổi học của bạn kết thúc lúc mấy giờ sáng?",
+          "unchanged": {
+            "hanzi": "你上午几点下课？",
+            "pinyin": "Nǐ shàngwǔ jǐ diǎn xiàkè?"
+          }
+        }
+      ],
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P13-02",
+      "batch": "P13_P14",
+      "anchors": [
+        "E01–E08",
+        "P13-R-A",
+        "P13-R-B",
+        "RC03",
+        "RC06",
+        "P13-C2"
+      ],
+      "kind": "retain-semantic-boundary",
+      "noteVi": "起床 rời giường không đồng nhất tỉnh giấc, 睡/睡觉 có vùng nghĩa chung, 休息 không nhất thiết ngủ; 上学 không tự cho giờ 上课. 06:00 dậy và 22:00 đi ngủ không đủ suy thời lượng ngủ thực tế; không lấy môn từ E08 cho phiếu riêng E05/E06. 休息 xiūxi theo PDF/CEDICT, 汉典 xiū xī/MOE xiū xí là khác biệt nguồn.",
+      "candidates": [],
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P13-03",
+      "batch": "P13_P14",
+      "anchors": [
+        "R1-387-12",
+        "GC01–GC03",
+        "P12:E14",
+        "P13:E02"
+      ],
+      "kind": "open-grammar-evidence",
+      "noteVi": "PDF387 nêu trạng ngữ phó từ, tính từ, thời gian/nơi; P13 mới kiểm thời gian/nơi/也. Ứng viên thử vị trí 早 trước động từ, chưa kết luận đó là tính từ dùng trạng ngữ vì có phân tích 早 là phó từ tùy ngữ cảnh. Không thêm checkpoint hoặc tự coi đủ nhóm.",
+      "candidates": [
+        {
+          "id": "CAND-I5-P13-A01",
+          "status": "author-candidate-not-applied",
+          "hanzi": "我今天早睡。",
+          "pinyin": "Wǒ jīntiān zǎo shuì.",
+          "meaningVi": "Hôm nay tôi đi ngủ sớm.",
+          "contextVi": "Vai giả định chọn đi ngủ sớm hơn giờ thường lệ.",
+          "tokens": [
+            221,
+            94,
+            273,
+            194,
+            "。"
+          ],
+          "promptVi": "早 đứng trước động từ nào, bổ sung ý gì? So sánh 八点太早。",
+          "expectedVi": "早 bổ sung ý sớm cho 睡. Trong 八点太早, 早 là tính từ nêu đánh giá về giờ; phân loại từ loại của 早 ở mẫu đầu cần phản biện.",
+          "scorePolicy": "none"
+        }
+      ],
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P14-01",
+      "batch": "P13_P14",
+      "anchors": [
+        "P14-X3",
+        "P14-X5",
+        "E09",
+        "D20",
+        "P14-C2"
+      ],
+      "kind": "role-evidence-gap",
+      "noteVi": "Câu 我读汉字 có thể nói đọc chữ trong sách; tự câu không xác định đã chọn thẻ B. 这本书 cũng cần chỉ vật đã xác định. Metadata objectRef khớp thiết kế nhưng không chứng minh người học chỉ đúng vật. Tách nghĩa nói khỏi quan sát chỉ vật; khi không thấy hành động, objectRef chưa xác định.",
+      "candidates": [
+        {
+          "ids": [
+            "P14-X3",
+            "P14-X5"
+          ],
+          "field": "sharedSceneVi",
+          "before": "Hai vai cùng thấy sách A và thẻ chữ Hán B. Người hỏi chưa biết người đáp chọn đọc vật nào.",
+          "after": "Hai vai cùng thấy sách A và thẻ chữ Hán B. Vai hỏi chưa biết vai đáp chọn vật nào. Khi trả lời, vai đáp chỉ rõ vật đang chọn bằng thao tác/chỉ tay hoặc nêu vật; không lộ trước lựa chọn.",
+          "observationRule": {
+            "spokenMeaning": "Ghi đúng nghĩa câu trả lời, chấp nhận diễn đạt tương đương.",
+            "observedObjectRef": "A hoặc B chỉ khi lựa chọn được quan sát rõ; null nếu chỉ nghe câu mơ hồ.",
+            "scorePolicy": "none"
+          },
+          "modelHanziUnchanged": true
+        }
+      ],
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P14-02",
+      "batch": "P13_P14",
+      "anchors": [
+        "43",
+        "70",
+        "290",
+        "E10",
+        "D19",
+        "P14-C2",
+        "Q15"
+      ],
+      "kind": "retain-contextual-senses",
+      "noteVi": "汉典/CEDICT xác nhận 读书 có cả nghĩa đọc sách và học hành; 中文 không chỉ chữ viết, 汉字 chỉ hệ chữ/ký tự. Hànzì và Zhōngwén theo PDF81/87; CC-CEDICT han4 zi4 không buộc hạ chữ hoa. Không chấm người học bằng cách buộc một nghĩa 读书 nếu thiếu cảnh, không suy trình độ từ 学/写.",
+      "candidates": [],
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "gate": {
+    "parentHead": "dec8d63bab276539ff7a7e35c730215129bc1240566386d68eb472cd3bb8b5b1",
+    "lastObserved": {
+      "push": {
+        "run": 956,
+        "id": 48172854162,
+        "status": "in_progress"
+      },
+      "pullRequest": {
+        "run": 957,
+        "id": 48172868362,
+        "status": "in_progress"
+      }
+    },
+    "decision": "As requested, independent docs-only author audit proceeds without repeated CI polling or imposing CI as a prerequisite for independent content preparation. Record exact results later before any application/integration; retain all regression failures. No change to release gates or workflow.",
+    "ownCI": "pending-at-commit"
+  },
+  "locks": {
+    "ct17": false,
+    "import": false,
+    "score": false,
+    "approval": false,
+    "migration": false,
+    "merge": false,
+    "deploy": false,
+    "initialVocabulary": 300,
+    "recognitionEvidence": 246,
+    "sharedWritingEvidence": 95,
+    "sharedWritingTarget": 100,
+    "r1Existing": 66,
+    "r1Candidates": 8,
+    "taskOverlay": "59P/0S/0G",
+    "desktopCandidate": "dev.20.19"
+  },
+  "next": "P15–P18 in bounded groups; consolidate unapplied corrections and independent review packets; verify exact CI before actual application/integration, not repeatedly during separate author work."
+}

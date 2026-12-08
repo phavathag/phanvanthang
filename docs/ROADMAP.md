@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-09 — HSK1 I5 P11–P14
+
+- [x] [I5 P11–P14](HSK1_SEMANTIC_AUDIT_I5_P11_P14.md) / [JSON](HSK1_SEMANTIC_AUDIT_I5_P11_P14.json): 33 existing words, 90 lines, 33 keys, 22 transfer cards, 32 reading checks, 12 grammar checks, 29 calendar/period +9 routine-clock projections, 36/36 selected negative trials. Cumulative I5 P01–P14 115/300 rechecked, 246 lines, 115 keys, 68 transfer cards, 80 reading checks, 33 grammar checks, 108 negative trials. Targeted source checks, reuse prior exact pins. Nine unapplied decisions: RC13 pragmatic wording, four weekday Pinyin candidates, D03 下课 translation, two object-reference roles and candidate adverbial exercise; retain scope/variants.
+- [ ] Exact parent `dec8d63bab276539ff7a7e35c730215129bc1240566386d68eb472cd3bb8b5b1`: [#956](https://github.com/phavathag/phanvanthang/actions/runs/48172854162) / [#957](https://github.com/phavathag/phanvanthang/actions/runs/48172868362) in progress at initial observation. Prior #954/#955 exact QA-only PASS retained. Independent docs-only audit proceeds without repeated polling; verify CI before application/integration. New docs-only CI pending.
+- [ ] P15–P18 author audit in bounded groups; consolidate unapplied proposals and independent neutral packets. Verify CI before any application/integration, not during independent preparation. No CT17/import/score/approval/migrate/merge/deploy; Dev.20.97, MASTER BLUEPRINT, 300/300 initial vocabulary, 246/246 recognition, 95/100 shared writing evidence, 66 R1 checks +8 candidates, 59P/0S/0G, Dev.20.19 desktop pin unchanged.
+
 ## 2026-12-09 — HSK1 I5 P09–P10
 
 - [x] Exact QA-only parent `d0b3c9259ec62f3fd534ac7823c7d2d91cd9fa759558874add30d42b736d333c`: [#954](https://github.com/phavathag/phanvanthang/actions/runs/48170337680) / [#955](https://github.com/phavathag/phanvanthang/actions/runs/48170348349) attempt1 completed success, 286/286 test and 67/67 browser each; both Chromium/WebKit setup, normal/PWA Hanzi, offline/update, seal and upload readback. No apt Ign in these runs; prior #953 cancellations retained, upstream cause not proven. New docs-only CI pending.
