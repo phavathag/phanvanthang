@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 bounded communicative coverage delta CT08–CT11
+
+- [x] Reopen official task pages and CT08–11; preserve baseline; 16 overlay entries, 8 upgrades, 49P/9S/1G; 9 pins matched, 37 source-section refs, 20 negative controls PASS JS core.
+- [x] #844/#845 whole jobs PASS; #846/#847 CT11 kit tests PASS, browser pending at observation.
+- [ ] Verify exact new CI; CT12 signs/location confirmation T05.4/T08.4, optional T05.3 only after source check. Actual learner/audio/device/rights and owner gates remain. [Delta](HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.md).
+
+
 ## 2026-12-08 — HSK1 CT11 — actual text review adjudication and travel practice field kit
 
 - [x] Actual CT11 report and private receipt: 3 questions, 24 card fields, 24 expanded replies, 8 exact introductions, 8 reading displays/24 fields compatible; no authenticated independence.
