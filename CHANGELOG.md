@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P01/P02 author-side lesson draft
+
+- [Lessons](docs/HSK1_SEQUENCE_P01_P02.md) / [JSON](docs/HSK1_SEQUENCE_P01_P02.json): 17 source-checked words, 17 lexical examples/3 additional lines/17 written checks, 11 recognition/6 shared writing exposures, audio:null and open practice. 13 V8 controls rejected, no new packet or permanent checker. Exact #876/#877 PASS; new CI pending. No runtime/import/approval; next linguistic and orthography review.
+
 ## 2026-12-08 — HSK1 source scope and curriculum sequence V1
 
 - [Plan](docs/HSK1_CURRICULUM_SEQUENCE.md) / [JSON](docs/HSK1_CURRICULUM_SEQUENCE.json): 41 intro slots, 300 vocab/246 recognition/100 shared writing HSK1–2, 74 R1/59 objectives, 235 bridge lexical rows. Direct PDF/hash checks, 300 headwords found (not meaning review), 9 V8 controls. Exact #874/#875 PASS; new CI pending. P01–P02 next; no runtime/approval/import/merge/deploy.

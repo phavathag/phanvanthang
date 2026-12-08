@@ -21,8 +21,10 @@
 - [x] [Residual audit](HSK1_COMMUNICATIVE_RESIDUAL_AUDIT.md): 59 rows/15 groups, 11 A / 48 B; replay 26 transitions, no coverage promotion. Separate guided/transfer/evidence, no learner/audio observation.
 - [x] #874/#875 exact audit commit 4/4 jobs PASS; no cross-SHA PASS.
 - [x] [Sequence V1](HSK1_CURRICULUM_SEQUENCE.md): 300 vocab, 246 recognition, 100 shared writing, 41 intro slots, 74 R1/59 objectives; bridge declared lexical prerequisites checked. Editorial plan only.
-- [ ] Verify exact sequence commit CI; no cross-SHA PASS.
-- [ ] P01–P02 source/rights/prerequisite and function review; actual independent evidence before new packets; develop and validate per-lesson examples, Hanzi, pronunciation and skill transfer.
+- [x] #876/#877 exact sequence commit 4/4 jobs PASS; no cross-SHA PASS.
+- [x] [P01/P02 draft](HSK1_SEQUENCE_P01_P02.md): 17 words, 17 lexical examples/3 additional lines/17 written checks, 11 recognition/6 shared writing, listening scripts/open practice; source and structural check only.
+- [ ] Verify exact P01/P02 commit CI and linguistic/Pinyin/GB/T/usage review; actual independent evidence before new packets; rights/audio/device/owner gates stay open.
+- [ ] P03/P04 bounded draft after prerequisite review; no automatic CT17 or import.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 
 [Chi tiết](PROJECT_STATE.md) · [HANDOFF](HANDOFF.md).

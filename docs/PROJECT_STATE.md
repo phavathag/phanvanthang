@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P01/P02 author-side lesson draft
+
+[Lessons](HSK1_SEQUENCE_P01_P02.md) / [JSON](HSK1_SEQUENCE_P01_P02.json): 17/17 exact source rows and CEDICT locators, Chinese dictionary cross-check, 17 lexical examples/3 extra lines/17 written checks, 11 recognition/6 shared writing exposures, 2 script-only listen/open practice tasks; 59 earlier anchors, 4 supports, 13 V8 controls rejected. Sequence and old supplement pins unchanged. Prior independent evidence pending; no new packet or audio. Exact #876/#877 all four jobs PASS; new CI pending. Next P01/P02 linguistic and Pinyin/GB/T review before P03/P04; no import/approval/runtime/learner changes.
+
 ## 2026-12-08 — HSK1 source scope and curriculum sequence V1
 
 [Plan](HSK1_CURRICULUM_SEQUENCE.md) / [JSON](HSK1_CURRICULUM_SEQUENCE.json): Project PDF direct extraction/overview renders; 300 vocab/246 recognition/100 shared writing HSK1–2; 41 intro slots, 59 existing+241 planned, 95+5 writing exposure split, 74 R1/59 tasks/15 groups/11 A, 13 CT JSON/235 lexical rows matched. Dictionary existence only, 9 V8 controls rejected. 明天 locator and 店/饺 differences retained. Exact #874/#875 4/4 jobs PASS; new CI pending. Next P01–P02 source/prerequisite review and real evidence; no automatic CT17/import/approval, runtime/59P/0S/0G unchanged.
