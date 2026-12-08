@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P01/P02 R2 author-side linguistic recheck
+
+[R2](HSK1_SEQUENCE_P01_P02.md#7-r2--rà-soát-nguồn-pinyin-và-chuyển-giao): 17/17 source and CEDICT row matches, 11/6/6 Hanzi/stroke IDs, 2 usage clarifications and 8 question/feedback clarifications (keys unchanged), 20 orthography candidates +5 transfer lines, 8 role cards, 15 negative controls. E11/E12 segmentation pending, no independent/audio/learner evidence. R1 fixed history and Sequence pin retained. #878/#879 exact 2 test jobs PASS, browser pending; R2 CI pending. Next P03/P04 bounded source review. No runtime/approval/import or coverage promotion.
+
 ## 2026-12-08 — HSK1 P01/P02 author-side lesson draft
 
 [Lessons](HSK1_SEQUENCE_P01_P02.md) / [JSON](HSK1_SEQUENCE_P01_P02.json): 17/17 exact source rows and CEDICT locators, Chinese dictionary cross-check, 17 lexical examples/3 extra lines/17 written checks, 11 recognition/6 shared writing exposures, 2 script-only listen/open practice tasks; 59 earlier anchors, 4 supports, 13 V8 controls rejected. Sequence and old supplement pins unchanged. Prior independent evidence pending; no new packet or audio. Exact #876/#877 all four jobs PASS; new CI pending. Next P01/P02 linguistic and Pinyin/GB/T review before P03/P04; no import/approval/runtime/learner changes.

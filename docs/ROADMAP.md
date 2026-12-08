@@ -23,7 +23,8 @@
 - [x] [Sequence V1](HSK1_CURRICULUM_SEQUENCE.md): 300 vocab, 246 recognition, 100 shared writing, 41 intro slots, 74 R1/59 objectives; bridge declared lexical prerequisites checked. Editorial plan only.
 - [x] #876/#877 exact sequence commit 4/4 jobs PASS; no cross-SHA PASS.
 - [x] [P01/P02 draft](HSK1_SEQUENCE_P01_P02.md): 17 words, 17 lexical examples/3 additional lines/17 written checks, 11 recognition/6 shared writing, listening scripts/open practice; source and structural check only.
-- [ ] Verify exact P01/P02 commit CI and linguistic/Pinyin/GB/T/usage review; actual independent evidence before new packets; rights/audio/device/owner gates stay open.
+- [x] [P01/P02 R2](HSK1_SEQUENCE_P01_P02.md#7-r2--rà-soát-nguồn-pinyin-và-chuyển-giao): source/linguistic/orthography candidate review and 8 transfer cards, same-author only; 2 test jobs #878/#879 PASS; no full PASS at observation.
+- [ ] Verify exact #878/#879 browser completion and R2 CI; actual independent evidence before new packets; rights/audio/device/owner gates open.
 - [ ] P03/P04 bounded draft after prerequisite review; no automatic CT17 or import.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 

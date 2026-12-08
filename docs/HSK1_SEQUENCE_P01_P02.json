@@ -8,33 +8,37 @@
   "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
   "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
   "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
-  "policyVi": "Dữ liệu biên tập ngoài runtime; số mục là locator Project PDF, không phải learner/reference ID. Pinyin ví dụ là phiên âm sư phạm theo token có biến điệu chú thích, chưa nghiệm thu chính tả GB/T hay phát âm. HSK1–2 writing là tiếp xúc, không yêu cầu thi riêng HSK1. Không sử dụng trước các gate.",
+  "policyVi": "Dữ liệu biên tập ngoài runtime; số mục là locator Project PDF, không phải learner/reference ID. pinyinTeaching giữ phân đoạn sư phạm; pinyinOrthographyCandidate tách ghi thanh gốc/ứng viên nối từ, không phải chứng nhận toàn bộ GB/T. Âm ngữ cảnh ghi riêng, không phải audio. HSK1–2 writing là tiếp xúc, không yêu cầu thi riêng HSK1. Không sử dụng trước các gate.",
   "support": [
     {
       "id": 71,
       "hanzi": "好",
       "kind": "formula-pre-exposure",
       "plannedAfter": "P04",
-      "noteVi": "Đã gặp trong 你好; dùng lời chào, chưa học độc lập."
+      "noteVi": "Đã gặp trong 你好; dùng lời chào, chưa học độc lập.",
+      "cedictLine": 30128
     },
     {
       "id": 119,
       "hanzi": "猫",
       "kind": "recognition-only",
       "plannedAfter": "P25",
-      "noteVi": "Giải nghĩa sẵn là mèo; không kiểm riêng từ này."
+      "noteVi": "Giải nghĩa sẵn là mèo; không kiểm riêng từ này.",
+      "cedictLine": 103209
     },
     {
       "id": "name-li",
       "hanzi": "李",
       "kind": "fictional-surname",
-      "noteVi": "Họ Lǐ, tên hư cấu; không gán số HSK1."
+      "noteVi": "Họ Lǐ, tên hư cấu; không gán số HSK1.",
+      "cedictLine": 56068
     },
     {
       "id": "name-wang",
       "hanzi": "王",
       "kind": "fictional-surname",
-      "noteVi": "Họ Wáng, tên hư cấu; không gán số HSK1."
+      "noteVi": "Họ Wáng, tên hư cấu; không gán số HSK1.",
+      "cedictLine": 73162
     }
   ],
   "words": [
@@ -50,7 +54,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/大家",
       "meaningVi": "Mọi người, cả nhóm.",
-      "usageVi": "Chỉ toàn bộ nhóm đang nói tới; không dịch là nhà giàu trong nghĩa này. Có thể chào cả nhóm.",
+      "usageVi": "Chỉ toàn bộ nhóm đang nói tới, không nhất thiết là nhóm của người nói. Nghĩa khác của cùng chữ không thuộc mục tiêu bài này; có thể dùng để chào cả nhóm.",
       "review": "author-source-checked-draft"
     },
     {
@@ -291,7 +295,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/中国",
       "meaningVi": "Trung Quốc.",
-      "usageVi": "Tên riêng quốc gia, viết hoa chữ đầu Pinyin; 中国人 là tổ hợp chỉ người Trung Quốc trong tình huống quốc tịch giả lập. Không suy quốc tịch từ tên hay diện mạo.",
+      "usageVi": "Tên riêng quốc gia, viết hoa chữ đầu Pinyin. 中国人 là cách tự giới thiệu hoặc chỉ người Trung Quốc; bài dùng dữ kiện quốc tịch hư cấu được cung cấp, không suy quốc tịch pháp lý từ tên, diện mạo hoặc một câu tự giới thiệu ngoài tình huống này.",
       "review": "author-source-checked-draft"
     }
   ],
@@ -308,7 +312,10 @@
       "meaningVi": "Chào mọi người!",
       "contextVi": "Một người chào nhóm học viên.",
       "targetOfficialNumber": 26,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Dàjiā hǎo!",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Lời chào cả nhóm; 好 là hỗ trợ đã gặp trong 你好; hǎo giữ nguyên thanh gốc."
     },
     {
       "id": "E02",
@@ -323,7 +330,10 @@
       "meaningVi": "Chào các bạn học!",
       "contextVi": "Giáo viên chào cả nhóm.",
       "targetOfficialNumber": 124,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Tóngxuémen hǎo!",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "—们 nối với danh từ chỉ người; thanh nhẹ men; không gắn sau số lượng cụ thể trong mẫu cơ bản."
     },
     {
       "id": "E03",
@@ -339,7 +349,10 @@
       "meaningVi": "Các bạn có phải là học sinh không?",
       "contextVi": "Hỏi hai học viên trước mặt.",
       "targetOfficialNumber": 148,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Nǐmen shì xuéshēng ma?",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "吗 thanh nhẹ tách riêng; 学生 giữ xuéshēng theo PDF, CEDICT có xue2 sheng5; không tạo bài kiểm khác biệt này."
     },
     {
       "id": "E04",
@@ -353,7 +366,10 @@
       "meaningVi": "Xin chào ông/bà!",
       "contextVi": "Chào khách một cách lịch sự.",
       "targetOfficialNumber": 150,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Nín hǎo!",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "nín thanh 2, nǐ thanh 3, -n ở nín; không đòi bản ghi âm khi chưa có audio."
     },
     {
       "id": "E05",
@@ -368,7 +384,10 @@
       "meaningVi": "Họ học tiếng Trung.",
       "contextVi": "Nói về một nhóm khác; nhóm có nam và nữ.",
       "targetOfficialNumber": 201,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Tāmen xuéxí Hànyǔ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "汉语 viết Hànyǔ; họ là nhóm ngoài cuộc, không xác định chữ 他 chỉ bằng âm."
     },
     {
       "id": "E06",
@@ -384,7 +403,10 @@
       "meaningVi": "Nó có phải là mèo không?",
       "contextVi": "Người nói hỏi về con vật trong hình dung; 猫 được giải nghĩa sẵn.",
       "targetOfficialNumber": 202,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Tā shì māo ma?",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "猫 là từ hỗ trợ có giải nghĩa; không tính mục mới P01."
     },
     {
       "id": "E07",
@@ -399,7 +421,10 @@
       "meaningVi": "Chúng là mèo.",
       "contextVi": "Đang xác định loài của hai con vật giả định; 猫 có chú thích.",
       "targetOfficialNumber": 203,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Tāmen shì māo.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Có thể dùng khi xác định loài; chỉ hình chữ theo ngữ cảnh, không chọn 它们 từ âm trần."
     },
     {
       "id": "E08",
@@ -414,7 +439,10 @@
       "meaningVi": "Họ là giáo viên.",
       "contextVi": "Nhóm nữ được xác định bằng dữ kiện vai.",
       "targetOfficialNumber": 205,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Tāmen shì lǎoshī.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "她们 chỉ cụ thể nhóm nữ trên thẻ; không suy giới từ giọng."
     },
     {
       "id": "E09",
@@ -429,7 +457,10 @@
       "meaningVi": "Chúng tôi là học sinh.",
       "contextVi": "Hai học viên trả lời giáo viên.",
       "targetOfficialNumber": 222,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Wǒmen shì xuéshēng.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "我们 gồm người nói; ngữ cảnh hai học viên xác định nhóm. 学生 như E03."
     },
     {
       "id": "E10",
@@ -441,7 +472,10 @@
       "meaningVi": "Trung Quốc",
       "contextVi": "Nhận diện thành tố 国 trong tên một nước; đây là mục đọc từ, không phải câu.",
       "targetOfficialNumber": 66,
-      "targetRole": "component"
+      "targetRole": "component",
+      "pinyinOrthographyCandidate": "Zhōngguó",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Mẫu đọc từ không phải câu; 国 nhận diện trong tên 中国, không đếm 中国 thêm lần nữa."
     },
     {
       "id": "E11",
@@ -457,7 +491,10 @@
       "meaningVi": "Cậu ấy là học sinh nam.",
       "contextVi": "Phân loại một nhân vật giả định trong danh sách.",
       "targetOfficialNumber": 142,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Tā shì nán xuéshēng.",
+      "orthographyStatus": "segmentation-review-pending",
+      "speechNoteVi": "Cụm nán xuéshēng dùng phân loại trong bài; cách nối/tách cần kiểm thêm ngữ liệu 2012, giữ ứng viên có dấu cách."
     },
     {
       "id": "E12",
@@ -473,7 +510,10 @@
       "meaningVi": "Cô ấy là học sinh nữ.",
       "contextVi": "Phân loại một nhân vật giả định trong danh sách.",
       "targetOfficialNumber": 152,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Tā shì nǚ xuéshēng.",
+      "orthographyStatus": "segmentation-review-pending",
+      "speechNoteVi": "Cụm nǚ xuéshēng, ü sau n; tương tự E11. Không suy giới từ hình/giọng."
     },
     {
       "id": "E13",
@@ -490,7 +530,10 @@
       "meaningVi": "Chào bà Lý!",
       "contextVi": "Chào khách trong tình huống lịch sự; họ Lý là nhãn giả định.",
       "targetOfficialNumber": 155,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Lǐ nǚshì, nín hǎo!",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Lǐ là họ giả định; danh xưng viết tách, nǚshì viết thường; ngữ điệu chào."
     },
     {
       "id": "E14",
@@ -506,7 +549,10 @@
       "meaningVi": "Ông Vương là giáo viên.",
       "contextVi": "Thông tin giả định về một người.",
       "targetOfficialNumber": 231,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Wáng xiānsheng shì lǎoshī.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Wáng là họ giả định; xiānsheng thanh nhẹ theo PDF; danh xưng viết tách và thường."
     },
     {
       "id": "E15",
@@ -521,7 +567,10 @@
       "meaningVi": "Em tám tuổi.",
       "contextVi": "Một nhân vật trẻ em tự giới thiệu.",
       "targetOfficialNumber": 199,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Wǒ bā suì.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Số + 岁 viết tách; mẫu tuổi không cần 是; dùng nhân vật trẻ em."
     },
     {
       "id": "E16",
@@ -536,7 +585,10 @@
       "meaningVi": "Ai là giáo viên?",
       "contextVi": "Nhìn danh sách vai; không hỏi thông tin thật.",
       "targetOfficialNumber": 181,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Shéi shì lǎoshī?",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Cả shéi/shuí đúng theo PDF; biến thể Shuí. Không thêm 吗 vào câu hỏi ai thông thường."
     },
     {
       "id": "E17",
@@ -552,7 +604,10 @@
       "meaningVi": "Tôi là người Trung Quốc.",
       "contextVi": "Nhân vật hư cấu giới thiệu quốc tịch.",
       "targetOfficialNumber": 289,
-      "targetRole": "token"
+      "targetRole": "token",
+      "pinyinOrthographyCandidate": "Wǒ shì Zhōngguórén.",
+      "orthographyStatus": "joined-candidate-not-certification",
+      "speechNoteVi": "中国人 có entry CEDICT dòng 3334; ứng viên chính tả Zhōngguórén viết liền. Giữ dạng token Zhōngguó rén cho hiển thị thành tố; không chấm khoảng trắng."
     }
   ],
   "additionalLines": [
@@ -567,7 +622,10 @@
       "hanzi": "你几岁？",
       "pinyinTeaching": "Nǐ jǐ suì?",
       "meaningVi": "Em mấy tuổi?",
-      "contextVi": "Hỏi trẻ em trong tình huống nhập học giả định."
+      "contextVi": "Hỏi trẻ em trong tình huống nhập học giả định.",
+      "pinyinOrthographyCandidate": "Nǐ jǐ suì?",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "几 + 岁 viết tách; hỏi trẻ em trong vai được phép; không ép hỏi tuổi thật."
     },
     {
       "id": "D02",
@@ -582,7 +640,10 @@
       "hanzi": "你是中国人吗？",
       "pinyinTeaching": "Nǐ shì Zhōngguó rén ma?",
       "meaningVi": "Bạn có phải là người Trung Quốc không?",
-      "contextVi": "Hỏi xác nhận quốc tịch theo vai đã đồng ý."
+      "contextVi": "Hỏi xác nhận quốc tịch theo vai đã đồng ý.",
+      "pinyinOrthographyCandidate": "Nǐ shì Zhōngguórén ma?",
+      "orthographyStatus": "joined-candidate-not-certification",
+      "speechNoteVi": "吗 viết tách, thanh nhẹ; 中国人 ứng viên viết liền, không kiểm khoảng trắng."
     },
     {
       "id": "D03",
@@ -599,7 +660,10 @@
       "hanzi": "不，我不是中国人。",
       "pinyinTeaching": "Bù, wǒ bú shì Zhōngguó rén.",
       "meaningVi": "Không, tôi không phải người Trung Quốc.",
-      "contextVi": "Từ chối thông tin đã hỏi; không suy người đó thuộc nước nào."
+      "contextVi": "Từ chối thông tin đã hỏi; không suy người đó thuộc nước nào.",
+      "pinyinOrthographyCandidate": "Bù, wǒ bù shì Zhōngguórén.",
+      "orthographyStatus": "joined-candidate-not-certification",
+      "speechNoteVi": "不 đứng độc lập ghi bù; trước 是 ghi nguyên điệu bù trong chính tả và bú khi chú phát âm. 中国人 như E17."
     }
   ],
   "questions": [
@@ -607,14 +671,14 @@
       "id": "Q01",
       "targetOfficialNumber": 26,
       "mode": "written-recognition",
-      "stemVi": "Lời chào cả nhóm: từ nào nghĩa là mọi người?",
+      "stemVi": "Trong lời chào cả nhóm, từ nào có nghĩa là mọi người, không giới hạn nhóm của người nói?",
       "options": [
         "大家",
         "我们",
         "您"
       ],
       "correctIndex": 0,
-      "feedbackVi": "大家 chỉ cả nhóm trong ngữ cảnh này.",
+      "feedbackVi": "大家 chỉ mọi người trong phạm vi đang nói tới; 我们 là nhóm bao gồm người nói, 您 là cách gọi lịch sự ngôi hai.",
       "scorePolicy": "none"
     },
     {
@@ -677,56 +741,56 @@
       "id": "Q06",
       "targetOfficialNumber": 202,
       "mode": "written-recognition",
-      "stemVi": "Đọc: thay cho một con vật đã nhắc đến (không phải người).",
+      "stemVi": "Đọc chữ viết theo cách dùng thông thường: thay cho một con vật đã nhắc đến, không nhân hóa.",
       "options": [
-        "我",
-        "你",
+        "他",
+        "她",
         "它"
       ],
       "correctIndex": 2,
-      "feedbackVi": "它 là đại từ chỉ vật hoặc con vật trong ngữ cảnh.",
+      "feedbackVi": "Trong ngữ cảnh này chọn 它 cho con vật; 他/她 thường chỉ người. Cả ba đọc tā nên đây chỉ là nhận diện chữ, không phải bài nghe.",
       "scorePolicy": "none"
     },
     {
       "id": "Q07",
       "targetOfficialNumber": 203,
       "mode": "written-recognition",
-      "stemVi": "Đọc: thay cho hai con vật đã nhắc đến.",
+      "stemVi": "Đọc chữ viết theo cách dùng thông thường: thay cho hai con vật đã nhắc đến, không nhân hóa.",
       "options": [
         "它们",
         "它",
-        "我们"
+        "他们"
       ],
       "correctIndex": 0,
-      "feedbackVi": "它们 dùng số nhiều; 它 ở dạng số ít.",
+      "feedbackVi": "它们 chỉ nhiều vật/con vật trong ngữ cảnh này; 它 là số ít, 他们 thường chỉ nhóm người.",
       "scorePolicy": "none"
     },
     {
       "id": "Q08",
       "targetOfficialNumber": 205,
       "mode": "written-recognition",
-      "stemVi": "Dạng chữ nào chỉ cụ thể một nhóm nữ được nhắc đến?",
+      "stemVi": "Dạng chữ nào biểu thị cụ thể nhóm nữ được nhắc đến, không phải dạng chung cho nhóm người?",
       "options": [
         "你们",
         "她们",
-        "我们"
+        "他们"
       ],
       "correctIndex": 1,
-      "feedbackVi": "她们 viết với bộ 女; âm tāmen không đủ phân biệt.",
+      "feedbackVi": "她们 biểu thị cụ thể nhóm nữ. 他们 là dạng ngôi ba số nhiều có thể dùng chung; hai từ đồng âm tāmen, nên không chấm phân biệt chữ bằng âm.",
       "scorePolicy": "none"
     },
     {
       "id": "Q09",
       "targetOfficialNumber": 222,
       "mode": "written-recognition",
-      "stemVi": "Hai học viên nói về bản thân và người cùng nhóm. Chọn ngôi một số nhiều.",
+      "stemVi": "Một trong hai học viên đang nói thay cho cả hai. Chọn đại từ ngôi một số nhiều.",
       "options": [
         "你们",
         "它们",
         "我们"
       ],
       "correctIndex": 2,
-      "feedbackVi": "我们 bao gồm người nói.",
+      "feedbackVi": "我们 luôn bao gồm người đang nói; không xác định có bao gồm người nghe trong mọi ngữ cảnh.",
       "scorePolicy": "none"
     },
     {
@@ -775,28 +839,28 @@
       "id": "Q13",
       "targetOfficialNumber": 155,
       "mode": "written-recognition",
-      "stemVi": "Cách gọi lịch sự một khách nữ, không cần biết tình trạng hôn nhân?",
+      "stemVi": "Không biết nghề nghiệp hay tình trạng hôn nhân của khách nữ trưởng thành; chọn danh xưng lịch sự trong các lựa chọn.",
       "options": [
         "女士",
         "男",
         "学生"
       ],
       "correctIndex": 0,
-      "feedbackVi": "女士 là cách gọi lịch sự; không chỉ người đã/chưa kết hôn.",
+      "feedbackVi": "女士 là danh xưng lịch sự phù hợp; không cần biết tình trạng hôn nhân. 男 chỉ đặc tính giới nam, 学生 chỉ vai trò học sinh.",
       "scorePolicy": "none"
     },
     {
       "id": "Q14",
       "targetOfficialNumber": 231,
       "mode": "written-recognition",
-      "stemVi": "Cách gọi lịch sự sau họ của một khách nam trong tình huống này?",
+      "stemVi": "Không biết nghề nghiệp của một khách nam trưởng thành; chọn danh xưng lịch sự dùng sau họ trong các lựa chọn.",
       "options": [
         "学生",
         "先生",
         "同学"
       ],
       "correctIndex": 1,
-      "feedbackVi": "先生 là danh xưng sau họ trong tình huống đã cho.",
+      "feedbackVi": "先生 là danh xưng lịch sự sau họ trong ngữ cảnh này; 学生/同学 không phải cách gọi mặc định khi chưa biết vai trò.",
       "scorePolicy": "none"
     },
     {
@@ -824,7 +888,7 @@
         "你"
       ],
       "correctIndex": 0,
-      "feedbackVi": "谁 hỏi danh tính người; hai lựa chọn kia không tạo câu hỏi ai thông thường.",
+      "feedbackVi": "谁 hỏi người nào là giáo viên. 我/你 có thể tạo câu hỏi xác nhận bằng ngữ điệu trong ngữ cảnh khác, nhưng không mang ý hỏi ai như yêu cầu.",
       "scorePolicy": "none"
     },
     {
@@ -1003,7 +1067,7 @@
           "pinyinContext": "shì",
           "sharedWritingNo": null,
           "strokeCategories": null,
-          "noteVi": "Phân biệt 士 với 土: nét ngang trên dài hơn nét dưới ở mẫu chữ thường."
+          "noteVi": "Phân biệt 士 với 土: 士 có ngang trên dài hơn ngang dưới; 土 ngược lại trong dạng chữ thường dùng."
         },
         {
           "recognitionNo": 170,
@@ -1068,5 +1132,504 @@
     "owner": "pending",
     "hanViet": "not-verified-not-required",
     "actualLearnerEvidence": null
+  },
+  "transferLines": [
+    {
+      "id": "T01",
+      "tokens": [
+        148,
+        188,
+        107,
+        115,
+        "？"
+      ],
+      "hanzi": "你们是老师吗？",
+      "pinyinTeaching": "Nǐmen shì lǎoshī ma?",
+      "pinyinOrthographyCandidate": "Nǐmen shì lǎoshī ma?",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Giữ thanh gốc; chưa audio.",
+      "meaningVi": "Các bạn có phải là giáo viên không?",
+      "contextVi": "Hỏi hai người nghe trong vai giả định."
+    },
+    {
+      "id": "T02",
+      "tokens": [
+        222,
+        188,
+        107,
+        "。"
+      ],
+      "hanzi": "我们是老师。",
+      "pinyinTeaching": "Wǒmen shì lǎoshī.",
+      "pinyinOrthographyCandidate": "Wǒmen shì lǎoshī.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Giữ thanh gốc; chưa audio.",
+      "meaningVi": "Chúng tôi là giáo viên.",
+      "contextVi": "Một người đáp thay cả nhóm giáo viên."
+    },
+    {
+      "id": "T03",
+      "tokens": [
+        222,
+        13,
+        188,
+        248,
+        "。"
+      ],
+      "hanzi": "我们不是学生。",
+      "pinyinTeaching": "Wǒmen bú shì xuéshēng.",
+      "pinyinOrthographyCandidate": "Wǒmen bù shì xuéshēng.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "不 trước 是: nguyên điệu bù, phát âm bú; chưa audio.",
+      "meaningVi": "Chúng tôi không phải học sinh.",
+      "contextVi": "Nhóm giáo viên phủ định vai học sinh."
+    },
+    {
+      "id": "T04",
+      "tokens": [
+        222,
+        13,
+        188,
+        107,
+        "。"
+      ],
+      "hanzi": "我们不是老师。",
+      "pinyinTeaching": "Wǒmen bú shì lǎoshī.",
+      "pinyinOrthographyCandidate": "Wǒmen bù shì lǎoshī.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "不 trước 是: nguyên điệu bù, phát âm bú; chưa audio.",
+      "meaningVi": "Chúng tôi không phải giáo viên.",
+      "contextVi": "Nhóm học sinh phủ định vai giáo viên."
+    },
+    {
+      "id": "T05",
+      "tokens": [
+        221,
+        95,
+        199,
+        "。"
+      ],
+      "hanzi": "我九岁。",
+      "pinyinTeaching": "Wǒ jiǔ suì.",
+      "pinyinOrthographyCandidate": "Wǒ jiǔ suì.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "speechNoteVi": "Giữ thanh gốc; chưa audio.",
+      "meaningVi": "Em chín tuổi.",
+      "contextVi": "Trẻ em giả định tự giới thiệu tuổi."
+    }
+  ],
+  "transferCards": [
+    {
+      "id": "P01-X1",
+      "planId": "P01",
+      "askerPrivate": {
+        "askedRoleNo": 248,
+        "questionLineId": "E03"
+      },
+      "responderPrivate": {
+        "groupRoleNo": 248,
+        "groupSize": 2
+      },
+      "modelLineIds": [
+        "E09"
+      ],
+      "fact": {
+        "matches": true
+      },
+      "openResponse": true
+    },
+    {
+      "id": "P01-X2",
+      "planId": "P01",
+      "askerPrivate": {
+        "askedRoleNo": 107,
+        "questionLineId": "T01"
+      },
+      "responderPrivate": {
+        "groupRoleNo": 248,
+        "groupSize": 2
+      },
+      "modelLineIds": [
+        "T04"
+      ],
+      "fact": {
+        "matches": false
+      },
+      "openResponse": true
+    },
+    {
+      "id": "P01-X3",
+      "planId": "P01",
+      "askerPrivate": {
+        "askedRoleNo": 248,
+        "questionLineId": "E03"
+      },
+      "responderPrivate": {
+        "groupRoleNo": 107,
+        "groupSize": 2
+      },
+      "modelLineIds": [
+        "T03"
+      ],
+      "fact": {
+        "matches": false
+      },
+      "openResponse": true
+    },
+    {
+      "id": "P01-X4",
+      "planId": "P01",
+      "askerPrivate": {
+        "askedRoleNo": 107,
+        "questionLineId": "T01"
+      },
+      "responderPrivate": {
+        "groupRoleNo": 107,
+        "groupSize": 2
+      },
+      "modelLineIds": [
+        "T02"
+      ],
+      "fact": {
+        "matches": true
+      },
+      "openResponse": true
+    },
+    {
+      "id": "P02-X1",
+      "planId": "P02",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D01",
+          "D02"
+        ],
+        "instructionVi": "Hỏi theo thứ tự ngẫu nhiên, không xem dữ kiện của vai đáp."
+      },
+      "responderPrivate": {
+        "age": 8,
+        "isChineseInScenario": true
+      },
+      "modelLineIds": [
+        "E15",
+        "E17"
+      ],
+      "fact": {
+        "age": 8,
+        "isChineseInScenario": true
+      },
+      "openResponse": true
+    },
+    {
+      "id": "P02-X2",
+      "planId": "P02",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D01",
+          "D02"
+        ],
+        "instructionVi": "Hỏi theo thứ tự ngẫu nhiên, không xem dữ kiện của vai đáp."
+      },
+      "responderPrivate": {
+        "age": 8,
+        "isChineseInScenario": false
+      },
+      "modelLineIds": [
+        "E15",
+        "D03"
+      ],
+      "fact": {
+        "age": 8,
+        "isChineseInScenario": false
+      },
+      "openResponse": true
+    },
+    {
+      "id": "P02-X3",
+      "planId": "P02",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D01",
+          "D02"
+        ],
+        "instructionVi": "Hỏi theo thứ tự ngẫu nhiên, không xem dữ kiện của vai đáp."
+      },
+      "responderPrivate": {
+        "age": 9,
+        "isChineseInScenario": true
+      },
+      "modelLineIds": [
+        "T05",
+        "E17"
+      ],
+      "fact": {
+        "age": 9,
+        "isChineseInScenario": true
+      },
+      "openResponse": true
+    },
+    {
+      "id": "P02-X4",
+      "planId": "P02",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D01",
+          "D02"
+        ],
+        "instructionVi": "Hỏi theo thứ tự ngẫu nhiên, không xem dữ kiện của vai đáp."
+      },
+      "responderPrivate": {
+        "age": 9,
+        "isChineseInScenario": false
+      },
+      "modelLineIds": [
+        "T05",
+        "D03"
+      ],
+      "fact": {
+        "age": 9,
+        "isChineseInScenario": false
+      },
+      "openResponse": true
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "audio": null,
+    "scorePolicy": "none",
+    "hideModelsUntilAttempt": true,
+    "instructionsVi": "Người tổ chức chọn thẻ, chỉ đưa askerPrivate cho người hỏi và responderPrivate cho người đáp. Không lộ fact/modelLineIds trước lượt. Tập có hỗ trợ nếu đã xem câu mẫu; khi chuyển giao dùng dữ kiện mới, không mặc định độc lập. Sau lượt ghi lời thực và nghĩa nghe được hoặc suy ra/chưa rõ; cho phép hỏi lại, câu trả lời khác đúng nghĩa. P01 hỏi vai nhóm, P02 hỏi tuổi và xác nhận quốc tịch giả lập. Không thu tuổi hoặc quốc tịch thật. Mô hình trả lời không phải đáp án duy nhất.",
+    "actualLearnerEvidence": null
+  },
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "993aed3b0490c79f1ee02f5b3a1438a5151b6249bbd89e731edec186ea05a421",
+    "previousGitBlob": "d5a4dca356eedb022b7a10441b95168a00666ca463883651121a87dec18d92e0",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "sourceRecheck": {
+      "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+      "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+      "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+      "wordRows": 17,
+      "recognitionRows": 11,
+      "sharedWritingRows": 6,
+      "strokeCategoryRows": 6,
+      "method": "local-coordinate-text-and-dictionary-line-check; public dictionary stroke metadata",
+      "orthographySource": "https://pinyin.info/rules/GBT16159-2012.html",
+      "standardRegistry": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5645BD8DB9D8D73053AD3A2397E15E74",
+      "chinaPersonCedictLine": 3334
+    },
+    "wordAudit": [
+      {
+        "officialNumber": 26,
+        "decision": "clarified",
+        "noteVi": "Đúng chức năng đại từ trong PDF386; nghĩa chỉ cả nhóm, không gộp nghĩa dòng họ/chuyên gia."
+      },
+      {
+        "officialNumber": 124,
+        "decision": "retain-draft",
+        "noteVi": "Đúng hậu tố men thanh nhẹ trong PDF/CC-CEDICT, không dùng độc lập; chữ mục từ điển 汉典 có header mén nhưng không thay cách đọc hậu tố."
+      },
+      {
+        "officialNumber": 148,
+        "decision": "retain-draft",
+        "noteVi": "Ngôi hai số nhiều, giới hạn vào nhóm người nghe."
+      },
+      {
+        "officialNumber": 150,
+        "decision": "retain-draft",
+        "noteVi": "Lịch sự không bắt buộc người lớn tuổi; không dạy 您们 như mẫu cơ bản."
+      },
+      {
+        "officialNumber": 201,
+        "decision": "retain-draft",
+        "noteVi": "Nhóm ngôi ba có thể gồm cả nam và nữ; không bắt buộc toàn nam."
+      },
+      {
+        "officialNumber": 202,
+        "decision": "retain-draft",
+        "noteVi": "Ngôi ba chỉ vật/con vật trong bài, không phủ nhận nhân hóa."
+      },
+      {
+        "officialNumber": 203,
+        "decision": "retain-draft",
+        "noteVi": "Dạng số nhiều của 它; không phân biệt chữ chỉ bằng âm."
+      },
+      {
+        "officialNumber": 205,
+        "decision": "retain-draft",
+        "noteVi": "Nhóm nữ được chỉ cụ thể; không khẳng định 他们 tuyệt đối không thể dùng cho nhóm nữ trong mọi ngữ cảnh."
+      },
+      {
+        "officialNumber": 222,
+        "decision": "retain-draft",
+        "noteVi": "Bao gồm người nói; không khẳng định gồm/không gồm người nghe nếu thiếu ngữ cảnh."
+      },
+      {
+        "officialNumber": 66,
+        "decision": "retain-draft",
+        "noteVi": "国 trong 中国; kiểm chức năng thành tố, không phải sản xuất độc lập."
+      },
+      {
+        "officialNumber": 142,
+        "decision": "retain-draft",
+        "noteVi": "Chỉ đặc tính trong ngữ cảnh phân loại; không suy từ tên/hình."
+      },
+      {
+        "officialNumber": 152,
+        "decision": "retain-draft",
+        "noteVi": "Chỉ đặc tính trong ngữ cảnh phân loại; không đồng nhất với 女士."
+      },
+      {
+        "officialNumber": 155,
+        "decision": "retain-draft",
+        "noteVi": "Danh xưng lịch sự, không suy tình trạng hôn nhân."
+      },
+      {
+        "officialNumber": 231,
+        "decision": "retain-draft",
+        "noteVi": "Giữ xiānsheng theo PDF và CEDICT, không phủ nhận cách đọc khác."
+      },
+      {
+        "officialNumber": 199,
+        "decision": "retain-draft",
+        "noteVi": "PDF386 xếp vào 时量词; chỉ tuổi trong bài, không gộp nghĩa năm."
+      },
+      {
+        "officialNumber": 181,
+        "decision": "retain-draft",
+        "noteVi": "PDF có cả hai; CC-CEDICT ghi shei2 và alternate shui2 trong gloss; chấp nhận cả hai trong bài nói."
+      },
+      {
+        "officialNumber": 289,
+        "decision": "clarified",
+        "noteVi": "Tên riêng 中国; không suy quốc tịch từ tên/ảnh hoặc đồng nhất mọi cách dùng 中国人 với quốc tịch pháp lý."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "clarified",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 0,
+        "noteVi": "Giới hạn ngữ cảnh/feedback hoặc đối sánh chữ đồng âm; không đánh đồng đúng ngữ pháp với đúng ý định."
+      },
+      {
+        "id": "Q02",
+        "decision": "retain-draft",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 1,
+        "noteVi": "Trong ba lựa chọn và yêu cầu đã nêu, khóa phù hợp; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q03",
+        "decision": "retain-draft",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 2,
+        "noteVi": "Trong ba lựa chọn và yêu cầu đã nêu, khóa phù hợp; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-draft",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 0,
+        "noteVi": "Trong ba lựa chọn và yêu cầu đã nêu, khóa phù hợp; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-draft",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 1,
+        "noteVi": "Trong ba lựa chọn và yêu cầu đã nêu, khóa phù hợp; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q06",
+        "decision": "clarified",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 2,
+        "noteVi": "Giới hạn ngữ cảnh/feedback hoặc đối sánh chữ đồng âm; không đánh đồng đúng ngữ pháp với đúng ý định."
+      },
+      {
+        "id": "Q07",
+        "decision": "clarified",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 0,
+        "noteVi": "Giới hạn ngữ cảnh/feedback hoặc đối sánh chữ đồng âm; không đánh đồng đúng ngữ pháp với đúng ý định."
+      },
+      {
+        "id": "Q08",
+        "decision": "clarified",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 1,
+        "noteVi": "Giới hạn ngữ cảnh/feedback hoặc đối sánh chữ đồng âm; không đánh đồng đúng ngữ pháp với đúng ý định."
+      },
+      {
+        "id": "Q09",
+        "decision": "clarified",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 2,
+        "noteVi": "Giới hạn ngữ cảnh/feedback hoặc đối sánh chữ đồng âm; không đánh đồng đúng ngữ pháp với đúng ý định."
+      },
+      {
+        "id": "Q10",
+        "decision": "retain-draft",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 0,
+        "noteVi": "Trong ba lựa chọn và yêu cầu đã nêu, khóa phù hợp; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q11",
+        "decision": "retain-draft",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 1,
+        "noteVi": "Trong ba lựa chọn và yêu cầu đã nêu, khóa phù hợp; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q12",
+        "decision": "retain-draft",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 2,
+        "noteVi": "Trong ba lựa chọn và yêu cầu đã nêu, khóa phù hợp; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q13",
+        "decision": "clarified",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 0,
+        "noteVi": "Giới hạn ngữ cảnh/feedback hoặc đối sánh chữ đồng âm; không đánh đồng đúng ngữ pháp với đúng ý định."
+      },
+      {
+        "id": "Q14",
+        "decision": "clarified",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 1,
+        "noteVi": "Giới hạn ngữ cảnh/feedback hoặc đối sánh chữ đồng âm; không đánh đồng đúng ngữ pháp với đúng ý định."
+      },
+      {
+        "id": "Q15",
+        "decision": "retain-draft",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 2,
+        "noteVi": "Trong ba lựa chọn và yêu cầu đã nêu, khóa phù hợp; chưa phản biện độc lập."
+      },
+      {
+        "id": "Q16",
+        "decision": "clarified",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 0,
+        "noteVi": "Giới hạn ngữ cảnh/feedback hoặc đối sánh chữ đồng âm; không đánh đồng đúng ngữ pháp với đúng ý định."
+      },
+      {
+        "id": "Q17",
+        "decision": "retain-draft",
+        "optionMeaningsChecked": true,
+        "intendedAnswerIndex": 1,
+        "noteVi": "Trong ba lựa chọn và yêu cầu đã nêu, khóa phù hợp; chưa phản biện độc lập."
+      }
+    ],
+    "limits": [
+      "GB/T checks are candidate only; E11/E12 segmentation pending; 中国人 joined candidate not exclusive",
+      "No new independent responses supplied or found in existing repository review dossiers",
+      "No audio, actual learner, stroke animation/IME/device, rights or owner approval"
+    ]
   }
 }

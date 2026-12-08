@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P01/P02 R2 author-side recheck
+
+- [R2](docs/HSK1_SEQUENCE_P01_P02.md#7-r2--rà-soát-nguồn-pinyin-và-chuyển-giao): 17 exact vocab/11 recognition/6 writing/6 stroke checks, 2 usage and 8 question clarifications (keys stable); 20 Pinyin candidates, 5 transfer lines, 8 role cards; 15 rejects. No independent/audio/learner evidence; #878/#879 exact tests PASS, browser pending, R2 CI pending. Next P03/P04; no import/approval/runtime/merge/deploy.
+
 ## 2026-12-08 — HSK1 P01/P02 author-side lesson draft
 
 - [Lessons](docs/HSK1_SEQUENCE_P01_P02.md) / [JSON](docs/HSK1_SEQUENCE_P01_P02.json): 17 source-checked words, 17 lexical examples/3 additional lines/17 written checks, 11 recognition/6 shared writing exposures, audio:null and open practice. 13 V8 controls rejected, no new packet or permanent checker. Exact #876/#877 PASS; new CI pending. No runtime/import/approval; next linguistic and orthography review.
