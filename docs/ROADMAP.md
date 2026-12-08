@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P31 bounded sequence
+
+- [x] [#936](https://github.com/phavathag/phanvanthang/actions/runs/48063442373)/[#937](https://github.com/phavathag/phanvanthang/actions/runs/48063451556) exact parent test/browser PASS.
+- [x] [P31 draft](HSK1_SEQUENCE_P31.md): 5/6/2 source rows, 44 lines (38 utterances + 6 labels)/5 keys, 44 lexical Pinyin projections + 2 bounded separable demos, 16 roles/8 pairs, 9 reading/29 checks, 10 R1 checks/2 checkpoints, 10 context contrasts, 32 V8 rejects. 300/300 initial vocabulary content by sequence; not approval. P31 工作/公司/上班/下班/忙; contextual start/end vs arrival, job vs workplace/current location, two bounded split morphology demos, 2 shared HSK1–2 writing stroke codes; T14/CT14 reference-only, no overlay increase. Sequence V1 set integrity: 300 vocabulary, 246 recognition, 95/100 scheduled shared writing; five deferred per existing plan, not a full corpus audit.
+- [ ] Verify exact P31 CI and R2; then full sequence audit. Independent/rights/audio/learner/IME/device/owner gates pending.
+
 ## 2026-12-08 — HSK1 P29/P30 R2 review
 
 - [x] [#934](https://github.com/phavathag/phanvanthang/actions/runs/48061270592)/[#935](https://github.com/phavathag/phanvanthang/actions/runs/48061282871) exact parent test/browser PASS.
