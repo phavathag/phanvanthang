@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — CT14 review, compact field kit and coverage
+
+- CT14 received report, 上班 confirmed HSK1; preserve exact source/checker/packet. Add compact 30-entry kit exporter, 45/14/29 checks PASS local. Add [CT14 overlay](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT14.json), 57P/2S/0G, shared checker V8 PASS (21 existing and 7 CT14 mutations); no extra checker.
+- Exact #860/#861 4/4 whole jobs PASS; #862 whole jobs PASS, #863 test and browser accessibility/learning/PWA normal PASS, update/readback pending at last observation. New exact CI pending. [Details](docs/HSK1_TASK_BRIDGE_12.md). Next CT15; no approval/import/runtime changes.
+
+
 ## 2026-12-08 — CT14 work information draft
 
 - Add [CT14](docs/HSK1_TASK_BRIDGE_12.md) for T14.1–3: 22 official words, 4 questions, 8 cards, 32 responses reused for listening and introduction, no separate duplicate transcript. 20 controls V8 PASS, 8 pins, exact neutral projection; audio:null, no review/approval/import yet.

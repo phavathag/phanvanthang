@@ -1,8 +1,12 @@
 # PROJECT_STATE
 
+## 2026-12-08 — CT14 review, compact field kit and coverage
+
+CT14 actual report received: 4 questions, 32 facts/models exact and compatible, 8 intro reviews; reviewer independence unverified. 上班 confirmed HSK1 official no.176 PDF84. Original source/checker/packet unchanged, audio:null. Read-only exporter and compact 30-entry kit (15048 bytes, 45 checks/14 controls/29 hashes PASS local); raw/receipt/ZIP outside repo. [CT14 details](HSK1_TASK_BRIDGE_12.md#5-phản-biện-thực-nhận-bộ-thực-hành-tinh-gọn-và-độ-bao-phủ). [CT14 overlay](HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT14.json) 57P/2S/0G, direct partial design only, including scripted listening not performed. Exact existing chain checker core run with CT13/14, 59 IDs/15 groups, 21 legacy controls +7 CT14 mutations rejected in V8; full new filesystem/pin CLI pending CI. No separate coverage checker. Exact #860/#861 4/4 whole jobs PASS; #862 whole jobs PASS, #863 test and browser accessibility/learning/PWA normal PASS, update/readback pending at last observation. New exact CI pending. Next CT15 T07.3, then CT16 T13.3. No actual learner/audio/device/rights/owner acceptance, no import/approval/scoring/migration/merge/deploy.
+
 ## 2026-12-08 — CT14 work information draft
 
-[CT14 nguồn và bằng chứng](HSK1_TASK_BRIDGE_12.md). 22 mục từ HSK1 đã đối chiếu, 4 câu hỏi, 8 thẻ/32 trường, 32 câu đáp dùng lại cho nghe và 8 lời giới thiệu; 68 dòng, 210 token, 20 negative controls V8 PASS, 8 pin, neutral packet exact 6082 bytes. Chưa phản biện riêng, audio:null, chưa kit hoặc nhập/duyệt. Giữ 54P/5S/0G. Exact parent `3e17aadd80520144fee407dbf7b75840066bdb729025222301b2ab0a2fceff94`, [#860](https://github.com/phavathag/phanvanthang/actions/runs/47970596193)/[#861](https://github.com/phavathag/phanvanthang/actions/runs/47970605697): test jobs 147155396187/147155427700 completed/success, including real Node coverage-chain self-test and retired duplicate path/reference guard. Browser jobs 147155396534/147155427260 still in progress; accessibility/learning PASS, PWA normal/update and sealed readback pending at last observation. 2/4 whole jobs PASS, not full workflow PASS. New exact CI pending. Next: xác minh CI và nhận phản biện thực CT14.
+[Nguyên văn tại checkpoint 67dff4e960bf](https://github.com/phavathag/phanvanthang/blob/67dff4e960bf7d90a80bcba3f72fd558d8838be44b8cc2d67ae2716ea5cb0a1e/docs/PROJECT_STATE.md#2026-12-08--ct14-work-information-draft).
 
 ## 2026-12-08 — CT13 coverage and repository housekeeping
 
