@@ -1,6 +1,6 @@
 {
   "format": "pvt-hsk1-sequence-lesson-draft-v1",
-  "status": "author-draft-not-imported",
+  "status": "author-reviewed-draft-not-imported",
   "approved": false,
   "scorePolicy": "none",
   "baselineCommit": "207f5821e2501f91833f4050b56163caeb53c4f202851a9fb383b2b5a862abab",
@@ -50,7 +50,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/睡",
       "meaningVi": "Ngủ.",
-      "usageVi": "Động từ một chữ, có thể dùng trong câu nói giờ đi ngủ. Không buộc phân biệt 睡 và 睡觉 thành hai hành động khác nhau.",
+      "usageVi": "Nói giờ đi ngủ trong lịch sinh hoạt; không xác định lúc ngủ thiếp hay tổng thời lượng ngủ.",
       "review": "author-source-checked-draft"
     },
     {
@@ -118,7 +118,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/下课",
       "meaningVi": "Tan tiết học, kết thúc buổi học.",
-      "usageVi": "Chỉ kết thúc hoạt động dạy học; không suy đã về nhà hoặc hết mọi tiết trong ngày. Nghĩa bóng không học ở đây.",
+      "usageVi": "Kết thúc buổi/tiết học, không mặc định kết thúc toàn bộ việc học trong ngày, số tiết hoặc về nhà.",
       "review": "author-source-checked-draft"
     },
     {
@@ -186,7 +186,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/读书",
       "meaningVi": "Đọc sách; học hành, đi học.",
-      "usageVi": "Có cả hai cách hiểu; xem tình huống. Trong cảnh đọc sách cụ thể nghĩa đọc sách; 在大学读书 thường nói về việc theo học đại học.",
+      "usageVi": "Có nghĩa đọc sách và học hành/theo học; chọn nghĩa theo tình huống. Không bắt buộc một nghĩa duy nhất khi thiếu ngữ cảnh.",
       "review": "author-source-checked-draft"
     },
     {
@@ -220,7 +220,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/汉字",
       "meaningVi": "Chữ Hán.",
-      "usageVi": "Chỉ hệ chữ hoặc ký tự Hán trong ngữ cảnh; không đồng nhất với toàn bộ ngôn ngữ. Giữ viết hoa H theo PDF, không chấm khoảng trắng/viết hoa Pinyin.",
+      "usageVi": "Chỉ chữ Hán; Pinyin Hànzì theo dòng đề cương đã ghim; không suy ngôn ngữ đang nói.",
       "review": "author-source-checked-draft"
     },
     {
@@ -305,7 +305,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/大学生",
       "meaningVi": "Sinh viên đại học.",
-      "usageVi": "Chỉ người theo học bậc đại học trong bài; không suy tuổi, giới, năm học hoặc tên trường.",
+      "usageVi": "Chỉ người học bậc đại học; phủ định không phải sinh viên đại học không cho biết nghề, tuổi hay trường khác.",
       "review": "author-source-checked-draft"
     }
   ],
@@ -345,7 +345,7 @@
       "pinyinOrthographyCandidate": "Wǒ wǎnshang shí diǎn shuì.",
       "pinyinTeaching": "Wǒ wǎnshang shí diǎn shuì.",
       "meaningVi": "Tôi đi ngủ lúc mười giờ tối.",
-      "contextVi": "Lịch ngủ; không xác định lúc ngủ thiếp.",
+      "contextVi": "Giờ đi ngủ dự kiến của nhân vật; không xác định lúc ngủ thiếp hoặc số giờ ngủ.",
       "speechNoteVi": "Giữ thanh gốc theo dạng chính tả ứng viên; chưa có âm thanh.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -366,7 +366,7 @@
       "pinyinOrthographyCandidate": "Tā wǎnshang jiǔ diǎn shuìjiào.",
       "pinyinTeaching": "Tā wǎnshang jiǔ diǎn shuìjiào.",
       "meaningVi": "Anh ấy đi ngủ lúc chín giờ tối.",
-      "contextVi": "Một nhân vật khác, không cùng lịch E02.",
+      "contextVi": "Nhân vật khác E02; không so sánh giờ để suy khác biệt nghĩa 睡/睡觉.",
       "speechNoteVi": "jiào thanh 4 trong nghĩa hiện đại ở bài; không dùng jué của nghĩa cổ.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -406,7 +406,7 @@
       "pinyinOrthographyCandidate": "Wǒ shàngwǔ bā diǎn shàngkè.",
       "pinyinTeaching": "Wǒ shàngwǔ bā diǎn shàngkè.",
       "meaningVi": "Tôi vào học lúc tám giờ sáng.",
-      "contextVi": "Người học nói giờ vào học.",
+      "contextVi": "Giờ bắt đầu buổi học, không phải giờ đến trường.",
       "speechNoteVi": "Giữ thanh gốc theo dạng chính tả ứng viên; chưa có âm thanh.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -427,8 +427,8 @@
       "hanzi": "我上午十一点下课。",
       "pinyinOrthographyCandidate": "Wǒ shàngwǔ shíyī diǎn xiàkè.",
       "pinyinTeaching": "Wǒ shàngwǔ shíyī diǎn xiàkè.",
-      "meaningVi": "Tôi tan học lúc mười một giờ sáng.",
-      "contextVi": "Cùng buổi học với E05 khi ghép phiếu B; không suy về nhà.",
+      "meaningVi": "Tôi kết thúc buổi học lúc mười một giờ sáng.",
+      "contextVi": "Cùng buổi với E05 trong phiếu B; không suy số tiết, một tiết kéo dài ba giờ, giờ về nhà hoặc hết việc học trong ngày.",
       "speechNoteVi": "Số 11 viết shíyī trong lớp chính tả; không chấm biến điệu qua văn bản.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -491,7 +491,7 @@
       "pinyinOrthographyCandidate": "Wǒ dú zhè běn shū.",
       "pinyinTeaching": "Wǒ dú zhè běn shū.",
       "meaningVi": "Tôi đọc quyển sách này.",
-      "contextVi": "Một quyển sách đã được xác định trong cảnh.",
+      "contextVi": "Cảnh chung có sách A và thẻ chữ B; người đáp chỉ vào sách A.",
       "speechNoteVi": "Giữ thanh gốc theo dạng chính tả ứng viên; chưa có âm thanh.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -510,7 +510,7 @@
       "pinyinOrthographyCandidate": "Wǒ xǐhuan dúshū.",
       "pinyinTeaching": "Wǒ xǐhuan dúshū.",
       "meaningVi": "Tôi thích đọc sách.",
-      "contextVi": "Cảnh nói sở thích đọc sách; không có cảnh thì cũng có thể hiểu thích học hành.",
+      "contextVi": "Nhân vật đang chọn sách để đọc lúc nghỉ; trong cảnh này là sở thích đọc sách.",
       "speechNoteVi": "Giữ thanh gốc theo dạng chính tả ứng viên; chưa có âm thanh.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -887,7 +887,7 @@
       "pinyinOrthographyCandidate": "Nǐ dú shénme?",
       "pinyinTeaching": "Nǐ dú shénme?",
       "meaningVi": "Bạn đọc gì?",
-      "contextVi": "Cảnh đọc sách, không hỏi trường học.",
+      "contextVi": "Hai vai nhìn thấy sách A và thẻ chữ B; hỏi đối tượng đọc.",
       "speechNoteVi": "Giữ thanh gốc theo dạng chính tả ứng viên; chưa có âm thanh.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -992,7 +992,7 @@
       "pinyinOrthographyCandidate": "Tā zài dàxué dúshū.",
       "pinyinTeaching": "Tā zài dàxué dúshū.",
       "meaningVi": "Anh ấy học ở trường đại học.",
-      "contextVi": "Cảnh nói về quá trình theo học, không phải chỉ đang đọc một cuốn sách.",
+      "contextVi": "Trong cuộc trao đổi về loại trường đang theo học; nghĩa học hành/theo học.",
       "speechNoteVi": "Giữ thanh gốc theo dạng chính tả ứng viên; chưa có âm thanh.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1009,13 +1009,147 @@
       "pinyinOrthographyCandidate": "Wǒ dú Hànzì.",
       "pinyinTeaching": "Wǒ dú Hànzì.",
       "meaningVi": "Tôi đọc chữ Hán.",
-      "contextVi": "Cảnh đọc chữ; đối chiếu E14 viết chữ.",
+      "contextVi": "Người đáp chọn đọc chữ trên thẻ B.",
       "speechNoteVi": "Viết hoa Hànzì/Zhōngwén theo PDF; ứng viên chính tả, không chấm khoảng trắng/viết hoa.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D21",
+      "tokens": [
+        221,
+        275,
+        160,
+        33,
+        161,
+        "。"
+      ],
+      "hanzi": "我早上七点起床。",
+      "pinyinOrthographyCandidate": "Wǒ zǎoshang qī diǎn qǐchuáng.",
+      "pinyinTeaching": "Wǒ zǎoshang qī diǎn qǐchuáng.",
+      "meaningVi": "Tôi dậy lúc bảy giờ sáng.",
+      "contextVi": "Lịch riêng, khác E01.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có âm thanh.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D22",
+      "tokens": [
+        221,
+        178,
+        95,
+        33,
+        177,
+        "。"
+      ],
+      "hanzi": "我上午九点上课。",
+      "pinyinOrthographyCandidate": "Wǒ shàngwǔ jiǔ diǎn shàngkè.",
+      "pinyinTeaching": "Wǒ shàngwǔ jiǔ diǎn shàngkè.",
+      "meaningVi": "Tôi bắt đầu buổi học lúc chín giờ sáng.",
+      "contextVi": "Lịch riêng, khác E05.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có âm thanh.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D23",
+      "tokens": [
+        221,
+        13,
+        188,
+        28,
+        "。"
+      ],
+      "hanzi": "我不是大学生。",
+      "pinyinOrthographyCandidate": "Wǒ bù shì dàxuéshēng.",
+      "pinyinTeaching": "Wǒ bú shì dàxuéshēng.",
+      "meaningVi": "Tôi không phải sinh viên đại học.",
+      "contextVi": "Vai giả định; không suy thân phận khác.",
+      "speechNoteVi": "不 trước 是 đọc bú trong lời nói; chính tả ứng viên giữ bù.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
     }
   ],
-  "readingLines": [],
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        243,
+        254
+      ],
+      "hanzi": "星期一",
+      "pinyinOrthographyCandidate": "Xīngqī yī",
+      "pinyinTeaching": "Xīngqī yī",
+      "meaningVi": "Thứ Hai.",
+      "contextVi": "Ô ngày trong lịch.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có âm thanh.",
+      "lineKind": "guided-cell",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R02",
+      "tokens": [
+        243,
+        49
+      ],
+      "hanzi": "星期二",
+      "pinyinOrthographyCandidate": "Xīngqī èr",
+      "pinyinTeaching": "Xīngqī èr",
+      "meaningVi": "Thứ Ba.",
+      "contextVi": "Ô ngày trong lịch.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có âm thanh.",
+      "lineKind": "guided-cell",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R03",
+      "tokens": [
+        178,
+        2,
+        33
+      ],
+      "hanzi": "上午八点",
+      "pinyinOrthographyCandidate": "Shàngwǔ bā diǎn",
+      "pinyinTeaching": "Shàngwǔ bā diǎn",
+      "meaningVi": "Tám giờ sáng.",
+      "contextVi": "Ô giờ bắt đầu.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có âm thanh.",
+      "lineKind": "guided-cell",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R04",
+      "tokens": [
+        178,
+        95,
+        33
+      ],
+      "hanzi": "上午九点",
+      "pinyinOrthographyCandidate": "Shàngwǔ jiǔ diǎn",
+      "pinyinTeaching": "Shàngwǔ jiǔ diǎn",
+      "meaningVi": "Chín giờ sáng.",
+      "contextVi": "Ô giờ bắt đầu.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có âm thanh.",
+      "lineKind": "guided-cell",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R05",
+      "tokens": [
+        69,
+        103
+      ],
+      "hanzi": "汉语课",
+      "pinyinOrthographyCandidate": "Hànyǔ kè",
+      "pinyinTeaching": "Hànyǔ kè",
+      "meaningVi": "Buổi học tiếng Trung.",
+      "contextVi": "Ô môn học.",
+      "speechNoteVi": "Giữ thanh gốc; chưa có âm thanh.",
+      "lineKind": "guided-cell",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
   "questions": [
     {
       "id": "Q01",
@@ -1361,11 +1495,14 @@
         "D07",
         "D08",
         "D09",
-        "D10"
+        "D10",
+        "D21",
+        "D22"
       ],
       "readingCardIds": [
         "P13-R-A",
-        "P13-R-B"
+        "P13-R-B",
+        "P13-R-C"
       ],
       "listening": {
         "audio": null,
@@ -1379,7 +1516,9 @@
           "D04",
           "D05",
           "D06",
-          "E07"
+          "E07",
+          "D21",
+          "D22"
         ],
         "mode": "script-only",
         "noScore": true
@@ -1396,11 +1535,20 @@
         "S04",
         "S05",
         "S06",
-        "S07"
+        "S07",
+        "S08",
+        "S09"
       ],
       "contrastIds": [
         "P13-C1",
         "P13-C2"
+      ],
+      "readingLineIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
       ]
     },
     {
@@ -1490,7 +1638,8 @@
         "D17",
         "D18",
         "D19",
-        "D20"
+        "D20",
+        "D23"
       ],
       "readingCardIds": [
         "P14-R-A",
@@ -1508,7 +1657,8 @@
           "D14",
           "D15",
           "D16",
-          "E16"
+          "E16",
+          "D23"
         ],
         "mode": "script-only",
         "noScore": true
@@ -1521,7 +1671,8 @@
       "contrastIds": [
         "P14-C1",
         "P14-C2"
-      ]
+      ],
+      "readingLineIds": []
     }
   ],
   "grammarChecks": [
@@ -1657,6 +1808,24 @@
       "activityOfficialNumber": 195,
       "periodOfficialNumber": 217,
       "time24": "21:00",
+      "mode": "guided-routine-clock",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "S08",
+      "lineId": "D21",
+      "activityOfficialNumber": 161,
+      "periodOfficialNumber": 275,
+      "time24": "07:00",
+      "mode": "guided-routine-clock",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "S09",
+      "lineId": "D22",
+      "activityOfficialNumber": 177,
+      "periodOfficialNumber": 178,
+      "time24": "09:00",
       "mode": "guided-routine-clock",
       "scorePolicy": "none"
     }
@@ -1823,18 +1992,21 @@
       },
       "responderPrivate": {
         "kind": "read",
-        "object": "这本书"
+        "object": "这本书",
+        "objectRef": "A"
       },
       "fact": {
         "kind": "read",
-        "object": "这本书"
+        "object": "这本书",
+        "objectRef": "A"
       },
       "modelLineIds": [
         "E09"
       ],
       "openResponse": true,
-      "noteVi": "Quyển sách trong tình huống giả định đã xác định cho người đáp; không cần cung cấp tên sách.",
-      "scorePolicy": "none"
+      "noteVi": "Chỉ vào sách A khi đáp 这本书.",
+      "scorePolicy": "none",
+      "sharedSceneVi": "Hai vai cùng thấy sách A và thẻ chữ Hán B. Người hỏi chưa biết người đáp chọn đọc vật nào."
     },
     {
       "id": "P14-X4",
@@ -1847,17 +2019,118 @@
       },
       "responderPrivate": {
         "kind": "identity",
-        "status": "大学生"
+        "status": "大学生",
+        "isUniversityStudent": true
       },
       "fact": {
         "kind": "identity",
-        "status": "大学生"
+        "status": "大学生",
+        "isUniversityStudent": true
       },
       "modelLineIds": [
         "D15"
       ],
       "openResponse": true,
       "noteVi": "Vai giả định, không thu thân phận thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P13-X5",
+      "planId": "P13",
+      "askerPrivate": {
+        "kind": "wake",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "wake",
+        "time24": "07:00"
+      },
+      "fact": {
+        "kind": "wake",
+        "time24": "07:00"
+      },
+      "modelLineIds": [
+        "D21"
+      ],
+      "openResponse": true,
+      "noteVi": "Đối chiếu X1; không lộ giờ.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P13-X6",
+      "planId": "P13",
+      "askerPrivate": {
+        "kind": "class-start",
+        "questionLineIds": [
+          "D02"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "class-start",
+        "time24": "09:00"
+      },
+      "fact": {
+        "kind": "class-start",
+        "time24": "09:00"
+      },
+      "modelLineIds": [
+        "D22"
+      ],
+      "openResponse": true,
+      "noteVi": "Đối chiếu X2; không lộ giờ.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P14-X5",
+      "planId": "P14",
+      "askerPrivate": {
+        "kind": "read",
+        "questionLineIds": [
+          "D13"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "read",
+        "object": "汉字",
+        "objectRef": "B"
+      },
+      "fact": {
+        "kind": "read",
+        "object": "汉字",
+        "objectRef": "B"
+      },
+      "modelLineIds": [
+        "D20"
+      ],
+      "openResponse": true,
+      "noteVi": "Chỉ thẻ B; đối chiếu X3.",
+      "scorePolicy": "none",
+      "sharedSceneVi": "Hai vai cùng thấy sách A và thẻ chữ Hán B. Người hỏi chưa biết người đáp chọn đọc vật nào."
+    },
+    {
+      "id": "P14-X6",
+      "planId": "P14",
+      "askerPrivate": {
+        "kind": "identity",
+        "questionLineIds": [
+          "D14"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "identity",
+        "isUniversityStudent": false
+      },
+      "fact": {
+        "kind": "identity",
+        "isUniversityStudent": false
+      },
+      "modelLineIds": [
+        "D23"
+      ],
+      "openResponse": true,
+      "noteVi": "Đối chiếu X4; không suy thân phận khác.",
       "scorePolicy": "none"
     }
   ],
@@ -1867,7 +2140,18 @@
     "audio": null,
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "instructionsVi": "Vai hỏi chỉ thấy loại dữ kiện và mẫu hỏi (guided nếu xem mẫu); vai đáp giữ dữ kiện riêng. Không hiện fact, model hoặc câu trả lời trước lượt. Chấp nhận câu tương đương về nghĩa, không chấm nghe/nói từ văn bản. Cảnh giả định, không thu dữ liệu học viên."
+    "instructionsVi": "Vai hỏi chỉ thấy loại dữ kiện và mẫu hỏi (guided nếu xem mẫu); vai đáp giữ dữ kiện riêng. Không hiện fact, model hoặc câu trả lời trước lượt. Chấp nhận câu tương đương về nghĩa, không chấm nghe/nói từ văn bản. Cảnh giả định, không thu dữ liệu học viên.",
+    "showBeforeAnswer": [
+      "askerPrivate",
+      "sharedSceneVi"
+    ],
+    "hideBeforeAnswer": [
+      "responderPrivate",
+      "fact",
+      "modelLineIds",
+      "modelHanzi",
+      "expected"
+    ]
   },
   "readingCards": [
     {
@@ -1896,7 +2180,7 @@
         "classStart": "08:00",
         "classEnd": "11:00"
       },
-      "contextVi": "Hai mốc của một buổi học của B."
+      "contextVi": "Hai mốc cùng một buổi học; không có dữ kiện về số tiết, giờ về nhà."
     },
     {
       "id": "P14-R-A",
@@ -1925,6 +2209,42 @@
         "status": "大学生"
       },
       "contextVi": "D giới thiệu cùng một người bằng hai câu."
+    },
+    {
+      "id": "P13-R-C",
+      "planId": "P13",
+      "speaker": "Lịch giả định",
+      "contextVi": "Một phần lịch hai buổi; chỉ nêu giờ bắt đầu, không phải lịch cả tuần.",
+      "lineIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "tableHeadersVi": [
+        "Ngày",
+        "Giờ bắt đầu",
+        "Môn học"
+      ],
+      "tableRows": [
+        [
+          "R01",
+          "R03",
+          "R05"
+        ],
+        [
+          "R02",
+          "R04",
+          "R05"
+        ]
+      ],
+      "facts": {
+        "mondayStart": "08:00",
+        "tuesdayStart": "09:00",
+        "mondaySubject": "汉语课",
+        "tuesdaySubject": "汉语课"
+      }
     }
   ],
   "readingChecks": [
@@ -1981,7 +2301,7 @@
       "id": "RC05",
       "cardId": "P13-R-B",
       "field": "classEnd",
-      "promptVi": "B tan học lúc mấy giờ (24h)?",
+      "promptVi": "B kết thúc buổi học lúc mấy giờ (24h)?",
       "expected": "11:00",
       "sourceLineIds": [
         "E06"
@@ -2055,7 +2375,7 @@
       "id": "RC11",
       "cardId": "P14-R-B",
       "field": "status",
-      "promptVi": "Người đó là sinh viên đại học phải không?",
+      "promptVi": "Theo phiếu, người được giới thiệu có thân phận gì?",
       "expected": "大学生",
       "sourceLineIds": [
         "D17"
@@ -2075,6 +2395,72 @@
       ],
       "mode": "reading-open-fact",
       "scorePolicy": "none"
+    },
+    {
+      "id": "RC13",
+      "cardId": "P13-R-C",
+      "field": "mondayStart",
+      "promptVi": "Thứ Hai bắt đầu học lúc mấy giờ (24h)?",
+      "expected": "08:00",
+      "sourceLineIds": [
+        "R01",
+        "R03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC14",
+      "cardId": "P13-R-C",
+      "field": "tuesdayStart",
+      "promptVi": "Thứ Ba bắt đầu học lúc mấy giờ (24h)?",
+      "expected": "09:00",
+      "sourceLineIds": [
+        "R02",
+        "R04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC15",
+      "cardId": "P13-R-C",
+      "field": "mondaySubject",
+      "promptVi": "Thứ Hai học môn gì?",
+      "expected": "汉语课",
+      "sourceLineIds": [
+        "R01",
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC16",
+      "cardId": "P13-R-C",
+      "field": "tuesdaySubject",
+      "promptVi": "Thứ Ba học môn gì?",
+      "expected": "汉语课",
+      "sourceLineIds": [
+        "R02",
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC17",
+      "cardId": "P13-R-C",
+      "field": "mondayEnd",
+      "promptVi": "Có biết giờ kết thúc buổi học thứ Hai không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R01",
+        "R03",
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
     }
   ],
   "readingPolicy": {
@@ -2082,7 +2468,9 @@
     "showBeforeAnswer": [
       "speaker",
       "contextVi",
-      "hanzi"
+      "hanzi",
+      "renderedTableHeadersVi",
+      "renderedTableHanzi"
     ],
     "hideBeforeAnswer": [
       "facts",
@@ -2094,11 +2482,13 @@
       "lineContextVi",
       "speechNoteVi",
       "responderPrivate",
-      "modelLineIds"
+      "modelLineIds",
+      "tableRows",
+      "lineIds"
     ],
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "noteVi": "Chỉ hiện câu Hán và context cấp phiếu; null = không có dữ kiện. Không lấy các câu cảnh riêng E08/D09 hay thông tin khác điền vào phiếu. Câu hỏi giờ 24h là chuyển giao có hướng dẫn, không phải thang điểm HSK."
+    "noteVi": "Chỉ hiện câu Hán và context cấp phiếu; null = không có dữ kiện. Không lấy các câu cảnh riêng E08/D09 hay thông tin khác điền vào phiếu. Câu hỏi giờ 24h là chuyển giao có hướng dẫn, không phải thang điểm HSK. Với bảng chỉ hiện tiêu đề và chữ Hán đã chiếu; không hiện ID ô. Chấp nhận đáp tương đương nghĩa, kể cả tiếng Việt; 中文/汉语 theo cảnh, không chấm máy."
   },
   "contrastPractice": [
     {
@@ -2147,7 +2537,17 @@
       ],
       "promptVi": "读书 trong hai tình huống có thể mang nghĩa nào?",
       "expectedVi": "Trong cảnh sở thích sách là đọc sách; trong cảnh giới thiệu việc học đại học là học hành/theo học. Không có cảnh thì không ép nghĩa duy nhất.",
-      "scorePolicy": "none"
+      "scorePolicy": "none",
+      "publicContexts": [
+        {
+          "lineId": "E10",
+          "contextVi": "Chọn sách đọc lúc nghỉ."
+        },
+        {
+          "lineId": "D19",
+          "contextVi": "Trả lời về loại trường đang theo học."
+        }
+      ]
     }
   ],
   "review": {
@@ -2161,7 +2561,7 @@
   },
   "sourceRecheck": {
     "date": "2026-12-08",
-    "mode": "same-author-source-check-draft-not-independent",
+    "mode": "same-author-r2-source-recheck-not-independent",
     "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
     "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
     "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
@@ -2170,7 +2570,7 @@
     "sharedWritingRows": 2,
     "strokeCategoryRows": 2,
     "grammarPage": 387,
-    "method": "Actual local SHA-256 all three sources; text extraction and visual review of all 17 vocab rows, PDF356/357/377/387; CEDICT selected exact 17 line locators; 汉典 public entries consulted 2026-12-08 incl selected meaning sections and two stroke category codes. Original sources, crops and private data stay outside public repo.",
+    "method": "Actual local SHA-256 all three sources; text extraction and visual review of all 17 vocab rows, PDF356/357/377/387; CEDICT selected exact 17 line locators; 汉典 public entries consulted 2026-12-08 incl selected meaning sections and two stroke category codes. Original sources, crops and private data stay outside public repo. R2 re-read same pinned source rows and selected Chinese dictionary senses; checked ability T12/T13 and grammar PDF387; GB/T 16159-2012 consulted. Source distinctions retained, no independent validation.",
     "limits": [
       "No independent review; no resolved public/Project revision conflict",
       "Not full sense inventory, complete pronunciation or orthography certification",
@@ -2179,50 +2579,55 @@
     ]
   },
   "authorQa": {
-    "status": "actual-v8-structural-self-check-not-semantic-validation",
+    "status": "actual-v8-r2-structural-self-check-not-semantic-validation",
     "jsonRoundTrip": true,
     "sourceWordRows": 17,
     "recognitionRows": 9,
     "sharedWritingRows": 2,
-    "lines": 37,
+    "lines": 45,
     "questionKeys": 17,
-    "scheduleCases": 7,
-    "roleCards": 8,
-    "readingCards": 4,
-    "readingChecks": 12,
+    "scheduleCases": 9,
+    "roleCards": 12,
+    "readingCards": 5,
+    "readingChecks": 17,
     "grammarChecks": 7,
     "contrastCases": 4,
-    "negativeControlsRejected": 28,
+    "negativeControlsRejected": 31,
     "negativeControls": [
       "approval",
       "score",
       "pin",
-      "source hash",
-      "duplicate vocab",
-      "source locator",
+      "hash",
+      "duplicate vocabulary",
+      "locator",
       "future token",
-      "token reconstruction",
-      "target coverage",
+      "Hanzi",
+      "Pinyin",
       "duplicate line",
-      "word order",
-      "answer",
-      "duplicate options",
+      "stable sentence",
+      "key",
       "recognition",
       "stroke",
       "audio",
-      "grammar link",
+      "assignment",
       "schedule",
       "role exposure",
-      "role wrong model",
+      "role model",
       "role fact",
-      "reading exposed",
-      "reading wrong fact",
-      "reading unsupported",
+      "role contrast",
+      "role referent",
+      "reading exposure",
+      "reading fact",
+      "table projection",
+      "unknown",
       "reading link",
-      "learner evidence",
-      "review gate",
-      "unassigned contrast"
+      "grammar",
+      "context",
+      "review",
+      "learner"
     ],
-    "limits": "Ephemeral V8 checks on generated object, exact plan/prior pins and checked source rows; no persisted new checker/CI step, no actual learner or independent review."
+    "limits": "Same-author ephemeral V8 validation; not a persisted new CI checker or independent review. Pinyin projections compare syllables/tones, not audio. No learner evidence.",
+    "lexicalPinyinProjections": 45,
+    "roleContrastPairs": 4
   }
 }

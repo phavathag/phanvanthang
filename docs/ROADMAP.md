@@ -1,5 +1,13 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P13/P14 R2 review
+
+[R2](HSK1_SEQUENCE_P13_P14.md#10-r2--rà-soát-sinh-hoạt-và-việc-học): 17/9/2 rows, 45 lines/17 keys, 45 lexical Pinyin projections, 9 clocks, 12 roles/4 contrast pairs, 5 reading/17 checks, 7 R1 checks, 4 context contrasts, 31 V8 rejects; 174/300 initial content, not approval. #902/#903 exact test/browser jobs PASS; R2 CI pending. Next P15/P16 after exact CI. No import/runtime/approval/independent/audio/learner.
+
+- [x] R2 same-author source/context review and structural QA.
+- [ ] Verify exact CI before next bounded draft; all external gates remain pending.
+
+
 ## 2026-12-08 — HSK1 P13/P14 bounded sequence
 
 - [x] P11/P12 R2 exact #900/#901 and prior #898/#899 test/browser PASS.

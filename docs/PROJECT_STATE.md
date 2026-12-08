@@ -1,5 +1,10 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P13/P14 R2 author-side review
+
+[R2](HSK1_SEQUENCE_P13_P14.md#10-r2--rà-soát-sinh-hoạt-và-việc-học): 17/9/2 rows, 45 lines/17 keys, 45 lexical Pinyin projections, 9 clocks, 12 roles/4 contrast pairs, 5 reading/17 checks, 7 R1 checks, 4 context contrasts, 31 V8 rejects; 174/300 initial content, not approval. #902/#903 exact test/browser jobs PASS; R2 CI pending. Next P15/P16 after exact CI. No import/runtime/approval/independent/audio/learner.
+
+
 ## 2026-12-08 — HSK1 P13/P14 author-side bounded draft
 
 [Lessons](HSK1_SEQUENCE_P13_P14.md) / [JSON](HSK1_SEQUENCE_P13_P14.json): 17/9/2 source rows, 2 stroke codes, 37 lines/17 keys, 7 routine-clock projections, 8 roles, 4 reading/12 checks, 7 R1 checks, 4 context contrasts, 28 V8 rejects. 174/300 initial content, not approval. Exact baseline #898–901 test/browser PASS; new CI pending. Next P13/P14 R2. No runtime/import/approval/independent/audio/learner.

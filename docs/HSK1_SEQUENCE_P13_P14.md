@@ -221,3 +221,54 @@ Người hỏi chỉ thấy loại dữ kiện và câu hỏi, người đáp gi
 ## 9. QA và việc tiếp theo
 
 Actual V8: 17 source rows, 9 recognition/2 shared-writing rows, 37 lines/17 stable keys, 7 schedule projections, 8 role cards, 4 reading cards/12 checks, 7 R1 checks, 4 context contrasts. Exact plan partition, token reconstruction/prerequisites, reading fact references, role exposure, locks, JSON round-trip; 28/28 mutations rejected (approval; score; pin; source hash; duplicate vocab; source locator; future token; token reconstruction; target coverage; duplicate line; word order; answer; duplicate options; recognition; stroke; audio; grammar link; schedule; role exposure; role wrong model; role fact; reading exposed; reading wrong fact; reading unsupported; reading link; learner evidence; review gate; unassigned contrast). Kiểm V8 chạy trong phiên soạn; không phải checker CI mới hay kiểm ngữ nghĩa độc lập. CI baseline exact #898/#899/#900/#901 test/browser success; CI commit mới chưa có kết quả tại lúc commit. 174/300 nội dung ban đầu, không phải phê duyệt. Tiếp theo R2 cùng phía tác giả, kiểm đối chiếu nghĩa/cách đọc, tính tự nhiên, dữ kiện và ambiguity; không mở lô mới nếu gate còn thiếu. Independent/rights/audio/learner/IME/device/owner pending; không import, score, migrate, merge/deploy.
+
+## 10. R2 — rà soát sinh hoạt và việc học
+
+2026-12-08 · AI SAME-AUTHOR REVIEW / NOT IMPORTED / NOT APPROVED. R1 snapshot: [exact parent](https://github.com/phavathag/phanvanthang/blob/93a09b76ed75039547208e862e6ab789123c4ce4bae35540128b474c008f7832/docs/HSK1_SEQUENCE_P13_P14.md). JSON là bản cấu trúc R2; phần 1–9 ghi lại bản soạn R1; các giải nghĩa/phiếu dưới đây ưu tiên khi có khác biệt.
+
+### Nguồn và điều chỉnh
+
+Ba SHA-256 nguồn khớp các pin R1; đối chiếu lại 17 mục từ, 9 chữ nhận đọc, 2 chữ viết chung, 2 mã nét 文 4134 và 写 45151, PDF387 ngữ pháp, T12/T13 mô tả năng lực. CC-CEDICT 17 locator giữ nguyên. Tra [上学](https://zdic.net/hans/上学), [下课](https://zdic.net/hans/下课), [读书](https://zdic.net/hans/读书), [睡觉](https://zdic.net/hans/睡觉), [休息](https://zdic.net/hans/休息), [汉字](https://zdic.net/hans/汉字), [中文](https://zdic.net/hans/中文), [文](https://zdic.net/hans/文), [写](https://zdic.net/hans/写). Tham chiếu GB/T 16159-2012; dạng chính tả và dạng luyện nói tách riêng; không chứng nhận phát âm.
+
+- E02/E03: lịch đi ngủ không chứng minh lúc ngủ thiếp, thời lượng ngủ; không đối lập cứng 睡/睡觉. E05/E06: bắt đầu/kết thúc buổi học, không suy một tiết dài ba giờ, số tiết, giờ về nhà. 上学 không tự cho biết giờ 上课.
+- E10/D19: cung cấp cảnh công khai riêng (chọn sách đọc lúc nghỉ / nói về loại trường theo học), không ép nghĩa 读书 khi thiếu cảnh. E09/D13/D20: sách A và thẻ chữ B cùng hiện diện, lựa chọn của người đáp giữ riêng. 汉字 khác ngôn ngữ đang học; 汉语/中文 có thể tương đương theo cảnh.
+- RC05 hỏi kết thúc buổi học; RC11 đổi câu hỏi yes/no thành câu mở về thân phận để khớp dữ kiện. Chấp nhận diễn đạt tương đương nghĩa. Phủ định 大学生 không cho biết thân phận thay thế.
+
+### Bổ sung câu và ô lịch (không thêm mục từ)
+
+| ID | Chữ Hán | Pinyin ứng viên | Nghĩa |
+|---|---|---|---|
+| D21 | 我早上七点起床。 | Wǒ zǎoshang qī diǎn qǐchuáng. | Tôi dậy lúc bảy giờ sáng. |
+| D22 | 我上午九点上课。 | Wǒ shàngwǔ jiǔ diǎn shàngkè. | Tôi bắt đầu buổi học lúc chín giờ sáng. |
+| D23 | 我不是大学生。 | Wǒ bù shì dàxuéshēng. | Tôi không phải sinh viên đại học. |
+| R01 | 星期一 | Xīngqī yī | Thứ Hai. |
+| R02 | 星期二 | Xīngqī èr | Thứ Ba. |
+| R03 | 上午八点 | Shàngwǔ bā diǎn | Tám giờ sáng. |
+| R04 | 上午九点 | Shàngwǔ jiǔ diǎn | Chín giờ sáng. |
+| R05 | 汉语课 | Hànyǔ kè | Buổi học tiếng Trung. |
+
+D23 dạng luyện nói: Wǒ bú shì dàxuéshēng. Không có audio.
+
+Phiếu P13-R-C (chỉ phần hiển thị trước lượt, guided headers):
+
+| Ngày | Giờ bắt đầu | Môn học |
+|---|---|---|
+| 星期一 | 上午八点 | 汉语课 |
+| 星期二 | 上午九点 | 汉语课 |
+
+RC13–17 sau lượt: thứ Hai 08:00; thứ Ba 09:00; môn cả hai ngày tiếng Trung; giờ kết thúc thứ Hai **không có dữ kiện**. Không suy đây là lịch cả tuần. Không hiện fact, expected, ID ô hay Pinyin trước lượt.
+
+### Bốn cặp thẻ tương phản
+
+| Cặp | Câu hỏi chung | Dữ kiện riêng phía đáp |
+|---|---|---|
+| P13-X1/X5 | D01 | 06:00 / 07:00 |
+| P13-X2/X6 | D02 | 08:00 / 09:00 |
+| P14-X3/X5 | D13 | Sách A / thẻ chữ B |
+| P14-X4/X6 | D14 | Là / không phải sinh viên đại học |
+
+Không đưa cả cặp đáp án cho người hỏi. Chưa có bản xuất phiếu tách vai hoặc lần làm thật; model chỉ sau lượt. T12/T13 chỉ rehearsal từng phần, không đổi 59P/0S/0G. R1-387-12 tính từ làm trạng ngữ vẫn chưa có ví dụ riêng.
+
+### QA R2
+
+V8 actual: 17/9/2 rows, 2 stroke codes; 45/45 token reconstruction + lexical Pinyin (không chứng nhận word boundaries); 17 keys giữ nguyên; 9 routine-clock projections, 12 roles/4 contrast pairs, 5 reading cards/17 checks, 7 R1 checks, 4 context contrasts; JSON round-trip; 31/31 negative controls rejected: approval; score; pin; hash; duplicate vocabulary; locator; future token; Hanzi; Pinyin; duplicate line; stable sentence; key; recognition; stroke; audio; assignment; schedule; role exposure; role model; role fact; role contrast; role referent; reading exposure; reading fact; table projection; unknown; reading link; grammar; context; review; learner. Bản kiểm lần đầu thiếu mục từ đã học 有 trong bảng đối chiếu, sửa map và kiểm lại với prerequisite thật, không bỏ gate. #902/#903 exact test/browser jobs PASS tại thời điểm kiểm. CI R2 chưa có. 174/300 mục có nội dung ban đầu, không phải độ hoàn thành học viên hay tỷ lệ phê duyệt. Independent/rights/audio/learner/IME/device/owner pending. Không CT17/import/score/migrate/merge/deploy. Tiếp P15/P16 bounded draft chỉ sau kiểm CI exact.
