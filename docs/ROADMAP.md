@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 CT10 — actual text review adjudication and purchase/label practice field kit
+
+- [x] Actual CT10 pasted review: 6/6 prompts, 24/24 rows, 16/16 expanded replies and bases compatible, 8/8 labels/24 fields; structured private receipt, no raw hash or authenticated independence.
+- [x] Preserve pinned source; separate role/label sheets, listening/reading and cue/exposure records, organizer tracker. 45 projections, 12 controls, ZIP 50/50 and 49/49 checksums PASS locally.
+- [x] Exact #838/#839 4/4 jobs PASS; #840/#841 tests PASS, browser pending at observation.
+- [ ] Verify new exact CI; CT11 transport/trip information, actual learner/audio/device/rights and owner gates. [CT10 field kit](HSK1_TASK_BRIDGE_08.md#7-tiếp-nhận-phản-biện-và-bộ-thực-hành-ct10)
+
 ## 2026-12-08 — HSK1 task bridge 08 — CT10 purchase intention, price, stock and labels
 
 - [x] CT10 IX: 19 words/readings, two buyer sheets, eight seller cards/16 replies and eight separate labels/24 fields, 23 V8 controls PASS; exact neutral packet.
