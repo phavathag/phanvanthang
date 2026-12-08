@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P19/P20 R2 aspect, classifiers and food labels
+
+[R2](docs/HSK1_SEQUENCE_P19_P20.md#10-r2--rà-soát-thể-của-hành-động-và-ăn-uống): 13/13/2 source rows, 2 stroke codes, 69 lines/13 stable keys (60 old; Q04 stem fixed), 69 lexical Pinyin projections, 15 selected le boundaries, 1 grammar-only 杯/10 uses, 22 roles/11 pairs, 10 reading/37 checks, 19 R1 checks/10 checkpoints, 10 context contrasts, 40 V8 rejects. 220/300 initial content, not approval. #914/#915 exact test/browser PASS; R2 CI pending. Corrected T15.3, Q04 stem and out-of-scope Pinyin note; next P21/P22 after exact CI. No runtime/import/approval/merge/deploy.
+
 ## 2026-12-08 — HSK1 P19/P20 perception, aspect and food draft
 
 [Lessons](docs/HSK1_SEQUENCE_P19_P20.md) / [JSON](docs/HSK1_SEQUENCE_P19_P20.json): 13/13/2 source rows, 2 stroke codes, 60 lines (54 utterances + 6 labels)/13 keys, 60 lexical Pinyin projections, 11 selected le boundary checks, 1 grammar-only 杯 token/7 uses, 16 roles/8 pairs, 5 reading/17 checks, 14 R1 checks/10 checkpoints, 8 context contrasts, 35 V8 rejects. 220/300 initial content, not approval. #912/#913 exact test/browser PASS; new CI pending. Next R2; no runtime/import/approval/merge/deploy.

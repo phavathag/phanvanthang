@@ -1,6 +1,6 @@
 # HSK1 — P19/P20: quan sát, hoàn thành, tiếp diễn và ăn uống cơ bản
 
-2026-12-08 · DEVELOPMENT ONLY / AUTHOR DRAFT / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P19_P20.json) canonical. 13 mục theo [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json); 220/300 mục có nội dung ban đầu khi cập nhật branch DEV, không phải độ hoàn thành hay phê duyệt.
+2026-12-08 · DEVELOPMENT ONLY / AUTHOR-REVIEWED DRAFT R2 / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P19_P20.json) canonical. 13 mục theo [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json); 220/300 mục có nội dung ban đầu khi cập nhật branch DEV, không phải độ hoàn thành hay phê duyệt.
 
 ## 1. Nguồn và phạm vi
 
@@ -9,7 +9,7 @@ Ba hash local khớp pin: syllabus `d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3
 - PDF386 xếp 了1 động thái, 了2 ngữ khí; PDF388 mô tả 完成态 và 变化态 (dòng 变化态 gọi 了2 là 动态助词). Giữ nguyên khác biệt nhãn nguồn, không tự hòa giải. Ví dụ 了1 sau V có lượng, 了2 thay đổi tình huống; không đồng nhất quá khứ, không suy toàn bộ vật đã hoàn tất. [汉典 了](https://zdic.net/hans/了), [bài giảng ngữ pháp](https://www.mandarinedu.org/Chinese/news/9727.html) hỗ trợ phân biệt V + 了 và 没(有) + V. Không sao chép mẫu nguồn.
 - [GB/T 16159-2012](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5645BD8DB9D8D73053AD3A2397E15E74) metadata hiện hành; [bản HTML](https://pinyin.info/rules/GBT16159-2012.html) 6.1.2.1/2: 了 động thái viết liền động từ (kànle, kànjiànle, chīle, hēle); cuối câu kiêm ngữ khí viết tách. 11 mẫu kiểm riêng ranh giới này; không chứng nhận mọi quy tắc chính tả. Thanh gốc yī, lớp luyện yì/yí.
 - PDF388 ba mẫu tiến hành: 在/正在 + động từ, 在/正在 + động từ + 呢, động từ + 呢 trong cảnh hiện tại. 在 còn chỉ vị trí/giới từ; 呢 hỏi nối tiếp, hỏi vị trí, tiến hành, chưa gán số 呢1/2/3; 正 độc lập chưa dạy. 看/看见, 听/听见 phân biệt hoạt động và kết quả trong cảnh, không suy hiểu. [看見](https://zdic.net/hans/看見) ghi biến thể jian nhẹ; giữ PDF/CEDICT kànjiàn.
-- 杯 grammar-only R1-386-12 PDF386, CEDICT 56374, chữ 10 đã nhận đọc P05 trong 杯子 mục 9. Số + 杯 + đồ uống; không thêm mục thứ 301 hoặc learner ID. T07.1–4 rehearsal từng phần, T15.4 nhận diện tên trà có hướng dẫn; không nâng 59P/0S/0G hoặc CT17. Chưa audio/learner.
+- 杯 grammar-only R1-386-12 PDF386, CEDICT 56374, chữ 10 đã nhận đọc P05 trong 杯子 mục 9. Số + 杯 + đồ uống; không thêm mục thứ 301 hoặc learner ID. T07.1–4 rehearsal từng phần, T15.3 chuẩn bị nhận diện tên trà có hướng dẫn; không nâng 59P/0S/0G hoặc CT17. Chưa audio/learner.
 
 ## 2. P19 — Quan sát, hoàn thành và tiếp diễn
 
@@ -68,7 +68,7 @@ Chọn món/đồ uống, hỏi số cốc và số trứng, đọc nhãn. 饭 c
 | 17/80 | [茶](https://zdic.net/hans/茶) · chá · 名 | Trà, chè (đồ uống). 喝茶 uống trà; nhãn có thể chỉ trà lá/đồ uống tùy cảnh, không mặc định đường/sữa hoặc loại trà. | 94189 / cha2 |
 | 192/84 | [水](https://zdic.net/hans/水) · shuǐ · 名 | Nước. Nước uống trong cảnh; không suy nguồn, nhiệt độ hoặc an toàn. Không dạy họ Shuǐ/nghĩa chuyển. | 62390 / shui3 |
 | 151/83 | [牛奶](https://zdic.net/hans/牛奶) · niúnǎi · 名 | Sữa bò. Không mặc định dung tích, thành phần hoặc mọi loại sữa đều là 牛奶. | 71764 / niu2 nai3 |
-| 84/82 | [鸡蛋](https://zdic.net/hans/雞蛋) · jīdàn · 名 | Trứng gà. 个 để đếm trong bài; không suy cách chế biến, kích cỡ. Không thêm 打 (tá). | 116713 / ji1 dan4 |
+| 84/82 | [鸡蛋](https://zdic.net/hans/雞蛋) · jīdàn · 名 | Trứng gà. 个 để đếm trong bài; không suy cách chế biến, kích cỡ. Không thêm lượng từ ngoài phạm vi. | 116713 / ji1 dan4 |
 
 | ID | Chữ Hán | Pinyin ứng viên | Nghĩa | Cảnh |
 | --- | --- | --- | --- | --- |
@@ -138,7 +138,7 @@ Nghe/nói script-only, nhắc lại, che mẫu và đóng vai. Chưa audio/đi�
 | Q01 | Chọn từ một chữ kàn trong mẫu xem/đọc sách. | 看见 | 看 | 读 |
 | Q02 | Chọn từ kànjiàn chỉ nhìn thấy. | 听见 | 看 | 看见 |
 | Q03 | Chọn từ tīngjiàn chỉ nghe thấy. | 听见 | 听 | 看见 |
-| Q04 | Chọn trợ từ le trong mẫu 看了 + số lượng. | 呢 | 了 | 吗 |
+| Q04 | Chọn trợ từ âm nhẹ le đứng sau động từ, trước cụm số lượng trong mẫu hoàn thành. | 呢 | 了 | 吗 |
 | Q05 | Chọn phó từ hai chữ zhèngzài chỉ đang diễn ra. | 在 | 现在 | 正在 |
 | Q06 | Chọn động từ chī chỉ ăn. | 吃 | 喝 | 看 |
 | Q07 | Chọn động từ hē chỉ uống. | 吃 | 喝 | 听 |
@@ -256,6 +256,127 @@ Bản tác giả không phải gói neutral/blind. Chỉ hiện mẫu hỏi/cả
 | P20-C2 | D30/D31/D32/D36 | 杯 với 杯子 khác gì? | 杯 lượng từ sau số, 杯子 danh từ. Số cốc không cho ml. |
 | P20-C3 | D34/D35/D38/E13/D40 | Ý muốn và lượng đã dùng khác nhau? | D34/D35 số cốc muốn, D38 tự báo đã uống, E13/D40 lượng trứng tự báo. |
 
-## 9. QA và khóa
+## 9. QA bản R1 (lịch sử)
 
 Actual V8 final: 13/13/2 source rows, 2 stroke codes, 60 lines (54 utterances + 6 labels), 13 keys, 60 lexical Pinyin projections, 11 selected le boundary checks, 7 uses of 杯 grammar-only, 16 roles/8 pairs, 5 reading/17 checks, 14 R1 checks/10 checkpoints, 8 contrast, round-trip; 35/35 negative controls rejected: approval; score; pin; hash; word order; locator; support count; support scope; support syntax; future token; Hanzi; Pinyin; sandhi; attached le boundary; separate le boundary; duplicate line; answer; option; recognition; stroke; assignment; audio; role exposure; role model; role cup; role scene; false vs null; unknown evidence; reading source; reading exposure; label layout; label meaning; grammar link; review; learner. Lần tạo đầu lỗi cú pháp Markdown trước validation; đã dựng lại và kiểm bản cuối. Structural checks, không phải CI checker mới, phản biện độc lập, toàn bộ chính tả hoặc audio. No CT17/import/score/migrate/merge/deploy. Independent/rights/audio/learner/IME/device/owner pending. Next R2 after exact CI.
+
+
+## 10. R2 — rà soát thể của hành động và ăn uống
+
+2026-12-08 · SAME-AUTHOR AI REVIEW / NOT IMPORTED / NOT APPROVED. [R1 nguyên văn](https://github.com/phavathag/phanvanthang/blob/628e17a10053576bc4371331fb7a4c66ac1da798b0f1451d1e24380766bcfb50/docs/HSK1_SEQUENCE_P19_P20.md). JSON là bản cấu trúc R2; mục này ưu tiên khi khác R1. Giữ 13 mục, 13 khóa và 60 chuỗi ID/token/Hán/Pinyin; thêm 9 câu.
+
+### Đối chiếu và sửa lỗi
+
+Ba SHA-256 khớp. PDF80–87 text 13 dòng và từ hỗ trợ, PDF356/357/377 text, render/xem PDF386/388, PDF6–8/ability p1. CEDICT 13 dòng và 杯 56374 khớp. Đối chiếu nghĩa chọn [了](https://zdic.net/hans/了), [杯](https://zdic.net/hans/杯), [看見](https://zdic.net/hans/看見), [饭](https://zdic.net/hans/饭), [菜](https://zdic.net/hans/菜), [茶](https://zdic.net/hans/茶). Direct 聽見 không mở được, giữ CEDICT/kiểm R1. 了 52, 茶 122341234 giữ mã nhóm nét đã ghim. Không đưa byte nguồn/crop lên repo.
+
+- T15.4 sai ở R1; PDF8 có 3 mục nhóm 15, baseline/plan xác nhận T15.3 đọc thực đơn truyền thống. Trà chỉ chuẩn bị nhận diện tên, không dời nhóm 15 trước P21/P22, không đổi 59P/0S/0G.
+- Bỏ ghi chú 打 (tá) sai Pinyin và ngoài phạm vi (CEDICT mục 鸡蛋 ghi da2). Q04 bỏ chữ 了 lộ đáp án, giữ ID/options/key. E04 diễn đạt sự kiện đọc một quyển sách, thường có thể hàm ý đọc xong, riêng 了 không chứng minh từng trang hay hiểu. 看/听 có vùng nghĩa tri giác, 看见/听见 nhấn kết quả theo cảnh, không suy hiểu.
+- D45: 了1 trong kế hoạch ngày mai; D46: 了2 trong phủ định thay đổi trạng thái. Không coi 了 là thì quá khứ, giữ khác biệt nhãn PDF386/388. D43 V…呢 trong cảnh hiện tại; chưa gán số nghĩa 呢1/2/3. [GB/T 16159-2012 HTML](https://pinyin.info/rules/GBT16159-2012.html) 6.1.2.1–2, 6.1.9.2–3: động thái nối động từ, cuối câu mang ngữ khí tách; kiểm 15 ranh giới đã chọn. D48 yī ứng viên/yì luyện nói, chưa chứng nhận toàn bộ chính tả hoặc audio.
+- 饭 cơm/bữa ăn, 菜 rau/món theo cảnh, 杯 lượng từ PDF386 riêng P20, 杯子 danh từ. Số cốc muốn khác tự báo đã uống; không suy ml/giá/thành phần.
+
+### Câu bổ sung
+
+| ID | Hán | Pinyin ứng viên | Nghĩa | Cảnh |
+| --- | --- | --- | --- | --- |
+| D42 | 他现在在看书吗？ | Tā xiànzài zài kàn shū ma? | Bây giờ anh ấy đang đọc sách phải không? | Hỏi hoạt động hiện tại người thứ ba. |
+| D43 | 他没有在看书，他写字呢。 | Tā méiyǒu zài kàn shū, tā xiě zì ne. | Anh ấy không đọc sách, anh ấy đang viết chữ đấy. | Đáp D42, vế sau V…呢 không có 在/正在. |
+| D44 | 你有书了吗？ | Nǐ yǒu shū le ma? | Bạn có sách rồi chưa? | Cảnh trước chưa có, hỏi trạng thái hiện tại. |
+| D45 | 明天见了老师再打电话。 | Míngtiān jiànle lǎoshī zài dǎ diànhuà. | Ngày mai gặp giáo viên rồi mới gọi điện. | Kế hoạch giả định; 了1 ở việc gặp trước việc gọi trong tương lai, chưa thực hiện. |
+| D46 | 我现在不看书了。 | Wǒ xiànzài bù kàn shū le. | Bây giờ tôi không đọc sách nữa. | Cảnh vừa quyết định dừng đọc hiện tại; không suy vĩnh viễn. |
+| D47 | 你要几杯水？ | Nǐ yào jǐ bēi shuǐ? | Bạn muốn mấy cốc nước? | Hỏi số cốc, không giá/ml. |
+| D48 | 我要一杯水。 | Wǒ yào yī bēi shuǐ. | Tôi muốn một cốc nước. | Chưa uống. |
+| D49 | 我要两杯水。 | Wǒ yào liǎng bēi shuǐ. | Tôi muốn hai cốc nước. | Khác D48, chưa uống. |
+| D50 | 我中午吃了两个鸡蛋。 | Wǒ zhōngwǔ chīle liǎng gè jīdàn. | Tôi đã ăn hai quả trứng gà vào buổi trưa. | Buổi và lượng trong cùng sự kiện tự báo, không ngày/đồ uống. |
+
+### Thẻ giao tiếp bổ sung
+
+| Cặp | Hỏi | Dữ kiện riêng | Mẫu |
+| --- | --- | --- | --- |
+| P19-X9/X10 | D42 | đang đọc / đang viết, không đọc | D03/D43 |
+| P19-X11/X12 | D44 | nay có sách / vẫn chưa có | D12/D11 |
+| P20-X9/X10 | D47 | một / hai cốc nước | D48/D49 |
+
+D44 tiền cảnh chưa có sách công khai, tình trạng hiện tại riêng bên đáp; mẫu sau lượt, không chấm tri giác/nói, không gói blind/neutral.
+
+### Phiếu đọc bổ sung
+
+Chỉ hiện cảnh, người nói, chữ Hán; R-E trộn nhãn, không tiêu đề phân nhóm, chọn chữ/ô; không hiện Pinyin/ID/facts trước lượt. R-B chưa nối trứng với bữa trưa; R-F có buổi cùng câu nhưng không ngày.
+
+**P19-R-C** — A hỏi hoạt động hiện tại, B đáp.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 他现在在看书吗？ |
+| B | 他没有在看书，他写字呢。 |
+
+**P19-R-D** — A nêu kế hoạch ngày mai, không phải việc đã làm.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 明天见了老师再打电话。 |
+
+**P20-R-D** — Chọn đồ uống rồi số cốc; không có thông tin giao nhận.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 你想喝什么？ |
+| B | 我想喝茶。 |
+| A | 你要几杯茶？ |
+| B | 我要两杯茶。 |
+
+**P20-R-E** — Sáu nhãn trộn vị trí, không tiêu đề gợi phân nhóm, không giá/dung tích/thương hiệu.
+
+|  |  |  |
+| --- | --- | --- |
+| 茶 | 鸡蛋 | 水 |
+| 饭 | 牛奶 | 菜 |
+
+**P20-R-F** — Một câu tự báo buổi ăn và số trứng; không ngày/đồ uống.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我中午吃了两个鸡蛋。 |
+
+| ID | Phiếu | Hỏi | Dữ kiện sau lượt |
+| --- | --- | --- | --- |
+| RC18 | P19-R-C | B nói anh ấy đang đọc sách không? | Không |
+| RC19 | P19-R-C | B nói anh ấy đang làm gì? | 写字 |
+| RC20 | P19-R-C | Có biết ở đâu không? | Không có dữ kiện |
+| RC21 | P19-R-D | A dự định hôm nào? | 明天 |
+| RC22 | P19-R-D | A dự định làm việc gì trước? | 见老师 |
+| RC23 | P19-R-D | Sau đó làm gì? | 打电话 |
+| RC24 | P19-R-D | Có xác nhận đã thực hiện không? | Không có dữ kiện |
+| RC25 | P20-R-D | B muốn uống gì? | 茶 |
+| RC26 | P20-R-D | B muốn mấy cốc? | 2 |
+| RC27 | P20-R-D | Có biết B đã uống chưa? | Không có dữ kiện |
+| RC28 | P20-R-E | Chọn nhãn nước. | 水 |
+| RC29 | P20-R-E | Chọn nhãn sữa bò. | 牛奶 |
+| RC30 | P20-R-E | Chọn nhãn trà. | 茶 |
+| RC31 | P20-R-E | Chọn nhãn trứng gà. | 鸡蛋 |
+| RC32 | P20-R-E | Chọn chữ nghĩa rau hoặc món ăn. | 菜 |
+| RC33 | P20-R-E | Chọn chữ nghĩa cơm hoặc bữa ăn. | 饭 |
+| RC34 | P20-R-E | Có xác định số lượng không? | Không có dữ kiện |
+| RC35 | P20-R-F | A nói ăn bao nhiêu quả trứng? | 2 |
+| RC36 | P20-R-F | A nói ăn trứng buổi nào? | 中午 |
+| RC37 | P20-R-F | Có xác định ngày ăn không? | Không có dữ kiện |
+
+False là phủ định, null không có dữ kiện; kế hoạch không xác nhận đã thực hiện. Chấp nhận đáp cùng nghĩa, không chấm tự động.
+
+### Ngữ pháp và đối chiếu bổ sung
+
+| ID/R1 | Mẫu | Hỏi | Phản hồi |
+| --- | --- | --- | --- |
+| GC15 / R1-388-04 | D45 | 明天见了老师再打电话 có kể quá khứ không? | Không. 明天 ngày mai, 了1 đánh dấu việc gặp hoàn thành xét trước việc gọi trong kế hoạch, chưa thực hiện. |
+| GC16 / R1-388-05 | D46 | Vì sao có 不 và 了 cùng câu? | 不看书了 báo thay đổi: không tiếp tục đọc trong cảnh (了2), khác 没有看书 phủ định hoạt động. |
+| GC17 / R1-388-08 | D43 | Vế sau dùng mẫu gì để nói đang viết? | 写字 + 呢 theo cảnh hiện tại, không 在/正在. |
+| GC18 / R1-386-29 | D44 | 有书了吗 hỏi dữ kiện gì? | Trạng thái có sách hiện tại sau tiền cảnh chưa có; D12/D11 trả lời, không nguồn sách. |
+| GC19 / R1-386-12 | D47 | 几杯水 và 一杯水/两杯水 có chức năng gì? | 几 hỏi số đơn vị cốc, 一/两 đáp số cốc; không ml/giá/đã uống. |
+
+| ID | Mẫu | Hỏi | Kỳ vọng |
+| --- | --- | --- | --- |
+| P19-C6 | E04/D45/D10/D46 | Phân biệt thời gian và phủ định có/không 了. | E04 hôm qua; D45 thứ tự tương lai; D10 phủ định sự kiện; D46 không tiếp tục đọc hiện tại. 了 không phải thì quá khứ. |
+| P20-C4 | D47/D48/D49/D38/D50 | Mẫu ý muốn khác lượng đã dùng thế nào? | D47–49 số cốc muốn; D38 báo đã uống một cốc; D50 đã ăn hai trứng buổi trưa. Không suy ml/ngày hoặc giao nhận. |
+
+### QA và điểm tiếp R2
+
+Actual V8: 13/13/2 source rows, 2 stroke codes, 69 lines/13 stable keys (60 old; Q04 stem fixed), 69 lexical Pinyin projections, 15 selected le boundaries, 1 grammar-only 杯/10 uses, 22 roles/11 pairs, 10 reading/37 checks, 19 R1 checks/10 checkpoints, 10 context contrasts, 40 V8 rejects. 220/300 initial content, not approval. Negative controls: approval; score; hash; pin; source locator; word order; support count; support syntax; support scope; objective; coverage; Pinyin typo; future token; Hanzi; Pinyin; sandhi; attached le; separate le; stable line; duplicate line; key; stem leak; stroke; partition; audio; role leak; role model; role water; role scene; false vs null; unsupported linkage; future completion; reading turn; reading proof; reading leak; label order; label meaning; grammar ref; review; learner. Lần kiểm đầu sai guard lỗi Pinyin; đã tách nhật ký sửa lỗi và sửa guard, chạy lại bản cuối. Kiểm cấu trúc không phải checker CI mới hoặc chứng nhận độc lập. No CT17/import/score/migrate/merge/deploy; independent/rights/audio/learner/IME/device/owner pending. Next P21/P22 after exact R2 CI.
