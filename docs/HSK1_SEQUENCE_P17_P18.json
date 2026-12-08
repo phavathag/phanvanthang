@@ -1,0 +1,2649 @@
+{
+  "format": "pvt-hsk1-sequence-lesson-draft-v1",
+  "status": "author-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "dc44c6ca778ac0c1bd898453f6a7d1b368ff5da5824623d219a15fcc1dac383d",
+  "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+  "priorDraftPins": {
+    "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "P03P04": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+    "P05P06": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+    "P07P08": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+    "P09P10": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1",
+    "P11P12": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c",
+    "P13P14": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f",
+    "P15P16": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844"
+  },
+  "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+  "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+  "policyVi": "16 mục Sequence V1, locator Project không learner ID; POS/level nguyên nguồn. PDF/lexical Pinyin/teaching tách riêng; không nhập/chấm, không chuyển nghĩa cấp sau.",
+  "support": [],
+  "words": [
+    {
+      "officialNumber": 57,
+      "hanzi": "高兴",
+      "sourceHeadword": "高兴",
+      "pinyin": "gāoxìng",
+      "lexicalPinyinCandidate": "gāoxìng",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 122262,
+        "readingRaw": "gao1 xing4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/高興",
+      "meaningVi": "Vui, vui mừng.",
+      "usageVi": "Tâm trạng trong cảnh; không suy nguyên nhân. Nghĩa sẵn lòng trong cảnh khác chưa dạy.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 96,
+      "hanzi": "觉得",
+      "sourceHeadword": "觉得",
+      "pinyin": "juéde",
+      "lexicalPinyinCandidate": "juéde",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 100277,
+        "readingRaw": "jue2 de5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/觉得",
+      "meaningVi": "Cảm thấy, cho rằng.",
+      "usageVi": "Nhận xét/cảm giác chủ quan; không coi ý kiến là sự thật khách quan.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 44,
+      "hanzi": "对",
+      "sourceHeadword": "对",
+      "pinyin": "duì",
+      "lexicalPinyinCandidate": "duì",
+      "pos": "形、介、（动、量）",
+      "levelLabel": "1（4）",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 34223,
+        "readingRaw": "dui4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/对",
+      "meaningVi": "Đúng; đối với, hướng tới.",
+      "usageVi": "HSK1: xác nhận đúng, giới từ chỉ đối tượng hành động. Các chức năng trong ngoặc để lại cấp sau.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 144,
+      "hanzi": "呢",
+      "sourceHeadword": "呢",
+      "pinyin": "ne",
+      "lexicalPinyinCandidate": "ne",
+      "pos": "助",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 20957,
+        "readingRaw": "ne5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/呢",
+      "meaningVi": "Trợ từ ngữ khí: còn ... thì sao?",
+      "usageVi": "Hỏi nối tiếp theo cảnh; không giải nghĩa chỉ số 呢1/2/3. Tiếp diễn ở bài sau, ní nghĩa vải ngoài bài.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 233,
+      "hanzi": "想",
+      "sourceHeadword": "想",
+      "pinyin": "xiǎng",
+      "lexicalPinyinCandidate": "xiǎng",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 42623,
+        "readingRaw": "xiang3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/想",
+      "meaningVi": "Muốn, định; nghĩ.",
+      "usageVi": "想 + động từ nêu ý muốn. Nghĩ/nhớ ở cảnh khác; không mặc định 想 yếu hơn 要 mọi trường hợp.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 252,
+      "hanzi": "要",
+      "sourceHeadword": "要",
+      "pinyin": "yào",
+      "lexicalPinyinCandidate": "yào",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 99876,
+        "readingRaw": "yao4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/要",
+      "meaningVi": "Muốn, cần, định.",
+      "usageVi": "Chọn vật hoặc ý định; có nghĩa phải/sắp ở cảnh khác. Không suy đã thực hiện. yāo ngoài bài.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 15,
+      "hanzi": "不要",
+      "sourceHeadword": "不要",
+      "pinyin": "búyào",
+      "lexicalPinyinCandidate": "bùyào",
+      "pos": "副",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 2851,
+        "readingRaw": "bu4 yao4"
+      },
+      "chineseDictionaryStatus": "direct entry unavailable",
+      "meaningVi": "Đừng, chớ.",
+      "usageVi": "Cầu khiến phủ định. Không đồng nhất với mọi cấu trúc 不 + 要 từ chối vật. PDF búyào, CEDICT thanh gốc; 汉典 mục trực tiếp không truy cập được.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 121,
+      "hanzi": "没事",
+      "sourceHeadword": "没事",
+      "pinyin": "méishì",
+      "lexicalPinyinCandidate": "méishì",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 63351,
+        "readingRaw": "mei2 shi4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/没事",
+      "meaningVi": "Không sao; không có việc bận.",
+      "usageVi": "Đáp xin lỗi nhẹ hoặc nói lịch. Không suy an toàn/sức khỏe hoặc rảnh mọi giờ.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 24,
+      "hanzi": "打电话",
+      "sourceHeadword": "打电话",
+      "pinyin": "dǎ diànhuà",
+      "lexicalPinyinCandidate": "dǎ diànhuà",
+      "pos": null,
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 45029,
+        "readingRaw": "da3 dian4 hua4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/打電話",
+      "meaningVi": "Gọi điện thoại.",
+      "usageVi": "Ô từ loại PDF trống; null là dữ liệu nguồn, không tự điền. Gọi không đồng nghĩa đã kết nối.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 34,
+      "hanzi": "电话",
+      "sourceHeadword": "电话",
+      "pinyin": "diànhuà",
+      "lexicalPinyinCandidate": "diànhuà",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 117474,
+        "readingRaw": "dian4 hua4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/電話",
+      "meaningVi": "Điện thoại; cuộc gọi; số điện thoại tùy cảnh.",
+      "usageVi": "Trong mẫu trên bàn là thiết bị. Không thu số thật.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 218,
+      "hanzi": "喂",
+      "sourceHeadword": "喂1",
+      "pinyin": "wèi",
+      "lexicalPinyinCandidate": "wèi",
+      "pos": "叹",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 22494,
+        "readingRaw": "wei4",
+        "alternatePhoneEntry": {
+          "line": 22493,
+          "readingRaw": "wei2"
+        }
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/喂",
+      "meaningVi": "A lô; này (gọi chú ý).",
+      "usageVi": "PDF 喂1 wèi, 汉典 thán từ wèi; CEDICT 22493 wei2 chào điện thoại, 22494 wei4 gọi chú ý/cho ăn. Giữ wèi mục tiêu, ghi wéi; không chấm âm duy nhất, không dạy nghĩa cho ăn.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 187,
+      "hanzi": "事",
+      "sourceHeadword": "事",
+      "pinyin": "shì",
+      "lexicalPinyinCandidate": "shì",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 4638,
+        "readingRaw": "shi4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/事",
+      "meaningVi": "Việc, chuyện.",
+      "usageVi": "有事 trong cảnh lịch là có việc bận; không suy việc gì.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 61,
+      "hanzi": "给",
+      "sourceHeadword": "给",
+      "pinyin": "gěi",
+      "lexicalPinyinCandidate": "gěi",
+      "pos": "动、（介）",
+      "levelLabel": "1（2）",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 85985,
+        "readingRaw": "gei3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/给",
+      "meaningVi": "Cho, đưa cho.",
+      "usageVi": "Động từ 给 + người + vật. Giới từ trong ngoặc thuộc cấp sau, không dạy 给 + người + 打电话; không suy tặng vĩnh viễn.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 270,
+      "hanzi": "再",
+      "sourceHeadword": "再",
+      "pinyin": "zài",
+      "lexicalPinyinCandidate": "zài",
+      "pos": "副",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 12366,
+        "readingRaw": "zai4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/再",
+      "meaningVi": "Lại, thêm lần nữa.",
+      "usageVi": "Yêu cầu/dự định lặp; không suy đã lặp. Chưa giải nghĩa chỉ số 再1.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 257,
+      "hanzi": "一下",
+      "sourceHeadword": "一下",
+      "pinyin": "yíxià",
+      "lexicalPinyinCandidate": "yīxià",
+      "pos": "数量、（副）",
+      "levelLabel": "1（4）",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 378,
+        "readingRaw": "yi1 xia4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/一下",
+      "meaningVi": "Một chút, một lượt.",
+      "usageVi": "Sau động từ nêu lượt/động tác ngắn hoặc làm mềm yêu cầu; không gán số giây hay luôn đúng một lần. Nghĩa phó từ ở ngoặc thuộc cấp sau. PDF yíxià, CEDICT yi1 xia4.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 288,
+      "hanzi": "知道",
+      "sourceHeadword": "知道",
+      "pinyin": "zhīdào",
+      "lexicalPinyinCandidate": "zhīdào",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 79204,
+        "readingRaw": "zhi1 dao4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/知道",
+      "meaningVi": "Biết, nắm được thông tin.",
+      "usageVi": "Tự khai biết, không chứng minh biết chính xác. Có cách đọc nhẹ dao theo CEDICT/汉典; giữ PDF.",
+      "review": "author-source-checked-draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E01",
+      "tokens": [
+        221,
+        94,
+        79,
+        57,
+        "。"
+      ],
+      "hanzi": "我今天很高兴。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān hěn gāoxìng.",
+      "pinyinTeaching": "Wǒ jīntiān hěn gāoxìng.",
+      "meaningVi": "Hôm nay tôi rất vui.",
+      "contextVi": "Tự khai tâm trạng; không nêu lý do.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 57,
+      "targetRole": "token"
+    },
+    {
+      "id": "E02",
+      "tokens": [
+        221,
+        96,
+        281,
+        250,
+        79,
+        71,
+        "。"
+      ],
+      "hanzi": "我觉得这个学校很好。",
+      "pinyinOrthographyCandidate": "Wǒ juéde zhège xuéxiào hěn hǎo.",
+      "pinyinTeaching": "Wǒ juéde zhège xuéxiào hěn hǎo.",
+      "meaningVi": "Tôi thấy trường này rất tốt.",
+      "contextVi": "Nhận xét chủ quan.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 96,
+      "targetRole": "token"
+    },
+    {
+      "id": "E03",
+      "tokens": [
+        44,
+        "，",
+        221,
+        188,
+        107,
+        "。"
+      ],
+      "hanzi": "对，我是老师。",
+      "pinyinOrthographyCandidate": "Duì, wǒ shì lǎoshī.",
+      "pinyinTeaching": "Duì, wǒ shì lǎoshī.",
+      "meaningVi": "Đúng, tôi là giáo viên.",
+      "contextVi": "Đáp hỏi nghề trong cảnh giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 44,
+      "targetRole": "token"
+    },
+    {
+      "id": "E04",
+      "tokens": [
+        221,
+        233,
+        247,
+        69,
+        "，",
+        146,
+        144,
+        "？"
+      ],
+      "hanzi": "我想学汉语，你呢？",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng xué Hànyǔ, nǐ ne?",
+      "pinyinTeaching": "Wǒ xiǎng xué Hànyǔ, nǐ ne?",
+      "meaningVi": "Tôi muốn học tiếng Trung, còn bạn?",
+      "contextVi": "Hỏi nối tiếp về ý muốn học.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 144,
+      "targetRole": "token"
+    },
+    {
+      "id": "E05",
+      "tokens": [
+        221,
+        233,
+        247,
+        69,
+        "。"
+      ],
+      "hanzi": "我想学汉语。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng xué Hànyǔ.",
+      "pinyinTeaching": "Wǒ xiǎng xué Hànyǔ.",
+      "meaningVi": "Tôi muốn học tiếng Trung.",
+      "contextVi": "Chưa nói đã học.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 233,
+      "targetRole": "token"
+    },
+    {
+      "id": "E06",
+      "tokens": [
+        221,
+        252,
+        279,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我要这本书。",
+      "pinyinOrthographyCandidate": "Wǒ yào zhè běn shū.",
+      "pinyinTeaching": "Wǒ yào zhè běn shū.",
+      "meaningVi": "Tôi muốn lấy quyển sách này.",
+      "contextVi": "Chỉ sách gần A; không suy đã nhận.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 252,
+      "targetRole": "token"
+    },
+    {
+      "id": "E07",
+      "tokens": [
+        165,
+        15,
+        197,
+        "。"
+      ],
+      "hanzi": "请不要说话。",
+      "pinyinOrthographyCandidate": "Qǐng bùyào shuōhuà.",
+      "pinyinTeaching": "Qǐng búyào shuōhuà.",
+      "meaningVi": "Xin đừng nói chuyện.",
+      "contextVi": "Lời yêu cầu giữ yên lặng, không kể sự việc.",
+      "speechNoteVi": "PDF búyào; CEDICT bu4 yao4.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 15,
+      "targetRole": "token"
+    },
+    {
+      "id": "E08",
+      "tokens": [
+        121,
+        "。"
+      ],
+      "hanzi": "没事。",
+      "pinyinOrthographyCandidate": "Méishì.",
+      "pinyinTeaching": "Méishì.",
+      "meaningVi": "Không sao.",
+      "contextVi": "Đáp lời xin lỗi nhẹ; không kết luận y tế.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 121,
+      "targetRole": "token"
+    },
+    {
+      "id": "E09",
+      "tokens": [
+        221,
+        94,
+        24,
+        "。"
+      ],
+      "hanzi": "我今天打电话。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān dǎ diànhuà.",
+      "pinyinTeaching": "Wǒ jīntiān dǎ diànhuà.",
+      "meaningVi": "Hôm nay tôi gọi điện.",
+      "contextVi": "Cảnh nói dự định, chưa chứng minh đã gọi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 24,
+      "targetRole": "token"
+    },
+    {
+      "id": "E10",
+      "tokens": [
+        221,
+        30,
+        34,
+        272,
+        295,
+        175,
+        "。"
+      ],
+      "hanzi": "我的电话在桌子上。",
+      "pinyinOrthographyCandidate": "Wǒ de diànhuà zài zhuōzi shàng.",
+      "pinyinTeaching": "Wǒ de diànhuà zài zhuōzi shàng.",
+      "meaningVi": "Điện thoại của tôi ở trên bàn.",
+      "contextVi": "Thiết bị, không phải số.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 34,
+      "targetRole": "token"
+    },
+    {
+      "id": "E11",
+      "tokens": [
+        218,
+        "，",
+        147,
+        "！"
+      ],
+      "hanzi": "喂，你好！",
+      "pinyinOrthographyCandidate": "Wèi, nǐ hǎo!",
+      "pinyinTeaching": "Wèi, nǐ hǎo!",
+      "meaningVi": "A lô, xin chào!",
+      "contextVi": "Mở đầu cuộc gọi giả định; ghi cả biến thể wéi.",
+      "speechNoteVi": "PDF wèi, CEDICT wei2 phone; không chấm âm duy nhất.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 218,
+      "targetRole": "token"
+    },
+    {
+      "id": "E12",
+      "tokens": [
+        221,
+        94,
+        263,
+        187,
+        "。"
+      ],
+      "hanzi": "我今天有事。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān yǒu shì.",
+      "pinyinTeaching": "Wǒ jīntiān yǒu shì.",
+      "meaningVi": "Hôm nay tôi có việc bận.",
+      "contextVi": "Không nêu việc gì.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 187,
+      "targetRole": "token"
+    },
+    {
+      "id": "E13",
+      "tokens": [
+        221,
+        61,
+        146,
+        254,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我给你一本书。",
+      "pinyinOrthographyCandidate": "Wǒ gěi nǐ yī běn shū.",
+      "pinyinTeaching": "Wǒ gěi nǐ yì běn shū.",
+      "meaningVi": "Tôi đưa cho bạn một quyển sách.",
+      "contextVi": "给 là động từ, 你 và 一本书 là hai tân ngữ.",
+      "speechNoteVi": "一 trước thanh 3 thường yì.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 61,
+      "targetRole": "token"
+    },
+    {
+      "id": "E14",
+      "tokens": [
+        165,
+        270,
+        196,
+        "。"
+      ],
+      "hanzi": "请再说。",
+      "pinyinOrthographyCandidate": "Qǐng zài shuō.",
+      "pinyinTeaching": "Qǐng zài shuō.",
+      "meaningVi": "Xin hãy nói lại.",
+      "contextVi": "Vừa nghe lời trước, yêu cầu lặp; chưa biết đã lặp.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 270,
+      "targetRole": "token"
+    },
+    {
+      "id": "E15",
+      "tokens": [
+        165,
+        42,
+        257,
+        281,
+        296,
+        "。"
+      ],
+      "hanzi": "请读一下这个字。",
+      "pinyinOrthographyCandidate": "Qǐng dú yīxià zhège zì.",
+      "pinyinTeaching": "Qǐng dú yíxià zhège zì.",
+      "meaningVi": "Xin đọc thử chữ này.",
+      "contextVi": "Chỉ chữ cụ thể; lượt ngắn, không suy số giây.",
+      "speechNoteVi": "PDF yíxià; CEDICT yi1 xia4.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 257,
+      "targetRole": "token"
+    },
+    {
+      "id": "E16",
+      "tokens": [
+        221,
+        288,
+        "。"
+      ],
+      "hanzi": "我知道。",
+      "pinyinOrthographyCandidate": "Wǒ zhīdào.",
+      "pinyinTeaching": "Wǒ zhīdào.",
+      "meaningVi": "Tôi biết.",
+      "contextVi": "Tự khai trả lời câu hỏi biết/không, chưa chứng minh biết chính xác.",
+      "speechNoteVi": "zhīdào PDF; biến thể dao nhẹ được ghi nhận.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 288,
+      "targetRole": "token"
+    }
+  ],
+  "additionalLines": [
+    {
+      "id": "D01",
+      "tokens": [
+        146,
+        233,
+        13,
+        233,
+        247,
+        69,
+        "？"
+      ],
+      "hanzi": "你想不想学汉语？",
+      "pinyinOrthographyCandidate": "Nǐ xiǎng bù xiǎng xué Hànyǔ?",
+      "pinyinTeaching": "Nǐ xiǎng bu xiǎng xué Hànyǔ?",
+      "meaningVi": "Bạn có muốn học tiếng Trung không?",
+      "contextVi": "Chính phản 想不想; không thêm 吗.",
+      "speechNoteVi": "不 trong chính phản có thể đọc nhẹ; dạng ứng viên bù.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D02",
+      "tokens": [
+        221,
+        13,
+        233,
+        247,
+        69,
+        "。"
+      ],
+      "hanzi": "我不想学汉语。",
+      "pinyinOrthographyCandidate": "Wǒ bù xiǎng xué Hànyǔ.",
+      "pinyinTeaching": "Wǒ bù xiǎng xué Hànyǔ.",
+      "meaningVi": "Tôi không muốn học tiếng Trung.",
+      "contextVi": "Vai khác E05, không suy không thích.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D03",
+      "tokens": [
+        146,
+        252,
+        182,
+        "？"
+      ],
+      "hanzi": "你要什么？",
+      "pinyinOrthographyCandidate": "Nǐ yào shénme?",
+      "pinyinTeaching": "Nǐ yào shénme?",
+      "meaningVi": "Bạn muốn lấy gì?",
+      "contextVi": "Cảnh chọn giữa sách A/B.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D04",
+      "tokens": [
+        221,
+        252,
+        136,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我要那本书。",
+      "pinyinOrthographyCandidate": "Wǒ yào nà běn shū.",
+      "pinyinTeaching": "Wǒ yào nà běn shū.",
+      "meaningVi": "Tôi muốn lấy quyển sách kia.",
+      "contextVi": "Chỉ sách B ở xa; chưa nhận.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D05",
+      "tokens": [
+        146,
+        96,
+        281,
+        250,
+        277,
+        "？"
+      ],
+      "hanzi": "你觉得这个学校怎么样？",
+      "pinyinOrthographyCandidate": "Nǐ juéde zhège xuéxiào zěnmeyàng?",
+      "pinyinTeaching": "Nǐ juéde zhège xuéxiào zěnmeyàng?",
+      "meaningVi": "Bạn thấy trường này thế nào?",
+      "contextVi": "Trường giả định đã xác định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D06",
+      "tokens": [
+        221,
+        96,
+        281,
+        250,
+        79,
+        25,
+        "。"
+      ],
+      "hanzi": "我觉得这个学校很大。",
+      "pinyinOrthographyCandidate": "Wǒ juéde zhège xuéxiào hěn dà.",
+      "pinyinTeaching": "Wǒ juéde zhège xuéxiào hěn dà.",
+      "meaningVi": "Tôi thấy trường này rất lớn.",
+      "contextVi": "Nhận xét quy mô.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D07",
+      "tokens": [
+        107,
+        44,
+        221,
+        196,
+        "：",
+        "“",
+        147,
+        "！",
+        "”"
+      ],
+      "hanzi": "老师对我说：“你好！”",
+      "pinyinOrthographyCandidate": "Lǎoshī duì wǒ shuō: “Nǐ hǎo!”",
+      "pinyinTeaching": "Lǎoshī duì wǒ shuō: “Nǐ hǎo!”",
+      "meaningVi": "Giáo viên nói với tôi: “Xin chào!”",
+      "contextVi": "对我 dẫn đối tượng lời nói.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D08",
+      "tokens": [
+        45,
+        "。"
+      ],
+      "hanzi": "对不起。",
+      "pinyinOrthographyCandidate": "Duìbuqǐ.",
+      "pinyinTeaching": "Duìbuqǐ.",
+      "meaningVi": "Xin lỗi.",
+      "contextVi": "Cảnh xã giao, E08 đáp.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D09",
+      "tokens": [
+        221,
+        94,
+        13,
+        57,
+        "。"
+      ],
+      "hanzi": "我今天不高兴。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān bù gāoxìng.",
+      "pinyinTeaching": "Wǒ jīntiān bù gāoxìng.",
+      "meaningVi": "Hôm nay tôi không vui.",
+      "contextVi": "Vai khác E01.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D10",
+      "tokens": [
+        146,
+        94,
+        57,
+        115,
+        "？"
+      ],
+      "hanzi": "你今天高兴吗？",
+      "pinyinOrthographyCandidate": "Nǐ jīntiān gāoxìng ma?",
+      "pinyinTeaching": "Nǐ jīntiān gāoxìng ma?",
+      "meaningVi": "Hôm nay bạn có vui không?",
+      "contextVi": "Hỏi tâm trạng giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D11",
+      "tokens": [
+        221,
+        13,
+        252,
+        279,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我不要这本书。",
+      "pinyinOrthographyCandidate": "Wǒ bù yào zhè běn shū.",
+      "pinyinTeaching": "Wǒ bú yào zhè běn shū.",
+      "meaningVi": "Tôi không muốn lấy quyển sách này.",
+      "contextVi": "不 + 要 từ chối vật, không cấm người khác.",
+      "speechNoteVi": "不 trước thanh 4 thường bú.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D12",
+      "tokens": [
+        165,
+        196,
+        69,
+        "。"
+      ],
+      "hanzi": "请说汉语。",
+      "pinyinOrthographyCandidate": "Qǐng shuō Hànyǔ.",
+      "pinyinTeaching": "Qǐng shuō Hànyǔ.",
+      "meaningVi": "Xin hãy nói tiếng Trung.",
+      "contextVi": "Cầu khiến khẳng định, ôn.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D13",
+      "tokens": [
+        221,
+        252,
+        247,
+        69,
+        "。"
+      ],
+      "hanzi": "我要学汉语。",
+      "pinyinOrthographyCandidate": "Wǒ yào xué Hànyǔ.",
+      "pinyinTeaching": "Wǒ yào xué Hànyǔ.",
+      "meaningVi": "Tôi muốn học tiếng Trung.",
+      "contextVi": "Ý định; có thể gần 想 tùy cảnh.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D14",
+      "tokens": [
+        146,
+        94,
+        263,
+        187,
+        115,
+        "？"
+      ],
+      "hanzi": "你今天有事吗？",
+      "pinyinOrthographyCandidate": "Nǐ jīntiān yǒu shì ma?",
+      "pinyinTeaching": "Nǐ jīntiān yǒu shì ma?",
+      "meaningVi": "Hôm nay bạn có việc bận không?",
+      "contextVi": "Hỏi lịch giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D15",
+      "tokens": [
+        221,
+        94,
+        121,
+        "。"
+      ],
+      "hanzi": "我今天没事。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān méishì.",
+      "pinyinTeaching": "Wǒ jīntiān méishì.",
+      "meaningVi": "Hôm nay tôi không có việc bận.",
+      "contextVi": "Cảnh lịch; không suy rảnh mọi giờ.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D16",
+      "tokens": [
+        146,
+        85,
+        33,
+        24,
+        "？"
+      ],
+      "hanzi": "你几点打电话？",
+      "pinyinOrthographyCandidate": "Nǐ jǐ diǎn dǎ diànhuà?",
+      "pinyinTeaching": "Nǐ jǐ diǎn dǎ diànhuà?",
+      "meaningVi": "Bạn gọi điện lúc mấy giờ?",
+      "contextVi": "Giờ dự định, không gọi thật.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D17",
+      "tokens": [
+        221,
+        217,
+        2,
+        33,
+        24,
+        "。"
+      ],
+      "hanzi": "我晚上八点打电话。",
+      "pinyinOrthographyCandidate": "Wǒ wǎnshang bā diǎn dǎ diànhuà.",
+      "pinyinTeaching": "Wǒ wǎnshang bā diǎn dǎ diànhuà.",
+      "meaningVi": "Tôi gọi điện lúc tám giờ tối.",
+      "contextVi": "20:00 dự định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D18",
+      "tokens": [
+        221,
+        217,
+        95,
+        33,
+        24,
+        "。"
+      ],
+      "hanzi": "我晚上九点打电话。",
+      "pinyinOrthographyCandidate": "Wǒ wǎnshang jiǔ diǎn dǎ diànhuà.",
+      "pinyinTeaching": "Wǒ wǎnshang jiǔ diǎn dǎ diànhuà.",
+      "meaningVi": "Tôi gọi điện lúc chín giờ tối.",
+      "contextVi": "21:00 dự định khác D17.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D19",
+      "tokens": [
+        221,
+        130,
+        270,
+        24,
+        "。"
+      ],
+      "hanzi": "我明天再打电话。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān zài dǎ diànhuà.",
+      "pinyinTeaching": "Wǒ míngtiān zài dǎ diànhuà.",
+      "meaningVi": "Ngày mai tôi sẽ gọi điện lại.",
+      "contextVi": "Chưa biết giờ hoặc đã gọi lại.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D20",
+      "tokens": [
+        165,
+        270,
+        42,
+        257,
+        281,
+        296,
+        "。"
+      ],
+      "hanzi": "请再读一下这个字。",
+      "pinyinOrthographyCandidate": "Qǐng zài dú yīxià zhège zì.",
+      "pinyinTeaching": "Qǐng zài dú yíxià zhège zì.",
+      "meaningVi": "Xin đọc lại chữ này một chút.",
+      "contextVi": "Lặp lượt đọc, không suy số giây.",
+      "speechNoteVi": "PDF yíxià; CEDICT thanh gốc.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D21",
+      "tokens": [
+        146,
+        288,
+        281,
+        296,
+        276,
+        42,
+        115,
+        "？"
+      ],
+      "hanzi": "你知道这个字怎么读吗？",
+      "pinyinOrthographyCandidate": "Nǐ zhīdào zhège zì zěnme dú ma?",
+      "pinyinTeaching": "Nǐ zhīdào zhège zì zěnme dú ma?",
+      "meaningVi": "Bạn có biết chữ này đọc thế nào không?",
+      "contextVi": "Hỏi biết hay không; 吗 bao ngoài mệnh đề hỏi cách đọc.",
+      "speechNoteVi": "zhīdào PDF; biến thể dao nhẹ được ghi nhận.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D22",
+      "tokens": [
+        221,
+        13,
+        288,
+        "。"
+      ],
+      "hanzi": "我不知道。",
+      "pinyinOrthographyCandidate": "Wǒ bù zhīdào.",
+      "pinyinTeaching": "Wǒ bù zhīdào.",
+      "meaningVi": "Tôi không biết.",
+      "contextVi": "Tự khai; không suy trình độ.",
+      "speechNoteVi": "zhīdào PDF; biến thể dao nhẹ được ghi nhận.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D23",
+      "tokens": [
+        165,
+        61,
+        221,
+        279,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "请给我这本书。",
+      "pinyinOrthographyCandidate": "Qǐng gěi wǒ zhè běn shū.",
+      "pinyinTeaching": "Qǐng gěi wǒ zhè běn shū.",
+      "meaningVi": "Xin đưa cho tôi quyển sách này.",
+      "contextVi": "给 là động từ, 我 người nhận.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D24",
+      "tokens": [
+        221,
+        61,
+        146,
+        279,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我给你这本书。",
+      "pinyinOrthographyCandidate": "Wǒ gěi nǐ zhè běn shū.",
+      "pinyinTeaching": "Wǒ gěi nǐ zhè běn shū.",
+      "meaningVi": "Tôi đưa cho bạn quyển sách này.",
+      "contextVi": "Không suy tặng vĩnh viễn.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D25",
+      "tokens": [
+        218,
+        "，",
+        146,
+        188,
+        107,
+        115,
+        "？"
+      ],
+      "hanzi": "喂，你是老师吗？",
+      "pinyinOrthographyCandidate": "Wèi, nǐ shì lǎoshī ma?",
+      "pinyinTeaching": "Wèi, nǐ shì lǎoshī ma?",
+      "meaningVi": "A lô, bạn là giáo viên phải không?",
+      "contextVi": "Cuộc gọi giả định; không xác minh danh tính.",
+      "speechNoteVi": "PDF wèi, CEDICT wei2 phone; không chấm âm duy nhất.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D26",
+      "tokens": [
+        221,
+        188,
+        107,
+        "。"
+      ],
+      "hanzi": "我是老师。",
+      "pinyinOrthographyCandidate": "Wǒ shì lǎoshī.",
+      "pinyinTeaching": "Wǒ shì lǎoshī.",
+      "meaningVi": "Tôi là giáo viên.",
+      "contextVi": "Tự giới thiệu giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D27",
+      "tokens": [
+        45,
+        "，",
+        221,
+        232,
+        263,
+        187,
+        "。"
+      ],
+      "hanzi": "对不起，我现在有事。",
+      "pinyinOrthographyCandidate": "Duìbuqǐ, wǒ xiànzài yǒu shì.",
+      "pinyinTeaching": "Duìbuqǐ, wǒ xiànzài yǒu shì.",
+      "meaningVi": "Xin lỗi, bây giờ tôi có việc bận.",
+      "contextVi": "Không nêu việc gì.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D28",
+      "tokens": [
+        71,
+        "，",
+        130,
+        270,
+        24,
+        4,
+        "。"
+      ],
+      "hanzi": "好，明天再打电话吧。",
+      "pinyinOrthographyCandidate": "Hǎo, míngtiān zài dǎ diànhuà ba.",
+      "pinyinTeaching": "Hǎo, míngtiān zài dǎ diànhuà ba.",
+      "meaningVi": "Được, ngày mai gọi điện lại nhé.",
+      "contextVi": "Đề nghị, chưa thực hiện.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "readingLines": [],
+  "questions": [
+    {
+      "id": "Q01",
+      "targetOfficialNumber": 57,
+      "stemVi": "Chọn tính từ gāoxìng chỉ vui.",
+      "options": [
+        "高兴",
+        "觉得",
+        "好"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Vui, vui mừng. Tâm trạng trong cảnh; không suy nguyên nhân. Nghĩa sẵn lòng trong cảnh khác chưa dạy.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q02",
+      "targetOfficialNumber": 96,
+      "stemVi": "Chọn động từ juéde nêu cảm nhận.",
+      "options": [
+        "想",
+        "觉得",
+        "高兴"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Cảm thấy, cho rằng. Nhận xét/cảm giác chủ quan; không coi ý kiến là sự thật khách quan.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q03",
+      "targetOfficialNumber": 44,
+      "stemVi": "Chọn chữ duì xác nhận đúng hoặc dẫn đối tượng.",
+      "options": [
+        "和",
+        "呢",
+        "对"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Đúng; đối với, hướng tới. HSK1: xác nhận đúng, giới từ chỉ đối tượng hành động. Các chức năng trong ngoặc để lại cấp sau.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q04",
+      "targetOfficialNumber": 144,
+      "stemVi": "Chọn trợ từ ne trong hỏi nối tiếp.",
+      "options": [
+        "呢",
+        "吗",
+        "吧"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Trợ từ ngữ khí: còn ... thì sao? Hỏi nối tiếp theo cảnh; không giải nghĩa chỉ số 呢1/2/3. Tiếp diễn ở bài sau, ní nghĩa vải ngoài bài.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q05",
+      "targetOfficialNumber": 233,
+      "stemVi": "Chọn động từ xiǎng trong mẫu muốn học.",
+      "options": [
+        "要",
+        "想",
+        "觉得"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Muốn, định; nghĩ. 想 + động từ nêu ý muốn. Nghĩ/nhớ ở cảnh khác; không mặc định 想 yếu hơn 要 mọi trường hợp.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q06",
+      "targetOfficialNumber": 252,
+      "stemVi": "Chọn chữ yào trong mẫu muốn lấy vật.",
+      "options": [
+        "想",
+        "不要",
+        "要"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Muốn, cần, định. Chọn vật hoặc ý định; có nghĩa phải/sắp ở cảnh khác. Không suy đã thực hiện. yāo ngoài bài.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q07",
+      "targetOfficialNumber": 15,
+      "stemVi": "Chọn mục PDF búyào trong lời đừng làm.",
+      "options": [
+        "不要",
+        "要",
+        "没事"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Đừng, chớ. Cầu khiến phủ định. Không đồng nhất với mọi cấu trúc 不 + 要 từ chối vật. PDF búyào, CEDICT thanh gốc; 汉典 mục trực tiếp không truy cập được.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q08",
+      "targetOfficialNumber": 121,
+      "stemVi": "Chọn méishì đáp xin lỗi nhẹ.",
+      "options": [
+        "对不起",
+        "没事",
+        "不要"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Không sao; không có việc bận. Đáp xin lỗi nhẹ hoặc nói lịch. Không suy an toàn/sức khỏe hoặc rảnh mọi giờ.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q09",
+      "targetOfficialNumber": 24,
+      "stemVi": "Chọn cụm gọi điện thoại.",
+      "options": [
+        "电话",
+        "说话",
+        "打电话"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Gọi điện thoại. Ô từ loại PDF trống; null là dữ liệu nguồn, không tự điền. Gọi không đồng nghĩa đã kết nối.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q10",
+      "targetOfficialNumber": 34,
+      "stemVi": "Chọn danh từ diànhuà chỉ thiết bị.",
+      "options": [
+        "电话",
+        "打电话",
+        "事"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Điện thoại; cuộc gọi; số điện thoại tùy cảnh. Trong mẫu trên bàn là thiết bị. Không thu số thật.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q11",
+      "targetOfficialNumber": 218,
+      "stemVi": "Chọn thán từ wèi theo PDF mở lời gọi điện.",
+      "options": [
+        "吧",
+        "喂",
+        "呢"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "A lô; này (gọi chú ý). PDF 喂1 wèi, 汉典 thán từ wèi; CEDICT 22493 wei2 chào điện thoại, 22494 wei4 gọi chú ý/cho ăn. Giữ wèi mục tiêu, ghi wéi; không chấm âm duy nhất, không dạy nghĩa cho ăn.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q12",
+      "targetOfficialNumber": 187,
+      "stemVi": "Chọn danh từ shì chỉ việc/chuyện.",
+      "options": [
+        "问题",
+        "电话",
+        "事"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Việc, chuyện. 有事 trong cảnh lịch là có việc bận; không suy việc gì.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q13",
+      "targetOfficialNumber": 61,
+      "stemVi": "Chọn gěi trong mẫu cho người một vật.",
+      "options": [
+        "给",
+        "要",
+        "对"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Cho, đưa cho. Động từ 给 + người + vật. Giới từ trong ngoặc thuộc cấp sau, không dạy 给 + người + 打电话; không suy tặng vĩnh viễn.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q14",
+      "targetOfficialNumber": 270,
+      "stemVi": "Chọn phó từ zài mang ý lặp lại.",
+      "options": [
+        "在",
+        "再",
+        "想"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Lại, thêm lần nữa. Yêu cầu/dự định lặp; không suy đã lặp. Chưa giải nghĩa chỉ số 再1.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q15",
+      "targetOfficialNumber": 257,
+      "stemVi": "Chọn mục PDF yíxià sau động từ nêu lượt ngắn.",
+      "options": [
+        "一下",
+        "电话",
+        "没事"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Một chút, một lượt. Sau động từ nêu lượt/động tác ngắn hoặc làm mềm yêu cầu; không gán số giây hay luôn đúng một lần. Nghĩa phó từ ở ngoặc thuộc cấp sau. PDF yíxià, CEDICT yi1 xia4.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q16",
+      "targetOfficialNumber": 288,
+      "stemVi": "Chọn động từ zhīdào nghĩa biết thông tin.",
+      "options": [
+        "想",
+        "觉得",
+        "知道"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Biết, nắm được thông tin. Tự khai biết, không chứng minh biết chính xác. Có cách đọc nhẹ dao theo CEDICT/汉典; giữ PDF.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    }
+  ],
+  "lessons": [
+    {
+      "planId": "P17",
+      "titleVi": "Cảm xúc, nhu cầu và ý muốn",
+      "wordNos": [
+        57,
+        96,
+        44,
+        144,
+        233,
+        252,
+        15,
+        121
+      ],
+      "exampleIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 31,
+          "hanzi": "得",
+          "pinyinContext": "de (觉得)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo cảnh, không gán mọi cách đọc."
+        },
+        {
+          "recognitionNo": 50,
+          "hanzi": "高",
+          "pinyinContext": "gāo (高兴)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo cảnh, không gán mọi cách đọc."
+        },
+        {
+          "recognitionNo": 124,
+          "hanzi": "呢",
+          "pinyinContext": "ne",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo cảnh, không gán mọi cách đọc."
+        },
+        {
+          "recognitionNo": 160,
+          "hanzi": "事",
+          "pinyinContext": "shì (没事)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo cảnh, không gán mọi cách đọc."
+        },
+        {
+          "recognitionNo": 197,
+          "hanzi": "想",
+          "pinyinContext": "xiǎng",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo cảnh, không gán mọi cách đọc."
+        },
+        {
+          "recognitionNo": 205,
+          "hanzi": "兴",
+          "pinyinContext": "xìng (高兴)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo cảnh, không gán mọi cách đọc."
+        },
+        {
+          "recognitionNo": 210,
+          "hanzi": "要",
+          "pinyinContext": "yào",
+          "sharedWritingNo": 86,
+          "strokeCategories": "125221531",
+          "noteVi": "Mã nhóm nét 汉典; không thay asset.",
+          "strokeSource": "https://zdic.net/hans/要"
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-05",
+          "R1-386-21",
+          "R1-386-24",
+          "R1-387-06",
+          "R1-387-21",
+          "R1-387-22"
+        ],
+        "noteVi": "想/要, phủ định, 对, chính phản, cầu khiến; 呢 chỉ hỏi nối tiếp, chưa giải nghĩa chỉ số."
+      },
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04",
+        "GC05",
+        "GC06",
+        "GC07"
+      ],
+      "additionalPracticeLineIds": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13"
+      ],
+      "reviewLineIds": [],
+      "readingCardIds": [
+        "P17-R-A",
+        "P17-R-B"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "E07",
+          "E08",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Hỏi tâm trạng, ý muốn, nhận xét và chọn vật giả định.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P17-C1",
+        "P17-C2",
+        "P17-C3"
+      ]
+    },
+    {
+      "planId": "P18",
+      "titleVi": "Điện thoại và tương tác",
+      "wordNos": [
+        24,
+        34,
+        218,
+        187,
+        61,
+        270,
+        257,
+        288
+      ],
+      "exampleIds": [
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "questionIds": [
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 26,
+          "hanzi": "打",
+          "pinyinContext": "dǎ (打电话)",
+          "sharedWritingNo": 10,
+          "strokeCategories": "12112",
+          "noteVi": "Mã nhóm nét 汉典; không thay asset.",
+          "strokeSource": "https://zdic.net/hans/打"
+        },
+        {
+          "recognitionNo": 30,
+          "hanzi": "道",
+          "pinyinContext": "dào (知道)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo cảnh, không gán mọi cách đọc."
+        },
+        {
+          "recognitionNo": 54,
+          "hanzi": "给",
+          "pinyinContext": "gěi",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo cảnh, không gán mọi cách đọc."
+        },
+        {
+          "recognitionNo": 183,
+          "hanzi": "喂",
+          "pinyinContext": "wèi (PDF)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "wèi PDF; wéi phone variant CEDICT."
+        },
+        {
+          "recognitionNo": 234,
+          "hanzi": "知",
+          "pinyinContext": "zhī (知道)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo cảnh, không gán mọi cách đọc."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-18",
+          "R1-386-32",
+          "R1-387-13",
+          "R1-387-30"
+        ],
+        "noteVi": "再/喂/一下/给 theo plan; giữ giới từ 给 và phó từ 一下 cấp sau."
+      },
+      "grammarCheckIds": [
+        "GC08",
+        "GC09",
+        "GC10",
+        "GC11",
+        "GC12"
+      ],
+      "additionalPracticeLineIds": [
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D28"
+      ],
+      "reviewLineIds": [
+        "E08"
+      ],
+      "readingCardIds": [
+        "P18-R-A",
+        "P18-R-B"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E09",
+          "E10",
+          "E11",
+          "E12",
+          "E13",
+          "E14",
+          "E15",
+          "E16",
+          "D14",
+          "D15",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20",
+          "D21",
+          "D22",
+          "D23",
+          "D24",
+          "D25",
+          "D26",
+          "D27",
+          "D28"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Gọi điện giả định, hỏi lịch, xin nhắc lại và đưa vật; không gọi thật.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P18-C1",
+        "P18-C2",
+        "P18-C3"
+      ]
+    }
+  ],
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-386-05",
+      "lineId": "E05",
+      "promptVi": "想 + 学汉语 nói gì?",
+      "expectedVi": "Ý muốn; D13 要 + 学 có vùng nghĩa chung, chưa thực hiện.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-386-21",
+      "lineId": "E07",
+      "promptVi": "不要 đứng trước 说话 làm gì?",
+      "expectedVi": "Phủ định cầu khiến, không phải kể sự việc.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-386-21",
+      "lineId": "D11",
+      "promptVi": "Cấm người khác hay từ chối vật?",
+      "expectedVi": "不 + 要 nêu ý muốn phủ định của 我.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC04",
+      "checkpointId": "R1-386-24",
+      "lineId": "D07",
+      "promptVi": "对 dẫn đối tượng nào?",
+      "expectedVi": "对我 dẫn đối tượng lời nói; khác E03.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC05",
+      "checkpointId": "R1-387-06",
+      "lineId": "D07",
+      "promptVi": "Xác định cụm giới–tân.",
+      "expectedVi": "对我, đứng trước 说.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC06",
+      "checkpointId": "R1-387-21",
+      "lineId": "D01",
+      "promptVi": "Kết cấu hỏi chính phản?",
+      "expectedVi": "想不想 + 学汉语; không thêm 吗.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC07",
+      "checkpointId": "R1-387-22",
+      "lineId": "E07",
+      "promptVi": "So với D12, yêu cầu khác gì?",
+      "expectedVi": "Đừng làm / yêu cầu làm; mức lịch sự tùy cảnh.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC08",
+      "checkpointId": "R1-386-18",
+      "lineId": "D19",
+      "promptVi": "再 chứng minh đã gọi lại không?",
+      "expectedVi": "Không; dự định ngày mai. E14 yêu cầu lặp; chưa giải nghĩa 再1.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC09",
+      "checkpointId": "R1-386-32",
+      "lineId": "E11",
+      "promptVi": "喂 có tác dụng gì?",
+      "expectedVi": "Mở đầu cuộc gọi, ghi wèi PDF và wéi phone variant.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC10",
+      "checkpointId": "R1-387-13",
+      "lineId": "E15",
+      "promptVi": "一下 theo sau động từ nào?",
+      "expectedVi": "读; lượt/động tác ngắn, có thể làm mềm yêu cầu; không gán số giây.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC11",
+      "checkpointId": "R1-387-30",
+      "lineId": "E13",
+      "promptVi": "Hai tân ngữ của 给?",
+      "expectedVi": "你 người nhận, 一本书 vật. 给 động từ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC12",
+      "checkpointId": "R1-387-30",
+      "lineId": "D23",
+      "promptVi": "Người nhận và vật?",
+      "expectedVi": "我 và 这本书; không nhầm 给 là giới từ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    }
+  ],
+  "transferCards": [
+    {
+      "id": "P17-X1",
+      "planId": "P17",
+      "askerPrivate": {
+        "kind": "mood",
+        "questionLineIds": [
+          "D10"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "mood",
+        "reportsHappyToday": true
+      },
+      "fact": {
+        "kind": "mood",
+        "reportsHappyToday": true
+      },
+      "modelLineIds": [
+        "E01"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P17-X2",
+      "planId": "P17",
+      "askerPrivate": {
+        "kind": "mood",
+        "questionLineIds": [
+          "D10"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "mood",
+        "reportsHappyToday": false
+      },
+      "fact": {
+        "kind": "mood",
+        "reportsHappyToday": false
+      },
+      "modelLineIds": [
+        "D09"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P17-X3",
+      "planId": "P17",
+      "askerPrivate": {
+        "kind": "intention",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "intention",
+        "wantsLearnChinese": true
+      },
+      "fact": {
+        "kind": "intention",
+        "wantsLearnChinese": true
+      },
+      "modelLineIds": [
+        "E05"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P17-X4",
+      "planId": "P17",
+      "askerPrivate": {
+        "kind": "intention",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "intention",
+        "wantsLearnChinese": false
+      },
+      "fact": {
+        "kind": "intention",
+        "wantsLearnChinese": false
+      },
+      "modelLineIds": [
+        "D02"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P17-X5",
+      "planId": "P17",
+      "askerPrivate": {
+        "kind": "book-choice",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "book-choice",
+        "selectedBook": "A"
+      },
+      "fact": {
+        "kind": "book-choice",
+        "selectedBook": "A"
+      },
+      "modelLineIds": [
+        "E06"
+      ],
+      "openResponse": true,
+      "noteVi": "Chỉ vật đã chọn; không chấm câu nói đứng riêng.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng nhìn hai sách; A gần và B xa vai đáp. Chọn riêng, chỉ vật khi đáp.",
+        "items": [
+          {
+            "id": "A",
+            "descriptionVi": "Sách gần vai đáp"
+          },
+          {
+            "id": "B",
+            "descriptionVi": "Sách xa vai đáp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P17-X6",
+      "planId": "P17",
+      "askerPrivate": {
+        "kind": "book-choice",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "book-choice",
+        "selectedBook": "B"
+      },
+      "fact": {
+        "kind": "book-choice",
+        "selectedBook": "B"
+      },
+      "modelLineIds": [
+        "D04"
+      ],
+      "openResponse": true,
+      "noteVi": "Chỉ vật đã chọn; không chấm câu nói đứng riêng.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng nhìn hai sách; A gần và B xa vai đáp. Chọn riêng, chỉ vật khi đáp.",
+        "items": [
+          {
+            "id": "A",
+            "descriptionVi": "Sách gần vai đáp"
+          },
+          {
+            "id": "B",
+            "descriptionVi": "Sách xa vai đáp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P17-X7",
+      "planId": "P17",
+      "askerPrivate": {
+        "kind": "opinion",
+        "questionLineIds": [
+          "D05"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "opinion",
+        "reportedOpinion": "rất tốt"
+      },
+      "fact": {
+        "kind": "opinion",
+        "reportedOpinion": "rất tốt"
+      },
+      "modelLineIds": [
+        "E02"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P17-X8",
+      "planId": "P17",
+      "askerPrivate": {
+        "kind": "opinion",
+        "questionLineIds": [
+          "D05"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "opinion",
+        "reportedOpinion": "rất lớn"
+      },
+      "fact": {
+        "kind": "opinion",
+        "reportedOpinion": "rất lớn"
+      },
+      "modelLineIds": [
+        "D06"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P18-X1",
+      "planId": "P18",
+      "askerPrivate": {
+        "kind": "busy",
+        "questionLineIds": [
+          "D14"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "busy",
+        "reportsBusyToday": true
+      },
+      "fact": {
+        "kind": "busy",
+        "reportsBusyToday": true
+      },
+      "modelLineIds": [
+        "E12"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P18-X2",
+      "planId": "P18",
+      "askerPrivate": {
+        "kind": "busy",
+        "questionLineIds": [
+          "D14"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "busy",
+        "reportsBusyToday": false
+      },
+      "fact": {
+        "kind": "busy",
+        "reportsBusyToday": false
+      },
+      "modelLineIds": [
+        "D15"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P18-X3",
+      "planId": "P18",
+      "askerPrivate": {
+        "kind": "call-time",
+        "questionLineIds": [
+          "D16"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "call-time",
+        "plannedTime24": "20:00"
+      },
+      "fact": {
+        "kind": "call-time",
+        "plannedTime24": "20:00"
+      },
+      "modelLineIds": [
+        "D17"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P18-X4",
+      "planId": "P18",
+      "askerPrivate": {
+        "kind": "call-time",
+        "questionLineIds": [
+          "D16"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "call-time",
+        "plannedTime24": "21:00"
+      },
+      "fact": {
+        "kind": "call-time",
+        "plannedTime24": "21:00"
+      },
+      "modelLineIds": [
+        "D18"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện giả định, không suy thông tin ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P18-X5",
+      "planId": "P18",
+      "askerPrivate": {
+        "kind": "knowledge",
+        "questionLineIds": [
+          "D21"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "knowledge",
+        "reportsKnowing": true
+      },
+      "fact": {
+        "kind": "knowledge",
+        "reportsKnowing": true
+      },
+      "modelLineIds": [
+        "E16"
+      ],
+      "openResponse": true,
+      "noteVi": "Tự khai; không chấm âm/kiến thức thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng thấy 学; chỉ luyện truyền đạt tự khai biết hay không, không đo cách đọc.",
+        "items": [
+          {
+            "id": "C",
+            "hanzi": "学",
+            "officialNumber": 247
+          }
+        ]
+      }
+    },
+    {
+      "id": "P18-X6",
+      "planId": "P18",
+      "askerPrivate": {
+        "kind": "knowledge",
+        "questionLineIds": [
+          "D21"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "knowledge",
+        "reportsKnowing": false
+      },
+      "fact": {
+        "kind": "knowledge",
+        "reportsKnowing": false
+      },
+      "modelLineIds": [
+        "D22"
+      ],
+      "openResponse": true,
+      "noteVi": "Tự khai; không chấm âm/kiến thức thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng thấy 学; chỉ luyện truyền đạt tự khai biết hay không, không đo cách đọc.",
+        "items": [
+          {
+            "id": "C",
+            "hanzi": "学",
+            "officialNumber": 247
+          }
+        ]
+      }
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "hideModelsUntilAttempt": true,
+    "showBeforeAnswer": [
+      "askerPrivate",
+      "sharedScene"
+    ],
+    "hideBeforeAnswer": [
+      "responderPrivate",
+      "fact",
+      "modelLineIds",
+      "expected"
+    ],
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "instructionsVi": "Dữ kiện riêng bên đáp, chỉ câu hỏi/cảnh chung trước lượt, mẫu sau thử. Chấp nhận diễn đạt tương đương; cần chỉ sách đúng hoặc nêu A/B. Không dùng thông tin/call thật."
+  },
+  "readingCards": [
+    {
+      "id": "P17-R-A",
+      "planId": "P17",
+      "speaker": "A",
+      "lineIds": [
+        "E01",
+        "E05"
+      ],
+      "facts": {
+        "reportsHappyToday": true,
+        "wantsLearnChinese": true
+      },
+      "contextVi": "Hai lời tự khai cùng vai."
+    },
+    {
+      "id": "P17-R-B",
+      "planId": "P17",
+      "speaker": "A/B",
+      "lineIds": [
+        "D05",
+        "E02"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "questionTopic": "đánh giá trường",
+        "reportedOpinion": "rất tốt"
+      },
+      "contextVi": "A hỏi, B nêu ý kiến."
+    },
+    {
+      "id": "P18-R-A",
+      "planId": "P18",
+      "speaker": "A/B",
+      "lineIds": [
+        "D14",
+        "E12",
+        "D19"
+      ],
+      "speakerByLine": [
+        "A",
+        "B",
+        "B"
+      ],
+      "facts": {
+        "reportsBusyToday": true,
+        "plannedCallDay": "明天"
+      },
+      "contextVi": "B đáp rồi nêu dự định."
+    },
+    {
+      "id": "P18-R-B",
+      "planId": "P18",
+      "speaker": "A/B",
+      "lineIds": [
+        "D25",
+        "D26"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "questionTopic": "nghề giáo viên",
+        "reportsTeacher": true
+      },
+      "contextVi": "Cuộc gọi giả định."
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P17-R-A",
+      "field": "reportsHappyToday",
+      "promptVi": "A tự nói hôm nay có vui không?",
+      "expected": true,
+      "sourceLineIds": [
+        "E01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P17-R-A",
+      "field": "wantsLearnChinese",
+      "promptVi": "A muốn học tiếng Trung không?",
+      "expected": true,
+      "sourceLineIds": [
+        "E05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P17-R-A",
+      "field": "moodReason",
+      "promptVi": "Có biết lý do A vui không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E01",
+        "E05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P17-R-B",
+      "field": "questionTopic",
+      "promptVi": "A hỏi về điều gì?",
+      "expected": "đánh giá trường",
+      "sourceLineIds": [
+        "D05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P17-R-B",
+      "field": "reportedOpinion",
+      "promptVi": "B đánh giá trường ra sao?",
+      "expected": "rất tốt",
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P17-R-B",
+      "field": "schoolSize",
+      "promptVi": "Có biết trường lớn hay nhỏ không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D05",
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P18-R-A",
+      "field": "reportsBusyToday",
+      "promptVi": "B nói hôm nay có việc không?",
+      "expected": true,
+      "sourceLineIds": [
+        "E12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P18-R-A",
+      "field": "plannedCallDay",
+      "promptVi": "B dự định gọi lại hôm nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "D19"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P18-R-A",
+      "field": "plannedCallTime",
+      "promptVi": "Có biết giờ cụ thể không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D19"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P18-R-B",
+      "field": "questionTopic",
+      "promptVi": "A hỏi về nghề nào?",
+      "expected": "nghề giáo viên",
+      "sourceLineIds": [
+        "D25"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC11",
+      "cardId": "P18-R-B",
+      "field": "reportsTeacher",
+      "promptVi": "B tự khai là giáo viên không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D26"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC12",
+      "cardId": "P18-R-B",
+      "field": "teacherName",
+      "promptVi": "Có biết tên B không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D25",
+        "D26"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi",
+      "speakerByLine"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "meaningVi",
+      "sourceLineIds",
+      "lineContextVi",
+      "speechNoteVi",
+      "responderPrivate",
+      "modelLineIds"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "false là phủ định, null là không có dữ kiện. Lời tự khai/ý kiến/dự định không phải bằng chứng thực hiện; chấp nhận cùng nghĩa."
+  },
+  "contrastPractice": [
+    {
+      "id": "P17-C1",
+      "planId": "P17",
+      "lineIds": [
+        "E05",
+        "D13",
+        "D02"
+      ],
+      "promptVi": "想/要 có luôn loại trừ nhau?",
+      "expectedVi": "Không; E05/D13 có thể nêu ý muốn, D02 phủ định ý muốn.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P17-C2",
+      "planId": "P17",
+      "lineIds": [
+        "E03",
+        "D07"
+      ],
+      "promptVi": "对 giống chức năng không?",
+      "expectedVi": "E03 xác nhận đúng; D07 dẫn đối tượng.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P17-C3",
+      "planId": "P17",
+      "lineIds": [
+        "E07",
+        "D11",
+        "D12"
+      ],
+      "promptVi": "Phân biệt đừng làm, từ chối vật và yêu cầu làm.",
+      "expectedVi": "E07 đừng nói, D11 không muốn sách, D12 xin nói tiếng Trung.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P18-C1",
+      "planId": "P18",
+      "lineIds": [
+        "E08",
+        "D15",
+        "E12"
+      ],
+      "promptVi": "没事 có cùng nghĩa mọi cảnh?",
+      "expectedVi": "E08 đáp xin lỗi, D15 không bận hôm nay, E12 có việc.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P18-C2",
+      "planId": "P18",
+      "lineIds": [
+        "E14",
+        "D19",
+        "D20"
+      ],
+      "promptVi": "再/一下 đã chứng minh thực hiện chưa?",
+      "expectedVi": "Không; yêu cầu/dự định lặp và lượt ngắn.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P18-C3",
+      "planId": "P18",
+      "lineIds": [
+        "E13",
+        "D23",
+        "D24"
+      ],
+      "promptVi": "Ai nhận vật nào?",
+      "expectedVi": "你 nhận 一本书; 我 nhận 这本书; 你 nhận 这本书.",
+      "scorePolicy": "none"
+    }
+  ],
+  "review": {
+    "independent": "pending",
+    "rights": "pending",
+    "audio": "pending",
+    "device": "pending",
+    "owner": "pending",
+    "hanViet": "not-verified-not-required",
+    "actualLearnerEvidence": null
+  },
+  "sourceRecheck": {
+    "date": "2026-12-08",
+    "mode": "same-author-source-checked-draft-not-independent",
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "wordRows": 16,
+    "recognitionRows": 12,
+    "sharedWritingRows": 2,
+    "strokeCategoryRows": 2,
+    "method": "Actual local SHA-256, PDF80–87 text and 16 viewed crops, PDF356/357/377 text, PDF386/387 render and text, PDF6–8 and ability p1. 16 exact CEDICT entries + 喂 wei2 alternate. Selected 汉典 entries and stroke codes viewed. 不要 direct lookup inaccessible. No source bytes committed.",
+    "limits": [
+      "打电话 POS blank; preserve 1（4）/1（2） and parentheses, don't teach later-level functions.",
+      "PDF búyào/yíxià vs underlying CEDICT, 喂 wèi vs phone wei2, 知道 neutral variant: recorded not resolved as exclusive pronunciations.",
+      "喂1/再1/呢1/2/3 sense indices unresolved. T06.2/3 partial rehearsal; no CT17 or 59P/0S/0G change.",
+      "No independent, audio, learner, rights, IME, device or owner approval."
+    ]
+  },
+  "authorQa": {
+    "status": "actual-v8-structural-self-check-not-semantic-validation",
+    "jsonRoundTrip": true,
+    "sourceWordRows": 16,
+    "recognitionRows": 12,
+    "sharedWritingRows": 2,
+    "strokeCategoryRows": 2,
+    "lines": 44,
+    "lexicalPinyinProjections": 44,
+    "questionKeys": 16,
+    "roleCards": 14,
+    "roleContrastPairs": 7,
+    "readingCards": 4,
+    "readingChecks": 12,
+    "grammarChecks": 12,
+    "contrastCases": 6,
+    "negativeControlsRejected": 31,
+    "negativeControls": [
+      "approval",
+      "score",
+      "pin",
+      "hash",
+      "word order",
+      "POS blank",
+      "level label",
+      "alternate reading",
+      "locator",
+      "future token",
+      "Hanzi",
+      "Pinyin",
+      "sandhi",
+      "duplicate line",
+      "answer",
+      "options",
+      "recognition",
+      "stroke",
+      "assignment",
+      "audio",
+      "role exposure",
+      "role model",
+      "book selection",
+      "shared scene",
+      "unsupported reading",
+      "reading proof",
+      "reading exposure",
+      "grammar reference",
+      "review line",
+      "review gate",
+      "learner"
+    ],
+    "limits": "Ephemeral V8 structural check using actual local source row locators/word map and exact plan, hand-authored role and reading facts; not new CI checker or independent language/audio validation. First attempt failed missing 和/问题 in support map; added actual prior locators 78/220 and revalidated."
+  }
+}
