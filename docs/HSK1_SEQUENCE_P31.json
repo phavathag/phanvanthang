@@ -1,9 +1,9 @@
 {
   "format": "pvt-hsk1-sequence-lesson-draft-v1",
-  "status": "author-draft-not-imported",
+  "status": "author-reviewed-draft-not-imported",
   "approved": false,
   "scorePolicy": "none",
-  "baselineCommit": "7e251310a3c09a1beab9582072e52cf8c524d26c39a0d7b93d0ade6f9ae1976a",
+  "baselineCommit": "efbfa010451ab932b3dbc36ef65dd3834d1e628c32dc226aa896131f8d278e16",
   "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
   "priorDraftPins": {
     "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
@@ -25,7 +25,7 @@
   "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
   "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
   "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
-  "policyVi": "P31 5 mục cuối Sequence V1; 300/300 initial content by sequence, not approval. 6 nhận đọc/2 chữ viết chung HSK1–2. Dạng ly hợp tách minh họa riêng, không thêm mục từ. Không CT17/import/score.",
+  "policyVi": "P31 5 mục cuối Sequence V1; 300/300 initial content by sequence, not approval. 6 nhận đọc/2 chữ viết chung HSK1–2. Dạng ly hợp tách minh họa riêng, không thêm mục từ. Không CT17/import/score. R2: giữ toàn bộ ID/token/Hán/Pinyin cũ; hai demo hình thái có exampleParts kiểm tra riêng. Không nhập/chấm/đổi độ bao phủ.",
   "support": [],
   "words": [
     {
@@ -43,7 +43,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/工作",
       "meaningVi": "Làm việc; công việc, nghề.",
-      "usageVi": "Động từ 在公司工作 chỉ nơi làm việc; danh từ 做什么工作 hỏi nghề/công việc, 喜欢自己的工作 (giải thích nghĩa, 自己 không luyện) hỏi thích công việc. Không mở nghĩa máy hoạt động. 汉典 gōng zuò, giữ dạng PDF.",
+      "usageVi": "Động từ 在公司工作 nêu nơi làm; danh từ 做什么工作 hỏi nghề/công việc và 我喜欢我的工作 nêu sở thích. D34 có việc nhưng hôm nay không bận. Không mở nghĩa máy hoạt động; giữ PDF gōngzuò, 汉典 gōng zuò.",
       "review": "author-source-checked-draft"
     },
     {
@@ -61,7 +61,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/公司",
       "meaningVi": "Công ty.",
-      "usageVi": "在公司工作/在公司上班 chỉ nơi/đơn vị làm việc; không suy chủ sở hữu hoặc chức vụ. CEDICT ghi lượng từ 家; dùng 一家公司 nếu luyện đếm, không suy công ty là nhà.",
+      "usageVi": "公司 là công ty, CEDICT CL 家 và PDF386 专用名量词 家. 在公司工作 nêu nơi làm; 到公司 chỉ đích đã/được dự kiến đến tùy cảnh, không tự chứng minh quan hệ lao động. D33 一家公司 dùng 家 lượng từ, khác 家 nhà. Không suy sở hữu/chức vụ.",
       "review": "author-source-checked-draft"
     },
     {
@@ -79,7 +79,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/上班",
       "meaningVi": "Đi làm; bắt đầu làm việc, vào ca.",
-      "usageVi": "Trong lịch 上班 chỉ giờ bắt đầu ca; 去公司 chỉ việc đi đến công ty, chưa chắc vào ca. PDF386 liệt kê 离合词; dạng nguyên shàngbān, có thể tách 上了班 trong ngữ cảnh phù hợp. Không suy mọi người làm ở công ty.",
+      "usageVi": "汉典 phân biệt đi làm, bắt đầu làm và quan hệ lao động. E03/D20 mốc bắt đầu ca; E02 nơi làm; D38 去公司 nêu mốc đi, không giờ đến. D35–D37 hỏi/đáp lịch hôm nay; không đi làm hôm nay không đồng nghĩa không có việc. PDF386 离合词, shàngbān dạng nguyên; shàngle bān chỉ demo chèn 了.",
       "review": "author-source-checked-draft"
     },
     {
@@ -95,9 +95,9 @@
         "line": 2030,
         "readingRaw": "xia4 ban1"
       },
-      "chineseDictionaryUrl": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=26580",
+      "chineseDictionaryUrl": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=26580&la=0&powerMode=0",
       "meaningVi": "Tan làm, kết thúc ca làm việc.",
-      "usageVi": "下班 không đồng nghĩa 到家 hoặc 回家; sau tan làm có thể đi nơi khác. PDF386 离合词, dạng xiàbān giữ PDF; có thể tách 下了班. Chỉ nghĩa công việc, không nghĩa chuyến kế tiếp.",
+      "usageVi": "Tan làm/kết thúc ca trong lịch; MOE và CEDICT đối chiếu. D21 hai mốc tan và đến nhà; D39 đã tan làm nhưng vẫn ở công ty. Không suy giờ rời nơi làm/đến nhà, không suy thời lượng di chuyển. PDF386 离合词; xiàbān dạng nguyên, xiàle bān demo tách. Không mở nghĩa vận tải.",
       "review": "author-source-checked-draft"
     },
     {
@@ -115,7 +115,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/忙",
       "meaningVi": "Bận; bận làm việc gì đó.",
-      "usageVi": "很忙 tính từ vị ngữ; 正在忙 trong cảnh đang bận làm việc (không rõ việc nào), chức năng động từ theo PDF. 不忙 không đồng nghĩa không có việc làm hoặc đã tan ca. Không suy lý do, mức độ khách quan.",
+      "usageVi": "很忙 tính từ vị ngữ; 正在忙 có thể nói đang bận làm một việc chưa nêu. 汉典 có nghĩa động từ làm việc/việc gì đó; không khẳng định đó là công việc được trả lương. D34 có công việc và hôm nay không bận; D41 không vào ca hôm nay nhưng có nơi làm việc. Không suy nguyên nhân hoặc thất nghiệp.",
       "review": "author-source-checked-draft"
     }
   ],
@@ -592,7 +592,7 @@
       "pinyinOrthographyCandidate": "Wǒ zǎoshang bā diǎn dào gōngsī, zǎoshang jiǔ diǎn shàngbān.",
       "pinyinTeaching": "Wǒ zǎoshang bā diǎn dào gōngsī, zǎoshang jiǔ diǎn shàngbān.",
       "meaningVi": "Tôi đến công ty lúc 8 giờ sáng, bắt đầu làm lúc 9 giờ sáng.",
-      "contextVi": "Lịch giả định cùng buổi; đến nơi khác bắt đầu ca, không từ nối.",
+      "contextVi": "Hai mốc sáng trong lịch giả định; 到公司 chỉ nơi đến, không tự xác nhận nơi làm/quan hệ lao động. Chủ ngữ vế sau được lược; không suy giờ đến phải bằng giờ vào ca.",
       "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -617,7 +617,7 @@
       "pinyinOrthographyCandidate": "Wǒ xiàwǔ wǔ diǎn xiàbān, xiàwǔ liù diǎn dào jiā.",
       "pinyinTeaching": "Wǒ xiàwǔ wǔ diǎn xiàbān, xiàwǔ liù diǎn dào jiā.",
       "meaningVi": "Tôi tan làm lúc 5 giờ chiều, về đến nhà lúc 6 giờ chiều.",
-      "contextVi": "Hai mốc khác nhau trong cảnh, không suy thời lượng đi đường.",
+      "contextVi": "Khoảng cách hai mốc là 60 phút trong cảnh, nhưng không đủ dữ kiện tính thời gian thực đi đường vì không biết lúc rời nơi làm hoặc các điểm dừng.",
       "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -663,7 +663,7 @@
       "pinyinOrthographyCandidate": "Wǒ jīntiān hěn máng, wǒ míngtiān bù máng.",
       "pinyinTeaching": "Wǒ jīntiān hěn máng, wǒ míngtiān bù máng.",
       "meaningVi": "Hôm nay tôi rất bận, ngày mai tôi không bận.",
-      "contextVi": "Tình hình hai ngày theo lời nói, ngày mai là dự kiến.",
+      "contextVi": "Hôm nay và dự kiến ngày mai; không xác nhận tình trạng thực tế của ngày mai.",
       "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -705,7 +705,7 @@
       "pinyinOrthographyCandidate": "Wǒ zuótiān shàngbān le.",
       "pinyinTeaching": "Wǒ zuótiān shàngbān le.",
       "meaningVi": "Hôm qua tôi đã đi làm.",
-      "contextVi": "Câu tự báo hồi tưởng, 了 cuối câu tách; không biết giờ làm.",
+      "contextVi": "Hồi tưởng có 了 cuối câu, ứng viên viết tách. Không biết giờ hoặc nơi làm; SD01 tách hình thái trong một câu khác, không đổi nội dung D25.",
       "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -722,7 +722,7 @@
       "pinyinOrthographyCandidate": "Wǒ xiàbān le.",
       "pinyinTeaching": "Wǒ xiàbān le.",
       "meaningVi": "Tôi tan làm rồi.",
-      "contextVi": "Cảnh báo kết thúc ca, không suy về nhà.",
+      "contextVi": "Báo đã tan làm, 了 cuối câu; không suy rời công ty hay về đến nhà. SD02 là cảnh khác.",
       "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -823,7 +823,7 @@
       "pinyinOrthographyCandidate": "Wǒ míngtiān xiǎng qù gōngsī.",
       "pinyinTeaching": "Wǒ míngtiān xiǎng qù gōngsī.",
       "meaningVi": "Ngày mai tôi muốn đến công ty.",
-      "contextVi": "Ý muốn đi, không suy giờ hoặc mục đích vào ca.",
+      "contextVi": "Ý muốn đến công ty ngày mai; không chắc đó là đơn vị làm việc, không giờ đến/ca.",
       "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -847,7 +847,7 @@
       "pinyinOrthographyCandidate": "Wǒ xiàwǔ wǔ diǎn xiàbān, wǒ qù kàn diànyǐng.",
       "pinyinTeaching": "Wǒ xiàwǔ wǔ diǎn xiàbān, wǒ qù kàn diànyǐng.",
       "meaningVi": "Tôi tan làm lúc 5 giờ chiều, tôi đi xem phim.",
-      "contextVi": "Cảnh kể kế hoạch, không suy đã xem hoặc về nhà.",
+      "contextVi": "Kế hoạch trong cảnh: tan làm lúc 17:00 rồi đi xem phim; không tự suy đã xem hoặc về nhà.",
       "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -867,8 +867,212 @@
       "pinyinOrthographyCandidate": "Wǒ zài yī jiā gōngsī gōngzuò.",
       "pinyinTeaching": "Wǒ zài yī jiā gōngsī gōngzuò.",
       "meaningVi": "Tôi làm việc ở một công ty.",
-      "contextVi": "家 lượng từ cho 公司; 一 giữ thanh từ điển, biến điệu chưa audio.",
-      "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
+      "contextVi": "家 ở đây là lượng từ cho 公司 (PDF386; CEDICT dòng 11829). Chính tả yī jiā; khi nói 一 trước thanh 1 thường yì, chưa audio. Không coi là một chữ viết chung mới.",
+      "speechNoteVi": "GB/T 16159-2012 6.5.2: chính tả thường giữ thanh gốc yī; trong dạy phát âm có thể ghi yì trước jiā (thanh 1); không sửa token chính tả hoặc chấm phát âm.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D34",
+      "tokens": [
+        221,
+        272,
+        63,
+        62,
+        "，",
+        94,
+        13,
+        118,
+        "。"
+      ],
+      "hanzi": "我在公司工作，今天不忙。",
+      "pinyinOrthographyCandidate": "Wǒ zài gōngsī gōngzuò, jīntiān bù máng.",
+      "pinyinTeaching": "Wǒ zài gōngsī gōngzuò, jīntiān bù máng.",
+      "meaningVi": "Tôi làm việc ở công ty, hôm nay không bận.",
+      "contextVi": "Nơi làm được nói rõ; mức bận hôm nay không suy đã tan ca.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D35",
+      "tokens": [
+        146,
+        94,
+        176,
+        115,
+        "？"
+      ],
+      "hanzi": "你今天上班吗？",
+      "pinyinOrthographyCandidate": "Nǐ jīntiān shàngbān ma?",
+      "pinyinTeaching": "Nǐ jīntiān shàngbān ma?",
+      "meaningVi": "Hôm nay bạn có đi làm không?",
+      "contextVi": "Hỏi lịch làm trong ngày giả định; không hỏi nghề/vị trí hoặc việc đã hoàn thành.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D36",
+      "tokens": [
+        221,
+        94,
+        176,
+        "。"
+      ],
+      "hanzi": "我今天上班。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān shàngbān.",
+      "pinyinTeaching": "Wǒ jīntiān shàngbān.",
+      "meaningVi": "Hôm nay tôi đi làm.",
+      "contextVi": "Lịch hôm nay; không suy đã đến nơi, giờ vào ca hoặc đang làm.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D37",
+      "tokens": [
+        221,
+        94,
+        13,
+        176,
+        "。"
+      ],
+      "hanzi": "我今天不上班。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān bù shàngbān.",
+      "pinyinTeaching": "Wǒ jīntiān bù shàngbān.",
+      "meaningVi": "Hôm nay tôi không đi làm.",
+      "contextVi": "Lịch hôm nay; không suy không có việc làm.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D38",
+      "tokens": [
+        221,
+        275,
+        2,
+        33,
+        167,
+        63,
+        "，",
+        95,
+        33,
+        176,
+        "。"
+      ],
+      "hanzi": "我早上八点去公司，九点上班。",
+      "pinyinOrthographyCandidate": "Wǒ zǎoshang bā diǎn qù gōngsī, jiǔ diǎn shàngbān.",
+      "pinyinTeaching": "Wǒ zǎoshang bā diǎn qù gōngsī, jiǔ diǎn shàngbān.",
+      "meaningVi": "Tôi đi đến công ty lúc 8 giờ sáng, bắt đầu làm lúc 9 giờ.",
+      "contextVi": "Kế hoạch sáng cùng cảnh; vế sau kế thừa buổi sáng; mốc đi không phải giờ đến; không khẳng định đã thực hiện.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D39",
+      "tokens": [
+        221,
+        227,
+        108,
+        "，",
+        232,
+        272,
+        63,
+        "。"
+      ],
+      "hanzi": "我下班了，现在在公司。",
+      "pinyinOrthographyCandidate": "Wǒ xiàbān le, xiànzài zài gōngsī.",
+      "pinyinTeaching": "Wǒ xiàbān le, xiànzài zài gōngsī.",
+      "meaningVi": "Tôi tan làm rồi, hiện đang ở công ty.",
+      "contextVi": "Cùng người, đã kết thúc ca nhưng chưa về nhà trong cảnh; không suy thời điểm rời công ty.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D40",
+      "tokens": [
+        221,
+        130,
+        13,
+        176,
+        "。"
+      ],
+      "hanzi": "我明天不上班。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān bù shàngbān.",
+      "pinyinTeaching": "Wǒ míngtiān bù shàngbān.",
+      "meaningVi": "Ngày mai tôi không đi làm.",
+      "contextVi": "Lịch dự kiến ngày mai; không suy ngày hôm nay, lý do hoặc mất việc.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D41",
+      "tokens": [
+        221,
+        272,
+        261,
+        62,
+        "，",
+        94,
+        13,
+        176,
+        "。"
+      ],
+      "hanzi": "我在医院工作，今天不上班。",
+      "pinyinOrthographyCandidate": "Wǒ zài yīyuàn gōngzuò, jīntiān bù shàngbān.",
+      "pinyinTeaching": "Wǒ zài yīyuàn gōngzuò, jīntiān bù shàngbān.",
+      "meaningVi": "Tôi làm việc ở bệnh viện, hôm nay không đi làm.",
+      "contextVi": "Nơi làm và lịch hôm nay khác thông tin; không suy nghề cụ thể hoặc vị trí hiện tại.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D42",
+      "tokens": [
+        221,
+        3,
+        188,
+        260,
+        "，",
+        114,
+        188,
+        107,
+        "。"
+      ],
+      "hanzi": "我爸爸是医生，妈妈是老师。",
+      "pinyinOrthographyCandidate": "Wǒ bàba shì yīshēng, māma shì lǎoshī.",
+      "pinyinTeaching": "Wǒ bàba shì yīshēng, māma shì lǎoshī.",
+      "meaningVi": "Bố tôi là bác sĩ, mẹ là giáo viên.",
+      "contextVi": "T14.3: giới thiệu nghề gia đình trong vai giả định; không suy nơi làm/giờ.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D43",
+      "tokens": [
+        221,
+        188,
+        260,
+        "，",
+        221,
+        272,
+        261,
+        62,
+        "。"
+      ],
+      "hanzi": "我是医生，我在医院工作。",
+      "pinyinOrthographyCandidate": "Wǒ shì yīshēng, wǒ zài yīyuàn gōngzuò.",
+      "pinyinTeaching": "Wǒ shì yīshēng, wǒ zài yīyuàn gōngzuò.",
+      "meaningVi": "Tôi là bác sĩ, tôi làm việc ở bệnh viện.",
+      "contextVi": "T14.3: giới thiệu nghề và nơi làm của cùng nhân vật giả định; không suy chuyên khoa hoặc giờ.",
+      "speechNoteVi": "Thanh gốc, ranh giới ứng viên theo PDF; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
     }
@@ -883,7 +1087,7 @@
       "pinyinOrthographyCandidate": "Lǎoshī",
       "pinyinTeaching": "Lǎoshī",
       "meaningVi": "Giáo viên",
-      "contextVi": "Nhãn nghề giả định.",
+      "contextVi": "Nhãn nghề cùng phiếu giả định R01–R04, không phải hồ sơ thật.",
       "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
       "lineKind": "guided-label",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -965,7 +1169,7 @@
       "pinyinOrthographyCandidate": "Shàngbān: zǎoshang jiǔ diǎn",
       "pinyinTeaching": "Shàngbān: zǎoshang jiǔ diǎn",
       "meaningVi": "Bắt đầu làm: 9 giờ sáng",
-      "contextVi": "Mốc trong phiếu R05–R06, không suy giờ tan.",
+      "contextVi": "Giờ bắt đầu theo phiếu R05–R06; không lấy nghề/giờ tan từ phiếu khác.",
       "speechNoteVi": "Thanh gốc và ranh giới từ ứng viên theo PDF; chưa audio.",
       "lineKind": "guided-label",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -982,7 +1186,7 @@
         "上班"
       ],
       "correctIndex": 0,
-      "feedbackVi": "Làm việc; công việc, nghề. Động từ 在公司工作 chỉ nơi làm việc; danh từ 做什么工作 hỏi nghề/công việc, 喜欢自己的工作 (giải thích nghĩa, 自己 không luyện) hỏi thích công việc. Không mở nghĩa máy hoạt động. 汉典 gōng zuò, giữ dạng PDF.",
+      "feedbackVi": "Làm việc; công việc, nghề. Động từ 在公司工作 nêu nơi làm; danh từ 做什么工作 hỏi nghề/công việc và 我喜欢我的工作 nêu sở thích. D34 có việc nhưng hôm nay không bận. Không mở nghĩa máy hoạt động; giữ PDF gōngzuò, 汉典 gōng zuò.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     },
@@ -996,7 +1200,7 @@
         "工作"
       ],
       "correctIndex": 1,
-      "feedbackVi": "Công ty. 在公司工作/在公司上班 chỉ nơi/đơn vị làm việc; không suy chủ sở hữu hoặc chức vụ. CEDICT ghi lượng từ 家; dùng 一家公司 nếu luyện đếm, không suy công ty là nhà.",
+      "feedbackVi": "Công ty. 公司 là công ty, CEDICT CL 家 và PDF386 专用名量词 家. 在公司工作 nêu nơi làm; 到公司 chỉ đích đã/được dự kiến đến tùy cảnh, không tự chứng minh quan hệ lao động. D33 一家公司 dùng 家 lượng từ, khác 家 nhà. Không suy sở hữu/chức vụ.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     },
@@ -1010,7 +1214,7 @@
         "上班"
       ],
       "correctIndex": 2,
-      "feedbackVi": "Đi làm; bắt đầu làm việc, vào ca. Trong lịch 上班 chỉ giờ bắt đầu ca; 去公司 chỉ việc đi đến công ty, chưa chắc vào ca. PDF386 liệt kê 离合词; dạng nguyên shàngbān, có thể tách 上了班 trong ngữ cảnh phù hợp. Không suy mọi người làm ở công ty.",
+      "feedbackVi": "Đi làm; bắt đầu làm việc, vào ca. 汉典 phân biệt đi làm, bắt đầu làm và quan hệ lao động. E03/D20 mốc bắt đầu ca; E02 nơi làm; D38 去公司 nêu mốc đi, không giờ đến. D35–D37 hỏi/đáp lịch hôm nay; không đi làm hôm nay không đồng nghĩa không có việc. PDF386 离合词, shàngbān dạng nguyên; shàngle bān chỉ demo chèn 了.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     },
@@ -1024,7 +1228,7 @@
         "下课"
       ],
       "correctIndex": 0,
-      "feedbackVi": "Tan làm, kết thúc ca làm việc. 下班 không đồng nghĩa 到家 hoặc 回家; sau tan làm có thể đi nơi khác. PDF386 离合词, dạng xiàbān giữ PDF; có thể tách 下了班. Chỉ nghĩa công việc, không nghĩa chuyến kế tiếp.",
+      "feedbackVi": "Tan làm, kết thúc ca làm việc. Tan làm/kết thúc ca trong lịch; MOE và CEDICT đối chiếu. D21 hai mốc tan và đến nhà; D39 đã tan làm nhưng vẫn ở công ty. Không suy giờ rời nơi làm/đến nhà, không suy thời lượng di chuyển. PDF386 离合词; xiàbān dạng nguyên, xiàle bān demo tách. Không mở nghĩa vận tải.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     },
@@ -1038,7 +1242,7 @@
         "热"
       ],
       "correctIndex": 1,
-      "feedbackVi": "Bận; bận làm việc gì đó. 很忙 tính từ vị ngữ; 正在忙 trong cảnh đang bận làm việc (không rõ việc nào), chức năng động từ theo PDF. 不忙 không đồng nghĩa không có việc làm hoặc đã tan ca. Không suy lý do, mức độ khách quan.",
+      "feedbackVi": "Bận; bận làm việc gì đó. 很忙 tính từ vị ngữ; 正在忙 có thể nói đang bận làm một việc chưa nêu. 汉典 có nghĩa động từ làm việc/việc gì đó; không khẳng định đó là công việc được trả lương. D34 có công việc và hôm nay không bận; D41 không vào ca hôm nay nhưng có nơi làm việc. Không suy nguyên nhân hoặc thất nghiệp.",
       "mode": "written-recognition",
       "scorePolicy": "none"
     }
@@ -1127,7 +1331,7 @@
           "R1-386-06",
           "R1-388-01"
         ],
-        "noteVi": "R1-386-06 离合词: chỉ dạng nguyên và hai demo tách có 了; R1-388-01 不用关联词语的复句: hai vế chủ-vị không nối; không áp mọi dấu phẩy hoặc suy nhân quả. PDF không cho mẫu câu cụ thể cho checkpoint 388-01; mẫu tự biên soạn."
+        "noteVi": "R1-386-06 离合词: chỉ dạng nguyên và hai demo tách có 了; R1-388-01 不用关联词语的复句: hai vế chủ-vị không nối; không áp mọi dấu phẩy hoặc suy nhân quả. PDF không cho mẫu câu cụ thể cho checkpoint 388-01; mẫu tự biên soạn. R2: vế sau có thể lược chủ ngữ; tách demo hình thái có ví dụ chiếu parts riêng; không coi mọi dấu phẩy là câu ghép."
       },
       "grammarCheckIds": [
         "GC01",
@@ -1174,7 +1378,17 @@
         "D30",
         "D31",
         "D32",
-        "D33"
+        "D33",
+        "D34",
+        "D35",
+        "D36",
+        "D37",
+        "D38",
+        "D39",
+        "D40",
+        "D41",
+        "D42",
+        "D43"
       ],
       "readingLineIds": [
         "R01",
@@ -1193,7 +1407,12 @@
         "P31-R-F",
         "P31-R-G",
         "P31-R-H",
-        "P31-R-I"
+        "P31-R-I",
+        "P31-R-J",
+        "P31-R-K",
+        "P31-R-L",
+        "P31-R-M",
+        "P31-R-N"
       ],
       "listening": {
         "audio": null,
@@ -1235,13 +1454,23 @@
           "D30",
           "D31",
           "D32",
-          "D33"
+          "D33",
+          "D34",
+          "D35",
+          "D36",
+          "D37",
+          "D38",
+          "D39",
+          "D40",
+          "D41",
+          "D42",
+          "D43"
         ],
         "mode": "script-only",
         "noScore": true
       },
       "openPractice": {
-        "promptVi": "Vai giả định hỏi nghề, nơi làm, giờ bắt đầu/tan, sở thích. Nói hai vế không dùng từ nối; đọc phiếu giờ làm; nhận đọc 6 chữ và chép tự chọn 工/作. Không thu công việc thật.",
+        "promptVi": "Vai giả định hỏi nghề, nơi làm, giờ bắt đầu/tan, sở thích. Nói hai vế không dùng từ nối; đọc phiếu giờ làm; nhận đọc 6 chữ và chép tự chọn 工/作. Không thu công việc thật. Giới thiệu 2 thông tin nghề/nơi làm trong một vai (D43); giới thiệu nghề gia đình D42 độc lập với D22.",
         "scorePolicy": "none",
         "actualLearnerEvidence": null
       },
@@ -1255,7 +1484,12 @@
         "P31-C7",
         "P31-C8",
         "P31-C9",
-        "P31-C10"
+        "P31-C10",
+        "P31-C11",
+        "P31-C12",
+        "P31-C13",
+        "P31-C14",
+        "P31-C15"
       ]
     }
   ],
@@ -1264,8 +1498,8 @@
       "id": "GC01",
       "checkpointId": "R1-386-06",
       "lineId": "E03",
-      "promptVi": "上班 có thuộc 离合词 trong PDF386 không?",
-      "expectedVi": "Có, nguyên dạng 上班; nghĩa trong cảnh bắt đầu ca.",
+      "promptVi": "Trong E03, 上班 nêu điều gì? Khi chèn 了 trong SD01, hình thức nào thay đổi?",
+      "expectedVi": "E03 nêu giờ bắt đầu ca; SD01 tách 上–班 để chèn 了, vẫn cùng mục từ. PDF386 xếp vào 离合词; không học bằng cách nhớ số trang.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -1274,8 +1508,8 @@
       "id": "GC02",
       "checkpointId": "R1-386-06",
       "lineId": "E04",
-      "promptVi": "下班 có đồng nghĩa 到家 không?",
-      "expectedVi": "Không, kết thúc ca khác đến nhà.",
+      "promptVi": "E04 và D26 nói việc gì? Có thể nói 下了班 trong SD02 không?",
+      "expectedVi": "Tan làm; SD02 là mẫu tách trong cảnh kể trình tự. Không đồng nghĩa 到家. Ứng viên xiàle bān.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -1327,7 +1561,7 @@
       "checkpointId": "R1-388-01",
       "lineId": "D20",
       "promptVi": "Hai vế nói hai sự việc nào?",
-      "expectedVi": "Đến công ty và bắt đầu ca; không từ nối. Không suy hai giờ phải trùng.",
+      "expectedVi": "Vế 1 đến công ty, vế 2 bắt đầu làm; vế 2 lược chủ ngữ cùng người. Không dùng từ nối, không suy quan hệ lao động chỉ từ 到公司.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -1337,7 +1571,7 @@
       "checkpointId": "R1-388-01",
       "lineId": "D21",
       "promptVi": "Có đủ dữ kiện nói đi đường đúng một giờ không?",
-      "expectedVi": "Không. Hai mốc tan làm và đến nhà; chưa biết lúc rời nơi làm hoặc dừng ở đâu.",
+      "expectedVi": "Khoảng cách giữa 17:00 và 18:00 là 60 phút, nhưng chưa biết lúc rời nơi làm hoặc thời gian dừng; không tính chính xác thời gian đi đường.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -1357,7 +1591,7 @@
       "checkpointId": "R1-388-01",
       "lineId": "E01",
       "promptVi": "E01 có phải câu ghép chỉ vì có nơi và hành động không?",
-      "expectedVi": "Không, E01 là một vế chủ-vị; D22 có hai vế. Không nhận diện câu ghép chỉ bằng dấu phẩy.",
+      "expectedVi": "E01 là một vế chủ–vị có trạng ngữ nơi chốn; D22 có hai vế. Không nhận diện câu ghép chỉ bằng số hành động hoặc dấu phẩy.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -1384,7 +1618,18 @@
       "scorePolicy": "none",
       "audio": null,
       "sourceCheckpoint": "R1-386-06",
-      "orthographyRule": "GB/T 16159-2012 6.1.2.1, 6.1.2.3; 了 động thái gắn động tố, phần sau tách; teaching chỉ chiếu hình vị."
+      "orthographyRule": "GB/T 16159-2012 6.1.2.1 (aspect), 6.1.2.2 (final 了), 6.1.2.3 (inserted verb-object components); teaching separates morphemes only. Example parts are source IDs plus a bounded split reference, not new ordinary lexical tokens.",
+      "exampleParts": [
+        221,
+        297,
+        {
+          "splitDemoId": "SD01"
+        },
+        "，",
+        94,
+        246,
+        "。"
+      ]
     },
     {
       "id": "SD02",
@@ -1406,7 +1651,19 @@
       "scorePolicy": "none",
       "audio": null,
       "sourceCheckpoint": "R1-386-06",
-      "orthographyRule": "GB/T 16159-2012 6.1.2.1, 6.1.2.3; 了 động thái gắn động tố, phần sau tách; teaching chỉ chiếu hình vị."
+      "orthographyRule": "GB/T 16159-2012 6.1.2.1 (aspect), 6.1.2.2 (final 了), 6.1.2.3 (inserted verb-object components); teaching separates morphemes only. Example parts are source IDs plus a bounded split reference, not new ordinary lexical tokens.",
+      "exampleParts": [
+        221,
+        {
+          "splitDemoId": "SD02"
+        },
+        "，",
+        81,
+        86,
+        99,
+        190,
+        "。"
+      ]
     }
   ],
   "transferCards": [
@@ -1841,6 +2098,60 @@
       "sharedScene": {
         "contextVi": "Kế hoạch ngày mai, chưa thực hiện."
       }
+    },
+    {
+      "id": "P31-X17",
+      "planId": "P31",
+      "askerPrivate": {
+        "kind": "today-work-schedule",
+        "questionLineIds": [
+          "D35"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "today-work-schedule",
+        "scheduledWorkToday": true
+      },
+      "fact": {
+        "kind": "today-work-schedule",
+        "scheduledWorkToday": true
+      },
+      "modelLineIds": [
+        "D36"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, không thu dữ liệu thật; câu tương đương được chấp nhận.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ lịch đi làm hôm nay, không phải tình trạng việc làm hoặc đã đến nơi."
+      }
+    },
+    {
+      "id": "P31-X18",
+      "planId": "P31",
+      "askerPrivate": {
+        "kind": "today-work-schedule",
+        "questionLineIds": [
+          "D35"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "today-work-schedule",
+        "scheduledWorkToday": false
+      },
+      "fact": {
+        "kind": "today-work-schedule",
+        "scheduledWorkToday": false
+      },
+      "modelLineIds": [
+        "D37"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, không thu dữ liệu thật; câu tương đương được chấp nhận.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ lịch đi làm hôm nay, không phải tình trạng việc làm hoặc đã đến nơi."
+      }
     }
   ],
   "transferPolicy": {
@@ -1859,7 +2170,7 @@
     "audio": null,
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "instructionsVi": "Vai giả định, dữ kiện riêng/mẫu ẩn trước lượt. Chấp nhận câu tương đương; không thu nghề, nơi làm, giờ làm thật. Giờ ca khác giờ đến/về nhà."
+    "instructionsVi": "Vai giả định, dữ kiện riêng/mẫu ẩn trước lượt. Chấp nhận câu tương đương; không thu nghề, nơi làm, giờ làm thật. Giờ ca khác giờ đến/về nhà. Phân biệt lịch hôm nay với việc đã đến nơi, không suy mất việc từ 不上班."
   },
   "readingCards": [
     {
@@ -1890,10 +2201,10 @@
       "facts": {
         "arrivalTime24": "08:00",
         "startTime24": "09:00",
-        "workplace": "公司"
+        "arrivalPlace": "公司"
       },
       "contextVi": "A nêu hai mốc sáng trong lịch giả định.",
-      "reviewNoteVi": "Đến nơi khác vào ca.",
+      "reviewNoteVi": "Đến công ty khác vào ca; không đủ dữ kiện xác nhận công ty là đơn vị làm việc của A.",
       "speakerByLine": [
         "A"
       ]
@@ -1910,7 +2221,7 @@
         "homeArrivalTime24": "18:00"
       },
       "contextVi": "A nêu hai mốc chiều.",
-      "reviewNoteVi": "Không biết lúc rời nơi làm hay thời lượng đi đường.",
+      "reviewNoteVi": "Hai mốc cách nhau 60 phút; chưa biết lúc rời nơi làm hoặc thời gian thực đi đường.",
       "speakerByLine": [
         "A"
       ]
@@ -2036,10 +2347,96 @@
         "busyTomorrow": false
       },
       "contextVi": "A nói hôm nay và dự kiến ngày mai.",
-      "reviewNoteVi": "Ngày mai là lời dự kiến, không bảo đảm sẽ xảy ra.",
+      "reviewNoteVi": "Ngày mai là lời dự kiến, chưa biết thực tế; false ở đây phủ định dự kiến bận, không phủ định sự kiện tương lai.",
       "speakerByLine": [
         "A"
       ]
+    },
+    {
+      "id": "P31-R-J",
+      "planId": "P31",
+      "speaker": "A",
+      "speakerByLine": [
+        "A"
+      ],
+      "lineIds": [
+        "D34"
+      ],
+      "facts": {
+        "workplace": "公司",
+        "busyToday": false
+      },
+      "contextVi": "A nói về nơi làm và mức bận trong ngày.",
+      "reviewNoteVi": "Không biết giờ ca hoặc đang làm không."
+    },
+    {
+      "id": "P31-R-K",
+      "planId": "P31",
+      "speaker": "A",
+      "speakerByLine": [
+        "A"
+      ],
+      "lineIds": [
+        "D38"
+      ],
+      "facts": {
+        "goingTime24": "08:00",
+        "startTime24": "09:00",
+        "destination": "公司"
+      },
+      "contextVi": "A nêu lịch dự định trong cùng buổi sáng.",
+      "reviewNoteVi": "Mốc đi khác giờ đến; chưa xác nhận đã thực hiện."
+    },
+    {
+      "id": "P31-R-L",
+      "planId": "P31",
+      "speaker": "A",
+      "speakerByLine": [
+        "A"
+      ],
+      "lineIds": [
+        "D39"
+      ],
+      "facts": {
+        "shiftEnded": true,
+        "currentLocation": "公司"
+      },
+      "contextVi": "A nói sau khi kết thúc ca trong tình huống giả định.",
+      "reviewNoteVi": "Đã tan ca nhưng hiện còn ở công ty, không biết giờ về nhà."
+    },
+    {
+      "id": "P31-R-M",
+      "planId": "P31",
+      "speaker": "A",
+      "speakerByLine": [
+        "A"
+      ],
+      "lineIds": [
+        "D41"
+      ],
+      "facts": {
+        "workplace": "医院",
+        "scheduledWorkToday": false
+      },
+      "contextVi": "A nói về nơi làm và lịch hôm nay.",
+      "reviewNoteVi": "Không suy nghề hay vị trí hiện tại."
+    },
+    {
+      "id": "P31-R-N",
+      "planId": "P31",
+      "speaker": "A",
+      "speakerByLine": [
+        "A"
+      ],
+      "lineIds": [
+        "D42"
+      ],
+      "facts": {
+        "fatherJob": "医生",
+        "motherJob": "老师"
+      },
+      "contextVi": "A giới thiệu nghề bố mẹ trong cảnh riêng.",
+      "reviewNoteVi": "Không liên kết với nơi làm ở D22."
     }
   ],
   "readingChecks": [
@@ -2109,8 +2506,8 @@
     {
       "id": "RC06",
       "cardId": "P31-R-B",
-      "field": "workplace",
-      "promptVi": "Nơi nào được nêu?",
+      "field": "arrivalPlace",
+      "promptVi": "Nơi đến được nêu là đâu?",
       "expected": "公司",
       "sourceLineIds": [
         "D20"
@@ -2411,6 +2808,234 @@
       ],
       "mode": "reading-open-fact",
       "scorePolicy": "none"
+    },
+    {
+      "id": "RC30",
+      "cardId": "P31-R-B",
+      "field": "workplace",
+      "promptVi": "Có đủ dữ kiện xác nhận công ty là đơn vị làm việc của A không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D20"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC31",
+      "cardId": "P31-R-J",
+      "field": "workplace",
+      "promptVi": "A làm ở đâu?",
+      "expected": "公司",
+      "sourceLineIds": [
+        "D34"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC32",
+      "cardId": "P31-R-J",
+      "field": "busyToday",
+      "promptVi": "Hôm nay A bận không?",
+      "expected": false,
+      "sourceLineIds": [
+        "D34"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC33",
+      "cardId": "P31-R-J",
+      "field": "workingNow",
+      "promptVi": "Có biết A đang làm việc không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D34"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC34",
+      "cardId": "P31-R-K",
+      "field": "goingTime24",
+      "promptVi": "Mốc dự định đi (24h)?",
+      "expected": "08:00",
+      "sourceLineIds": [
+        "D38"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC35",
+      "cardId": "P31-R-K",
+      "field": "startTime24",
+      "promptVi": "Mốc bắt đầu làm (24h)?",
+      "expected": "09:00",
+      "sourceLineIds": [
+        "D38"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC36",
+      "cardId": "P31-R-K",
+      "field": "destination",
+      "promptVi": "Đích đi đâu?",
+      "expected": "公司",
+      "sourceLineIds": [
+        "D38"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC37",
+      "cardId": "P31-R-K",
+      "field": "arrivalTime24",
+      "promptVi": "Có biết giờ đến công ty không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D38"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC38",
+      "cardId": "P31-R-L",
+      "field": "shiftEnded",
+      "promptVi": "A đã tan làm chưa?",
+      "expected": true,
+      "sourceLineIds": [
+        "D39"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC39",
+      "cardId": "P31-R-L",
+      "field": "currentLocation",
+      "promptVi": "Hiện A ở đâu?",
+      "expected": "公司",
+      "sourceLineIds": [
+        "D39"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC40",
+      "cardId": "P31-R-L",
+      "field": "homeArrivalTime24",
+      "promptVi": "Có biết giờ đến nhà không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D39"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC41",
+      "cardId": "P31-R-M",
+      "field": "workplace",
+      "promptVi": "A làm ở đâu?",
+      "expected": "医院",
+      "sourceLineIds": [
+        "D41"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC42",
+      "cardId": "P31-R-M",
+      "field": "scheduledWorkToday",
+      "promptVi": "Theo lịch A có đi làm hôm nay không?",
+      "expected": false,
+      "sourceLineIds": [
+        "D41"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC43",
+      "cardId": "P31-R-M",
+      "field": "job",
+      "promptVi": "Có biết nghề cụ thể không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D41"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC44",
+      "cardId": "P31-R-M",
+      "field": "currentLocation",
+      "promptVi": "Có biết hiện ở đâu không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D41"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC45",
+      "cardId": "P31-R-N",
+      "field": "fatherJob",
+      "promptVi": "Bố làm nghề gì?",
+      "expected": "医生",
+      "sourceLineIds": [
+        "D42"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC46",
+      "cardId": "P31-R-N",
+      "field": "motherJob",
+      "promptVi": "Mẹ làm nghề gì?",
+      "expected": "老师",
+      "sourceLineIds": [
+        "D42"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC47",
+      "cardId": "P31-R-N",
+      "field": "fatherWorkplace",
+      "promptVi": "Có biết bố làm ở đâu không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D42"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC48",
+      "cardId": "P31-R-N",
+      "field": "motherWorkplace",
+      "promptVi": "Có biết mẹ làm ở đâu không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D42"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
     }
   ],
   "readingPolicy": {
@@ -2439,7 +3064,7 @@
     ],
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "noteVi": "Chỉ Hán/cảnh ngắn/người nói/nhãn trước lượt; ẩn reviewNoteVi, facts, Pinyin, đáp án. Các phiếu độc lập; false phủ định, null thiếu dữ kiện; không suy giờ nghỉ, thời lượng đi đường."
+    "noteVi": "Chỉ Hán/cảnh ngắn/người nói/nhãn trước lượt; ẩn reviewNoteVi, facts, Pinyin, đáp án. Các phiếu độc lập; false phủ định, null thiếu dữ kiện; không suy giờ nghỉ, thời lượng đi đường. R2 RC06 arrivalPlace thay workplace, RC30 thiếu dữ kiện workplace; phân biệt 60 phút giữa mốc với thời gian thực đi đường, dự kiến ngày mai với thực tế. D22/D42 độc lập."
   },
   "contrastPractice": [
     {
@@ -2562,6 +3187,68 @@
       "promptVi": "Hai phiếu có cùng người hay cùng giờ tan không?",
       "expectedVi": "Không có dữ kiện nối hai phiếu; phiếu H không có giờ tan, không mượn từ phiếu G.",
       "scorePolicy": "none"
+    },
+    {
+      "id": "P31-C11",
+      "planId": "P31",
+      "lineIds": [
+        "D20",
+        "D38",
+        "D31"
+      ],
+      "promptVi": "到公司 và 去公司 có cho cùng loại mốc giờ không?",
+      "expectedVi": "D20 giờ đến, D38 giờ đi theo kế hoạch, D31 chỉ ý muốn đi. Không suy cùng chuyến hay giờ đến = giờ bắt đầu.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P31-C12",
+      "planId": "P31",
+      "lineIds": [
+        "D26",
+        "D39",
+        "D21"
+      ],
+      "promptVi": "Đã tan làm có thể vẫn ở công ty không?",
+      "expectedVi": "Có, D39 nói rõ. D21 hai mốc cách 60 phút nhưng không suy thời lượng đi đường.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P31-C13",
+      "planId": "P31",
+      "lineIds": [
+        "D34",
+        "D35",
+        "D36",
+        "D37",
+        "D40",
+        "D41"
+      ],
+      "promptVi": "Không bận, không đi làm hôm nay, không đi làm ngày mai và không có việc có giống nhau không?",
+      "expectedVi": "Không. D34 có công việc và không bận; D35–D37 lịch hôm nay, D40 dự kiến ngày mai; D41 nơi làm đã nêu dù hôm nay không đi làm.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P31-C14",
+      "planId": "P31",
+      "lineIds": [
+        "D22",
+        "D42",
+        "D43"
+      ],
+      "promptVi": "Nơi làm có tự xác định nghề không?",
+      "expectedVi": "D22 chỉ nơi làm; D42 nghề trong cảnh riêng; D43 nói rõ cả nghề và nơi làm. Không ghép D22 với D42.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P31-C15",
+      "planId": "P31",
+      "lineIds": [
+        "D33",
+        "D18"
+      ],
+      "promptVi": "家 và 一 trong 一家公司 được dùng thế nào?",
+      "expectedVi": "家 lượng từ ở D33, nhà ở D18; yī jiā chính tả thanh gốc, yì jiā ứng viên lời nói, chưa audio.",
+      "scorePolicy": "none"
     }
   ],
   "taskRehearsal": {
@@ -2605,7 +3292,7 @@
   },
   "sourceRecheck": {
     "date": "2026-12-08",
-    "mode": "same-author-source-checked-draft-not-independent",
+    "mode": "same-author-r2-source-recheck-not-independent",
     "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
     "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
     "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
@@ -2613,7 +3300,7 @@
     "recognitionRows": 6,
     "sharedWritingRows": 2,
     "strokeCategoryRows": 2,
-    "method": "Current turn SHA-256 three Project files match; PDF81/82/84/85 exact five rows and 5 exact CEDICT lines reopened; PDF377 writing IDs and PDF8 T14 text reread; PDF386/388 text and rendered pages inspected. Prior-turn visual vocabulary and recognition recheck retained (PDF356/357 six IDs), stroke codes verified current 汉典 工/作. Current 汉典 工作/公司/上班/忙 and MOE 下班 opened; GB/T 16159-2012 sections 6.1.2.1–3 read. No private source bytes/crops or definition quotations committed.",
+    "method": "R2 reopened exact Project PDF pages 81–85, 356–357, 377, 386–388 and 8 via text retrieval, all five exact CEDICT line locators. Reopened 汉典 工作/公司/上班/忙/工/作 and MOE 下班 (search result / full query URL; bare direct URL initially inaccessible), GB/T 16159-2012 6.1.2 and 6.5.2. R1 actual SHA-256 and rendered page checks retained from exact parent; no current byte-hash or fresh render claimed. No private source bytes or definition quotes committed.",
     "sources": [
       "https://zdic.net/hans/工作",
       "https://zdic.net/hans/公司",
@@ -2623,68 +3310,367 @@
       "https://zdic.net/hans/工",
       "https://zdic.net/hans/作",
       "https://pinyin.info/rules/GBT16159-2012.html",
-      "https://dailychinesewithyuli.com/chinese-separable-verbs/"
+      "https://dailychinesewithyuli.com/chinese-separable-verbs/",
+      "https://dict.concised.moe.edu.tw/dictView.jsp?ID=26580&la=0&powerMode=0",
+      "https://dict.concised.moe.edu.tw/dictView.jsp?ID=34872&la=0&powerMode=0"
     ],
     "limits": [
       "Retain PDF shàngbān/xiàbān vs Chinese dictionaries spaced headwords; split-demo orthography follows GB/T aspect and insertion rules, not entire corpus validation. CEDICT 下班 secondary transport sense excluded.",
       "Only 2 shared writing exposures, no asset verification/IME/handwriting score. Plan 95/100 scheduled, five deferred by existing plan. No actual learner/audio/independent/rights/device/owner approval or import.",
-      "PDF grammar categories only; examples are author-created, not official exam items. T14 guided partial, no overlay increase."
+      "PDF grammar categories only; examples are author-created, not official exam items. T14 guided partial, no overlay increase.",
+      "Same-author R2 exact text recheck only in this turn, prior visual/hash checks retained; selected boundary and semantic contexts, not full independent approval. Two split examples checked as source-ID + split morphology, not audio. RC06 field correction in draft only; no learner/schema migration."
     ]
   },
   "authorQa": {
-    "status": "actual-v8-structural-self-check-not-semantic-validation",
+    "status": "actual-v8-r2-structural-self-check-not-semantic-validation",
     "jsonRoundTrip": true,
     "sourceWordRows": 5,
     "recognitionRows": 6,
     "sharedWritingRows": 2,
     "strokeCategoryRows": 2,
-    "lines": 44,
-    "utterances": 38,
+    "lines": 54,
+    "utterances": 48,
     "readingLabelLines": 6,
-    "lexicalPinyinProjections": 44,
+    "stableOldLines": 44,
+    "lexicalPinyinProjections": 54,
     "separableDemos": 2,
+    "fullSplitExampleProjections": 2,
     "questionKeys": 5,
-    "roleCards": 16,
-    "roleContrastPairs": 8,
-    "readingCards": 9,
-    "readingChecks": 29,
+    "roleCards": 18,
+    "roleContrastPairs": 9,
+    "readingCards": 14,
+    "readingChecks": 48,
     "grammarChecks": 10,
-    "contrastCases": 10,
-    "negativeControlsRejected": 32,
+    "contrastCases": 15,
+    "negativeControlsRejected": 36,
     "negativeControls": [
       "approval",
       "score",
-      "source hash",
+      "hash",
       "pin",
-      "工作 POS",
-      "上班 spelling",
+      "source POS",
       "locator",
-      "new word",
-      "recognition",
-      "stroke code",
-      "writing scope",
-      "future token",
-      "Hanzi",
-      "Pinyin",
+      "stroke",
+      "writing",
+      "old Hanzi",
+      "old Pinyin",
+      "new scope",
+      "new Pinyin",
       "duplicate",
       "key",
-      "option scope",
-      "split",
+      "split form",
       "split orthography",
-      "extra grammar",
-      "grammar link",
+      "split ref",
+      "split new token",
+      "split example projection",
+      "grammar",
+      "extra checkpoint",
       "audio",
       "role leak",
-      "role same",
+      "schedule pair",
       "arrival conflation",
+      "field regression",
       "travel duration",
-      "merged labels",
-      "false/null",
-      "read leak",
-      "plan total",
+      "going vs arrival",
+      "schedule false/null",
+      "family inference",
+      "label merging",
+      "reading leak",
       "overlay",
-      "learner"
+      "learner",
+      "plan total",
+      "partition"
     ],
-    "limits": "Actual V8 checks of 44 ordinary lexical projections, 2 bounded morphological demos, source/plan/prior blob pins, plan set coverage, roles/facts/refs/no-score locks; not a persisted CI checker, semantic or whole-corpus orthographic proof, actual writing/audio/device/learner evidence."
+    "limits": "Actual ephemeral V8 projections of ordinary lines and full split examples, prior pins, preserved IDs, role/fact/scope and no-score checks; not persisted CI checker, independent semantic or whole-corpus orthography proof, handwriting/IME/audio/learner/device evidence. R1 checks retained at parent."
+  },
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "efbfa010451ab932b3dbc36ef65dd3834d1e628c32dc226aa896131f8d278e16",
+    "previousGitBlob": "eb5c0479c929e39371b013319b48cc83fbd12fa3b448d390fa3f0992b0ba9bf4",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "wordAudit": [
+      {
+        "officialNumber": 62,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Động từ 在公司工作 nêu nơi làm; danh từ 做什么工作 hỏi nghề/công việc và 我喜欢我的工作 nêu sở thích. D34 có việc nhưng hôm nay không bận. Không mở nghĩa máy hoạt động; giữ PDF gōngzuò, 汉典 gōng zuò."
+      },
+      {
+        "officialNumber": 63,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "公司 là công ty, CEDICT CL 家 và PDF386 专用名量词 家. 在公司工作 nêu nơi làm; 到公司 chỉ đích đã/được dự kiến đến tùy cảnh, không tự chứng minh quan hệ lao động. D33 一家公司 dùng 家 lượng từ, khác 家 nhà. Không suy sở hữu/chức vụ."
+      },
+      {
+        "officialNumber": 176,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "汉典 phân biệt đi làm, bắt đầu làm và quan hệ lao động. E03/D20 mốc bắt đầu ca; E02 nơi làm; D38 去公司 nêu mốc đi, không giờ đến. D35–D37 hỏi/đáp lịch hôm nay; không đi làm hôm nay không đồng nghĩa không có việc. PDF386 离合词, shàngbān dạng nguyên; shàngle bān chỉ demo chèn 了."
+      },
+      {
+        "officialNumber": 227,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Tan làm/kết thúc ca trong lịch; MOE và CEDICT đối chiếu. D21 hai mốc tan và đến nhà; D39 đã tan làm nhưng vẫn ở công ty. Không suy giờ rời nơi làm/đến nhà, không suy thời lượng di chuyển. PDF386 离合词; xiàbān dạng nguyên, xiàle bān demo tách. Không mở nghĩa vận tải."
+      },
+      {
+        "officialNumber": 118,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "很忙 tính từ vị ngữ; 正在忙 có thể nói đang bận làm một việc chưa nêu. 汉典 có nghĩa động từ làm việc/việc gì đó; không khẳng định đó là công việc được trả lương. D34 có công việc và hôm nay không bận; D41 không vào ca hôm nay nhưng có nơi làm việc. Không suy nguyên nhân hoặc thất nghiệp."
+      }
+    ],
+    "lineAudit": [
+      {
+        "id": "E01",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "E02",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "E03",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "E04",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "E05",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D01",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D02",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D03",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D04",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D05",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D06",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D07",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D08",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D09",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D10",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D11",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D12",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D13",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D14",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D15",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D16",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D17",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D18",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D19",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D20",
+        "decision": "context-clarified",
+        "noteVi": "Hai mốc sáng trong lịch giả định; 到公司 chỉ nơi đến, không tự xác nhận nơi làm/quan hệ lao động. Chủ ngữ vế sau được lược; không suy giờ đến phải bằng giờ vào ca."
+      },
+      {
+        "id": "D21",
+        "decision": "context-clarified",
+        "noteVi": "Khoảng cách hai mốc là 60 phút trong cảnh, nhưng không đủ dữ kiện tính thời gian thực đi đường vì không biết lúc rời nơi làm hoặc các điểm dừng."
+      },
+      {
+        "id": "D22",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D23",
+        "decision": "context-clarified",
+        "noteVi": "Hôm nay và dự kiến ngày mai; không xác nhận tình trạng thực tế của ngày mai."
+      },
+      {
+        "id": "D24",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D25",
+        "decision": "context-clarified",
+        "noteVi": "Hồi tưởng có 了 cuối câu, ứng viên viết tách. Không biết giờ hoặc nơi làm; SD01 tách hình thái trong một câu khác, không đổi nội dung D25."
+      },
+      {
+        "id": "D26",
+        "decision": "context-clarified",
+        "noteVi": "Báo đã tan làm, 了 cuối câu; không suy rời công ty hay về đến nhà. SD02 là cảnh khác."
+      },
+      {
+        "id": "D27",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D28",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D29",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D30",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "D31",
+        "decision": "context-clarified",
+        "noteVi": "Ý muốn đến công ty ngày mai; không chắc đó là đơn vị làm việc, không giờ đến/ca."
+      },
+      {
+        "id": "D32",
+        "decision": "context-clarified",
+        "noteVi": "Kế hoạch trong cảnh: tan làm lúc 17:00 rồi đi xem phim; không tự suy đã xem hoặc về nhà."
+      },
+      {
+        "id": "D33",
+        "decision": "context-clarified",
+        "noteVi": "家 ở đây là lượng từ cho 公司 (PDF386; CEDICT dòng 11829). Chính tả yī jiā; khi nói 一 trước thanh 1 thường yì, chưa audio. Không coi là một chữ viết chung mới."
+      },
+      {
+        "id": "R01",
+        "decision": "context-clarified",
+        "noteVi": "Nhãn nghề cùng phiếu giả định R01–R04, không phải hồ sơ thật."
+      },
+      {
+        "id": "R02",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "R03",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "R04",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "R05",
+        "decision": "retain-draft",
+        "noteVi": "Retain old ID/tokens/Hanzi/teaching and orthography candidates."
+      },
+      {
+        "id": "R06",
+        "decision": "context-clarified",
+        "noteVi": "Giờ bắt đầu theo phiếu R05–R06; không lấy nghề/giờ tan từ phiếu khác."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q02",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q03",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      }
+    ],
+    "corrections": [
+      "D34–D43 add work schedule/busy/location/occupation contexts; one role pair and five reading cards; RC06 now arrivalPlace, RC30 asks whether employer is established.",
+      "Two bounded split demos add structured exampleParts; preserve forms and sentences; distinguish final le, aspect -le and word-object boundary; yī jiā orthography vs yì jiā speaking per GB/T 6.5.2.",
+      "T14.3 family jobs/self intro; D22/D42 independent; 60-minute gap does not establish travel duration. No overlay or new word/grammar checkpoint."
+    ],
+    "limits": [
+      "Same author AI; independent/rights/audio/learner/IME/device/owner not approved. Source pins, Sequence V1, CT14 and runtime unchanged."
+    ]
   }
 }

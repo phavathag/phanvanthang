@@ -1,24 +1,27 @@
 # HSK1 — P31: nghề nghiệp, giờ làm
 
-2026-12-08 · DEVELOPMENT ONLY / AUTHOR DRAFT / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P31.json) canonical; [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json). 5/6/2 source rows, 44 lines (38 utterances + 6 labels)/5 keys, 44 lexical Pinyin projections + 2 bounded separable demos, 16 roles/8 pairs, 9 reading/29 checks, 10 R1 checks/2 checkpoints, 10 context contrasts, 32 V8 rejects. 300/300 initial vocabulary content by sequence; not approval.
+2026-12-08 · DEVELOPMENT ONLY / SAME-AUTHOR AI REVIEW R2 / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P31.json) canonical; [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json); [R1 lịch sử](https://github.com/phavathag/phanvanthang/blob/efbfa010451ab932b3dbc36ef65dd3834d1e628c32dc226aa896131f8d278e16/docs/HSK1_SEQUENCE_P31.md). 5/6/2 source rows, 54 lines (48 utterances + 6 labels; 44 old stable)/5 keys, 54 lexical Pinyin projections + 2 full split-example projections, 18 roles/9 pairs, 14 reading/48 checks, 10 R1 checks/2 checkpoints, 15 contrasts, 36 V8 rejects. 300/300 initial vocabulary content by sequence; not approval.
 
-## 1. Nguồn, mục tiêu và giới hạn
+## 1. Nguồn và quyết định R2
 
-Current turn SHA-256 three Project files match; PDF81/82/84/85 exact five rows and 5 exact CEDICT lines reopened; PDF377 writing IDs and PDF8 T14 text reread; PDF386/388 text and rendered pages inspected. Prior-turn visual vocabulary and recognition recheck retained (PDF356/357 six IDs), stroke codes verified current 汉典 工/作. Current 汉典 工作/公司/上班/忙 and MOE 下班 opened; GB/T 16159-2012 sections 6.1.2.1–3 read. No private source bytes/crops or definition quotations committed.
+R2 reopened exact Project PDF pages 81–85, 356–357, 377, 386–388 and 8 via text retrieval, all five exact CEDICT line locators. Reopened 汉典 工作/公司/上班/忙/工/作 and MOE 下班 (search result / full query URL; bare direct URL initially inaccessible), GB/T 16159-2012 6.1.2 and 6.5.2. R1 actual SHA-256 and rendered page checks retained from exact parent; no current byte-hash or fresh render claimed. No private source bytes or definition quotes committed.
 
-SHA-256: syllabus `d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad`, ability `2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427`, CEDICT `0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c`. [GB/T 16159-2012](https://pinyin.info/rules/GBT16159-2012.html). PDF386 liệt kê 8 từ ly hợp: 看病、睡觉、说话、上课、下课、上班、下班、生病; bài chỉ tách hai mẫu mới. PDF388 不用关联词语的复句: mẫu tự soạn, không coi mọi dấu phẩy là câu ghép. T14 PDF8, CT14 pinned reference only. Không tăng overlay 59P/0S/0G, không CT17.
+SHA-256 ghim: syllabus `d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad`, ability `2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427`, CEDICT `0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c`. [GB/T 16159-2012](https://pinyin.info/rules/GBT16159-2012.html); [MOE 上班](https://dict.concised.moe.edu.tw/dictView.jsp?ID=34872&la=0&powerMode=0), [下班](https://dict.concised.moe.edu.tw/dictView.jsp?ID=26580&la=0&powerMode=0). 
+- D34–D43 add work schedule/busy/location/occupation contexts; one role pair and five reading cards; RC06 now arrivalPlace, RC30 asks whether employer is established.
+- Two bounded split demos add structured exampleParts; preserve forms and sentences; distinguish final le, aspect -le and word-object boundary; yī jiā orthography vs yì jiā speaking per GB/T 6.5.2.
+- T14.3 family jobs/self intro; D22/D42 independent; 60-minute gap does not establish travel duration. No overlay or new word/grammar checkpoint.
 
-Sequence set readback: 300 distinct vocabulary, 246 distinct recognition, 95 distinct shared-writing scheduled; five deferred IDs 6/12/25/75/94 (比、地、过、为、长). Chỉ đối chiếu tập hợp kế hoạch và bản thảo ghim, chưa audit mọi nội dung. 100 chữ viết chung HSK1–2, không phải yêu cầu viết riêng HSK1. Cảnh nghề/giờ làm giả định, không thu dữ liệu thật.
+PDF386 离合词 (8 mục); PDF388 不用关联词语的复句, ví dụ tự soạn. T14 PDF8: T14.1 chỉ script nghe; T14.2 hỏi đáp, T14.3 giới thiệu nghề, T14.4 đọc thông tin. CT14 pin giữ nguyên, reference-only, không administer/accept. Sequence V1 set 300 từ/246 nhận đọc/95 viết chung HSK1–2, 5 hoãn theo kế hoạch; không phải audit toàn bộ bản thảo. 59P/0S/0G unchanged. Cảnh giả định, không thu dữ liệu thật.
 
 ## 2. Từ vựng và mẫu câu
 
 | No./PDF | Từ · Pinyin · POS · cấp | Nghĩa và cách dùng | CEDICT dòng/đọc |
 | --- | --- | --- | --- |
-| 62/81 | [工作](https://zdic.net/hans/工作) · gōngzuò · 动、名 · 1 | Làm việc; công việc, nghề. Động từ 在公司工作 chỉ nơi làm việc; danh từ 做什么工作 hỏi nghề/công việc, 喜欢自己的工作 (giải thích nghĩa, 自己 không luyện) hỏi thích công việc. Không mở nghĩa máy hoạt động. 汉典 gōng zuò, giữ dạng PDF. | 36464 / gong1 zuo4 |
-| 63/81 | [公司](https://zdic.net/hans/公司) · gōngsī · 名 · 1 | Công ty. 在公司工作/在公司上班 chỉ nơi/đơn vị làm việc; không suy chủ sở hữu hoặc chức vụ. CEDICT ghi lượng từ 家; dùng 一家公司 nếu luyện đếm, không suy công ty là nhà. | 11829 / gong1 si1 |
-| 176/84 | [上班](https://zdic.net/hans/上班) · shàngbān · 动 · 1 | Đi làm; bắt đầu làm việc, vào ca. Trong lịch 上班 chỉ giờ bắt đầu ca; 去公司 chỉ việc đi đến công ty, chưa chắc vào ca. PDF386 liệt kê 离合词; dạng nguyên shàngbān, có thể tách 上了班 trong ngữ cảnh phù hợp. Không suy mọi người làm ở công ty. | 1776 / shang4 ban1 |
-| 227/85 | [下班](https://dict.concised.moe.edu.tw/dictView.jsp?ID=26580) · xiàbān · 动 · 1 | Tan làm, kết thúc ca làm việc. 下班 không đồng nghĩa 到家 hoặc 回家; sau tan làm có thể đi nơi khác. PDF386 离合词, dạng xiàbān giữ PDF; có thể tách 下了班. Chỉ nghĩa công việc, không nghĩa chuyến kế tiếp. | 2030 / xia4 ban1 |
-| 118/82 | [忙](https://zdic.net/hans/忙) · máng · 形、动 · 1 | Bận; bận làm việc gì đó. 很忙 tính từ vị ngữ; 正在忙 trong cảnh đang bận làm việc (không rõ việc nào), chức năng động từ theo PDF. 不忙 không đồng nghĩa không có việc làm hoặc đã tan ca. Không suy lý do, mức độ khách quan. | 41285 / mang2 |
+| 62/81 | [工作](https://zdic.net/hans/工作) · gōngzuò · 动、名 · 1 | Làm việc; công việc, nghề. Động từ 在公司工作 nêu nơi làm; danh từ 做什么工作 hỏi nghề/công việc và 我喜欢我的工作 nêu sở thích. D34 có việc nhưng hôm nay không bận. Không mở nghĩa máy hoạt động; giữ PDF gōngzuò, 汉典 gōng zuò. | 36464 / gong1 zuo4 |
+| 63/81 | [公司](https://zdic.net/hans/公司) · gōngsī · 名 · 1 | Công ty. 公司 là công ty, CEDICT CL 家 và PDF386 专用名量词 家. 在公司工作 nêu nơi làm; 到公司 chỉ đích đã/được dự kiến đến tùy cảnh, không tự chứng minh quan hệ lao động. D33 一家公司 dùng 家 lượng từ, khác 家 nhà. Không suy sở hữu/chức vụ. | 11829 / gong1 si1 |
+| 176/84 | [上班](https://zdic.net/hans/上班) · shàngbān · 动 · 1 | Đi làm; bắt đầu làm việc, vào ca. 汉典 phân biệt đi làm, bắt đầu làm và quan hệ lao động. E03/D20 mốc bắt đầu ca; E02 nơi làm; D38 去公司 nêu mốc đi, không giờ đến. D35–D37 hỏi/đáp lịch hôm nay; không đi làm hôm nay không đồng nghĩa không có việc. PDF386 离合词, shàngbān dạng nguyên; shàngle bān chỉ demo chèn 了. | 1776 / shang4 ban1 |
+| 227/85 | [下班](https://dict.concised.moe.edu.tw/dictView.jsp?ID=26580&la=0&powerMode=0) · xiàbān · 动 · 1 | Tan làm, kết thúc ca làm việc. Tan làm/kết thúc ca trong lịch; MOE và CEDICT đối chiếu. D21 hai mốc tan và đến nhà; D39 đã tan làm nhưng vẫn ở công ty. Không suy giờ rời nơi làm/đến nhà, không suy thời lượng di chuyển. PDF386 离合词; xiàbān dạng nguyên, xiàle bān demo tách. Không mở nghĩa vận tải. | 2030 / xia4 ban1 |
+| 118/82 | [忙](https://zdic.net/hans/忙) · máng · 形、动 · 1 | Bận; bận làm việc gì đó. 很忙 tính từ vị ngữ; 正在忙 có thể nói đang bận làm một việc chưa nêu. 汉典 có nghĩa động từ làm việc/việc gì đó; không khẳng định đó là công việc được trả lương. D34 có công việc và hôm nay không bận; D41 không vào ca hôm nay nhưng có nơi làm việc. Không suy nguyên nhân hoặc thất nghiệp. | 41285 / mang2 |
 
 | ID | Hán | Pinyin ứng viên | Nghĩa | Cảnh |
 | --- | --- | --- | --- | --- |
@@ -46,28 +49,38 @@ Sequence set readback: 300 distinct vocabulary, 246 distinct recognition, 95 dis
 | D17 | 你现在在哪儿？ | Nǐ xiànzài zài nǎr? | Bây giờ bạn đang ở đâu? | Vị trí hiện tại khác nơi làm việc. |
 | D18 | 我现在在家。 | Wǒ xiànzài zài jiā. | Bây giờ tôi đang ở nhà. | Không suy làm ở nhà hoặc thất nghiệp. |
 | D19 | 我现在在公司。 | Wǒ xiànzài zài gōngsī. | Bây giờ tôi đang ở công ty. | Vị trí hiện tại, chưa biết vào ca. |
-| D20 | 我早上八点到公司，早上九点上班。 | Wǒ zǎoshang bā diǎn dào gōngsī, zǎoshang jiǔ diǎn shàngbān. | Tôi đến công ty lúc 8 giờ sáng, bắt đầu làm lúc 9 giờ sáng. | Lịch giả định cùng buổi; đến nơi khác bắt đầu ca, không từ nối. |
-| D21 | 我下午五点下班，下午六点到家。 | Wǒ xiàwǔ wǔ diǎn xiàbān, xiàwǔ liù diǎn dào jiā. | Tôi tan làm lúc 5 giờ chiều, về đến nhà lúc 6 giờ chiều. | Hai mốc khác nhau trong cảnh, không suy thời lượng đi đường. |
+| D20 | 我早上八点到公司，早上九点上班。 | Wǒ zǎoshang bā diǎn dào gōngsī, zǎoshang jiǔ diǎn shàngbān. | Tôi đến công ty lúc 8 giờ sáng, bắt đầu làm lúc 9 giờ sáng. | Hai mốc sáng trong lịch giả định; 到公司 chỉ nơi đến, không tự xác nhận nơi làm/quan hệ lao động. Chủ ngữ vế sau được lược; không suy giờ đến phải bằng giờ vào ca. |
+| D21 | 我下午五点下班，下午六点到家。 | Wǒ xiàwǔ wǔ diǎn xiàbān, xiàwǔ liù diǎn dào jiā. | Tôi tan làm lúc 5 giờ chiều, về đến nhà lúc 6 giờ chiều. | Khoảng cách hai mốc là 60 phút trong cảnh, nhưng không đủ dữ kiện tính thời gian thực đi đường vì không biết lúc rời nơi làm hoặc các điểm dừng. |
 | D22 | 爸爸在公司工作，妈妈在学校工作。 | Bàba zài gōngsī gōngzuò, māma zài xuéxiào gōngzuò. | Bố làm ở công ty, mẹ làm ở trường. | Hai vế chủ-vị không dùng từ nối; không suy nghề cụ thể. |
-| D23 | 我今天很忙，我明天不忙。 | Wǒ jīntiān hěn máng, wǒ míngtiān bù máng. | Hôm nay tôi rất bận, ngày mai tôi không bận. | Tình hình hai ngày theo lời nói, ngày mai là dự kiến. |
+| D23 | 我今天很忙，我明天不忙。 | Wǒ jīntiān hěn máng, wǒ míngtiān bù máng. | Hôm nay tôi rất bận, ngày mai tôi không bận. | Hôm nay và dự kiến ngày mai; không xác nhận tình trạng thực tế của ngày mai. |
 | D24 | 我喜欢我的工作，我今天很忙。 | Wǒ xǐhuan wǒ de gōngzuò, wǒ jīntiān hěn máng. | Tôi thích công việc của mình, hôm nay tôi rất bận. | Cùng người, sở thích và bận không loại trừ; không tự suy nhân quả. |
-| D25 | 我昨天上班了。 | Wǒ zuótiān shàngbān le. | Hôm qua tôi đã đi làm. | Câu tự báo hồi tưởng, 了 cuối câu tách; không biết giờ làm. |
-| D26 | 我下班了。 | Wǒ xiàbān le. | Tôi tan làm rồi. | Cảnh báo kết thúc ca, không suy về nhà. |
+| D25 | 我昨天上班了。 | Wǒ zuótiān shàngbān le. | Hôm qua tôi đã đi làm. | Hồi tưởng có 了 cuối câu, ứng viên viết tách. Không biết giờ hoặc nơi làm; SD01 tách hình thái trong một câu khác, không đổi nội dung D25. |
+| D26 | 我下班了。 | Wǒ xiàbān le. | Tôi tan làm rồi. | Báo đã tan làm, 了 cuối câu; không suy rời công ty hay về đến nhà. SD02 là cảnh khác. |
 | D27 | 你明天什么时候上班？ | Nǐ míngtiān shénme shíhou shàngbān? | Ngày mai bạn bắt đầu làm khi nào? | Hỏi thời điểm dự định. |
 | D28 | 我明天上午八点上班。 | Wǒ míngtiān shàngwǔ bā diǎn shàngbān. | Ngày mai tôi bắt đầu làm lúc 8 giờ sáng. | Trong cảnh lịch cá nhân, chưa thực hiện. |
 | D29 | 我明天上午九点上班。 | Wǒ míngtiān shàngwǔ jiǔ diǎn shàngbān. | Ngày mai tôi bắt đầu làm lúc 9 giờ sáng. | Trong cảnh lịch cá nhân, chưa thực hiện. |
 | D30 | 我在公司工作，我现在在家。 | Wǒ zài gōngsī gōngzuò, wǒ xiànzài zài jiā. | Tôi làm ở công ty, bây giờ tôi đang ở nhà. | Nơi làm việc và vị trí hiện tại khác nhau. |
-| D31 | 我明天想去公司。 | Wǒ míngtiān xiǎng qù gōngsī. | Ngày mai tôi muốn đến công ty. | Ý muốn đi, không suy giờ hoặc mục đích vào ca. |
-| D32 | 我下午五点下班，我去看电影。 | Wǒ xiàwǔ wǔ diǎn xiàbān, wǒ qù kàn diànyǐng. | Tôi tan làm lúc 5 giờ chiều, tôi đi xem phim. | Cảnh kể kế hoạch, không suy đã xem hoặc về nhà. |
-| D33 | 我在一家公司工作。 | Wǒ zài yī jiā gōngsī gōngzuò. | Tôi làm việc ở một công ty. | 家 lượng từ cho 公司; 一 giữ thanh từ điển, biến điệu chưa audio. |
-| R01 | 老师 | Lǎoshī | Giáo viên | Nhãn nghề giả định. |
+| D31 | 我明天想去公司。 | Wǒ míngtiān xiǎng qù gōngsī. | Ngày mai tôi muốn đến công ty. | Ý muốn đến công ty ngày mai; không chắc đó là đơn vị làm việc, không giờ đến/ca. |
+| D32 | 我下午五点下班，我去看电影。 | Wǒ xiàwǔ wǔ diǎn xiàbān, wǒ qù kàn diànyǐng. | Tôi tan làm lúc 5 giờ chiều, tôi đi xem phim. | Kế hoạch trong cảnh: tan làm lúc 17:00 rồi đi xem phim; không tự suy đã xem hoặc về nhà. |
+| D33 | 我在一家公司工作。 | Wǒ zài yī jiā gōngsī gōngzuò. | Tôi làm việc ở một công ty. | 家 ở đây là lượng từ cho 公司 (PDF386; CEDICT dòng 11829). Chính tả yī jiā; khi nói 一 trước thanh 1 thường yì, chưa audio. Không coi là một chữ viết chung mới. |
+| D34 | 我在公司工作，今天不忙。 | Wǒ zài gōngsī gōngzuò, jīntiān bù máng. | Tôi làm việc ở công ty, hôm nay không bận. | Nơi làm được nói rõ; mức bận hôm nay không suy đã tan ca. |
+| D35 | 你今天上班吗？ | Nǐ jīntiān shàngbān ma? | Hôm nay bạn có đi làm không? | Hỏi lịch làm trong ngày giả định; không hỏi nghề/vị trí hoặc việc đã hoàn thành. |
+| D36 | 我今天上班。 | Wǒ jīntiān shàngbān. | Hôm nay tôi đi làm. | Lịch hôm nay; không suy đã đến nơi, giờ vào ca hoặc đang làm. |
+| D37 | 我今天不上班。 | Wǒ jīntiān bù shàngbān. | Hôm nay tôi không đi làm. | Lịch hôm nay; không suy không có việc làm. |
+| D38 | 我早上八点去公司，九点上班。 | Wǒ zǎoshang bā diǎn qù gōngsī, jiǔ diǎn shàngbān. | Tôi đi đến công ty lúc 8 giờ sáng, bắt đầu làm lúc 9 giờ. | Kế hoạch sáng cùng cảnh; vế sau kế thừa buổi sáng; mốc đi không phải giờ đến; không khẳng định đã thực hiện. |
+| D39 | 我下班了，现在在公司。 | Wǒ xiàbān le, xiànzài zài gōngsī. | Tôi tan làm rồi, hiện đang ở công ty. | Cùng người, đã kết thúc ca nhưng chưa về nhà trong cảnh; không suy thời điểm rời công ty. |
+| D40 | 我明天不上班。 | Wǒ míngtiān bù shàngbān. | Ngày mai tôi không đi làm. | Lịch dự kiến ngày mai; không suy ngày hôm nay, lý do hoặc mất việc. |
+| D41 | 我在医院工作，今天不上班。 | Wǒ zài yīyuàn gōngzuò, jīntiān bù shàngbān. | Tôi làm việc ở bệnh viện, hôm nay không đi làm. | Nơi làm và lịch hôm nay khác thông tin; không suy nghề cụ thể hoặc vị trí hiện tại. |
+| D42 | 我爸爸是医生，妈妈是老师。 | Wǒ bàba shì yīshēng, māma shì lǎoshī. | Bố tôi là bác sĩ, mẹ là giáo viên. | T14.3: giới thiệu nghề gia đình trong vai giả định; không suy nơi làm/giờ. |
+| D43 | 我是医生，我在医院工作。 | Wǒ shì yīshēng, wǒ zài yīyuàn gōngzuò. | Tôi là bác sĩ, tôi làm việc ở bệnh viện. | T14.3: giới thiệu nghề và nơi làm của cùng nhân vật giả định; không suy chuyên khoa hoặc giờ. |
+| R01 | 老师 | Lǎoshī | Giáo viên | Nhãn nghề cùng phiếu giả định R01–R04, không phải hồ sơ thật. |
 | R02 | 学校 | Xuéxiào | Trường học | Nhãn nơi làm trong cùng phiếu R01–R04. |
 | R03 | 上班：上午八点 | Shàngbān: shàngwǔ bā diǎn | Bắt đầu làm: 8 giờ sáng | Giờ bắt đầu theo phiếu giả định. |
 | R04 | 下班：下午五点 | Xiàbān: xiàwǔ wǔ diǎn | Tan làm: 5 giờ chiều | Giờ kết thúc theo cùng phiếu, không biết giờ nghỉ. |
 | R05 | 公司 | Gōngsī | Công ty | Nhãn nơi làm trong phiếu khác. |
-| R06 | 上班：早上九点 | Shàngbān: zǎoshang jiǔ diǎn | Bắt đầu làm: 9 giờ sáng | Mốc trong phiếu R05–R06, không suy giờ tan. |
+| R06 | 上班：早上九点 | Shàngbān: zǎoshang jiǔ diǎn | Bắt đầu làm: 9 giờ sáng | Giờ bắt đầu theo phiếu R05–R06; không lấy nghề/giờ tan từ phiếu khác. |
 
-Nghe/nói script-only, che mẫu trước lượt, chưa audio/điểm.
+Nghe/nói script-only; che mẫu trước lượt; chưa audio/điểm.
 
 ## 3. Pinyin, nhận đọc và viết chung
 
@@ -80,29 +93,29 @@ Nghe/nói script-only, che mẫu trước lượt, chưa audio/điểm.
 | 168 | 司 · sī (公司) | — | — |
 | 244 | 作 · zuò (工作) | 100 | [3231211](https://zdic.net/hans/作) |
 
-工: ngang–sổ–ngang. 作: phẩy–sổ–phẩy–ngang–sổ–ngang–ngang. Chép tự chọn, chưa asset/IME/điểm. 一家公司: yī giữ thanh từ điển, biến điệu ứng viên yì trước 家, chưa audio. Không mở mọi âm/nghĩa của từng chữ.
+工: ngang–sổ–ngang. 作: phẩy–sổ–phẩy–ngang–sổ–ngang–ngang. Chép tự chọn, chưa asset/IME/điểm. 一家公司 yī jiā chính tả giữ thanh gốc; yì jiā ứng viên lời nói (GB/T 6.5.2). Không mở mọi âm/nghĩa.
 
 ## 4. Hai checkpoint ngữ pháp và nhận diện
 
-| ID | Mẫu ly hợp tách | Pinyin ứng viên | Ví dụ riêng | Cảnh |
+| ID | Mẫu tách | Pinyin ứng viên | Ví dụ riêng | Cảnh |
 | --- | --- | --- | --- | --- |
 | SD01 | 上了班 | shàngle bān | 我昨天上了班，今天休息。 · Wǒ zuótiān shàngle bān, jīntiān xiūxi. | Cảnh hồi tưởng hôm qua đi làm, hôm nay nghỉ; tách hình thái trong từ ly hợp, không tạo mục từ 班/上 mới. |
 | SD02 | 下了班 | xiàle bān | 我下了班，回家看书。 · Wǒ xiàle bān, huí jiā kàn shū. | Cảnh kể trình tự tan làm rồi về đọc sách; không mặc định mọi lần tan làm đều về nhà. |
 
-Hai demo hình thái riêng, không tính vào 44 dòng chiếu từ vựng. 了 động thái viết liền động tố, thành phần còn lại tách (GB/T 6.1.2.1–3); pinyinTeaching của demo tách hình vị, không phải chính tả thay thế. D25/D26 了 cuối câu tách; không chốt mọi ranh giới toàn giáo trình.
+Hai demo hình thái có exampleParts kiểm tra riêng, không tính vào 54 dòng từ vựng. 了 động thái gắn động tố, 了 cuối câu tách; thành phần bị chèn trong động-tân tách theo GB/T 6.1.2.1–3. Teaching tách hình vị không thay chính tả. Chưa audio.
 
 | ID/R1 | Mẫu | Hỏi | Phản hồi |
 | --- | --- | --- | --- |
-| GC01 / R1-386-06 | E03 | 上班 có thuộc 离合词 trong PDF386 không? | Có, nguyên dạng 上班; nghĩa trong cảnh bắt đầu ca. |
-| GC02 / R1-386-06 | E04 | 下班 có đồng nghĩa 到家 không? | Không, kết thúc ca khác đến nhà. |
+| GC01 / R1-386-06 | E03 | Trong E03, 上班 nêu điều gì? Khi chèn 了 trong SD01, hình thức nào thay đổi? | E03 nêu giờ bắt đầu ca; SD01 tách 上–班 để chèn 了, vẫn cùng mục từ. PDF386 xếp vào 离合词; không học bằng cách nhớ số trang. |
+| GC02 / R1-386-06 | E04 | E04 và D26 nói việc gì? Có thể nói 下了班 trong SD02 không? | Tan làm; SD02 là mẫu tách trong cảnh kể trình tự. Không đồng nghĩa 到家. Ứng viên xiàle bān. |
 | GC03 / R1-386-06 | D25 / SD01 | So sánh 上班了 với 上了班 ở SD01. | D25 了 cuối câu tách trong ứng viên; SD01 chèn 了 vào 上–班: shàngle bān. Cùng mục từ, ngữ cảnh khác. |
 | GC04 / R1-386-06 | D26 / SD02 | So sánh 下班了 với 下了班 ở SD02. | D26 báo tan làm, 了 cuối câu; SD02 chèn 了 giữa 下–班. Dạng xiàle bān chỉ ở mẫu tách. |
 | GC05 / R1-386-06 | D20 | Có thể chèn bất kỳ thành phần nào vào mọi động từ hai âm tiết không? | Không; chỉ mẫu ly hợp được giới hạn, không coi 工作 là mẫu tách tương tự. PDF386 liệt kê 8 từ ly hợp. |
 | GC06 / R1-388-01 | D22 | Chỉ hai vế và từ nối nếu có. | 爸爸在公司工作 / 妈妈在学校工作. Hai vế chủ-vị, không dùng từ nối. |
-| GC07 / R1-388-01 | D20 | Hai vế nói hai sự việc nào? | Đến công ty và bắt đầu ca; không từ nối. Không suy hai giờ phải trùng. |
-| GC08 / R1-388-01 | D21 | Có đủ dữ kiện nói đi đường đúng một giờ không? | Không. Hai mốc tan làm và đến nhà; chưa biết lúc rời nơi làm hoặc dừng ở đâu. |
+| GC07 / R1-388-01 | D20 | Hai vế nói hai sự việc nào? | Vế 1 đến công ty, vế 2 bắt đầu làm; vế 2 lược chủ ngữ cùng người. Không dùng từ nối, không suy quan hệ lao động chỉ từ 到公司. |
+| GC08 / R1-388-01 | D21 | Có đủ dữ kiện nói đi đường đúng một giờ không? | Khoảng cách giữa 17:00 và 18:00 là 60 phút, nhưng chưa biết lúc rời nơi làm hoặc thời gian dừng; không tính chính xác thời gian đi đường. |
 | GC09 / R1-388-01 | D24 | Hai vế có khẳng định bận vì thích việc không? | Không; sở thích và bận được đặt cạnh nhau, không có quan hệ nhân quả được khẳng định. |
-| GC10 / R1-388-01 | E01 | E01 có phải câu ghép chỉ vì có nơi và hành động không? | Không, E01 là một vế chủ-vị; D22 có hai vế. Không nhận diện câu ghép chỉ bằng dấu phẩy. |
+| GC10 / R1-388-01 | E01 | E01 có phải câu ghép chỉ vì có nơi và hành động không? | E01 là một vế chủ–vị có trạng ngữ nơi chốn; D22 có hai vế. Không nhận diện câu ghép chỉ bằng số hành động hoặc dấu phẩy. |
 
 | ID | Hỏi | A | B | C |
 | --- | --- | --- | --- | --- |
@@ -116,7 +129,7 @@ Hai demo hình thái riêng, không tính vào 44 dòng chiếu từ vựng. 了
 
 ## 5. Phiếu đọc
 
-Ẩn facts, Pinyin, reviewNoteVi, ID nguồn và đáp án trước lượt. Mỗi phiếu độc lập; hai phiếu nhãn giả định không phải lịch làm thật.
+Ẩn facts, reviewNoteVi, Pinyin, ID nguồn và đáp án trước lượt. Phiếu độc lập; lịch/nhãn giả định. RC06 giữ ID, đổi arrivalPlace; RC30 hỏi thiếu dữ kiện nơi làm. Khoảng cách mốc khác thời gian thực di chuyển.
 
 **P31-R-A** — Hai vai trao đổi nghề.
 
@@ -177,6 +190,36 @@ Hai demo hình thái riêng, không tính vào 44 dòng chiếu từ vựng. 了
 | --- | --- |
 | A | 我今天很忙，我明天不忙。 |
 
+**P31-R-J** — A nói về nơi làm và mức bận trong ngày.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我在公司工作，今天不忙。 |
+
+**P31-R-K** — A nêu lịch dự định trong cùng buổi sáng.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我早上八点去公司，九点上班。 |
+
+**P31-R-L** — A nói sau khi kết thúc ca trong tình huống giả định.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我下班了，现在在公司。 |
+
+**P31-R-M** — A nói về nơi làm và lịch hôm nay.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我在医院工作，今天不上班。 |
+
+**P31-R-N** — A giới thiệu nghề bố mẹ trong cảnh riêng.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我爸爸是医生，妈妈是老师。 |
+
 | ID | Phiếu | Hỏi | Dữ kiện sau lượt |
 | --- | --- | --- | --- |
 | RC01 | P31-R-A | B làm nghề gì? | 老师 |
@@ -184,7 +227,7 @@ Hai demo hình thái riêng, không tính vào 44 dòng chiếu từ vựng. 了
 | RC03 | P31-R-A | Có biết giờ bắt đầu không? | Không có dữ kiện |
 | RC04 | P31-R-B | Đến công ty lúc mấy giờ (24h)? | 08:00 |
 | RC05 | P31-R-B | Bắt đầu làm lúc mấy giờ (24h)? | 09:00 |
-| RC06 | P31-R-B | Nơi nào được nêu? | 公司 |
+| RC06 | P31-R-B | Nơi đến được nêu là đâu? | 公司 |
 | RC07 | P31-R-C | Tan làm lúc mấy giờ? | 17:00 |
 | RC08 | P31-R-C | Đến nhà lúc mấy giờ? | 18:00 |
 | RC09 | P31-R-C | Có biết thời lượng đi đường chính xác không? | Không có dữ kiện |
@@ -208,10 +251,29 @@ Hai demo hình thái riêng, không tính vào 44 dòng chiếu từ vựng. 了
 | RC27 | P31-R-I | Hôm nay bận không? | Có |
 | RC28 | P31-R-I | Theo dự kiến ngày mai bận không? | Không |
 | RC29 | P31-R-I | Có biết tình hình ngày mai thực tế chưa? | Không có dữ kiện |
+| RC30 | P31-R-B | Có đủ dữ kiện xác nhận công ty là đơn vị làm việc của A không? | Không có dữ kiện |
+| RC31 | P31-R-J | A làm ở đâu? | 公司 |
+| RC32 | P31-R-J | Hôm nay A bận không? | Không |
+| RC33 | P31-R-J | Có biết A đang làm việc không? | Không có dữ kiện |
+| RC34 | P31-R-K | Mốc dự định đi (24h)? | 08:00 |
+| RC35 | P31-R-K | Mốc bắt đầu làm (24h)? | 09:00 |
+| RC36 | P31-R-K | Đích đi đâu? | 公司 |
+| RC37 | P31-R-K | Có biết giờ đến công ty không? | Không có dữ kiện |
+| RC38 | P31-R-L | A đã tan làm chưa? | Có |
+| RC39 | P31-R-L | Hiện A ở đâu? | 公司 |
+| RC40 | P31-R-L | Có biết giờ đến nhà không? | Không có dữ kiện |
+| RC41 | P31-R-M | A làm ở đâu? | 医院 |
+| RC42 | P31-R-M | Theo lịch A có đi làm hôm nay không? | Không |
+| RC43 | P31-R-M | Có biết nghề cụ thể không? | Không có dữ kiện |
+| RC44 | P31-R-M | Có biết hiện ở đâu không? | Không có dữ kiện |
+| RC45 | P31-R-N | Bố làm nghề gì? | 医生 |
+| RC46 | P31-R-N | Mẹ làm nghề gì? | 老师 |
+| RC47 | P31-R-N | Có biết bố làm ở đâu không? | Không có dữ kiện |
+| RC48 | P31-R-N | Có biết mẹ làm ở đâu không? | Không có dữ kiện |
 
 ## 6. Thẻ giao tiếp
 
-Cùng câu hỏi/cảnh, dữ kiện riêng chỉ vai đáp, mẫu sau lượt; đáp tương đương được chấp nhận.
+Cùng câu hỏi/cảnh, dữ kiện riêng chỉ vai đáp, mẫu sau lượt. Đáp tương đương chấp nhận, không thu dữ liệu thật.
 
 | ID | Hỏi | Dữ kiện riêng | Mẫu | Cảnh chung |
 | --- | --- | --- | --- | --- |
@@ -231,6 +293,8 @@ Cùng câu hỏi/cảnh, dữ kiện riêng chỉ vai đáp, mẫu sau lượt; 
 | P31-X14 | D17 | currentLocation=公司 | D19 | B giữ vị trí hiện tại, không hỏi nơi làm. |
 | P31-X15 | D27 | startTime24=08:00 | D28 | Kế hoạch ngày mai, chưa thực hiện. |
 | P31-X16 | D27 | startTime24=09:00 | D29 | Kế hoạch ngày mai, chưa thực hiện. |
+| P31-X17 | D35 | scheduledWorkToday=Có | D36 | B giữ lịch đi làm hôm nay, không phải tình trạng việc làm hoặc đã đến nơi. |
+| P31-X18 | D35 | scheduledWorkToday=Không | D37 | B giữ lịch đi làm hôm nay, không phải tình trạng việc làm hoặc đã đến nơi. |
 
 ## 7. Phân biệt ngữ cảnh
 
@@ -246,9 +310,14 @@ Cùng câu hỏi/cảnh, dữ kiện riêng chỉ vai đáp, mẫu sau lượt; 
 | P31-C8 | D04/D17/D30 | Nơi làm và hiện đang ở đâu khác gì? | D04 hỏi nơi làm; D17 hỏi vị trí hiện tại; D30 nêu cả hai. |
 | P31-C9 | D27/D28/D29 | Giờ dự định ngày mai có phải sự kiện đã xảy ra không? | Không, chỉ kế hoạch trong cảnh. |
 | P31-C10 | R01/R02/R03/R04/R05/R06 | Hai phiếu có cùng người hay cùng giờ tan không? | Không có dữ kiện nối hai phiếu; phiếu H không có giờ tan, không mượn từ phiếu G. |
+| P31-C11 | D20/D38/D31 | 到公司 và 去公司 có cho cùng loại mốc giờ không? | D20 giờ đến, D38 giờ đi theo kế hoạch, D31 chỉ ý muốn đi. Không suy cùng chuyến hay giờ đến = giờ bắt đầu. |
+| P31-C12 | D26/D39/D21 | Đã tan làm có thể vẫn ở công ty không? | Có, D39 nói rõ. D21 hai mốc cách 60 phút nhưng không suy thời lượng đi đường. |
+| P31-C13 | D34/D35/D36/D37/D40/D41 | Không bận, không đi làm hôm nay, không đi làm ngày mai và không có việc có giống nhau không? | Không. D34 có công việc và không bận; D35–D37 lịch hôm nay, D40 dự kiến ngày mai; D41 nơi làm đã nêu dù hôm nay không đi làm. |
+| P31-C14 | D22/D42/D43 | Nơi làm có tự xác định nghề không? | D22 chỉ nơi làm; D42 nghề trong cảnh riêng; D43 nói rõ cả nghề và nơi làm. Không ghép D22 với D42. |
+| P31-C15 | D33/D18 | 家 và 一 trong 一家公司 được dùng thế nào? | 家 lượng từ ở D33, nhà ở D18; yī jiā chính tả thanh gốc, yì jiā ứng viên lời nói, chưa audio. |
 
 ## 8. QA và khóa
 
-Actual V8: 5/6/2 source rows, 44 lines (38 utterances + 6 labels)/5 keys, 44 lexical Pinyin projections + 2 bounded separable demos, 16 roles/8 pairs, 9 reading/29 checks, 10 R1 checks/2 checkpoints, 10 context contrasts, 32 V8 rejects. 300/300 initial vocabulary content by sequence; not approval. Negative controls: approval; score; source hash; pin; 工作 POS; 上班 spelling; locator; new word; recognition; stroke code; writing scope; future token; Hanzi; Pinyin; duplicate; key; option scope; split; split orthography; extra grammar; grammar link; audio; role leak; role same; arrival conflation; travel duration; merged labels; false/null; read leak; plan total; overlay; learner. Actual V8 checks of 44 ordinary lexical projections, 2 bounded morphological demos, source/plan/prior blob pins, plan set coverage, roles/facts/refs/no-score locks; not a persisted CI checker, semantic or whole-corpus orthographic proof, actual writing/audio/device/learner evidence.
+Actual R2 V8: 5/6/2 source rows, 54 lines (48 utterances + 6 labels; 44 old stable)/5 keys, 54 lexical Pinyin projections + 2 full split-example projections, 18 roles/9 pairs, 14 reading/48 checks, 10 R1 checks/2 checkpoints, 15 contrasts, 36 V8 rejects. 300/300 initial vocabulary content by sequence; not approval. Negative controls: approval; score; hash; pin; source POS; locator; stroke; writing; old Hanzi; old Pinyin; new scope; new Pinyin; duplicate; key; split form; split orthography; split ref; split new token; split example projection; grammar; extra checkpoint; audio; role leak; schedule pair; arrival conflation; field regression; travel duration; going vs arrival; schedule false/null; family inference; label merging; reading leak; overlay; learner; plan total; partition. Actual ephemeral V8 projections of ordinary lines and full split examples, prior pins, preserved IDs, role/fact/scope and no-score checks; not persisted CI checker, independent semantic or whole-corpus orthography proof, handwriting/IME/audio/learner/device evidence. R1 checks retained at parent.
 
-Parent `7e251310a3c09a1beab9582072e52cf8c524d26c39a0d7b93d0ade6f9ae1976a` [#936](https://github.com/phavathag/phanvanthang/actions/runs/48063442373)/[#937](https://github.com/phavathag/phanvanthang/actions/runs/48063451556) exact test/browser PASS, Chromium/WebKit, PWA normal/update, artifact verification. New CI pending. Next P31 R2 only after exact CI, then full sequence content audit. No runtime change dev.20.97, CT17/import/score/migrate/merge/deploy. Independent/rights/audio/learner/IME/device/owner pending.
+Parent `efbfa010451ab932b3dbc36ef65dd3834d1e628c32dc226aa896131f8d278e16` [#938](https://github.com/phavathag/phanvanthang/actions/runs/48066684669)/[#939](https://github.com/phavathag/phanvanthang/actions/runs/48066697383) exact test/browser PASS, Chromium/WebKit, PWA normal/update and artifact verification. R2 CI pending. Next full HSK1 sequence content audit after exact R2 CI. No runtime change dev.20.97, CT17/import/score/migrate/merge/deploy. Independent/rights/audio/learner/IME/device/owner pending.
