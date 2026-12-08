@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P17/P18 R2 review
+
+- [x] Exact #910/#911 test/browser PASS.
+- [x] [R2](HSK1_SEQUENCE_P17_P18.md#10-r2--rà-soát-cảm-xúc-nhu-cầu-và-điện-thoại): 16/12/2 rows, 2 stroke codes, 55 lines/16 stable keys (44 old), 55 lexical Pinyin projections, 20 roles/10 contrast pairs, 8 reading/26 checks incl guided message and call/hand-over dialogue, 15 R1 checks/10 checkpoints, 9 context contrasts, 35 V8 rejects. 207/300 initial content, not approval. #910/#911 exact test/browser PASS; R2 CI pending.
+- [ ] Verify exact R2 CI before P19/P20. Independent/rights/audio/learner/IME/device/owner gates pending; no import/runtime changes.
+
 ## 2026-12-08 — HSK1 P17/P18 bounded sequence
 
 - [x] Exact #906–909 test/browser PASS, including P15/P16 R2.

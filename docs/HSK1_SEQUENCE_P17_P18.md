@@ -1,6 +1,6 @@
 # HSK1 — P17/P18: cảm xúc, ý muốn, điện thoại và tương tác
 
-2026-12-08 · DEVELOPMENT ONLY / AUTHOR DRAFT / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P17_P18.json) bản cấu trúc. 16 mục [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json); sau khi đưa lô vào nhánh DEV: 207/300 mục có nội dung ban đầu, không phải độ hoàn thành hoặc phê duyệt. Exact parent `dc44c6ca778ac0c1bd898453f6a7d1b368ff5da5824623d219a15fcc1dac383d`; chỉ cập nhật branch sau CI #906–909 full PASS.
+2026-12-08 · DEVELOPMENT ONLY / AUTHOR-REVIEWED DRAFT R2 / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P17_P18.json) bản cấu trúc. 16 mục [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json); sau khi đưa lô vào nhánh DEV: 207/300 mục có nội dung ban đầu, không phải độ hoàn thành hoặc phê duyệt. Exact parent `dc44c6ca778ac0c1bd898453f6a7d1b368ff5da5824623d219a15fcc1dac383d`; chỉ cập nhật branch sau CI #906–909 full PASS.
 
 ## 1. Nguồn và phạm vi
 
@@ -223,6 +223,122 @@ Bản tác giả, không phải gói blind/neutral. Vai hỏi thấy câu hỏi/
 | P18-C2 | E14/D19/D20 | 再/一下 đã chứng minh thực hiện chưa? | Không; yêu cầu/dự định lặp và lượt ngắn. |
 | P18-C3 | E13/D23/D24 | Ai nhận vật nào? | 你 nhận 一本书; 我 nhận 这本书; 你 nhận 这本书. |
 
-## 9. QA và khóa
+## 9. QA bản R1 (lịch sử)
 
 Actual V8: 16/12/2 nguồn, 2 mã nét, 44 dòng token/lexical Pinyin, 16 khóa, 14 thẻ/7 cặp, 4 phiếu/12 checks, 12 grammar/10 checkpoint, 6 contrast, round-trip; 31/31 mutations rejected (approval; score; pin; hash; word order; POS blank; level label; alternate reading; locator; future token; Hanzi; Pinyin; sandhi; duplicate line; answer; options; recognition; stroke; assignment; audio; role exposure; role model; book selection; shared scene; unsupported reading; reading proof; reading exposure; grammar reference; review line; review gate; learner). Lần kiểm đầu thiếu 和 trong map phương án nhiễu, đã bổ sung locator thật 78 và 220 问题, không bỏ gate. Kiểm cấu trúc không phải kiểm ngữ nghĩa độc lập, audio hoặc CI checker mới. No CT17/import/score/migrate/merge/deploy. Independent/rights/audio/learner/IME/device/owner pending. Tiếp theo R2 sau exact CI.
+
+
+## 10. R2 — rà soát cảm xúc, nhu cầu và điện thoại
+
+2026-12-08 · SAME-AUTHOR AI REVIEW / NOT IMPORTED / NOT APPROVED. [R1 nguyên văn](https://github.com/phavathag/phanvanthang/blob/923433f06a0be8431026404a692f3afdb101df18f2ecf0075503414a8beb6321/docs/HSK1_SEQUENCE_P17_P18.md). JSON là bản cấu trúc R2; mục này ưu tiên khi diễn đạt khác R1. Giữ 16 mục, 16 khóa, 44 dòng cũ (ID/token/Hán/Pinyin); thêm 11 câu, không thêm mục từ.
+
+### Đối chiếu nguồn và quyết định
+
+SHA-256 ba tệp Project khớp; đọc lại PDF80–87 đúng 16 dòng, xem lại crop từ nguồn cùng hash; PDF356/357/377 text xác minh 12 nhận đọc và 2 chữ viết chung; PDF386/387 hình + text, PDF6–8 T06 và ability p1. CC-CEDICT 16 dòng + wei2 alternate kiểm lại; [要](https://zdic.net/hant/要) 125221531 và [打](https://zdic.net/hans/打) 12112 khớp mã nhóm nét. Không đưa byte tài liệu/crop vào repo.
+
+- [想](https://zdic.net/hans/想)/[要](https://zdic.net/hans/要) có vùng nghĩa chung về ý muốn; không phân mức mạnh yếu tuyệt đối. 不要 mục 汉典 trực tiếp vẫn lỗi; giữ PDF và CEDICT, E07 cầu khiến phủ định, D11 từ chối vật theo cảnh. [對](https://zdic.net/hans/對) E03 xác nhận sau D29, D07 dẫn đối tượng. [呢](https://zdic.net/hans/呢) hỏi nối tiếp ý muốn E04, tâm trạng D30; giữ số nghĩa chưa xác minh.
+- [没事](https://zdic.net/hans/没事) đáp xin lỗi E08 hoặc nói lịch D15/D37; [觉得](https://zdic.net/hans/觉得) nhận xét chủ quan; [知道](https://zdic.net/hans/知道) tự khai biết, biến thể dao nhẹ không chấm sai. [喂](https://zdic.net/hans/喂) wèi PDF/汉典, CEDICT wei2 phone và wei4; không ép cách đọc duy nhất. 打电话 POS null theo PDF, giữ các nhãn 1（4）/1（2）.
+- [再](https://zdic.net/hans/再) nghĩa lặp/tiếp tục, có thể chưa xảy ra; 明天再打电话 có thể là gọi lại hoặc dời việc gọi đến mai, không chứng minh có cuộc gọi trước. [一下](https://zdic.net/hans/一下) lượng sau động từ, nghĩa ngắn/thử/lượt; không gán số giây. [给](https://zdic.net/hans/给) động từ hai tân ngữ; không dạy giới từ cấp sau. E13/D23/D24 không tự xác nhận giao nhận thật.
+- [GB/T 16159-2012](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5645BD8DB9D8D73053AD3A2397E15E74) metadata hiện hành và [bản HTML tham khảo](https://www.htu.edu.cn/yw/2018/1008/c14029a129573/page.htm): giữ lớp thanh gốc ứng viên và biến điệu dạy riêng, chưa chứng nhận chính tả toàn bộ; PDF búyào/yíxià khác thanh gốc CEDICT. Chỉ đối chiếu âm tiết/thanh gốc, không chấm audio.
+
+### Câu bổ sung (không thêm mục từ)
+
+| ID | Hán | Pinyin ứng viên | Nghĩa |
+| --- | --- | --- | --- |
+| D29 | 你是老师吗？ | Nǐ shì lǎoshī ma? | Bạn là giáo viên phải không? |
+| D30 | 我今天很高兴，你呢？ | Wǒ jīntiān hěn gāoxìng, nǐ ne? | Hôm nay tôi rất vui, còn bạn? |
+| D31 | 我也想学汉语。 | Wǒ yě xiǎng xué Hànyǔ. | Tôi cũng muốn học tiếng Trung. |
+| D32 | 我也很高兴。 | Wǒ yě hěn gāoxìng. | Tôi cũng rất vui. |
+| D33 | 你好！ | Nǐ hǎo! | Xin chào! |
+| D34 | 你明天几点打电话？ | Nǐ míngtiān jǐ diǎn dǎ diànhuà? | Ngày mai bạn gọi điện lúc mấy giờ? |
+| D35 | 我明天上午八点打电话。 | Wǒ míngtiān shàngwǔ bā diǎn dǎ diànhuà. | Ngày mai tôi gọi điện lúc tám giờ sáng. |
+| D36 | 我明天上午九点打电话。 | Wǒ míngtiān shàngwǔ jiǔ diǎn dǎ diànhuà. | Ngày mai tôi gọi điện lúc chín giờ sáng. |
+| D37 | 我今天没有事。 | Wǒ jīntiān méiyǒu shì. | Hôm nay tôi không có việc bận. |
+| D38 | 请再说一下。 | Qǐng zài shuō yīxià. | Xin hãy nói lại một chút. |
+| D39 | 谢谢！ | Xièxie! | Cảm ơn! |
+
+D38 lớp dạy: Qǐng zài shuō yíxià. Chưa có audio. D29 dẫn E03, D33 mở tin nhắn giả định (không 喂). D37 ôn 没有 + 事; không đổi checkpoint phủ định đã ghim ở P17.
+
+### Thẻ hỏi nối tiếp và giờ ngày mai
+
+| Cặp | Câu hỏi | Dữ kiện riêng phía đáp | Mẫu đáp |
+| --- | --- | --- | --- |
+| P17-X9/X10 | E04 | muốn / không muốn học tiếng Trung | D31/D02 |
+| P17-X11/X12 | D30 | vui / không vui hôm nay | D32/D09 |
+| P18-X7/X8 | D34 | ngày mai 08:00 / 09:00 | D35/D36 |
+
+A tự nêu thông tin của A trong E04/D30; không lộ thông tin B. 你呢？ phải có lời trước. Cùng câu hỏi, dữ kiện khác; đáp đúng nghĩa, không buộc chuỗi, không dùng tâm trạng/lịch thật, không gọi điện thật. Mẫu sau lượt, chưa xuất gói neutral/blind.
+
+### Phiếu đọc bổ sung
+
+Chỉ chiếu người nói, cảnh và chữ Hán; tin nhắn giả định T06.4, hội thoại T06.2/3 luyện từng phần. Không hiện Pinyin, facts, đáp án hoặc mã nội bộ trước lượt. Không đổi 59P/0S/0G, không CT17.
+
+**P17-R-C** — A nói ý muốn rồi hỏi nối tiếp, B đáp về cùng chủ đề.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我想学汉语，你呢？ |
+| B | 我不想学汉语。 |
+
+**P17-R-D** — Tin nhắn giả định của A; không có tên người gửi hoặc nền tảng cụ thể.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 你好！ |
+| A | 我想学汉语。 |
+
+**P18-R-C** — Bốn lượt cuộc gọi giả định; A mở đầu, B nói bận, A đề nghị hôm khác, B nói giờ dự định. Không có quan sát cuộc gọi ngày mai.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 喂，你好！ |
+| B | 对不起，我现在有事。 |
+| A | 好，明天再打电话吧。 |
+| B | 我明天上午八点打电话。 |
+
+**P18-R-D** — Hai vai cùng thấy quyển sách A đang được chỉ. A xin sách, B nói đưa, A cảm ơn. Không có thông tin quan sát giao nhận.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 请给我这本书。 |
+| B | 我给你这本书。 |
+| A | 谢谢！ |
+
+| ID | Phiếu | Hỏi | Dữ kiện sau lượt |
+| --- | --- | --- | --- |
+| RC13 | P17-R-C | A có muốn học tiếng Trung không? | Có |
+| RC14 | P17-R-C | B có muốn học tiếng Trung không? | Không |
+| RC15 | P17-R-C | Có biết vì sao B không muốn học không? | Không có dữ kiện |
+| RC16 | P17-R-D | A mở lời bằng câu chào nào? | 你好 |
+| RC17 | P17-R-D | A muốn học tiếng Trung không? | Có |
+| RC18 | P17-R-D | Có biết tên người gửi không? | Không có dữ kiện |
+| RC19 | P18-R-C | B nói bây giờ có việc bận không? | Có |
+| RC20 | P18-R-C | A đề nghị gọi vào hôm nào? | 明天 |
+| RC21 | P18-R-C | B dự định gọi lúc mấy giờ (24h)? | 08:00 |
+| RC22 | P18-R-C | Có xác nhận cuộc gọi ngày mai đã thực hiện không? | Không có dữ kiện |
+| RC23 | P18-R-D | A có xin B đưa quyển sách không? | Có |
+| RC24 | P18-R-D | B có nói đưa sách cho A không? | Có |
+| RC25 | P18-R-D | A có cảm ơn không? | Có |
+| RC26 | P18-R-D | Có thông tin quan sát việc A đã nhận sách không? | Không có dữ kiện |
+
+False là phủ định, null là không có dữ kiện. Không coi lời xin/đưa sách hay lời cảm ơn là quan sát giao nhận; không xác nhận cuộc gọi ngày mai. Chấp nhận cách diễn đạt tương đương.
+
+### Ôn ngữ pháp và ngữ cảnh
+
+| ID / R1 | Mẫu | Hỏi | Phản hồi |
+| --- | --- | --- | --- |
+| GC13 / R1-386-05 | D13 | 要 + 学汉语 so với 想 + 学汉语 thế nào? | Cùng có thể nêu ý muốn trong cảnh này; sắc thái tùy ngữ cảnh, không suy một từ luôn mạnh hơn. |
+| GC15 / R1-387-13 | D38 | 一下 đứng ở đâu, có cho biết chính xác số giây không? | Sau 说; một lượt/động tác ngắn, làm mềm yêu cầu, không định số giây. |
+| GC16 / R1-386-18 | D28 | 明天再打电话 có xác nhận ai gọi, lần gọi trước hoặc đã gọi lại không? | Không. Trong ngữ cảnh có thể đề nghị gọi lại hoặc dời tới ngày mai; D35 mới cho biết B dự định giờ nào. |
+
+| ID | Mẫu | Hỏi | Kỳ vọng |
+| --- | --- | --- | --- |
+| P17-C4 | E04/D30/D31/D32 | Hai câu 你呢？ hỏi cùng thông tin không? | E04 hỏi ý muốn học; D30 hỏi tâm trạng hôm nay. 你呢？ cần lời trước, không có một đáp án cố định. |
+| P18-C4 | D19/D28/D35 | 明天再打电话 có nhất thiết là gọi lại sau khi đã gọi không? | Không. Có thể gọi lại hoặc dời tới ngày mai. D35 cho biết dự định của B, không xác nhận thực hiện. |
+| P18-C5 | D15/D37/E08 | 没事/没有事 dùng thế nào trong hai cảnh? | D15/D37 nói không có việc bận hôm nay; E08 đáp xin lỗi. Không suy rảnh mọi thời điểm. |
+
+GC08/R1-386-18 diễn đạt lại như trên. Giữ nguyên 10 checkpoint; không chuyển R1-386-21 sang P18, D37 dùng ôn ngữ cảnh. Pinyin ứng viên không đánh giá phát âm.
+
+### QA và điểm tiếp R2
+
+Actual V8: 16/12/2 rows, 2 stroke codes, 55 lines/16 stable keys (44 old), 55 lexical Pinyin projections, 20 roles/10 contrast pairs, 8 reading/26 checks incl guided message and call/hand-over dialogue, 15 R1 checks/10 checkpoints, 9 context contrasts, 35 V8 rejects. 207/300 initial content, not approval. #910/#911 exact test/browser PASS; R2 CI pending. Negative controls: approval; score; hash; pin; source POS; source level; phone reading; source locator; source order; future token; Hanzi; Pinyin; sandhi; stable line; stable key; duplicate line; recognition; stroke; partition; audio; role leak; role wrong model; role book fact; role time fact; role scene; reading turns; reading unknown; reading false vs null; reading proof; reading exposure; message mode; grammar link; contrast context; review gate; learner. Kiểm cấu trúc, token tiên quyết, chữ/âm tiết, pin, vai, nguồn dữ kiện và locks; không phải checker CI mới hoặc phản biện ngôn ngữ độc lập. No import/score/migrate/merge/deploy. Independent/rights/audio/learner/IME/device/owner pending. Tiếp P19/P20 sau exact CI R2.

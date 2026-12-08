@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P17/P18 R2 author-side review
+
+[R2](HSK1_SEQUENCE_P17_P18.md#10-r2--rà-soát-cảm-xúc-nhu-cầu-và-điện-thoại): 16/12/2 rows, 2 stroke codes, 55 lines/16 stable keys (44 old), 55 lexical Pinyin projections, 20 roles/10 contrast pairs, 8 reading/26 checks incl guided message and call/hand-over dialogue, 15 R1 checks/10 checkpoints, 9 context contrasts, 35 V8 rejects. 207/300 initial content, not approval. #910/#911 exact test/browser PASS; R2 CI pending. Next P19/P20 after exact CI. No runtime/import/approval/independent/audio/learner.
+
 ## 2026-12-08 — HSK1 P17/P18 bounded author draft
 
 [Lessons](HSK1_SEQUENCE_P17_P18.md) / [JSON](HSK1_SEQUENCE_P17_P18.json): 16/12/2 source rows, 2 stroke codes, 44 lines/16 keys, 44 lexical Pinyin projections, 14 roles/7 contrast pairs, 4 reading/12 checks, 12 R1 checks/10 checkpoints, 6 context contrasts, 31 V8 rejects. 207/300 initial content, not approval. #906–909 exact test/browser PASS; new CI pending. Next R2 after exact CI. No runtime/import/approval/independent/audio/learner.
