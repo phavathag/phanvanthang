@@ -1,0 +1,84 @@
+{
+  "format": "pvt-hsk1-coverage-overlay-v2",
+  "status": "editorial-audit-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activity": "CT16",
+  "baseRevision": "9e0dac6eb8bf7136e86faa2c74ae10447487081c410ed59aa7e86bde143af867",
+  "sourcePath": "docs/HSK1_TASK_BRIDGE_14.json",
+  "scopeVi": "Bổ sung riêng CT16 sau phản biện văn bản và bộ thực hành; 59P/0S/0G chỉ là mọi mục có thiết kế trực tiếp từng phần, không xác nhận đầy đủ nội dung, năng lực, audio, phê duyệt hay hoàn thành HSK1.",
+  "pins": [
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+      "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+      "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.json",
+      "gitBlob": "d9a9fedeeca143390fab91b65790d7075208a8a0a07b7dd213e26607324140b2"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT13.json",
+      "gitBlob": "8ec2477734ccaa6526ad0d9c01c593af07bfc58322ee8cb5fedf4b4fb0bdb205"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT14.json",
+      "gitBlob": "24e52ce2d90a55ae6a0189666513a56fd68764b31e770f246326c00d64d2a843"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT15.json",
+      "gitBlob": "2e72075ba00630cb16f26814dd7cbc982052120feed47da237844c2c56f749ce"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_14.json",
+      "gitBlob": "3fb4c332eeda9f48a1baa395cb97653319ac10cb8bc7c36c20f4ac4c5c352243"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_14.md",
+      "gitBlob": "2fc81fd435a6fd04a5e800c15a92c333764d27d5f5655a745b0761eb64c508e8"
+    },
+    {
+      "path": "scripts/check-hsk1-task-bridge-14.mjs",
+      "gitBlob": "bfd18cfd0fbbf186e904842fbc6c790614eefd8848a811613e7eaf1318a66476"
+    },
+    {
+      "path": "scripts/export-hsk1-ct16-field-kit.py",
+      "gitBlob": "265aa23a84449035eec869d9cd65ab2840058da6acac666693edccb3d2407cd3"
+    }
+  ],
+  "baselineCounts": {
+    "P": 41,
+    "S": 14,
+    "G": 4
+  },
+  "priorCounts": {
+    "P": 58,
+    "S": 1,
+    "G": 0
+  },
+  "effectiveCounts": {
+    "P": 59,
+    "S": 0,
+    "G": 0
+  },
+  "records": [
+    {
+      "id": "T13.3",
+      "activity": "CT16",
+      "from": "S",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "options",
+        "cards"
+      ],
+      "addedVi": "Lượt giới thiệu riêng theo 16 thẻ kín, 8 cặp dùng chung cho quy mô trường, tuổi giáo viên, số bạn học và mong muốn đọc sách/xem phim cùng bạn học sau tiết cuối; ghi lời thực và nguồn tạo câu, người nghe ghi trước đối chiếu.",
+      "remainingVi": "Nhãn hỗ trợ mạnh, nhất là dự định; bốn chiều kết hợp chéo, thời gian, mong muốn và người cùng tham gia cố định; không đo độc lập hoặc nói tự phát. Chưa bao quát tên/địa chỉ/cơ sở vật chất, thông tin khác về giáo viên/bạn học, môn, giờ, nơi hay lịch đã xác nhận; audio:null, chưa thử người học."
+    }
+  ],
+  "remainingNonDirect": [],
+  "next": null
+}

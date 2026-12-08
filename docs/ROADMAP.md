@@ -10,13 +10,16 @@
 - [x] #863 complete PASS, #864/#865 exact CT14 kit/overlay test jobs PASS.
 - [x] #864–867 exact full jobs PASS, including CT15 source and packet.
 - [x] #868/#869 exact CT15 kit/overlay and browser jobs PASS.
-- [ ] Verify exact CT16 CI; no cross-SHA PASS.
+- [x] #870/#871 exact CT16 draft test/packet/browser jobs PASS.
+- [ ] Verify exact new CT16 kit/terminal overlay CI; no cross-SHA PASS.
 - [x] CT14: T14.1–3 source-checked draft, 22 terms/4 questions/8 cards, shared response sentences; [details](HSK1_TASK_BRIDGE_12.md).
 - [x] CT14 actual review/adjudication, compact kit and bounded overlay 57P/2S/0G; no audio/approval/import.
 - [x] [CT15 T07.3](HSK1_TASK_BRIDGE_13.md) source-checked compact draft, 10 shared pairs / 16 cards.
 - [x] CT15 actual review, compact kit and bounded overlay 58P/1S/0G; no audio/approval/import.
 - [x] [CT16 T13.3](HSK1_TASK_BRIDGE_14.md) source-checked compact draft, 8 pairs/16 cards/64 fields.
-- [ ] CT16 actual separate review, compact kit, bounded overlay; then residual audit within 59 objectives. Reassess without implying HSK1 readiness.
+- [x] CT16 actual review, compact kit and bounded terminal overlay 59P/0S/0G; direct partial design only, no approval/import/audio.
+- [ ] Audit residual scope within 59 objectives, supported vs independent practice, missing subskills and actual evidence; prioritize gaps without duplicating bridges.
+- [ ] Reconcile official vocabulary/grammar/Hanzi, listening/speaking/reading/writing/pronunciation and sequence into full HSK1 curriculum; preserve original pins and release gates.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 
 [Chi tiết](PROJECT_STATE.md) · [HANDOFF](HANDOFF.md).

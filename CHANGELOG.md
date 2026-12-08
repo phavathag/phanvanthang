@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — CT16 review, compact kit and initial coverage closure
+
+- CT16 actual report: 8 pairs/16 cards/64 fields compatible, no mandatory edits; 下课/后 are HSK1, 下课后 derived phrase, no extra official entry. Compact 26-entry kit exporter 63/16/25 checks PASS local. [CT16 overlay](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT16.json) 59P/0S/0G across 59 objectives/15 groups, shared checker core 21 existing +9 target mutations PASS in V8; no extra checker or automatic approval.
+- Exact #868–871 all jobs PASS; #870/#871 exact CT16 Node/packet, chain, retired-file guard, browser PWA normal/update/sealed readback PASS. New exact CI pending. [Details](docs/HSK1_TASK_BRIDGE_14.md). Next residual audit, then full curriculum sequencing; no import/runtime changes.
+
 ## 2026-12-08 — CT16 compact school and after-class introduction draft
 
 - [CT16](docs/HSK1_TASK_BRIDGE_14.md): 21 terms, 8 shared pairs stored once, 16 cards/64 references; 22 controls V8 PASS, 10 pins and exact packet. No review/kit/audio/approval yet; 58P/1S/0G unchanged.
