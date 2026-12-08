@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P19/P20 bounded sequence
+
+- [x] Exact #912/#913 test/browser PASS.
+- [x] [P19/P20](HSK1_SEQUENCE_P19_P20.md): 13/13/2 source rows, 2 stroke codes, 60 lines (54 utterances + 6 labels)/13 keys, 60 lexical Pinyin projections, 11 selected le boundary checks, 1 grammar-only 杯 token/7 uses, 16 roles/8 pairs, 5 reading/17 checks, 14 R1 checks/10 checkpoints, 8 context contrasts, 35 V8 rejects. 220/300 initial content, not approval. #912/#913 exact test/browser PASS; new CI pending.
+- [ ] Verify exact CI, R2 before P21/P22. Independent/rights/audio/learner/IME/device/owner gates pending; no import/runtime changes.
+
 ## 2026-12-08 — HSK1 P17/P18 R2 review
 
 - [x] Exact #910/#911 test/browser PASS.

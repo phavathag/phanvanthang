@@ -1,0 +1,3067 @@
+{
+  "format": "pvt-hsk1-sequence-lesson-draft-v1",
+  "status": "author-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "00b277c4c4a798b4a8d8a9f228c5daec5022003f6c03b433f44b860cbb1f549f",
+  "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+  "priorDraftPins": {
+    "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "P03P04": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+    "P05P06": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+    "P07P08": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+    "P09P10": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1",
+    "P11P12": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c",
+    "P13P14": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f",
+    "P15P16": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844",
+    "P17P18": "9a75993853c37d4b6c6ccd99858aeb5d88dfe9b42b82de62adad86899e14af20"
+  },
+  "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+  "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+  "policyVi": "13 mục Sequence V1; locator Project không learner ID. 杯 chỉ token hỗ trợ ngữ pháp P20, không từ mới. Pinyin ứng viên tách biến điệu, không nhập/chấm.",
+  "support": [
+    {
+      "token": "杯",
+      "hanzi": "杯",
+      "pinyin": "bēi",
+      "kind": "grammar-only",
+      "grammarCheckpointId": "R1-386-12",
+      "pdfPage": 386,
+      "recognitionNo": 10,
+      "relatedKnownOfficialNumber": 9,
+      "cedictLine": 56374,
+      "readingRaw": "bei1",
+      "allowedPlanIds": [
+        "P20"
+      ],
+      "countsAsNewVocabulary": false,
+      "noteVi": "PDF386 liệt kê 杯 là danh lượng từ vay mượn; không phải mục từ độc lập trong 300. P05 đã nhận đọc 杯 trong 杯子 (mục 9). Số + 杯 + đồ uống. 杯子 là danh từ. Không thêm learner ID."
+    }
+  ],
+  "words": [
+    {
+      "officialNumber": 99,
+      "hanzi": "看",
+      "sourceHeadword": "看",
+      "pinyin": "kàn",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 78396,
+        "readingRaw": "kan4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/看",
+      "meaningVi": "Nhìn, xem, đọc.",
+      "usageVi": "看书 đọc/xem sách, 请看 hướng chú ý nhìn. Có thể chỉ nhìn hoặc thấy tùy cảnh; 看见 nhấn kết quả. Không dạy kān trông coi.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 101,
+      "hanzi": "看见",
+      "sourceHeadword": "看见",
+      "pinyin": "kànjiàn",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 78475,
+        "readingRaw": "kan4 jian4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/看見",
+      "meaningVi": "Nhìn thấy, trông thấy.",
+      "usageVi": "Không suy cố ý nhìn, nhìn rõ hoặc hiểu. Giữ jiàn theo PDF/CEDICT; 汉典 Quốc ngữ từ điển ghi jian nhẹ, không chấm biến thể qua chữ.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 210,
+      "hanzi": "听见",
+      "sourceHeadword": "听见",
+      "pinyin": "tīngjiàn",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 89950,
+        "readingRaw": "ting1 jian4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/听见",
+      "meaningVi": "Nghe thấy.",
+      "usageVi": "Tiếp nhận âm thanh; không suy hiểu, nghe rõ hay đồng ý. 听 có thể chỉ hướng chú ý nghe. Chưa dạy toàn bộ bổ ngữ kết quả.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 108,
+      "hanzi": "了",
+      "sourceHeadword": "了",
+      "pinyin": "le",
+      "pos": "助",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 4607,
+        "readingRaw": "le5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/了",
+      "meaningVi": "Trợ từ: hoàn thành, thay đổi trạng thái.",
+      "usageVi": "Một mục từ; PDF386/388 phân biệt 了1 và 了2. Không đồng nhất với quá khứ, không suy toàn bộ vật đã hoàn tất, không ép mọi 了 cuối câu một loại. Không dạy liǎo.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 286,
+      "hanzi": "正在",
+      "sourceHeadword": "正在",
+      "pinyin": "zhèngzài",
+      "pos": "副",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 60575,
+        "readingRaw": "zheng4 zai4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/正在",
+      "meaningVi": "Đang.",
+      "usageVi": "正在/在 + động từ; có thể kèm 呢 hoặc chỉ dùng 呢 theo cảnh. 在 còn chỉ nơi chốn; không thay mọi 在 bằng 正在. 正 độc lập chưa dạy.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 21,
+      "hanzi": "吃",
+      "sourceHeadword": "吃",
+      "pinyin": "chī",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 19568,
+        "readingRaw": "chi1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/吃",
+      "meaningVi": "Ăn.",
+      "usageVi": "Dùng với thức ăn hoặc 吃饭, không suy ăn hết/thời lượng/số bữa.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 77,
+      "hanzi": "喝",
+      "sourceHeadword": "喝",
+      "pinyin": "hē",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 22699,
+        "readingRaw": "he1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/喝",
+      "meaningVi": "Uống.",
+      "usageVi": "Nước, trà, sữa; không dạy hè (quát/hô), không suy lượng.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 50,
+      "hanzi": "饭",
+      "sourceHeadword": "饭",
+      "pinyin": "fàn",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 120163,
+        "readingRaw": "fan4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/饭",
+      "meaningVi": "Cơm; bữa ăn.",
+      "usageVi": "吃饭 dùng bữa, không nhất thiết có cơm gạo; 饭 cũng chỉ cơm đã nấu. Không suy thực đơn.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 16,
+      "hanzi": "菜",
+      "sourceHeadword": "菜",
+      "pinyin": "cài",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 94695,
+        "readingRaw": "cai4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/菜",
+      "meaningVi": "Rau; món ăn.",
+      "usageVi": "E09 cảnh rau, D25 chỉ món đã nấu; không đồng nhất mọi 菜 với rau. Không thêm lượng từ 道 ngoài lộ trình.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 17,
+      "hanzi": "茶",
+      "sourceHeadword": "茶",
+      "pinyin": "chá",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 94189,
+        "readingRaw": "cha2"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/茶",
+      "meaningVi": "Trà, chè (đồ uống).",
+      "usageVi": "喝茶 uống trà; nhãn có thể chỉ trà lá/đồ uống tùy cảnh, không mặc định đường/sữa hoặc loại trà.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 192,
+      "hanzi": "水",
+      "sourceHeadword": "水",
+      "pinyin": "shuǐ",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 62390,
+        "readingRaw": "shui3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/水",
+      "meaningVi": "Nước.",
+      "usageVi": "Nước uống trong cảnh; không suy nguồn, nhiệt độ hoặc an toàn. Không dạy họ Shuǐ/nghĩa chuyển.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 151,
+      "hanzi": "牛奶",
+      "sourceHeadword": "牛奶",
+      "pinyin": "niúnǎi",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 71764,
+        "readingRaw": "niu2 nai3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/牛奶",
+      "meaningVi": "Sữa bò.",
+      "usageVi": "Không mặc định dung tích, thành phần hoặc mọi loại sữa đều là 牛奶.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 84,
+      "hanzi": "鸡蛋",
+      "sourceHeadword": "鸡蛋",
+      "pinyin": "jīdàn",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 116713,
+        "readingRaw": "ji1 dan4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/雞蛋",
+      "meaningVi": "Trứng gà.",
+      "usageVi": "个 để đếm trong bài; không suy cách chế biến, kích cỡ. Không thêm 打 (tá).",
+      "review": "author-source-checked-draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E01",
+      "tokens": [
+        221,
+        99,
+        190,
+        "。"
+      ],
+      "hanzi": "我看书。",
+      "pinyinOrthographyCandidate": "Wǒ kàn shū.",
+      "pinyinTeaching": "Wǒ kàn shū.",
+      "meaningVi": "Tôi đọc sách.",
+      "contextVi": "Hoạt động đọc; không nói đọc xong hay hiểu.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 99,
+      "targetRole": "token"
+    },
+    {
+      "id": "E02",
+      "tokens": [
+        221,
+        297,
+        101,
+        108,
+        107,
+        "。"
+      ],
+      "hanzi": "我昨天看见了老师。",
+      "pinyinOrthographyCandidate": "Wǒ zuótiān kànjiànle lǎoshī.",
+      "pinyinTeaching": "Wǒ zuótiān kànjiànle lǎoshī.",
+      "meaningVi": "Hôm qua tôi nhìn thấy giáo viên.",
+      "contextVi": "Báo kết quả nhìn thấy hôm qua, không suy đã nói chuyện.",
+      "speechNoteVi": "了 động thái nối với động từ, 了 cuối câu mang ngữ khí viết tách theo GB/T; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 101,
+      "targetRole": "token"
+    },
+    {
+      "id": "E03",
+      "tokens": [
+        221,
+        210,
+        107,
+        197,
+        108,
+        "。"
+      ],
+      "hanzi": "我听见老师说话了。",
+      "pinyinOrthographyCandidate": "Wǒ tīngjiàn lǎoshī shuōhuà le.",
+      "pinyinTeaching": "Wǒ tīngjiàn lǎoshī shuōhuà le.",
+      "meaningVi": "Tôi nghe thấy giáo viên nói rồi.",
+      "contextVi": "Cảnh vừa nghe được tiếng giáo viên; 了 cuối câu không dùng để ép phân loại duy nhất.",
+      "speechNoteVi": "了 động thái nối với động từ, 了 cuối câu mang ngữ khí viết tách theo GB/T; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 210,
+      "targetRole": "token"
+    },
+    {
+      "id": "E04",
+      "tokens": [
+        221,
+        297,
+        99,
+        108,
+        254,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我昨天看了一本书。",
+      "pinyinOrthographyCandidate": "Wǒ zuótiān kànle yī běn shū.",
+      "pinyinTeaching": "Wǒ zuótiān kànle yì běn shū.",
+      "meaningVi": "Hôm qua tôi đọc một quyển sách.",
+      "contextVi": "V + 了 + số lượng; hoạt động đã xảy ra, không suy đọc hết từng trang.",
+      "speechNoteVi": "一 biến điệu theo âm sau: trước thanh 4 thường yí, trước thanh 1/2/3 thường yì; giữ yī trong lớp chính tả.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 108,
+      "targetRole": "token"
+    },
+    {
+      "id": "E05",
+      "tokens": [
+        200,
+        286,
+        99,
+        190,
+        "。"
+      ],
+      "hanzi": "他正在看书。",
+      "pinyinOrthographyCandidate": "Tā zhèngzài kàn shū.",
+      "pinyinTeaching": "Tā zhèngzài kàn shū.",
+      "meaningVi": "Anh ấy đang đọc sách.",
+      "contextVi": "Quan sát hiện tại, chưa biết thời lượng/hoàn thành.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 286,
+      "targetRole": "token"
+    },
+    {
+      "id": "E06",
+      "tokens": [
+        221,
+        21,
+        84,
+        "。"
+      ],
+      "hanzi": "我吃鸡蛋。",
+      "pinyinOrthographyCandidate": "Wǒ chī jīdàn.",
+      "pinyinTeaching": "Wǒ chī jīdàn.",
+      "meaningVi": "Tôi ăn trứng gà.",
+      "contextVi": "Nói món ăn, không suy số quả hoặc đã ăn hết.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 21,
+      "targetRole": "token"
+    },
+    {
+      "id": "E07",
+      "tokens": [
+        221,
+        77,
+        192,
+        "。"
+      ],
+      "hanzi": "我喝水。",
+      "pinyinOrthographyCandidate": "Wǒ hē shuǐ.",
+      "pinyinTeaching": "Wǒ hē shuǐ.",
+      "meaningVi": "Tôi uống nước.",
+      "contextVi": "Không xác định lượng.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 77,
+      "targetRole": "token"
+    },
+    {
+      "id": "E08",
+      "tokens": [
+        221,
+        291,
+        21,
+        50,
+        "。"
+      ],
+      "hanzi": "我中午吃饭。",
+      "pinyinOrthographyCandidate": "Wǒ zhōngwǔ chī fàn.",
+      "pinyinTeaching": "Wǒ zhōngwǔ chī fàn.",
+      "meaningVi": "Tôi dùng bữa vào buổi trưa.",
+      "contextVi": "Không nhất thiết ăn cơm gạo.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 50,
+      "targetRole": "token"
+    },
+    {
+      "id": "E09",
+      "tokens": [
+        221,
+        225,
+        21,
+        16,
+        "。"
+      ],
+      "hanzi": "我喜欢吃菜。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan chī cài.",
+      "pinyinTeaching": "Wǒ xǐhuan chī cài.",
+      "meaningVi": "Tôi thích ăn rau.",
+      "contextVi": "Cảnh nói sở thích ăn rau; 菜 còn nghĩa món ăn.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 16,
+      "targetRole": "token"
+    },
+    {
+      "id": "E10",
+      "tokens": [
+        221,
+        233,
+        77,
+        17,
+        "。"
+      ],
+      "hanzi": "我想喝茶。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng hē chá.",
+      "pinyinTeaching": "Wǒ xiǎng hē chá.",
+      "meaningVi": "Tôi muốn uống trà.",
+      "contextVi": "Ý muốn, chưa uống.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 17,
+      "targetRole": "token"
+    },
+    {
+      "id": "E11",
+      "tokens": [
+        221,
+        252,
+        192,
+        "。"
+      ],
+      "hanzi": "我要水。",
+      "pinyinOrthographyCandidate": "Wǒ yào shuǐ.",
+      "pinyinTeaching": "Wǒ yào shuǐ.",
+      "meaningVi": "Tôi muốn nước.",
+      "contextVi": "Chọn đồ uống, chưa nhận.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 192,
+      "targetRole": "token"
+    },
+    {
+      "id": "E12",
+      "tokens": [
+        221,
+        77,
+        151,
+        "。"
+      ],
+      "hanzi": "我喝牛奶。",
+      "pinyinOrthographyCandidate": "Wǒ hē niúnǎi.",
+      "pinyinTeaching": "Wǒ hē niúnǎi.",
+      "meaningVi": "Tôi uống sữa bò.",
+      "contextVi": "Không suy dung tích.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 151,
+      "targetRole": "token"
+    },
+    {
+      "id": "E13",
+      "tokens": [
+        221,
+        21,
+        108,
+        111,
+        60,
+        84,
+        "。"
+      ],
+      "hanzi": "我吃了两个鸡蛋。",
+      "pinyinOrthographyCandidate": "Wǒ chīle liǎng gè jīdàn.",
+      "pinyinTeaching": "Wǒ chīle liǎng gè jīdàn.",
+      "meaningVi": "Tôi đã ăn hai quả trứng gà.",
+      "contextVi": "Tự báo lượng, không suy giờ ăn.",
+      "speechNoteVi": "了 động thái nối với động từ, 了 cuối câu mang ngữ khí viết tách theo GB/T; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 84,
+      "targetRole": "token"
+    }
+  ],
+  "additionalLines": [
+    {
+      "id": "D01",
+      "tokens": [
+        200,
+        272,
+        99,
+        190,
+        "。"
+      ],
+      "hanzi": "他在看书。",
+      "pinyinOrthographyCandidate": "Tā zài kàn shū.",
+      "pinyinTeaching": "Tā zài kàn shū.",
+      "meaningVi": "Anh ấy đang đọc sách.",
+      "contextVi": "在 phó từ trước động từ.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D02",
+      "tokens": [
+        200,
+        286,
+        99,
+        190,
+        144,
+        "。"
+      ],
+      "hanzi": "他正在看书呢。",
+      "pinyinOrthographyCandidate": "Tā zhèngzài kàn shū ne.",
+      "pinyinTeaching": "Tā zhèngzài kàn shū ne.",
+      "meaningVi": "Anh ấy đang đọc sách đấy.",
+      "contextVi": "正在 + V + 呢 trong cảnh hiện tại.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D03",
+      "tokens": [
+        200,
+        99,
+        190,
+        144,
+        "。"
+      ],
+      "hanzi": "他看书呢。",
+      "pinyinOrthographyCandidate": "Tā kàn shū ne.",
+      "pinyinTeaching": "Tā kàn shū ne.",
+      "meaningVi": "Anh ấy đang đọc sách đấy.",
+      "contextVi": "Cảnh trả lời về hoạt động hiện tại; 呢 không tự có nghĩa đang mọi câu.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D04",
+      "tokens": [
+        200,
+        272,
+        250,
+        "。"
+      ],
+      "hanzi": "他在学校。",
+      "pinyinOrthographyCandidate": "Tā zài xuéxiào.",
+      "pinyinTeaching": "Tā zài xuéxiào.",
+      "meaningVi": "Anh ấy ở trường.",
+      "contextVi": "在 động từ chỉ vị trí.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D05",
+      "tokens": [
+        200,
+        272,
+        250,
+        99,
+        190,
+        "。"
+      ],
+      "hanzi": "他在学校看书。",
+      "pinyinOrthographyCandidate": "Tā zài xuéxiào kàn shū.",
+      "pinyinTeaching": "Tā zài xuéxiào kàn shū.",
+      "meaningVi": "Anh ấy đọc sách ở trường.",
+      "contextVi": "在学校 nơi chốn, chưa xác định đang hay thường đọc.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D06",
+      "tokens": [
+        221,
+        297,
+        122,
+        101,
+        107,
+        "。"
+      ],
+      "hanzi": "我昨天没有看见老师。",
+      "pinyinOrthographyCandidate": "Wǒ zuótiān méiyǒu kànjiàn lǎoshī.",
+      "pinyinTeaching": "Wǒ zuótiān méiyǒu kànjiàn lǎoshī.",
+      "meaningVi": "Hôm qua tôi không nhìn thấy giáo viên.",
+      "contextVi": "Không suy không hề nhìn/tìm.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D07",
+      "tokens": [
+        221,
+        122,
+        210,
+        107,
+        197,
+        "。"
+      ],
+      "hanzi": "我没有听见老师说话。",
+      "pinyinOrthographyCandidate": "Wǒ méiyǒu tīngjiàn lǎoshī shuōhuà.",
+      "pinyinTeaching": "Wǒ méiyǒu tīngjiàn lǎoshī shuōhuà.",
+      "meaningVi": "Tôi không nghe thấy giáo viên nói.",
+      "contextVi": "Không suy giáo viên không nói.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D08",
+      "tokens": [
+        146,
+        297,
+        101,
+        107,
+        108,
+        115,
+        "？"
+      ],
+      "hanzi": "你昨天看见老师了吗？",
+      "pinyinOrthographyCandidate": "Nǐ zuótiān kànjiàn lǎoshī le ma?",
+      "pinyinTeaching": "Nǐ zuótiān kànjiàn lǎoshī le ma?",
+      "meaningVi": "Hôm qua bạn có nhìn thấy giáo viên không?",
+      "contextVi": "Hỏi có/không; không ép phân loại 了 trước 吗.",
+      "speechNoteVi": "了 động thái nối với động từ, 了 cuối câu mang ngữ khí viết tách theo GB/T; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D09",
+      "tokens": [
+        146,
+        210,
+        107,
+        197,
+        108,
+        115,
+        "？"
+      ],
+      "hanzi": "你听见老师说话了吗？",
+      "pinyinOrthographyCandidate": "Nǐ tīngjiàn lǎoshī shuōhuà le ma?",
+      "pinyinTeaching": "Nǐ tīngjiàn lǎoshī shuōhuà le ma?",
+      "meaningVi": "Bạn nghe thấy giáo viên nói chưa?",
+      "contextVi": "Hỏi nghe được, không hỏi hiểu.",
+      "speechNoteVi": "了 động thái nối với động từ, 了 cuối câu mang ngữ khí viết tách theo GB/T; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D10",
+      "tokens": [
+        221,
+        297,
+        122,
+        99,
+        190,
+        "。"
+      ],
+      "hanzi": "我昨天没有看书。",
+      "pinyinOrthographyCandidate": "Wǒ zuótiān méiyǒu kàn shū.",
+      "pinyinTeaching": "Wǒ zuótiān méiyǒu kàn shū.",
+      "meaningVi": "Hôm qua tôi không đọc sách.",
+      "contextVi": "Phủ định hoạt động; không đặt 了1 sau 看 trong mẫu này.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D11",
+      "tokens": [
+        221,
+        122,
+        190,
+        "。"
+      ],
+      "hanzi": "我没有书。",
+      "pinyinOrthographyCandidate": "Wǒ méiyǒu shū.",
+      "pinyinTeaching": "Wǒ méiyǒu shū.",
+      "meaningVi": "Tôi không có sách.",
+      "contextVi": "Trạng thái trước D12.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D12",
+      "tokens": [
+        221,
+        263,
+        190,
+        108,
+        "。"
+      ],
+      "hanzi": "我有书了。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu shū le.",
+      "pinyinTeaching": "Wǒ yǒu shū le.",
+      "meaningVi": "Tôi có sách rồi.",
+      "contextVi": "Trước không có, nay có; 了2 tình huống mới.",
+      "speechNoteVi": "了 động thái nối với động từ, 了 cuối câu mang ngữ khí viết tách theo GB/T; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D13",
+      "tokens": [
+        200,
+        272,
+        99,
+        190,
+        115,
+        "？"
+      ],
+      "hanzi": "他在看书吗？",
+      "pinyinOrthographyCandidate": "Tā zài kàn shū ma?",
+      "pinyinTeaching": "Tā zài kàn shū ma?",
+      "meaningVi": "Anh ấy đang đọc sách phải không?",
+      "contextVi": "Hỏi về hoạt động hiện tại.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D14",
+      "tokens": [
+        200,
+        122,
+        272,
+        99,
+        190,
+        "，",
+        200,
+        272,
+        240,
+        296,
+        "。"
+      ],
+      "hanzi": "他没有在看书，他在写字。",
+      "pinyinOrthographyCandidate": "Tā méiyǒu zài kàn shū, tā zài xiě zì.",
+      "pinyinTeaching": "Tā méiyǒu zài kàn shū, tā zài xiě zì.",
+      "meaningVi": "Anh ấy không đọc sách, anh ấy đang viết chữ.",
+      "contextVi": "Nêu hoạt động thay thế rõ ràng, không suy mọi hoạt động loại trừ nhau.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D15",
+      "tokens": [
+        221,
+        209,
+        107,
+        197,
+        "。"
+      ],
+      "hanzi": "我听老师说话。",
+      "pinyinOrthographyCandidate": "Wǒ tīng lǎoshī shuōhuà.",
+      "pinyinTeaching": "Wǒ tīng lǎoshī shuōhuà.",
+      "meaningVi": "Tôi nghe giáo viên nói.",
+      "contextVi": "Hướng chú ý nghe, không khẳng định nghe rõ/hiểu.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D16",
+      "tokens": [
+        165,
+        99,
+        279,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "请看这本书。",
+      "pinyinOrthographyCandidate": "Qǐng kàn zhè běn shū.",
+      "pinyinTeaching": "Qǐng kàn zhè běn shū.",
+      "meaningVi": "Xin hãy xem quyển sách này.",
+      "contextVi": "Chỉ sách; yêu cầu nhìn/xem.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D17",
+      "tokens": [
+        200,
+        272,
+        209,
+        107,
+        197,
+        144,
+        "。"
+      ],
+      "hanzi": "他在听老师说话呢。",
+      "pinyinOrthographyCandidate": "Tā zài tīng lǎoshī shuōhuà ne.",
+      "pinyinTeaching": "Tā zài tīng lǎoshī shuōhuà ne.",
+      "meaningVi": "Anh ấy đang nghe giáo viên nói đấy.",
+      "contextVi": "在 + V + 呢, chưa biết hiểu.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D18",
+      "tokens": [
+        146,
+        297,
+        99,
+        190,
+        108,
+        115,
+        "？"
+      ],
+      "hanzi": "你昨天看书了吗？",
+      "pinyinOrthographyCandidate": "Nǐ zuótiān kàn shū le ma?",
+      "pinyinTeaching": "Nǐ zuótiān kàn shū le ma?",
+      "meaningVi": "Hôm qua bạn có đọc sách không?",
+      "contextVi": "Hỏi hoạt động, không buộc đọc hết.",
+      "speechNoteVi": "了 động thái nối với động từ, 了 cuối câu mang ngữ khí viết tách theo GB/T; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D19",
+      "tokens": [
+        146,
+        30,
+        190,
+        144,
+        "？"
+      ],
+      "hanzi": "你的书呢？",
+      "pinyinOrthographyCandidate": "Nǐ de shū ne?",
+      "pinyinTeaching": "Nǐ de shū ne?",
+      "meaningVi": "Sách của bạn đâu?",
+      "contextVi": "Cảnh tìm quyển sách đã biết.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D20",
+      "tokens": [
+        221,
+        30,
+        190,
+        272,
+        295,
+        175,
+        "。"
+      ],
+      "hanzi": "我的书在桌子上。",
+      "pinyinOrthographyCandidate": "Wǒ de shū zài zhuōzi shàng.",
+      "pinyinTeaching": "Wǒ de shū zài zhuōzi shàng.",
+      "meaningVi": "Sách của tôi ở trên bàn.",
+      "contextVi": "Đáp D19.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D21",
+      "tokens": [
+        221,
+        99,
+        190,
+        "，",
+        146,
+        144,
+        "？"
+      ],
+      "hanzi": "我看书，你呢？",
+      "pinyinOrthographyCandidate": "Wǒ kàn shū, nǐ ne?",
+      "pinyinTeaching": "Wǒ kàn shū, nǐ ne?",
+      "meaningVi": "Tôi đọc sách, còn bạn?",
+      "contextVi": "Trao đổi hoạt động, hỏi nối tiếp.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D22",
+      "tokens": [
+        221,
+        253,
+        99,
+        190,
+        "。"
+      ],
+      "hanzi": "我也看书。",
+      "pinyinOrthographyCandidate": "Wǒ yě kàn shū.",
+      "pinyinTeaching": "Wǒ yě kàn shū.",
+      "meaningVi": "Tôi cũng đọc sách.",
+      "contextVi": "Đáp D21.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D23",
+      "tokens": [
+        146,
+        233,
+        21,
+        182,
+        "？"
+      ],
+      "hanzi": "你想吃什么？",
+      "pinyinOrthographyCandidate": "Nǐ xiǎng chī shénme?",
+      "pinyinTeaching": "Nǐ xiǎng chī shénme?",
+      "meaningVi": "Bạn muốn ăn gì?",
+      "contextVi": "Chọn món ở nhà/tiệm giả định.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D24",
+      "tokens": [
+        221,
+        233,
+        21,
+        84,
+        "。"
+      ],
+      "hanzi": "我想吃鸡蛋。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng chī jīdàn.",
+      "pinyinTeaching": "Wǒ xiǎng chī jīdàn.",
+      "meaningVi": "Tôi muốn ăn trứng gà.",
+      "contextVi": "Chọn trứng, chưa ăn.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D25",
+      "tokens": [
+        221,
+        225,
+        281,
+        16,
+        "。"
+      ],
+      "hanzi": "我喜欢这个菜。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan zhège cài.",
+      "pinyinTeaching": "Wǒ xǐhuan zhège cài.",
+      "meaningVi": "Tôi thích món này.",
+      "contextVi": "Chỉ món đã nấu; 个 trong 这个, không thêm 道.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D26",
+      "tokens": [
+        221,
+        233,
+        21,
+        16,
+        "。"
+      ],
+      "hanzi": "我想吃菜。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng chī cài.",
+      "pinyinTeaching": "Wǒ xiǎng chī cài.",
+      "meaningVi": "Tôi muốn ăn rau.",
+      "contextVi": "Cảnh chọn giữa trứng và rau.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D27",
+      "tokens": [
+        146,
+        233,
+        77,
+        182,
+        "？"
+      ],
+      "hanzi": "你想喝什么？",
+      "pinyinOrthographyCandidate": "Nǐ xiǎng hē shénme?",
+      "pinyinTeaching": "Nǐ xiǎng hē shénme?",
+      "meaningVi": "Bạn muốn uống gì?",
+      "contextVi": "Chọn đồ uống.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D28",
+      "tokens": [
+        221,
+        233,
+        77,
+        151,
+        "。"
+      ],
+      "hanzi": "我想喝牛奶。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng hē niúnǎi.",
+      "pinyinTeaching": "Wǒ xiǎng hē niúnǎi.",
+      "meaningVi": "Tôi muốn uống sữa bò.",
+      "contextVi": "Chưa uống.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D29",
+      "tokens": [
+        221,
+        233,
+        77,
+        192,
+        "。"
+      ],
+      "hanzi": "我想喝水。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng hē shuǐ.",
+      "pinyinTeaching": "Wǒ xiǎng hē shuǐ.",
+      "meaningVi": "Tôi muốn uống nước.",
+      "contextVi": "Chưa uống.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D30",
+      "tokens": [
+        221,
+        233,
+        77,
+        254,
+        "杯",
+        17,
+        "。"
+      ],
+      "hanzi": "我想喝一杯茶。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng hē yī bēi chá.",
+      "pinyinTeaching": "Wǒ xiǎng hē yì bēi chá.",
+      "meaningVi": "Tôi muốn uống một cốc trà.",
+      "contextVi": "杯 lượng từ PDF386, không tính từ mới.",
+      "speechNoteVi": "一 biến điệu theo âm sau: trước thanh 4 thường yí, trước thanh 1/2/3 thường yì; giữ yī trong lớp chính tả.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D31",
+      "tokens": [
+        165,
+        61,
+        221,
+        254,
+        "杯",
+        192,
+        "。"
+      ],
+      "hanzi": "请给我一杯水。",
+      "pinyinOrthographyCandidate": "Qǐng gěi wǒ yī bēi shuǐ.",
+      "pinyinTeaching": "Qǐng gěi wǒ yì bēi shuǐ.",
+      "meaningVi": "Xin cho tôi một cốc nước.",
+      "contextVi": "Không suy dung tích hoặc đã nhận.",
+      "speechNoteVi": "一 biến điệu theo âm sau: trước thanh 4 thường yí, trước thanh 1/2/3 thường yì; giữ yī trong lớp chính tả.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D32",
+      "tokens": [
+        221,
+        252,
+        111,
+        "杯",
+        151,
+        "。"
+      ],
+      "hanzi": "我要两杯牛奶。",
+      "pinyinOrthographyCandidate": "Wǒ yào liǎng bēi niúnǎi.",
+      "pinyinTeaching": "Wǒ yào liǎng bēi niúnǎi.",
+      "meaningVi": "Tôi muốn hai cốc sữa bò.",
+      "contextVi": "Số cốc, không suy thể tích.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D33",
+      "tokens": [
+        146,
+        252,
+        85,
+        "杯",
+        17,
+        "？"
+      ],
+      "hanzi": "你要几杯茶？",
+      "pinyinOrthographyCandidate": "Nǐ yào jǐ bēi chá?",
+      "pinyinTeaching": "Nǐ yào jǐ bēi chá?",
+      "meaningVi": "Bạn muốn mấy cốc trà?",
+      "contextVi": "Hỏi số đơn vị cốc, không hỏi giá.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D34",
+      "tokens": [
+        221,
+        252,
+        254,
+        "杯",
+        17,
+        "。"
+      ],
+      "hanzi": "我要一杯茶。",
+      "pinyinOrthographyCandidate": "Wǒ yào yī bēi chá.",
+      "pinyinTeaching": "Wǒ yào yì bēi chá.",
+      "meaningVi": "Tôi muốn một cốc trà.",
+      "contextVi": "Dữ kiện riêng vai đáp.",
+      "speechNoteVi": "一 biến điệu theo âm sau: trước thanh 4 thường yí, trước thanh 1/2/3 thường yì; giữ yī trong lớp chính tả.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D35",
+      "tokens": [
+        221,
+        252,
+        111,
+        "杯",
+        17,
+        "。"
+      ],
+      "hanzi": "我要两杯茶。",
+      "pinyinOrthographyCandidate": "Wǒ yào liǎng bēi chá.",
+      "pinyinTeaching": "Wǒ yào liǎng bēi chá.",
+      "meaningVi": "Tôi muốn hai cốc trà.",
+      "contextVi": "Dữ kiện khác D34.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D36",
+      "tokens": [
+        281,
+        9,
+        272,
+        295,
+        175,
+        "。"
+      ],
+      "hanzi": "这个杯子在桌子上。",
+      "pinyinOrthographyCandidate": "Zhège bēizi zài zhuōzi shàng.",
+      "pinyinTeaching": "Zhège bēizi zài zhuōzi shàng.",
+      "meaningVi": "Cái cốc này ở trên bàn.",
+      "contextVi": "杯子 danh từ, không phải lượng từ.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D37",
+      "tokens": [
+        221,
+        286,
+        21,
+        50,
+        144,
+        "。"
+      ],
+      "hanzi": "我正在吃饭呢。",
+      "pinyinOrthographyCandidate": "Wǒ zhèngzài chī fàn ne.",
+      "pinyinTeaching": "Wǒ zhèngzài chī fàn ne.",
+      "meaningVi": "Tôi đang dùng bữa.",
+      "contextVi": "Ôn tiến hành, chưa xong hay món gì.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D38",
+      "tokens": [
+        221,
+        77,
+        108,
+        254,
+        "杯",
+        192,
+        "。"
+      ],
+      "hanzi": "我喝了一杯水。",
+      "pinyinOrthographyCandidate": "Wǒ hēle yī bēi shuǐ.",
+      "pinyinTeaching": "Wǒ hēle yì bēi shuǐ.",
+      "meaningVi": "Tôi đã uống một cốc nước.",
+      "contextVi": "Tự báo lượng cốc, không biết ml.",
+      "speechNoteVi": "一 biến điệu theo âm sau: trước thanh 4 thường yí, trước thanh 1/2/3 thường yì; giữ yī trong lớp chính tả.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D39",
+      "tokens": [
+        146,
+        21,
+        108,
+        85,
+        60,
+        84,
+        "？"
+      ],
+      "hanzi": "你吃了几个鸡蛋？",
+      "pinyinOrthographyCandidate": "Nǐ chīle jǐ gè jīdàn?",
+      "pinyinTeaching": "Nǐ chīle jǐ gè jīdàn?",
+      "meaningVi": "Bạn đã ăn mấy quả trứng gà?",
+      "contextVi": "Hỏi lượng đã ăn, không hỏi giờ.",
+      "speechNoteVi": "了 động thái nối với động từ, 了 cuối câu mang ngữ khí viết tách theo GB/T; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D40",
+      "tokens": [
+        221,
+        21,
+        108,
+        254,
+        60,
+        84,
+        "。"
+      ],
+      "hanzi": "我吃了一个鸡蛋。",
+      "pinyinOrthographyCandidate": "Wǒ chīle yī gè jīdàn.",
+      "pinyinTeaching": "Wǒ chīle yí gè jīdàn.",
+      "meaningVi": "Tôi đã ăn một quả trứng gà.",
+      "contextVi": "Dữ kiện khác E13.",
+      "speechNoteVi": "一 biến điệu theo âm sau: trước thanh 4 thường yí, trước thanh 1/2/3 thường yì; giữ yī trong lớp chính tả.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D41",
+      "tokens": [
+        221,
+        13,
+        225,
+        77,
+        151,
+        "。"
+      ],
+      "hanzi": "我不喜欢喝牛奶。",
+      "pinyinOrthographyCandidate": "Wǒ bù xǐhuan hē niúnǎi.",
+      "pinyinTeaching": "Wǒ bù xǐhuan hē niúnǎi.",
+      "meaningVi": "Tôi không thích uống sữa bò.",
+      "contextVi": "Sở thích, không suy dị ứng/không bao giờ uống.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        192
+      ],
+      "hanzi": "水",
+      "pinyinOrthographyCandidate": "Shuǐ",
+      "pinyinTeaching": "Shuǐ",
+      "meaningVi": "Nước.",
+      "contextVi": "Nhãn giả định, không giá/lượng.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R02",
+      "tokens": [
+        151
+      ],
+      "hanzi": "牛奶",
+      "pinyinOrthographyCandidate": "Niúnǎi",
+      "pinyinTeaching": "Niúnǎi",
+      "meaningVi": "Sữa bò.",
+      "contextVi": "Nhãn giả định, không giá/lượng.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R03",
+      "tokens": [
+        17
+      ],
+      "hanzi": "茶",
+      "pinyinOrthographyCandidate": "Chá",
+      "pinyinTeaching": "Chá",
+      "meaningVi": "Trà.",
+      "contextVi": "Nhãn giả định, không giá/lượng.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R04",
+      "tokens": [
+        84
+      ],
+      "hanzi": "鸡蛋",
+      "pinyinOrthographyCandidate": "Jīdàn",
+      "pinyinTeaching": "Jīdàn",
+      "meaningVi": "Trứng gà.",
+      "contextVi": "Nhãn giả định, không giá/lượng.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R05",
+      "tokens": [
+        16
+      ],
+      "hanzi": "菜",
+      "pinyinOrthographyCandidate": "Cài",
+      "pinyinTeaching": "Cài",
+      "meaningVi": "Rau/món ăn.",
+      "contextVi": "Nhãn giả định, không giá/lượng.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R06",
+      "tokens": [
+        50
+      ],
+      "hanzi": "饭",
+      "pinyinOrthographyCandidate": "Fàn",
+      "pinyinTeaching": "Fàn",
+      "meaningVi": "Cơm/bữa ăn.",
+      "contextVi": "Nhãn giả định, không giá/lượng.",
+      "speechNoteVi": "Ứng viên thanh gốc; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "targetOfficialNumber": 99,
+      "stemVi": "Chọn từ một chữ kàn trong mẫu xem/đọc sách.",
+      "options": [
+        "看见",
+        "看",
+        "读"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Nhìn, xem, đọc. 看书 đọc/xem sách, 请看 hướng chú ý nhìn. Có thể chỉ nhìn hoặc thấy tùy cảnh; 看见 nhấn kết quả. Không dạy kān trông coi.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q02",
+      "targetOfficialNumber": 101,
+      "stemVi": "Chọn từ kànjiàn chỉ nhìn thấy.",
+      "options": [
+        "听见",
+        "看",
+        "看见"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Nhìn thấy, trông thấy. Không suy cố ý nhìn, nhìn rõ hoặc hiểu. Giữ jiàn theo PDF/CEDICT; 汉典 Quốc ngữ từ điển ghi jian nhẹ, không chấm biến thể qua chữ.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q03",
+      "targetOfficialNumber": 210,
+      "stemVi": "Chọn từ tīngjiàn chỉ nghe thấy.",
+      "options": [
+        "听见",
+        "听",
+        "看见"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Nghe thấy. Tiếp nhận âm thanh; không suy hiểu, nghe rõ hay đồng ý. 听 có thể chỉ hướng chú ý nghe. Chưa dạy toàn bộ bổ ngữ kết quả.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q04",
+      "targetOfficialNumber": 108,
+      "stemVi": "Chọn trợ từ le trong mẫu 看了 + số lượng.",
+      "options": [
+        "呢",
+        "了",
+        "吗"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Trợ từ: hoàn thành, thay đổi trạng thái. Một mục từ; PDF386/388 phân biệt 了1 và 了2. Không đồng nhất với quá khứ, không suy toàn bộ vật đã hoàn tất, không ép mọi 了 cuối câu một loại. Không dạy liǎo.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q05",
+      "targetOfficialNumber": 286,
+      "stemVi": "Chọn phó từ hai chữ zhèngzài chỉ đang diễn ra.",
+      "options": [
+        "在",
+        "现在",
+        "正在"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Đang. 正在/在 + động từ; có thể kèm 呢 hoặc chỉ dùng 呢 theo cảnh. 在 còn chỉ nơi chốn; không thay mọi 在 bằng 正在. 正 độc lập chưa dạy.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q06",
+      "targetOfficialNumber": 21,
+      "stemVi": "Chọn động từ chī chỉ ăn.",
+      "options": [
+        "吃",
+        "喝",
+        "看"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Ăn. Dùng với thức ăn hoặc 吃饭, không suy ăn hết/thời lượng/số bữa.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q07",
+      "targetOfficialNumber": 77,
+      "stemVi": "Chọn động từ hē chỉ uống.",
+      "options": [
+        "吃",
+        "喝",
+        "听"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Uống. Nước, trà, sữa; không dạy hè (quát/hô), không suy lượng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q08",
+      "targetOfficialNumber": 50,
+      "stemVi": "Chọn danh từ fàn nghĩa cơm/bữa ăn.",
+      "options": [
+        "菜",
+        "茶",
+        "饭"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Cơm; bữa ăn. 吃饭 dùng bữa, không nhất thiết có cơm gạo; 饭 cũng chỉ cơm đã nấu. Không suy thực đơn.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q09",
+      "targetOfficialNumber": 16,
+      "stemVi": "Chọn danh từ cài nghĩa rau/món ăn.",
+      "options": [
+        "菜",
+        "饭",
+        "鸡蛋"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Rau; món ăn. E09 cảnh rau, D25 chỉ món đã nấu; không đồng nhất mọi 菜 với rau. Không thêm lượng từ 道 ngoài lộ trình.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q10",
+      "targetOfficialNumber": 17,
+      "stemVi": "Chọn danh từ chá chỉ trà.",
+      "options": [
+        "水",
+        "茶",
+        "牛奶"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Trà, chè (đồ uống). 喝茶 uống trà; nhãn có thể chỉ trà lá/đồ uống tùy cảnh, không mặc định đường/sữa hoặc loại trà.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q11",
+      "targetOfficialNumber": 192,
+      "stemVi": "Chọn danh từ shuǐ chỉ nước.",
+      "options": [
+        "茶",
+        "牛奶",
+        "水"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Nước. Nước uống trong cảnh; không suy nguồn, nhiệt độ hoặc an toàn. Không dạy họ Shuǐ/nghĩa chuyển.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q12",
+      "targetOfficialNumber": 151,
+      "stemVi": "Chọn danh từ niúnǎi chỉ sữa bò.",
+      "options": [
+        "牛奶",
+        "水",
+        "茶"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Sữa bò. Không mặc định dung tích, thành phần hoặc mọi loại sữa đều là 牛奶.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q13",
+      "targetOfficialNumber": 84,
+      "stemVi": "Chọn danh từ jīdàn chỉ trứng gà.",
+      "options": [
+        "菜",
+        "鸡蛋",
+        "饭"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Trứng gà. 个 để đếm trong bài; không suy cách chế biến, kích cỡ. Không thêm 打 (tá).",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    }
+  ],
+  "lessons": [
+    {
+      "planId": "P19",
+      "titleVi": "Quan sát, hoàn thành và tiếp diễn",
+      "wordNos": [
+        99,
+        101,
+        210,
+        108,
+        286
+      ],
+      "exampleIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 90,
+          "hanzi": "看",
+          "pinyinContext": "kàn",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 98,
+          "hanzi": "了",
+          "pinyinContext": "le",
+          "sharedWritingNo": 43,
+          "strokeCategories": "52",
+          "noteVi": "Mã nhóm nét 汉典; không thay asset.",
+          "strokeSource": "https://zdic.net/hans/了"
+        },
+        {
+          "recognitionNo": 233,
+          "hanzi": "正",
+          "pinyinContext": "zhèng (正在)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Trong 正在, không giới thiệu 正 độc lập."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-17",
+          "R1-386-27",
+          "R1-386-29",
+          "R1-386-31",
+          "R1-388-04",
+          "R1-388-05",
+          "R1-388-06",
+          "R1-388-07",
+          "R1-388-08"
+        ],
+        "noteVi": "Hai chức năng 了 trong cảnh; cả ba mẫu tiến hành PDF388. 呢 ba chức năng, chưa gán chỉ số; không thêm 正 độc lập."
+      },
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04",
+        "GC05",
+        "GC06",
+        "GC07",
+        "GC08",
+        "GC09",
+        "GC10",
+        "GC11"
+      ],
+      "additionalPracticeLineIds": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22"
+      ],
+      "readingLineIds": [],
+      "grammarSupportTokens": [],
+      "readingCardIds": [
+        "P19-R-A",
+        "P19-R-B"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20",
+          "D21",
+          "D22"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Hỏi nhìn/nghe thấy, hoạt động hiện tại; nêu đổi trạng thái theo vai.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P19-C1",
+        "P19-C2",
+        "P19-C3",
+        "P19-C4",
+        "P19-C5"
+      ]
+    },
+    {
+      "planId": "P20",
+      "titleVi": "Ăn uống cơ bản",
+      "wordNos": [
+        21,
+        77,
+        50,
+        16,
+        17,
+        192,
+        151,
+        84
+      ],
+      "exampleIds": [
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ],
+      "questionIds": [
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 16,
+          "hanzi": "菜",
+          "pinyinContext": "cài",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 17,
+          "hanzi": "茶",
+          "pinyinContext": "chá",
+          "sharedWritingNo": 9,
+          "strokeCategories": "122341234",
+          "noteVi": "Mã nhóm nét 汉典; không thay asset.",
+          "strokeSource": "https://zdic.net/hans/茶"
+        },
+        {
+          "recognitionNo": 22,
+          "hanzi": "吃",
+          "pinyinContext": "chī",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 28,
+          "hanzi": "蛋",
+          "pinyinContext": "dàn (鸡蛋)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 44,
+          "hanzi": "饭",
+          "pinyinContext": "fàn",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 67,
+          "hanzi": "喝",
+          "pinyinContext": "hē",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 78,
+          "hanzi": "鸡",
+          "pinyinContext": "jī (鸡蛋)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 121,
+          "hanzi": "奶",
+          "pinyinContext": "nǎi (牛奶)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 129,
+          "hanzi": "牛",
+          "pinyinContext": "niú (牛奶)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 165,
+          "hanzi": "水",
+          "pinyinContext": "shuǐ",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc theo từ/cảnh, không suy mọi âm/nghĩa."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-12"
+        ],
+        "noteVi": "杯 lượng từ PDF386, 杯子 danh từ. Ôn 了/正在, không dời checkpoint."
+      },
+      "grammarCheckIds": [
+        "GC12",
+        "GC13",
+        "GC14"
+      ],
+      "additionalPracticeLineIds": [
+        "D23",
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D28",
+        "D29",
+        "D30",
+        "D31",
+        "D32",
+        "D33",
+        "D34",
+        "D35",
+        "D36",
+        "D37",
+        "D38",
+        "D39",
+        "D40",
+        "D41"
+      ],
+      "readingLineIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "grammarSupportTokens": [
+        "杯"
+      ],
+      "readingCardIds": [
+        "P20-R-A",
+        "P20-R-B",
+        "P20-R-C"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E06",
+          "E07",
+          "E08",
+          "E09",
+          "E10",
+          "E11",
+          "E12",
+          "E13",
+          "D23",
+          "D24",
+          "D25",
+          "D26",
+          "D27",
+          "D28",
+          "D29",
+          "D30",
+          "D31",
+          "D32",
+          "D33",
+          "D34",
+          "D35",
+          "D36",
+          "D37",
+          "D38",
+          "D39",
+          "D40",
+          "D41"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Hỏi món/đồ uống/số cốc/quả, nhận diện nhãn. Không thu dữ liệu ăn uống thật.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P20-C1",
+        "P20-C2",
+        "P20-C3"
+      ]
+    }
+  ],
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-386-17",
+      "lineId": "E05",
+      "promptVi": "正在 đứng trước phần nào?",
+      "expectedVi": "Trước 看书, chỉ đang diễn ra; D01 dùng 在 phó từ, D04 vị trí, D05 cụm nơi chốn.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-386-27",
+      "lineId": "E04",
+      "promptVi": "Vị trí 了1?",
+      "expectedVi": "Sau 看, trước 一本书; không tự là mốc quá khứ hoặc đọc hết từng trang.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-386-29",
+      "lineId": "D12",
+      "promptVi": "了 cuối câu thêm ý gì so với D11?",
+      "expectedVi": "Trước không có sách, nay có. 了2 ngữ khí, không phân loại mọi 了 cuối câu chỉ theo vị trí.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC04",
+      "checkpointId": "R1-386-31",
+      "lineId": "D21",
+      "promptVi": "你呢？ hỏi điều gì?",
+      "expectedVi": "Hỏi nối tiếp về hoạt động đọc sách.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC05",
+      "checkpointId": "R1-386-31",
+      "lineId": "D19",
+      "promptVi": "你的书呢？ hỏi gì?",
+      "expectedVi": "Hỏi vị trí sách trong cảnh. So với D21, D03; chưa gán số nghĩa 呢1/2/3.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC06",
+      "checkpointId": "R1-388-04",
+      "lineId": "E04",
+      "promptVi": "Hoạt động đã xảy ra? Có suy đọc hết không?",
+      "expectedVi": "Đã có hoạt động ở mốc hôm qua; 了1 đánh dấu hoàn thành/hiện thực của sự kiện, không tự chứng minh đọc hết.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC07",
+      "checkpointId": "R1-388-04",
+      "lineId": "D10",
+      "promptVi": "Phủ định hoạt động hôm qua dùng gì?",
+      "expectedVi": "没有看书; mẫu này không thêm 了1 sau 看; không cấm mọi 了 trong câu phủ định.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC08",
+      "checkpointId": "R1-388-05",
+      "lineId": "D12",
+      "promptVi": "Tình huống đổi thế nào?",
+      "expectedVi": "Không có sách → có sách; 了2. Không biết sách do ai đưa.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC09",
+      "checkpointId": "R1-388-06",
+      "lineId": "D01",
+      "promptVi": "Mẫu tiến hành không 呢?",
+      "expectedVi": "在/正在 + động từ; E05 正在.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC10",
+      "checkpointId": "R1-388-07",
+      "lineId": "D02",
+      "promptVi": "Mẫu tiến hành có 呢?",
+      "expectedVi": "正在 + 看书 + 呢; D17 在 + 听老师说话 + 呢.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC11",
+      "checkpointId": "R1-388-08",
+      "lineId": "D03",
+      "promptVi": "Có thể hiểu đang diễn ra khi không có 在/正在?",
+      "expectedVi": "Có theo cảnh hiện tại, 看书 + 呢; không áp cho mọi 呢.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC12",
+      "checkpointId": "R1-386-12",
+      "lineId": "D30",
+      "promptVi": "杯 ở đâu và vai trò gì?",
+      "expectedVi": "Số + 杯 + đồ uống, lượng từ vay mượn; không thêm mục từ độc lập.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC13",
+      "checkpointId": "R1-386-12",
+      "lineId": "D36",
+      "promptVi": "杯子 có phải lượng từ?",
+      "expectedVi": "Không, danh từ mục 9. So D30 一杯茶. Không dùng 一个杯茶.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC14",
+      "checkpointId": "R1-386-12",
+      "lineId": "D35",
+      "promptVi": "Hai cốc trà có cho chính xác ml?",
+      "expectedVi": "Không, số đơn vị cốc; D34 một cốc.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    }
+  ],
+  "transferCards": [
+    {
+      "id": "P19-X1",
+      "planId": "P19",
+      "askerPrivate": {
+        "kind": "seen",
+        "questionLineIds": [
+          "D08"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "seen",
+        "reportsSawTeacherYesterday": true
+      },
+      "fact": {
+        "kind": "seen",
+        "reportsSawTeacherYesterday": true
+      },
+      "modelLineIds": [
+        "E02"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-X2",
+      "planId": "P19",
+      "askerPrivate": {
+        "kind": "seen",
+        "questionLineIds": [
+          "D08"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "seen",
+        "reportsSawTeacherYesterday": false
+      },
+      "fact": {
+        "kind": "seen",
+        "reportsSawTeacherYesterday": false
+      },
+      "modelLineIds": [
+        "D06"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-X3",
+      "planId": "P19",
+      "askerPrivate": {
+        "kind": "heard",
+        "questionLineIds": [
+          "D09"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "heard",
+        "reportsHeardTeacherSpeak": true
+      },
+      "fact": {
+        "kind": "heard",
+        "reportsHeardTeacherSpeak": true
+      },
+      "modelLineIds": [
+        "E03"
+      ],
+      "openResponse": true,
+      "noteVi": "Tự báo, không kiểm âm/hiểu.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-X4",
+      "planId": "P19",
+      "askerPrivate": {
+        "kind": "heard",
+        "questionLineIds": [
+          "D09"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "heard",
+        "reportsHeardTeacherSpeak": false
+      },
+      "fact": {
+        "kind": "heard",
+        "reportsHeardTeacherSpeak": false
+      },
+      "modelLineIds": [
+        "D07"
+      ],
+      "openResponse": true,
+      "noteVi": "Tự báo, không kiểm âm/hiểu.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-X5",
+      "planId": "P19",
+      "askerPrivate": {
+        "kind": "activity",
+        "questionLineIds": [
+          "D13"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "activity",
+        "reportsReadingNow": true,
+        "activity": "看书"
+      },
+      "fact": {
+        "kind": "activity",
+        "reportsReadingNow": true,
+        "activity": "看书"
+      },
+      "modelLineIds": [
+        "D01"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-X6",
+      "planId": "P19",
+      "askerPrivate": {
+        "kind": "activity",
+        "questionLineIds": [
+          "D13"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "activity",
+        "reportsReadingNow": false,
+        "activity": "写字"
+      },
+      "fact": {
+        "kind": "activity",
+        "reportsReadingNow": false,
+        "activity": "写字"
+      },
+      "modelLineIds": [
+        "D14"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-X7",
+      "planId": "P19",
+      "askerPrivate": {
+        "kind": "past-reading",
+        "questionLineIds": [
+          "D18"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "past-reading",
+        "reportsReadYesterday": true
+      },
+      "fact": {
+        "kind": "past-reading",
+        "reportsReadYesterday": true
+      },
+      "modelLineIds": [
+        "E04"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-X8",
+      "planId": "P19",
+      "askerPrivate": {
+        "kind": "past-reading",
+        "questionLineIds": [
+          "D18"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "past-reading",
+        "reportsReadYesterday": false
+      },
+      "fact": {
+        "kind": "past-reading",
+        "reportsReadYesterday": false
+      },
+      "modelLineIds": [
+        "D10"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P20-X1",
+      "planId": "P20",
+      "askerPrivate": {
+        "kind": "food-choice",
+        "questionLineIds": [
+          "D23"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "food-choice",
+        "desiredFood": "鸡蛋"
+      },
+      "fact": {
+        "kind": "food-choice",
+        "desiredFood": "鸡蛋"
+      },
+      "modelLineIds": [
+        "D24"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng biết có trứng gà và rau; B giữ riêng lựa chọn."
+      }
+    },
+    {
+      "id": "P20-X2",
+      "planId": "P20",
+      "askerPrivate": {
+        "kind": "food-choice",
+        "questionLineIds": [
+          "D23"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "food-choice",
+        "desiredFood": "菜"
+      },
+      "fact": {
+        "kind": "food-choice",
+        "desiredFood": "菜"
+      },
+      "modelLineIds": [
+        "D26"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng biết có trứng gà và rau; B giữ riêng lựa chọn."
+      }
+    },
+    {
+      "id": "P20-X3",
+      "planId": "P20",
+      "askerPrivate": {
+        "kind": "drink-choice",
+        "questionLineIds": [
+          "D27"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "drink-choice",
+        "desiredDrink": "牛奶"
+      },
+      "fact": {
+        "kind": "drink-choice",
+        "desiredDrink": "牛奶"
+      },
+      "modelLineIds": [
+        "D28"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng biết có nước và sữa bò; B giữ riêng lựa chọn."
+      }
+    },
+    {
+      "id": "P20-X4",
+      "planId": "P20",
+      "askerPrivate": {
+        "kind": "drink-choice",
+        "questionLineIds": [
+          "D27"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "drink-choice",
+        "desiredDrink": "水"
+      },
+      "fact": {
+        "kind": "drink-choice",
+        "desiredDrink": "水"
+      },
+      "modelLineIds": [
+        "D29"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng biết có nước và sữa bò; B giữ riêng lựa chọn."
+      }
+    },
+    {
+      "id": "P20-X5",
+      "planId": "P20",
+      "askerPrivate": {
+        "kind": "cups",
+        "questionLineIds": [
+          "D33"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "cups",
+        "desiredDrink": "茶",
+        "cupCount": 1
+      },
+      "fact": {
+        "kind": "cups",
+        "desiredDrink": "茶",
+        "cupCount": 1
+      },
+      "modelLineIds": [
+        "D34"
+      ],
+      "openResponse": true,
+      "noteVi": "Số đơn vị cốc, không suy ml.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P20-X6",
+      "planId": "P20",
+      "askerPrivate": {
+        "kind": "cups",
+        "questionLineIds": [
+          "D33"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "cups",
+        "desiredDrink": "茶",
+        "cupCount": 2
+      },
+      "fact": {
+        "kind": "cups",
+        "desiredDrink": "茶",
+        "cupCount": 2
+      },
+      "modelLineIds": [
+        "D35"
+      ],
+      "openResponse": true,
+      "noteVi": "Số đơn vị cốc, không suy ml.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P20-X7",
+      "planId": "P20",
+      "askerPrivate": {
+        "kind": "egg-count",
+        "questionLineIds": [
+          "D39"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "egg-count",
+        "reportedEggCount": 1
+      },
+      "fact": {
+        "kind": "egg-count",
+        "reportedEggCount": 1
+      },
+      "modelLineIds": [
+        "D40"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P20-X8",
+      "planId": "P20",
+      "askerPrivate": {
+        "kind": "egg-count",
+        "questionLineIds": [
+          "D39"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "egg-count",
+        "reportedEggCount": 2
+      },
+      "fact": {
+        "kind": "egg-count",
+        "reportedEggCount": 2
+      },
+      "modelLineIds": [
+        "E13"
+      ],
+      "openResponse": true,
+      "noteVi": "Dữ kiện vai giả định, không xác nhận ngoài cảnh.",
+      "scorePolicy": "none"
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "hideModelsUntilAttempt": true,
+    "showBeforeAnswer": [
+      "askerPrivate",
+      "sharedScene"
+    ],
+    "hideBeforeAnswer": [
+      "responderPrivate",
+      "fact",
+      "modelLineIds",
+      "expected"
+    ],
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "instructionsVi": "Vai hỏi thấy mẫu hỏi/cảnh chung; giữ dữ kiện phía đáp. Mẫu sau lượt. Đáp cùng nghĩa; không đo tri giác/ăn uống/phát âm thật."
+  },
+  "readingCards": [
+    {
+      "id": "P19-R-A",
+      "planId": "P19",
+      "speaker": "A",
+      "lineIds": [
+        "E02",
+        "D07"
+      ],
+      "facts": {
+        "reportsSawTeacherYesterday": true,
+        "reportsHeardTeacherSpeak": false
+      },
+      "contextVi": "Hai dữ kiện tự báo, không có mốc nghe hoặc nội dung lời nói."
+    },
+    {
+      "id": "P19-R-B",
+      "planId": "P19",
+      "speaker": "A",
+      "lineIds": [
+        "D11",
+        "D12"
+      ],
+      "facts": {
+        "hadBookBefore": false,
+        "hasBookNow": true
+      },
+      "contextVi": "Hai trạng thái theo thứ tự trước → hiện tại, không nêu nguồn sách."
+    },
+    {
+      "id": "P20-R-A",
+      "planId": "P20",
+      "speaker": "A/B",
+      "lineIds": [
+        "D27",
+        "D28",
+        "D33",
+        "D35"
+      ],
+      "speakerByLine": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "facts": {
+        "desiredDrinkFirst": "牛奶",
+        "requestedTeaCups": 2
+      },
+      "contextVi": "Hai trao đổi riêng: lựa chọn đồ uống và số cốc trà. Không suy trà thay thế sữa hoặc đã uống."
+    },
+    {
+      "id": "P20-R-B",
+      "planId": "P20",
+      "speaker": "A",
+      "lineIds": [
+        "E08",
+        "E13"
+      ],
+      "facts": {
+        "mealPeriod": "中午",
+        "reportedEggCount": 2
+      },
+      "contextVi": "Hai thông tin tự báo, không khẳng định hai trứng ăn đúng bữa trưa."
+    },
+    {
+      "id": "P20-R-C",
+      "planId": "P20",
+      "speaker": "Nhãn giả định",
+      "displayKind": "guided-food-labels",
+      "lineIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "labelRows": [
+        [
+          "R01",
+          "R02",
+          "R03"
+        ],
+        [
+          "R04",
+          "R05",
+          "R06"
+        ]
+      ],
+      "facts": {
+        "waterLabel": "水",
+        "milkLabel": "牛奶",
+        "teaLabel": "茶",
+        "eggLabel": "鸡蛋"
+      },
+      "contextVi": "Nhãn tên đồ uống/đồ ăn giả định, chỉ chữ Hán, không giá/dung tích/thương hiệu."
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P19-R-A",
+      "field": "reportsSawTeacherYesterday",
+      "promptVi": "A nói hôm qua có nhìn thấy giáo viên không?",
+      "expected": true,
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P19-R-A",
+      "field": "reportsHeardTeacherSpeak",
+      "promptVi": "A nói có nghe thấy giáo viên nói không?",
+      "expected": false,
+      "sourceLineIds": [
+        "D07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P19-R-A",
+      "field": "teacherWords",
+      "promptVi": "Có biết giáo viên đã nói gì không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E02",
+        "D07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P19-R-B",
+      "field": "hadBookBefore",
+      "promptVi": "Trước đó A có sách không?",
+      "expected": false,
+      "sourceLineIds": [
+        "D11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P19-R-B",
+      "field": "hasBookNow",
+      "promptVi": "Bây giờ A có sách không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P19-R-B",
+      "field": "bookSource",
+      "promptVi": "Có biết sách do ai đưa không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D11",
+        "D12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P20-R-A",
+      "field": "desiredDrinkFirst",
+      "promptVi": "Ở câu trả lời đầu, B muốn uống gì?",
+      "expected": "牛奶",
+      "sourceLineIds": [
+        "D28"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P20-R-A",
+      "field": "requestedTeaCups",
+      "promptVi": "B muốn mấy cốc trà?",
+      "expected": 2,
+      "sourceLineIds": [
+        "D33",
+        "D35"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P20-R-A",
+      "field": "actualConsumption",
+      "promptVi": "Có biết đã uống chưa?",
+      "expected": null,
+      "sourceLineIds": [
+        "D28",
+        "D35"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P20-R-B",
+      "field": "mealPeriod",
+      "promptVi": "A nói dùng bữa buổi nào?",
+      "expected": "中午",
+      "sourceLineIds": [
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC11",
+      "cardId": "P20-R-B",
+      "field": "reportedEggCount",
+      "promptVi": "A nói đã ăn mấy quả trứng?",
+      "expected": 2,
+      "sourceLineIds": [
+        "E13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC12",
+      "cardId": "P20-R-B",
+      "field": "eggMealTime",
+      "promptVi": "Có xác định hai trứng ăn đúng bữa trưa không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E08",
+        "E13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC13",
+      "cardId": "P20-R-C",
+      "field": "waterLabel",
+      "promptVi": "Nhãn nào chỉ nước?",
+      "expected": "水",
+      "sourceLineIds": [
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC14",
+      "cardId": "P20-R-C",
+      "field": "milkLabel",
+      "promptVi": "Nhãn nào chỉ sữa bò?",
+      "expected": "牛奶",
+      "sourceLineIds": [
+        "R02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC15",
+      "cardId": "P20-R-C",
+      "field": "teaLabel",
+      "promptVi": "Nhãn nào chỉ trà?",
+      "expected": "茶",
+      "sourceLineIds": [
+        "R03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC16",
+      "cardId": "P20-R-C",
+      "field": "eggLabel",
+      "promptVi": "Nhãn nào chỉ trứng gà?",
+      "expected": "鸡蛋",
+      "sourceLineIds": [
+        "R04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC17",
+      "cardId": "P20-R-C",
+      "field": "price",
+      "promptVi": "Có biết giá từ các nhãn không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi",
+      "speakerByLine",
+      "renderedLabelHanzi"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "meaningVi",
+      "sourceLineIds",
+      "labelRows",
+      "lineIds",
+      "lineContextVi",
+      "speechNoteVi",
+      "responderPrivate",
+      "modelLineIds"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "False là phủ định, null không có dữ kiện. Nhãn chỉ chữ Hán, không nghĩa/ID/giá/lượng. Không nối mốc bữa trưa và trứng khi không có dữ kiện."
+  },
+  "contrastPractice": [
+    {
+      "id": "P19-C1",
+      "planId": "P19",
+      "lineIds": [
+        "E01",
+        "E02",
+        "D06",
+        "D16"
+      ],
+      "promptVi": "看/看见 khác nhau thế nào?",
+      "expectedVi": "Đọc/xem hoặc hướng nhìn vs báo nhìn thấy/không thấy; không suy đã hiểu.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-C2",
+      "planId": "P19",
+      "lineIds": [
+        "D15",
+        "E03",
+        "D07"
+      ],
+      "promptVi": "听/听见 khác nhau thế nào?",
+      "expectedVi": "Hướng chú ý nghe vs nghe thấy/không nghe thấy; không suy hiểu hay giáo viên không nói.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-C3",
+      "planId": "P19",
+      "lineIds": [
+        "E04",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "promptVi": "Phân biệt 了1/了2 theo cảnh.",
+      "expectedVi": "E04 hoàn thành/hiện thực hoạt động có lượng; D10 phủ định; D11→D12 đổi trạng thái. Không đồng nhất với quá khứ.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-C4",
+      "planId": "P19",
+      "lineIds": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D17"
+      ],
+      "promptVi": "在/正在/呢 và vị trí khác gì?",
+      "expectedVi": "D01/D02/D03/D17 tiến hành theo cảnh; D04 vị trí; D05 giới–tân nơi chốn.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P19-C5",
+      "planId": "P19",
+      "lineIds": [
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D03"
+      ],
+      "promptVi": "呢 có một ý nghĩa duy nhất không?",
+      "expectedVi": "D19 hỏi vị trí, D21 hỏi nối tiếp, D03 tiến hành. Chưa gán chỉ số 1/2/3.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P20-C1",
+      "planId": "P20",
+      "lineIds": [
+        "E08",
+        "E09",
+        "D25"
+      ],
+      "promptVi": "饭/菜 có luôn một nghĩa không?",
+      "expectedVi": "吃饭 dùng bữa; E09 rau; D25 món đã nấu. Không suy thực đơn.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P20-C2",
+      "planId": "P20",
+      "lineIds": [
+        "D30",
+        "D31",
+        "D32",
+        "D36"
+      ],
+      "promptVi": "杯 với 杯子 khác gì?",
+      "expectedVi": "杯 lượng từ sau số, 杯子 danh từ. Số cốc không cho ml.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P20-C3",
+      "planId": "P20",
+      "lineIds": [
+        "D34",
+        "D35",
+        "D38",
+        "E13",
+        "D40"
+      ],
+      "promptVi": "Ý muốn và lượng đã dùng khác nhau?",
+      "expectedVi": "D34/D35 số cốc muốn, D38 tự báo đã uống, E13/D40 lượng trứng tự báo.",
+      "scorePolicy": "none"
+    }
+  ],
+  "review": {
+    "independent": "pending",
+    "rights": "pending",
+    "audio": "pending",
+    "device": "pending",
+    "owner": "pending",
+    "hanViet": "not-verified-not-required",
+    "actualLearnerEvidence": null
+  },
+  "sourceRecheck": {
+    "date": "2026-12-08",
+    "mode": "same-author-source-checked-draft-not-independent",
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "wordRows": 13,
+    "recognitionRows": 13,
+    "sharedWritingRows": 2,
+    "strokeCategoryRows": 2,
+    "method": "Actual SHA-256 of all three local Project files; 13 exact PDF80–87 text rows + inspected crop; PDF356/357/377 character text, PDF386/388 rendered and viewed, PDF6–8 and ability p1. Exact 13 CEDICT locators + 杯 56374. Selected 汉典 senses; simplified 看见/鸡蛋 failed, traditional forms opened. Two stroke codes. MandarinEdu HTML and GB/T metadata, HTML transcripts 6.1.2.1/2 consulted.",
+    "sources": [
+      "https://zdic.net/hans/看",
+      "https://zdic.net/hans/看見",
+      "https://zdic.net/hans/听见",
+      "https://zdic.net/hans/了",
+      "https://zdic.net/hans/正在",
+      "https://zdic.net/hans/吃",
+      "https://zdic.net/hans/喝",
+      "https://zdic.net/hans/饭",
+      "https://zdic.net/hans/菜",
+      "https://zdic.net/hans/茶",
+      "https://zdic.net/hans/水",
+      "https://zdic.net/hans/牛奶",
+      "https://zdic.net/hans/雞蛋",
+      "https://www.mandarinedu.org/Chinese/news/9727.html",
+      "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5645BD8DB9D8D73053AD3A2397E15E74",
+      "https://pinyin.info/rules/GBT16159-2012.html",
+      "https://www.htu.edu.cn/yw/2018/1008/c14029a129573/page.htm"
+    ],
+    "limits": [
+      "PDF386 labels 了2 modal; PDF388 change-state row calls it dynamic. Preserve discrepancy, teach clear change context, do not reconcile official labels.",
+      "呢1/2/3 indices unresolved. 看见 neutral jian variant noted. Pinyin projection verifies syllables/tones, selected 了 boundary rules separately, not full orthography/audio.",
+      "杯 grammar-only token not additional vocabulary; T07.1–4 partial guided rehearsal, T15.4 tea-name recognition only; no overlay/CT17 change. No independent, rights, audio, learner, IME, device or owner approval."
+    ]
+  },
+  "authorQa": {
+    "status": "actual-v8-structural-self-check-not-semantic-validation",
+    "jsonRoundTrip": true,
+    "sourceWordRows": 13,
+    "recognitionRows": 13,
+    "sharedWritingRows": 2,
+    "strokeCategoryRows": 2,
+    "grammarSupportTokens": 1,
+    "grammarSupportUses": 7,
+    "lines": 60,
+    "utterances": 54,
+    "readingLabelLines": 6,
+    "lexicalPinyinProjections": 60,
+    "selectedLeBoundaryChecks": 11,
+    "questionKeys": 13,
+    "roleCards": 16,
+    "roleContrastPairs": 8,
+    "readingCards": 5,
+    "readingChecks": 17,
+    "grammarChecks": 14,
+    "contrastCases": 8,
+    "negativeControlsRejected": 35,
+    "negativeControls": [
+      "approval",
+      "score",
+      "pin",
+      "hash",
+      "word order",
+      "locator",
+      "support count",
+      "support scope",
+      "support syntax",
+      "future token",
+      "Hanzi",
+      "Pinyin",
+      "sandhi",
+      "attached le boundary",
+      "separate le boundary",
+      "duplicate line",
+      "answer",
+      "option",
+      "recognition",
+      "stroke",
+      "assignment",
+      "audio",
+      "role exposure",
+      "role model",
+      "role cup",
+      "role scene",
+      "false vs null",
+      "unknown evidence",
+      "reading source",
+      "reading exposure",
+      "label layout",
+      "label meaning",
+      "grammar link",
+      "review",
+      "learner"
+    ],
+    "limits": "Initial authoring script failed JS Markdown syntax before validation; rebuilt and ran final exact JSON round trip, selected 了 boundary checks, grammar token and source/plan/roles. Ephemeral V8, not independent semantics/full orthography/audio or persisted CI checker."
+  }
+}

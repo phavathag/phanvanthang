@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P19/P20 perception, aspect and food draft
+
+[Lessons](docs/HSK1_SEQUENCE_P19_P20.md) / [JSON](docs/HSK1_SEQUENCE_P19_P20.json): 13/13/2 source rows, 2 stroke codes, 60 lines (54 utterances + 6 labels)/13 keys, 60 lexical Pinyin projections, 11 selected le boundary checks, 1 grammar-only 杯 token/7 uses, 16 roles/8 pairs, 5 reading/17 checks, 14 R1 checks/10 checkpoints, 8 context contrasts, 35 V8 rejects. 220/300 initial content, not approval. #912/#913 exact test/browser PASS; new CI pending. Next R2; no runtime/import/approval/merge/deploy.
+
 ## 2026-12-08 — HSK1 P17/P18 R2 intentions, messages and phone dialogue
 
 [R2](docs/HSK1_SEQUENCE_P17_P18.md#10-r2--rà-soát-cảm-xúc-nhu-cầu-và-điện-thoại): 16/12/2 rows, 2 stroke codes, 55 lines/16 stable keys (44 old), 55 lexical Pinyin projections, 20 roles/10 contrast pairs, 8 reading/26 checks incl guided message and call/hand-over dialogue, 15 R1 checks/10 checkpoints, 9 context contrasts, 35 V8 rejects. 207/300 initial content, not approval. #910/#911 exact test/browser PASS; R2 CI pending. Next P19/P20 after exact CI; no runtime/import/approval/merge/deploy.
