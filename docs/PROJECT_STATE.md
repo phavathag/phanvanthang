@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P27/P28 R2 author-side review
+
+[R2](HSK1_SEQUENCE_P27_P28.md) / [JSON](HSK1_SEQUENCE_P27_P28.json): 12/9/0 source rows, 74 lines (66 utterances + 8 labels; 66 old stable)/12 keys, 74 lexical Pinyin projections, 26 roles/13 pairs, 15 reading/59 checks, 6 R1 checks/1 checkpoint, 12 context contrasts, 29 V8 rejects. 280/300 initial content, not approval. [#930](https://github.com/phavathag/phanvanthang/actions/runs/48054489189)/[#931](https://github.com/phavathag/phanvanthang/actions/runs/48054496048) exact parent PASS; R2 CI pending. R2 clarifies residence/current location, retrospective/current rain, separate snow panel, independent plan/arrival labels; adds shared preference-role scene. No runtime/import/approval/independent/audio/learner. Next P29/P30 after exact R2 CI.
+
 ## 2026-12-08 — HSK1 P27/P28 bounded author draft
 
 [Lessons](HSK1_SEQUENCE_P27_P28.md) / [JSON](HSK1_SEQUENCE_P27_P28.json): 12/9/0 source rows, 66 lines (58 utterances + 8 labels)/12 keys, 66 lexical Pinyin projections, 27 selected boundary checks, 24 roles/12 pairs, 10 reading/42 checks, 6 R1 checks/1 checkpoint, 8 context contrasts, 35 V8 rejects on initial stage and 3 targeted readback rejects after residence-pair correction. 280/300 initial content, not approval. #928/#929 exact test/browser PASS; new CI pending. Next R2 after exact CI. No runtime/import/approval/independent/audio/learner.

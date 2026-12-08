@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P27/P28 R2 review
+
+- [x] [#930](https://github.com/phavathag/phanvanthang/actions/runs/48054489189)/[#931](https://github.com/phavathag/phanvanthang/actions/runs/48054496048) exact parent test/browser PASS.
+- [x] [R2](HSK1_SEQUENCE_P27_P28.md): 12/9/0 source rows, 74 lines (66 utterances + 8 labels; 66 old stable)/12 keys, 74 lexical Pinyin projections, 26 roles/13 pairs, 15 reading/59 checks, 6 R1 checks/1 checkpoint, 12 context contrasts, 29 V8 rejects. 280/300 initial content, not approval. R2 clarifies residence/current location, retrospective/current rain, separate snow panel, independent plan/arrival labels; adds shared preference-role scene. No runtime/import/approval/independent/audio/learner.
+- [ ] Verify exact R2 CI before P29/P30. Independent/rights/audio/learner/IME/device/owner gates pending.
+
 ## 2026-12-08 — HSK1 P27/P28 bounded sequence
 
 - [x] Exact #928/#929 test/browser PASS.
