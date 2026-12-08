@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P11/P12 R2 author-side review
+
+[R2](HSK1_SEQUENCE_P11_P12.md#10-r2--rà-soát-lịch-và-hẹn-giờ): 16/7/4 rows, 45 lines/16 keys, 29 projections, 2 early/late/2 clarification/2 grammar contrasts, 10 roles, 5 reading/15 checks, 5 R1 checks, 30 rejects. #896/#897 full PASS; #898/#899 tests PASS browsers pending; new CI pending. 157/300 initial content, next P13/P14. No runtime/import/approval/independent/audio/learner.
+
 ## 2026-12-08 — HSK1 P11/P12 author-side draft
 
 [Lessons](HSK1_SEQUENCE_P11_P12.md) / [JSON](HSK1_SEQUENCE_P11_P12.json): 16 words, 7 recognition/4 writing/4 strokes, 36 lines/16 keys, 21 date/year/period projections, 8 role cards, 4 reading/12 checks, 5 R1 checks, 27 V8 rejects. 157/300 initial content, not approval. #894/#895 full PASS; #896/#897 tests PASS browser pending; new CI pending. Next P11/P12 review, then P13/P14. No import/runtime/approval/independent/audio/learner.

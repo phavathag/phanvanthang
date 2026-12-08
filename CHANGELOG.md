@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P11/P12 R2 calendar boundary and time clarification
+
+- [R2](docs/HSK1_SEQUENCE_P11_P12.md#10-r2--rà-soát-lịch-và-hẹn-giờ): 16/7/4, 45 lines/16 keys, 29 projections, 2 early-late/2 clarification/2 grammar contrasts, 10 roles/5 reading/15 checks/5 grammar, 30 negatives. #896/#897 full PASS, #898/#899 tests PASS browsers pending, new CI pending. Next P13/P14; no runtime/import/approval/independent/audio/learner.
+
 ## 2026-12-08 — HSK1 P11/P12 author-side calendar and day-period draft
 
 - [Lessons](docs/HSK1_SEQUENCE_P11_P12.md) / [JSON](docs/HSK1_SEQUENCE_P11_P12.json): 16 words/7 recognition/4 writing, 36 lines, 16 keys, 21 date/year/period projections, 8 role cards/4 reading/12 checks/5 grammar checks, 27 negatives. 157/300 initial content only. #894/#895 full PASS, #896/#897 tests PASS browser pending; new CI pending. Next P11/P12 R2; no import/approval/runtime/merge/deploy.

@@ -1,6 +1,8 @@
 # HSK1 — P11/P12: Năm, ngày, lịch và các buổi trong ngày
 
-2026-12-08 · AUTHOR-SIDE DRAFT / NOT IMPORTED / NOT APPROVED / NO SCORE.
+2026-12-08 · AUTHOR-SIDE DRAFT R2 / NOT IMPORTED / NOT APPROVED / NO SCORE.
+
+[R2 review](#10-r2--rà-soát-lịch-và-hẹn-giờ) · [R1 fixed revision](https://github.com/phavathag/phanvanthang/blob/a27daa8536a7ad4fa3d9913804bd4a9f3c3659f21867d107ecb80f67b702b1d5/docs/HSK1_SEQUENCE_P11_P12.md).
 
 ## 1. Nguồn và phạm vi
 
@@ -16,14 +18,14 @@
 
 | Project no. / PDF | Từ · Pinyin / cấp / POS | Nghĩa và cách dùng | CEDICT dòng / đọc |
 |---|---|---|---|
-| 149 / 83 | [年](https://zdic.net/hans/年) · nián / 1 / 名、量 | Năm. Đơn vị năm (两年) hoặc mốc năm (二零二八年). Năm lịch đọc từng chữ số, thời lượng đọc theo số đếm; không dạy họ Nián. | 38027 / nian2 |
-| 207 / 85 | [天](https://zdic.net/hans/天) · tiān / 1 / 名、量 | Ngày; trời. Trong bài dùng đơn vị số ngày (三天), và thành tố trong 今天/星期天; nghĩa trời chỉ nhận biết, chưa có mẫu sản xuất riêng. Không đồng nhất 三天 với ngày mùng ba. | 28724 / tian1 |
+| 149 / 83 | [年](https://zdic.net/hans/年) · nián / 1 / 名、量 | Năm. Đơn vị năm (两年) hoặc mốc năm lịch (二零二八年). GB/T 6.1.5.1 minh họa tách chữ số năm. Dùng 二 trong năm lịch, không dùng 两; số đếm lượng năm theo quy tắc số đếm. | 38027 / nian2 |
+| 207 / 85 | [天](https://zdic.net/hans/天) · tiān / 1 / 名、量 | Ngày; trời. Trong bài dùng số ngày (三天), và thành tố trong 今天/星期天; nghĩa trời chỉ nhận biết. 三天 là ba ngày, không phải ngày mùng ba; 三日 cũng có thể chỉ thời lượng trong văn cảnh khác. | 28724 / tian1 |
 | 93 / 82 | [今年](https://zdic.net/hans/今年) · jīnnián / 1 / 名 | Năm nay. Năm của mốc nói đã cho; không tự gắn năm hiện tại thật. Năm giả định 2028 thì 今年 = 2028. | 6128 / jin1 nian2 |
 | 129 / 83 | [明年](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4883) · míngnián / 1 / 名 | Năm sau. Năm lịch tiếp sau 今年, không phải đúng 365 ngày sau. PDF no.129, phân biệt 明天 no.130 đã học. | 53119 / ming2 nian2 |
-| 168 / 84 | [去年](https://dict.concised.moe.edu.tw/dictView.jsp?ID=25954) · qùnián / 1 / 名 | Năm ngoái. Năm lịch ngay trước năm mốc; không phải bất kỳ thời điểm quá khứ. Giữ nián thanh 2 theo PDF/CEDICT, có nguồn ghi biến thể nhẹ nian. | 18127 / qu4 nian2 |
-| 172 / 84 | [日](https://zdic.net/hans/日) · rì / 1（4） / 量、（名） | Ngày (trong ngày tháng). Dùng sau số ngày trong tháng; 日 thường gặp văn viết/lịch/thông báo, 号 thường gặp lời nói, cả hai có thể dùng. Danh từ cấp phụ 4, không mở nghĩa mặt trời hoặc nghĩa ngoài phạm vi. | 52683 / ri4 |
-| 244 / 86 | [星期日](https://zdic.net/hans/星期日) · xīngqīrì / 1 / 名 | Chủ nhật. Cùng ngày với 星期天; thường gặp lịch/thông báo, cũng có thể dùng trong nói. Không tự suy ngày nghỉ hoặc chọn ngày đầu/cuối tuần theo văn hóa. PDF qī, không đổi qí theo từ điển Đài Loan. | 53334 / Xing1 qi1 ri4 |
-| 245 / 86 | [星期天](https://dict.revised.moe.edu.tw/dictView.jsp?ID=110420&la=0&powerMode=0) · xīngqītiān / 1 / 名 | Chủ nhật. Cùng nghĩa ngày trong tuần với 星期日, hay gặp hội thoại; không giới hạn riêng khẩu ngữ. Không dùng 星期七 làm dạng đích. | 53332 / Xing1 qi1 tian1 |
+| 168 / 84 | [去年](https://dict.concised.moe.edu.tw/dictView.jsp?ID=25954) · qùnián / 1 / 名 | Năm ngoái. Năm lịch ngay trước mốc. PDF/CEDICT qùnián, MOE giản biên qù nián, bản tu đính qù nian. Giữ PDF, không chấm sai biến thể. | 18127 / qu4 nian2 |
+| 172 / 84 | [日](https://zdic.net/hans/日) · rì / 1（4） / 量、（名） | Ngày (trong ngày tháng). Dùng sau số ngày trong tháng; 日 thường gặp văn viết/lịch, 号 thường gặp lời nói, không phân chia tuyệt đối. 日 cũng có thể chỉ ngày thời lượng trong văn cảnh khác; bài giới hạn mốc lịch. Danh từ cấp phụ 4 ngoài phạm vi. | 52683 / ri4 |
+| 244 / 86 | [星期日](https://zdic.net/hans/星期日) · xīngqīrì / 1 / 名 | Chủ nhật. Cùng nghĩa chủ nhật với 星期天; có thể gặp ở lịch hoặc hội thoại. PDF qī; CEDICT ghi Xing1 qi1 ri4, MOE Đài Loan qí. Giữ PDF, không gọi khác biệt chuẩn khu vực là phương ngữ sai. | 53334 / Xing1 qi1 ri4 |
+| 245 / 86 | [星期天](https://dict.revised.moe.edu.tw/dictView.jsp?ID=110420&la=0&powerMode=0) · xīngqītiān / 1 / 名 | Chủ nhật. Cùng nghĩa chủ nhật với 星期日, hay gặp hội thoại nhưng không giới hạn riêng khẩu ngữ. PDF qī, MOE Đài Loan qí. Không dùng 星期七 làm dạng đích; không suy ngày nghỉ. | 53332 / Xing1 qi1 tian1 |
 
 **Ngày tháng:** năm → tháng → ngày; năm lịch đọc từng chữ số (二零二八年), không đọc theo số hàng nghìn/trăm như số lượng. 两年 chỉ hai năm thời lượng, 三天 chỉ ba ngày, 三月三日 là mốc ngày 3/3. 日 thường thấy văn viết/lịch, 号 thường thấy hội thoại, không chia tuyệt đối; 星期一 đến 星期六 là các tổ hợp, 星期日 và 星期天 cùng nghĩa Chủ nhật. Không ép Chủ nhật là ngày nghỉ, không suy ngày đầu tuần theo mọi lịch. Mốc năm 2028 hư cấu: 去年 2027, 今年 2028, 明年 2029. Không dùng đồng hồ hoặc ngày hiện tại thật. Năm nhuận/đổi năm dùng lịch Gregorian; không suy từ câu chỉ ngày/tháng nếu thiếu năm/thứ.
 
@@ -66,8 +68,8 @@
 | 217 / 85 | [晚上](https://zdic.net/hans/晚上) · wǎnshang / 1 / 名 | Buổi tối, ban đêm (theo ngữ cảnh). PDF/CEDICT âm cuối nhẹ shang; 汉典 header shàng, giữ dạng PDF và ghi biến thể. 晚上八点 = 20:00 trong lịch mẫu, không định nghĩa toàn bộ ban đêm. | 53727 / wan3 shang5 |
 | 291 / 87 | [中午](https://zdic.net/hans/中午) · zhōngwǔ / 1 / 名 | Buổi trưa, khoảng giữa ngày. 中午十二点 = 12:00 trong cảnh; 中午 là khoảng quanh giữa ngày, không chỉ đúng 12:00. | 3309 / zhong1 wu3 |
 | 273 / 86 | [早](https://zdic.net/hans/早) · zǎo / 1 / 形 | Sớm. Tính từ sớm so với mốc/kỳ vọng, 八点太早 trong lịch hẹn cụ thể. Không đồng nhất với danh từ 早上; chức năng khác của từ để ngoài bài. | 52863 / zao3 |
-| 215 / 85 | [晚](https://zdic.net/hans/晚) · wǎn / 1 / 形 | Muộn, trễ. Tính từ muộn so với mốc/kỳ vọng, 八点太晚 trong lịch khác. Không mặc định 8 giờ luôn muộn; không đồng nhất với 晚上. | 53726 / wan3 |
-| 275 / 86 | [早上](https://dict.concised.moe.edu.tw/dictView.jsp?ID=37147&la=0&powerMode=0) · zǎoshang / 1 / 名 | Buổi sáng, sáng sớm. PDF/CEDICT shang nhẹ; MOE ghi cả shàng/shang. Dùng 早上七点 trong cảnh thông thường, không cấm 上午七点. | 52865 / zao3 shang5 |
+| 215 / 85 | [晚](https://zdic.net/hans/晚) · wǎn / 1 / 形 | Muộn, trễ. Tính từ muộn/trễ so với kỳ vọng. Trong hai cảnh khác nhau cùng 08:00 có thể là quá sớm hoặc quá muộn. Không đồng nhất với 晚上. | 53726 / wan3 |
+| 275 / 86 | [早上](https://dict.concised.moe.edu.tw/dictView.jsp?ID=37147&la=0&powerMode=0) · zǎoshang / 1 / 名 | Buổi sáng, sáng sớm. PDF/CEDICT shang nhẹ; MOE có shàng/shang. 早上七点 hoặc 早上八点 đều phù hợp trong cảnh thường gặp; 上午 có thể dùng cùng mốc, không quy định ranh giới cứng. | 52865 / zao3 shang5 |
 
 **Ngữ pháp:** ngày + buổi + giờ trước động từ trong lịch hẹn: 我们明天上午八点见。 在引出时间、处所 (PDF386): 我们在上午八点见。 / 我们上午八点见。 cùng mốc giờ, không bắt buộc 在; 在学校见 chỉ nơi chốn. Không coi 在 + thời gian là tiến hành. Dạy mẫu đơn giản, chưa mở toàn bộ các trạng ngữ. R1-386-22; phần tiến hành giữ lộ trình sau.
 
@@ -189,29 +191,29 @@ Chỉ hiện vai, context cấp phiếu và Hanzi. Không hiện fact, model, li
 **Đáp án sau lượt:**
 
 - Q01: B (年). 年 là năm; 天 là ngày.
-- Q02: C (天). 三天 là ba ngày; khác 三日 trong một số văn cảnh, không có 三日 trong lựa chọn.
+- Q02: C (天). 三天 là ba ngày trong mẫu thông dụng; 三日 cũng có thể chỉ thời lượng, không nằm trong lựa chọn.
 - Q03: A (今年). 今年 năm nay theo mốc.
 - Q04: B (明年). 明年 năm sau; 明天 ngày mai.
 - Q05: C (去年). 去年 năm ngoái; 昨天 hôm qua.
 - Q06: A (日). 日 đọc rì; 号 cũng chỉ ngày tháng nhưng đọc hào.
-- Q07: B (星期日). 星期日 và 星期天 cùng nghĩa chủ nhật; câu chỉ hỏi chữ cuối.
-- Q08: C (星期天). 星期天 và 星期日 đều đúng về nghĩa, câu hỏi chỉ phân biệt chữ cuối.
+- Q07: B (星期日). 星期日/星期天 cùng nghĩa chủ nhật; câu chỉ phân biệt chữ cuối, không đo nghe/nói.
+- Q08: C (星期天). 星期天/星期日 đều đúng về nghĩa; câu chỉ hỏi chữ cuối 天.
 - Q09: A (白天). 白天 có phạm vi ban ngày, không đồng nhất một buổi.
-- Q10: B (上午). 上午 chỉ buổi sáng trước trưa; 早上 có vùng nghĩa chồng lấp nhưng không có 午.
+- Q10: B (上午). 上午 có 上/午. 早上 có thể dùng cùng mốc giờ; không loại trừ nhau.
 - Q11: C (下午). 下午 chỉ buổi chiều.
 - Q12: A (晚上). 晚上 buổi tối; không đặt ranh giới giờ tuyệt đối.
 - Q13: B (中午). 中午 buổi trưa, không chỉ đúng 12 giờ.
-- Q14: C (早). 早 tính từ sớm; 早上 danh từ thời gian.
-- Q15: A (晚). 晚 là muộn; 晚上 buổi tối.
+- Q14: C (早). 早 là sớm so với kỳ vọng; 08:00 có thể quá sớm hoặc quá muộn ở cảnh khác.
+- Q15: A (晚). 晚 là muộn/trễ; 晚上 là danh từ chỉ buổi tối.
 - Q16: B (早上). 早上 là buổi sáng; 上午 cũng có thể chỉ sáng, câu phân biệt chữ/từ loại.
 
 | ID / R1 | Mẫu | Hỏi | Giải thích sau lượt |
 |---|---|---|---|
 | GC01 / R1-386-13 | E01 | 两年 là mốc năm hay lượng thời gian? | Hai năm thời lượng; 年 là 时量词 trong mẫu này. So sánh E03 mốc năm. |
 | GC02 / R1-387-09 | D05 | Phần nào làm vị ngữ trong 我今年十岁？ | 十岁 là cụm số lượng làm vị ngữ; 今年 chỉ thời gian. Chưa coi đã dạy mọi loại vị ngữ. |
-| GC03 / R1-387-16 | E07 | Câu 今天星期日 có cần 是 trong mẫu này không? | Không cần 是; 星期日 là danh từ làm vị ngữ trong câu danh từ. 今天是星期日 cũng có thể đúng. Phủ định mẫu có thể dùng 不是, không gắn 不 trực tiếp vào danh từ. |
+| GC03 / R1-387-16 | E07 | Câu 今天星期日 có cần 是 trong mẫu này không? | 今天星期日 là câu vị ngữ danh từ không cần 是; 今天是星期日 cũng đúng. D23 phủ định bằng 不是, không đặt 不 trực tiếp trước 星期日. Riêng phủ định không cho biết thứ nào. |
 | GC04 / R1-388-11 | D07 | Các phần năm/tháng/ngày theo thứ tự nào? | 2028 年, 2 月, 29 日. Năm đọc từng chữ số, tháng/ngày đọc số đếm; ngày hợp lệ trong năm nhuận. |
-| GC05 / R1-386-22 | D14 | 在 dẫn thời gian hay nơi chốn trong câu? | 在上午八点 là giới ngữ chỉ thời gian; so D16 在学校 dẫn nơi chốn. D15 bỏ 在 vẫn có thể đúng; không xem 在 luôn là tiến hành. |
+| GC05 / R1-386-22 | D14 | 在 dẫn thời gian hay nơi chốn trong câu? | D14 在上午八点 dẫn thời gian; D15 上午八点 là trạng ngữ không 在; D16 在学校 dẫn nơi. Không coi 在 luôn tiến hành hay bắt buộc với mọi mốc giờ. |
 
 ## 8. Giao tiếp đổi vai
 
@@ -232,4 +234,47 @@ Không hiện lịch/ngày đáp trước lượt hỏi; vai hỏi chỉ biết 
 
 Exact P09/P10 R1 `1321f74d30717096ba675d434bf082407f5018ae7955c7d78c4d8226e8dcc616`: [#894](https://github.com/phavathag/phanvanthang/actions/runs/48003459096)/[#895](https://github.com/phavathag/phanvanthang/actions/runs/48003465996) 4/4 completed/success (286/67 steps, no non-success). Exact parent R2 `84e324b31b5c57cf2652eda9133bf907954fa7feb48d7cf1fd5eca36ab156e50`: [#896](https://github.com/phavathag/phanvanthang/actions/runs/48004289681)/[#897](https://github.com/phavathag/phanvanthang/actions/runs/48004297280) tests 147266657502/147266683343 completed/success 286 steps, shared coverage-chain and CT16 exact ZIP PASS; browser 147266657366/147266682886 in_progress at observation. Metadata only, no downloaded logs/artifacts or local full browser. New CI pending.
 
-Actual local three hashes, 16 coordinate rows + visual montage, grammar pages viewed, CEDICT exact 16 entries, 7 recognition/4 shared writing locators, 4 stroke metadata. Actual V8 on 141 earlier anchors: 16 word rows, 7/4 char rows, 36 lines (16 target, 19 additional, 1 reading), 16 keys, 4 absolute dates/7 relative date/3 year/7 period-clock projections, 8 role cards, 4 reading/12 fact checks (4 unknown), 5 grammar checks, exact pins/gates and JSON roundtrip, 27/27 mutation controls rejected. Date check validates exact bounded fixtures, not all calendars or semantics; no permanent checker/CI step. No new independent response or blind packet, no accepted audio/actual learner evidence. 157/300 initial content (35 Foundation+122 draft), 22/41 slots, not completion. Next verify exact CI, P11/P12 R2 linguistic/date/period/Pinyin review, then P13/P14. Keep Dev.20.97, MASTER BLUEPRINT V1.0 FINAL, Dev.20.19 candidate, 59P/0S/0G and independent/rights/audio/learner/IME/device/owner gates. No import/approve/score/migrate/merge/deploy; 0đ.
+Actual local three hashes, 16 coordinate rows + visual montage, grammar pages viewed, CEDICT exact 16 entries, 7 recognition/4 shared writing locators, 4 stroke metadata. Actual V8 on 141 earlier anchors: 16 word rows, 7/4 char rows, 36 lines (16 target, 19 additional, 1 reading), 16 keys, 4 absolute dates/7 relative date/3 year/7 period-clock projections, 8 role cards, 4 reading/12 fact checks (4 unknown), 5 grammar checks, exact pins/gates and JSON roundtrip, 27/27 mutation controls rejected. Date check validates exact bounded fixtures, not all calendars or semantics; no permanent checker/CI step. No new independent response or blind packet, no accepted audio/actual learner evidence. 157/300 initial content (35 Foundation+122 draft), 22/41 slots, not completion. R1 next step (historical): bounded review, see R2 below. Keep Dev.20.97, MASTER BLUEPRINT V1.0 FINAL, Dev.20.19 candidate, 59P/0S/0G and independent/rights/audio/learner/IME/device/owner gates. No import/approve/score/migrate/merge/deploy; 0đ.
+
+## 10. R2 — rà soát lịch và hẹn giờ
+
+**Same-author AI / NOT INDEPENDENT / NOT IMPORTED / NO SCORE.** [R1 fixed JSON](https://github.com/phavathag/phanvanthang/blob/a27daa8536a7ad4fa3d9913804bd4a9f3c3659f21867d107ecb80f67b702b1d5/docs/HSK1_SEQUENCE_P11_P12.json) blob `d0fd263ae20c5ddfa87fbb8812a59f2c0d92c8bb26d93b368c81c03d718b247d`. Actual three Project files reopened; all SHA-256 match. 16 coordinate rows PDF80–87, 7 recognition PDF356–357, 4 shared writing PDF377, grammar PDF386–388 text and PDF387 rendered/viewed, task II PDF5 and ability level1. R1 visual word-row crops retained; no new vocab crop viewing. CEDICT 16 exact rows plus 6 composition/negative locators (JSON), not additional targets. Stroke metadata rechecked [年](https://zdic.net/hans/年) 311212, [去](https://zdic.net/hans/去) 12154, [日](https://zdic.net/hans/日) 2511, [午](https://zdic.net/hans/午) 3112; not stroke assets or IME. No raw private source published.
+
+### 10.1. Source and Pinyin decisions
+
+[GB/T 16159-2012 HTML](https://pinyin.info/rules/GBT16159-2012.html) §§6.1.5.1/2/6, 6.5.2 and [Henan Normal University HTML](https://www.htu.edu.cn/yw/2018/1008/c14029a129573/page.htm) explicitly give separated year digits, 11–99 joined, numerals/units separate and base 一/不 with teaching exception. [MOE notice](https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/201207/t20120717_139437.html) 2012 replaces 1996. No direct weekday spelling example in HTML: month/weekday segmentation remains teaching candidate, no spacing score. CEDICT raw initial capitals are dictionary notation, not authority to capitalize every sentence. PDF xīngqīrì/xīngqītiān, [MOE 星期日](https://dict.revised.moe.edu.tw/dictView.jsp?ID=110421&la=0&powerMode=0)/[星期天](https://dict.revised.moe.edu.tw/dictView.jsp?ID=110420&la=0&powerMode=0) qí is Taiwan reference, not an incorrect dialect. [去年 concise](https://dict.concised.moe.edu.tw/dictView.jsp?ID=25954) qù nián / [revised](https://dict.revised.moe.edu.tw/dictView.jsp?ID=103226) qù nian, keep PDF qùnián. [早上](https://dict.concised.moe.edu.tw/dictView.jsp?ID=37147&la=0&powerMode=0) shàng/shang, [晚上](https://zdic.net/hans/晚上) header shàng, keep PDF light endings. Selected public pages reopened, not all 16; actual local CEDICT all 16 reread. No external PDF used as reviewed visual evidence. 日/号 and 星期日/星期天 alternatives in context, not exclusive except specified character prompts. 8 usage clarifications, 18 notes/context changes, 6 feedback clarifications, 2 grammar explanations. 36 old Hanzi/tokens/both Pinyin fields and 16 MCQ options/keys stable. D23 new bù shì orthography / bú shì teaching.
+
+### 10.2. Calendar boundaries and grammar
+
+4 absolute and original 7 relative cases retained; add 4 relative cases and 3 year cases with anchor 2027. 4+11+6+8=29 projections. All hypothetical Gregorian dates; never use actual date or infer year from an unanchored reading card.
+
+| ID | Chữ Hán | Pinyin ứng viên | Nghĩa |
+|---|---|---|---|
+| D20 | 明天三月一号。 | Míngtiān sān yuè yī hào. | Ngày mai là ngày 1 tháng 3. |
+| D21 | 明天一月一号。 | Míngtiān yī yuè yī hào. | Ngày mai là ngày 1 tháng 1. |
+| D22 | 昨天二月二十九号。 | Zuótiān èr yuè èrshíjiǔ hào. | Hôm qua là ngày 29 tháng 2. |
+| D23 | 今天不是星期日。 | Jīntiān bù shì xīngqīrì. | Hôm nay không phải chủ nhật. |
+| D24 | 上午八点吗？ | Shàngwǔ bā diǎn ma? | Tám giờ sáng phải không? |
+| D25 | 我今年八岁。 | Wǒ jīnnián bā suì. | Năm nay tôi tám tuổi. |
+| D26 | 我们明天早上八点见。 | Wǒmen míngtiān zǎoshang bā diǎn jiàn. | Ngày mai chúng ta gặp lúc tám giờ sáng. |
+| D27 | 我们明天八点见。 | Wǒmen míngtiān bā diǎn jiàn. | Ngày mai chúng ta gặp lúc tám giờ. |
+| D28 | 昨天十二月三十一号。 | Zuótiān shí'èr yuè sānshíyī hào. | Hôm qua là ngày 31 tháng 12. |
+
+| ID | Mốc hôm nay | Quan hệ | Ngày đích | Thứ (0–6) |
+|---|---|---|---|---|
+| R8/D20 | 2028-02-29 | tomorrow | 2028-03-01 | 3 |
+| R9/D21 | 2027-12-31 | tomorrow | 2028-01-01 | 6 |
+| R10/D22 | 2028-03-01 | yesterday | 2028-02-29 | 2 |
+| R11/D28 | 2028-01-01 | yesterday | 2027-12-31 | 5 |
+
+Mốc 2027: 去年2026 / 今年2027 / 明年2028. [Noun-predicate explanation](https://mandarintemple.com/chinese-grammar/hsk-1/noun-predicate-sentences) supports 不是; PDF387 名词谓语句. E07 Sunday and D23 not Sunday are separate scenes; D23 alone cannot identify Tuesday (D04 or known calendar provides it). D14/D15/D16 time/place contrast, not universal 在 rule. 2 guided grammar contrast cases, retain 5 official-plan R1 IDs. Two age role cards P11-X5/X6 use fictional ages 10 and 8, never real personal data. Total 10 role cards.
+
+### 10.3. Clarification and contextual time
+
+08:00 may be too early if earliest 09:00 or too late if latest 07:30. Two cases reuse E14/E15. D26 and E10 both 08:00 in specified context; no rigid 早上/上午 boundary. P12-C1/C2 both start D27 我们明天八点见。 (period null); follow-up D24 上午八点吗？; only respondent has 08:00 or 20:00, E10/E12 after attempt. Accept alternate correct responses; no actual audio/rendered learner test. Add P11-R-C using D19: RC13 weekday 0, RC14 school, RC15 clock null; 5 reading cards/15 checks incl 5 missing, all previous 4 cards/12 checks stable. D19 also linked in P11 because all tokens already taught. No public notice coverage promotion; 59P/0S/0G unchanged.
+
+### 10.4. Verification and next checkpoint
+
+Exact #896/#897 at `84e324b31b5c57cf2652eda9133bf907954fa7feb48d7cf1fd5eca36ab156e50` full PASS 4/4 (286/67 steps, shared chain/CT16/PWA normal/update/sealed readback). Exact parent `a27daa8536a7ad4fa3d9913804bd4a9f3c3659f21867d107ecb80f67b702b1d5` [#898](https://github.com/phavathag/phanvanthang/actions/runs/48005512799)/[#899](https://github.com/phavathag/phanvanthang/actions/runs/48005528189) tests 147270676980/147270722810 completed/success 286 steps, browsers 147270677348/147270722996 in_progress at observation. No full PASS for parent yet; metadata/step summaries only, no logs/artifacts/local full browser. R2 exact CI pending.
+
+Actual V8: 141 earlier exact anchors, 16/7/4 rows, 45 token lines (36 stable+9), 16 stable keys, 29 projections including boundary dates, 2 early/late/2 clarification/2 grammar contrasts, 10 roles, 5 reading/15 checks, 5 grammar checks; 30/30 negative controls and JSON roundtrip. Initial validation failed on property-order comparison of clarification fact; fixed by comparing period/time fields explicitly and reran. Bounded structural/fact checks, not semantic/independent approval. No permanent checker/runtime change, no new blind packet or independent replies. 157/300 initial content, 22/41 slots, no approval. Next P13/P14 source/prerequisite draft (8+9). Dev.20.97, MASTER BLUEPRINT, Dev.20.19 candidate and independent/rights/audio/learner/IME/device/owner gates unchanged. No import/approve/score/migrate/merge/deploy; 0đ.
