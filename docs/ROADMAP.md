@@ -28,8 +28,10 @@
 - [x] [P03/P04 draft](HSK1_SEQUENCE_P03_P04.md): 16 source-checked words, 27 lines, 16 written checks, 13 recognition/5 shared writing, 8 transfer cards; no audio/approval.
 - [x] #880/#881 exact 4/4 jobs PASS; #882/#883 exact tests PASS, browser pending at observation.
 - [x] [P03/P04 R2](HSK1_SEQUENCE_P03_P04.md#8-r2--rà-soát-và-đọc-hiểu-có-dữ-kiện): 31 token lines, 4 reading cards/10 checks, 5 grammar checks, stable 16 MCQ keys/8 transfer cards, same-author only.
-- [ ] Verify #882/#883 browser completion and new R2 exact CI; actual independent evidence before new packets.
-- [ ] P05/P06 bounded source/prerequisite draft after review; no automatic CT17 or import.
+- [x] #882/#883 exact 4/4 jobs PASS; #884/#885 exact test jobs PASS, browser pending at observation.
+- [x] [P05/P06 draft](HSK1_SEQUENCE_P05_P06.md): 16 targets/28 lines/16 written checks/8 transfer cards/4 reading cards/10 checks/3 grammar checks, 13 recognition/0 new shared writing.
+- [ ] Verify #884/#885 browser completion and P05/P06 CI; P05/P06 bounded linguistic/Pinyin/usage review; actual independent evidence before new packets.
+- [ ] P07/P08 bounded source/prerequisite draft after review; no automatic CT17 or import.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 
 [Chi tiết](PROJECT_STATE.md) · [HANDOFF](HANDOFF.md).

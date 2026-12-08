@@ -1,0 +1,1772 @@
+{
+  "format": "pvt-hsk1-sequence-lesson-draft-v1",
+  "status": "author-reviewed-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "7329aae7398e8178d87529303f374b759fe4c346ac2499d29465f37ca966af8a",
+  "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+  "priorDraftPins": {
+    "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "P03P04": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a"
+  },
+  "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+  "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+  "policyVi": "Số là locator Project PDF, không phải learner ID. Pinyin ứng viên và chú biến điệu tách; không xác nhận audio/chính tả toàn bộ. 本1 chỉ nghĩa lượng từ. Một support 一些 P24, không tính từ mới. Không đưa dữ kiện/thẻ/đáp án vào runtime.",
+  "support": [
+    {
+      "officialNumber": 258,
+      "hanzi": "一些",
+      "pdfPage": 86,
+      "pinyinSource": "yìxiē",
+      "pinyinOrthographyCandidate": "yīxiē",
+      "cedictLine": 398,
+      "readingRaw": "yi1 xie1",
+      "plannedAfter": "P24",
+      "kind": "formula-pre-exposure",
+      "noteVi": "Mục riêng trong PDF, không tính vào P06. Dùng để thấy 些 trong ngữ cảnh số lượng bất định; một số quy tắc Pinyin cho phép ghi biến điệu khi dạy, âm thường yìxiē. Không kiểm riêng mục 一些 trước P24."
+    }
+  ],
+  "words": [
+    {
+      "officialNumber": 9,
+      "hanzi": "杯子",
+      "sourceHeadword": "杯子",
+      "pinyin": "bēizi",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 56379,
+        "readingRaw": "bei1 zi5"
+      },
+      "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=14757",
+      "meaningVi": "Cốc, ly.",
+      "usageVi": "Danh từ chỉ vật đựng chất lỏng. Phân biệt 杯子 là vật với 杯 dùng làm lượng từ cho đồ uống; không mở thêm mục 杯 trong P05.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 10,
+      "hanzi": "本",
+      "sourceHeadword": "本1",
+      "pinyin": "běn",
+      "pos": "量",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 55849,
+        "readingRaw": "ben3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/本",
+      "meaningVi": "Quyển, cuốn (lượng từ).",
+      "usageVi": "Chỉ nghĩa 本1 trong đề cương, dùng đếm sách/vở đóng quyển. Một mục từ, không dạy nghĩa gốc/vốn. Mẫu 两本书.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 35,
+      "hanzi": "电脑",
+      "sourceHeadword": "电脑",
+      "pinyin": "diànnǎo",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 117437,
+        "readingRaw": "dian4 nao3"
+      },
+      "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=46470&q=1&word=%E9%9B%BB",
+      "meaningVi": "Máy tính.",
+      "usageVi": "Chỉ máy tính, không mặc định máy để bàn. Lượng từ thường gặp 台 chưa tới lượt học; dùng nhận diện và mô tả, không ép đếm bằng 个.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 189,
+      "hanzi": "手机",
+      "sourceHeadword": "手机",
+      "pinyin": "shǒujī",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 44541,
+        "readingRaw": "shou3 ji1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/手机",
+      "meaningVi": "Điện thoại di động.",
+      "usageVi": "Không đồng nhất với 电话 (từ học sau) trong mọi ngữ cảnh. Dùng mẫu sở hữu; lượng từ 部/台 chưa dạy.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 262,
+      "hanzi": "椅子",
+      "sourceHeadword": "椅子",
+      "pinyin": "yǐzi",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 58503,
+        "readingRaw": "yi3 zi5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/椅子",
+      "meaningVi": "Ghế.",
+      "usageVi": "Trong mẫu chỉ ghế ngồi; lượng từ chuyên dùng 把 chưa học, không kiểm đếm ghế.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 295,
+      "hanzi": "桌子",
+      "sourceHeadword": "桌子",
+      "pinyin": "zhuōzi",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 57880,
+        "readingRaw": "zhuo1 zi5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/桌子",
+      "meaningVi": "Bàn.",
+      "usageVi": "Bàn để đồ/học/làm việc; 张 thường dùng để đếm, chưa học, không kiểm đếm bàn.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 40,
+      "hanzi": "东西",
+      "sourceHeadword": "东西",
+      "pinyin": "dōngxi",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 56587,
+        "readingRaw": "dong1 xi5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/东西",
+      "meaningVi": "Đồ vật, thứ, đồ đạc.",
+      "usageVi": "Chọn nghĩa sự vật, xi thanh nhẹ. Dōngxī chỉ đông–tây là entry khác, không đưa vào mục tiêu HSK1 bài này. Không dùng để gọi người.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 89,
+      "hanzi": "件",
+      "sourceHeadword": "件",
+      "pinyin": "jiàn",
+      "pos": "量",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 6608,
+        "readingRaw": "jian4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/件",
+      "meaningVi": "Món, cái (lượng từ).",
+      "usageVi": "Đếm một số sự vật, quần áo, sự việc; bài dùng 两件东西. Không phải lượng từ vạn năng; 个 cũng có thể đi với 东西. Không chọn duy nhất 件 trong câu thiếu ý định.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 131,
+      "hanzi": "哪",
+      "sourceHeadword": "哪",
+      "pinyin": "nǎ",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 21855,
+        "readingRaw": "na3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/哪",
+      "meaningVi": "Nào, cái nào (để hỏi).",
+      "usageVi": "Hỏi lựa chọn: 哪 + lượng từ + danh từ, như 哪本书. Có tổ hợp 哪国人; không biến quy tắc lượng từ thành tuyệt đối. CEDICT có entry něi, giữ nǎ theo PDF.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 132,
+      "hanzi": "哪个",
+      "sourceHeadword": "哪个",
+      "pinyin": "nǎge",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 21861,
+        "readingRaw": "na3 ge5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/哪个",
+      "meaningVi": "Cái nào, người nào.",
+      "usageVi": "Hỏi một lựa chọn trong nhóm đã xác định; có thể đứng thay cụm danh từ hoặc trước danh từ thích hợp. Không dùng 哪个书 thay mẫu ưu tiên 哪本书. ge nhẹ theo PDF.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 135,
+      "hanzi": "哪些",
+      "sourceHeadword": "哪些",
+      "pinyin": "nǎxiē",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 21860,
+        "readingRaw": "na3 xie1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/哪些",
+      "meaningVi": "Những cái nào, những người nào.",
+      "usageVi": "Hỏi các thành viên trong một tập hợp; câu đáp có thể nêu tập con, không suy số lượng cụ thể từ câu hỏi. Bài có hai nhóm sách để chọn.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 138,
+      "hanzi": "那个",
+      "sourceHeadword": "那个",
+      "pinyin": "nàge",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 109860,
+        "readingRaw": "na4 ge5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/那个",
+      "meaningVi": "Cái kia, người kia.",
+      "usageVi": "Chỉ một đối tượng xa hơn hoặc đã được nhắc; ge nhẹ. CEDICT ghi nèige là cách đọc khác; chỉ dạy nàge, không kết luận biến thể sai. Không dạy từ đệm.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 141,
+      "hanzi": "那些",
+      "sourceHeadword": "那些",
+      "pinyin": "nàxiē",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 109859,
+        "readingRaw": "na4 xie1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/那些",
+      "meaningVi": "Những cái kia, những người kia.",
+      "usageVi": "Chỉ nhóm xa hơn hoặc đã được xác định. Không đọc thành nǎxiē trong nghĩa chỉ thị của bài. Không suy số lượng chính xác.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 239,
+      "hanzi": "些",
+      "sourceHeadword": "些",
+      "pinyin": "xiē",
+      "pos": "量",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 5199,
+        "readingRaw": "xie1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/些",
+      "meaningVi": "Một số, vài (lượng từ bất định).",
+      "usageVi": "Biểu thị lượng không xác định; dùng trong 这些/那些/哪些 và 一些. Không gán số cụ thể; không ghép 两些 như mẫu đếm thông thường. 一些 là mục riêng P24, chỉ hỗ trợ trước.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 281,
+      "hanzi": "这个",
+      "sourceHeadword": "这个",
+      "pinyin": "zhège",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 107968,
+        "readingRaw": "zhe4 ge5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/这个",
+      "meaningVi": "Cái này, người này.",
+      "usageVi": "Chỉ một đối tượng gần hơn hoặc đang được nói tới; ge nhẹ theo PDF. Chỉ dùng trong ngữ cảnh có đối tượng xác định. Không gán gần tuyệt đối trong mọi tình huống.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 284,
+      "hanzi": "这些",
+      "sourceHeadword": "这些",
+      "pinyin": "zhèxiē",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 107965,
+        "readingRaw": "zhe4 xie1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/这些",
+      "meaningVi": "Những cái này, những người này.",
+      "usageVi": "Chỉ một nhóm gần hơn hoặc đang được nêu; không xác định số lượng. Dùng 这些书 hoặc đứng thay cụm đã rõ; không thêm 个 sau 些 trong mẫu cơ bản.",
+      "review": "author-source-checked-draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E01",
+      "tokens": [
+        279,
+        188,
+        9,
+        "。"
+      ],
+      "hanzi": "这是杯子。",
+      "pinyinOrthographyCandidate": "Zhè shì bēizi.",
+      "pinyinTeaching": "Zhè shì bēizi.",
+      "speechNoteVi": "zi nhẹ.",
+      "meaningVi": "Đây là cái cốc.",
+      "contextVi": "Chỉ vào một cái cốc thật hoặc thẻ vật đã xác định.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 9,
+      "targetRole": "token"
+    },
+    {
+      "id": "E02",
+      "tokens": [
+        221,
+        263,
+        111,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我有两本书。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu liǎng běn shū.",
+      "pinyinTeaching": "Wǒ yǒu liǎng běn shū.",
+      "speechNoteVi": "yǒu liǎng běn có ba thanh 3 liền nhau; cách biến điệu theo nhóm nhịp, không chuyển máy móc cả chuỗi. Giữ chữ gốc.",
+      "meaningVi": "Tôi có hai quyển sách.",
+      "contextVi": "Phiếu số lượng hư cấu; không dùng 个 để dạy lượng từ sách.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 10,
+      "targetRole": "token"
+    },
+    {
+      "id": "E03",
+      "tokens": [
+        221,
+        30,
+        35,
+        79,
+        25,
+        "。"
+      ],
+      "hanzi": "我的电脑很大。",
+      "pinyinOrthographyCandidate": "Wǒ de diànnǎo hěn dà.",
+      "pinyinTeaching": "Wǒ de diànnǎo hěn dà.",
+      "speechNoteVi": "diàn thanh 4, nǎo thanh 3; hěn không mặc định là thanh nhẹ.",
+      "meaningVi": "Máy tính của tôi lớn.",
+      "contextVi": "Một máy tính đã được xác định; chỉ mô tả cỡ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 35,
+      "targetRole": "token"
+    },
+    {
+      "id": "E04",
+      "tokens": [
+        279,
+        188,
+        221,
+        30,
+        189,
+        "。"
+      ],
+      "hanzi": "这是我的手机。",
+      "pinyinOrthographyCandidate": "Zhè shì wǒ de shǒujī.",
+      "pinyinTeaching": "Zhè shì wǒ de shǒujī.",
+      "speechNoteVi": "shǒu thanh 3, jī thanh 1.",
+      "meaningVi": "Đây là điện thoại của tôi.",
+      "contextVi": "Chỉ vật hư cấu, không thu số điện thoại.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 189,
+      "targetRole": "token"
+    },
+    {
+      "id": "E05",
+      "tokens": [
+        262,
+        79,
+        234,
+        "。"
+      ],
+      "hanzi": "椅子很小。",
+      "pinyinOrthographyCandidate": "Yǐzi hěn xiǎo.",
+      "pinyinTeaching": "Yǐzi hěn xiǎo.",
+      "speechNoteVi": "zi nhẹ; hěn xiǎo thường có biến điệu hén xiǎo khi cùng nhịp.",
+      "meaningVi": "Ghế nhỏ.",
+      "contextVi": "Cái ghế đang được chỉ rõ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 262,
+      "targetRole": "token"
+    },
+    {
+      "id": "E06",
+      "tokens": [
+        295,
+        79,
+        25,
+        "。"
+      ],
+      "hanzi": "桌子很大。",
+      "pinyinOrthographyCandidate": "Zhuōzi hěn dà.",
+      "pinyinTeaching": "Zhuōzi hěn dà.",
+      "speechNoteVi": "zhuō có zh, zi nhẹ.",
+      "meaningVi": "Bàn lớn.",
+      "contextVi": "Cái bàn được chỉ rõ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 295,
+      "targetRole": "token"
+    },
+    {
+      "id": "E07",
+      "tokens": [
+        279,
+        188,
+        182,
+        40,
+        "？"
+      ],
+      "hanzi": "这是什么东西？",
+      "pinyinOrthographyCandidate": "Zhè shì shénme dōngxi?",
+      "pinyinTeaching": "Zhè shì shénme dōngxi?",
+      "speechNoteVi": "me và xi nhẹ; không đọc dōngxī trong nghĩa đồ vật.",
+      "meaningVi": "Đây là vật gì?",
+      "contextVi": "Vật chưa được nhận ra; không hỏi khi đã biết tên.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 40,
+      "targetRole": "token"
+    },
+    {
+      "id": "E08",
+      "tokens": [
+        221,
+        263,
+        111,
+        89,
+        40,
+        "。"
+      ],
+      "hanzi": "我有两件东西。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu liǎng jiàn dōngxi.",
+      "pinyinTeaching": "Wǒ yǒu liǎng jiàn dōngxi.",
+      "speechNoteVi": "yǒu liǎng có thể biến điệu; jiàn thanh 4, xi nhẹ.",
+      "meaningVi": "Tôi có hai món đồ.",
+      "contextVi": "Vai hư cấu có hai món đồ trong một tập hợp đã định.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 89,
+      "targetRole": "token"
+    },
+    {
+      "id": "E09",
+      "tokens": [
+        146,
+        225,
+        131,
+        10,
+        190,
+        "？"
+      ],
+      "hanzi": "你喜欢哪本书？",
+      "pinyinOrthographyCandidate": "Nǐ xǐhuan nǎ běn shū?",
+      "pinyinTeaching": "Nǐ xǐhuan nǎ běn shū?",
+      "speechNoteVi": "nǐ xǐ- và nǎ běn biến điệu theo nhịp; giữ thanh gốc.",
+      "meaningVi": "Bạn thích quyển sách nào?",
+      "contextVi": "Hai quyển sách có vị trí đã thống nhất; vai hỏi chưa biết lựa chọn.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 131,
+      "targetRole": "token"
+    },
+    {
+      "id": "E10",
+      "tokens": [
+        132,
+        188,
+        146,
+        30,
+        9,
+        "？"
+      ],
+      "hanzi": "哪个是你的杯子？",
+      "pinyinOrthographyCandidate": "Nǎge shì nǐ de bēizi?",
+      "pinyinTeaching": "Nǎge shì nǐ de bēizi?",
+      "speechNoteVi": "ge/de/zi nhẹ; không thêm 吗 vào câu hỏi lựa chọn này.",
+      "meaningVi": "Cái nào là cốc của bạn?",
+      "contextVi": "Có hai cốc, một gần và một xa theo cùng mốc chỉ định; một cái thuộc vai đáp.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 132,
+      "targetRole": "token"
+    },
+    {
+      "id": "E11",
+      "tokens": [
+        135,
+        188,
+        146,
+        30,
+        190,
+        "？"
+      ],
+      "hanzi": "哪些是你的书？",
+      "pinyinOrthographyCandidate": "Nǎxiē shì nǐ de shū?",
+      "pinyinTeaching": "Nǎxiē shì nǐ de shū?",
+      "speechNoteVi": "xiē thanh 1; câu hỏi không ấn định số lượng chính xác.",
+      "meaningVi": "Những quyển nào là sách của bạn?",
+      "contextVi": "Hai nhóm sách gần/xa; một nhóm thuộc vai đáp, mỗi nhóm có nhiều quyển.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 135,
+      "targetRole": "token"
+    },
+    {
+      "id": "E12",
+      "tokens": [
+        138,
+        9,
+        79,
+        25,
+        "。"
+      ],
+      "hanzi": "那个杯子很大。",
+      "pinyinOrthographyCandidate": "Nàge bēizi hěn dà.",
+      "pinyinTeaching": "Nàge bēizi hěn dà.",
+      "speechNoteVi": "ge và zi nhẹ; không suy mọi 那 là xa vật lý.",
+      "meaningVi": "Cái cốc kia lớn.",
+      "contextVi": "Cốc xa hơn theo mốc chỉ định đã thống nhất.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 138,
+      "targetRole": "token"
+    },
+    {
+      "id": "E13",
+      "tokens": [
+        141,
+        188,
+        221,
+        30,
+        190,
+        "。"
+      ],
+      "hanzi": "那些是我的书。",
+      "pinyinOrthographyCandidate": "Nàxiē shì wǒ de shū.",
+      "pinyinTeaching": "Nàxiē shì wǒ de shū.",
+      "speechNoteVi": "nà thanh 4, xiē thanh 1.",
+      "meaningVi": "Những quyển kia là sách của tôi.",
+      "contextVi": "Chỉ một nhóm sách xa hơn, không biết số chính xác.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 141,
+      "targetRole": "token"
+    },
+    {
+      "id": "E14",
+      "tokens": [
+        221,
+        263,
+        258,
+        190,
+        "。"
+      ],
+      "hanzi": "我有一些书。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu yīxiē shū.",
+      "pinyinTeaching": "Wǒ yǒu yìxiē shū.",
+      "speechNoteVi": "PDF ghi yìxiē; CEDICT yi1 xie1. Ở lời nói 一 trước xiē thường thành yì. Chính tả ứng viên giữ yī.",
+      "meaningVi": "Tôi có một số sách.",
+      "contextVi": "Nhận diện 些 trong 一些; mục 一些 được giải nghĩa trước, không hỏi số cụ thể.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 239,
+      "targetRole": "component"
+    },
+    {
+      "id": "E15",
+      "tokens": [
+        281,
+        9,
+        79,
+        234,
+        "。"
+      ],
+      "hanzi": "这个杯子很小。",
+      "pinyinOrthographyCandidate": "Zhège bēizi hěn xiǎo.",
+      "pinyinTeaching": "Zhège bēizi hěn xiǎo.",
+      "speechNoteVi": "ge/zi nhẹ; hěn xiǎo biến điệu khi đọc liền.",
+      "meaningVi": "Cái cốc này nhỏ.",
+      "contextVi": "Cốc gần hơn theo mốc chỉ định đã thống nhất.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 281,
+      "targetRole": "token"
+    },
+    {
+      "id": "E16",
+      "tokens": [
+        284,
+        188,
+        221,
+        30,
+        190,
+        "。"
+      ],
+      "hanzi": "这些是我的书。",
+      "pinyinOrthographyCandidate": "Zhèxiē shì wǒ de shū.",
+      "pinyinTeaching": "Zhèxiē shì wǒ de shū.",
+      "speechNoteVi": "zhè thanh 4, xiē thanh 1.",
+      "meaningVi": "Những quyển này là sách của tôi.",
+      "contextVi": "Chỉ nhóm sách gần hơn, không biết số chính xác.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 284,
+      "targetRole": "token"
+    }
+  ],
+  "additionalLines": [
+    {
+      "id": "D01",
+      "tokens": [
+        146,
+        263,
+        85,
+        10,
+        190,
+        "？"
+      ],
+      "hanzi": "你有几本书？",
+      "pinyinOrthographyCandidate": "Nǐ yǒu jǐ běn shū?",
+      "pinyinTeaching": "Nǐ yǒu jǐ běn shū?",
+      "speechNoteVi": "nǐ yǒu jǐ běn là chuỗi thanh 3; chia theo nhịp, không áp đặt một biến điệu duy nhất.",
+      "meaningVi": "Bạn có mấy quyển sách?",
+      "contextVi": "Vai hỏi chưa biết số sách.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D02",
+      "tokens": [
+        221,
+        263,
+        173,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我有三本书。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu sān běn shū.",
+      "pinyinTeaching": "Wǒ yǒu sān běn shū.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "meaningVi": "Tôi có ba quyển sách.",
+      "contextVi": "Vai đáp có ba quyển sách.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D03",
+      "tokens": [
+        146,
+        263,
+        85,
+        89,
+        40,
+        "？"
+      ],
+      "hanzi": "你有几件东西？",
+      "pinyinOrthographyCandidate": "Nǐ yǒu jǐ jiàn dōngxi?",
+      "pinyinTeaching": "Nǐ yǒu jǐ jiàn dōngxi?",
+      "speechNoteVi": "nǐ yǒu jǐ có biến điệu theo nhịp; xi nhẹ.",
+      "meaningVi": "Bạn có mấy món đồ?",
+      "contextVi": "Một tập hợp đồ vật đã xác định.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D04",
+      "tokens": [
+        221,
+        263,
+        173,
+        89,
+        40,
+        "。"
+      ],
+      "hanzi": "我有三件东西。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu sān jiàn dōngxi.",
+      "pinyinTeaching": "Wǒ yǒu sān jiàn dōngxi.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "meaningVi": "Tôi có ba món đồ.",
+      "contextVi": "Vai đáp có ba món đồ trong tập hợp đã định.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D05",
+      "tokens": [
+        221,
+        225,
+        279,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我喜欢这本书。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan zhè běn shū.",
+      "pinyinTeaching": "Wǒ xǐhuan zhè běn shū.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "meaningVi": "Tôi thích quyển sách này.",
+      "contextVi": "Chọn quyển gần hơn trong hai quyển, theo mốc đã thống nhất.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D06",
+      "tokens": [
+        221,
+        225,
+        136,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我喜欢那本书。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan nà běn shū.",
+      "pinyinTeaching": "Wǒ xǐhuan nà běn shū.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "meaningVi": "Tôi thích quyển sách kia.",
+      "contextVi": "Chọn quyển xa hơn trong hai quyển.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D07",
+      "tokens": [
+        281,
+        188,
+        221,
+        30,
+        9,
+        "。"
+      ],
+      "hanzi": "这个是我的杯子。",
+      "pinyinOrthographyCandidate": "Zhège shì wǒ de bēizi.",
+      "pinyinTeaching": "Zhège shì wǒ de bēizi.",
+      "speechNoteVi": "ge/de/zi nhẹ.",
+      "meaningVi": "Cái này là cốc của tôi.",
+      "contextVi": "Cốc gần hơn trong hai cốc đã xác định.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D08",
+      "tokens": [
+        138,
+        188,
+        221,
+        30,
+        9,
+        "。"
+      ],
+      "hanzi": "那个是我的杯子。",
+      "pinyinOrthographyCandidate": "Nàge shì wǒ de bēizi.",
+      "pinyinTeaching": "Nàge shì wǒ de bēizi.",
+      "speechNoteVi": "ge/de/zi nhẹ.",
+      "meaningVi": "Cái kia là cốc của tôi.",
+      "contextVi": "Cốc xa hơn trong hai cốc đã xác định.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D09",
+      "tokens": [
+        146,
+        188,
+        131,
+        66,
+        170,
+        "？"
+      ],
+      "hanzi": "你是哪国人？",
+      "pinyinOrthographyCandidate": "Nǐ shì nǎ guó rén?",
+      "pinyinTeaching": "Nǐ shì nǎ guó rén?",
+      "speechNoteVi": "Cách tách nǎ guó rén là ứng viên phân đoạn; cần review chính tả riêng. Chỉ 中国人 đã học, không hạn chế câu trả lời hợp lệ ngoài bài.",
+      "meaningVi": "Bạn là người nước nào?",
+      "contextVi": "Vai hư cấu đã đồng ý nói quốc tịch; mở lại mẫu hỏi quốc tịch P02, không đòi dữ kiện thật.",
+      "orthographyStatus": "segmentation-review-pending"
+    },
+    {
+      "id": "D10",
+      "tokens": [
+        221,
+        188,
+        289,
+        170,
+        "。"
+      ],
+      "hanzi": "我是中国人。",
+      "pinyinOrthographyCandidate": "Wǒ shì Zhōngguórén.",
+      "pinyinTeaching": "Wǒ shì Zhōngguó rén.",
+      "speechNoteVi": "Zhōngguórén ứng viên nối theo policy P01/P02 R2, không kiểm khoảng trắng.",
+      "meaningVi": "Tôi là người Trung Quốc.",
+      "contextVi": "Một vai hư cấu có thông tin này; tái dùng mẫu P02, không suy quốc tịch pháp lý.",
+      "orthographyStatus": "joined-candidate-not-certification"
+    }
+  ],
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        221,
+        263,
+        189,
+        "。"
+      ],
+      "hanzi": "我有手机。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu shǒujī.",
+      "pinyinTeaching": "Wǒ yǒu shǒujī.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "meaningVi": "Tôi có điện thoại di động.",
+      "contextVi": "Phiếu A: chỉ biết có điện thoại, không cho biết số lượng.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R02",
+      "tokens": [
+        221,
+        263,
+        35,
+        "。"
+      ],
+      "hanzi": "我有电脑。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu diànnǎo.",
+      "pinyinTeaching": "Wǒ yǒu diànnǎo.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "meaningVi": "Tôi có máy tính.",
+      "contextVi": "Phiếu B: chỉ biết có máy tính, không cho biết số lượng.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "targetOfficialNumber": 9,
+      "stemVi": "Chọn từ chỉ cái cốc/ly dùng để đựng chất lỏng.",
+      "options": [
+        "杯子",
+        "桌子",
+        "椅子"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "杯子 là vật đựng chất lỏng, không phải bàn/ghế.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q02",
+      "targetOfficialNumber": 10,
+      "stemVi": "Chọn lượng từ chuyên dùng để đếm quyển sách: 两___书。",
+      "options": [
+        "件",
+        "本",
+        "个"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "本 là lượng từ đếm sách; không quy mọi danh từ dùng 个.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q03",
+      "targetOfficialNumber": 35,
+      "stemVi": "Chọn từ chỉ máy tính (không phải điện thoại di động).",
+      "options": [
+        "手机",
+        "桌子",
+        "电脑"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "电脑 là máy tính; 手机 là điện thoại di động.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q04",
+      "targetOfficialNumber": 189,
+      "stemVi": "Chọn từ chỉ điện thoại di động.",
+      "options": [
+        "手机",
+        "电脑",
+        "杯子"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "手机 chỉ điện thoại di động.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q05",
+      "targetOfficialNumber": 262,
+      "stemVi": "Chọn từ chỉ ghế ngồi.",
+      "options": [
+        "桌子",
+        "椅子",
+        "杯子"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "椅子 là ghế; 桌子 là bàn.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q06",
+      "targetOfficialNumber": 295,
+      "stemVi": "Chọn từ chỉ bàn để đồ hoặc làm việc.",
+      "options": [
+        "椅子",
+        "电脑",
+        "桌子"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "桌子 là bàn.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q07",
+      "targetOfficialNumber": 40,
+      "stemVi": "Từ nào mang nghĩa đồ vật, đọc dōngxi trong bài?",
+      "options": [
+        "东西",
+        "手机",
+        "杯子"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "东西 đọc dōngxi với xi nhẹ trong nghĩa đồ vật; không phải dōngxī chỉ phương hướng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q08",
+      "targetOfficialNumber": 89,
+      "stemVi": "Chọn lượng từ đọc jiàn dùng trong mẫu 两___东西.",
+      "options": [
+        "本",
+        "件",
+        "个"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "件 là jiàn. 个 cũng có thể dùng với 东西 nhưng không đọc jiàn; không chấm câu thiếu điều kiện.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q09",
+      "targetOfficialNumber": 131,
+      "stemVi": "Chọn đại từ hỏi nào trong mẫu ___本书？",
+      "options": [
+        "这",
+        "那",
+        "哪"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "哪 hỏi lựa chọn; 这/那 chỉ đối tượng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q10",
+      "targetOfficialNumber": 132,
+      "stemVi": "Trong hai vật đã xác định, chọn từ dùng để hỏi cái nào.",
+      "options": [
+        "哪个",
+        "那个",
+        "这个"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "哪个 là từ hỏi; 那个/这个 là từ chỉ định.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q11",
+      "targetOfficialNumber": 135,
+      "stemVi": "Chọn từ hỏi những cái nào trong tập hợp đã nêu.",
+      "options": [
+        "那些",
+        "哪些",
+        "这些"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "哪些 hỏi thành viên của tập hợp; không cố định số lượng đáp án.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q12",
+      "targetOfficialNumber": 138,
+      "stemVi": "Chỉ một vật ở xa hơn theo mốc đã thống nhất, chọn từ nào?",
+      "options": [
+        "这个",
+        "哪个",
+        "那个"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "那个 chỉ một vật kia trong ngữ cảnh này.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q13",
+      "targetOfficialNumber": 141,
+      "stemVi": "Chỉ nhóm vật xa hơn theo mốc đã thống nhất, chọn từ nào?",
+      "options": [
+        "那些",
+        "这些",
+        "哪些"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "那些 chỉ nhóm kia, không ấn định số.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q14",
+      "targetOfficialNumber": 239,
+      "stemVi": "Chọn lượng từ biểu thị số lượng không xác định, đọc xiē.",
+      "options": [
+        "个",
+        "些",
+        "本"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "些 biểu thị lượng bất định, không suy số cụ thể.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q15",
+      "targetOfficialNumber": 281,
+      "stemVi": "Chỉ một vật gần hơn theo mốc đã thống nhất, chọn từ nào?",
+      "options": [
+        "那个",
+        "哪个",
+        "这个"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "这个 chỉ vật này theo ngữ cảnh; 哪个 là câu hỏi.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q16",
+      "targetOfficialNumber": 284,
+      "stemVi": "Chỉ nhóm vật gần hơn theo mốc đã thống nhất, chọn từ nào?",
+      "options": [
+        "这些",
+        "哪些",
+        "那些"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "这些 chỉ nhóm này; không suy bao nhiêu món.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    }
+  ],
+  "lessons": [
+    {
+      "planId": "P05",
+      "titleVi": "Đồ dùng và lượng từ",
+      "wordNos": [
+        9,
+        10,
+        35,
+        189,
+        262,
+        295,
+        40,
+        89
+      ],
+      "exampleIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 10,
+          "hanzi": "杯",
+          "pinyinContext": "bēi",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "木 bên trái, 不 bên phải; nhận đọc trong 杯子."
+        },
+        {
+          "recognitionNo": 11,
+          "hanzi": "本",
+          "pinyinContext": "běn",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "木 có thêm nét ngang phía dưới; lượng từ sách."
+        },
+        {
+          "recognitionNo": 36,
+          "hanzi": "电",
+          "pinyinContext": "diàn",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong 电脑."
+        },
+        {
+          "recognitionNo": 37,
+          "hanzi": "东",
+          "pinyinContext": "dōng",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong 东西."
+        },
+        {
+          "recognitionNo": 77,
+          "hanzi": "机",
+          "pinyinContext": "jī",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "木 bên trái, 几 bên phải; trong 手机."
+        },
+        {
+          "recognitionNo": 83,
+          "hanzi": "件",
+          "pinyinContext": "jiàn",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "亻 bên trái, 牛 bên phải; phân biệt chữ với 见 đồng âm."
+        },
+        {
+          "recognitionNo": 123,
+          "hanzi": "脑",
+          "pinyinContext": "nǎo",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận hình chữ trong 电脑."
+        },
+        {
+          "recognitionNo": 163,
+          "hanzi": "手",
+          "pinyinContext": "shǒu",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong 手机."
+        },
+        {
+          "recognitionNo": 189,
+          "hanzi": "西",
+          "pinyinContext": "xi (trong 东西)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Thanh nhẹ ở từ đồ vật; không suy âm nhẹ độc lập."
+        },
+        {
+          "recognitionNo": 217,
+          "hanzi": "椅",
+          "pinyinContext": "yǐ",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "木 bên trái, 奇 bên phải; trong 椅子."
+        },
+        {
+          "recognitionNo": 239,
+          "hanzi": "桌",
+          "pinyinContext": "zhuō",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "木 phía dưới; trong 桌子."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [],
+        "relatedIds": [
+          "R1-386-11",
+          "R1-387-05",
+          "R1-387-25"
+        ],
+        "noteVi": "本1/件 là lượng từ, 杯子 là danh từ. Tiếp xúc cụm số lượng, checkpoint P07/P24 giữ nguyên."
+      },
+      "grammarCheckIds": [],
+      "readingCardIds": [
+        "P05-R-A",
+        "P05-R-B"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "D01",
+          "E02",
+          "D03",
+          "D04"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Hỏi số lượng sách hoặc món đồ, đổi 2/3 trong vai giả định. Không áp dụng 本/件 với mọi đồ dùng.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "writingPractice": {
+        "newSharedWritingNos": [],
+        "reviewHanzi": [
+          "书",
+          "有",
+          "两",
+          "三",
+          "的",
+          "我"
+        ],
+        "policyVi": "Ôn viết chữ đã gặp trong danh mục chung, không tính chữ viết mới; nhận hình chữ mới trong từ; không gán điểm thi viết HSK1."
+      }
+    },
+    {
+      "planId": "P06",
+      "titleVi": "Chỉ định, lựa chọn",
+      "wordNos": [
+        131,
+        132,
+        135,
+        138,
+        141,
+        239,
+        281,
+        284
+      ],
+      "exampleIds": [
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "questionIds": [
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 119,
+          "hanzi": "哪",
+          "pinyinContext": "nǎ",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "口 bên trái, 那 bên phải; so với 那 đã học."
+        },
+        {
+          "recognitionNo": 200,
+          "hanzi": "些",
+          "pinyinContext": "xiē",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "此 ở trên, 二 ở dưới; trong 这些/那些/哪些."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-387-02",
+          "R1-387-08",
+          "R1-387-11"
+        ],
+        "relatedIds": [
+          "R1-386-07",
+          "R1-386-09",
+          "R1-387-20"
+        ],
+        "noteVi": "Cụm thiên chính, đại từ/cụm danh từ làm chủ ngữ, định ngữ chỉ định; các checkpoint toàn nhóm đại từ P16/P24 giữ nguyên."
+      },
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03"
+      ],
+      "readingCardIds": [
+        "P06-R-A",
+        "P06-R-B"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E10",
+          "D07",
+          "E11",
+          "E13"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Dùng cùng mốc chỉ định cho hai vai. Người hỏi chưa biết cốc/nhóm sách thuộc người đáp; đổi thẻ gần/xa và vai, không lộ đáp án.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "writingPractice": {
+        "newSharedWritingNos": [],
+        "reviewHanzi": [
+          "我",
+          "你",
+          "的",
+          "书",
+          "这",
+          "那",
+          "个",
+          "是"
+        ],
+        "policyVi": "Ôn viết chữ đã gặp trong danh mục chung, không tính chữ viết mới; nhận hình chữ mới trong từ; không gán điểm thi viết HSK1."
+      }
+    }
+  ],
+  "transferCards": [
+    {
+      "id": "P05-X1",
+      "planId": "P05",
+      "askerPrivate": {
+        "object": "books",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "object": "books",
+        "count": 2
+      },
+      "fact": {
+        "object": "books",
+        "count": 2
+      },
+      "modelLineIds": [
+        "E02"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P05-X2",
+      "planId": "P05",
+      "askerPrivate": {
+        "object": "books",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "object": "books",
+        "count": 3
+      },
+      "fact": {
+        "object": "books",
+        "count": 3
+      },
+      "modelLineIds": [
+        "D02"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P05-X3",
+      "planId": "P05",
+      "askerPrivate": {
+        "object": "items",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "object": "items",
+        "count": 2
+      },
+      "fact": {
+        "object": "items",
+        "count": 2
+      },
+      "modelLineIds": [
+        "E08"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P05-X4",
+      "planId": "P05",
+      "askerPrivate": {
+        "object": "items",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "object": "items",
+        "count": 3
+      },
+      "fact": {
+        "object": "items",
+        "count": 3
+      },
+      "modelLineIds": [
+        "D04"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P06-X1",
+      "planId": "P06",
+      "sharedContextVi": "Cả hai vai nhìn cùng sơ đồ từ cùng phía: hai cốc C1 gần/C2 xa và hai nhóm sách S1 gần/S2 xa; khoảng cách theo cùng mốc, không đổi khi đổi vai. Chỉ một cốc và một nhóm sách thuộc người đáp; nhóm sách không ghi số quyển.",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E10",
+          "E11"
+        ]
+      },
+      "responderPrivate": {
+        "cup": "near",
+        "books": "near"
+      },
+      "fact": {
+        "cup": "near",
+        "books": "near"
+      },
+      "modelLineIds": [
+        "D07",
+        "E16"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P06-X2",
+      "planId": "P06",
+      "sharedContextVi": "Cả hai vai nhìn cùng sơ đồ từ cùng phía: hai cốc C1 gần/C2 xa và hai nhóm sách S1 gần/S2 xa; khoảng cách theo cùng mốc, không đổi khi đổi vai. Chỉ một cốc và một nhóm sách thuộc người đáp; nhóm sách không ghi số quyển.",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E10",
+          "E11"
+        ]
+      },
+      "responderPrivate": {
+        "cup": "near",
+        "books": "far"
+      },
+      "fact": {
+        "cup": "near",
+        "books": "far"
+      },
+      "modelLineIds": [
+        "D07",
+        "E13"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P06-X3",
+      "planId": "P06",
+      "sharedContextVi": "Cả hai vai nhìn cùng sơ đồ từ cùng phía: hai cốc C1 gần/C2 xa và hai nhóm sách S1 gần/S2 xa; khoảng cách theo cùng mốc, không đổi khi đổi vai. Chỉ một cốc và một nhóm sách thuộc người đáp; nhóm sách không ghi số quyển.",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E10",
+          "E11"
+        ]
+      },
+      "responderPrivate": {
+        "cup": "far",
+        "books": "near"
+      },
+      "fact": {
+        "cup": "far",
+        "books": "near"
+      },
+      "modelLineIds": [
+        "D08",
+        "E16"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P06-X4",
+      "planId": "P06",
+      "sharedContextVi": "Cả hai vai nhìn cùng sơ đồ từ cùng phía: hai cốc C1 gần/C2 xa và hai nhóm sách S1 gần/S2 xa; khoảng cách theo cùng mốc, không đổi khi đổi vai. Chỉ một cốc và một nhóm sách thuộc người đáp; nhóm sách không ghi số quyển.",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E10",
+          "E11"
+        ]
+      },
+      "responderPrivate": {
+        "cup": "far",
+        "books": "far"
+      },
+      "fact": {
+        "cup": "far",
+        "books": "far"
+      },
+      "modelLineIds": [
+        "D08",
+        "E13"
+      ],
+      "openResponse": true
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "hideModelsUntilAttempt": true,
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "instructionsVi": "Chỉ cho người hỏi phần hỏi, người đáp phần dữ kiện, cả hai cùng mốc chỉ định ở P06. Không lộ model/fact trước lượt. Tự học đã xem mẫu ghi guided. Ghi câu thực, nghĩa nghe được/suy ra/chưa rõ và cho hỏi lại, chấp nhận câu đáp khác đúng ý. Không kiểm âm đơn lẻ để suy vị trí hoặc chữ."
+  },
+  "readingCards": [
+    {
+      "id": "P05-R-A",
+      "planId": "P05",
+      "speaker": "A",
+      "lineIds": [
+        "E02",
+        "R01"
+      ],
+      "facts": {
+        "bookCount": 2,
+        "hasPhone": true
+      },
+      "contextVi": "Phiếu hư cấu do A nói."
+    },
+    {
+      "id": "P05-R-B",
+      "planId": "P05",
+      "speaker": "B",
+      "lineIds": [
+        "D02",
+        "R02"
+      ],
+      "facts": {
+        "bookCount": 3,
+        "hasComputer": true
+      },
+      "contextVi": "Phiếu hư cấu do B nói."
+    },
+    {
+      "id": "P06-R-A",
+      "planId": "P06",
+      "speaker": "A",
+      "lineIds": [
+        "E15",
+        "E13"
+      ],
+      "facts": {
+        "cupPosition": "near",
+        "cupSize": "small",
+        "bookPosition": "far",
+        "bookOwner": "A"
+      },
+      "contextVi": "A nói từ mốc đã xác định, 这/那 theo mốc A. Có hai cốc và hai nhóm sách."
+    },
+    {
+      "id": "P06-R-B",
+      "planId": "P06",
+      "speaker": "B",
+      "lineIds": [
+        "E12",
+        "E16"
+      ],
+      "facts": {
+        "cupPosition": "far",
+        "cupSize": "large",
+        "bookPosition": "near",
+        "bookOwner": "B"
+      },
+      "contextVi": "B nói từ mốc đã xác định, 这/那 theo mốc B. Có hai cốc và hai nhóm sách."
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P05-R-A",
+      "field": "bookCount",
+      "promptVi": "A có mấy quyển sách?",
+      "expected": 2,
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P05-R-A",
+      "field": "hasPhone",
+      "promptVi": "A có điện thoại di động không?",
+      "expected": true,
+      "sourceLineIds": [
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P05-R-A",
+      "field": "phoneCount",
+      "promptVi": "Có biết A có mấy điện thoại không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E02",
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P05-R-B",
+      "field": "bookCount",
+      "promptVi": "B có mấy quyển sách?",
+      "expected": 3,
+      "sourceLineIds": [
+        "D02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P05-R-B",
+      "field": "hasComputer",
+      "promptVi": "B có máy tính không?",
+      "expected": true,
+      "sourceLineIds": [
+        "R02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P06-R-A",
+      "field": "cupSize",
+      "promptVi": "Cốc gần trong lời A được mô tả thế nào?",
+      "expected": "small",
+      "sourceLineIds": [
+        "E15"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P06-R-A",
+      "field": "bookPosition",
+      "promptVi": "Nhóm sách của A ở gần hay xa theo mốc?",
+      "expected": "far",
+      "sourceLineIds": [
+        "E13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P06-R-B",
+      "field": "cupSize",
+      "promptVi": "Cốc xa trong lời B được mô tả thế nào?",
+      "expected": "large",
+      "sourceLineIds": [
+        "E12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P06-R-B",
+      "field": "bookPosition",
+      "promptVi": "Nhóm sách của B ở gần hay xa theo mốc?",
+      "expected": "near",
+      "sourceLineIds": [
+        "E16"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P06-R-B",
+      "field": "bookCount",
+      "promptVi": "Có biết chính xác B có bao nhiêu quyển trong nhóm này không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E12",
+        "E16"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "meaningVi",
+      "sourceLineIds"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Hiện chữ/nhãn vai/ngữ cảnh. Bật hỗ trợ Pinyin/nghĩa khi cần và ghi guided. null = không có dữ kiện, không phải 0/false."
+  },
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-387-02",
+      "lineId": "D05",
+      "promptVi": "Trong 这本书, phần nào giới hạn phạm vi, phần nào là danh từ trung tâm?",
+      "expectedVi": "这本 giới hạn quyển được nói đến; 书 là danh từ trung tâm.",
+      "analysisVi": "Cụm thiên chính với phần chỉ định + lượng từ và danh từ trung tâm.",
+      "status": "draft",
+      "mode": "guided-written-grammar",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-387-08",
+      "lineId": "E16",
+      "promptVi": "Trong câu này, cụm nào làm chủ ngữ? Nó chỉ một vật hay một nhóm?",
+      "expectedVi": "这些 là chủ ngữ, chỉ nhóm sách gần theo mốc.",
+      "analysisVi": "这些 là đại từ làm chủ ngữ; 是我的书 là vị ngữ. Không tự suy số.",
+      "status": "draft",
+      "mode": "guided-written-grammar",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-387-11",
+      "lineId": "E15",
+      "promptVi": "Trong 这个杯子, từ nào làm định ngữ? Danh từ trung tâm là gì?",
+      "expectedVi": "这个 làm định ngữ chỉ định, 杯子 là trung tâm.",
+      "analysisVi": "这个杯子 là cụm danh từ làm chủ ngữ; 很小 là vị ngữ.",
+      "status": "draft",
+      "mode": "guided-written-grammar",
+      "scorePolicy": "none"
+    }
+  ],
+  "review": {
+    "independent": "pending",
+    "rights": "pending",
+    "audio": "pending",
+    "device": "pending",
+    "owner": "pending",
+    "hanViet": "not-verified-not-required",
+    "actualLearnerEvidence": null
+  }
+}
