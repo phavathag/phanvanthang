@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 actual sequence inventory
+
+- [x] [#940](https://github.com/phavathag/phanvanthang/actions/runs/48068740613)/[#941](https://github.com/phavathag/phanvanthang/actions/runs/48068759137) exact parent test/browser PASS.
+- [x] [I1 inventory](HSK1_SEQUENCE_INVENTORY_AUDIT.md): actual 300 unique official rows; 16 JSON drafts; 175 recognition/45 writing explicit P; 66 R1 structured checks; 38 rehearsal tags. No release approval.
+- [ ] Exact I1 CI; bulk CEDICT audit, classify 3 Pinyin/17 metadata/12 associations; reconcile early evidence, eight R1 and integrated task gaps. Independent/rights/audio/learner/IME/device/owner pending.
+
 ## 2026-12-08 — HSK1 P31 R2 review
 
 - [x] [#938](https://github.com/phavathag/phanvanthang/actions/runs/48066684669)/[#939](https://github.com/phavathag/phanvanthang/actions/runs/48066697383) exact parent test/browser PASS.
