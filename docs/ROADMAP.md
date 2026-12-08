@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 I3 evidence audit
+
+- [x] [#946](https://github.com/phavathag/phanvanthang/actions/runs/48077352577)/[#947](https://github.com/phavathag/phanvanthang/actions/runs/48077375235) exact QA-only parent PASS; issue #3 mitigation verified, historical cause unproven, tracking open.
+- [x] [I3](HSK1_EARLY_EVIDENCE_I3.md): 71 recognition/50 writing occurrence rows, 135 links, 8 R1 check candidates; 17/17 negative controls. No approval or import.
+- [ ] Exact I3 CI, review issue #3; audit integrated tasks and 21 missing explicit tags; semantic/Pinyin and all release gates remain pending.
+
 ## 2026-12-08 — Resolve native download CI blocker
 
 - [x] [#944](https://github.com/phavathag/phanvanthang/actions/runs/48074257491) failure preserved; [#945](https://github.com/phavathag/phanvanthang/actions/runs/48074267134) PASS; [Issue #3](https://github.com/phavathag/phanvanthang/issues/3) open.
