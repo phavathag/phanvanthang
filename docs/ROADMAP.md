@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 source reconciliation I2
+
+- [x] [#942](https://github.com/phavathag/phanvanthang/actions/runs/48072264416)/[#943](https://github.com/phavathag/phanvanthang/actions/runs/48072272814) exact parent test/browser PASS.
+- [x] [I2](HSK1_SEQUENCE_SOURCE_RECONCILIATION.md): 241/241 P locator/reading projections, 24/24 entry surface locators, 3/17/12 flags classified; proposals not applied. No content pin changes.
+- [ ] Exact I2 CI, early recognition/writing and R1 evidence map, 2 P01 structured-check gaps, integrated task evidence. Independent/rights/audio/learner/IME/device/owner pending.
+
 ## 2026-12-08 — HSK1 actual sequence inventory
 
 - [x] [#940](https://github.com/phavathag/phanvanthang/actions/runs/48068740613)/[#941](https://github.com/phavathag/phanvanthang/actions/runs/48068759137) exact parent test/browser PASS.
