@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P23/P24 R2 shopping stock, total price and labels
+
+[R2](docs/HSK1_SEQUENCE_P23_P24.md#10-r2--rà-soát-mua-hàng-giá-và-lượng-từ): 17/13/1 source rows, 1 stroke code, 92 lines/17 stable keys (78 old), 92 lexical Pinyin projections, 13 selected boundary/scope checks, 26 roles/13 pairs, 14 reading/55 checks, 16 R1 checks/3 checkpoints, 11 context contrasts, 39 V8 rejects. 253/300 initial content, not approval. #922/#923 exact test/browser PASS; R2 CI pending. GC08/D01 corrections, explicit total and current stock, hidden notes and shuffled labels. Next P25/P26 after exact CI; no runtime/import/approval/merge/deploy.
+
 ## 2026-12-08 — HSK1 P23/P24 shopping, prices and choices draft
 
 [Lessons](docs/HSK1_SEQUENCE_P23_P24.md) / [JSON](docs/HSK1_SEQUENCE_P23_P24.json): 17/13/1 source rows, 1 stroke code, 78 lines (66 utterances + 12 labels)/17 keys, 78 lexical Pinyin projections, 9 selected boundary checks, 20 roles/10 pairs, 9 reading/38 checks, 13 R1 checks/3 checkpoints, 8 context contrasts, 37 V8 rejects. 253/300 initial content, not approval. #920/#921 exact test/browser PASS; new CI pending. Next R2; no runtime/import/approval/merge/deploy.

@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P23/P24 R2 author-side review
+
+[R2](HSK1_SEQUENCE_P23_P24.md#10-r2--rà-soát-mua-hàng-giá-và-lượng-từ): 17/13/1 source rows, 1 stroke code, 92 lines/17 stable keys (78 old), 92 lexical Pinyin projections, 13 selected boundary/scope checks, 26 roles/13 pairs, 14 reading/55 checks, 16 R1 checks/3 checkpoints, 11 context contrasts, 39 V8 rejects. 253/300 initial content, not approval. #922/#923 exact test/browser PASS; R2 CI pending. Corrected GC08/D01, clarified total price and stock, hidden reading review notes. Next P25/P26 after exact CI. No runtime/import/approval/independent/audio/learner.
+
 ## 2026-12-08 — HSK1 P23/P24 bounded author draft
 
 [Lessons](HSK1_SEQUENCE_P23_P24.md) / [JSON](HSK1_SEQUENCE_P23_P24.json): 17/13/1 source rows, 1 stroke code, 78 lines (66 utterances + 12 labels)/17 keys, 78 lexical Pinyin projections, 9 selected boundary checks, 20 roles/10 pairs, 9 reading/38 checks, 13 R1 checks/3 checkpoints, 8 context contrasts, 37 V8 rejects. 253/300 initial content, not approval. #920/#921 exact test/browser PASS; new CI pending. Next R2 after exact CI. No runtime/import/approval/independent/audio/learner.

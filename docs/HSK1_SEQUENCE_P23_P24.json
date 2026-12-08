@@ -1,6 +1,6 @@
 {
   "format": "pvt-hsk1-sequence-lesson-draft-v1",
-  "status": "author-draft-not-imported",
+  "status": "author-reviewed-draft-not-imported",
   "approved": false,
   "scorePolicy": "none",
   "baselineCommit": "dafb7b69700139707d507c09e1fdaaf70cf697ff204923a2c5bba20e2f720061",
@@ -39,7 +39,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/超市",
       "meaningVi": "Siêu thị.",
-      "usageVi": "Nơi bán hàng, thường tự chọn; không suy mặt hàng, quy mô, giá, giờ mở cửa.",
+      "usageVi": "Nơi bán hàng kiểu siêu thị, thường tự chọn; không suy mặt hàng, giờ hoặc giá.",
       "review": "author-source-checked-draft"
     },
     {
@@ -57,7 +57,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/商店",
       "meaningVi": "Cửa hàng.",
-      "usageVi": "Danh từ chung chỉ nơi bán hàng; 超市/书店 là loại nơi bán cụ thể, không suy tất cả cửa hàng có sách.",
+      "usageVi": "Cửa hàng nói chung, có thể gồm nhiều loại; D02 chỉ một cửa hàng giả định có sách, không phải mọi cửa hàng.",
       "review": "author-source-checked-draft"
     },
     {
@@ -75,7 +75,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/店",
       "meaningVi": "Tiệm, cửa hàng.",
-      "usageVi": "Dùng 这个店 trong cảnh chỉ cửa hàng; 家 là lượng từ cơ sở. CEDICT còn ghi nghĩa quán trọ; nghĩa đó không luyện ở đây.",
+      "usageVi": "Tiệm/cửa hàng trong bài; 这家店 và 这个店 đều có thể dùng theo cảnh, 家 là lượng từ cơ sở. CEDICT còn nghĩa quán trọ, không luyện nghĩa đó.",
       "review": "author-source-checked-draft"
     },
     {
@@ -93,7 +93,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/饭店",
       "meaningVi": "Nhà hàng, quán ăn; khách sạn tùy cảnh.",
-      "usageVi": "E04 trong cảnh ăn trưa là nhà hàng. 汉典/CEDICT cũng có nghĩa nơi lưu trú; không tự xác định một biển 饭店 là chỉ nhà hàng hay khách sạn nếu thiếu cảnh.",
+      "usageVi": "Nhà hàng trong cảnh ăn trưa E04/D17; cũng nghĩa khách sạn. Biển tên đơn độc không đủ phân biệt nhà hàng/khách sạn.",
       "review": "author-source-checked-draft"
     },
     {
@@ -111,7 +111,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/书店",
       "meaningVi": "Hiệu sách, nhà sách.",
-      "usageVi": "Nơi bán sách, không đồng nhất thư viện; không suy có đủ mọi sách.",
+      "usageVi": "Hiệu sách, không đồng nhất thư viện. Có thể bán sách nhưng chưa chắc còn hàng, xem D53/D54.",
       "review": "author-source-checked-draft"
     },
     {
@@ -130,7 +130,7 @@
       "chineseDictionaryUrl": "https://zdic.net/hans/貴",
       "chineseDictionaryStatus": "simplified direct unavailable; traditional 貴 accessed",
       "meaningVi": "Đắt.",
-      "usageVi": "Trong cảnh mua hàng đánh giá giá cao theo chuẩn/người nói; không suy chất lượng. Không dạy kính ngữ hoặc 贵州, direct 贵 lỗi, tra 貴.",
+      "usageVi": "Đắt theo mức giá/người nói, không suy chất lượng; 贵 direct vẫn lỗi, 貴 mở được R2.",
       "review": "author-source-checked-draft"
     },
     {
@@ -148,7 +148,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/便宜",
       "meaningVi": "Rẻ.",
-      "usageVi": "Giá thấp theo cảnh, không suy hàng kém/chính hãng. Giữ piányi nguồn, âm nhẹ yi; không dạy biànyí thuận tiện (dòng 7966). 汉典 có mục hiển thị nhãn âm không nhất quán; 国语辞典 pián yi và CEDICT khớp nguồn.",
+      "usageVi": "Giá rẻ; không suy chất lượng hoặc chính hãng. Giữ piányi theo đề cương/CEDICT, yi nhẹ; âm biànyí ngoài bài. 便宜的书 là sách rẻ theo nhận xét, không giá chính xác.",
       "review": "author-source-checked-draft"
     },
     {
@@ -166,7 +166,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/买",
       "meaningVi": "Mua.",
-      "usageVi": "Người mua nhận hàng qua giao dịch; 想买 là ý muốn, 买了 trong cảnh kể là tự báo đã mua. Phân biệt 卖 mài thanh 4 ở P24; không suy đã thanh toán chi tiết.",
+      "usageVi": "Mua, mǎi thanh 3; 想买 ý muốn, 买了 tự báo đã mua. D55–59 hỏi tên/giá nhóm đã mua, không suy cách thanh toán.",
       "review": "author-source-checked-draft"
     },
     {
@@ -184,7 +184,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/卖",
       "meaningVi": "Bán.",
-      "usageVi": "Phía bán, đối chiếu 买. 卖书 nêu hoạt động/mặt hàng bán, không xác định còn hàng lúc hỏi hoặc đã bán một cuốn.",
+      "usageVi": "Bán, mài thanh 4. 卖书 nêu loại hàng kinh doanh; D53/D54 tách có bán khỏi hôm nay có hàng. Không suy số lượng hoặc đã giao dịch.",
       "review": "author-source-checked-draft"
     },
     {
@@ -202,7 +202,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/钱",
       "meaningVi": "Tiền.",
-      "usageVi": "多少钱 hỏi giá trong cảnh chỉ món; 有钱 nói có tiền, không nêu số. Không dùng mục họ Qián (112452) hoặc đơn vị cân.",
+      "usageVi": "Tiền, 多少钱 hỏi giá vật hoặc nhóm đang nêu. D57 两本书多少钱 hỏi giá cả hai cuốn, không phải mỗi cuốn; không suy phương thức thanh toán.",
       "review": "author-source-checked-draft"
     },
     {
@@ -220,7 +220,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/元",
       "meaningVi": "Đơn vị tiền tệ: tệ.",
-      "usageVi": "Trong cảnh giá nhân dân tệ, 一元 tương đương 一块钱. Thường thấy trên nhãn, cũng dùng khi nói; không suy tỷ giá, không dùng nghĩa triều đại.",
+      "usageVi": "Đơn vị tiền tệ; trong bài RMB 1 元 = 1 块钱. 元 thường trên nhãn và có thể dùng khi nói. Không tỷ giá hoặc nghĩa khác.",
       "review": "author-source-checked-draft"
     },
     {
@@ -238,7 +238,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/块",
       "meaningVi": "Lượng từ: tệ (khẩu ngữ); miếng, khối.",
-      "usageVi": "三块钱 chỉ ba tệ trong cảnh tiền Trung Quốc; 一块面包 chỉ một miếng bánh mì đã chia, không phải giá. Không đưa mọi nghĩa danh từ hoặc âm khác.",
+      "usageVi": "块 lượng từ tiền hoặc miếng/khối. 两块五 = 2,50 tệ trong cảnh hỏi giá RMB nhỏ (lược đơn vị phần mười); không áp mọi chuỗi số. 一块面包 đếm miếng.",
       "review": "author-source-checked-draft"
     },
     {
@@ -254,10 +254,10 @@
         "line": 18775,
         "readingRaw": "kou3"
       },
-      "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=4501&q=1&word=%E5%8F%A3",
-      "chineseDictionaryStatus": "汉典 direct unavailable; indexed 汉典 stroke and MOE direct definition checked",
+      "chineseDictionaryUrl": "https://zdic.net/hans/口",
+      "chineseDictionaryStatus": "汉典 direct accessed R2; MOE prior crosscheck retained",
       "meaningVi": "Miệng; lượng từ.",
-      "usageVi": "Danh từ miệng (nhận nghĩa, chưa luyện câu cơ thể ngoài phạm vi); 三口人 đếm người trong gia đình, 一口水 là một ngụm. Không dùng 口 thay 个 cho mọi người/đồ vật.",
+      "usageVi": "Miệng (danh từ nhận nghĩa), lượng từ đếm người gia đình hoặc ngụm. Không dùng chung mọi đối tượng. 汉典 mở trực tiếp R2, 3 nét, 251.",
       "review": "author-source-checked-draft"
     },
     {
@@ -275,7 +275,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/只",
       "meaningVi": "Lượng từ cho một số động vật, đồ vật.",
-      "usageVi": "Dùng 一只杯子 trong cảnh đếm chiếc cốc (一个杯子 cũng tự nhiên, không chấm một lượng từ duy nhất); CEDICT 隻|只 [zhi1] gồm vessels. Động vật chó/mèo ở P25, chưa đưa vào câu. Không dạy zhǐ chỉ (19103).",
+      "usageVi": "只 zhī lượng từ một số động vật/đồ vật. Exact CEDICT 杯子 dòng 56379 liệt kê 个 và 只; ưu tiên 个 cho người mới nếu không cần luyện 只, chấp nhận cả hai. Động vật tiếp P25; không dạy zhǐ.",
       "review": "author-source-checked-draft"
     },
     {
@@ -293,7 +293,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/一些",
       "meaningVi": "Một số, một ít.",
-      "usageVi": "一些书/一些水果 số lượng bất định, không suy số chính xác; PDF yìxiē, CEDICT yi1 xie1, lớp ứng viên yīxiē và luyện yìxiē. Không bắt buộc lượng nhỏ tuyệt đối.",
+      "usageVi": "Một số/một ít không xác định lượng; không mặc định rất ít. PDF yìxiē, CEDICT yi1 xie1, lớp ứng viên yīxiē/luyện yìxiē. 一些便宜的书 chỉ một số sách được nhận xét rẻ.",
       "review": "author-source-checked-draft"
     },
     {
@@ -311,7 +311,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/有的",
       "meaningVi": "Một số (người/vật trong nhóm).",
-      "usageVi": "Nhóm đã nêu, 有的…有的… chọn các phần; không suy nhóm được chia hết hoặc hai phần luôn loại trừ nếu câu không bảo đảm. Không đồng nhất mọi 有 + 的 là đại từ.",
+      "usageVi": "有的 thay phần của nhóm; có thể làm chủ ngữ. Hai vế không tự cho số, không khẳng định phân hoạch hết nếu thiếu dữ kiện; không gán chủ sở hữu theo giá.",
       "review": "author-source-checked-draft"
     },
     {
@@ -329,7 +329,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/有些",
       "meaningVi": "Một số (đại từ ở HSK1).",
-      "usageVi": "有些书 hoặc 有些 đứng thay thành viên của nhóm. PDF 1（3）/代、（副）: phó từ mức độ ở HSK3, không dạy kiểu 有些贵 đứng trước tính từ như trạng ngữ ở P24. Khi 有些 làm chủ ngữ phải có nhóm tham chiếu rõ.",
+      "usageVi": "有些 chỉ một số, đứng trước danh từ hoặc thay phần nhóm có ngữ cảnh. PDF 1（3）/代、（副）; chỉ luyện đại từ cấp 1, không luyện phó từ mức độ cấp 3. Không gán 有些 + mọi vị ngữ là trạng ngữ.",
       "review": "author-source-checked-draft"
     }
   ],
@@ -619,7 +619,7 @@
       "pinyinOrthographyCandidate": "Wǒ xiǎng mǎi yī zhī bēizi.",
       "pinyinTeaching": "Wǒ xiǎng mǎi yì zhī bēizi.",
       "meaningVi": "Tôi muốn mua một cái cốc.",
-      "contextVi": "只 dùng với một số đồ vật; 一个杯子 cũng chấp nhận. Chưa dạy vật nuôi.",
+      "contextVi": "Một cái cốc, CEDICT 杯子 dòng 56379 ghi 个/只. Không ép 只 là duy nhất.",
       "speechNoteVi": "Lớp luyện biến điệu 一/不 theo âm liền sau; chính tả giữ thanh gốc.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -666,7 +666,7 @@
       "pinyinOrthographyCandidate": "Zhèxiē shū, yǒude hěn guì, yǒude hěn piányi.",
       "pinyinTeaching": "Zhèxiē shū, yǒude hěn guì, yǒude hěn piányi.",
       "meaningVi": "Những quyển sách này, có quyển đắt, có quyển rẻ.",
-      "contextVi": "Hai phần trong nhóm sách đang xét; không nêu số hoặc giá.",
+      "contextVi": "Nhóm sách đang chỉ, một phần đắt một phần rẻ; không nêu số hoặc chủ sở hữu.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -686,7 +686,7 @@
       "pinyinOrthographyCandidate": "Yǒuxiē shū hěn piányi.",
       "pinyinTeaching": "Yǒuxiē shū hěn piányi.",
       "meaningVi": "Một số sách rẻ.",
-      "contextVi": "有些 bổ nghĩa danh từ 书; nghĩa đại từ theo PDF, không phải phó từ mức độ.",
+      "contextVi": "有些 trước danh từ, đại từ chỉ một số theo PDF. Không luyện chức năng phó từ.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -709,7 +709,7 @@
       "pinyinOrthographyCandidate": "Nǐ zài nǎr mǎi shū?",
       "pinyinTeaching": "Nǐ zài nǎr mǎi shū?",
       "meaningVi": "Bạn mua sách ở đâu?",
-      "contextVi": "Hỏi nơi; E05/D01 đáp trong cảnh.",
+      "contextVi": "Hỏi nơi mua sách; E05/D02 là hai mẫu đáp, D01 là câu hỏi.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -801,7 +801,7 @@
       "pinyinOrthographyCandidate": "Chāoshì lǐ yǒu niúnǎi ma?",
       "pinyinTeaching": "Chāoshì lǐ yǒu niúnǎi ma?",
       "meaningVi": "Trong siêu thị có sữa bò không?",
-      "contextVi": "Cảnh hỏi hàng có ở cửa hàng.",
+      "contextVi": "Hỏi hôm nay/trong cảnh có hàng, không phải loại hàng kinh doanh.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1049,7 +1049,7 @@
       "pinyinOrthographyCandidate": "Zhège diàn mài shū ma?",
       "pinyinTeaching": "Zhège diàn mài shū ma?",
       "meaningVi": "Cửa hàng này bán sách không?",
-      "contextVi": "Hỏi mặt hàng bán, chưa xác định tồn kho.",
+      "contextVi": "Hỏi loại hàng kinh doanh; D53/D54 phân biệt có bán với hiện có.",
       "speechNoteVi": "Phân biệt mài thanh 4 với mǎi thanh 3; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1082,7 +1082,7 @@
       "pinyinOrthographyCandidate": "Bù mài shū.",
       "pinyinTeaching": "Bú mài shū.",
       "meaningVi": "Không bán sách.",
-      "contextVi": "Phủ định bán mặt hàng này, khác 没有书 tạm hết/không có.",
+      "contextVi": "Không bán sách; không đồng nhất với hiện không có sách.",
       "speechNoteVi": "Lớp luyện biến điệu 一/不 theo âm liền sau; chính tả giữ thanh gốc.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1239,7 +1239,7 @@
       "pinyinOrthographyCandidate": "Liǎng kuài wǔ.",
       "pinyinTeaching": "Liǎng kuài wǔ.",
       "meaningVi": "Hai tệ rưỡi (2,50 tệ).",
-      "contextVi": "Trong cảnh giá RMB nhỏ, chữ số cuối lược đơn vị 1/10; bổ sung giới hạn, không dạy từ 角/毛 cấp 3.",
+      "contextVi": "Trong bối cảnh giá RMB nhỏ của D28, 两块五 chỉ 2,50 tệ; không suy số tiền ngoài bối cảnh.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1394,7 +1394,7 @@
       "pinyinOrthographyCandidate": "Wǒ yào liǎng gè bēizi.",
       "pinyinTeaching": "Wǒ yào liǎng gè bēizi.",
       "meaningVi": "Tôi muốn hai cái cốc.",
-      "contextVi": "Cùng số đồ vật với D37, lượng từ khác tự nhiên.",
+      "contextVi": "Hai cái cốc với 个 thông dụng; D37 cùng lượng với 只, chấp nhận cả hai.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1626,8 +1626,287 @@
       "pinyinOrthographyCandidate": "Wǒ zuótiān mǎile liǎng běn shū, shí'èr kuài qián.",
       "pinyinTeaching": "Wǒ zuótiān mǎile liǎng běn shū, shí'èr kuài qián.",
       "meaningVi": "Hôm qua tôi mua hai quyển sách, mười hai tệ.",
-      "contextVi": "Cảnh người nói nêu tổng tiền của hai cuốn (không suy giá từng cuốn), không xác nhận cách thanh toán.",
+      "contextVi": "Câu rút gọn có ý định báo tổng tiền hai cuốn trong cảnh đã thống nhất; nếu đứng riêng có thể thiếu rõ phạm vi. Không dùng làm câu kiểm tra tổng tiền độc lập; D57/D58 làm rõ cả hai cuốn.",
       "speechNoteVi": "了 động thái nối động từ trong mẫu; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D50",
+      "tokens": [
+        281,
+        174,
+        277,
+        "？"
+      ],
+      "hanzi": "这个商店怎么样？",
+      "pinyinOrthographyCandidate": "Zhège shāngdiàn zěnmeyàng?",
+      "pinyinTeaching": "Zhège shāngdiàn zěnmeyàng?",
+      "meaningVi": "Cửa hàng này thế nào?",
+      "contextVi": "Hai vai cùng chỉ một cửa hàng; B giữ nhận xét về kích cỡ.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D51",
+      "tokens": [
+        281,
+        174,
+        79,
+        234,
+        "。"
+      ],
+      "hanzi": "这个商店很小。",
+      "pinyinOrthographyCandidate": "Zhège shāngdiàn hěn xiǎo.",
+      "pinyinTeaching": "Zhège shāngdiàn hěn xiǎo.",
+      "meaningVi": "Cửa hàng này nhỏ.",
+      "contextVi": "Nhận xét cỡ, không diện tích hoặc loại hàng.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D52",
+      "tokens": [
+        281,
+        174,
+        79,
+        25,
+        "。"
+      ],
+      "hanzi": "这个商店很大。",
+      "pinyinOrthographyCandidate": "Zhège shāngdiàn hěn dà.",
+      "pinyinTeaching": "Zhège shāngdiàn hěn dà.",
+      "meaningVi": "Cửa hàng này lớn.",
+      "contextVi": "Nhận xét khác D51.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D53",
+      "tokens": [
+        279,
+        86,
+        39,
+        117,
+        190,
+        "，",
+        94,
+        122,
+        190,
+        "。"
+      ],
+      "hanzi": "这家店卖书，今天没有书。",
+      "pinyinOrthographyCandidate": "Zhè jiā diàn mài shū, jīntiān méiyǒu shū.",
+      "pinyinTeaching": "Zhè jiā diàn mài shū, jīntiān méiyǒu shū.",
+      "meaningVi": "Cửa hàng này bán sách, hôm nay không có sách.",
+      "contextVi": "Loại hàng kinh doanh và tình trạng hôm nay riêng biệt; không suy vì sao không có.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D54",
+      "tokens": [
+        279,
+        86,
+        39,
+        117,
+        190,
+        "，",
+        94,
+        263,
+        190,
+        "。"
+      ],
+      "hanzi": "这家店卖书，今天有书。",
+      "pinyinOrthographyCandidate": "Zhè jiā diàn mài shū, jīntiān yǒu shū.",
+      "pinyinTeaching": "Zhè jiā diàn mài shū, jīntiān yǒu shū.",
+      "meaningVi": "Cửa hàng này bán sách, hôm nay có sách.",
+      "contextVi": "Có sách theo lời đáp; không suy còn bao nhiêu.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D55",
+      "tokens": [
+        146,
+        297,
+        116,
+        108,
+        182,
+        "？"
+      ],
+      "hanzi": "你昨天买了什么？",
+      "pinyinOrthographyCandidate": "Nǐ zuótiān mǎile shénme?",
+      "pinyinTeaching": "Nǐ zuótiān mǎile shénme?",
+      "meaningVi": "Hôm qua bạn mua gì?",
+      "contextVi": "Hỏi tên món đã mua trong vai.",
+      "speechNoteVi": "了 động thái nối mǎi thành mǎile; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D56",
+      "tokens": [
+        221,
+        297,
+        116,
+        108,
+        111,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我昨天买了两本书。",
+      "pinyinOrthographyCandidate": "Wǒ zuótiān mǎile liǎng běn shū.",
+      "pinyinTeaching": "Wǒ zuótiān mǎile liǎng běn shū.",
+      "meaningVi": "Hôm qua tôi mua hai quyển sách.",
+      "contextVi": "Tự báo tên và số lượng; không giá.",
+      "speechNoteVi": "了 động thái nối mǎi thành mǎile; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D57",
+      "tokens": [
+        111,
+        10,
+        190,
+        47,
+        164,
+        "？"
+      ],
+      "hanzi": "两本书多少钱？",
+      "pinyinOrthographyCandidate": "Liǎng běn shū duōshao qián?",
+      "pinyinTeaching": "Liǎng běn shū duōshao qián?",
+      "meaningVi": "Hai quyển sách giá bao nhiêu tiền?",
+      "contextVi": "Hỏi giá cả hai quyển trong cảnh D56, không hỏi từng cuốn.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D58",
+      "tokens": [
+        111,
+        10,
+        190,
+        184,
+        49,
+        105,
+        164,
+        "。"
+      ],
+      "hanzi": "两本书十二块钱。",
+      "pinyinOrthographyCandidate": "Liǎng běn shū shí'èr kuài qián.",
+      "pinyinTeaching": "Liǎng běn shū shí'èr kuài qián.",
+      "meaningVi": "Hai quyển sách giá mười hai tệ.",
+      "contextVi": "Tổng giá nhóm hai cuốn đã nêu; không xác định giá riêng từng cuốn.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D59",
+      "tokens": [
+        111,
+        10,
+        190,
+        49,
+        184,
+        268,
+        "。"
+      ],
+      "hanzi": "两本书二十元。",
+      "pinyinOrthographyCandidate": "Liǎng běn shū èrshí yuán.",
+      "pinyinTeaching": "Liǎng běn shū èrshí yuán.",
+      "meaningVi": "Hai quyển sách giá hai mươi tệ.",
+      "contextVi": "Tổng giá khác D58, không xác định giá mỗi cuốn.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D60",
+      "tokens": [
+        266,
+        190,
+        188,
+        221,
+        30,
+        "。"
+      ],
+      "hanzi": "有些书是我的。",
+      "pinyinOrthographyCandidate": "Yǒuxiē shū shì wǒ de.",
+      "pinyinTeaching": "Yǒuxiē shū shì wǒ de.",
+      "meaningVi": "Một số quyển sách là của tôi.",
+      "contextVi": "有些 chỉ một số trước danh từ, vị ngữ sở hữu; không suy chủ của sách khác.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D61",
+      "tokens": [
+        221,
+        233,
+        116,
+        258,
+        157,
+        30,
+        190,
+        "。"
+      ],
+      "hanzi": "我想买一些便宜的书。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng mǎi yīxiē piányi de shū.",
+      "pinyinTeaching": "Wǒ xiǎng mǎi yìxiē piányi de shū.",
+      "meaningVi": "Tôi muốn mua một số sách rẻ.",
+      "contextVi": "Ý muốn, lượng không xác định, nhận xét rẻ không cho giá.",
+      "speechNoteVi": "一 thanh gốc yī, lớp luyện yì trước xiē.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D62",
+      "tokens": [
+        279,
+        86,
+        191,
+        79,
+        25,
+        "。"
+      ],
+      "hanzi": "这家书店很大。",
+      "pinyinOrthographyCandidate": "Zhè jiā shūdiàn hěn dà.",
+      "pinyinTeaching": "Zhè jiā shūdiàn hěn dà.",
+      "meaningVi": "Hiệu sách này lớn.",
+      "contextVi": "家 đếm/định lượng cơ sở với 这; không suy diện tích.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D63",
+      "tokens": [
+        279,
+        86,
+        39,
+        94,
+        263,
+        190,
+        115,
+        "？"
+      ],
+      "hanzi": "这家店今天有书吗？",
+      "pinyinOrthographyCandidate": "Zhè jiā diàn jīntiān yǒu shū ma?",
+      "pinyinTeaching": "Zhè jiā diàn jīntiān yǒu shū ma?",
+      "meaningVi": "Hôm nay cửa hàng này có sách không?",
+      "contextVi": "Hỏi có hàng hôm nay; D53/D54 đáp, không hỏi loại hàng chung.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
     }
@@ -1818,7 +2097,7 @@
       "pinyinOrthographyCandidate": "Niúnǎi: shí'èr yuè bā rì",
       "pinyinTeaching": "Niúnǎi: shí'èr yuè bā rì",
       "meaningVi": "Sữa bò: ngày 8 tháng 12",
-      "contextVi": "Nhãn ngày không ghi loại ngày, không suy ngày sản xuất/hết hạn hoặc năm.",
+      "contextVi": "Nhãn ngày giả định, không có năm hoặc loại ngày. Không suy hạn dùng.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "guided-label",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -2179,7 +2458,10 @@
         "D15",
         "D16",
         "D17",
-        "D18"
+        "D18",
+        "D50",
+        "D51",
+        "D52"
       ],
       "readingLineIds": [
         "R01",
@@ -2195,7 +2477,8 @@
         "P23-R-A",
         "P23-R-B",
         "P23-R-C",
-        "P23-R-D"
+        "P23-R-D",
+        "P23-R-E"
       ],
       "listening": {
         "audio": null,
@@ -2225,7 +2508,10 @@
           "D15",
           "D16",
           "D17",
-          "D18"
+          "D18",
+          "D50",
+          "D51",
+          "D52"
         ],
         "mode": "script-only",
         "noScore": true
@@ -2239,7 +2525,8 @@
         "P23-C1",
         "P23-C2",
         "P23-C3",
-        "P23-C4"
+        "P23-C4",
+        "P23-C5"
       ]
     },
     {
@@ -2287,7 +2574,7 @@
           "strokeCategories": "251",
           "noteVi": "3 nét, mã nhóm nét 251 theo kết quả 汉典; không thay asset.",
           "strokeSource": "https://zdic.net/hans/口",
-          "strokeSourceStatus": "indexed result, direct lookup unavailable"
+          "strokeSourceStatus": "direct lookup accessed R2"
         },
         {
           "recognitionNo": 95,
@@ -2351,7 +2638,10 @@
         "GC10",
         "GC11",
         "GC12",
-        "GC13"
+        "GC13",
+        "GC14",
+        "GC15",
+        "GC16"
       ],
       "additionalPracticeLineIds": [
         "D19",
@@ -2384,7 +2674,18 @@
         "D46",
         "D47",
         "D48",
-        "D49"
+        "D49",
+        "D53",
+        "D54",
+        "D55",
+        "D56",
+        "D57",
+        "D58",
+        "D59",
+        "D60",
+        "D61",
+        "D62",
+        "D63"
       ],
       "readingLineIds": [
         "R09",
@@ -2397,7 +2698,11 @@
         "P24-R-B",
         "P24-R-C",
         "P24-R-D",
-        "P24-R-E"
+        "P24-R-E",
+        "P24-R-F",
+        "P24-R-G",
+        "P24-R-H",
+        "P24-R-I"
       ],
       "listening": {
         "audio": null,
@@ -2441,7 +2746,18 @@
           "D46",
           "D47",
           "D48",
-          "D49"
+          "D49",
+          "D53",
+          "D54",
+          "D55",
+          "D56",
+          "D57",
+          "D58",
+          "D59",
+          "D60",
+          "D61",
+          "D62",
+          "D63"
         ],
         "mode": "script-only",
         "noScore": true
@@ -2455,7 +2771,9 @@
         "P24-C1",
         "P24-C2",
         "P24-C3",
-        "P24-C4"
+        "P24-C4",
+        "P24-C5",
+        "P24-C6"
       ]
     }
   ],
@@ -2533,9 +2851,9 @@
     {
       "id": "GC08",
       "checkpointId": "R1-386-11",
-      "lineId": "D38",
-      "promptVi": "Gia lượng từ 家 dùng ở mẫu nào đã học?",
-      "expectedVi": "Ôn 一家商店 E02, 本 đếm sách E11, 个 đếm đồ vật D38. 件 đã học nhưng danh từ quần áo mở P25; không dời checkpoint.",
+      "lineId": "D62",
+      "promptVi": "Lượng từ 家 dùng với danh từ nào trong 这家书店?",
+      "expectedVi": "家 với 书店, đếm/định lượng cơ sở. Ôn 本 đếm sách E11, 个 đếm cốc D38; 件 + quần áo tiếp P25. Không mở checkpoint mới.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -2586,6 +2904,36 @@
       "lineId": "D47",
       "promptVi": "Hai giá thuộc vật nào?",
       "expectedVi": "Cốc này 10 tệ, cốc kia 5 tệ, không suy đã mua hoặc tổng tiền.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC14",
+      "checkpointId": "R1-388-09",
+      "lineId": "D58",
+      "promptVi": "两本书十二块钱 cho tổng giá hay giá một cuốn?",
+      "expectedVi": "Tổng giá hai cuốn trong câu hỏi D57; không xác định giá riêng.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC15",
+      "checkpointId": "R1-386-09",
+      "lineId": "D60",
+      "promptVi": "有些书 ở đây có nghĩa gì?",
+      "expectedVi": "Một số sách làm chủ ngữ của 是我的; không phải phó từ mức độ, không suy sách khác của ai.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC16",
+      "checkpointId": "R1-386-09",
+      "lineId": "D54",
+      "promptVi": "这 trong 这家店 chỉ gì?",
+      "expectedVi": "Chỉ cửa hàng đang được tham chiếu, 家 lượng từ; không xác định mọi cửa hàng.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -3083,6 +3431,176 @@
       "sharedScene": {
         "contextVi": "Hai nhóm sách được chỉ rõ; A biết hai nhóm, B giữ riêng lựa chọn nhóm này/kia."
       }
+    },
+    {
+      "id": "P23-X9",
+      "planId": "P23",
+      "askerPrivate": {
+        "kind": "shop-size",
+        "questionLineIds": [
+          "D50"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "shop-size",
+        "sizeOpinion": "小"
+      },
+      "fact": {
+        "kind": "shop-size",
+        "sizeOpinion": "小"
+      },
+      "modelLineIds": [
+        "D51"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, giá hoặc trạng thái tự báo; không thu dữ liệu thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng chỉ một cửa hàng; B giữ nhận xét về kích cỡ."
+      }
+    },
+    {
+      "id": "P23-X10",
+      "planId": "P23",
+      "askerPrivate": {
+        "kind": "shop-size",
+        "questionLineIds": [
+          "D50"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "shop-size",
+        "sizeOpinion": "大"
+      },
+      "fact": {
+        "kind": "shop-size",
+        "sizeOpinion": "大"
+      },
+      "modelLineIds": [
+        "D52"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, giá hoặc trạng thái tự báo; không thu dữ liệu thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng chỉ một cửa hàng; B giữ nhận xét về kích cỡ."
+      }
+    },
+    {
+      "id": "P24-X13",
+      "planId": "P24",
+      "askerPrivate": {
+        "kind": "two-book-price",
+        "questionLineIds": [
+          "D57"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "two-book-price",
+        "bookCount": 2,
+        "totalPriceCny": 12
+      },
+      "fact": {
+        "kind": "two-book-price",
+        "bookCount": 2,
+        "totalPriceCny": 12
+      },
+      "modelLineIds": [
+        "D58"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, giá hoặc trạng thái tự báo; không thu dữ liệu thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai biết B hôm qua đã mua hai cuốn sách. A hỏi giá cả hai cuốn, chỉ B biết giá."
+      }
+    },
+    {
+      "id": "P24-X14",
+      "planId": "P24",
+      "askerPrivate": {
+        "kind": "two-book-price",
+        "questionLineIds": [
+          "D57"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "two-book-price",
+        "bookCount": 2,
+        "totalPriceCny": 20
+      },
+      "fact": {
+        "kind": "two-book-price",
+        "bookCount": 2,
+        "totalPriceCny": 20
+      },
+      "modelLineIds": [
+        "D59"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, giá hoặc trạng thái tự báo; không thu dữ liệu thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai biết B hôm qua đã mua hai cuốn sách. A hỏi giá cả hai cuốn, chỉ B biết giá."
+      }
+    },
+    {
+      "id": "P24-X15",
+      "planId": "P24",
+      "askerPrivate": {
+        "kind": "book-availability",
+        "questionLineIds": [
+          "D63"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "book-availability",
+        "sellsBooks": true,
+        "booksAvailableToday": false
+      },
+      "fact": {
+        "kind": "book-availability",
+        "sellsBooks": true,
+        "booksAvailableToday": false
+      },
+      "modelLineIds": [
+        "D53"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, giá hoặc trạng thái tự báo; không thu dữ liệu thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng biết cửa hàng bán sách; A hỏi tình trạng hôm nay, chỉ B biết có hàng hay không."
+      }
+    },
+    {
+      "id": "P24-X16",
+      "planId": "P24",
+      "askerPrivate": {
+        "kind": "book-availability",
+        "questionLineIds": [
+          "D63"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "book-availability",
+        "sellsBooks": true,
+        "booksAvailableToday": true
+      },
+      "fact": {
+        "kind": "book-availability",
+        "sellsBooks": true,
+        "booksAvailableToday": true
+      },
+      "modelLineIds": [
+        "D54"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, giá hoặc trạng thái tự báo; không thu dữ liệu thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng biết cửa hàng bán sách; A hỏi tình trạng hôm nay, chỉ B biết có hàng hay không."
+      }
     }
   ],
   "transferPolicy": {
@@ -3101,7 +3619,7 @@
     "audio": null,
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "instructionsVi": "Cùng câu hỏi, bên đáp giữ dữ kiện. Mẫu sau lượt, chấp nhận diễn đạt tương đương; 只/个 có thể cùng dùng với cốc. Không lấy gia đình/mua hàng thật, không chấm nói/nghe."
+    "instructionsVi": "Cùng câu hỏi, bên đáp giữ dữ kiện. Mẫu sau lượt, chấp nhận diễn đạt tương đương; 只/个 có thể cùng dùng với cốc. Không lấy gia đình/mua hàng thật, không chấm nói/nghe. R2: D50 cùng cửa hàng, nhận xét cỡ riêng. D57 hỏi tổng giá hai cuốn, không phải giá từng cuốn. D63 hỏi tồn hàng hôm nay, cảnh công khai chỉ biết có kinh doanh sách. Mẫu sau lượt; chấp nhận 个/只 với cốc."
   },
   "readingCards": [
     {
@@ -3131,7 +3649,8 @@
         "shopLabel": "商店",
         "restaurantOrHotelLabel": "饭店"
       },
-      "contextVi": "Biển loại địa điểm, không ghi địa chỉ/giờ; 饭店 có thể là nhà hàng hoặc khách sạn."
+      "contextVi": "Bốn biển loại địa điểm giả định.",
+      "reviewNoteVi": "Biển loại địa điểm, không ghi địa chỉ/giờ; 饭店 có thể là nhà hàng hoặc khách sạn."
     },
     {
       "id": "P23-R-B",
@@ -3148,7 +3667,8 @@
       "facts": {
         "milkAvailable": false
       },
-      "contextVi": "Một lượt hỏi hàng có sẵn trong siêu thị; không nêu lý do."
+      "contextVi": "A hỏi B về hàng ở siêu thị.",
+      "reviewNoteVi": "Một lượt hỏi hàng có sẵn trong siêu thị; không nêu lý do."
     },
     {
       "id": "P23-R-C",
@@ -3165,7 +3685,8 @@
         "appleCount": 3,
         "applePlace": "超市"
       },
-      "contextVi": "Hai việc người nói tự báo; câu táo không nêu ngày, không gắn tự động với hôm qua."
+      "contextVi": "Hai câu tự báo trong hai tình huống độc lập của A.",
+      "reviewNoteVi": "Hai việc người nói tự báo; câu táo không nêu ngày, không gắn tự động với hôm qua."
     },
     {
       "id": "P23-R-D",
@@ -3194,7 +3715,8 @@
         "bookLabel": "书",
         "milkLabel": "牛奶"
       },
-      "contextVi": "Bốn nhãn tên hàng, không giá, ngày, xuất xứ."
+      "contextVi": "Bốn nhãn hàng giả định.",
+      "reviewNoteVi": "Bốn nhãn tên hàng, không giá, ngày, xuất xứ."
     },
     {
       "id": "P24-R-A",
@@ -3212,7 +3734,8 @@
         "item": "杯子",
         "priceCny": 5
       },
-      "contextVi": "Hỏi giá một cái cốc; không cho biết đã mua."
+      "contextVi": "A hỏi B về giá một cái cốc.",
+      "reviewNoteVi": "Hỏi giá một cái cốc; không cho biết đã mua."
     },
     {
       "id": "P24-R-B",
@@ -3230,7 +3753,8 @@
         "item": "苹果",
         "priceCny": 2.5
       },
-      "contextVi": "Hỏi giá một quả trong cảnh giá RMB; không nêu đã mua."
+      "contextVi": "A hỏi B giá một quả trong cảnh dùng RMB.",
+      "reviewNoteVi": "Hỏi giá một quả trong cảnh giá RMB; không nêu đã mua."
     },
     {
       "id": "P24-R-C",
@@ -3259,7 +3783,8 @@
         "cupUnitPriceCny": 5,
         "milkDateMonthDay": "12-08"
       },
-      "contextVi": "Bốn nhãn giả định, giá ghi theo từng vật và ngày không nêu loại; không xác nhận ngày hết hạn hoặc năm."
+      "contextVi": "Bốn nhãn giả định trên kệ.",
+      "reviewNoteVi": "Bốn nhãn giả định, giá ghi theo từng vật và ngày không nêu loại; không xác nhận ngày hết hạn hoặc năm."
     },
     {
       "id": "P24-R-D",
@@ -3278,7 +3803,8 @@
         "farCupPriceCny": 5,
         "desiredChoice": "那个"
       },
-      "contextVi": "Hai cốc tham chiếu này/kia, B chọn muốn mua; không xác nhận giao dịch."
+      "contextVi": "Hai người cùng chỉ hai cốc này/kia.",
+      "reviewNoteVi": "Hai cốc tham chiếu này/kia, B chọn muốn mua; không xác nhận giao dịch."
     },
     {
       "id": "P24-R-E",
@@ -3294,7 +3820,113 @@
         "someBooksMine": true,
         "someBooksYours": true
       },
-      "contextVi": "Cùng một nhóm sách giả định; không nói sách đắt thuộc ai hoặc số từng nhóm."
+      "contextVi": "A nói về cùng một nhóm sách đang chỉ.",
+      "reviewNoteVi": "Cùng một nhóm sách giả định; không nói sách đắt thuộc ai hoặc số từng nhóm."
+    },
+    {
+      "id": "P23-R-E",
+      "planId": "P23",
+      "speaker": "A/B",
+      "lineIds": [
+        "D50",
+        "D51"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "shopSizeOpinion": "小"
+      },
+      "contextVi": "Hai người nói về cùng một cửa hàng.",
+      "reviewNoteVi": "Chỉ nhận xét cỡ, không giờ mở cửa."
+    },
+    {
+      "id": "P24-R-F",
+      "planId": "P24",
+      "speaker": "A/B",
+      "lineIds": [
+        "D63",
+        "D53"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "sellsBooks": true,
+        "booksAvailableToday": false
+      },
+      "contextVi": "A hỏi B về tình trạng cửa hàng hôm nay.",
+      "reviewNoteVi": "Kinh doanh sách không đồng nghĩa hôm nay có sách; chưa lý do."
+    },
+    {
+      "id": "P24-R-G",
+      "planId": "P24",
+      "speaker": "A/B",
+      "lineIds": [
+        "D55",
+        "D56",
+        "D57",
+        "D58"
+      ],
+      "speakerByLine": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "facts": {
+        "purchaseDay": "昨天",
+        "purchasedBooks": 2,
+        "totalPriceCny": 12
+      },
+      "contextVi": "A hỏi B về một lần mua hàng trong vai.",
+      "reviewNoteVi": "Tổng giá 12 tệ hai cuốn; không cho giá riêng từng cuốn."
+    },
+    {
+      "id": "P24-R-H",
+      "planId": "P24",
+      "speaker": "Nhãn giả định",
+      "displayKind": "guided-price-date-labels",
+      "lineIds": [
+        "R11",
+        "R09",
+        "R12",
+        "R10"
+      ],
+      "labelRows": [
+        [
+          "R11",
+          "R09"
+        ],
+        [
+          "R12",
+          "R10"
+        ]
+      ],
+      "facts": {
+        "bookUnitPriceCny": 20,
+        "appleUnitPriceCny": 2,
+        "cupUnitPriceCny": 5,
+        "milkDateMonthDay": "12-08"
+      },
+      "contextVi": "Bốn nhãn giả định, thứ tự khác phiếu trước.",
+      "reviewNoteVi": "Ngày không nêu năm hoặc loại ngày; không suy hạn dùng."
+    },
+    {
+      "id": "P24-R-I",
+      "planId": "P24",
+      "speaker": "A",
+      "lineIds": [
+        "D61"
+      ],
+      "facts": {
+        "desiredItem": "书",
+        "desiredPriceOpinion": "便宜"
+      },
+      "contextVi": "A nêu ý muốn mua hàng.",
+      "reviewNoteVi": "Một số sách rẻ, không số chính xác/giá/đã mua."
     }
   ],
   "readingChecks": [
@@ -3765,6 +4397,214 @@
       ],
       "mode": "reading-open-fact",
       "scorePolicy": "none"
+    },
+    {
+      "id": "RC39",
+      "cardId": "P23-R-E",
+      "field": "shopSizeOpinion",
+      "promptVi": "B nhận xét cửa hàng về kích cỡ thế nào?",
+      "expected": "小",
+      "sourceLineIds": [
+        "D51"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC40",
+      "cardId": "P23-R-E",
+      "field": "openingHours",
+      "promptVi": "Có biết giờ mở cửa không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D50",
+        "D51"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC41",
+      "cardId": "P24-R-F",
+      "field": "sellsBooks",
+      "promptVi": "B nói cửa hàng có kinh doanh sách không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D53"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC42",
+      "cardId": "P24-R-F",
+      "field": "booksAvailableToday",
+      "promptVi": "B nói hôm nay có sách không?",
+      "expected": false,
+      "sourceLineIds": [
+        "D53"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC43",
+      "cardId": "P24-R-F",
+      "field": "reason",
+      "promptVi": "Có biết lý do không có sách không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D53"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC44",
+      "cardId": "P24-R-G",
+      "field": "purchaseDay",
+      "promptVi": "B nói mua sách hôm nào?",
+      "expected": "昨天",
+      "sourceLineIds": [
+        "D56"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC45",
+      "cardId": "P24-R-G",
+      "field": "purchasedBooks",
+      "promptVi": "B nói mua bao nhiêu quyển?",
+      "expected": 2,
+      "sourceLineIds": [
+        "D56"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC46",
+      "cardId": "P24-R-G",
+      "field": "totalPriceCny",
+      "promptVi": "B nói giá cả hai cuốn bao nhiêu tệ?",
+      "expected": 12,
+      "sourceLineIds": [
+        "D57",
+        "D58"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC47",
+      "cardId": "P24-R-G",
+      "field": "eachBookPrice",
+      "promptVi": "Có xác định giá riêng từng cuốn không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D56",
+        "D57",
+        "D58"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC48",
+      "cardId": "P24-R-H",
+      "field": "bookUnitPriceCny",
+      "promptVi": "Một quyển sách ghi giá bao nhiêu tệ?",
+      "expected": 20,
+      "sourceLineIds": [
+        "R10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC49",
+      "cardId": "P24-R-H",
+      "field": "appleUnitPriceCny",
+      "promptVi": "Một quả táo ghi giá bao nhiêu tệ?",
+      "expected": 2,
+      "sourceLineIds": [
+        "R09"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC50",
+      "cardId": "P24-R-H",
+      "field": "cupUnitPriceCny",
+      "promptVi": "Một cái cốc ghi giá bao nhiêu tệ?",
+      "expected": 5,
+      "sourceLineIds": [
+        "R11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC51",
+      "cardId": "P24-R-H",
+      "field": "milkDateMonthDay",
+      "promptVi": "Nhãn sữa ghi tháng/ngày nào?",
+      "expected": "12-08",
+      "sourceLineIds": [
+        "R12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC52",
+      "cardId": "P24-R-H",
+      "field": "milkExpiryDate",
+      "promptVi": "Có xác định đó là hạn sử dụng không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC53",
+      "cardId": "P24-R-I",
+      "field": "desiredItem",
+      "promptVi": "A muốn mua gì?",
+      "expected": "书",
+      "sourceLineIds": [
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC54",
+      "cardId": "P24-R-I",
+      "field": "desiredPriceOpinion",
+      "promptVi": "A muốn loại sách có nhận xét giá thế nào?",
+      "expected": "便宜",
+      "sourceLineIds": [
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC55",
+      "cardId": "P24-R-I",
+      "field": "exactCount",
+      "promptVi": "Có biết số quyển chính xác không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
     }
   ],
   "readingPolicy": {
@@ -3788,11 +4628,12 @@
       "lineContextVi",
       "speechNoteVi",
       "responderPrivate",
-      "modelLineIds"
+      "modelLineIds",
+      "reviewNoteVi"
     ],
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "noteVi": "Chỉ cảnh/người nói/chữ Hán hoặc nhãn chữ Hán trước lượt; không gợi đáp án. Giá là CNY giả định, số có phần thập phân không phải tỷ giá; date MM-DD thiếu năm và loại ngày, không suy hạn dùng. False phủ định, null không đủ dữ kiện. Không gắn ngày việc mua này với việc khác, không gắn giá và chủ sở hữu nếu không có chứng cứ."
+    "noteVi": "Chỉ cảnh/người nói/chữ Hán hoặc nhãn chữ Hán trước lượt; không gợi đáp án. Giá là CNY giả định, số có phần thập phân không phải tỷ giá; date MM-DD thiếu năm và loại ngày, không suy hạn dùng. False phủ định, null không đủ dữ kiện. Không gắn ngày việc mua này với việc khác, không gắn giá và chủ sở hữu nếu không có chứng cứ. R2: contextVi chỉ khung cảnh cần thiết, reviewNoteVi ẩn trước lượt. Không lộ câu giải thích thiếu dữ kiện. Phiếu R-C P23 hai tình huống độc lập; R-H P24 đảo nhãn. Tổng giá hai cuốn trong D57/D58 không xác định giá riêng; D49 không dùng để đo riêng tổng giá."
   },
   "contrastPractice": [
     {
@@ -3908,6 +4749,51 @@
       "promptVi": "一些/有的/有些/这些/那些 khác nhau theo cảnh?",
       "expectedVi": "一些 lượng bất định; 有的/有些 phần trong nhóm; 这些/那些 chỉ nhóm cụ thể. 有些 dùng đại từ ở cấp 1, không phó từ cấp 3.",
       "scorePolicy": "none"
+    },
+    {
+      "id": "P23-C5",
+      "planId": "P23",
+      "lineIds": [
+        "D50",
+        "D51",
+        "D52",
+        "D09",
+        "D10"
+      ],
+      "promptVi": "Nhận xét cửa hàng lớn/nhỏ có giống nhận xét đắt/rẻ không?",
+      "expectedVi": "D50–52 hỏi/đáp kích cỡ cửa hàng; D09/D10 hỏi/đáp giá tương đối của cốc. Không suy diện tích, giá chính xác, hàng tồn.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P24-C5",
+      "planId": "P24",
+      "lineIds": [
+        "D19",
+        "D20",
+        "D21",
+        "D53",
+        "D54",
+        "D63"
+      ],
+      "promptVi": "Bán sách và hôm nay có sách khác nhau thế nào?",
+      "expectedVi": "D19 hỏi kinh doanh, D63 hỏi có hàng hôm nay; D53 có bán nhưng hôm nay không có, D54 có bán và có hàng; không suy lý do.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P24-C6",
+      "planId": "P24",
+      "lineIds": [
+        "D25",
+        "D26",
+        "D55",
+        "D56",
+        "D57",
+        "D58",
+        "D59"
+      ],
+      "promptVi": "Giá một cuốn và giá hai cuốn được xác định ở đâu?",
+      "expectedVi": "D25/D26 hỏi giá một cuốn; D57/D58–59 giá cả hai. D56 tự báo mua hai cuốn, không tự cho giá. Không suy giá riêng từ tổng.",
+      "scorePolicy": "none"
     }
   ],
   "taskRehearsal": {
@@ -3919,7 +4805,7 @@
       "T09.4",
       "T05.4"
     ],
-    "noteVi": "PDF7 T09 nghe script tên/giá/ý muốn, hỏi có hàng, giá, lựa chọn, tự báo đã mua; đọc biển/nhãn tên/giá/ngày (ngày không rõ loại), T05.4 ôn biển nơi chốn. Chưa audio hoặc tích hợp T09 đầy đủ ở P25; nhóm T12 không nâng chỉ vì P23 đến mốc tích hợp trong plan.",
+    "noteVi": "PDF7 T09 nghe script tên/giá/ý muốn, hỏi có hàng, giá, lựa chọn, tự báo đã mua; đọc biển/nhãn tên/giá/ngày (ngày không rõ loại), T05.4 ôn biển nơi chốn. Chưa audio hoặc tích hợp T09 đầy đủ ở P25; nhóm T12 không nâng chỉ vì P23 đến mốc tích hợp trong plan. R2: thêm đánh giá môi trường, tồn hàng so với loại kinh doanh, tên/giá nhóm đã mua, xáo nhãn. Không tuyên bố đã tích hợp đủ T09/T05.",
     "overlayChanged": false
   },
   "review": {
@@ -3933,7 +4819,7 @@
   },
   "sourceRecheck": {
     "date": "2026-12-08",
-    "mode": "same-author-source-checked-draft-not-independent",
+    "mode": "same-author-r2-source-recheck-not-independent",
     "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
     "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
     "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
@@ -3941,7 +4827,7 @@
     "recognitionRows": 13,
     "sharedWritingRows": 1,
     "strokeCategoryRows": 1,
-    "method": "Actual local SHA-256 all three Project files. PDF80–87 17 exact rows via text and visually inspected composite; PDF356/357/377 text 13/1, PDF386/388 rendered/viewed, PDF6/7 tasks and ability p1. Exact 17 CC-CEDICT lines and selected alternate entries. Selected 汉典 entries; 贵 direct unavailable, 貴 opened; 口 direct unavailable, indexed 汉典 stroke and MOE definition. ChinGram HTML money, CEDICT/MOE 隻 and supplementary cup usage results. No original bytes or crops committed.",
+    "method": "Actual local SHA-256 three Project sources, exact 17 vocabulary rows PDF80–87 text and freshly rendered row composite viewed; PDF356/357/377 exact 13/1 chars; rendered/viewed PDF386/388; PDF6/7 T05/T09, ability p1. Exact 17 CC-CEDICT lines, alternates 7966/19103 and 杯子 56379 explicitly lists both classifiers. PDF97 角 level3, PDF99 毛 3（5）. Direct 汉典 口/有些/有的/只/貴 opened; 贵 simplified still unavailable. ChinGram money and GB/T HTML consulted. No source bytes/crops committed.",
     "sources": [
       "https://zdic.net/hans/超市",
       "https://zdic.net/hans/商店",
@@ -3963,73 +4849,680 @@
       "https://zdic.net/hans/口",
       "https://dict.revised.moe.edu.tw/dictView.jsp?ID=7478&ver=4",
       "https://chingram.upol.cz/grammar/amounts-of-money",
-      "https://chinemaster.com/tu-vung-hsk-1-%E6%9D%AF%E5%AD%90-tu-vung-tieng-trung-hsk-cap-1-tu-dien-tieng-trung-chinemaster/"
+      "https://chinemaster.com/tu-vung-hsk-1-%E6%9D%AF%E5%AD%90-tu-vung-tieng-trung-hsk-cap-1-tu-dien-tieng-trung-chinemaster/",
+      "https://pinyin.info/rules/GBT16159-2012.html",
+      "https://www.dong-chinese.com/wiki/%E6%9D%AF%E5%AD%90"
     ],
     "limits": [
-      "汉典 贵/口 simplified direct unavailable; alternate evidence as above. 汉典 便宜 page gives inconsistent labels in some sections, retain PDF/CEDICT piányi plus 国语辞典 reading. 只 cup context permitted by vessel sense, 个 also accepted; source secondary cup usage inconsistent across pages, avoid forcing it.",
-      "有些 1（3）/代、（副） source exact, only pronoun practiced. 口 noun meaning introduced but no out-of-scope body sentence; 只 animal rehearsal P25. 角/毛 are not new HSK1 targets; selected elided tenths example only, not exhaustive money system. 些 quantity and 一些 contextual range; no guaranteed partition.",
-      "Pinyin lexical projections ignore boundaries except selected examples (mǎile, 一些, compound numbers); no audio. T09/T05 partial guided rehearsal; no overlay/CT17, no independent/rights/audio/learner/IME/device/owner approval."
-    ]
+      "贵 direct unavailable, traditional 貴 accessed; 口 direct accessed, 251. Selected senses, no exhaustive semantics.",
+      "有些 1（3） only pronoun; 角/毛 not HSK1 targets; elided tenths only bounded example. 口 noun recognized, animal 只/件 clothing next P25.",
+      "Selected lexical and Pinyin boundaries, not complete orthography or audio. D49 contextual total ambiguous outside scene, not a standalone test. D57/D58 explicit total. T09/T05 guided partial, no overlay/CT17; no independent/rights/audio/learner/IME/device/owner approval."
+    ],
+    "additionalLocators": {
+      "cup": {
+        "cedictLine": 56379,
+        "readingRaw": "bei1 zi5",
+        "classifiers": [
+          "个",
+          "只"
+        ]
+      },
+      "jiao": {
+        "pdfPage": 97,
+        "officialNumber": 704,
+        "levelLabel": "3"
+      },
+      "mao": {
+        "pdfPage": 99,
+        "officialNumber": 768,
+        "levelLabel": "3（5）"
+      }
+    }
   },
   "authorQa": {
-    "status": "actual-v8-structural-self-check-not-semantic-validation",
+    "status": "actual-v8-r2-structural-self-check-not-semantic-validation",
     "jsonRoundTrip": true,
     "sourceWordRows": 17,
     "recognitionRows": 13,
     "sharedWritingRows": 1,
     "strokeCategoryRows": 1,
-    "lines": 78,
-    "utterances": 66,
+    "lines": 92,
+    "oldLinesRetained": 78,
+    "utterances": 80,
     "readingLabelLines": 12,
-    "lexicalPinyinProjections": 78,
-    "selectedBoundaryChecks": 9,
+    "lexicalPinyinProjections": 92,
+    "selectedBoundaryChecks": 13,
     "questionKeys": 17,
-    "roleCards": 20,
-    "roleContrastPairs": 10,
-    "readingCards": 9,
-    "readingChecks": 38,
-    "grammarChecks": 13,
-    "contrastCases": 8,
-    "negativeControlsRejected": 37,
+    "roleCards": 26,
+    "roleContrastPairs": 13,
+    "readingCards": 14,
+    "readingChecks": 55,
+    "grammarChecks": 16,
+    "contrastCases": 11,
+    "negativeControlsRejected": 39,
     "negativeControls": [
       "approval",
       "score",
-      "pin",
       "hash",
+      "pin",
+      "level",
+      "POS",
+      "locator",
+      "cup locator",
+      "jiao level",
       "word order",
-      "alternate sense locator",
-      "有些 level",
-      "有些 POS",
-      "一些 source tone",
-      "只 reading",
       "task",
       "coverage",
       "future token",
       "Hanzi",
-      "Pinyin buy sell",
+      "Pinyin",
       "sandhi",
-      "some pronoun",
+      "attached le",
+      "pronoun scope",
+      "stable line",
       "duplicate",
       "key",
-      "stem leak",
-      "recognition",
       "stroke",
       "partition",
       "audio",
       "role leak",
-      "role price",
+      "role total",
       "role model",
       "role scene",
       "false vs null",
-      "date overclaim",
-      "day linkage",
-      "reading source",
-      "reading leak",
-      "label layout",
-      "grammar ref",
+      "unit price",
+      "expiry",
+      "day link",
+      "proof",
+      "context leak",
+      "hidden note",
+      "label order",
+      "GC08",
       "review",
       "learner"
     ],
-    "limits": "Ephemeral V8 structural checks, source pins, plan, Hanzi/lexical tones, selected boundaries, prices/dates/role projections and visibility. Not persisted CI checker, independent semantic/full orthography/audio/learner validation."
+    "limits": "Ephemeral V8 structural checks; exact source locators/plan/stable lines, lexical projections, selected le/一些/有些 boundaries/scope, selected price and role/reading facts. Not persisted CI checker, independent semantics or full orthography/audio/learner evidence."
+  },
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "1fc5ca4899a490a462bea9bf2aacc0642bcd0557e04814495a47cf79d98b3d62",
+    "previousGitBlob": "ce4554437fcff867101220d1b2a9d53557dea3a32b413070d6394a1c658b7dfb",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "wordAudit": [
+      {
+        "officialNumber": 19,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Nơi bán hàng kiểu siêu thị, thường tự chọn; không suy mặt hàng, giờ hoặc giá."
+      },
+      {
+        "officialNumber": 174,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Cửa hàng nói chung, có thể gồm nhiều loại; D02 chỉ một cửa hàng giả định có sách, không phải mọi cửa hàng."
+      },
+      {
+        "officialNumber": 39,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Tiệm/cửa hàng trong bài; 这家店 và 这个店 đều có thể dùng theo cảnh, 家 là lượng từ cơ sở. CEDICT còn nghĩa quán trọ, không luyện nghĩa đó."
+      },
+      {
+        "officialNumber": 51,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Nhà hàng trong cảnh ăn trưa E04/D17; cũng nghĩa khách sạn. Biển tên đơn độc không đủ phân biệt nhà hàng/khách sạn."
+      },
+      {
+        "officialNumber": 191,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Hiệu sách, không đồng nhất thư viện. Có thể bán sách nhưng chưa chắc còn hàng, xem D53/D54."
+      },
+      {
+        "officialNumber": 65,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Đắt theo mức giá/người nói, không suy chất lượng; 贵 direct vẫn lỗi, 貴 mở được R2."
+      },
+      {
+        "officialNumber": 157,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Giá rẻ; không suy chất lượng hoặc chính hãng. Giữ piányi theo đề cương/CEDICT, yi nhẹ; âm biànyí ngoài bài. 便宜的书 là sách rẻ theo nhận xét, không giá chính xác."
+      },
+      {
+        "officialNumber": 116,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Mua, mǎi thanh 3; 想买 ý muốn, 买了 tự báo đã mua. D55–59 hỏi tên/giá nhóm đã mua, không suy cách thanh toán."
+      },
+      {
+        "officialNumber": 117,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Bán, mài thanh 4. 卖书 nêu loại hàng kinh doanh; D53/D54 tách có bán khỏi hôm nay có hàng. Không suy số lượng hoặc đã giao dịch."
+      },
+      {
+        "officialNumber": 164,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Tiền, 多少钱 hỏi giá vật hoặc nhóm đang nêu. D57 两本书多少钱 hỏi giá cả hai cuốn, không phải mỗi cuốn; không suy phương thức thanh toán."
+      },
+      {
+        "officialNumber": 268,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Đơn vị tiền tệ; trong bài RMB 1 元 = 1 块钱. 元 thường trên nhãn và có thể dùng khi nói. Không tỷ giá hoặc nghĩa khác."
+      },
+      {
+        "officialNumber": 105,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "块 lượng từ tiền hoặc miếng/khối. 两块五 = 2,50 tệ trong cảnh hỏi giá RMB nhỏ (lược đơn vị phần mười); không áp mọi chuỗi số. 一块面包 đếm miếng."
+      },
+      {
+        "officialNumber": 104,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Miệng (danh từ nhận nghĩa), lượng từ đếm người gia đình hoặc ngụm. Không dùng chung mọi đối tượng. 汉典 mở trực tiếp R2, 3 nét, 251."
+      },
+      {
+        "officialNumber": 287,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "只 zhī lượng từ một số động vật/đồ vật. Exact CEDICT 杯子 dòng 56379 liệt kê 个 và 只; ưu tiên 个 cho người mới nếu không cần luyện 只, chấp nhận cả hai. Động vật tiếp P25; không dạy zhǐ."
+      },
+      {
+        "officialNumber": 258,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Một số/một ít không xác định lượng; không mặc định rất ít. PDF yìxiē, CEDICT yi1 xie1, lớp ứng viên yīxiē/luyện yìxiē. 一些便宜的书 chỉ một số sách được nhận xét rẻ."
+      },
+      {
+        "officialNumber": 264,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "有的 thay phần của nhóm; có thể làm chủ ngữ. Hai vế không tự cho số, không khẳng định phân hoạch hết nếu thiếu dữ kiện; không gán chủ sở hữu theo giá."
+      },
+      {
+        "officialNumber": 266,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "有些 chỉ một số, đứng trước danh từ hoặc thay phần nhóm có ngữ cảnh. PDF 1（3）/代、（副）; chỉ luyện đại từ cấp 1, không luyện phó từ mức độ cấp 3. Không gán 有些 + mọi vị ngữ là trạng ngữ."
+      }
+    ],
+    "lineAudit": [
+      {
+        "id": "E01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E13",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E14",
+        "decision": "context-clarified",
+        "noteVi": "Một cái cốc, CEDICT 杯子 dòng 56379 ghi 个/只. Không ép 只 là duy nhất."
+      },
+      {
+        "id": "E15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "E16",
+        "decision": "context-clarified",
+        "noteVi": "Nhóm sách đang chỉ, một phần đắt một phần rẻ; không nêu số hoặc chủ sở hữu."
+      },
+      {
+        "id": "E17",
+        "decision": "context-clarified",
+        "noteVi": "有些 trước danh từ, đại từ chỉ một số theo PDF. Không luyện chức năng phó từ."
+      },
+      {
+        "id": "D01",
+        "decision": "context-clarified",
+        "noteVi": "Hỏi nơi mua sách; E05/D02 là hai mẫu đáp, D01 là câu hỏi."
+      },
+      {
+        "id": "D02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D06",
+        "decision": "context-clarified",
+        "noteVi": "Hỏi hôm nay/trong cảnh có hàng, không phải loại hàng kinh doanh."
+      },
+      {
+        "id": "D07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D13",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D14",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D16",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D17",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D18",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D19",
+        "decision": "context-clarified",
+        "noteVi": "Hỏi loại hàng kinh doanh; D53/D54 phân biệt có bán với hiện có."
+      },
+      {
+        "id": "D20",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D21",
+        "decision": "context-clarified",
+        "noteVi": "Không bán sách; không đồng nhất với hiện không có sách."
+      },
+      {
+        "id": "D22",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D23",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D24",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D25",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D26",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D27",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D28",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D29",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D30",
+        "decision": "context-clarified",
+        "noteVi": "Trong bối cảnh giá RMB nhỏ của D28, 两块五 chỉ 2,50 tệ; không suy số tiền ngoài bối cảnh."
+      },
+      {
+        "id": "D31",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D32",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D33",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D34",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D35",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D36",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D37",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D38",
+        "decision": "context-clarified",
+        "noteVi": "Hai cái cốc với 个 thông dụng; D37 cùng lượng với 只, chấp nhận cả hai."
+      },
+      {
+        "id": "D39",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D40",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D41",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D42",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D43",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D44",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D45",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D46",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D47",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D48",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "D49",
+        "decision": "context-clarified",
+        "noteVi": "Câu rút gọn có ý định báo tổng tiền hai cuốn trong cảnh đã thống nhất; nếu đứng riêng có thể thiếu rõ phạm vi. Không dùng làm câu kiểm tra tổng tiền độc lập; D57/D58 làm rõ cả hai cuốn."
+      },
+      {
+        "id": "R01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ chuỗi/ID, kiểm nguồn và ngữ cảnh; chưa audio."
+      },
+      {
+        "id": "R12",
+        "decision": "context-clarified",
+        "noteVi": "Nhãn ngày giả định, không có năm hoặc loại ngày. Không suy hạn dùng."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q02",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q03",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q06",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q07",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q08",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q09",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q10",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q11",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q12",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q13",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q14",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q15",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q16",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q17",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      }
+    ],
+    "corrections": [
+      "GC08 corrected primary line to D62 and question about 家; no checkpoint change.",
+      "D01 incorrect self-reference corrected to E05/D02.",
+      "D49 total price not unambiguous without scene; explicit D57/D58 supplied, no standalone test.",
+      "Move old reading contextual answer hints into hidden reviewNoteVi. P23-R-C explicitly two independent scenes.",
+      "口 direct lookup; 杯子 CC-CEDICT 56379 exact classifier evidence; 角/毛 exact higher-level rows."
+    ],
+    "limits": [
+      "Same-author AI review only, no independent semantics, audio, learner, approval or coverage update."
+    ]
   }
 }
