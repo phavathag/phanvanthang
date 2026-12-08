@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-09 — QA-only CI browser setup budget mitigation
+
+Exact I5 parent [#952](https://github.com/phavathag/phanvanthang/actions/runs/48091738554) PASS 286/67; [#953](https://github.com/phavathag/phanvanthang/actions/runs/48091759476) attempts 1–3 cancelled during WebKit apt setup at ~20m job cap; test PASS each. [Diagnostics](docs/PROJECT_STATE.md#2026-12-09--ci-browser-setup-budget-mitigation). Bound browser job at 60m and setup steps at 20m/30m; commands/assertions and runtime/content unchanged; no retries/bypass. Static inverse diff and step/checkout parity verified; changed workflow CI pending. No P09–P10 until exact push+PR PASS; no release gate lifted.
+
 ## 2026-12-08 — HSK1 I5 author audit P01–P08 checkpoint
 
 [Audit](docs/HSK1_SEMANTIC_AUDIT_I5_P01_P08.md) / [JSON](docs/HSK1_SEMANTIC_AUDIT_I5_P01_P08.json). I5 partial author audit P01–P08: 66 distinct target words (not new), 117 lines, 66 keys, 36 transfer cards, 34 reading checks, 14 grammar checks, 17 number examples, 4 half checks, 51/51 selected negative controls rejected across four actual author sessions. Four exact source blobs rechecked; public Chinese dictionaries selectively reopened, not all words. All proposals unapplied. Exact I4 0b2c05ba1131a545727e7fe6985b022bcca76c2a836ce454553adf2eafb66e8f: [#950](https://github.com/phavathag/phanvanthang/actions/runs/48088365543) and [#951](https://github.com/phavathag/phanvanthang/actions/runs/48088385561) attempt 1 completed success, 286/286 test and 67/67 browser each. Issue #3 remains closed for verified QA mitigation, historical failures retained. I5 tranche CI pending at commit. No runtime/content import/approval.

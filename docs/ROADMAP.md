@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-09 — CI browser setup budget mitigation
+
+- [x] Diagnose exact I5 parent #952 PASS / #953 three cancellations at WebKit apt setup; all reach previous 20m job cap. [Evidence and change](PROJECT_STATE.md#2026-12-09--ci-browser-setup-budget-mitigation).
+- [x] QA-only bounded configuration: 60m browser job; Chromium setup 20m, WebKit setup 30m; exact inverse/step parity and checkout script checks; no application timeout or runtime changes.
+- [ ] Verify both exact new QA-only push/PR runs (test/browser, Chromium/WebKit, native downloads, normal/PWA update/offline, artifact seal/readback); if install still times out, inspect the new per-step failure and runner/apt timing without blind reruns or relaxing app assertions. Then resume I5 P09–P10; all proposals and independent/rights/audio/learner/IME/device/owner gates remain unapplied/pending. No CT17/import/score/approve/migrate/merge/deploy; Dev.20.97, MASTER BLUEPRINT, 300/300 initial vocabulary, 246/246 recognition, 95/100 shared writing evidence, 66 R1 checks +8 candidates, 59P/0S/0G and desktop candidate unchanged.
+
 ## 2026-12-08 — HSK1 I5 partial semantic audit
 
 - [x] Exact I4 #950/#951 PASS (286/67 each).
