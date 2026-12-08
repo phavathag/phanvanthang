@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P07/P08 author-side lesson draft
+
+[Lessons](HSK1_SEQUENCE_P07_P08.md) / [JSON](HSK1_SEQUENCE_P07_P08.json): 17 exact word rows, 15 recognition/10 shared writing/10 strokes, 31 lines, 11 numeral examples, 17 questions, 8 role cards, 4 reading/12 checks, 6 R1 checks, 25 V8 rejects. 125/300 initial content, not approval. #886/#887 full PASS; #888/#889 tests PASS browser pending; new CI pending. Next P07/P08 review; no runtime/approval/import/independent/audio/learner.
+
 ## 2026-12-08 — HSK1 P05/P06 R2 author-side recheck
 
 [R2](HSK1_SEQUENCE_P05_P06.md#9-r2--rà-soát-và-mốc-chỉ-định): 16/13/0 source rows and 11 previous writing IDs, 28 lines/16 keys stable, 6 usage/10 line/5 question clarifications, one shared scene/10 transfer cards, 4 reading cards/12 checks, 3 grammar checks; 23 V8 rejects. #884/#885 exact full PASS; #886/#887 tests PASS browser pending; R2 CI pending. 108/300 initial content. Next P07/P08, no independent/audio/learner/rights/device/owner approval or runtime/import.

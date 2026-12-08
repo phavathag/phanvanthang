@@ -1,0 +1,2098 @@
+{
+  "format": "pvt-hsk1-sequence-lesson-draft-v1",
+  "status": "author-reviewed-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "d467649d6c6e4ba6141b9a6f19d7189fe92c960abf39efbc724e8c8f253cd393",
+  "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+  "priorDraftPins": {
+    "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "P03P04": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+    "P05P06": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730"
+  },
+  "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+  "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+  "policyVi": "Official number là locator Project, không phải learner ID. 17 mục độc lập, hai tổ hợp phương vị có nguồn CC-CEDICT nhưng không thêm mục từ. Pinyin chính tả ứng viên và ghi chú âm tách; không có audio. Chữ viết chung HSK1–2 chỉ tiếp xúc, không gán phần thi viết HSK1. Chưa nhập/duyệt.",
+  "support": [],
+  "composedWords": [
+    {
+      "hanzi": "前边",
+      "tokens": [
+        163,
+        11
+      ],
+      "pinyin": "qiánbian",
+      "cedictLine": 14600,
+      "readingRaw": "qian2 bian5",
+      "kind": "composed-not-official-standalone"
+    },
+    {
+      "hanzi": "后边",
+      "tokens": [
+        80,
+        11
+      ],
+      "pinyin": "hòubian",
+      "cedictLine": 40239,
+      "readingRaw": "hou4 bian5",
+      "kind": "composed-not-official-standalone"
+    }
+  ],
+  "words": [
+    {
+      "officialNumber": 6,
+      "hanzi": "百",
+      "pinyin": "bǎi",
+      "pos": "数",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 77114,
+        "readingRaw": "bai3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/百",
+      "meaningVi": "Trăm, đơn vị hàng trăm.",
+      "usageVi": "Số từ; 一百 = 100, 两百/二百 = 200 trong số lượng. Không dạy họ Bǎi hoặc nghĩa rất nhiều.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 162,
+      "hanzi": "千",
+      "pinyin": "qiān",
+      "pos": "数",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 16687,
+        "readingRaw": "qian1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/千",
+      "meaningVi": "Nghìn, ngàn.",
+      "usageVi": "Số từ; 一千 = 1000. Hai nghìn có thể 两千/二千; không mở 万 trước cấp/phạm vi của bài.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 7,
+      "hanzi": "半",
+      "pinyin": "bàn",
+      "pos": "数、（副）",
+      "levelLabel": "1（4）",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 16847,
+        "readingRaw": "ban4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/半",
+      "meaningVi": "Nửa, một nửa.",
+      "usageVi": "Chỉ chức năng số từ HSK1, như 半本书 (nửa quyển sách về lượng nội dung). Không tính nửa quyển thành một quyển nguyên; chức năng phó từ cấp phụ 4 không dạy ở đây.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 255,
+      "hanzi": "一半",
+      "pinyin": "yíbàn",
+      "pos": "数",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 458,
+        "readingRaw": "yi1 ban4"
+      },
+      "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=148816&la=0&powerMode=0",
+      "meaningVi": "Một nửa.",
+      "usageVi": "Một phần trong hai phần bằng nhau của tổng đã xác định. PDF ghi biến điệu yíbàn; mục CC-CEDICT yi1 ban4, chính tả ứng viên yībàn. Không đồng nghĩa một số ít tùy ý.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 46,
+      "hanzi": "多",
+      "pinyin": "duō",
+      "pos": "形、动、代、（数、副）",
+      "levelLabel": "1（2）",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 27366,
+        "readingRaw": "duo1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/多",
+      "meaningVi": "Nhiều; bao nhiêu, đến mức nào (khi hỏi).",
+      "usageVi": "Trong bài mô tả số lượng và mẫu hỏi tuổi 多大 trong vai giả định; ghi động từ là chức năng HSK1 còn cần bổ sung. Không gộp nghĩa số/phó từ cấp phụ 2 vào mục tiêu hiện tại.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 180,
+      "hanzi": "少",
+      "pinyin": "shǎo",
+      "pos": "形、动",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 34960,
+        "readingRaw": "shao3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/少",
+      "meaningVi": "Ít; thiếu.",
+      "usageVi": "Mô tả lượng ít và mẫu thiếu một quyển khi so với số đã định. Không suy ít là không có; không dạy shào chỉ trẻ.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 47,
+      "hanzi": "多少",
+      "pinyin": "duōshao",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 27436,
+        "readingRaw": "duo1 shao5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/多少",
+      "meaningVi": "Bao nhiêu, mấy.",
+      "usageVi": "Hỏi số lượng chưa biết; có thể có lượng từ (多少本书) hoặc lược trong nhiều mẫu (多少学生). 几 và 多少 có vùng dùng chồng lấp; không cấm 几 chỉ vì số lớn hơn 10 trong mọi ngữ cảnh. Không dạy nghĩa duōshǎo của dòng27435.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 41,
+      "hanzi": "都",
+      "pinyin": "dōu",
+      "pos": "副",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 110135,
+        "readingRaw": "dou1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/都",
+      "meaningVi": "Đều, tất cả.",
+      "usageVi": "都1 phó từ phạm vi; trong 我们都是学生 bao quát cả nhóm xác định. Không đồng nhất với 也 và không dạy dū nghĩa thủ đô; chưa bao phủ các nghĩa nhấn mạnh khác.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 253,
+      "hanzi": "也",
+      "pinyin": "yě",
+      "pos": "副",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 4378,
+        "readingRaw": "ye3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/也",
+      "meaningVi": "Cũng.",
+      "usageVi": "Nêu điều tương đồng/được thêm vào một thông tin đã biết; đứng trước vị ngữ trong mẫu. Không đồng nghĩa tất cả. Dùng hai vế rõ cùng thích tiếng Trung; không khẳng định mọi câu có 也 cần hai vế viết ra.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 11,
+      "hanzi": "边",
+      "pinyin": "biān",
+      "pos": "名、后缀",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 109749,
+        "readingRaw": "bian1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/边",
+      "meaningVi": "Bên, mép; hậu tố chỉ phía.",
+      "usageVi": "Mục từ biān; dùng cấu tạo 前边/后边 với bian nhẹ theo CEDICT dòng109750 và hai mục ghép. Nghĩa mép/bên trong danh từ chỉ nhận biết; không thêm 这边/那边 trước P09.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 80,
+      "hanzi": "后",
+      "pinyin": "hòu",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 40089,
+        "readingRaw": "hou4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/后",
+      "meaningVi": "Sau, phía sau.",
+      "usageVi": "Dùng không gian trong 老师后边; cũng có nghĩa thời gian sau, sẽ học theo ngữ cảnh. Giản thể 后 của 後 ở nghĩa này, không dùng entry hoàng hậu.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 110,
+      "hanzi": "里",
+      "pinyin": "lǐ",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 99195,
+        "readingRaw": "li3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/里",
+      "meaningVi": "Trong, phía trong.",
+      "usageVi": "Nghĩa bên trong 裡/裏 giản thể 里; không chọn đơn vị chiều dài/họ. Trong cụm 学校里 có thể đọc nhẹ li theo ngữ cảnh; giữ lǐ làm âm mục từ.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 163,
+      "hanzi": "前",
+      "pinyin": "qián",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 14428,
+        "readingRaw": "qian2"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/前",
+      "meaningVi": "Trước, phía trước.",
+      "usageVi": "Phương vị đối lập 后; chỉ theo hướng đối tượng hoặc mốc đã xác định. Dạy 前边 trước nghĩa thời gian, không suy từ vị trí trái/phải trên hình.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 175,
+      "hanzi": "上",
+      "pinyin": "shàng",
+      "pos": "名、动",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 1579,
+        "readingRaw": "shang4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/上",
+      "meaningVi": "Trên, phía trên.",
+      "usageVi": "Chỉ phương vị trong 桌子上; có thể đọc nhẹ shang trong cụm. Chức năng động từ sẽ được mở theo cụm như 上课, không coi đã dạy đủ.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 226,
+      "hanzi": "下",
+      "pinyin": "xià",
+      "pos": "名、动、量",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 1899,
+        "readingRaw": "xia4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/下",
+      "meaningVi": "Dưới, phía dưới.",
+      "usageVi": "Chỉ phương vị trong 桌子下; không nhất thiết chạm sàn. Động từ và lượng từ chỉ lần động tác cần ngữ cảnh sau; không đưa vào điểm luyện phương vị.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 212,
+      "hanzi": "外",
+      "pinyin": "wài",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 27112,
+        "readingRaw": "wai4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/外",
+      "meaningVi": "Ngoài, phía ngoài.",
+      "usageVi": "Dùng trường hợp ngoài phạm vi trường học đã xác định, đối lập 里. Không suy nước ngoài hoặc nơi cụ thể khác.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 272,
+      "hanzi": "在",
+      "pinyin": "zài",
+      "pos": "动、介、副",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 24966,
+        "readingRaw": "zai4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/在",
+      "meaningVi": "Ở, tại; chỉ nơi chốn.",
+      "usageVi": "Dạy động từ vị trí trong 我在学校 và giới từ nơi chốn trước hành động trong 我在学校学习汉语. Phó từ chỉ đang diễn ra còn để checkpoint sau; không dùng 是 thay 在 để định vị.",
+      "review": "author-source-checked-draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E01",
+      "tokens": [
+        250,
+        263,
+        254,
+        6,
+        60,
+        248,
+        "。"
+      ],
+      "hanzi": "学校有一百个学生。",
+      "pinyinOrthographyCandidate": "Xuéxiào yǒu yībǎi gè xuéshēng.",
+      "pinyinTeaching": "Xuéxiào yǒu yībǎi gè xuéshēng.",
+      "meaningVi": "Trường có một trăm học sinh.",
+      "contextVi": "Số liệu trường giả định chính xác 100.",
+      "speechNoteVi": "一 trước bǎi thường đọc yì; 个 có thể nhẹ ge. Học sinh theo PDF xuéshēng.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 6,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E02",
+      "tokens": [
+        250,
+        263,
+        254,
+        162,
+        60,
+        248,
+        "。"
+      ],
+      "hanzi": "学校有一千个学生。",
+      "pinyinOrthographyCandidate": "Xuéxiào yǒu yīqiān gè xuéshēng.",
+      "pinyinTeaching": "Xuéxiào yǒu yīqiān gè xuéshēng.",
+      "meaningVi": "Trường có một nghìn học sinh.",
+      "contextVi": "Số liệu trường giả định chính xác 1000.",
+      "speechNoteVi": "一 trước qiān thường đọc yì; chính tả giữ yīqiān.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 162,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E03",
+      "tokens": [
+        7,
+        10,
+        190
+      ],
+      "hanzi": "半本书",
+      "pinyinOrthographyCandidate": "Bàn běn shū",
+      "pinyinTeaching": "Bàn běn shū",
+      "meaningVi": "Nửa quyển sách.",
+      "contextVi": "Cụm số lượng về phần nội dung của một quyển sách, không phải một câu hay số quyển nguyên.",
+      "speechNoteVi": "bàn thanh 4, běn thanh 3. Tách số và lượng từ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 7,
+      "targetRole": "token",
+      "lineKind": "phrase"
+    },
+    {
+      "id": "E04",
+      "tokens": [
+        255,
+        188,
+        221,
+        30,
+        190,
+        "。"
+      ],
+      "hanzi": "一半是我的书。",
+      "pinyinOrthographyCandidate": "Yībàn shì wǒ de shū.",
+      "pinyinTeaching": "Yíbàn shì wǒ de shū.",
+      "meaningVi": "Một nửa là sách của tôi.",
+      "contextVi": "Đã xác định tập hợp 10 quyển, 5 thuộc người nói; không suy 5 nếu chưa biết tổng.",
+      "speechNoteVi": "PDF yíbàn, CEDICT yi1 ban4; MOE viết yī bàn; chính tả nối là ứng viên, nói yíbàn.",
+      "orthographyStatus": "joined-candidate-not-certification",
+      "targetOfficialNumber": 255,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E05",
+      "tokens": [
+        221,
+        30,
+        190,
+        79,
+        46,
+        "。"
+      ],
+      "hanzi": "我的书很多。",
+      "pinyinOrthographyCandidate": "Wǒ de shū hěn duō.",
+      "pinyinTeaching": "Wǒ de shū hěn duō.",
+      "meaningVi": "Sách của tôi nhiều.",
+      "contextVi": "Mô tả lượng sách, không cho biết số chính xác.",
+      "speechNoteVi": "duō thanh 1; hěn không đồng nghĩa thanh nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 46,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E06",
+      "tokens": [
+        221,
+        30,
+        190,
+        79,
+        180,
+        "。"
+      ],
+      "hanzi": "我的书很少。",
+      "pinyinOrthographyCandidate": "Wǒ de shū hěn shǎo.",
+      "pinyinTeaching": "Wǒ de shū hěn shǎo.",
+      "meaningVi": "Sách của tôi ít.",
+      "contextVi": "Mô tả lượng sách ít, không đồng nghĩa bằng 0.",
+      "speechNoteVi": "hěn shǎo có biến điệu thanh 3 theo nhịp.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 180,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E07",
+      "tokens": [
+        146,
+        263,
+        47,
+        10,
+        190,
+        "？"
+      ],
+      "hanzi": "你有多少本书？",
+      "pinyinOrthographyCandidate": "Nǐ yǒu duōshao běn shū?",
+      "pinyinTeaching": "Nǐ yǒu duōshao běn shū?",
+      "meaningVi": "Bạn có bao nhiêu quyển sách?",
+      "contextVi": "Vai hỏi chưa biết số, không đòi dữ kiện thật.",
+      "speechNoteVi": "shao nhẹ theo PDF và entry nghi vấn CEDICT.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 47,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E08",
+      "tokens": [
+        222,
+        41,
+        188,
+        248,
+        "。"
+      ],
+      "hanzi": "我们都是学生。",
+      "pinyinOrthographyCandidate": "Wǒmen dōu shì xuéshēng.",
+      "pinyinTeaching": "Wǒmen dōu shì xuéshēng.",
+      "meaningVi": "Chúng tôi đều là học sinh.",
+      "contextVi": "Cả nhóm người nói gồm hai học sinh giả định.",
+      "speechNoteVi": "dōu thanh 1, không đọc dū.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 41,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E09",
+      "tokens": [
+        221,
+        225,
+        69,
+        "，",
+        200,
+        253,
+        225,
+        69,
+        "。"
+      ],
+      "hanzi": "我喜欢汉语，他也喜欢汉语。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan Hànyǔ, tā yě xǐhuan Hànyǔ.",
+      "pinyinTeaching": "Wǒ xǐhuan Hànyǔ, tā yě xǐhuan Hànyǔ.",
+      "meaningVi": "Tôi thích tiếng Trung, anh ấy cũng thích tiếng Trung.",
+      "contextVi": "Hai người có cùng sở thích, không suy cả nhóm khác đều thích.",
+      "speechNoteVi": "yě xǐ- có biến điệu theo nhịp; huan nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 253,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E10",
+      "tokens": [
+        221,
+        272,
+        163,
+        11,
+        "。"
+      ],
+      "hanzi": "我在前边。",
+      "pinyinOrthographyCandidate": "Wǒ zài qiánbian.",
+      "pinyinTeaching": "Wǒ zài qiánbian.",
+      "meaningVi": "Tôi ở phía trước.",
+      "contextVi": "Phía trước nhóm đã xác định, mọi vai cùng hướng nhìn. 前边 là tổ hợp ngoài danh mục mục từ độc lập HSK1.",
+      "speechNoteVi": "边 làm hậu tố đọc nhẹ bian trong 前边 theo CEDICT; mục từ vẫn biān.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 11,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E11",
+      "tokens": [
+        248,
+        272,
+        107,
+        80,
+        11,
+        "。"
+      ],
+      "hanzi": "学生在老师后边。",
+      "pinyinOrthographyCandidate": "Xuéshēng zài lǎoshī hòubian.",
+      "pinyinTeaching": "Xuéshēng zài lǎoshī hòubian.",
+      "meaningVi": "Học sinh ở phía sau giáo viên.",
+      "contextVi": "Một học sinh và một giáo viên cùng hướng, mốc lưng giáo viên đã xác định.",
+      "speechNoteVi": "hòubian có bian nhẹ; không chọn nghĩa hoàng hậu.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 80,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E12",
+      "tokens": [
+        107,
+        272,
+        250,
+        110,
+        "。"
+      ],
+      "hanzi": "老师在学校里。",
+      "pinyinOrthographyCandidate": "Lǎoshī zài xuéxiào lǐ.",
+      "pinyinTeaching": "Lǎoshī zài xuéxiào lǐ.",
+      "meaningVi": "Giáo viên ở trong trường.",
+      "contextVi": "Phạm vi trường đã xác định; không suy giáo viên đang dạy.",
+      "speechNoteVi": "lǐ có thể nhẹ li trong cụm; chữ tách theo GB/T 6.1.1.1.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 110,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E13",
+      "tokens": [
+        107,
+        272,
+        248,
+        163,
+        11,
+        "。"
+      ],
+      "hanzi": "老师在学生前边。",
+      "pinyinOrthographyCandidate": "Lǎoshī zài xuéshēng qiánbian.",
+      "pinyinTeaching": "Lǎoshī zài xuéshēng qiánbian.",
+      "meaningVi": "Giáo viên ở phía trước học sinh.",
+      "contextVi": "Cùng hướng nhìn và mốc trước/sau đã thống nhất.",
+      "speechNoteVi": "qián thanh 2, bian nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 163,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E14",
+      "tokens": [
+        190,
+        272,
+        295,
+        175,
+        "。"
+      ],
+      "hanzi": "书在桌子上。",
+      "pinyinOrthographyCandidate": "Shū zài zhuōzi shàng.",
+      "pinyinTeaching": "Shū zài zhuōzi shàng.",
+      "meaningVi": "Sách ở trên bàn.",
+      "contextVi": "Quyển sách đã xác định nằm trên mặt bàn trong tình huống này.",
+      "speechNoteVi": "shàng có thể nhẹ shang trong cụm; zi nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 175,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E15",
+      "tokens": [
+        190,
+        272,
+        295,
+        226,
+        "。"
+      ],
+      "hanzi": "书在桌子下。",
+      "pinyinOrthographyCandidate": "Shū zài zhuōzi xià.",
+      "pinyinTeaching": "Shū zài zhuōzi xià.",
+      "meaningVi": "Sách ở dưới bàn.",
+      "contextVi": "Quyển sách đã xác định dưới mặt bàn, không nói chạm sàn.",
+      "speechNoteVi": "xià thanh 4.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 226,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E16",
+      "tokens": [
+        107,
+        272,
+        250,
+        212,
+        "。"
+      ],
+      "hanzi": "老师在学校外。",
+      "pinyinOrthographyCandidate": "Lǎoshī zài xuéxiào wài.",
+      "pinyinTeaching": "Lǎoshī zài xuéxiào wài.",
+      "meaningVi": "Giáo viên ở ngoài trường.",
+      "contextVi": "Phạm vi trường xác định, người ở bên ngoài.",
+      "speechNoteVi": "wài thanh 4.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 212,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E17",
+      "tokens": [
+        221,
+        272,
+        250,
+        "。"
+      ],
+      "hanzi": "我在学校。",
+      "pinyinOrthographyCandidate": "Wǒ zài xuéxiào.",
+      "pinyinTeaching": "Wǒ zài xuéxiào.",
+      "meaningVi": "Tôi ở trường.",
+      "contextVi": "在 là động từ vị trí; chưa có dữ kiện đang học.",
+      "speechNoteVi": "zài thanh 4; không dùng 是 để diễn đạt vị trí.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 272,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    }
+  ],
+  "additionalLines": [
+    {
+      "id": "D01",
+      "tokens": [
+        221,
+        263,
+        254,
+        6,
+        112,
+        223,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我有一百零五本书。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu yībǎi líng wǔ běn shū.",
+      "pinyinTeaching": "Wǒ yǒu yībǎi líng wǔ běn shū.",
+      "meaningVi": "Tôi có 105 quyển sách.",
+      "contextVi": "Kho sách giả định: số chính xác 105.",
+      "speechNoteVi": "一 trước 百 đọc yì; 零 lấp hàng chục trống.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D02",
+      "tokens": [
+        221,
+        263,
+        254,
+        6,
+        49,
+        184,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我有一百二十本书。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu yībǎi èrshí běn shū.",
+      "pinyinTeaching": "Wǒ yǒu yībǎi èrshí běn shū.",
+      "meaningVi": "Tôi có 120 quyển sách.",
+      "contextVi": "Kho sách giả định: số chính xác 120.",
+      "speechNoteVi": "èrshí viết liền; không cần 零 cuối số.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D03",
+      "tokens": [
+        250,
+        263,
+        47,
+        248,
+        "？"
+      ],
+      "hanzi": "学校有多少学生？",
+      "pinyinOrthographyCandidate": "Xuéxiào yǒu duōshao xuéshēng?",
+      "pinyinTeaching": "Xuéxiào yǒu duōshao xuéshēng?",
+      "meaningVi": "Trường có bao nhiêu học sinh?",
+      "contextVi": "Hỏi số học sinh, không biết trước.",
+      "speechNoteVi": "shao nhẹ; có thể hỏi 多少个学生.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D04",
+      "tokens": [
+        250,
+        263,
+        254,
+        162,
+        112,
+        223,
+        60,
+        248,
+        "。"
+      ],
+      "hanzi": "学校有一千零五个学生。",
+      "pinyinOrthographyCandidate": "Xuéxiào yǒu yīqiān líng wǔ gè xuéshēng.",
+      "pinyinTeaching": "Xuéxiào yǒu yīqiān líng wǔ gè xuéshēng.",
+      "meaningVi": "Trường có 1.005 học sinh.",
+      "contextVi": "Số chính xác, chỉ một 零 cho khoảng hàng trăm và chục trống.",
+      "speechNoteVi": "一 trước 千 đọc yì; 零 chỉ một lần; ge có thể nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D05",
+      "tokens": [
+        146,
+        46,
+        25,
+        "？"
+      ],
+      "hanzi": "你多大？",
+      "pinyinOrthographyCandidate": "Nǐ duō dà?",
+      "pinyinTeaching": "Nǐ duō dà?",
+      "meaningVi": "Bạn bao nhiêu tuổi?",
+      "contextVi": "Hỏi tuổi một nhân vật giả định đã đồng ý, không hỏi kích thước người.",
+      "speechNoteVi": "duō hỏi mức độ; không thêm 吗, không suy hỏi tuổi trong mọi ngữ cảnh.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D06",
+      "tokens": [
+        221,
+        2,
+        199,
+        "。"
+      ],
+      "hanzi": "我八岁。",
+      "pinyinOrthographyCandidate": "Wǒ bā suì.",
+      "pinyinTeaching": "Wǒ bā suì.",
+      "meaningVi": "Em tám tuổi.",
+      "contextVi": "Nhân vật trẻ em đáp D05, không thu tuổi thật.",
+      "speechNoteVi": "Giữ thanh gốc, chưa có audio.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D07",
+      "tokens": [
+        221,
+        180,
+        254,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "我少一本书。",
+      "pinyinOrthographyCandidate": "Wǒ shǎo yī běn shū.",
+      "pinyinTeaching": "Wǒ shǎo yī běn shū.",
+      "meaningVi": "Tôi thiếu một quyển sách.",
+      "contextVi": "Vai cần ba quyển nhưng chỉ có hai; 少 chỉ thiếu so với lượng định trước.",
+      "speechNoteVi": "一 trước běn thường đọc yì; không đồng nghĩa tôi có ít sách.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D08",
+      "tokens": [
+        201,
+        41,
+        249,
+        69,
+        "。"
+      ],
+      "hanzi": "他们都学习汉语。",
+      "pinyinOrthographyCandidate": "Tāmen dōu xuéxí Hànyǔ.",
+      "pinyinTeaching": "Tāmen dōu xuéxí Hànyǔ.",
+      "meaningVi": "Họ đều học tiếng Trung.",
+      "contextVi": "Nhóm học sinh đã xác định, mỗi người đều học tiếng Trung.",
+      "speechNoteVi": "tāmen men nhẹ; Hànyǔ tên ngôn ngữ.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D09",
+      "tokens": [
+        190,
+        272,
+        295,
+        175,
+        115,
+        "？"
+      ],
+      "hanzi": "书在桌子上吗？",
+      "pinyinOrthographyCandidate": "Shū zài zhuōzi shàng ma?",
+      "pinyinTeaching": "Shū zài zhuōzi shàng ma?",
+      "meaningVi": "Sách ở trên bàn phải không?",
+      "contextVi": "Một sách và một bàn đã xác định; người hỏi không biết vị trí.",
+      "speechNoteVi": "zi/ma nhẹ; shàng có thể nhẹ trong cụm.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D10",
+      "tokens": [
+        107,
+        272,
+        250,
+        110,
+        115,
+        "？"
+      ],
+      "hanzi": "老师在学校里吗？",
+      "pinyinOrthographyCandidate": "Lǎoshī zài xuéxiào lǐ ma?",
+      "pinyinTeaching": "Lǎoshī zài xuéxiào lǐ ma?",
+      "meaningVi": "Giáo viên ở trong trường phải không?",
+      "contextVi": "Giáo viên và ranh giới trường đã xác định; người hỏi không biết vị trí.",
+      "speechNoteVi": "lǐ có thể nhẹ li; ma nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D11",
+      "tokens": [
+        221,
+        272,
+        250,
+        249,
+        69,
+        "。"
+      ],
+      "hanzi": "我在学校学习汉语。",
+      "pinyinOrthographyCandidate": "Wǒ zài xuéxiào xuéxí Hànyǔ.",
+      "pinyinTeaching": "Wǒ zài xuéxiào xuéxí Hànyǔ.",
+      "meaningVi": "Tôi học tiếng Trung ở trường.",
+      "contextVi": "在学校 là giới ngữ nơi chốn trước động từ 学习; không suy đang học tại thời điểm nói.",
+      "speechNoteVi": "zài giới từ; tách với danh từ.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D12",
+      "tokens": [
+        190,
+        13,
+        272,
+        295,
+        175,
+        "。"
+      ],
+      "hanzi": "书不在桌子上。",
+      "pinyinOrthographyCandidate": "Shū bù zài zhuōzi shàng.",
+      "pinyinTeaching": "Shū bù zài zhuōzi shàng.",
+      "meaningVi": "Sách không ở trên bàn.",
+      "contextVi": "Chỉ phủ định vị trí trên; không suy chắc chắn ở dưới.",
+      "speechNoteVi": "不 trước zài thường đọc bú; chính tả bù.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D13",
+      "tokens": [
+        107,
+        13,
+        272,
+        250,
+        110,
+        "。"
+      ],
+      "hanzi": "老师不在学校里。",
+      "pinyinOrthographyCandidate": "Lǎoshī bù zài xuéxiào lǐ.",
+      "pinyinTeaching": "Lǎoshī bù zài xuéxiào lǐ.",
+      "meaningVi": "Giáo viên không ở trong trường.",
+      "contextVi": "Chỉ phủ định vị trí trong; không tự xác định người ở đâu.",
+      "speechNoteVi": "不 trước zài thường đọc bú; chính tả bù.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        221,
+        225,
+        69,
+        "。"
+      ],
+      "hanzi": "我喜欢汉语。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan Hànyǔ.",
+      "pinyinTeaching": "Wǒ xǐhuan Hànyǔ.",
+      "meaningVi": "Tôi thích tiếng Trung.",
+      "contextVi": "Vai A tự giới thiệu; không biết sách thuộc loại nào.",
+      "speechNoteVi": "huan nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "numberExamples": [
+    {
+      "id": "N01",
+      "value": 100,
+      "tokens": [
+        254,
+        6
+      ],
+      "hanzi": "一百",
+      "pinyinOrthographyCandidate": "yībǎi",
+      "pinyinTeaching": "yìbǎi",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N02",
+      "value": 105,
+      "tokens": [
+        254,
+        6,
+        112,
+        223
+      ],
+      "hanzi": "一百零五",
+      "pinyinOrthographyCandidate": "yībǎi líng wǔ",
+      "pinyinTeaching": "yìbǎi líng wǔ",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N03",
+      "value": 110,
+      "tokens": [
+        254,
+        6,
+        254,
+        184
+      ],
+      "hanzi": "一百一十",
+      "pinyinOrthographyCandidate": "yībǎi yīshí",
+      "pinyinTeaching": "yìbǎi yīshí",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N04",
+      "value": 120,
+      "tokens": [
+        254,
+        6,
+        49,
+        184
+      ],
+      "hanzi": "一百二十",
+      "pinyinOrthographyCandidate": "yībǎi èrshí",
+      "pinyinTeaching": "yìbǎi èrshí",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N05",
+      "value": 200,
+      "tokens": [
+        49,
+        6
+      ],
+      "hanzi": "二百",
+      "pinyinOrthographyCandidate": "èrbǎi",
+      "pinyinTeaching": "èrbǎi",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N06",
+      "value": 200,
+      "tokens": [
+        111,
+        6
+      ],
+      "hanzi": "两百",
+      "pinyinOrthographyCandidate": "liǎngbǎi",
+      "pinyinTeaching": "liǎngbǎi",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N07",
+      "value": 1000,
+      "tokens": [
+        254,
+        162
+      ],
+      "hanzi": "一千",
+      "pinyinOrthographyCandidate": "yīqiān",
+      "pinyinTeaching": "yìqiān",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N08",
+      "value": 1005,
+      "tokens": [
+        254,
+        162,
+        112,
+        223
+      ],
+      "hanzi": "一千零五",
+      "pinyinOrthographyCandidate": "yīqiān líng wǔ",
+      "pinyinTeaching": "yìqiān líng wǔ",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N09",
+      "value": 1010,
+      "tokens": [
+        254,
+        162,
+        112,
+        254,
+        184
+      ],
+      "hanzi": "一千零一十",
+      "pinyinOrthographyCandidate": "yīqiān líng yīshí",
+      "pinyinTeaching": "yìqiān líng yīshí",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N10",
+      "value": 1050,
+      "tokens": [
+        254,
+        162,
+        112,
+        223,
+        184
+      ],
+      "hanzi": "一千零五十",
+      "pinyinOrthographyCandidate": "yīqiān líng wǔshí",
+      "pinyinTeaching": "yìqiān líng wǔshí",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    },
+    {
+      "id": "N11",
+      "value": 2000,
+      "tokens": [
+        111,
+        162
+      ],
+      "hanzi": "两千",
+      "pinyinOrthographyCandidate": "liǎngqiān",
+      "pinyinTeaching": "liǎngqiān",
+      "policy": "full-cardinal-not-colloquial-shortening"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "targetOfficialNumber": 6,
+      "stemVi": "Đơn vị hàng trăm là chữ nào?",
+      "options": [
+        "百",
+        "千",
+        "十"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "百 = trăm; 千 = nghìn; 十 = chục.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q02",
+      "targetOfficialNumber": 162,
+      "stemVi": "Đơn vị hàng nghìn là chữ nào?",
+      "options": [
+        "百",
+        "千",
+        "半"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "千 = nghìn.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q03",
+      "targetOfficialNumber": 7,
+      "stemVi": "Chữ nào đọc bàn và biểu thị nửa?",
+      "options": [
+        "百",
+        "多",
+        "半"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "半 đọc bàn, là một nửa.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q04",
+      "targetOfficialNumber": 255,
+      "stemVi": "Chọn từ hai âm tiết biểu thị một nửa tổng đã xác định.",
+      "options": [
+        "一半",
+        "半",
+        "多少"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "一半 là từ hai âm tiết; 半 cũng có nghĩa nửa nhưng là một âm tiết.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q05",
+      "targetOfficialNumber": 46,
+      "stemVi": "Chọn tính từ nghĩa nhiều trong 我有很多书.",
+      "options": [
+        "少",
+        "多",
+        "半"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "多 nghĩa nhiều trong cụm 很多; ít là 少.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q06",
+      "targetOfficialNumber": 180,
+      "stemVi": "Chọn tính từ nghĩa ít trong 我的书很___。",
+      "options": [
+        "多",
+        "好",
+        "少"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "少 biểu thị lượng ít; không đồng nghĩa bằng 0.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q07",
+      "targetOfficialNumber": 47,
+      "stemVi": "Chọn từ hai âm tiết hỏi số lượng, đọc duōshao.",
+      "options": [
+        "多少",
+        "几",
+        "什么"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "多少 hỏi bao nhiêu; 几 cũng hỏi số lượng nhưng đọc jǐ.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q08",
+      "targetOfficialNumber": 41,
+      "stemVi": "Muốn nói cả nhóm đều là học sinh, chọn phó từ phạm vi: 我们___是学生。",
+      "options": [
+        "也",
+        "都",
+        "很"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "都 bao quát nhóm; 也 là cũng, không tự diễn đạt toàn bộ nhóm.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q09",
+      "targetOfficialNumber": 253,
+      "stemVi": "Muốn nói người thứ hai cũng thích tiếng Trung, chọn phó từ thêm ý tương đồng: 他___喜欢汉语。",
+      "options": [
+        "都",
+        "很",
+        "也"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "也 thêm ý tương đồng với thông tin đã biết; không suy tất cả.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q10",
+      "targetOfficialNumber": 11,
+      "stemVi": "Chọn chữ làm hậu tố trong 前___/后___ chỉ phía trước/sau.",
+      "options": [
+        "边",
+        "里",
+        "外"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "边 là hậu tố chỉ phía trong hai tổ hợp.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q11",
+      "targetOfficialNumber": 80,
+      "stemVi": "Chọn chữ chỉ phía sau trong cặp đối lập trước/sau.",
+      "options": [
+        "前",
+        "后",
+        "上"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "后 đối lập 前 trong phạm vi không gian.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q12",
+      "targetOfficialNumber": 110,
+      "stemVi": "Chọn chữ chỉ bên trong phạm vi trường.",
+      "options": [
+        "外",
+        "后",
+        "里"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "里 chỉ trong; 外 chỉ ngoài.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q13",
+      "targetOfficialNumber": 163,
+      "stemVi": "Chọn chữ chỉ phía trước trong cặp trước/sau.",
+      "options": [
+        "前",
+        "后",
+        "下"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "前 chỉ phía trước; cần mốc hướng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q14",
+      "targetOfficialNumber": 175,
+      "stemVi": "Chọn chữ chỉ trên trong mẫu 书在桌子___。 (sách trên bàn)",
+      "options": [
+        "下",
+        "上",
+        "外"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "上 chỉ trên theo dữ kiện; 下 chỉ dưới.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q15",
+      "targetOfficialNumber": 226,
+      "stemVi": "Chọn chữ chỉ dưới trong mẫu 书在桌子___。 (sách dưới bàn)",
+      "options": [
+        "上",
+        "前",
+        "下"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "下 chỉ dưới; không tự suy chạm sàn.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q16",
+      "targetOfficialNumber": 212,
+      "stemVi": "Chọn chữ chỉ bên ngoài phạm vi trường học.",
+      "options": [
+        "外",
+        "里",
+        "前"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "外 chỉ ngoài, 里 chỉ trong.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q17",
+      "targetOfficialNumber": 272,
+      "stemVi": "Chọn động từ chỉ vị trí ở/tại: 我___学校。",
+      "options": [
+        "是",
+        "在",
+        "有"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "在 ở đây chỉ vị trí, 是 không diễn đạt vị trí trong mẫu này.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    }
+  ],
+  "lessons": [
+    {
+      "planId": "P07",
+      "titleVi": "Số lượng và phạm vi",
+      "wordNos": [
+        6,
+        162,
+        7,
+        255,
+        46,
+        180,
+        47,
+        41,
+        253
+      ],
+      "exampleIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 6,
+          "hanzi": "百",
+          "pinyinContext": "bǎi",
+          "sharedWritingNo": 4,
+          "strokeCategories": "132511",
+          "noteVi": "Nét ngang rồi phẩy, phần 白 phía dưới."
+        },
+        {
+          "recognitionNo": 8,
+          "hanzi": "半",
+          "pinyinContext": "bàn",
+          "sharedWritingNo": 5,
+          "strokeCategories": "43112",
+          "noteVi": "Chấm, phẩy, hai ngang, sổ."
+        },
+        {
+          "recognitionNo": 38,
+          "hanzi": "都",
+          "pinyinContext": "dōu",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "者 bên trái, 阝 bên phải; nhận đọc."
+        },
+        {
+          "recognitionNo": 41,
+          "hanzi": "多",
+          "pinyinContext": "duō",
+          "sharedWritingNo": 16,
+          "strokeCategories": "354354",
+          "noteVi": "Hai 夕 xếp trên/dưới."
+        },
+        {
+          "recognitionNo": 138,
+          "hanzi": "千",
+          "pinyinContext": "qiān",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Phẩy, ngang, sổ; không tính chữ viết mới."
+        },
+        {
+          "recognitionNo": 150,
+          "hanzi": "少",
+          "pinyinContext": "shǎo",
+          "sharedWritingNo": 60,
+          "strokeCategories": "2343",
+          "noteVi": "Sổ, phẩy, chấm, phẩy; phân biệt 小."
+        },
+        {
+          "recognitionNo": 211,
+          "hanzi": "也",
+          "pinyinContext": "yě",
+          "sharedWritingNo": 87,
+          "strokeCategories": "525",
+          "noteVi": "Gập, sổ, gập móc; ba nét."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-10",
+          "R1-386-16",
+          "R1-386-20",
+          "R1-387-05",
+          "R1-388-02"
+        ],
+        "noteVi": "Số từ, số lượng, 都1, 也 và hai vế song song. Dạy dạng số đầy đủ tới 9999, không kiểm dạng rút gọn; không đồng nhất 一半 với 些."
+      },
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04",
+        "GC05"
+      ],
+      "readingCardIds": [
+        "P07-R-A",
+        "P07-R-B"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E07",
+          "D01",
+          "D03",
+          "D04"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Đổi thẻ số lượng sách/học sinh; người hỏi không biết số, đáp đúng số và đơn vị; kiểm tra một 零 trong số có hàng trống.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      }
+    },
+    {
+      "planId": "P08",
+      "titleVi": "Phương vị cơ bản",
+      "wordNos": [
+        11,
+        80,
+        110,
+        163,
+        175,
+        226,
+        212,
+        272
+      ],
+      "exampleIds": [
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17"
+      ],
+      "questionIds": [
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 12,
+          "hanzi": "边",
+          "pinyinContext": "biān / bian (hậu tố)",
+          "sharedWritingNo": 7,
+          "strokeCategories": "53454",
+          "noteVi": "力 trước, 辶 sau."
+        },
+        {
+          "recognitionNo": 70,
+          "hanzi": "后",
+          "pinyinContext": "hòu",
+          "sharedWritingNo": 31,
+          "strokeCategories": "331251",
+          "noteVi": "Hai phẩy, ngang, 口."
+        },
+        {
+          "recognitionNo": 100,
+          "hanzi": "里",
+          "pinyinContext": "lǐ",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc; chưa thêm chữ viết chung."
+        },
+        {
+          "recognitionNo": 139,
+          "hanzi": "前",
+          "pinyinContext": "qián",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong 前边."
+        },
+        {
+          "recognitionNo": 149,
+          "hanzi": "上",
+          "pinyinContext": "shàng",
+          "sharedWritingNo": 61,
+          "strokeCategories": "211",
+          "noteVi": "Sổ, ngang ngắn, ngang dài."
+        },
+        {
+          "recognitionNo": 180,
+          "hanzi": "外",
+          "pinyinContext": "wài",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "夕 bên trái, 卜 bên phải."
+        },
+        {
+          "recognitionNo": 194,
+          "hanzi": "下",
+          "pinyinContext": "xià",
+          "sharedWritingNo": 81,
+          "strokeCategories": "124",
+          "noteVi": "Ngang, sổ, chấm."
+        },
+        {
+          "recognitionNo": 227,
+          "hanzi": "在",
+          "pinyinContext": "zài",
+          "sharedWritingNo": 93,
+          "strokeCategories": "132121",
+          "noteVi": "Ngang, phẩy, sổ rồi 土."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-04"
+        ],
+        "noteVi": "Sáu phương vị cơ bản; 在 động từ vị trí/giới từ nơi chốn. Phó từ tiến hành và cụm tồn hiện dành checkpoint sau; —边 là tiếp xúc trước."
+      },
+      "grammarCheckIds": [
+        "GC06"
+      ],
+      "readingCardIds": [
+        "P08-R-A",
+        "P08-R-B"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "D09",
+          "E14",
+          "D10",
+          "E16"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Hai vai dùng mốc bàn/trường chung, hỏi xác nhận vị trí sách/giáo viên; người đáp giữ dữ kiện riêng.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      }
+    }
+  ],
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-386-10",
+      "lineId": "D01",
+      "promptVi": "Trong 一百零五, 百 và 零 có chức năng gì?",
+      "expectedVi": "百 là hàng trăm, 零 giữ hàng chục trống; tổng 105.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-386-16",
+      "lineId": "E08",
+      "promptVi": "都 bao quát ai?",
+      "expectedVi": "Toàn bộ nhóm 我们 trong tình huống này.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-386-20",
+      "lineId": "E09",
+      "promptVi": "也 thêm ý gì ở vế thứ hai?",
+      "expectedVi": "Anh ấy cũng thích tiếng Trung, tương đồng với người nói.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC04",
+      "checkpointId": "R1-387-05",
+      "lineId": "E03",
+      "promptVi": "Trong 半本书, phần số lượng và danh từ trung tâm là gì?",
+      "expectedVi": "半本 là cụm số lượng, 书 là danh từ; không phải một câu hoàn chỉnh.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC05",
+      "checkpointId": "R1-388-02",
+      "lineId": "E09",
+      "promptVi": "Hai vế của câu ghép có điểm chung nào?",
+      "expectedVi": "我喜欢汉语 và 他也喜欢汉语; 也 nối ý tương đồng, không phải liên từ nối danh từ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC06",
+      "checkpointId": "R1-386-04",
+      "lineId": "E14",
+      "promptVi": "Từ phương vị nào theo sau 桌子, và chỉ quan hệ với mốc nào?",
+      "expectedVi": "上 theo sau 桌子, chỉ vị trí trên bàn.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    }
+  ],
+  "sharedScenes": [
+    {
+      "id": "P08-S01",
+      "kind": "symbolic-reference",
+      "sharedVi": "Sơ đồ giả định: một bàn T, một trường S với ranh giới rõ, một sách B và một giáo viên G. Người hỏi biết mốc T/S, nhưng không biết B/G nằm ở vị trí nào; người đáp có dữ kiện riêng. Không đặt B/G lên sơ đồ chung trước lượt.",
+      "relations": {
+        "B": {
+          "reference": "T",
+          "choices": [
+            "above-on",
+            "below"
+          ]
+        },
+        "G": {
+          "reference": "S",
+          "choices": [
+            "inside",
+            "outside"
+          ]
+        }
+      },
+      "status": "author-design-not-administered"
+    }
+  ],
+  "transferCards": [
+    {
+      "id": "P07-X1",
+      "planId": "P07",
+      "askerPrivate": {
+        "object": "books",
+        "questionLineIds": [
+          "E07"
+        ]
+      },
+      "responderPrivate": {
+        "object": "books",
+        "count": 105
+      },
+      "fact": {
+        "object": "books",
+        "count": 105
+      },
+      "modelLineIds": [
+        "D01"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P07-X2",
+      "planId": "P07",
+      "askerPrivate": {
+        "object": "books",
+        "questionLineIds": [
+          "E07"
+        ]
+      },
+      "responderPrivate": {
+        "object": "books",
+        "count": 120
+      },
+      "fact": {
+        "object": "books",
+        "count": 120
+      },
+      "modelLineIds": [
+        "D02"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P07-X3",
+      "planId": "P07",
+      "askerPrivate": {
+        "object": "students",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "object": "students",
+        "count": 1000
+      },
+      "fact": {
+        "object": "students",
+        "count": 1000
+      },
+      "modelLineIds": [
+        "E02"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P07-X4",
+      "planId": "P07",
+      "askerPrivate": {
+        "object": "students",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "object": "students",
+        "count": 1005
+      },
+      "fact": {
+        "object": "students",
+        "count": 1005
+      },
+      "modelLineIds": [
+        "D04"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P08-X1",
+      "planId": "P08",
+      "sceneId": "P08-S01",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D09",
+          "D10"
+        ]
+      },
+      "responderPrivate": {
+        "book": "above-on",
+        "teacher": "inside"
+      },
+      "fact": {
+        "book": "above-on",
+        "teacher": "inside"
+      },
+      "modelLineIds": [
+        "E14",
+        "E12"
+      ],
+      "openResponse": true,
+      "noteVi": "Câu xác nhận/phủ định ngắn đúng nghĩa được chấp nhận; để nêu vị trí cụ thể dùng câu mẫu. Nếu chỉ nghe phủ định không suy vị trí cụ thể ngoài hai lựa chọn đã thống nhất."
+    },
+    {
+      "id": "P08-X2",
+      "planId": "P08",
+      "sceneId": "P08-S01",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D09",
+          "D10"
+        ]
+      },
+      "responderPrivate": {
+        "book": "above-on",
+        "teacher": "outside"
+      },
+      "fact": {
+        "book": "above-on",
+        "teacher": "outside"
+      },
+      "modelLineIds": [
+        "E14",
+        "E16"
+      ],
+      "openResponse": true,
+      "noteVi": "Câu xác nhận/phủ định ngắn đúng nghĩa được chấp nhận; để nêu vị trí cụ thể dùng câu mẫu. Nếu chỉ nghe phủ định không suy vị trí cụ thể ngoài hai lựa chọn đã thống nhất."
+    },
+    {
+      "id": "P08-X3",
+      "planId": "P08",
+      "sceneId": "P08-S01",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D09",
+          "D10"
+        ]
+      },
+      "responderPrivate": {
+        "book": "below",
+        "teacher": "inside"
+      },
+      "fact": {
+        "book": "below",
+        "teacher": "inside"
+      },
+      "modelLineIds": [
+        "E15",
+        "E12"
+      ],
+      "openResponse": true,
+      "noteVi": "Câu xác nhận/phủ định ngắn đúng nghĩa được chấp nhận; để nêu vị trí cụ thể dùng câu mẫu. Nếu chỉ nghe phủ định không suy vị trí cụ thể ngoài hai lựa chọn đã thống nhất."
+    },
+    {
+      "id": "P08-X4",
+      "planId": "P08",
+      "sceneId": "P08-S01",
+      "askerPrivate": {
+        "questionLineIds": [
+          "D09",
+          "D10"
+        ]
+      },
+      "responderPrivate": {
+        "book": "below",
+        "teacher": "outside"
+      },
+      "fact": {
+        "book": "below",
+        "teacher": "outside"
+      },
+      "modelLineIds": [
+        "E15",
+        "E16"
+      ],
+      "openResponse": true,
+      "noteVi": "Câu xác nhận/phủ định ngắn đúng nghĩa được chấp nhận; để nêu vị trí cụ thể dùng câu mẫu. Nếu chỉ nghe phủ định không suy vị trí cụ thể ngoài hai lựa chọn đã thống nhất."
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "hideModelsUntilAttempt": true,
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "instructionsVi": "Chỉ đưa phần hỏi cho người hỏi, dữ kiện cho người đáp; scene chung không lộ vị trí. Ghi lời thật, ý nghe được/suy ra/chưa rõ; người đáp được hỏi lại hoặc đáp khác đúng nghĩa. Nếu xem mẫu trước, ghi guided; không chấm exact match hay thu dữ kiện thật."
+  },
+  "readingCards": [
+    {
+      "id": "P07-R-A",
+      "planId": "P07",
+      "speaker": "A",
+      "lineIds": [
+        "D01",
+        "R01"
+      ],
+      "facts": {
+        "bookCount": 105,
+        "likesChinese": true
+      },
+      "contextVi": "Vai A nói về bản thân hư cấu; chưa có thông tin loại sách."
+    },
+    {
+      "id": "P07-R-B",
+      "planId": "P07",
+      "speaker": "B",
+      "lineIds": [
+        "D04",
+        "D08"
+      ],
+      "facts": {
+        "studentCount": 1005,
+        "allStudyChinese": true
+      },
+      "contextVi": "B nói về một trường giả định; 他们 ở câu sau chỉ toàn bộ học sinh của trường."
+    },
+    {
+      "id": "P08-R-A",
+      "planId": "P08",
+      "speaker": "A",
+      "lineIds": [
+        "E14",
+        "E16"
+      ],
+      "facts": {
+        "book": "above-on",
+        "teacher": "outside"
+      },
+      "contextVi": "Một quyển sách, bàn, trường và giáo viên đã định danh; không nêu sở hữu."
+    },
+    {
+      "id": "P08-R-B",
+      "planId": "P08",
+      "speaker": "B",
+      "lineIds": [
+        "E15",
+        "E12"
+      ],
+      "facts": {
+        "book": "below",
+        "teacher": "inside"
+      },
+      "contextVi": "Tình huống khác, cùng loại mốc; không nêu giáo viên đang làm gì."
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P07-R-A",
+      "field": "bookCount",
+      "promptVi": "A có bao nhiêu quyển sách?",
+      "expected": 105,
+      "sourceLineIds": [
+        "D01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P07-R-A",
+      "field": "likesChinese",
+      "promptVi": "A có thích tiếng Trung không?",
+      "expected": true,
+      "sourceLineIds": [
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P07-R-A",
+      "field": "bookType",
+      "promptVi": "Có biết loại sách A có không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D01",
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P07-R-B",
+      "field": "studentCount",
+      "promptVi": "Trường có bao nhiêu học sinh?",
+      "expected": 1005,
+      "sourceLineIds": [
+        "D04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P07-R-B",
+      "field": "allStudyChinese",
+      "promptVi": "Tất cả học sinh của trường có học tiếng Trung không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D04",
+        "D08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P07-R-B",
+      "field": "teacherCount",
+      "promptVi": "Có biết số giáo viên không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D04",
+        "D08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P08-R-A",
+      "field": "book",
+      "promptVi": "Sách ở trên hay dưới bàn?",
+      "expected": "above-on",
+      "sourceLineIds": [
+        "E14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P08-R-A",
+      "field": "teacher",
+      "promptVi": "Giáo viên ở trong hay ngoài trường?",
+      "expected": "outside",
+      "sourceLineIds": [
+        "E16"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P08-R-A",
+      "field": "bookOwner",
+      "promptVi": "Có biết sách thuộc về ai không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E14",
+        "E16"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P08-R-B",
+      "field": "book",
+      "promptVi": "Sách ở trên hay dưới bàn?",
+      "expected": "below",
+      "sourceLineIds": [
+        "E15"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC11",
+      "cardId": "P08-R-B",
+      "field": "teacher",
+      "promptVi": "Giáo viên ở trong hay ngoài trường?",
+      "expected": "inside",
+      "sourceLineIds": [
+        "E12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC12",
+      "cardId": "P08-R-B",
+      "field": "teacherActivity",
+      "promptVi": "Có biết giáo viên đang làm gì không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E15",
+        "E12"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "meaningVi",
+      "sourceLineIds"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "null là không có dữ kiện, không phải 0/false. Nếu bật Pinyin hoặc bản dịch ghi có hỗ trợ."
+  },
+  "review": {
+    "independent": "pending",
+    "rights": "pending",
+    "audio": "pending",
+    "device": "pending",
+    "owner": "pending",
+    "hanViet": "not-verified-not-required",
+    "actualLearnerEvidence": null
+  }
+}

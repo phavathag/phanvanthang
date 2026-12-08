@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P07/P08 author-side lesson draft
+
+- [Lessons](docs/HSK1_SEQUENCE_P07_P08.md) / [JSON](docs/HSK1_SEQUENCE_P07_P08.json): 17 targets, 15 recognition/10 shared writing, 31 token lines, 11 numeral examples, 17 questions, 8 role cards/4 reading cards/12 checks/6 grammar checks, 25 V8 rejects. 125/300 initial content, not completion. #886/#887 full PASS; #888/#889 tests PASS browser pending; new CI pending. Next P07/P08 review; no runtime/import/approval/merge/deploy.
+
 ## 2026-12-08 — HSK1 P05/P06 R2 author-side recheck and deictic transfer
 
 - [R2](docs/HSK1_SEQUENCE_P05_P06.md#9-r2--rà-soát-và-mốc-chỉ-định): 16 vocab/13 recognition/0 new writing/11 earlier writing, 28 lines/16 keys retained, 6 usage/10 line/5 question clarifications, 1 shared scene, 10 transfer cards, 12 reading checks/4 cards, 3 grammar checks, 23 negatives. #884/#885 full PASS, #886/#887 tests PASS browser pending; R2 CI pending. No approval/import/independent/audio/learner. Next P07/P08.
