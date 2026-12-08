@@ -1,10 +1,16 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-09 — HSK1 I5 P09–P10
+
+- [x] Exact QA-only parent `d0b3c9259ec62f3fd534ac7823c7d2d91cd9fa759558874add30d42b736d333c`: [#954](https://github.com/phavathag/phanvanthang/actions/runs/48170337680) / [#955](https://github.com/phavathag/phanvanthang/actions/runs/48170348349) attempt1 completed success, 286/286 test and 67/67 browser each; both Chromium/WebKit setup, normal/PWA Hanzi, offline/update, seal and upload readback. No apt Ign in these runs; prior #953 cancellations retained, upstream cause not proven. New docs-only CI pending.
+- [x] [I5 P09–P10](HSK1_SEMANTIC_AUDIT_I5_P09_P10.md) / [JSON](HSK1_SEMANTIC_AUDIT_I5_P09_P10.json): 16 existing target words, 39 lines, 16 keys, 10 transfer cards, 14 reading checks, 7 grammar checks, 18 clock/duration/ordinal projections +7 mixed +3 focus; 21/21 selected negative controls rejected. Cumulative P01–P10 82/300 rechecked, 156 lines, 82 keys, 46 transfer cards, 48 reading checks, 21 grammar checks, 72 selected control trials. Three actual private source hashes match, 16/16 PDF row images and CEDICT lines, PDF386–388 reopened; selected Chinese-Chinese sources checked with direct-open limitations. GC05 小— evidence gap, time-class label/context clarification, null and tone/orthography boundaries recorded; all proposals unapplied.
+- [ ] Verify exact new push/PR CI, then I5 P11–P12; reconcile P02 multi-field, contextual Pinyin, 多/边/上/下 POS and 小— prefix evidence; separate independent AI review, rights/audio/learner/IME/device/owner gates. No CT17/import/score/approve/migrate/merge/deploy. Dev.20.97, MASTER BLUEPRINT, 300/300 initial vocabulary, 246/246 recognition, 95/100 shared writing evidence, 66 R1 checks +8 candidates, 59P/0S/0G, Dev.20.19 desktop pin unchanged.
+
 ## 2026-12-09 — CI browser setup budget mitigation
 
 - [x] Diagnose exact I5 parent #952 PASS / #953 three cancellations at WebKit apt setup; all reach previous 20m job cap. [Evidence and change](PROJECT_STATE.md#2026-12-09--ci-browser-setup-budget-mitigation).
 - [x] QA-only bounded configuration: 60m browser job; Chromium setup 20m, WebKit setup 30m; exact inverse/step parity and checkout script checks; no application timeout or runtime changes.
-- [ ] Verify both exact new QA-only push/PR runs (test/browser, Chromium/WebKit, native downloads, normal/PWA update/offline, artifact seal/readback); if install still times out, inspect the new per-step failure and runner/apt timing without blind reruns or relaxing app assertions. Then resume I5 P09–P10; all proposals and independent/rights/audio/learner/IME/device/owner gates remain unapplied/pending. No CT17/import/score/approve/migrate/merge/deploy; Dev.20.97, MASTER BLUEPRINT, 300/300 initial vocabulary, 246/246 recognition, 95/100 shared writing evidence, 66 R1 checks +8 candidates, 59P/0S/0G and desktop candidate unchanged.
+- [x] Exact QA-only #954/#955 both PASS 286/67, no rerun; prior #953 history retained. See new I5 milestone.
 
 ## 2026-12-08 — HSK1 I5 partial semantic audit
 
