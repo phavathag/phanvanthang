@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 residual scope audit after CT16
+
+- [Audit](docs/HSK1_COMMUNICATIVE_RESIDUAL_AUDIT.md): 59/59 rows, 11 A / 48 B, 26 transitions replayed, 59P/0S/0G unchanged; proposed transfer/evidence checks and prioritized reuse, not new learner content or approval. Exact parent #872/#873 4/4 jobs PASS, new CI pending. No runtime/merge/deploy/import.
+
 ## 2026-12-08 — CT16 review, compact kit and initial coverage closure
 
 - CT16 actual report: 8 pairs/16 cards/64 fields compatible, no mandatory edits; 下课/后 are HSK1, 下课后 derived phrase, no extra official entry. Compact 26-entry kit exporter 63/16/25 checks PASS local. [CT16 overlay](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT16.json) 59P/0S/0G across 59 objectives/15 groups, shared checker core 21 existing +9 target mutations PASS in V8; no extra checker or automatic approval.
