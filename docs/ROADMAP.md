@@ -1,5 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 CT09 — actual text review adjudication and weather practice field kit
+
+- [x] Actual CT09 review: 2/2 questions, 4/4 reports, 24/24 rows, 16/16 exact replies and bases compatible; private hash-bound receipt, independence not authenticated.
+- [x] Preserve source; grammar note, two fictional locations, separate reading/listening records and exposure, organizer tracker. 35 projections, 11 negative controls, ZIP 41/41 and 40/40 checksums PASS locally.
+- [x] #836/#837 exact test jobs PASS; browser steps pending at observation; new CI pending.
+- [ ] CT10 product labels/purchase, actual learner/audio/device/rights and owner gates. [CT09 field kit](HSK1_TASK_BRIDGE_07.md#7-tiếp-nhận-phản-biện-và-bộ-thực-hành-ct09)
+
 ## 2026-12-08 — HSK1 task bridge 07 — CT09 local weather and rain preference
 
 - [x] CT09 group IV source: 16 words/readings, 4 reports, 8 cards full 2×2×2, 16 model cases, 12 source lines/24 projections, 21 V8 negative controls, exact packet checked.

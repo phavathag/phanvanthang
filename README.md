@@ -4,6 +4,7 @@ Website: https://phavathag.github.io/phanvanthang/
 Dự án giáo dục miễn phí, một người vận hành cùng ChatGPT. Thiết kế chính thức: [MASTER BLUEPRINT V1.0 FINAL](docs/BLUEPRINT.md). Production hiện là V0.1.0 Alpha trên main. Nhánh `feature/core-learning-020` (PR #2 Draft) chứa V0.2.0 DEV; chưa được phê duyệt phát hành. Giáo trình chưa được chuyên gia tiếng Trung kiểm duyệt.
 
 ## Bắt đầu tại đây (DEV — 2026-12-08)
+- [CT09 — phản biện thực nhận và bộ thực hành](docs/HSK1_TASK_BRIDGE_07.md#7-tiếp-nhận-phản-biện-và-bộ-thực-hành-ct09): 2/2 câu hỏi, 4/4 bản tin, 24/24 dòng, 16/16 hồi đáp phù hợp; tách nghe/đọc và tiếp xúc trước, giải thích hai chữ 在. ZIP 41 tệp, 40 checksums, 11 controls PASS cục bộ. Chưa nhập/duyệt; Dev.20.97 giữ nguyên.
 - [CT09 — hỏi đáp và đọc thời tiết](docs/HSK1_TASK_BRIDGE_07.md): nhóm IV, 16 từ/cách đọc, 4 bản tin, 8 thẻ/16 trường hợp, 21 controls PASS V8. Gói phản biện riêng, CI mới pending; chưa nhập/duyệt. Dev.20.97 giữ nguyên.
 - [CT08 — phản biện thực nhận và bộ thực hành](docs/HSK1_TASK_BRIDGE_06.md#7-tiếp-nhận-phản-biện-và-bộ-thực-hành-ct08): 8/8 hồi đáp phù hợp, 4 mở rộng và 4 khác dấu câu; tách đọc, hiểu hồi đáp, diễn lại, theo dõi tổ hợp và quyền dừng. ZIP 28 tệp, 27 checksums, 11 controls PASS cục bộ. Chưa nhập/duyệt; Dev.20.97 giữ nguyên.
 - [CT08 — đọc tin nhắn và lời yêu cầu](docs/HSK1_TASK_BRIDGE_06.md): nhóm VI, 16 từ/cách đọc, 2 tin × 4 thẻ, 8 trường hợp (4 đồng ý/4 từ chối), 20 controls PASS V8; gói phản biện riêng, CI mới pending. Chưa nhập/duyệt; Dev.20.97 giữ nguyên.
