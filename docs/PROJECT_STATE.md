@@ -1,5 +1,9 @@
 # PROJECT_STATE
 
+## 2026-12-08 — HSK1 P09/P10 R2 author-side review
+
+[R2](HSK1_SEQUENCE_P09_P10.md#10-r2--rà-soát-vị-trí-thời-lượng-và-thứ-tự): 16/7/5 rows, 39 lines incl 5 duration syntax replacements with same IDs and 5 additions, 16 stable keys, 18 time/ordinal projections, 7 mixed/3 focus cases, 10 role cards, 4 reading/14 checks, 7 grammar checks; 28 rejects. #894/#895 tests PASS, browser pending; new R2 CI pending. 141/300 initial content, next P11/P12. No import/runtime/approval/independent/audio/learner.
+
 ## 2026-12-08 — HSK1 P09/P10 author-side lesson draft
 
 [Lessons](HSK1_SEQUENCE_P09_P10.md) / [JSON](HSK1_SEQUENCE_P09_P10.json): 16 source rows, 7 recognition/5 writing/5 strokes, 34 lines/16 questions, 7 clock/5 duration/2 ordinal projections, 8 role cards/1 scene, 4 reading/12 checks, 7 R1 checks, 27 V8 rejects. 141/300 initial content, not approval. #892/#893 exact full PASS; new CI pending. Next P09/P10 review then P11/P12, no runtime/import/approval or independent/audio/learner acceptance.

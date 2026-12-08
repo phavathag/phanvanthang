@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P09/P10 R2 location and duration review
+
+- [R2](docs/HSK1_SEQUENCE_P09_P10.md#10-r2--rà-soát-vị-trí-thời-lượng-và-thứ-tự): 16 words/7 recognition/5 writing, 39 lines, 5 duration syntax corrections stable IDs, 16 keys, 18 projections/7 mixed/3 focus cases, 10 role cards, 4 reading/14 checks, 7 grammar checks, 28 negatives. #894/#895 tests PASS browser pending; new CI pending. Next P11/P12, no approval/import/runtime/independent/audio/learner.
+
 ## 2026-12-08 — HSK1 P09/P10 author-side lesson draft
 
 - [Lessons](docs/HSK1_SEQUENCE_P09_P10.md) / [JSON](docs/HSK1_SEQUENCE_P09_P10.json): 16 targets/7 recognition/5 writing, 34 lines, 16 questions, 14 time/ordinal projections, 8 role cards, 4 reading/12 checks/7 grammar checks, 27 negative controls. 141/300 initial content only. #892/#893 full PASS, new CI pending. Next P09/P10 R2; no import/approval/runtime/merge/deploy.
