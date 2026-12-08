@@ -1,5 +1,10 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P15/P16 R2 review
+
+- [x] [R2](HSK1_SEQUENCE_P15_P16.md#10-r2--rà-soát-năng-lực-và-lời-đề-nghị): 17/13/4 rows, 4 stroke codes, 46 lines/17 stable keys (38 old), 46 lexical Pinyin projections, 16 roles/8 contrast pairs, 2 guided character-reference cases, 5 reading/16 checks, 10 R1 checks, 6 context contrasts, 36 V8 rejects. 191/300 initial content, not approval. #906/#907 exact test jobs PASS; full browser completion not established; R2 CI pending.
+- [ ] Verify exact CI before P17/P18. Independent/rights/audio/learner/IME/device/owner gates pending; no import/runtime changes.
+
 ## 2026-12-08 — HSK1 P15/P16 bounded sequence
 
 - [x] Exact P13/P14 R2 #904/#905 test/browser PASS.

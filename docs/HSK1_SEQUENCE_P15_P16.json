@@ -1,6 +1,6 @@
 {
   "format": "pvt-hsk1-sequence-lesson-draft-v1",
-  "status": "author-draft-not-imported",
+  "status": "author-reviewed-draft-not-imported",
   "approved": false,
   "scorePolicy": "none",
   "baselineCommit": "d4cac3dec5058ef0dc329f0d5f7e94b692f5ab74913f754d27d48a6cc460a2c8",
@@ -136,7 +136,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/说话",
       "meaningVi": "Nói, nói chuyện.",
-      "usageVi": "Động từ ly hợp theo PDF386; dùng nguyên cụm trong bài. Không thay mọi cấu trúc 说 + nội dung bằng 说话.",
+      "usageVi": "PDF386 xếp 说话 vào 离合词. Dùng nguyên cụm; E07 cảnh anh ấy nói với người nghe, 和 cũng có thể nối hai chủ thể trong cảnh khác.",
       "review": "author-source-checked-draft"
     },
     {
@@ -153,7 +153,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/会",
       "meaningVi": "Biết, có khả năng làm.",
-      "usageVi": "Headword PDF 会1: giữ chỉ số làm locator, chưa xác minh chỉ số nghĩa. Dạy nghĩa biết làm kỹ năng. Có vùng nghĩa chồng lấp 能; chưa dạy dự đoán/tương lai, nghĩa họp.",
+      "usageVi": "会1 là locator PDF; nghĩa kỹ năng trong E08/D01, không đồng nhất mọi nghĩa từ điển; có vùng chồng lấp 能.",
       "review": "author-source-checked-draft"
     },
     {
@@ -170,7 +170,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/能",
       "meaningVi": "Có thể, có khả năng.",
-      "usageVi": "Trong cảnh lịch học chỉ khả năng hoặc điều kiện tham gia; không suy chắc chắn sẽ tham gia. Có vùng nghĩa chung với 会/可以.",
+      "usageVi": "能 có khả năng/điều kiện, cũng có thể nêu cho phép. D29 so với D01 và D22 so với E16 trong cảnh riêng; không cấm 能 khi nói kỹ năng.",
       "review": "author-source-checked-draft"
     },
     {
@@ -221,7 +221,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/怎麼",
       "meaningVi": "Thế nào, làm sao.",
-      "usageVi": "怎么读/怎么学 hỏi cách thức; có thể hỏi nguyên nhân ở cảnh khác. Không áp một nghĩa duy nhất.",
+      "usageVi": "怎么 hỏi cách thức trong E12/D21/D24; cũng có thể hỏi nguyên nhân/tình trạng, không ép chỉ một nghĩa.",
       "review": "author-source-checked-draft"
     },
     {
@@ -238,7 +238,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/怎么样",
       "meaningVi": "Thế nào, ra sao.",
-      "usageVi": "学校怎么样 hỏi tình hình/đánh giá; cũng dùng hỏi ý kiến về đề nghị. Không cấm vùng nghĩa chồng lấp 怎么.",
+      "usageVi": "怎么样 hỏi đánh giá trong E13, có thể hỏi ý kiến về đề nghị. Không đối lập loại trừ với 怎么.",
       "review": "author-source-checked-draft"
     },
     {
@@ -289,7 +289,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/可以",
       "meaningVi": "Có thể, được phép; được, khá ổn.",
-      "usageVi": "PDF ghi 动、形. Bài dùng xin phép/cho phép; nhận biết nghĩa đánh giá. Không đối lập tuyệt đối với 能. Hai thanh 3 trong chính tả; biến điệu khi nói.",
+      "usageVi": "可以 có thể nêu khả năng/điều kiện/cho phép, hoặc đánh giá. E16/D23 là xin phép vì ngữ cảnh; D22 能 cũng có thể xin phép.",
       "review": "author-source-checked-draft"
     },
     {
@@ -306,7 +306,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/吧",
       "meaningVi": "Trợ từ ngữ khí: đề nghị, gợi ý.",
-      "usageVi": "Âm nhẹ, không phải bā nghĩa quán. Cũng có thể làm mềm suy đoán; PDF386 ghi 吧1, chưa suy định nghĩa chỉ số 1 từ CEDICT.",
+      "usageVi": "吧 âm nhẹ; đề nghị ở E17/D17, suy đoán/chờ xác nhận ở D19. Không gán định nghĩa chỉ số 吧1 hoặc 吧2.",
       "review": "author-source-checked-draft"
     }
   ],
@@ -441,7 +441,7 @@
       "pinyinOrthographyCandidate": "Tā hé wǒ shuōhuà.",
       "pinyinTeaching": "Tā hé wǒ shuōhuà.",
       "meaningVi": "Anh ấy nói chuyện với tôi.",
-      "contextVi": "Không xác định ngôn ngữ/chủ đề.",
+      "contextVi": "Hai người đối thoại, anh ấy nói với người nói. Không suy ngôn ngữ/chủ đề; 和 cũng có thể nối chủ thể ở cảnh khác.",
       "speechNoteVi": "Ứng viên chính tả thanh gốc; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -461,7 +461,7 @@
       "pinyinOrthographyCandidate": "Wǒ huì xiě Hànzì.",
       "pinyinTeaching": "Wǒ huì xiě Hànzì.",
       "meaningVi": "Tôi biết viết chữ Hán.",
-      "contextVi": "Kỹ năng tự khai, không xác định số chữ.",
+      "contextVi": "Lời tự khai biết viết chữ Hán, không phải kết quả kiểm tra viết.",
       "speechNoteVi": "Ứng viên chính tả thanh gốc; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -481,7 +481,7 @@
       "pinyinOrthographyCandidate": "Wǒ jīntiān néng shàngkè.",
       "pinyinTeaching": "Wǒ jīntiān néng shàngkè.",
       "meaningVi": "Hôm nay tôi có thể tham gia buổi học.",
-      "contextVi": "Điều kiện hôm nay, không suy đã học.",
+      "contextVi": "Trong cảnh hỏi điều kiện hôm nay; nói có thể tham gia, không khẳng định đã tham gia.",
       "speechNoteVi": "Ứng viên chính tả thanh gốc; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -683,7 +683,7 @@
       "pinyinOrthographyCandidate": "Wǒ huì shuō Hànyǔ.",
       "pinyinTeaching": "Wǒ huì shuō Hànyǔ.",
       "meaningVi": "Tôi biết nói tiếng Trung.",
-      "contextVi": "Kỹ năng tự khai giả định.",
+      "contextVi": "Tự khai kỹ năng, không đo mức độ thông thạo hoặc kiểm âm.",
       "speechNoteVi": "Ứng viên chính tả thanh gốc; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -702,7 +702,7 @@
       "pinyinOrthographyCandidate": "Wǒ bù huì shuō Hànyǔ.",
       "pinyinTeaching": "Wǒ bú huì shuō Hànyǔ.",
       "meaningVi": "Tôi không biết nói tiếng Trung.",
-      "contextVi": "Vai khác D02.",
+      "contextVi": "Vai giả định khác D02, tự khai không biết nói tiếng Trung.",
       "speechNoteVi": "不 trước huì thanh 4 thường đọc bú; chính tả giữ bù.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -758,7 +758,7 @@
       "pinyinOrthographyCandidate": "Nǐ zài nǎr shàngxué?",
       "pinyinTeaching": "Nǐ zài nǎr shàngxué?",
       "meaningVi": "Bạn học ở đâu?",
-      "contextVi": "Hỏi nơi/loại trường trong cảnh.",
+      "contextVi": "Trong cảnh giới thiệu bậc học, chấp nhận câu trả lời loại trường; 哪儿 cũng có thể hỏi nơi hoặc tên trường.",
       "speechNoteVi": "Ứng viên chính tả thanh gốc; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -830,7 +830,7 @@
       "pinyinOrthographyCandidate": "Wǒ bù huì xiě Hànzì.",
       "pinyinTeaching": "Wǒ bú huì xiě Hànzì.",
       "meaningVi": "Tôi không biết viết chữ Hán.",
-      "contextVi": "Vai khác E08; không chấm khả năng thật.",
+      "contextVi": "Vai tự khai không biết viết, khác E08; không phải nghiệm thu viết.",
       "speechNoteVi": "不 trước huì thanh 4 thường đọc bú; chính tả giữ bù.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -850,7 +850,7 @@
       "pinyinOrthographyCandidate": "Wǒ dúshū, yě xiě Hànzì.",
       "pinyinTeaching": "Wǒ dúshū, yě xiě Hànzì.",
       "meaningVi": "Tôi đọc sách, cũng viết chữ Hán.",
-      "contextVi": "Trả lời cách học E12.",
+      "contextVi": "Cảnh hỏi cách học, có sách và bài viết chữ Hán; 读书 hiểu đọc sách trong cảnh này. Không áp nghĩa duy nhất nếu thiếu ngữ cảnh.",
       "speechNoteVi": "Ứng viên chính tả thanh gốc; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -937,7 +937,7 @@
       "pinyinOrthographyCandidate": "Bù kěyǐ.",
       "pinyinTeaching": "Bù kěyǐ.",
       "meaningVi": "Không được.",
-      "contextVi": "Từ chối, không nêu lý do.",
+      "contextVi": "Trong lượt đáp riêng khi được xin phép, từ chối, không nêu lý do.",
       "speechNoteVi": "kěyǐ hai thanh 3; âm đầu thường biến thanh 2 khi nói liên tục. Không chấm âm từ văn bản.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -970,7 +970,7 @@
       "pinyinOrthographyCandidate": "Hǎo!",
       "pinyinTeaching": "Hǎo!",
       "meaningVi": "Được!",
-      "contextVi": "Đáp đề nghị; phát ngôn một từ đứng riêng.",
+      "contextVi": "Đáp đồng ý trong hội thoại, phát ngôn một từ đứng riêng; chưa chứng minh gặp thật hay phân loại tất cả câu lược chủ ngữ.",
       "speechNoteVi": "Ứng viên chính tả thanh gốc; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -988,7 +988,7 @@
       "pinyinOrthographyCandidate": "Nǐ shì lǎoshī ba?",
       "pinyinTeaching": "Nǐ shì lǎoshī ba?",
       "meaningVi": "Bạn là giáo viên, đúng không nhỉ?",
-      "contextVi": "Suy đoán chờ xác nhận, không phải đề nghị.",
+      "contextVi": "Người nói đoán đối phương là giáo viên và chờ xác nhận; không xác nhận thân phận.",
       "speechNoteVi": "Ứng viên chính tả thanh gốc; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1022,8 +1022,167 @@
       "pinyinOrthographyCandidate": "Zhège zì zěnme dú?",
       "pinyinTeaching": "Zhège zì zěnme dú?",
       "meaningVi": "Chữ này đọc thế nào?",
-      "contextVi": "Hai vai cùng nhìn một chữ; chữ cần đọc hiện riêng, không chấm khi chưa có vật chỉ.",
+      "contextVi": "Cần vật chỉ cụ thể. R2 ref cases C-A/C-B dùng D24 lịch sự hơn, không lấy bản Pinyin làm đánh giá phát âm.",
       "speechNoteVi": "Ứng viên chính tả thanh gốc; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D22",
+      "tokens": [
+        221,
+        145,
+        219,
+        146,
+        115,
+        "？"
+      ],
+      "hanzi": "我能问你吗？",
+      "pinyinOrthographyCandidate": "Wǒ néng wèn nǐ ma?",
+      "pinyinTeaching": "Wǒ néng wèn nǐ ma?",
+      "meaningVi": "Tôi có thể hỏi bạn không?",
+      "contextVi": "Cùng cảnh xin phép với E16; 能 và 可以 đều phù hợp.",
+      "speechNoteVi": "Giữ thanh gốc theo ứng viên chính tả; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D23",
+      "tokens": [
+        221,
+        102,
+        219,
+        146,
+        254,
+        60,
+        220,
+        115,
+        "？"
+      ],
+      "hanzi": "我可以问你一个问题吗？",
+      "pinyinOrthographyCandidate": "Wǒ kěyǐ wèn nǐ yī gè wèntí ma?",
+      "pinyinTeaching": "Wǒ kěyǐ wèn nǐ yí gè wèntí ma?",
+      "meaningVi": "Tôi có thể hỏi bạn một câu không?",
+      "contextVi": "Mở đầu xin phép; chưa nêu nội dung câu hỏi.",
+      "speechNoteVi": "一 trước gè thanh 4 thường yí trong lời nói; 个 có thể nhẹ. kěyǐ hai thanh 3, âm đầu thường biến thanh 2 khi nói liền; không chấm phát âm từ chữ.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D24",
+      "tokens": [
+        166,
+        "，",
+        281,
+        296,
+        276,
+        42,
+        "？"
+      ],
+      "hanzi": "请问，这个字怎么读？",
+      "pinyinOrthographyCandidate": "Qǐngwèn, zhège zì zěnme dú?",
+      "pinyinTeaching": "Qǐngwèn, zhège zì zěnme dú?",
+      "meaningVi": "Xin hỏi, chữ này đọc thế nào?",
+      "contextVi": "Hai vai cùng thấy thẻ đang chỉ; yêu cầu giúp đọc, không phải hỏi có biết đọc hay không.",
+      "speechNoteVi": "Giữ thanh gốc theo ứng viên chính tả; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D25",
+      "tokens": [
+        146,
+        82,
+        240,
+        135,
+        296,
+        "？"
+      ],
+      "hanzi": "你会写哪些字？",
+      "pinyinOrthographyCandidate": "Nǐ huì xiě nǎxiē zì?",
+      "pinyinTeaching": "Nǐ huì xiě nǎxiē zì?",
+      "meaningVi": "Bạn biết viết những chữ nào?",
+      "contextVi": "Ba thẻ chữ cùng thấy; hỏi lựa chọn cụ thể, không yêu cầu chứng minh viết.",
+      "speechNoteVi": "Giữ thanh gốc theo ứng viên chính tả; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D26",
+      "tokens": [
+        221,
+        82,
+        240,
+        279,
+        111,
+        60,
+        296,
+        "。"
+      ],
+      "hanzi": "我会写这两个字。",
+      "pinyinOrthographyCandidate": "Wǒ huì xiě zhè liǎng gè zì.",
+      "pinyinTeaching": "Wǒ huì xiě zhè liǎng gè zì.",
+      "meaningVi": "Tôi biết viết hai chữ này.",
+      "contextVi": "Người đáp chỉ vào hai thẻ được chọn; câu đứng một mình chưa xác định hai chữ nào.",
+      "speechNoteVi": "Giữ gè theo PDF; có thể nhẹ trong ngữ cảnh nói. Không chấm giọng/âm thanh.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D27",
+      "tokens": [
+        221,
+        188,
+        107,
+        "。"
+      ],
+      "hanzi": "我是老师。",
+      "pinyinOrthographyCandidate": "Wǒ shì lǎoshī.",
+      "pinyinTeaching": "Wǒ shì lǎoshī.",
+      "meaningVi": "Tôi là giáo viên.",
+      "contextVi": "Vai giả định trả lời câu hỏi nghề; không thu nghề thật.",
+      "speechNoteVi": "Giữ thanh gốc theo ứng viên chính tả; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D28",
+      "tokens": [
+        45,
+        "，",
+        221,
+        130,
+        13,
+        145,
+        88,
+        146,
+        "。"
+      ],
+      "hanzi": "对不起，我明天不能见你。",
+      "pinyinOrthographyCandidate": "Duìbuqǐ, wǒ míngtiān bù néng jiàn nǐ.",
+      "pinyinTeaching": "Duìbuqǐ, wǒ míngtiān bù néng jiàn nǐ.",
+      "meaningVi": "Xin lỗi, ngày mai tôi không thể gặp bạn.",
+      "contextVi": "Từ chối đề nghị D17 trong cảnh riêng; không cho biết nguyên nhân.",
+      "speechNoteVi": "Giữ thanh gốc theo ứng viên chính tả; chưa có audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D29",
+      "tokens": [
+        146,
+        145,
+        196,
+        69,
+        115,
+        "？"
+      ],
+      "hanzi": "你能说汉语吗？",
+      "pinyinOrthographyCandidate": "Nǐ néng shuō Hànyǔ ma?",
+      "pinyinTeaching": "Nǐ néng shuō Hànyǔ ma?",
+      "meaningVi": "Bạn có thể nói tiếng Trung không?",
+      "contextVi": "Có thể hỏi năng lực nói, hoặc điều kiện/cho phép theo cảnh; so với D01, không áp nghĩa cứng.",
+      "speechNoteVi": "Giữ thanh gốc theo ứng viên chính tả; chưa có audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
     }
@@ -1365,7 +1524,8 @@
         "D07",
         "D08",
         "D09",
-        "D10"
+        "D10",
+        "D29"
       ],
       "readingCardIds": [
         "P15-R-A",
@@ -1392,7 +1552,8 @@
           "D07",
           "D08",
           "D09",
-          "D10"
+          "D10",
+          "D29"
         ],
         "mode": "script-only",
         "noScore": true
@@ -1404,7 +1565,8 @@
       },
       "contrastIds": [
         "P15-C1",
-        "P15-C2"
+        "P15-C2",
+        "P15-C3"
       ]
     },
     {
@@ -1524,7 +1686,10 @@
         "GC04",
         "GC05",
         "GC06",
-        "GC07"
+        "GC07",
+        "GC08",
+        "GC09",
+        "GC10"
       ],
       "additionalPracticeLineIds": [
         "D11",
@@ -1537,11 +1702,19 @@
         "D18",
         "D19",
         "D20",
-        "D21"
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D28"
       ],
       "readingCardIds": [
         "P16-R-A",
-        "P16-R-B"
+        "P16-R-B",
+        "P16-R-C"
       ],
       "listening": {
         "audio": null,
@@ -1564,7 +1737,14 @@
           "D18",
           "D19",
           "D20",
-          "D21"
+          "D21",
+          "D22",
+          "D23",
+          "D24",
+          "D25",
+          "D26",
+          "D27",
+          "D28"
         ],
         "mode": "script-only",
         "noScore": true
@@ -1576,7 +1756,12 @@
       },
       "contrastIds": [
         "P16-C1",
-        "P16-C2"
+        "P16-C2",
+        "P16-C3"
+      ],
+      "referenceTaskIds": [
+        "P16-REF-A",
+        "P16-REF-B"
       ]
     }
   ],
@@ -1636,7 +1821,7 @@
       "checkpointId": "R1-387-17",
       "lineId": "D18",
       "promptVi": "好！ đứng riêng trong lời đáp có kết cấu chủ–vị hiển ngôn không?",
-      "expectedVi": "Không có kết cấu chủ–vị hiển ngôn; có thể phân tích phát ngôn một từ trong cảnh đáp. Không coi mọi câu lược chủ ngữ là phi chủ–vị; checkpoint vẫn partial.",
+      "expectedVi": "Không có kết cấu chủ–vị hiển ngôn; đây là lời đáp một từ hoàn chỉnh trong cảnh, không đủ để đồng nhất với mọi câu phi chủ–vị. Chỉ rehearsal nhận biết, giữ gap phân loại.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -1647,6 +1832,36 @@
       "lineId": "E15",
       "promptVi": "Câu sau 请问 hỏi dữ kiện cụ thể hay có/không?",
       "expectedVi": "是非问句 với 吗; 请问 không tự làm câu thành 特指问句. Đối chiếu E12.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC08",
+      "checkpointId": "R1-386-07",
+      "lineId": "D25",
+      "promptVi": "哪些 đứng trước 字 hỏi gì?",
+      "expectedVi": "Hỏi những chữ nào trong nhóm đang xét; không tự cho số lượng. D26 nói hai chữ được chỉ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC09",
+      "checkpointId": "R1-387-20",
+      "lineId": "D25",
+      "promptVi": "Cần trả lời có/không hay nêu các chữ?",
+      "expectedVi": "Nêu các chữ cụ thể hoặc chỉ các thẻ trong cảnh. Không thêm 吗 vào mẫu đặc chỉ này.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC10",
+      "checkpointId": "R1-387-17",
+      "lineId": "D27",
+      "promptVi": "So sánh D27 với phát ngôn 好！ ở D18.",
+      "expectedVi": "D27 có chủ ngữ 我 và vị ngữ 是老师 hiển ngôn; D18 là lời đáp một từ đứng riêng. Chưa kết luận mọi phát ngôn rút gọn thuộc 非主谓句.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -1940,6 +2155,154 @@
       "openResponse": true,
       "noteVi": "Đồng ý đề nghị gặp ngày mai, chưa có giờ/nơi.",
       "scorePolicy": "none"
+    },
+    {
+      "id": "P16-X7",
+      "planId": "P16",
+      "askerPrivate": {
+        "kind": "school-opinion",
+        "questionLineIds": [
+          "E13"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "school-opinion",
+        "assessment": "rất tốt"
+      },
+      "fact": {
+        "kind": "school-opinion",
+        "assessment": "rất tốt"
+      },
+      "modelLineIds": [
+        "D14"
+      ],
+      "openResponse": true,
+      "noteVi": "Đánh giá chung, không suy quy mô.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P16-X8",
+      "planId": "P16",
+      "askerPrivate": {
+        "kind": "suggestion",
+        "questionLineIds": [
+          "D17"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "suggestion",
+        "acceptsProposal": false
+      },
+      "fact": {
+        "kind": "suggestion",
+        "acceptsProposal": false
+      },
+      "modelLineIds": [
+        "D28"
+      ],
+      "openResponse": true,
+      "noteVi": "Từ chối đề nghị gặp ngày mai, không suy lý do.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P16-X9",
+      "planId": "P16",
+      "askerPrivate": {
+        "kind": "writing-selection",
+        "questionLineIds": [
+          "D25"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "writing-selection",
+        "selectedCardIds": [
+          "A",
+          "B"
+        ]
+      },
+      "fact": {
+        "kind": "writing-selection",
+        "selectedCardIds": [
+          "A",
+          "B"
+        ]
+      },
+      "modelLineIds": [
+        "D26"
+      ],
+      "openResponse": true,
+      "noteVi": "Chỉ A và B; không chấm câu nói riêng khi thiếu chỉ vật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "items": [
+          {
+            "id": "A",
+            "hanzi": "我",
+            "officialNumber": 221
+          },
+          {
+            "id": "B",
+            "hanzi": "你",
+            "officialNumber": 146
+          },
+          {
+            "id": "C",
+            "hanzi": "他",
+            "officialNumber": 200
+          }
+        ],
+        "contextVi": "Ba thẻ chữ cùng nhìn thấy. Vai đáp chọn riêng đúng hai thẻ theo dữ kiện giả định và chỉ vào chúng khi nói; người hỏi chưa biết cặp. Chỉ đo truyền đạt dữ kiện có hướng dẫn, không đo kỹ năng viết thật."
+      }
+    },
+    {
+      "id": "P16-X10",
+      "planId": "P16",
+      "askerPrivate": {
+        "kind": "writing-selection",
+        "questionLineIds": [
+          "D25"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "writing-selection",
+        "selectedCardIds": [
+          "A",
+          "C"
+        ]
+      },
+      "fact": {
+        "kind": "writing-selection",
+        "selectedCardIds": [
+          "A",
+          "C"
+        ]
+      },
+      "modelLineIds": [
+        "D26"
+      ],
+      "openResponse": true,
+      "noteVi": "Chỉ A và C; cùng câu hỏi và mẫu lời, khác lựa chọn.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "items": [
+          {
+            "id": "A",
+            "hanzi": "我",
+            "officialNumber": 221
+          },
+          {
+            "id": "B",
+            "hanzi": "你",
+            "officialNumber": 146
+          },
+          {
+            "id": "C",
+            "hanzi": "他",
+            "officialNumber": 200
+          }
+        ],
+        "contextVi": "Ba thẻ chữ cùng nhìn thấy. Vai đáp chọn riêng đúng hai thẻ theo dữ kiện giả định và chỉ vào chúng khi nói; người hỏi chưa biết cặp. Chỉ đo truyền đạt dữ kiện có hướng dẫn, không đo kỹ năng viết thật."
+      }
     }
   ],
   "transferPolicy": {
@@ -1948,7 +2311,18 @@
     "audio": null,
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "instructionsVi": "Vai hỏi chỉ thấy loại dữ kiện và mẫu hỏi (guided); giữ fact/model/responderPrivate đến sau lượt. Chấp nhận đáp cùng nghĩa, không chấm nghe/nói từ chữ. Cảnh giả định, không thu thông tin học viên."
+    "instructionsVi": "Vai hỏi chỉ thấy loại dữ kiện và mẫu hỏi (guided); giữ fact/model/responderPrivate đến sau lượt. Chấp nhận đáp cùng nghĩa, không chấm nghe/nói từ chữ. Cảnh giả định, không thu thông tin học viên. R2: thẻ lựa chọn chữ có cùng cảnh công khai, chỉ cặp chọn là riêng tư; chấp nhận chỉ vật/nói rõ chữ tương đương nghĩa, không chấm từ câu mẫu thiếu chỉ vật. Các field speaksChinese/selectedCardIds là dữ kiện tự khai của vai, không phải kết quả thực hiện.",
+    "showBeforeAnswer": [
+      "askerPrivate",
+      "sharedScene"
+    ],
+    "hideBeforeAnswer": [
+      "responderPrivate",
+      "fact",
+      "modelLineIds",
+      "modelHanzi",
+      "expected"
+    ]
   },
   "readingCards": [
     {
@@ -1977,7 +2351,7 @@
         "writesChineseCharacters": true,
         "canAttendToday": false
       },
-      "contextVi": "Hai thông tin tự khai của cùng vai."
+      "contextVi": "Hai lời tự khai của cùng vai; writesChineseCharacters là tự khai biết viết, không phải dữ kiện đã thực hiện bài viết."
     },
     {
       "id": "P16-R-A",
@@ -2006,6 +2380,29 @@
         "acceptsProposal": true
       },
       "contextVi": "A nói câu thứ nhất, B đáp câu thứ hai."
+    },
+    {
+      "id": "P16-R-C",
+      "planId": "P16",
+      "speaker": "A/B",
+      "lineIds": [
+        "D23",
+        "D15",
+        "E15",
+        "D27"
+      ],
+      "speakerByLine": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "facts": {
+        "permission": true,
+        "questionTopic": "thân phận giáo viên",
+        "reportsTeacher": true
+      },
+      "contextVi": "Hội thoại giả định bốn lượt. A xin phép rồi hỏi, B đáp. Không coi thân phận tự khai là bằng chứng ngoài hội thoại."
     }
   ],
   "readingChecks": [
@@ -2049,7 +2446,7 @@
       "id": "RC04",
       "cardId": "P15-R-B",
       "field": "writesChineseCharacters",
-      "promptVi": "B nói mình biết viết chữ Hán không?",
+      "promptVi": "B tự nói mình biết viết chữ Hán không?",
       "expected": true,
       "sourceLineIds": [
         "E08"
@@ -2154,6 +2551,58 @@
       ],
       "mode": "reading-open-fact",
       "scorePolicy": "none"
+    },
+    {
+      "id": "RC13",
+      "cardId": "P16-R-C",
+      "field": "permission",
+      "promptVi": "B có đồng ý cho A hỏi không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D23",
+        "D15"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC14",
+      "cardId": "P16-R-C",
+      "field": "questionTopic",
+      "promptVi": "Sau khi được đồng ý, A hỏi về điều gì?",
+      "expected": "thân phận giáo viên",
+      "sourceLineIds": [
+        "E15"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC15",
+      "cardId": "P16-R-C",
+      "field": "reportsTeacher",
+      "promptVi": "B tự giới thiệu là giáo viên không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D27"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC16",
+      "cardId": "P16-R-C",
+      "field": "teacherName",
+      "promptVi": "Có biết tên giáo viên không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D23",
+        "D15",
+        "E15",
+        "D27"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
     }
   ],
   "readingPolicy": {
@@ -2177,7 +2626,7 @@
     ],
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "noteVi": "null = không có dữ kiện; false là dữ kiện phủ định. Phiếu hai lượt phân biệt A/B, không suy đề nghị đã thực hiện. Chấp nhận câu trả lời đúng nghĩa."
+    "noteVi": "null = không có dữ kiện; false là dữ kiện phủ định. Phiếu hai lượt phân biệt A/B, không suy đề nghị đã thực hiện. Chấp nhận câu trả lời đúng nghĩa. R2: chiếu từng lượt theo speakerByLine; thông tin về nghề/kỹ năng là tự khai, không xác minh ngoài phiếu. Mỗi câu hỏi đọc kiểm dữ kiện, chấp nhận diễn đạt tương đương (kể cả tiếng Việt), không chấm máy."
   },
   "contrastPractice": [
     {
@@ -2229,6 +2678,58 @@
       "promptVi": "Phân biệt yêu cầu, hỏi lịch sự, xin phép, đề nghị và suy đoán.",
       "expectedVi": "E14 yêu cầu; E15 hỏi lịch sự; E16 xin phép; E17 đề nghị; D19 suy đoán. Không áp mỗi từ một chức năng duy nhất.",
       "scorePolicy": "none"
+    },
+    {
+      "id": "P15-C3",
+      "planId": "P15",
+      "lineIds": [
+        "D01",
+        "D29"
+      ],
+      "promptVi": "Trong hai cảnh, hai câu có thể dùng để hỏi khả năng nói tiếng Trung không? Nếu hỏi điều kiện hiện tại, phải hiểu sao?",
+      "expectedVi": "Có thể cùng hỏi khả năng trong cảnh làm quen. D29 cũng có thể hỏi điều kiện/khả năng tại thời điểm cụ thể. Không suy chỉ có một từ đúng mọi cảnh.",
+      "publicContexts": [
+        {
+          "lineId": "D01",
+          "contextVi": "Làm quen, hỏi biết nói tiếng Trung không."
+        },
+        {
+          "lineId": "D29",
+          "contextVi": "Làm quen hoặc hỏi đối phương có thể dùng tiếng Trung trong cuộc trò chuyện này không."
+        }
+      ],
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P16-C3",
+      "planId": "P16",
+      "lineIds": [
+        "E16",
+        "D22",
+        "D15",
+        "D16"
+      ],
+      "promptVi": "Trong cảnh muốn xin phép hỏi, dùng 可以 hay 能? Đáp đồng ý/từ chối mẫu nào?",
+      "expectedVi": "Cả E16/D22 đều phù hợp ở cảnh xin phép; D15/D16 là mẫu đáp có/không trong cảnh, không phải hai cách duy nhất.",
+      "publicContexts": [
+        {
+          "lineId": "E16",
+          "contextVi": "A muốn xin phép B trước khi hỏi."
+        },
+        {
+          "lineId": "D22",
+          "contextVi": "A muốn xin phép B trước khi hỏi."
+        },
+        {
+          "lineId": "D15",
+          "contextVi": "B đồng ý."
+        },
+        {
+          "lineId": "D16",
+          "contextVi": "B không đồng ý."
+        }
+      ],
+      "scorePolicy": "none"
     }
   ],
   "review": {
@@ -2242,7 +2743,7 @@
   },
   "sourceRecheck": {
     "date": "2026-12-08",
-    "mode": "same-author-source-checked-draft-not-independent",
+    "mode": "same-author-r2-source-recheck-not-independent",
     "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
     "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
     "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
@@ -2250,59 +2751,524 @@
     "recognitionRows": 13,
     "sharedWritingRows": 4,
     "strokeCategoryRows": 4,
-    "method": "Actual local SHA-256, text extraction of 17 PDF rows and crop viewed; local PDF356/357/377 recognition/writing text, PDF386 rendered/viewed, PDF387 text, PDF6–8 T06/T12/T13 and ability page 1. Actual 17 CEDICT line readings. Opened 汉典 entries for selected senses (怎么 simplified URL inaccessible, traditional 怎麼 accessible) and 4 simplified stroke codes. No source bytes or crop committed.",
+    "method": "Actual local rehash of three Project sources; exact text coordinate rows PDF80–87 and inspected pinned prior 17-row crop; PDF356/357/377 text (13 reading/4 shared writing), PDF386/387 images and PDF6–8 text + ability p1. Exact 17 CEDICT line recheck; reopened selected 汉典 entries (會,能,可以,說話/说话,怎麼,怎麽樣,请问,读书,吧), search results exact four simplified stroke codes; CNKI 2025 abstract notes semantic overlap (not full article). No source files/crops committed.",
     "limits": [
       "会1/吧1 sense index remains unresolved; not exhaustive dictionary senses.",
       "Pinyin projection compares lexical syllables/tones, not full orthography or audio.",
       "R1-387-17 partial; consulted external grammar text but PDF screenshot inaccessible, not definitive classification. No claim of independent/audio/learner/IME/device/rights/owner approval.",
-      "T06/T12/T13 partial rehearsal, not change 59P/0S/0G."
+      "T06/T12/T13 partial rehearsal, not change 59P/0S/0G.",
+      "Selected dictionary entries reopened, not all 17 online entries; prior external PDF screenshot limitation not resolved. Actual local sources reviewed."
+    ],
+    "sources": [
+      "https://zdic.net/hans/會",
+      "https://zdic.net/hans/能",
+      "https://zdic.net/hans/可以",
+      "https://zdic.net/hans/说话",
+      "https://zdic.net/hans/怎麼",
+      "https://zdic.net/hans/怎麽樣",
+      "https://zdic.net/hans/请问",
+      "https://zdic.net/hans/读书",
+      "https://zdic.net/hans/吧",
+      "https://zdic.net/hans/会",
+      "https://zdic.net/hans/说",
+      "https://zdic.net/hans/可",
+      "https://zdic.net/hans/以",
+      "https://cnki.istiz.org.cn/kcms/detail/detail.aspx?dbcode=CJFQ&dbname=CJFD2025&filename=HZWZ202523033"
     ]
   },
   "authorQa": {
-    "status": "actual-v8-structural-self-check-not-semantic-validation",
+    "status": "actual-v8-r2-structural-self-check-not-semantic-validation",
     "jsonRoundTrip": true,
     "sourceWordRows": 17,
     "recognitionRows": 13,
     "sharedWritingRows": 4,
     "strokeCategoryRows": 4,
-    "lines": 38,
-    "lexicalPinyinProjections": 38,
+    "lines": 46,
+    "oldLinesRetained": 38,
+    "lexicalPinyinProjections": 46,
     "questionKeys": 17,
-    "roleCards": 12,
-    "readingCards": 4,
-    "readingChecks": 12,
-    "grammarChecks": 7,
-    "contrastCases": 4,
-    "negativeControlsRejected": 27,
+    "roleCards": 16,
+    "roleContrastPairs": 8,
+    "referenceCases": 2,
+    "readingCards": 5,
+    "readingChecks": 16,
+    "grammarChecks": 10,
+    "contrastCases": 6,
+    "negativeControlsRejected": 36,
     "negativeControls": [
       "approval",
       "score",
-      "pin",
       "hash",
+      "prior pin",
+      "previous pin",
+      "source row",
       "word order",
-      "locator",
       "future token",
       "Hanzi",
       "Pinyin",
       "sandhi",
+      "stable line",
       "duplicate line",
-      "answer",
-      "duplicate options",
-      "recognition",
+      "stable question",
       "stroke",
-      "audio",
+      "recognition",
       "assignment",
+      "audio",
       "role leak",
-      "role model",
       "role fact",
-      "unsupported",
+      "role wrong model",
+      "role choice",
+      "shared scene",
+      "ref answer",
+      "ref missing",
+      "ref leak",
+      "dialogue turns",
+      "dialogue fact",
       "false vs null",
-      "reading link",
-      "reading leak",
-      "grammar link",
+      "reading unsupported",
+      "reading evidence",
+      "reading exposure",
+      "grammar refs",
+      "contrast missing context",
       "review",
-      "learner evidence"
+      "learner"
     ],
-    "limits": "Actual local Python preflight of preliminary candidate (25/25 controls); final GitHub candidate reassembled and validated in V8 (different wording and extra D10 sandhi correction; not byte-identical to local preflight). Ephemeral, not new CI step or independent linguistic/audio validation."
+    "limits": "Ephemeral V8 check: projected lexical syllables/tones using locally extracted source rows, exact plan/pins, roles and references; not full orthography, independent semantics, audio, or new CI checker."
+  },
+  "referenceTasks": [
+    {
+      "id": "P16-REF-A",
+      "planId": "P16",
+      "questionLineId": "D24",
+      "publicGiven": {
+        "hanzi": "学",
+        "officialNumber": 247
+      },
+      "expectedReading": "xué",
+      "mode": "guided-reference-reading-script",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P16-REF-B",
+      "planId": "P16",
+      "questionLineId": "D24",
+      "publicGiven": {
+        "hanzi": "说",
+        "officialNumber": 196
+      },
+      "expectedReading": "shuō",
+      "mode": "guided-reference-reading-script",
+      "scorePolicy": "none"
+    }
+  ],
+  "referencePolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "questionHanzi",
+      "publicGiven.hanzi"
+    ],
+    "hideBeforeAnswer": [
+      "expectedReading",
+      "pinyin",
+      "sourceLocator"
+    ],
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Chỉ hiện chữ được chỉ và câu hỏi. Sau lượt mới hiện cách đọc mục tiêu theo locator PDF; không chấm phát âm, không tuyên bố hai âm là mọi cách đọc của chữ. Đây là yêu cầu giúp đọc có hướng dẫn, không phải bài nghe."
+  },
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "feeabe5bfab197a847ec80a1ef86bebd0930f8c5fac4332cc6fa61aafc0d290b",
+    "previousGitBlob": "8397effe26ec6ac7d329389c708f012f67d62011f5edd5994d269aac99b7a8cf",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "wordAudit": [
+      {
+        "officialNumber": 237,
+        "decision": "retain-draft",
+        "noteVi": "Loại trường, không tên/lớp/tuổi."
+      },
+      {
+        "officialNumber": 238,
+        "decision": "retain-draft",
+        "noteVi": "Thân phận học sinh tiểu học; không gán tuổi."
+      },
+      {
+        "officialNumber": 292,
+        "decision": "retain-draft",
+        "noteVi": "Trung học; không mặc định một bậc cụ thể THCS/THPT."
+      },
+      {
+        "officialNumber": 293,
+        "decision": "retain-draft",
+        "noteVi": "Học sinh trung học; không suy lớp, tuổi."
+      },
+      {
+        "officialNumber": 209,
+        "decision": "retain-draft",
+        "noteVi": "Nghe là hoạt động; không chứng minh nghe rõ/hiểu hết."
+      },
+      {
+        "officialNumber": 196,
+        "decision": "retain-draft",
+        "noteVi": "Nói; giữ shuō, không gán năng lực nói từ một câu."
+      },
+      {
+        "officialNumber": 197,
+        "decision": "clarified",
+        "noteVi": "PDF386 xếp 说话 vào 离合词. Dùng nguyên cụm; E07 cảnh anh ấy nói với người nghe, 和 cũng có thể nối hai chủ thể trong cảnh khác."
+      },
+      {
+        "officialNumber": 82,
+        "decision": "clarified",
+        "noteVi": "会1 là locator PDF; nghĩa kỹ năng trong E08/D01, không đồng nhất mọi nghĩa từ điển; có vùng chồng lấp 能."
+      },
+      {
+        "officialNumber": 145,
+        "decision": "clarified",
+        "noteVi": "能 có khả năng/điều kiện, cũng có thể nêu cho phép. D29 so với D01 và D22 so với E16 trong cảnh riêng; không cấm 能 khi nói kỹ năng."
+      },
+      {
+        "officialNumber": 219,
+        "decision": "retain-draft",
+        "noteVi": "Động từ hỏi; không mặc định biết nội dung câu hỏi."
+      },
+      {
+        "officialNumber": 220,
+        "decision": "retain-draft",
+        "noteVi": "Danh từ câu hỏi/vấn đề; E11 và D23 cảnh xin hỏi, không suy có trục trặc."
+      },
+      {
+        "officialNumber": 276,
+        "decision": "clarified",
+        "noteVi": "怎么 hỏi cách thức trong E12/D21/D24; cũng có thể hỏi nguyên nhân/tình trạng, không ép chỉ một nghĩa."
+      },
+      {
+        "officialNumber": 277,
+        "decision": "clarified",
+        "noteVi": "怎么样 hỏi đánh giá trong E13, có thể hỏi ý kiến về đề nghị. Không đối lập loại trừ với 怎么."
+      },
+      {
+        "officialNumber": 165,
+        "decision": "retain-draft",
+        "noteVi": "请 yêu cầu/mời, mức lịch sự phụ thuộc tình huống."
+      },
+      {
+        "officialNumber": 166,
+        "decision": "retain-draft",
+        "noteVi": "请问 là mở lời hỏi lịch sự, không quyết định là câu hỏi đặc chỉ."
+      },
+      {
+        "officialNumber": 102,
+        "decision": "clarified",
+        "noteVi": "可以 có thể nêu khả năng/điều kiện/cho phép, hoặc đánh giá. E16/D23 là xin phép vì ngữ cảnh; D22 能 cũng có thể xin phép."
+      },
+      {
+        "officialNumber": 4,
+        "decision": "clarified",
+        "noteVi": "吧 âm nhẹ; đề nghị ở E17/D17, suy đoán/chờ xác nhận ở D19. Không gán định nghĩa chỉ số 吧1 hoặc 吧2."
+      }
+    ],
+    "lineAudit": [
+      {
+        "id": "E01",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E02",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E03",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E04",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E05",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E06",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E07",
+        "decision": "clarified",
+        "noteVi": "Hai người đối thoại, anh ấy nói với người nói. Không suy ngôn ngữ/chủ đề; 和 cũng có thể nối chủ thể ở cảnh khác."
+      },
+      {
+        "id": "E08",
+        "decision": "clarified",
+        "noteVi": "Lời tự khai biết viết chữ Hán, không phải kết quả kiểm tra viết."
+      },
+      {
+        "id": "E09",
+        "decision": "clarified",
+        "noteVi": "Trong cảnh hỏi điều kiện hôm nay; nói có thể tham gia, không khẳng định đã tham gia."
+      },
+      {
+        "id": "E10",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E11",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E12",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E13",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E14",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E15",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E16",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "E17",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D01",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D02",
+        "decision": "clarified",
+        "noteVi": "Tự khai kỹ năng, không đo mức độ thông thạo hoặc kiểm âm."
+      },
+      {
+        "id": "D03",
+        "decision": "clarified",
+        "noteVi": "Vai giả định khác D02, tự khai không biết nói tiếng Trung."
+      },
+      {
+        "id": "D04",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D05",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D06",
+        "decision": "clarified",
+        "noteVi": "Trong cảnh giới thiệu bậc học, chấp nhận câu trả lời loại trường; 哪儿 cũng có thể hỏi nơi hoặc tên trường."
+      },
+      {
+        "id": "D07",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D08",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D09",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D10",
+        "decision": "clarified",
+        "noteVi": "Vai tự khai không biết viết, khác E08; không phải nghiệm thu viết."
+      },
+      {
+        "id": "D11",
+        "decision": "clarified",
+        "noteVi": "Cảnh hỏi cách học, có sách và bài viết chữ Hán; 读书 hiểu đọc sách trong cảnh này. Không áp nghĩa duy nhất nếu thiếu ngữ cảnh."
+      },
+      {
+        "id": "D12",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D13",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D14",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D15",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D16",
+        "decision": "clarified",
+        "noteVi": "Trong lượt đáp riêng khi được xin phép, từ chối, không nêu lý do."
+      },
+      {
+        "id": "D17",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D18",
+        "decision": "clarified",
+        "noteVi": "Đáp đồng ý trong hội thoại, phát ngôn một từ đứng riêng; chưa chứng minh gặp thật hay phân loại tất cả câu lược chủ ngữ."
+      },
+      {
+        "id": "D19",
+        "decision": "clarified",
+        "noteVi": "Người nói đoán đối phương là giáo viên và chờ xác nhận; không xác nhận thân phận."
+      },
+      {
+        "id": "D20",
+        "decision": "retain-draft",
+        "noteVi": "Đối chiếu chữ, âm tiết/thanh gốc, ngữ nghĩa trong cảnh đã chọn; giữ nguyên mẫu/ID, chưa audio."
+      },
+      {
+        "id": "D21",
+        "decision": "clarified",
+        "noteVi": "Cần vật chỉ cụ thể. R2 ref cases C-A/C-B dùng D24 lịch sự hơn, không lấy bản Pinyin làm đánh giá phát âm."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q02",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q03",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q06",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q07",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q08",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q09",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q10",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q11",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q12",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q13",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q14",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q15",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q16",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      },
+      {
+        "id": "Q17",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Câu nhận diện mục từ/cách đọc đã nêu, không đo phân biệt toàn bộ nghĩa."
+      }
+    ],
+    "limits": [
+      "Same-author review, not independent. 吧1/会1 sense-index unresolved.",
+      "R1-387-17 still partial; distinction overt structure only, no definitive classification of all ellipsis.",
+      "No listening/production/device/learner/owner/rights/IME approval. No expansion of 59P/0S/0G."
+    ]
   }
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P15/P16 R2 modal overlap and request dialogue
+
+[R2](docs/HSK1_SEQUENCE_P15_P16.md#10-r2--rà-soát-năng-lực-và-lời-đề-nghị): 17/13/4 rows, 4 stroke codes, 46 lines/17 stable keys (38 old), 46 lexical Pinyin projections, 16 roles/8 contrast pairs, 2 guided character-reference cases, 5 reading/16 checks, 10 R1 checks, 6 context contrasts, 36 V8 rejects. 191/300 initial content, not approval. #906/#907 exact test jobs PASS; full browser completion not established; R2 CI pending. Next P17/P18 after CI. No runtime/import/approval/merge/deploy.
+
 ## 2026-12-08 — HSK1 P15/P16 school levels and requests draft
 
 [Lessons](docs/HSK1_SEQUENCE_P15_P16.md) / [JSON](docs/HSK1_SEQUENCE_P15_P16.json): 17/13/4 source rows, 4 stroke codes, 38 lines/17 keys, 38 lexical Pinyin projections, 12 roles/5 contrast pairs, 4 reading/12 checks, 7 R1 checks, 4 context contrasts, 27 V8 rejects. 191/300 initial content, not approval. #904/#905 exact test/browser PASS; new CI pending. Next R2, no runtime/import/approval/merge/deploy.
