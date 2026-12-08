@@ -1,6 +1,6 @@
 {
   "format": "pvt-hsk1-sequence-lesson-draft-v1",
-  "status": "author-draft-not-imported",
+  "status": "author-reviewed-draft-not-imported",
   "approved": false,
   "scorePolicy": "none",
   "baselineCommit": "c50d5c251e60fe5c11ff0a9ed05668c0f53e53c533890ab3df743bdb2ef4c395",
@@ -38,7 +38,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/早饭",
       "meaningVi": "Bữa sáng.",
-      "usageVi": "吃早饭 là ăn sáng; không mặc định giờ/món.",
+      "usageVi": "吃早饭 là ăn sáng; 早上 là buổi sáng, không mặc định giờ/món/người cùng ăn.",
       "review": "author-source-checked-draft"
     },
     {
@@ -56,7 +56,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/午饭",
       "meaningVi": "Bữa trưa.",
-      "usageVi": "Không đồng nhất 午饭 với 中午 (buổi trưa); có thể ăn ở nhiều nơi.",
+      "usageVi": "午饭 là bữa trưa, 中午 là buổi trưa; D40 hỏi nơi và E02/D11 đáp, không mặc định giờ.",
       "review": "author-source-checked-draft"
     },
     {
@@ -74,7 +74,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/晚饭",
       "meaningVi": "Bữa tối.",
-      "usageVi": "Không đồng nhất 晚饭 với 晚上 (buổi tối); không mặc định giờ.",
+      "usageVi": "晚饭 là bữa tối, 晚上 là buổi tối; D41–43 luyện người cùng ăn, không mặc định giờ/món.",
       "review": "author-source-checked-draft"
     },
     {
@@ -92,7 +92,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/米饭",
       "meaningVi": "Cơm (gạo đã nấu).",
-      "usageVi": "米饭 chỉ món cơm, 饭 còn chỉ bữa; không suy loại gạo, khẩu phần.",
+      "usageVi": "Cơm đã nấu, khác 饭 có thể là bữa ăn. Không suy loại gạo, lượng hoặc món kèm.",
       "review": "author-source-checked-draft"
     },
     {
@@ -110,7 +110,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/面包",
       "meaningVi": "Bánh mì.",
-      "usageVi": "Không riêng bánh mì kẹp kiểu Việt Nam; phân biệt 包子.",
+      "usageVi": "Bánh mì theo nghĩa bread, không mặc định bánh mì kẹp Việt Nam hoặc nhân.",
       "review": "author-source-checked-draft"
     },
     {
@@ -129,7 +129,7 @@
       "chineseDictionaryUrl": "https://zdic.net/hans/面条",
       "chineseDictionaryStatus": "base form 面条 checked; direct 儿 form unavailable",
       "meaningVi": "Mì sợi.",
-      "usageVi": "Dạng nhi hóa của 面条, r gắn tiáo, không thêm âm tiết ér. Không suy có nước dùng, loại bột hoặc cách nấu. 汉典 trực tiếp dạng 儿 không mở được, đối chiếu 面条 và CEDICT.",
+      "usageVi": "Nhi hóa của 面条, r gắn tiáo, không thêm âm tiết ér. Không suy nước dùng/cách nấu/loại bột. Dạng trực tiếp 汉典 còn chưa mở lại được; giữ CEDICT và đối chiếu dạng gốc trước.",
       "review": "author-source-checked-draft"
     },
     {
@@ -147,7 +147,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/包子",
       "meaningVi": "Bánh bao.",
-      "usageVi": "Thường bánh bột hấp có nhân; không suy nhân, kích cỡ hoặc có thịt; zi nhẹ.",
+      "usageVi": "Bánh bột hấp có nhân theo CEDICT; không suy loại nhân/thịt, kích cỡ; zi nhẹ.",
       "review": "author-source-checked-draft"
     },
     {
@@ -165,7 +165,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/饺子",
       "meaningVi": "Sủi cảo.",
-      "usageVi": "Món vỏ bột bọc nhân, thường luộc nhưng cũng có cách chế biến khác; không suy nhân/thịt. zi nhẹ.",
+      "usageVi": "Món vỏ bột bọc nhân, có thể chế biến theo nhiều cách; không suy nhân/thịt hoặc nhất thiết luộc. zi nhẹ.",
       "review": "author-source-checked-draft"
     },
     {
@@ -183,7 +183,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/苹果",
       "meaningVi": "Quả táo.",
-      "usageVi": "Món quả trong cảnh, không dùng mục tên công ty CEDICT dòng 96853.",
+      "usageVi": "Quả táo, một loại trái cây. Không dùng mục tên công ty CEDICT 96853.",
       "review": "author-source-checked-draft"
     },
     {
@@ -201,7 +201,7 @@
       },
       "chineseDictionaryStatus": "direct lookup unavailable; exact CEDICT used",
       "meaningVi": "Trái cây.",
-      "usageVi": "Danh từ loại; 苹果 là ví dụ, không đồng nhất mọi 水果 với táo. 汉典 trực tiếp không mở được.",
+      "usageVi": "Danh từ chung chỉ trái cây, không xác định táo hoặc loại quả; 汉典 trực tiếp vẫn lỗi, giữ exact CEDICT.",
       "review": "author-source-checked-draft"
     },
     {
@@ -219,7 +219,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/好吃",
       "meaningVi": "Ngon, ngon miệng.",
-      "usageVi": "Nhận xét vị theo người nói, không suy dinh dưỡng hoặc mọi người thích. Không dạy hàochī (ham ăn, dòng 30159).",
+      "usageVi": "Đánh giá vị ngon theo người nói. Không suy dinh dưỡng hoặc mọi người thích; hàochī ngoài bài (CEDICT 30159).",
       "review": "author-source-checked-draft"
     },
     {
@@ -237,7 +237,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/做饭",
       "meaningVi": "Nấu ăn, chuẩn bị bữa ăn.",
-      "usageVi": "Ô POS trống theo PDF. Cụm động–tân, không gán checkpoint 离合词 mới; không suy món đã nấu hay khả năng thật. Pinyin tách đúng PDF.",
+      "usageVi": "POS nguồn trống, giữ null. Cụm động–tân zuò fàn, không gán checkpoint 离合词; 会做饭 tự khai khả năng, 正在做饭 hoạt động, không suy đã xong.",
       "review": "author-source-checked-draft"
     },
     {
@@ -253,10 +253,11 @@
         "line": 9180,
         "readingRaw": "zuo4"
       },
-      "chineseDictionaryStatus": "direct lookup unavailable; exact CEDICT used",
+      "chineseDictionaryStatus": "direct lookup accessed R2, selected senses",
       "meaningVi": "Làm, chế biến.",
-      "usageVi": "做包子/做饺子 trong cảnh chế biến; 做 là động từ nghĩa rộng, không đồng nhất với nấu ăn. 汉典 trực tiếp không mở được.",
-      "review": "author-source-checked-draft"
+      "usageVi": "Động từ nghĩa rộng làm/chế biến; 做包子/做饺子 ở cảnh làm món. 汉典 truy cập được R2, xác nhận nghĩa làm hoạt động/sản xuất, không mở các nghĩa cấp sau.",
+      "review": "author-source-checked-draft",
+      "chineseDictionaryUrl": "https://zdic.net/hans/做"
     },
     {
       "officialNumber": 67,
@@ -273,7 +274,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/还",
       "meaningVi": "Còn, thêm, cũng.",
-      "usageVi": "Trong bài nêu bổ sung: 还想/还喜欢/还会; 也 có vùng chồng lấp, không buộc quy tắc cùng/khác chủ ngữ tuyệt đối. Không dạy huán (trả lại), chưa phân giải đầy đủ chỉ số 还1.",
+      "usageVi": "Trong bài hái bổ sung điều khác; 还想/还喜欢/还会. 也 nêu tương đồng/bổ sung, có thể chồng lấp cùng chủ ngữ. Không gán chỉ số 还1 theo số thứ tự mục 汉典, không mở huán hoặc nghĩa còn đang.",
       "review": "author-source-checked-draft"
     },
     {
@@ -291,7 +292,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/一点儿",
       "meaningVi": "Một chút, một ít.",
-      "usageVi": "Trong V + 一点儿 + danh từ nêu lượng nhỏ, không định lượng. PDF yìdiǎnr, CEDICT thanh gốc yi1; ứng viên yīdiǎnr và luyện yìdiǎnr, nhi hóa không thêm âm tiết.",
+      "usageVi": "V + 一点儿 + danh từ nêu lượng nhỏ; D46 有 + 一点儿 + 米饭 là có một ít cơm, không phải phó từ mức độ. A + 一点儿 trong cảnh so sánh nêu chênh lệch. PDF yìdiǎnr vs CEDICT yi1 dian3 r5; ứng viên yīdiǎnr, lớp luyện yìdiǎnr.",
       "review": "author-source-checked-draft"
     },
     {
@@ -309,7 +310,7 @@
       },
       "chineseDictionaryUrl": "https://zdic.net/hans/有點兒",
       "meaningVi": "Hơi, có phần.",
-      "usageVi": "Trước tính từ trong mẫu đánh giá mức độ nhẹ, thường điều không như ý, không tuyệt đối luôn tiêu cực. Khác lượng 一点儿 + danh từ; không coi mọi 有 + 一点儿 + danh từ là phó từ.",
+      "usageVi": "Phó từ trước tính từ nêu mức độ nhẹ, thường điều không như ý, không luôn tiêu cực. PDF386 ghi 有（一）点儿: dạng có 一 cũng dùng trước vị ngữ (D47); phân biệt D46 有 + lượng + danh từ. Không tự gán mọi chuỗi 有一点儿 là phó từ.",
       "review": "author-source-checked-draft"
     }
   ],
@@ -370,7 +371,7 @@
       "pinyinOrthographyCandidate": "Wǒ wǎnshang chī wǎnfàn.",
       "pinyinTeaching": "Wǒ wǎnshang chī wǎnfàn.",
       "meaningVi": "Tôi ăn tối vào buổi tối.",
-      "contextVi": "Nêu buổi, không suy giờ/món.",
+      "contextVi": "Nêu buổi và bữa tối, câu minh họa phân biệt 晚上/晚饭; hơi lặp ý trong hội thoại tự nhiên, không dùng làm mẫu trả lời bắt buộc.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -531,7 +532,7 @@
       "pinyinOrthographyCandidate": "Zhège bāozi hěn hǎochī.",
       "pinyinTeaching": "Zhège bāozi hěn hǎochī.",
       "meaningVi": "Cái bánh bao này ngon.",
-      "contextVi": "Đánh giá chủ quan, 很 trong câu tính từ.",
+      "contextVi": "Nhận xét vị ngon chủ quan; 很 trong mẫu tính từ không luôn nhấn mức rất mạnh.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -635,7 +636,7 @@
       "pinyinOrthographyCandidate": "Zhège bāozi yǒudiǎnr dà.",
       "pinyinTeaching": "Zhège bāozi yǒudiǎnr dà.",
       "meaningVi": "Cái bánh bao này hơi to.",
-      "contextVi": "Cảnh người nói muốn cái nhỏ hơn, đánh giá mức độ; không suy kích thước thật.",
+      "contextVi": "Cảnh người nói muốn bánh bao vừa cỡ, báo hơi to; không suy kích thước thật.",
       "speechNoteVi": "Nhi hóa: r gắn âm trước, không đọc thêm âm tiết; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate",
@@ -824,7 +825,7 @@
       "pinyinOrthographyCandidate": "Nǐ zài xuéxiào chī wǔfàn ma?",
       "pinyinTeaching": "Nǐ zài xuéxiào chī wǔfàn ma?",
       "meaningVi": "Bạn ăn trưa ở trường phải không?",
-      "contextVi": "Hỏi nơi, không suy lịch thật.",
+      "contextVi": "Hỏi xác nhận nơi; D40 hỏi mở để bên đáp tự nêu nơi.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -968,7 +969,7 @@
       "pinyinOrthographyCandidate": "Wǒ de Zhōngguó péngyou xǐhuan chī jiǎozi.",
       "pinyinTeaching": "Wǒ de Zhōngguó péngyou xǐhuan chī jiǎozi.",
       "meaningVi": "Bạn người Trung Quốc của tôi thích ăn sủi cảo.",
-      "contextVi": "Nhân vật giả định, không đại diện toàn bộ người Trung Quốc.",
+      "contextVi": "Một người bạn Trung Quốc giả định; không đại diện tập quán toàn dân.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -989,7 +990,7 @@
       "pinyinOrthographyCandidate": "Wǒ de Zhōngguó péngyou xǐhuan hē chá.",
       "pinyinTeaching": "Wǒ de Zhōngguó péngyou xǐhuan hē chá.",
       "meaningVi": "Bạn người Trung Quốc của tôi thích uống trà.",
-      "contextVi": "Cùng nhân vật trong phiếu; không suy tập quán phổ quát.",
+      "contextVi": "Cùng nhân vật giả định trong phiếu R-D.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1084,7 +1085,7 @@
       "pinyinOrthographyCandidate": "Nǐ de māma xǐhuan chī jiǎozi ma?",
       "pinyinTeaching": "Nǐ de māma xǐhuan chī jiǎozi ma?",
       "meaningVi": "Mẹ bạn thích ăn sủi cảo không?",
-      "contextVi": "Hỏi người thân giả định.",
+      "contextVi": "Người thân trong vai; có thể lược 的 trong cách nói thân thuộc, không ép chuỗi 你的妈妈.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1204,7 +1205,7 @@
       "pinyinOrthographyCandidate": "Nǐ juéde zhège bāozi zěnmeyàng?",
       "pinyinTeaching": "Nǐ juéde zhège bāozi zěnmeyàng?",
       "meaningVi": "Bạn thấy cái bánh bao này thế nào?",
-      "contextVi": "Hỏi nhận xét trong cảnh chỉ một cái bánh bao.",
+      "contextVi": "Cảnh hai vai cùng chỉ một bánh bao; hỏi nhận xét mở. Trong thẻ mới, B giữ nhận xét về cỡ, không yêu cầu đáp về vị.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1264,7 +1265,7 @@
       "pinyinOrthographyCandidate": "Māma huì zuò fàn, bàba yě huì zuò fàn.",
       "pinyinTeaching": "Māma huì zuò fàn, bàba yě huì zuò fàn.",
       "meaningVi": "Mẹ biết nấu ăn, bố cũng biết nấu ăn.",
-      "contextVi": "Hai chủ thể cùng kỹ năng tự khai.",
+      "contextVi": "A kể khả năng của mẹ/bố giả định, không phải quan sát thực hành.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1286,7 +1287,7 @@
       "pinyinOrthographyCandidate": "Māma huì zuò fàn, hái huì zuò bāozi.",
       "pinyinTeaching": "Māma huì zuò fàn, hái huì zuò bāozi.",
       "meaningVi": "Mẹ biết nấu ăn, còn biết làm bánh bao.",
-      "contextVi": "Thêm kỹ năng cùng chủ thể.",
+      "contextVi": "A bổ sung khả năng của mẹ; chủ ngữ được lược ở vế 还.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1363,7 +1364,7 @@
       "pinyinOrthographyCandidate": "Wǒ xǐhuan chī bāozi, yě xǐhuan chī jiǎozi.",
       "pinyinTeaching": "Wǒ xǐhuan chī bāozi, yě xǐhuan chī jiǎozi.",
       "meaningVi": "Tôi thích ăn bánh bao, cũng thích ăn sủi cảo.",
-      "contextVi": "也 cùng chủ thể cũng tự nhiên, đối chiếu E14.",
+      "contextVi": "也 cũng dùng hai vế cùng chủ ngữ. Ôn đối chiếu checkpoint R1-388-02 đã học, không chuyển vào P22.",
       "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
@@ -1401,8 +1402,240 @@
       "pinyinOrthographyCandidate": "Wǒ yào xiǎo yīdiǎnr de bāozi.",
       "pinyinTeaching": "Wǒ yào xiǎo yìdiǎnr de bāozi.",
       "meaningVi": "Tôi muốn bánh bao nhỏ hơn một chút.",
-      "contextVi": "Cảnh so với cái đang chỉ; mẫu A + 一点儿 ôn so sánh mức độ, không dạy checkpoint mới.",
+      "contextVi": "Cảnh chỉ bánh bao tham chiếu và chọn cái nhỏ hơn một chút; chưa giới thiệu hệ so sánh đầy đủ.",
       "speechNoteVi": "Biến điệu dạy tách lớp thanh gốc; 一 trước thanh 3/1 thường yì, trước thanh 4 yí; 不 trước thanh 4 bú.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D40",
+      "tokens": [
+        146,
+        272,
+        134,
+        21,
+        224,
+        "？"
+      ],
+      "hanzi": "你在哪儿吃午饭？",
+      "pinyinOrthographyCandidate": "Nǐ zài nǎr chī wǔfàn?",
+      "pinyinTeaching": "Nǐ zài nǎr chī wǔfàn?",
+      "meaningVi": "Bạn ăn trưa ở đâu?",
+      "contextVi": "Hỏi nơi mở, đáp E02 hoặc D11.",
+      "speechNoteVi": "Nhi hóa: r gắn vần, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D41",
+      "tokens": [
+        146,
+        78,
+        181,
+        21,
+        216,
+        "？"
+      ],
+      "hanzi": "你和谁吃晚饭？",
+      "pinyinOrthographyCandidate": "Nǐ hé shéi chī wǎnfàn?",
+      "pinyinTeaching": "Nǐ hé shéi chī wǎnfàn?",
+      "meaningVi": "Bạn ăn tối cùng ai?",
+      "contextVi": "Cảnh giả định; PDF 谁 shéi/shuí, chọn shéi trong mẫu, không ép âm duy nhất.",
+      "speechNoteVi": "PDF shéi/shuí; shéi chỉ mẫu, không chấm âm duy nhất.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D42",
+      "tokens": [
+        221,
+        78,
+        114,
+        21,
+        216,
+        "。"
+      ],
+      "hanzi": "我和妈妈吃晚饭。",
+      "pinyinOrthographyCandidate": "Wǒ hé māma chī wǎnfàn.",
+      "pinyinTeaching": "Wǒ hé māma chī wǎnfàn.",
+      "meaningVi": "Tôi ăn tối cùng mẹ.",
+      "contextVi": "Người cùng ăn, không suy giờ/nơi/món.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D43",
+      "tokens": [
+        221,
+        78,
+        3,
+        21,
+        216,
+        "。"
+      ],
+      "hanzi": "我和爸爸吃晚饭。",
+      "pinyinOrthographyCandidate": "Wǒ hé bàba chī wǎnfàn.",
+      "pinyinTeaching": "Wǒ hé bàba chī wǎnfàn.",
+      "meaningVi": "Tôi ăn tối cùng bố.",
+      "contextVi": "Dữ kiện khác D42.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D44",
+      "tokens": [
+        221,
+        272,
+        299,
+        8,
+        "。"
+      ],
+      "hanzi": "我在做包子。",
+      "pinyinOrthographyCandidate": "Wǒ zài zuò bāozi.",
+      "pinyinTeaching": "Wǒ zài zuò bāozi.",
+      "meaningVi": "Tôi đang làm bánh bao.",
+      "contextVi": "Đáp D35 hỏi hiện tại, khác D36 đang làm sủi cảo.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D45",
+      "tokens": [
+        281,
+        8,
+        265,
+        234,
+        "。"
+      ],
+      "hanzi": "这个包子有点儿小。",
+      "pinyinOrthographyCandidate": "Zhège bāozi yǒudiǎnr xiǎo.",
+      "pinyinTeaching": "Zhège bāozi yǒudiǎnr xiǎo.",
+      "meaningVi": "Cái bánh bao này hơi nhỏ.",
+      "contextVi": "Trong cảnh mong bánh bao vừa cỡ; nhận xét chủ quan.",
+      "speechNoteVi": "Nhi hóa: r gắn vần, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D46",
+      "tokens": [
+        221,
+        263,
+        256,
+        125,
+        "。"
+      ],
+      "hanzi": "我有一点儿米饭。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu yīdiǎnr mǐfàn.",
+      "pinyinTeaching": "Wǒ yǒu yìdiǎnr mǐfàn.",
+      "meaningVi": "Tôi có một ít cơm.",
+      "contextVi": "有 động từ sở hữu + lượng 一点儿 + 米饭. Không phải phó từ 有点儿.",
+      "speechNoteVi": "一 trước thanh 3 thường yì; giữ thanh gốc ứng viên.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D47",
+      "tokens": [
+        281,
+        8,
+        263,
+        256,
+        25,
+        "。"
+      ],
+      "hanzi": "这个包子有一点儿大。",
+      "pinyinOrthographyCandidate": "Zhège bāozi yǒu yīdiǎnr dà.",
+      "pinyinTeaching": "Zhège bāozi yǒu yìdiǎnr dà.",
+      "meaningVi": "Cái bánh bao này hơi to.",
+      "contextVi": "PDF386 有（一）点儿: toàn cụm làm phó từ mức độ, không phải 有 sở hữu; token locator dùng 263+256, không gán phân tích cú pháp theo ranh giới token. Ranh giới Pinyin cụm dài là ứng viên, chưa chứng nhận.",
+      "speechNoteVi": "一 trước thanh 3 thường yì; giữ thanh gốc ứng viên.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D48",
+      "tokens": [
+        146,
+        233,
+        77,
+        182,
+        "？"
+      ],
+      "hanzi": "你想喝什么？",
+      "pinyinOrthographyCandidate": "Nǐ xiǎng hē shénme?",
+      "pinyinTeaching": "Nǐ xiǎng hē shénme?",
+      "meaningVi": "Bạn muốn uống gì?",
+      "contextVi": "Hỏi lựa chọn đồ uống, không lượng cụ thể.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D49",
+      "tokens": [
+        221,
+        233,
+        77,
+        256,
+        17,
+        "。"
+      ],
+      "hanzi": "我想喝一点儿茶。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng hē yīdiǎnr chá.",
+      "pinyinTeaching": "Wǒ xiǎng hē yìdiǎnr chá.",
+      "meaningVi": "Tôi muốn uống một chút trà.",
+      "contextVi": "Cùng lượng mô tả nhỏ, khác nước D30.",
+      "speechNoteVi": "一 trước thanh 3 thường yì; giữ thanh gốc ứng viên.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D50",
+      "tokens": [
+        114,
+        225,
+        77,
+        17,
+        "，",
+        67,
+        225,
+        21,
+        8,
+        "。"
+      ],
+      "hanzi": "妈妈喜欢喝茶，还喜欢吃包子。",
+      "pinyinOrthographyCandidate": "Māma xǐhuan hē chá, hái xǐhuan chī bāozi.",
+      "pinyinTeaching": "Māma xǐhuan hē chá, hái xǐhuan chī bāozi.",
+      "meaningVi": "Mẹ thích uống trà, còn thích ăn bánh bao.",
+      "contextVi": "Sở thích của một vai gia đình, không suy cộng đồng.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D51",
+      "tokens": [
+        3,
+        225,
+        21,
+        127,
+        "，",
+        253,
+        225,
+        77,
+        17,
+        "。"
+      ],
+      "hanzi": "爸爸喜欢吃面条儿，也喜欢喝茶。",
+      "pinyinOrthographyCandidate": "Bàba xǐhuan chī miàntiáor, yě xǐhuan hē chá.",
+      "pinyinTeaching": "Bàba xǐhuan chī miàntiáor, yě xǐhuan hē chá.",
+      "meaningVi": "Bố thích ăn mì sợi, cũng thích uống trà.",
+      "contextVi": "Sở thích một vai, 也 ôn mẫu song song đã học.",
+      "speechNoteVi": "Nhi hóa: r gắn vần, chưa audio.",
       "lineKind": "utterance",
       "orthographyStatus": "author-rule-aligned-candidate"
     }
@@ -1866,7 +2099,11 @@
         "D15",
         "D16",
         "D17",
-        "D18"
+        "D18",
+        "D40",
+        "D41",
+        "D42",
+        "D43"
       ],
       "readingLineIds": [
         "R01",
@@ -1880,7 +2117,9 @@
         "P21-R-A",
         "P21-R-B",
         "P21-R-C",
-        "P21-R-D"
+        "P21-R-D",
+        "P21-R-E",
+        "P21-R-F"
       ],
       "listening": {
         "audio": null,
@@ -1910,7 +2149,11 @@
           "D15",
           "D16",
           "D17",
-          "D18"
+          "D18",
+          "D40",
+          "D41",
+          "D42",
+          "D43"
         ],
         "mode": "script-only",
         "noScore": true
@@ -1924,7 +2167,8 @@
         "P21-C1",
         "P21-C2",
         "P21-C3",
-        "P21-C4"
+        "P21-C4",
+        "P21-C5"
       ]
     },
     {
@@ -2010,7 +2254,12 @@
         "GC04",
         "GC05",
         "GC06",
-        "GC07"
+        "GC07",
+        "GC08",
+        "GC09",
+        "GC10",
+        "GC11",
+        "GC12"
       ],
       "additionalPracticeLineIds": [
         "D19",
@@ -2033,7 +2282,15 @@
         "D36",
         "D37",
         "D38",
-        "D39"
+        "D39",
+        "D44",
+        "D45",
+        "D46",
+        "D47",
+        "D48",
+        "D49",
+        "D50",
+        "D51"
       ],
       "readingLineIds": [
         "R07",
@@ -2045,7 +2302,11 @@
         "P22-R-A",
         "P22-R-B",
         "P22-R-C",
-        "P22-R-D"
+        "P22-R-D",
+        "P22-R-E",
+        "P22-R-F",
+        "P22-R-G",
+        "P22-R-H"
       ],
       "listening": {
         "audio": null,
@@ -2078,7 +2339,15 @@
           "D36",
           "D37",
           "D38",
-          "D39"
+          "D39",
+          "D44",
+          "D45",
+          "D46",
+          "D47",
+          "D48",
+          "D49",
+          "D50",
+          "D51"
         ],
         "mode": "script-only",
         "noScore": true
@@ -2092,7 +2361,9 @@
         "P22-C1",
         "P22-C2",
         "P22-C3",
-        "P22-C4"
+        "P22-C4",
+        "P22-C5",
+        "P22-C6"
       ]
     }
   ],
@@ -2160,9 +2431,59 @@
     {
       "id": "GC07",
       "checkpointId": "R1-388-03",
-      "lineId": "D37",
-      "promptVi": "So E14 và mẫu dùng 也?",
-      "expectedVi": "Cả hai có thể bổ sung sở thích cùng chủ ngữ; không phân biệt cứng theo số chủ ngữ. D32 dùng 也 với hai người.",
+      "lineId": "E14",
+      "promptVi": "Đối chiếu mẫu 还 ở E14 với mẫu 也 đã học ở D37.",
+      "expectedVi": "Cả hai có thể bổ sung sở thích cùng chủ ngữ. R1-388-03 kiểm mẫu 还 của E14; D37 chỉ ôn R1-388-02, không thêm checkpoint.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC08",
+      "checkpointId": "R1-386-15",
+      "lineId": "D46",
+      "promptVi": "有一点儿米饭 có phải phó từ chỉ mức độ không?",
+      "expectedVi": "Không trong câu này: 有 là động từ, 一点儿米饭 là lượng + danh từ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC09",
+      "checkpointId": "R1-386-15",
+      "lineId": "D47",
+      "promptVi": "有一点儿大 và 有点儿大 khác gì trong cảnh?",
+      "expectedVi": "Cùng có thể nêu hơi to; PDF386 有（一）点儿. Không phân tích là sở hữu. Ranh giới token chỉ locator, không chứng nhận chính tả.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC10",
+      "checkpointId": "R1-386-15",
+      "lineId": "D45",
+      "promptVi": "有点儿小 có nghĩa thiếu bao nhiêu cm không?",
+      "expectedVi": "Không; nhận xét mức hơi nhỏ theo người nói. D39 小一点儿 nêu mức so với bánh tham chiếu.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC11",
+      "checkpointId": "R1-386-19",
+      "lineId": "D50",
+      "promptVi": "还 bổ sung sở thích nào?",
+      "expectedVi": "Mẹ thích uống trà, còn thích ăn bánh bao; không suy lần ăn/uống đã thực hiện.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC12",
+      "checkpointId": "R1-388-03",
+      "lineId": "D50",
+      "promptVi": "Chủ ngữ ở vế 还喜欢吃包子 là ai?",
+      "expectedVi": "妈妈 ở vế trước, được lược ở vế sau; D51 也 là mẫu ôn R1-388-02, không thêm checkpoint.",
       "mode": "guided-written-grammar",
       "status": "draft",
       "scorePolicy": "none"
@@ -2562,6 +2883,256 @@
       "sharedScene": {
         "contextVi": "Trước đó B đã chọn đồ ăn; A hỏi còn muốn thêm gì. Không nêu lựa chọn trước hoặc phần thêm."
       }
+    },
+    {
+      "id": "P21-X9",
+      "planId": "P21",
+      "askerPrivate": {
+        "kind": "lunch-place",
+        "questionLineIds": [
+          "D40"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "lunch-place",
+        "lunchPlace": "学校"
+      },
+      "fact": {
+        "kind": "lunch-place",
+        "lunchPlace": "学校"
+      },
+      "modelLineIds": [
+        "E02"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P21-X10",
+      "planId": "P21",
+      "askerPrivate": {
+        "kind": "lunch-place",
+        "questionLineIds": [
+          "D40"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "lunch-place",
+        "lunchPlace": "家"
+      },
+      "fact": {
+        "kind": "lunch-place",
+        "lunchPlace": "家"
+      },
+      "modelLineIds": [
+        "D11"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P21-X11",
+      "planId": "P21",
+      "askerPrivate": {
+        "kind": "dinner-companion",
+        "questionLineIds": [
+          "D41"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "dinner-companion",
+        "dinnerCompanion": "妈妈"
+      },
+      "fact": {
+        "kind": "dinner-companion",
+        "dinnerCompanion": "妈妈"
+      },
+      "modelLineIds": [
+        "D42"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P21-X12",
+      "planId": "P21",
+      "askerPrivate": {
+        "kind": "dinner-companion",
+        "questionLineIds": [
+          "D41"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "dinner-companion",
+        "dinnerCompanion": "爸爸"
+      },
+      "fact": {
+        "kind": "dinner-companion",
+        "dinnerCompanion": "爸爸"
+      },
+      "modelLineIds": [
+        "D43"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P22-X9",
+      "planId": "P22",
+      "askerPrivate": {
+        "kind": "cooking-activity",
+        "questionLineIds": [
+          "D35"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "cooking-activity",
+        "currentActivity": "做包子"
+      },
+      "fact": {
+        "kind": "cooking-activity",
+        "currentActivity": "做包子"
+      },
+      "modelLineIds": [
+        "D44"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P22-X10",
+      "planId": "P22",
+      "askerPrivate": {
+        "kind": "cooking-activity",
+        "questionLineIds": [
+          "D35"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "cooking-activity",
+        "currentActivity": "做饺子"
+      },
+      "fact": {
+        "kind": "cooking-activity",
+        "currentActivity": "做饺子"
+      },
+      "modelLineIds": [
+        "D36"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P22-X11",
+      "planId": "P22",
+      "askerPrivate": {
+        "kind": "size-opinion",
+        "questionLineIds": [
+          "D29"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "size-opinion",
+        "reportedSizeOpinion": "有点儿大"
+      },
+      "fact": {
+        "kind": "size-opinion",
+        "reportedSizeOpinion": "有点儿大"
+      },
+      "modelLineIds": [
+        "E16"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng chỉ một bánh bao. B giữ nhận xét về cỡ so với mong muốn, A chưa biết hơi to hay hơi nhỏ."
+      }
+    },
+    {
+      "id": "P22-X12",
+      "planId": "P22",
+      "askerPrivate": {
+        "kind": "size-opinion",
+        "questionLineIds": [
+          "D29"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "size-opinion",
+        "reportedSizeOpinion": "有点儿小"
+      },
+      "fact": {
+        "kind": "size-opinion",
+        "reportedSizeOpinion": "有点儿小"
+      },
+      "modelLineIds": [
+        "D45"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng chỉ một bánh bao. B giữ nhận xét về cỡ so với mong muốn, A chưa biết hơi to hay hơi nhỏ."
+      }
+    },
+    {
+      "id": "P22-X13",
+      "planId": "P22",
+      "askerPrivate": {
+        "kind": "drink-choice",
+        "questionLineIds": [
+          "D48"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "drink-choice",
+        "desiredDrink": "水",
+        "amountDescription": "一点儿"
+      },
+      "fact": {
+        "kind": "drink-choice",
+        "desiredDrink": "水",
+        "amountDescription": "一点儿"
+      },
+      "modelLineIds": [
+        "D30"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P22-X14",
+      "planId": "P22",
+      "askerPrivate": {
+        "kind": "drink-choice",
+        "questionLineIds": [
+          "D48"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "drink-choice",
+        "desiredDrink": "茶",
+        "amountDescription": "一点儿"
+      },
+      "fact": {
+        "kind": "drink-choice",
+        "desiredDrink": "茶",
+        "amountDescription": "一点儿"
+      },
+      "modelLineIds": [
+        "D49"
+      ],
+      "openResponse": true,
+      "noteVi": "Tình huống giả định; không thu thông tin thật, không suy giờ, nơi, lượng hay hoạt động ngoài lời nói.",
+      "scorePolicy": "none"
     }
   ],
   "transferPolicy": {
@@ -2580,7 +3151,7 @@
     "audio": null,
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "instructionsVi": "Cùng câu hỏi, bên đáp giữ dữ kiện; mẫu sau lượt; chấp nhận diễn đạt cùng nghĩa. Không lấy dữ liệu cá nhân/gia đình/sở thích thật, không chấm nói/nghe."
+    "instructionsVi": "Cùng câu hỏi, bên đáp giữ dữ kiện; mẫu sau lượt; chấp nhận diễn đạt cùng nghĩa. Không lấy dữ liệu cá nhân/gia đình/sở thích thật, không chấm nói/nghe. R2: D40/D41 hỏi mở nơi/người cùng ăn; D35 hỏi hoạt động nấu đang diễn ra; D29 nhận xét cỡ riêng, cảnh chung không lộ to/nhỏ. D48 hai lựa chọn đồ uống với lượng nhỏ. 谁 shéi/shuí đều ghi trong nguồn, mẫu shéi không phải chuẩn chấm âm duy nhất."
   },
   "readingCards": [
     {
@@ -2748,6 +3319,127 @@
         "motherLikesDumplings": true
       },
       "contextVi": "A hỏi sở thích mẹ của B; B đáp. Không nêu sở thích B."
+    },
+    {
+      "id": "P21-R-E",
+      "planId": "P21",
+      "speaker": "A/B",
+      "lineIds": [
+        "D40",
+        "D11",
+        "D41",
+        "D42"
+      ],
+      "speakerByLine": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      "facts": {
+        "lunchPlace": "家",
+        "dinnerCompanion": "妈妈"
+      },
+      "contextVi": "Hai lượt hỏi về hai bữa khác nhau; không tự gắn nơi ăn trưa với bữa tối."
+    },
+    {
+      "id": "P21-R-F",
+      "planId": "P21",
+      "speaker": "Nhãn giả định",
+      "displayKind": "guided-traditional-food-menu",
+      "lineIds": [
+        "R05",
+        "R02",
+        "R04",
+        "R06",
+        "R01",
+        "R03"
+      ],
+      "labelRows": [
+        [
+          "R05",
+          "R02",
+          "R04"
+        ],
+        [
+          "R06",
+          "R01",
+          "R03"
+        ]
+      ],
+      "facts": {
+        "baoziLabel": "包子",
+        "dumplingLabel": "饺子",
+        "noodleLabel": "面条儿",
+        "teaLabel": "茶"
+      },
+      "contextVi": "Sáu nhãn tên món/đồ uống, thứ tự khác R-C, không gợi phân nhóm, không giá hoặc thành phần."
+    },
+    {
+      "id": "P22-R-E",
+      "planId": "P22",
+      "speaker": "A/B",
+      "lineIds": [
+        "D35",
+        "D44"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "reportedCurrentActivity": "做包子"
+      },
+      "contextVi": "A hỏi hiện tại, B báo hoạt động, không xác nhận hoàn thành."
+    },
+    {
+      "id": "P22-R-F",
+      "planId": "P22",
+      "speaker": "A/B",
+      "lineIds": [
+        "D29",
+        "E16",
+        "D39"
+      ],
+      "speakerByLine": [
+        "A",
+        "B",
+        "B"
+      ],
+      "facts": {
+        "reportedSizeOpinion": "有点儿大",
+        "desiredSize": "小一点儿"
+      },
+      "contextVi": "Hai vai chỉ một bánh bao tham chiếu, B nhận xét và chọn cỡ mong muốn; không nêu giá hay việc mua."
+    },
+    {
+      "id": "P22-R-G",
+      "planId": "P22",
+      "speaker": "A",
+      "lineIds": [
+        "D46",
+        "D47"
+      ],
+      "facts": {
+        "riceAmount": "一点儿",
+        "baoziSizeOpinion": "有一点儿大"
+      },
+      "contextVi": "Hai thông tin riêng: A báo có cơm và nhận xét cỡ một bánh bao; không nêu đã ăn hay số gram."
+    },
+    {
+      "id": "P22-R-H",
+      "planId": "P22",
+      "speaker": "A",
+      "lineIds": [
+        "D50",
+        "D51"
+      ],
+      "facts": {
+        "motherLikesFood": "包子",
+        "fatherLikesFood": "面条儿",
+        "bothLikeDrink": "茶"
+      },
+      "contextVi": "Hai người thân trong vai giả định; không suy mọi gia đình hay cộng đồng."
     }
   ],
   "readingChecks": [
@@ -2935,7 +3627,7 @@
       "id": "RC15",
       "cardId": "P21-R-D",
       "field": "allChinese",
-      "promptVi": "Có thể kết luận mọi người Trung Quốc đều thích hai món này không?",
+      "promptVi": "Có đủ dữ kiện để kết luận mọi người Trung Quốc đều có hai sở thích này không?",
       "expected": null,
       "sourceLineIds": [
         "D17",
@@ -3116,6 +3808,252 @@
       ],
       "mode": "reading-open-fact",
       "scorePolicy": "none"
+    },
+    {
+      "id": "RC30",
+      "cardId": "P21-R-E",
+      "field": "lunchPlace",
+      "promptVi": "B ăn trưa ở đâu?",
+      "expected": "家",
+      "sourceLineIds": [
+        "D11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC31",
+      "cardId": "P21-R-E",
+      "field": "dinnerCompanion",
+      "promptVi": "B ăn tối cùng ai?",
+      "expected": "妈妈",
+      "sourceLineIds": [
+        "D42"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC32",
+      "cardId": "P21-R-E",
+      "field": "dinnerPlace",
+      "promptVi": "Có biết nơi ăn tối không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D40",
+        "D11",
+        "D41",
+        "D42"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC33",
+      "cardId": "P21-R-F",
+      "field": "baoziLabel",
+      "promptVi": "Chọn nhãn bánh bao.",
+      "expected": "包子",
+      "sourceLineIds": [
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC34",
+      "cardId": "P21-R-F",
+      "field": "dumplingLabel",
+      "promptVi": "Chọn nhãn sủi cảo.",
+      "expected": "饺子",
+      "sourceLineIds": [
+        "R02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC35",
+      "cardId": "P21-R-F",
+      "field": "noodleLabel",
+      "promptVi": "Chọn nhãn mì sợi.",
+      "expected": "面条儿",
+      "sourceLineIds": [
+        "R03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC36",
+      "cardId": "P21-R-F",
+      "field": "teaLabel",
+      "promptVi": "Chọn nhãn trà.",
+      "expected": "茶",
+      "sourceLineIds": [
+        "R04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC37",
+      "cardId": "P21-R-F",
+      "field": "ingredient",
+      "promptVi": "Có biết nhân bánh bao là gì không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC38",
+      "cardId": "P22-R-E",
+      "field": "reportedCurrentActivity",
+      "promptVi": "B nói đang làm gì?",
+      "expected": "做包子",
+      "sourceLineIds": [
+        "D44"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC39",
+      "cardId": "P22-R-E",
+      "field": "finished",
+      "promptVi": "Có xác nhận đã làm xong không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D44"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC40",
+      "cardId": "P22-R-F",
+      "field": "reportedSizeOpinion",
+      "promptVi": "B thấy bánh bao thế nào về cỡ?",
+      "expected": "有点儿大",
+      "sourceLineIds": [
+        "E16"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC41",
+      "cardId": "P22-R-F",
+      "field": "desiredSize",
+      "promptVi": "B muốn cỡ thế nào?",
+      "expected": "小一点儿",
+      "sourceLineIds": [
+        "D39"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC42",
+      "cardId": "P22-R-F",
+      "field": "purchase",
+      "promptVi": "Có biết B đã mua chưa?",
+      "expected": null,
+      "sourceLineIds": [
+        "E16",
+        "D39"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC43",
+      "cardId": "P22-R-G",
+      "field": "riceAmount",
+      "promptVi": "A nói có bao nhiêu cơm (mô tả lượng)?",
+      "expected": "一点儿",
+      "sourceLineIds": [
+        "D46"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC44",
+      "cardId": "P22-R-G",
+      "field": "baoziSizeOpinion",
+      "promptVi": "A nhận xét cỡ bánh bao thế nào?",
+      "expected": "有一点儿大",
+      "sourceLineIds": [
+        "D47"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC45",
+      "cardId": "P22-R-G",
+      "field": "grams",
+      "promptVi": "Có biết số gram cơm không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D46"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC46",
+      "cardId": "P22-R-H",
+      "field": "motherLikesFood",
+      "promptVi": "Mẹ thích ăn gì?",
+      "expected": "包子",
+      "sourceLineIds": [
+        "D50"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC47",
+      "cardId": "P22-R-H",
+      "field": "fatherLikesFood",
+      "promptVi": "Bố thích ăn gì?",
+      "expected": "面条儿",
+      "sourceLineIds": [
+        "D51"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC48",
+      "cardId": "P22-R-H",
+      "field": "bothLikeDrink",
+      "promptVi": "Cả hai thích uống gì?",
+      "expected": "茶",
+      "sourceLineIds": [
+        "D50",
+        "D51"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC49",
+      "cardId": "P22-R-H",
+      "field": "allFamilies",
+      "promptVi": "Có đủ dữ kiện để kết luận mọi gia đình có sở thích như vậy không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D50",
+        "D51"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
     }
   ],
   "readingPolicy": {
@@ -3143,7 +4081,7 @@
     ],
     "scorePolicy": "none",
     "actualLearnerEvidence": null,
-    "noteVi": "Chỉ chữ Hán/cảnh/người nói trước lượt; nhãn trộn, không giá; đáp chọn chữ/ô. False là phủ định, null là không có dữ kiện đủ. Mảng món chấp nhận đúng tập hợp không cần thứ tự. Không suy mọi người Trung Quốc, hành động đã xảy ra, hoặc kỹ năng thật."
+    "noteVi": "Chỉ chữ Hán/cảnh/người nói trước lượt; nhãn trộn, không giá; đáp chọn chữ/ô. False là phủ định, null là không có dữ kiện đủ. Mảng món chấp nhận đúng tập hợp không cần thứ tự. Không suy mọi người Trung Quốc, hành động đã xảy ra, hoặc kỹ năng thật. R2: R-E P21 phân biệt nơi bữa trưa và người cùng ăn tối; không gắn chéo. R-F P21 đảo nhãn với cùng tên; R-H P22 đối chiếu hai người thân; không suy toàn dân. Phiếu kích cỡ phân biệt nhận xét với chọn cỡ, chưa mua. D46/D47 tách lượng và mức độ."
   },
   "contrastPractice": [
     {
@@ -3246,6 +4184,49 @@
       "promptVi": "一点儿 và 有点儿 phân biệt theo vị trí?",
       "expectedVi": "一点儿 + danh từ lượng; 有点儿 + tính từ mức độ; 小一点儿 mức so sánh sau tính từ trong cảnh. Không ép quy tắc tuyệt đối.",
       "scorePolicy": "none"
+    },
+    {
+      "id": "P21-C5",
+      "planId": "P21",
+      "lineIds": [
+        "D40",
+        "E02",
+        "D11",
+        "D41",
+        "D42",
+        "D43"
+      ],
+      "promptVi": "Hỏi nơi và người cùng ăn khác nhau thế nào?",
+      "expectedVi": "D40 在哪儿 hỏi nơi, D41 和谁 hỏi người. Không suy giờ, món hay nơi của bữa khác.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P22-C5",
+      "planId": "P22",
+      "lineIds": [
+        "D46",
+        "D47",
+        "E15",
+        "E16",
+        "D39"
+      ],
+      "promptVi": "有一点儿米饭 và 有一点儿大 có cùng chức năng không?",
+      "expectedVi": "D46 có một ít cơm: 有 động từ + lượng + danh từ. D47 toàn 有一点儿 làm phó từ mức độ trước 大; E16 dạng ngắn. D39 sau tính từ nêu chênh lệch.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P22-C6",
+      "planId": "P22",
+      "lineIds": [
+        "D29",
+        "E16",
+        "D45",
+        "D39",
+        "E11"
+      ],
+      "promptVi": "Vị ngon, hơi to/nhỏ và cỡ mong muốn khác gì?",
+      "expectedVi": "E11 ngon, E16/D45 nhận xét cỡ, D39 muốn nhỏ hơn một chút; không suy giá hoặc đã mua.",
+      "scorePolicy": "none"
     }
   ],
   "taskRehearsal": {
@@ -3259,7 +4240,7 @@
       "T15.2",
       "T15.3"
     ],
-    "noteVi": "PDF6/8: luyện ba bữa, hỏi giờ/nơi, sở thích, nấu, đọc tên món; thực đơn tên baozi/jiaozi/noodles/tea giả định, không giá. T15.1/2 chỉ script và sở thích cá nhân/gia đình giả định, chưa trình bày tập quán vùng miền hay có audio; không suy phổ quát. Không nâng overlay.",
+    "noteVi": "PDF6/8: luyện ba bữa, hỏi giờ/nơi, sở thích, nấu, đọc tên món; thực đơn tên baozi/jiaozi/noodles/tea giả định, không giá. T15.1/2 chỉ script và sở thích cá nhân/gia đình giả định, chưa trình bày tập quán vùng miền hay có audio; không suy phổ quát. Không nâng overlay. R2 thêm người cùng ăn, nơi, hoạt động nấu và nhận xét cỡ; ghi chú văn hóa tiếng Việt có nguồn ngoài, không nâng T15.1/2 lên đầy đủ, chưa audio.",
     "overlayChanged": false
   },
   "review": {
@@ -3273,7 +4254,7 @@
   },
   "sourceRecheck": {
     "date": "2026-12-08",
-    "mode": "same-author-source-checked-draft-not-independent",
+    "mode": "same-author-r2-source-recheck-not-independent",
     "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
     "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
     "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
@@ -3281,7 +4262,7 @@
     "recognitionRows": 8,
     "sharedWritingRows": 1,
     "strokeCategoryRows": 1,
-    "method": "Actual local SHA-256 of three Project sources; PDF80–87 16 exact text rows and viewed row composite; verified blank POS 做饭 visually; PDF356/357/377 text; PDF386/388 rendered and viewed, PDF6/8 task text and ability p1. Exact 16 CEDICT lines, selected 汉典 entries and stroke code 还; checked WordSwing HTML distinction. No original bytes/crops committed.",
+    "method": "Actual local rehash all three Project files; PDF80–87 exact 16 text rows and freshly inspected composite, 做饭 blank POS, PDF356/357/377 exact 8/1 character rows, PDF386/388 freshly rendered and viewed, PDF6/8 tasks and ability p1. Exact 16 CC-CEDICT rows + 好吃 alternate; verified known supporting 哪儿/谁 source rows. Reopened selected 汉典 做/还/一點兒/有點兒, 还 stroke 1324454; 水果 direct unavailable. GB/T HTML 6.5.2, 6.1.5/6.1.6 consulted; two external cultural HTML sources. No original source bytes/crops committed.",
     "sources": [
       "https://zdic.net/hans/早饭",
       "https://zdic.net/hans/午饭",
@@ -3297,70 +4278,626 @@
       "https://zdic.net/hans/还",
       "https://zdic.net/hans/一点儿",
       "https://zdic.net/hans/有點兒",
-      "https://hsk.wordswing.com/grammar/youdianr-yidianr/"
+      "https://hsk.wordswing.com/grammar/youdianr-yidianr/",
+      "https://zdic.net/hans/做",
+      "https://zdic.net/hans/一點兒",
+      "https://pinyin.info/rules/GBT16159-2012.html",
+      "https://www.isss.pku.edu.cn/cfps/xzyj/wxzsm/1201867cfps1295864.htm",
+      "https://www.nopss.gov.cn/BIG5/n1/2022/0127/c441752-32341298.html"
     ],
     "limits": [
-      "Direct 汉典 面条儿/麵條兒 unavailable; base 面条 and exact CEDICT. Direct 水果/做 inaccessible. 有点儿 simplified unavailable, traditional 有點兒 opened. Other checked dictionary pages provide selected senses only.",
-      "PDF 做饭 POS blank; retain null, no new separable-verb checkpoint. 一点儿 yìdiǎnr PDF vs yi1 dian3 r5 CEDICT. Erhua r5 represents suffix, not independent fifth-tone syllable. Not full orthography/audio validation.",
-      "还1 sense index not fully resolved. Avoid out-of-scope senses huán and hàochī; only selected meaning. T07/T15 partial, no 59P/0S/0G changes. Independent/rights/audio/learner/IME/device/owner pending."
+      "Direct 水果 unavailable R2; 面条儿 direct unavailable R1, not reopened successfully this pass; retain CEDICT/base form. Selected meanings only; 做 accessed R2.",
+      "做饭 POS null; 一点儿 PDF surface vs CEDICT lexical; selected erhua and sandhi checks only. 汉典 一點兒 alternate notation recorded; target r attached per PDF. D47 segmentation by source locator, not certified Pinyin boundary for optional 一 form. 谁 shéi/shuí in PDF, example shéi only.",
+      "还1 sense index unresolved; GC07 now references target 还 E14 and uses 也 as review of R1-388-02. T07/T15 partial, culture note supplementary, no CT17/coverage change. Independent/rights/audio/learner/IME/device/owner pending."
     ]
   },
   "authorQa": {
-    "status": "actual-v8-structural-self-check-not-semantic-validation",
+    "status": "actual-v8-r2-structural-self-check-not-semantic-validation",
     "jsonRoundTrip": true,
     "sourceWordRows": 16,
     "recognitionRows": 8,
     "sharedWritingRows": 1,
     "strokeCategoryRows": 1,
-    "lines": 65,
-    "utterances": 55,
+    "lines": 77,
+    "oldLinesRetained": 65,
+    "utterances": 67,
     "readingLabelLines": 10,
-    "lexicalPinyinProjections": 65,
+    "lexicalPinyinProjections": 77,
+    "selectedBoundaryChecks": 23,
     "questionKeys": 16,
-    "roleCards": 16,
-    "roleContrastPairs": 8,
-    "readingCards": 8,
-    "readingChecks": 29,
-    "grammarChecks": 7,
-    "contrastCases": 8,
-    "negativeControlsRejected": 35,
+    "roleCards": 26,
+    "roleContrastPairs": 13,
+    "readingCards": 14,
+    "readingChecks": 49,
+    "grammarChecks": 12,
+    "contrastCases": 11,
+    "negativeControlsRejected": 39,
     "negativeControls": [
       "approval",
       "score",
-      "pin",
       "hash",
-      "word order",
-      "POS blank",
+      "pin",
       "source locator",
-      "PDF Pinyin",
-      "task ID",
+      "POS blank",
+      "PDF tone",
+      "word order",
+      "task",
       "overlay",
+      "culture overclaim",
       "future token",
       "Hanzi",
       "Pinyin",
-      "erhua boundary",
-      "做饭 boundary",
+      "erhua",
       "sandhi",
+      "stable line",
+      "duplicate",
       "key",
-      "option",
       "stem leak",
       "recognition",
       "stroke",
       "partition",
       "audio",
       "role leak",
-      "role time",
+      "role companion",
       "role model",
       "role scene",
-      "reading overgeneralize",
-      "reading amount",
+      "role amount",
+      "reading unsupported place",
+      "reading completion",
       "reading proof",
-      "reading leak",
-      "label order",
-      "grammar link",
+      "reading turn",
+      "reading exposure",
+      "menu order",
+      "grammar target",
+      "grammar ref",
       "review",
       "learner"
     ],
-    "limits": "Ephemeral V8 structural check, source/plan/IDs, token/Pinyin, selected erhua/做饭 boundary, role/reading projections, locks; not new persisted CI or independent semantics/full orthography/audio."
+    "limits": "Ephemeral V8 structural checks; source pins, plan, Hanzi/lexical tones, selected boundaries, stable keys, role and reading fact/line projections. Not persisted CI checker, independent semantics, full orthography, audio, learner or cultural completeness."
+  },
+  "cultureNote": {
+    "status": "vietnamese-context-only-not-tested-hsk-vocabulary",
+    "sourceSyllabus": {
+      "pdfPage": 8,
+      "objectiveIds": [
+        "T15.1",
+        "T15.2",
+        "T15.3"
+      ],
+      "noteVi": "Đề cương nêu 包子、饺子、面条儿、茶 làm ví dụ, không quy định sở thích mọi người."
+    },
+    "externalContext": [
+      {
+        "url": "https://www.isss.pku.edu.cn/cfps/xzyj/wxzsm/1201867cfps1295864.htm",
+        "noteVi": "Bài giới thiệu kết quả CFPS của Đại học Bắc Kinh chỉ ra tập quán ăn cơm/món bột khác theo vùng; phân chia đơn giản Bắc–Nam không đủ chính xác. Đây là nhận xét từ dữ liệu thời kỳ bài viết, không phải thống kê hiện nay."
+      },
+      {
+        "url": "https://www.nopss.gov.cn/BIG5/n1/2022/0127/c441752-32341298.html",
+        "noteVi": "Bài nghiên cứu văn hóa/ngôn ngữ đăng 27/01/2022 nêu sủi cảo gắn với bữa tất niên ở miền Bắc và khác biệt tên gọi, món ăn theo vùng; không nói tất cả gia đình hoặc mọi bữa."
+      }
+    ],
+    "limitVi": "Ghi chú tiếng Việt ngoài mục tiêu kiểm tra từ; không đưa từ Hán ngoài plan vào bài luyện, không biến nhận xét văn hóa thành dữ kiện cá nhân; chưa đủ mô-đun văn hóa vùng miền."
+  },
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "dd06c29a1a35c5e10de0794ca5eafccfade5181f698a35305587bf139bdb23c9",
+    "previousGitBlob": "f4082c31b595fbf15f7bf7c9928dd3d1a3b2660fe9debb9ed7ceb23c9289e38e",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "wordAudit": [
+      {
+        "officialNumber": 274,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "吃早饭 là ăn sáng; 早上 là buổi sáng, không mặc định giờ/món/người cùng ăn."
+      },
+      {
+        "officialNumber": 224,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "午饭 là bữa trưa, 中午 là buổi trưa; D40 hỏi nơi và E02/D11 đáp, không mặc định giờ."
+      },
+      {
+        "officialNumber": 216,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "晚饭 là bữa tối, 晚上 là buổi tối; D41–43 luyện người cùng ăn, không mặc định giờ/món."
+      },
+      {
+        "officialNumber": 125,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Cơm đã nấu, khác 饭 có thể là bữa ăn. Không suy loại gạo, lượng hoặc món kèm."
+      },
+      {
+        "officialNumber": 126,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Bánh mì theo nghĩa bread, không mặc định bánh mì kẹp Việt Nam hoặc nhân."
+      },
+      {
+        "officialNumber": 127,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Nhi hóa của 面条, r gắn tiáo, không thêm âm tiết ér. Không suy nước dùng/cách nấu/loại bột. Dạng trực tiếp 汉典 còn chưa mở lại được; giữ CEDICT và đối chiếu dạng gốc trước."
+      },
+      {
+        "officialNumber": 8,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Bánh bột hấp có nhân theo CEDICT; không suy loại nhân/thịt, kích cỡ; zi nhẹ."
+      },
+      {
+        "officialNumber": 90,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Món vỏ bột bọc nhân, có thể chế biến theo nhiều cách; không suy nhân/thịt hoặc nhất thiết luộc. zi nhẹ."
+      },
+      {
+        "officialNumber": 159,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Quả táo, một loại trái cây. Không dùng mục tên công ty CEDICT 96853."
+      },
+      {
+        "officialNumber": 193,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Danh từ chung chỉ trái cây, không xác định táo hoặc loại quả; 汉典 trực tiếp vẫn lỗi, giữ exact CEDICT."
+      },
+      {
+        "officialNumber": 72,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Đánh giá vị ngon theo người nói. Không suy dinh dưỡng hoặc mọi người thích; hàochī ngoài bài (CEDICT 30159)."
+      },
+      {
+        "officialNumber": 300,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "POS nguồn trống, giữ null. Cụm động–tân zuò fàn, không gán checkpoint 离合词; 会做饭 tự khai khả năng, 正在做饭 hoạt động, không suy đã xong."
+      },
+      {
+        "officialNumber": 299,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Động từ nghĩa rộng làm/chế biến; 做包子/做饺子 ở cảnh làm món. 汉典 truy cập được R2, xác nhận nghĩa làm hoạt động/sản xuất, không mở các nghĩa cấp sau."
+      },
+      {
+        "officialNumber": 67,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Trong bài hái bổ sung điều khác; 还想/还喜欢/还会. 也 nêu tương đồng/bổ sung, có thể chồng lấp cùng chủ ngữ. Không gán chỉ số 还1 theo số thứ tự mục 汉典, không mở huán hoặc nghĩa còn đang."
+      },
+      {
+        "officialNumber": 256,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "V + 一点儿 + danh từ nêu lượng nhỏ; D46 有 + 一点儿 + 米饭 là có một ít cơm, không phải phó từ mức độ. A + 一点儿 trong cảnh so sánh nêu chênh lệch. PDF yìdiǎnr vs CEDICT yi1 dian3 r5; ứng viên yīdiǎnr, lớp luyện yìdiǎnr."
+      },
+      {
+        "officialNumber": 265,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Phó từ trước tính từ nêu mức độ nhẹ, thường điều không như ý, không luôn tiêu cực. PDF386 ghi 有（一）点儿: dạng có 一 cũng dùng trước vị ngữ (D47); phân biệt D46 有 + lượng + danh từ. Không tự gán mọi chuỗi 有一点儿 là phó từ."
+      }
+    ],
+    "lineAudit": [
+      {
+        "id": "E01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E03",
+        "decision": "context-clarified",
+        "noteVi": "Nêu buổi và bữa tối, câu minh họa phân biệt 晚上/晚饭; hơi lặp ý trong hội thoại tự nhiên, không dùng làm mẫu trả lời bắt buộc."
+      },
+      {
+        "id": "E04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E11",
+        "decision": "context-clarified",
+        "noteVi": "Nhận xét vị ngon chủ quan; 很 trong mẫu tính từ không luôn nhấn mức rất mạnh."
+      },
+      {
+        "id": "E12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E13",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E14",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "E16",
+        "decision": "context-clarified",
+        "noteVi": "Cảnh người nói muốn bánh bao vừa cỡ, báo hơi to; không suy kích thước thật."
+      },
+      {
+        "id": "D01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D10",
+        "decision": "context-clarified",
+        "noteVi": "Hỏi xác nhận nơi; D40 hỏi mở để bên đáp tự nêu nơi."
+      },
+      {
+        "id": "D11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D13",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D14",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D16",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D17",
+        "decision": "context-clarified",
+        "noteVi": "Một người bạn Trung Quốc giả định; không đại diện tập quán toàn dân."
+      },
+      {
+        "id": "D18",
+        "decision": "context-clarified",
+        "noteVi": "Cùng nhân vật giả định trong phiếu R-D."
+      },
+      {
+        "id": "D19",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D20",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D21",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D22",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D23",
+        "decision": "context-clarified",
+        "noteVi": "Người thân trong vai; có thể lược 的 trong cách nói thân thuộc, không ép chuỗi 你的妈妈."
+      },
+      {
+        "id": "D24",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D25",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D26",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D27",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D28",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D29",
+        "decision": "context-clarified",
+        "noteVi": "Cảnh hai vai cùng chỉ một bánh bao; hỏi nhận xét mở. Trong thẻ mới, B giữ nhận xét về cỡ, không yêu cầu đáp về vị."
+      },
+      {
+        "id": "D30",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D31",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D32",
+        "decision": "context-clarified",
+        "noteVi": "A kể khả năng của mẹ/bố giả định, không phải quan sát thực hành."
+      },
+      {
+        "id": "D33",
+        "decision": "context-clarified",
+        "noteVi": "A bổ sung khả năng của mẹ; chủ ngữ được lược ở vế 还."
+      },
+      {
+        "id": "D34",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D35",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D36",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D37",
+        "decision": "context-clarified",
+        "noteVi": "也 cũng dùng hai vế cùng chủ ngữ. Ôn đối chiếu checkpoint R1-388-02 đã học, không chuyển vào P22."
+      },
+      {
+        "id": "D38",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "D39",
+        "decision": "context-clarified",
+        "noteVi": "Cảnh chỉ bánh bao tham chiếu và chọn cái nhỏ hơn một chút; chưa giới thiệu hệ so sánh đầy đủ."
+      },
+      {
+        "id": "R01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "R02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "R03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "R04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "R05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "R06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "R07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "R08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "R09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      },
+      {
+        "id": "R10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin sau kiểm nguồn; chưa audio."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q02",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q03",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q06",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q07",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q08",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q09",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q10",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q11",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q12",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q13",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q14",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q15",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      },
+      {
+        "id": "Q16",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Nhận diện văn bản; không đo nghe/nói."
+      }
+    ],
+    "corrections": [
+      "GC07 primary line moved from 也 D37 to 还 E14; compare earlier R1-388-02 only, no checkpoint change.",
+      "E03 flagged repetitive but retained; family 的 omission accepted.",
+      "Distinguish lexical locator tokens from syntactic analysis for 有一点儿大 vs 有一点儿米饭.",
+      "R2 successfully reopened 做; no fabricated 水果 lookup."
+    ],
+    "limits": [
+      "Same-author AI review, not independent, no audio/learner evidence, no approval/import/overlay."
+    ]
   }
 }

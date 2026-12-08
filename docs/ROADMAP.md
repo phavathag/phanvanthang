@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P21/P22 R2 review
+
+- [x] Exact #918/#919 test/browser PASS.
+- [x] [R2](HSK1_SEQUENCE_P21_P22.md#10-r2--rà-soát-ba-bữa-sở-thích-và-nấu-ăn): 16/8/1 source rows, 1 stroke code, 77 lines/16 stable keys (65 old), 77 lexical Pinyin projections, 23 selected boundary checks, 26 roles/13 pairs, 14 reading/49 checks, 12 R1 checks/3 checkpoints, 11 context contrasts, 39 V8 rejects. 236/300 initial content, not approval. #918/#919 exact test/browser PASS; R2 CI pending.
+- [ ] Verify exact R2 CI before P23/P24. Independent/rights/audio/learner/IME/device/owner gates pending; no import/runtime changes.
+
 ## 2026-12-08 — HSK1 P21/P22 bounded sequence
 
 - [x] Exact #916/#917 test/browser PASS.

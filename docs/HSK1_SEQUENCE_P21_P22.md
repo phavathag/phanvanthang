@@ -1,6 +1,6 @@
 # HSK1 — P21/P22: ba bữa, món ăn, sở thích và nấu ăn
 
-2026-12-08 · DEVELOPMENT ONLY / AUTHOR DRAFT / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P21_P22.json) canonical; [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json). 16/8/1 source rows, 1 stroke code, 65 lines (55 utterances + 10 labels)/16 keys, 65 lexical Pinyin projections, selected erhua/做饭 boundaries, 16 roles/8 pairs, 8 reading/29 checks, 7 R1 checks/3 checkpoints, 8 context contrasts, 35 V8 rejects. 236/300 initial content, not approval.
+2026-12-08 · DEVELOPMENT ONLY / AUTHOR-REVIEWED DRAFT R2 / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P21_P22.json) canonical; [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json). 16/8/1 source rows, 1 stroke code, 65 lines (55 utterances + 10 labels)/16 keys, 65 lexical Pinyin projections, selected erhua/做饭 boundaries, 16 roles/8 pairs, 8 reading/29 checks, 7 R1 checks/3 checkpoints, 8 context contrasts, 35 V8 rejects. 236/300 initial content, not approval.
 
 ## 1. Nguồn và phạm vi
 
@@ -290,6 +290,146 @@ Vai hỏi thấy câu hỏi/cảnh chung; vai đáp dữ kiện riêng, mẫu sa
 | P22-C3 | E14/D32/D33/D37 | 还/也 khác nhau trong cảnh? | 还 thêm thông tin, 也 nêu tương đồng hoặc bổ sung; cùng chủ thể vẫn dùng 也. |
 | P22-C4 | E15/E16/D30/D38/D39 | 一点儿 và 有点儿 phân biệt theo vị trí? | 一点儿 + danh từ lượng; 有点儿 + tính từ mức độ; 小一点儿 mức so sánh sau tính từ trong cảnh. Không ép quy tắc tuyệt đối. |
 
-## 9. QA và khóa
+## 9. QA bản R1 (lịch sử)
 
 Actual V8: 16/8/1 source rows, 1 stroke code, 65 lines (55 utterances + 10 labels)/16 keys, 65 lexical Pinyin projections, selected erhua/做饭 boundaries, 16 roles/8 pairs, 8 reading/29 checks, 7 R1 checks/3 checkpoints, 8 context contrasts, 35 V8 rejects. 236/300 initial content, not approval. Round-trip; negative controls: approval; score; pin; hash; word order; POS blank; source locator; PDF Pinyin; task ID; overlay; future token; Hanzi; Pinyin; erhua boundary; 做饭 boundary; sandhi; key; option; stem leak; recognition; stroke; partition; audio; role leak; role time; role model; role scene; reading overgeneralize; reading amount; reading proof; reading leak; label order; grammar link; review; learner. Kiểm cấu trúc/nguồn/plan/token/Pinyin và selected boundaries, không phải checker CI mới, phản biện độc lập, toàn bộ chính tả/audio hoặc năng lực người học. No CT17/import/score/migrate/merge/deploy. Independent/rights/audio/learner/IME/device/owner pending. Next R2 after exact CI.
+
+
+## 10. R2 — rà soát ba bữa, sở thích và nấu ăn
+
+2026-12-08 · SAME-AUTHOR AI REVIEW / NOT IMPORTED / NOT APPROVED. [R1 nguyên văn](https://github.com/phavathag/phanvanthang/blob/dd06c29a1a35c5e10de0794ca5eafccfade5181f698a35305587bf139bdb23c9/docs/HSK1_SEQUENCE_P21_P22.md). JSON là bản cấu trúc R2; mục này ưu tiên khi khác R1. Giữ 16 từ, 16 khóa và 65 chuỗi ID/token/Hán/Pinyin cũ; thêm 12 câu.
+
+### Đối chiếu và quyết định
+
+Ba SHA-256 khớp. PDF80–87 text 16 dòng và crop mới đã xem, PDF356/357/377 đúng 8/1 chữ, PDF386/388 render và text, PDF6/8, ability p1. CEDICT 16 exact locator + 好吃 hàochī ngoài bài. [汉典 做](https://zdic.net/hans/做) mở được trong R2, nghĩa chọn làm/hoạt động/chế tạo; [还](https://zdic.net/hans/还) 7 nét 1324454. [一點兒](https://zdic.net/hans/一點兒), [有點兒](https://zdic.net/hans/有點兒) xác minh lượng/mức nhẹ, cách ghi âm khác nhau giữa mục từ. 水果 trực tiếp vẫn lỗi; 面条儿 chưa mở được dạng trực tiếp R1, giữ CEDICT và nghĩa dạng gốc. Không đưa source bytes/crop lên repo.
+
+- 做饭 POS null theo PDF, zuò fàn, không tự thêm 离合词; 会 tự khai khả năng khác 在/正在 chỉ hoạt động. 饭/bữa và 米饭/cơm; 早饭/午饭/晚饭 khác 早上/中午/晚上. E03 hơi lặp ý nhưng giữ làm đối chiếu, không buộc nói đúng mẫu. D23/24 cách thân thuộc có thể bỏ 的, chấp nhận đáp tương đương.
+- PDF386 有（一）点儿: D46 有 + 一点儿米饭 là sở hữu lượng, D47 有一点儿大 là phó từ mức độ; locator 263+256 không phải phân tích cú pháp. E16/D45 hơi to/nhỏ theo cảnh, D39 chọn nhỏ hơn một chút, không gán số cm/gram. Ranh giới Pinyin D47 là ứng viên, chưa chứng nhận. [GB/T 16159-2012 HTML](https://pinyin.info/rules/GBT16159-2012.html) 6.5.2 giữ thanh gốc 一/不 trong chính tả, cho phép biến điệu dạy; 一点儿 PDF yìdiǎnr, lớp ứng viên yīdiǎnr, luyện yìdiǎnr; nhi hóa gắn r. 谁 PDF shéi/shuí, mẫu shéi, không chấm âm duy nhất. Chưa audio.
+- 还 hái bổ sung, không gán chỉ số 还1 theo mục từ điển; 也 có vùng nghĩa chồng lấp. GC07 sửa tham chiếu từ D37 (也) sang E14 (还) để đúng R1-388-03, D37 ôn R1-388-02, không đổi 3 checkpoint. D50/D51 đối chiếu hai vai, không gán sở thích đại diện.
+
+### Bối cảnh văn hóa — ghi chú tiếng Việt ngoài mục tiêu từ vựng
+
+PDF8 T15.1–3 nêu 包子、饺子、面条儿、茶 làm ví dụ, không chứng minh mọi người thích. [Bài giới thiệu dữ liệu CFPS của Đại học Bắc Kinh](https://www.isss.pku.edu.cn/cfps/xzyj/wxzsm/1201867cfps1295864.htm) cho thấy tập quán cơm/món bột thay đổi theo vùng, phân chia Bắc–Nam đơn giản không đủ (dữ liệu thời kỳ bài viết, không phải thống kê hiện nay). [Bài nghiên cứu văn hóa/ngôn ngữ 27/01/2022](https://www.nopss.gov.cn/BIG5/n1/2022/0127/c441752-32341298.html) đề cập sủi cảo trong bữa tất niên ở miền Bắc và khác biệt vùng miền về tên gọi/món ăn. Đây là ngữ cảnh bổ sung, không đưa từ Hán ngoài plan vào bài kiểm tra, không coi là mọi gia đình. T07/T15 luyện một phần, chưa audio, không nâng 59P/0S/0G hoặc CT17.
+
+### Câu bổ sung
+
+| ID | Hán | Pinyin ứng viên | Nghĩa | Cảnh |
+| --- | --- | --- | --- | --- |
+| D40 | 你在哪儿吃午饭？ | Nǐ zài nǎr chī wǔfàn? | Bạn ăn trưa ở đâu? | Hỏi nơi mở, đáp E02 hoặc D11. |
+| D41 | 你和谁吃晚饭？ | Nǐ hé shéi chī wǎnfàn? | Bạn ăn tối cùng ai? | Cảnh giả định; PDF 谁 shéi/shuí, chọn shéi trong mẫu, không ép âm duy nhất. |
+| D42 | 我和妈妈吃晚饭。 | Wǒ hé māma chī wǎnfàn. | Tôi ăn tối cùng mẹ. | Người cùng ăn, không suy giờ/nơi/món. |
+| D43 | 我和爸爸吃晚饭。 | Wǒ hé bàba chī wǎnfàn. | Tôi ăn tối cùng bố. | Dữ kiện khác D42. |
+| D44 | 我在做包子。 | Wǒ zài zuò bāozi. | Tôi đang làm bánh bao. | Đáp D35 hỏi hiện tại, khác D36 đang làm sủi cảo. |
+| D45 | 这个包子有点儿小。 | Zhège bāozi yǒudiǎnr xiǎo. | Cái bánh bao này hơi nhỏ. | Trong cảnh mong bánh bao vừa cỡ; nhận xét chủ quan. |
+| D46 | 我有一点儿米饭。 | Wǒ yǒu yīdiǎnr mǐfàn. | Tôi có một ít cơm. | 有 động từ sở hữu + lượng 一点儿 + 米饭. Không phải phó từ 有点儿. |
+| D47 | 这个包子有一点儿大。 | Zhège bāozi yǒu yīdiǎnr dà. | Cái bánh bao này hơi to. | PDF386 有（一）点儿: toàn cụm làm phó từ mức độ, không phải 有 sở hữu; token locator dùng 263+256, không gán phân tích cú pháp theo ranh giới token. Ranh giới Pinyin cụm dài là ứng viên, chưa chứng nhận. |
+| D48 | 你想喝什么？ | Nǐ xiǎng hē shénme? | Bạn muốn uống gì? | Hỏi lựa chọn đồ uống, không lượng cụ thể. |
+| D49 | 我想喝一点儿茶。 | Wǒ xiǎng hē yīdiǎnr chá. | Tôi muốn uống một chút trà. | Cùng lượng mô tả nhỏ, khác nước D30. |
+| D50 | 妈妈喜欢喝茶，还喜欢吃包子。 | Māma xǐhuan hē chá, hái xǐhuan chī bāozi. | Mẹ thích uống trà, còn thích ăn bánh bao. | Sở thích của một vai gia đình, không suy cộng đồng. |
+| D51 | 爸爸喜欢吃面条儿，也喜欢喝茶。 | Bàba xǐhuan chī miàntiáor, yě xǐhuan hē chá. | Bố thích ăn mì sợi, cũng thích uống trà. | Sở thích một vai, 也 ôn mẫu song song đã học. |
+
+### Thẻ giao tiếp bổ sung
+
+| Cặp | Hỏi | Dữ kiện riêng | Mẫu |
+| --- | --- | --- | --- |
+| P21-X9/X10 | D40 | trường / nhà | E02/D11 |
+| P21-X11/X12 | D41 | mẹ / bố | D42/D43 |
+| P22-X9/X10 | D35 | đang làm bánh bao / sủi cảo | D44/D36 |
+| P22-X11/X12 | D29 | hơi to / hơi nhỏ | E16/D45 |
+| P22-X13/X14 | D48 | một chút nước / trà | D30/D49 |
+
+Chỉ câu hỏi và cảnh chung trước lượt, dữ kiện bên đáp riêng, mẫu sau lượt. Không ép câu nguyên văn, không lấy thông tin thật, không chấm tự động.
+
+### Phiếu đọc bổ sung
+
+Chỉ hiện cảnh, chữ Hán, người nói. Thực đơn R-F xáo vị trí, không tiêu đề gợi nhóm, không giá hay thành phần. Không lộ Pinyin/ID/facts trước lượt. Dữ kiện nơi ăn trưa không gắn bữa tối; sở thích hai người không gắn cả cộng đồng.
+
+**P21-R-E** — Hai lượt hỏi về hai bữa khác nhau; không tự gắn nơi ăn trưa với bữa tối.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 你在哪儿吃午饭？ |
+| B | 我在家吃午饭。 |
+| A | 你和谁吃晚饭？ |
+| B | 我和妈妈吃晚饭。 |
+
+**P21-R-F** — Sáu nhãn tên món/đồ uống, thứ tự khác R-C, không gợi phân nhóm, không giá hoặc thành phần.
+
+|  |  |  |
+| --- | --- | --- |
+| 面包 | 饺子 | 茶 |
+| 米饭 | 包子 | 面条儿 |
+
+**P22-R-E** — A hỏi hiện tại, B báo hoạt động, không xác nhận hoàn thành.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 你做什么呢？ |
+| B | 我在做包子。 |
+
+**P22-R-F** — Hai vai chỉ một bánh bao tham chiếu, B nhận xét và chọn cỡ mong muốn; không nêu giá hay việc mua.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 你觉得这个包子怎么样？ |
+| B | 这个包子有点儿大。 |
+| B | 我要小一点儿的包子。 |
+
+**P22-R-G** — Hai thông tin riêng: A báo có cơm và nhận xét cỡ một bánh bao; không nêu đã ăn hay số gram.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我有一点儿米饭。 |
+| A | 这个包子有一点儿大。 |
+
+**P22-R-H** — Hai người thân trong vai giả định; không suy mọi gia đình hay cộng đồng.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 妈妈喜欢喝茶，还喜欢吃包子。 |
+| A | 爸爸喜欢吃面条儿，也喜欢喝茶。 |
+
+| ID | Phiếu | Hỏi | Dữ kiện sau lượt |
+| --- | --- | --- | --- |
+| RC30 | P21-R-E | B ăn trưa ở đâu? | 家 |
+| RC31 | P21-R-E | B ăn tối cùng ai? | 妈妈 |
+| RC32 | P21-R-E | Có biết nơi ăn tối không? | Không có dữ kiện |
+| RC33 | P21-R-F | Chọn nhãn bánh bao. | 包子 |
+| RC34 | P21-R-F | Chọn nhãn sủi cảo. | 饺子 |
+| RC35 | P21-R-F | Chọn nhãn mì sợi. | 面条儿 |
+| RC36 | P21-R-F | Chọn nhãn trà. | 茶 |
+| RC37 | P21-R-F | Có biết nhân bánh bao là gì không? | Không có dữ kiện |
+| RC38 | P22-R-E | B nói đang làm gì? | 做包子 |
+| RC39 | P22-R-E | Có xác nhận đã làm xong không? | Không có dữ kiện |
+| RC40 | P22-R-F | B thấy bánh bao thế nào về cỡ? | 有点儿大 |
+| RC41 | P22-R-F | B muốn cỡ thế nào? | 小一点儿 |
+| RC42 | P22-R-F | Có biết B đã mua chưa? | Không có dữ kiện |
+| RC43 | P22-R-G | A nói có bao nhiêu cơm (mô tả lượng)? | 一点儿 |
+| RC44 | P22-R-G | A nhận xét cỡ bánh bao thế nào? | 有一点儿大 |
+| RC45 | P22-R-G | Có biết số gram cơm không? | Không có dữ kiện |
+| RC46 | P22-R-H | Mẹ thích ăn gì? | 包子 |
+| RC47 | P22-R-H | Bố thích ăn gì? | 面条儿 |
+| RC48 | P22-R-H | Cả hai thích uống gì? | 茶 |
+| RC49 | P22-R-H | Có đủ dữ kiện để kết luận mọi gia đình có sở thích như vậy không? | Không có dữ kiện |
+
+False là phủ định, null không đủ dữ kiện, không suy hoàn thành hoặc đã mua. Chấp nhận đáp đúng nghĩa.
+
+### Ngữ pháp và đối chiếu bổ sung
+
+| ID/R1 | Mẫu | Hỏi | Phản hồi |
+| --- | --- | --- | --- |
+| GC08 / R1-386-15 | D46 | 有一点儿米饭 có phải phó từ chỉ mức độ không? | Không trong câu này: 有 là động từ, 一点儿米饭 là lượng + danh từ. |
+| GC09 / R1-386-15 | D47 | 有一点儿大 và 有点儿大 khác gì trong cảnh? | Cùng có thể nêu hơi to; PDF386 有（一）点儿. Không phân tích là sở hữu. Ranh giới token chỉ locator, không chứng nhận chính tả. |
+| GC10 / R1-386-15 | D45 | 有点儿小 có nghĩa thiếu bao nhiêu cm không? | Không; nhận xét mức hơi nhỏ theo người nói. D39 小一点儿 nêu mức so với bánh tham chiếu. |
+| GC11 / R1-386-19 | D50 | 还 bổ sung sở thích nào? | Mẹ thích uống trà, còn thích ăn bánh bao; không suy lần ăn/uống đã thực hiện. |
+| GC12 / R1-388-03 | D50 | Chủ ngữ ở vế 还喜欢吃包子 là ai? | 妈妈 ở vế trước, được lược ở vế sau; D51 也 là mẫu ôn R1-388-02, không thêm checkpoint. |
+
+| ID | Mẫu | Hỏi | Kỳ vọng |
+| --- | --- | --- | --- |
+| P21-C5 | D40/E02/D11/D41/D42/D43 | Hỏi nơi và người cùng ăn khác nhau thế nào? | D40 在哪儿 hỏi nơi, D41 和谁 hỏi người. Không suy giờ, món hay nơi của bữa khác. |
+| P22-C5 | D46/D47/E15/E16/D39 | 有一点儿米饭 và 有一点儿大 có cùng chức năng không? | D46 có một ít cơm: 有 động từ + lượng + danh từ. D47 toàn 有一点儿 làm phó từ mức độ trước 大; E16 dạng ngắn. D39 sau tính từ nêu chênh lệch. |
+| P22-C6 | D29/E16/D45/D39/E11 | Vị ngon, hơi to/nhỏ và cỡ mong muốn khác gì? | E11 ngon, E16/D45 nhận xét cỡ, D39 muốn nhỏ hơn một chút; không suy giá hoặc đã mua. |
+
+### QA và điểm tiếp R2
+
+Actual V8: 16/8/1 source rows, 1 stroke code, 77 lines/16 stable keys (65 old), 77 lexical Pinyin projections, 23 selected boundary checks, 26 roles/13 pairs, 14 reading/49 checks, 12 R1 checks/3 checkpoints, 11 context contrasts, 39 V8 rejects. 236/300 initial content, not approval. Negative controls: approval; score; hash; pin; source locator; POS blank; PDF tone; word order; task; overlay; culture overclaim; future token; Hanzi; Pinyin; erhua; sandhi; stable line; duplicate; key; stem leak; recognition; stroke; partition; audio; role leak; role companion; role model; role scene; role amount; reading unsupported place; reading completion; reading proof; reading turn; reading exposure; menu order; grammar target; grammar ref; review; learner. Kiểm cấu trúc, không phải checker CI mới, phản biện độc lập, chứng nhận chính tả toàn bộ hoặc audio. No CT17/import/score/migrate/merge/deploy. Independent/rights/audio/learner/IME/device/owner pending. Next P23/P24 after exact R2 CI.
