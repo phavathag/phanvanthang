@@ -1,25 +1,29 @@
 # HSK1 — P29/P30: bệnh, thăm hỏi, giải trí và sở thích
 
-2026-12-08 · DEVELOPMENT ONLY / AUTHOR DRAFT / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P29_P30.json) canonical; [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json). 15/9/0 source rows, 76 lines (68 utterances + 8 labels)/15 keys, 76 lexical Pinyin projections, 28 roles/14 pairs, 12 reading/43 checks, 6 R1 checks/1 checkpoint, 12 context contrasts, 35 V8 rejects. 295/300 initial content, not approval.
+2026-12-08 · DEVELOPMENT ONLY / SAME-AUTHOR AI REVIEW R2 / NOT IMPORTED / NOT APPROVED. [JSON](HSK1_SEQUENCE_P29_P30.json) canonical; [Sequence V1](HSK1_CURRICULUM_SEQUENCE.json); [R1 lịch sử](https://github.com/phavathag/phanvanthang/blob/2d6ac4b071bfb3ce8938d0d34c141783a2f32ac2843e815ec16fa96386b43d21/docs/HSK1_SEQUENCE_P29_P30.md). 15/9/0 source rows, 86 lines (78 utterances + 8 labels; 76 old IDs stable, 1 targeted orthography correction)/15 keys, 86 lexical Pinyin projections, 30 roles/15 pairs, 19 reading/64 checks, 6 R1 checks/1 checkpoint, 18 context contrasts, 1 task phrase exception, 36 V8 rejects. 295/300 initial content, not approval.
 
-## 1. Nguồn và giới hạn
+## 1. Nguồn và quyết định R2
 
-Actual current SHA-256 match of three Project files; PDF80–86 15 target rows by page text/coordinate extraction and inspected rendered crop; PDF356/357 recognition pages and PDF387 主谓短语 inspected; PDF7 T10/T11 and ability p1 text read; exact 15 CEDICT locators. Chinese dictionary: 汉典 accessible for 病、医生、医院、时候、歌、电视、电影、电影院、玩、好听、好看、好玩儿; direct 生病/唱 unavailable, MOE exact entries; 看病 MOE exact dual roles. No private source bytes/definition quotes committed.
+Actual R2: SHA-256 of three Project files rechecked and match. PDF80–86 exact 15 rows re-read text; 15 CEDICT exact line locators reopened; PDF356/357 recognition text reread (9 IDs; R1 visual record retained), PDF387 grammar text and page image, PDF7 T10/T11 and ability p1 reopened. PDF81 No.46 多 1（2）/形、动、代、（数、副）, PDF7 多休息 explicit T10.1; bounded task phrase exception. MOE 看病/生病 and 汉典 时候/好看/好听/好玩儿 re-opened; GB/T 16159-2012 HTML checked for aspect 了 vs final 了 and word boundaries. No private bytes/crops committed.
 
-SHA-256: syllabus `d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad`, ability `2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427`, CEDICT `0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c`. Từ điển Trung–Trung liên kết theo từng mục; CC-CEDICT chỉ locator/đọc, không sao chép định nghĩa. Giữ 病 名、动; 看病 hai vai người bệnh/bác sĩ; shíhou thanh nhẹ, hǎowánr 儿 hóa. Dạng viết liền giữ PDF, chưa xác nhận chính tả toàn câu/audio. Mọi cảnh sức khỏe là lời thoại giả định để học tiếng Trung, không chẩn đoán, tư vấn hoặc thu dữ liệu sức khỏe thật.
+SHA-256: syllabus `d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad`, ability `2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427`, CEDICT `0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c`. [MOE 看病](https://dict.concised.moe.edu.tw/dictView.jsp?ID=18439&la=0&powerMode=0), [GB/T 16159-2012](https://www.htu.edu.cn/yw/2018/1008/c14029a129573/page.htm), [汉典 时候](https://www.zdic.net/hans/时候), [好玩儿](https://www.zdic.net/hans/好玩儿). Không sao chép định nghĩa hoặc bytes nguồn.
 
-R1-387-04 主谓短语: 我生病/他生病 trong cụm thời gian có 的时候, phân biệt phần chủ–vị với câu hoàn chỉnh. Đây là cách biên soạn, không khẳng định mẫu câu chính thức. P30 không checkpoint mới. T10/T11 rehearsal, chưa đủ nhiệm vụ tích hợp T08/T01/T02/T05/T13. 59P/0S/0G unchanged, no CT17.
+- D54–D60 tách hai vai 看病, phạm vi hôm nay/ngày mai, thăm bạn vs khám và hỏi thăm; D61–D63 sở thích không loại trừ, sự việc và 好看 hình thức.
+- D56/D57/D58 dùng thẻ; thêm 2 thẻ hai sở thích. R03 tách nhãn độc lập, RC21 chuyển giữ ID; R08 có phiếu; 7 phiếu đọc mới.
+- Giữ 76 ID/token/Hán/teaching Pinyin, 75 old orthography unchanged; D50 duy nhất sửa kànle trong orthography, teaching kàn le chỉ chiếu token. 15 khóa, 1 checkpoint, overlay giữ.
+- 多休息 task phrase T10.1 PDF7, No.46 PDF81 phó từ ở cấp 2; không tăng nghĩa/word count. GC06 làm rõ câu nghi vấn vẫn có chủ–vị.
+- R1-387-04 主谓短语 theo PDF387: phần chủ–vị trong 的时候 là cách biên soạn, không khẳng định ví dụ chính thức. P30 không checkpoint mới. T10/T11 rehearsal, không nâng 59P/0S/0G hoặc CT17. Cảnh sức khỏe là lời thoại giả định để học ngôn ngữ, không chẩn đoán, tư vấn y tế hay thu dữ liệu thật.
 
 ## 2. P29 — Bệnh và thăm hỏi
 
 | No./PDF | Từ · Pinyin · POS · cấp | Nghĩa và cách dùng | CEDICT dòng/đọc |
 | --- | --- | --- | --- |
 | 12/80 | [病](https://www.zdic.net/hans/病) · bìng · 名、动 · 1 | Bệnh; bị bệnh. Danh từ 这是什么病？ chỉ câu hỏi ngôn ngữ giả định, không chẩn đoán. Động từ 我病了 tự báo ốm; không cho biết bệnh gì/mức độ. | 75917 / bing4 |
-| 100/82 | [看病](https://dict.revised.moe.edu.tw/dictView.jsp?ID=77414&la=0&powerMode=0) · kànbìng · 动 · 1 | Đi khám bệnh; khám bệnh cho người bệnh. Người bệnh 去医院看病; bác sĩ 正在看病 trong cảnh khám cho bệnh nhân. MOE kàn bìng có hai vai; giữ kànbìng theo PDF, ranh giới ứng viên. | 78462 / kan4 bing4 |
+| 100/82 | [看病](https://dict.revised.moe.edu.tw/dictView.jsp?ID=77414&la=0&powerMode=0) · kànbìng · 动 · 1 | Đi khám bệnh; khám bệnh cho người bệnh. 看病 có hai vai; CEDICT/MOE xác nhận. E02 người muốn đi khám; D06 bác sĩ đang khám người khác trong cảnh; D54/D55 cùng bác sĩ bị ốm và muốn được khám. Chủ ngữ là bác sĩ không tự quyết định nghĩa. MOE kàn bìng; PDF kànbìng, giữ ứng viên, không kết luận chính tả chung. | 78462 / kan4 bing4 |
 | 183/84 | [生病](https://dict.revised.moe.edu.tw/dictView.jsp?ID=132278&la=0&powerMode=0) · shēngbìng · 动 · 1 | Bị ốm, mắc bệnh. 生病了 tự báo ốm, không suy bệnh cụ thể, thời gian hay nguyên nhân. MOE shēng bìng; giữ shēngbìng theo PDF. | 74725 / sheng1 bing4 |
 | 260/86 | [医生](https://www.zdic.net/hans/医生) · yīshēng · 名 · 1 | Bác sĩ. 是医生 nói nghề; 找医生 muốn gặp bác sĩ không chứng minh đã khám. Không suy chuyên khoa/giới tính. | 110875 / yi1 sheng1 |
 | 261/86 | [医院](https://www.zdic.net/hans/医院) · yīyuàn · 名 · 1 | Bệnh viện. 去医院 chỉ đích; 去医院看病 thêm mục đích, không suy nhập viện/kết quả. | 110896 / yi1 yuan4 |
-| 185/84 | [时候](https://www.zdic.net/hans/时候) · shíhou · 名 · 1 | Lúc, thời điểm. 什么时候 hỏi khi nào; X 的时候 đặt mốc sự việc, không nhất thiết thời lượng. 汉典 tiêu đề shí hòu, giải nghĩa shíhou; PDF/CEDICT thanh nhẹ. Không đọc 候 riêng thành thanh nhẹ ở mọi từ. | 53578 / shi2 hou5 |
+| 185/84 | [时候](https://www.zdic.net/hans/时候) · shíhou · 名 · 1 | Lúc, thời điểm. 什么时候 hỏi thời điểm; X 的时候 nêu lúc/khoảng thời gian gắn với X, không tự xác định thời lượng. 我生病/他生病 là cấu trúc chủ–vị bên trong cụm thời gian. 汉典 tiêu đề shí hòu, giải nghĩa shíhou; giữ PDF/CEDICT shíhou, không suy 候 luôn thanh nhẹ. | 53578 / shi2 hou5 |
 
 | ID | Hán | Pinyin ứng viên | Nghĩa | Cảnh |
 | --- | --- | --- | --- | --- |
@@ -29,34 +33,41 @@ R1-387-04 主谓短语: 我生病/他生病 trong cụm thời gian có 的时�
 | E04 | 她是医生。 | Tā shì yīshēng. | Cô ấy là bác sĩ. | Nghề, không suy chuyên khoa. |
 | E05 | 我明天去医院。 | Wǒ míngtiān qù yīyuàn. | Ngày mai tôi đi bệnh viện. | Đích dự định, chưa biết mục đích. |
 | E06 | 你什么时候去医院？ | Nǐ shénme shíhou qù yīyuàn? | Khi nào bạn đi bệnh viện? | Hỏi thời điểm, không thời lượng. |
-| D01 | 你生病了吗？ | Nǐ shēngbìng le ma? | Bạn bị ốm rồi à? | Vai giả định; không hỏi sức khỏe thật. |
-| D02 | 我没有生病。 | Wǒ méiyǒu shēngbìng. | Tôi không bị ốm. | Phủ định sự việc đang hỏi, không nói lịch sử. |
+| D01 | 你生病了吗？ | Nǐ shēngbìng le ma? | Bạn bị ốm rồi à? | Câu hỏi mở trong cảnh bệnh; không tự giới hạn hôm nay. D56 dùng thẻ hỏi hôm nay. |
+| D02 | 我没有生病。 | Wǒ méiyǒu shēngbìng. | Tôi không bị ốm. | Phủ định việc bị ốm theo cảnh đang hỏi; không suy lịch sử hoặc tương lai. D57 giới hạn hôm nay. |
 | D03 | 你想去看病吗？ | Nǐ xiǎng qù kànbìng ma? | Bạn muốn đi khám bệnh không? | Hỏi ý muốn, không hỏi đã khám. |
 | D04 | 我不想去看病。 | Wǒ bù xiǎng qù kànbìng. | Tôi không muốn đi khám bệnh. | Câu giả định, không khuyến khích từ chối điều trị. |
 | D05 | 我想去看病。 | Wǒ xiǎng qù kànbìng. | Tôi muốn đi khám bệnh. | Chưa biết đã đi chưa. |
-| D06 | 医生正在看病。 | Yīshēng zhèngzài kànbìng. | Bác sĩ đang khám bệnh. | Cảnh bác sĩ thực hiện khám cho bệnh nhân. |
+| D06 | 医生正在看病。 | Yīshēng zhèngzài kànbìng. | Bác sĩ đang khám bệnh. | Chỉ trong cảnh đang làm nhiệm vụ khám cho người khác. Nếu bác sĩ là người bệnh, 看病 có thể mang vai đi khám; đối chiếu D54/D55. |
 | D07 | 我现在在医院。 | Wǒ xiànzài zài yīyuàn. | Bây giờ tôi đang ở bệnh viện. | Vị trí, không suy đang khám/nằm viện. |
 | D08 | 你现在在哪儿？ | Nǐ xiànzài zài nǎr? | Bây giờ bạn đang ở đâu? | Vai giả định, không thu vị trí thật. |
 | D09 | 我现在在家。 | Wǒ xiànzài zài jiā. | Bây giờ tôi đang ở nhà. | Không suy tình trạng bệnh. |
 | D10 | 我明天早上八点去医院。 | Wǒ míngtiān zǎoshang bā diǎn qù yīyuàn. | Tôi đi bệnh viện lúc 8 giờ sáng mai. | Mốc dự định đi, không giờ đến/khám. |
 | D11 | 我明天下午三点去医院。 | Wǒ míngtiān xiàwǔ sān diǎn qù yīyuàn. | Tôi đi bệnh viện lúc 3 giờ chiều mai. | Mốc dự định đi, không giờ đến/khám. |
 | D12 | 这是什么病？ | Zhè shì shénme bìng? | Đây là bệnh gì? | 病 danh từ; nhận diện ngôn ngữ, không chẩn đoán. |
-| D13 | 你怎么样了？ | Nǐ zěnmeyàng le? | Bạn sao rồi? | Cảnh thăm hỏi, không yêu cầu triệu chứng thật. |
+| D13 | 你怎么样了？ | Nǐ zěnmeyàng le? | Bạn sao rồi? | A hỏi thăm tình hình của B trong cảnh giả định; không yêu cầu triệu chứng thật. D60 là một đáp án khả dĩ, không khẳng định khỏi bệnh. |
 | D14 | 我今天生病了。 | Wǒ jīntiān shēngbìng le. | Hôm nay tôi bị ốm. | Vai giả định, không suy nặng nhẹ. |
 | D15 | 我明天想去看你。 | Wǒ míngtiān xiǎng qù kàn nǐ. | Ngày mai tôi muốn đến thăm bạn. | 看 người trong cảnh thăm hỏi; chỉ ý định. |
-| D16 | 多休息。 | Duō xiūxi. | Nghỉ ngơi nhiều nhé. | Lời thoại an ủi giả định, không thay lời khuyên y tế. |
-| D17 | 我生病的时候，妈妈来看我了。 | Wǒ shēngbìng de shíhou, māma lái kàn wǒ le. | Lúc tôi bị ốm, mẹ đã đến thăm tôi. | Hồi tưởng giả định; 我生病 là chủ–vị trong định ngữ 时候. |
-| D18 | 他生病的时候，我去看他了。 | Tā shēngbìng de shíhou, wǒ qù kàn tā le. | Lúc anh ấy bị ốm, tôi đã đến thăm anh ấy. | Hồi tưởng giả định; 他生病 là cụm chủ–vị. |
+| D16 | 多休息。 | Duō xiūxi. | Nghỉ ngơi nhiều nhé. | Cụm 多休息 là ví dụ nhiệm vụ T10.1 chính thức PDF7; chỉ nhận diện/lời an ủi giả định, không mở nghĩa phó từ 多 cấp 2 hoặc tư vấn y tế. |
+| D17 | 我生病的时候，妈妈来看我了。 | Wǒ shēngbìng de shíhou, māma lái kàn wǒ le. | Lúc tôi bị ốm, mẹ đã đến thăm tôi. | Trong hồi tưởng giả định, 我生病 là cụm chủ–vị; 我生病的时候 là phần thời gian, không phải chính toàn câu. 来看我了 là việc chính. |
+| D18 | 他生病的时候，我去看他了。 | Tā shēngbìng de shíhou, wǒ qù kàn tā le. | Lúc anh ấy bị ốm, tôi đã đến thăm anh ấy. | 他生病 là cụm chủ–vị trong phần thời gian; chủ ngữ việc chính là 我. Cảnh hồi tưởng, không ngày/giờ cụ thể. |
 | D19 | 你是医生吗？ | Nǐ shì yīshēng ma? | Bạn là bác sĩ phải không? | Hỏi nghề trong vai. |
 | D20 | 我是医生。 | Wǒ shì yīshēng. | Tôi là bác sĩ. | Vai giả định. |
 | D21 | 我不是医生。 | Wǒ bù shì yīshēng. | Tôi không phải bác sĩ. | Không biết nghề khác. |
 | D22 | 我想找医生。 | Wǒ xiǎng zhǎo yīshēng. | Tôi muốn tìm gặp bác sĩ. | Ý định, chưa gặp. |
-| D23 | 医生说：多休息。 | Yīshēng shuō: duō xiūxi. | Bác sĩ nói: nghỉ ngơi nhiều. | Lời thoại trích giả định, không phải chỉ định thật. |
+| D23 | 医生说：多休息。 | Yīshēng shuō: duō xiūxi. | Bác sĩ nói: nghỉ ngơi nhiều. | Lời thoại trích giả định, 多休息 là cụm nhiệm vụ T10.1 PDF7, không mở thêm nghĩa phó từ hoặc chỉ định y tế thật. |
+| D54 | 医生生病了。 | Yīshēng shēngbìng le. | Bác sĩ bị ốm rồi. | Người có nghề bác sĩ cũng có thể là người bệnh trong một cảnh khác. |
+| D55 | 医生明天想去医院看病。 | Yīshēng míngtiān xiǎng qù yīyuàn kànbìng. | Ngày mai bác sĩ muốn đi bệnh viện khám bệnh. | Cùng người D54; cảnh người này muốn được khám cho chính mình, không mặc định nghề quyết định vai. Chỉ ý muốn. |
+| D56 | 你今天生病了吗？ | Nǐ jīntiān shēngbìng le ma? | Hôm nay bạn bị ốm à? | Câu hỏi thẻ giả định giới hạn hôm nay, tính đến lúc nói. |
+| D57 | 我今天没有生病。 | Wǒ jīntiān méiyǒu shēngbìng. | Hôm nay tôi không bị ốm. | Phủ định trong phạm vi hôm nay đến lúc nói; không suy cả đời hay ngày mai. |
+| D58 | 你明天什么时候去医院？ | Nǐ míngtiān shénme shíhou qù yīyuàn? | Ngày mai bạn đi bệnh viện khi nào? | Hỏi mốc dự định đi, không giờ hẹn khám. |
+| D59 | 我明天去医院看朋友。 | Wǒ míngtiān qù yīyuàn kàn péngyou. | Ngày mai tôi đến bệnh viện thăm bạn. | Đi để thăm bạn trong cảnh, không khẳng định chính mình hoặc bạn bị ốm, chưa thực hiện. |
+| D60 | 我现在很好。 | Wǒ xiànzài hěn hǎo. | Bây giờ tôi thấy ổn. | Lời tự báo trong cảnh thăm hỏi; không khẳng định đã khỏi bệnh hay kết quả điều trị. |
 | R01 | 医院 | Yīyuàn | Bệnh viện | Nhãn địa điểm giả định. |
 | R02 | 医生 | Yīshēng | Bác sĩ | Nhãn nghề giả định. |
-| R03 | 看病：明天早上八点 | Kànbìng: míngtiān zǎoshang bā diǎn | Khám bệnh: 8 giờ sáng mai | Nhãn kế hoạch giả định, không giờ khám chính thức. |
+| R03 | 看病：明天早上八点 | Kànbìng: míngtiān zǎoshang bā diǎn | Khám bệnh: 8 giờ sáng mai | Nhãn kế hoạch cá nhân giả định độc lập với R01/R02, không giờ hẹn khám chính thức. |
 
-Nghe/nói script-only; che mẫu trước lượt, không audio/điểm.
+Nghe/nói script-only; che mẫu trước lượt, chưa audio/điểm.
 
 ## 3. P30 — Giải trí và sở thích
 
@@ -67,9 +78,9 @@ Nghe/nói script-only; che mẫu trước lượt, không audio/điểm.
 | 36/80 | [电视](https://www.zdic.net/hans/电视) · diànshì · 名 · 1 | Ti vi; truyền hình. 看电视 xem truyền hình, không đồng nghĩa 看电影; có thể xem phim trên TV, không suy chương trình/thiết bị cụ thể. | 117457 / dian4 shi4 |
 | 37/80 | [电影](https://www.zdic.net/hans/电影) · diànyǐng · 名 · 1 | Phim, điện ảnh. 看电影 xem phim, chưa biết ở rạp hay nhà. Không thêm lượng từ 部. | 117333 / dian4 ying3 |
 | 38/80 | [电影院](https://www.zdic.net/hans/电影院) · diànyǐngyuàn · 名 · 1 | Rạp chiếu phim. 去电影院看电影 nêu địa điểm và mục đích, không chứng minh mua vé/xem. Không thêm từ vé ngoài cấp. | 117343 / dian4 ying3 yuan4 |
-| 73/81 | [好看](https://www.zdic.net/hans/好看) · hǎokàn · 形 · 1 | Đẹp mắt; hay, đáng xem. 衣服好看 nhận xét hình thức; 电影好看 nhận xét nội dung xem. Không suy thích mọi phim. 汉典 hǎo kàn; giữ PDF. | 30228 / hao3 kan4 |
-| 74/81 | [好听](https://www.zdic.net/hans/好听) · hǎotīng · 形 · 1 | Hay, dễ nghe. 歌好听 đánh giá âm thanh; không suy muốn hát. Chỉ hǎotīng tính từ, không hào tīng hay nghĩa khác. | 30235 / hao3 ting1 |
-| 75/81 | [好玩儿](https://www.zdic.net/hans/好玩儿) · hǎowánr · 形 · 1 | Vui, thú vị. 这里好玩儿 đánh giá trải nghiệm/nơi; 儿 hóa gắn r vào wán, không thêm âm tiết ér. CEDICT r5, 汉典 tiêu đề hǎo wán ér; giữ hǎowánr, chưa audio. | 30223 / hao3 wan2 r5 |
+| 73/81 | [好看](https://www.zdic.net/hans/好看) · hǎokàn · 形 · 1 | Đẹp mắt; hay, đáng xem. 这件衣服很好看 (D63) đánh giá hình thức; E12 đánh giá bộ phim được nói tới. 汉典 mục giải nghĩa hǎokàn và tiêu đề hǎo kàn; giữ theo PDF. Không suy chất lượng, giá hoặc sở thích mọi phim. | 30228 / hao3 kan4 |
+| 74/81 | [好听](https://www.zdic.net/hans/好听) · hǎotīng · 形 · 1 | Hay, dễ nghe. 歌好听 đánh giá âm thanh bài hát, không suy người nói thích hát hoặc có khả năng hát. 汉典 mục giải nghĩa hǎotīng, tiêu đề hǎo tīng; giữ theo PDF. Không mở các nghĩa khác. | 30235 / hao3 ting1 |
+| 75/81 | [好玩儿](https://www.zdic.net/hans/好玩儿) · hǎowánr · 形 · 1 | Vui, thú vị. 这里好玩儿 đánh giá trải nghiệm/địa điểm trong cảnh; 儿 hóa gắn r vào âm tiết wán, không thêm âm tiết ér. PDF và phần giải nghĩa 汉典 hǎowánr, tiêu đề 汉典 hǎo wán ér; CEDICT hao3 wan2 r5. Giữ hǎowánr, không đánh giá phát âm bằng chính tả. | 30223 / hao3 wan2 r5 |
 | 214/85 | [玩](https://www.zdic.net/hans/玩) · wán · 动 · 1 | Chơi, vui chơi. 和朋友玩 chơi cùng bạn, không suy trò chơi cụ thể. CEDICT có Taiwan wan4 và biến thể; chỉ wán theo PDF. Không học nghĩa đồ cổ. | 73288 / wan2 |
 
 | ID | Hán | Pinyin ứng viên | Nghĩa | Cảnh |
@@ -83,7 +94,7 @@ Nghe/nói script-only; che mẫu trước lượt, không audio/điểm.
 | E13 | 歌很好听。 | Gē hěn hǎotīng. | Bài hát hay. | Bài hát được chỉ trong cảnh, đánh giá âm thanh. |
 | E14 | 这里很好玩儿。 | Zhèlǐ hěn hǎowánr. | Ở đây rất vui. | Nơi đang nói tới, không suy hoạt động cụ thể. |
 | E15 | 我喜欢和朋友玩。 | Wǒ xǐhuan hé péngyou wán. | Tôi thích chơi cùng bạn bè. | Không biết trò chơi/thời gian. |
-| D24 | 你喜欢做什么？ | Nǐ xǐhuan zuò shénme? | Bạn thích làm gì? | Hỏi mở, chấp nhận nhiều đáp đúng cảnh. |
+| D24 | 你喜欢做什么？ | Nǐ xǐhuan zuò shénme? | Bạn thích làm gì? | Hỏi mở; có thể nêu nhiều sở thích, không buộc lựa chọn độc quyền. |
 | D25 | 我喜欢看电视。 | Wǒ xǐhuan kàn diànshì. | Tôi thích xem ti vi. | Sở thích, không suy đang xem. |
 | D26 | 你喜欢唱歌吗？ | Nǐ xǐhuan chàng gē ma? | Bạn thích hát không? | Thích/không thích. |
 | D27 | 我不喜欢唱歌。 | Wǒ bù xǐhuan chàng gē. | Tôi không thích hát. | Không suy không biết hát. |
@@ -109,17 +120,20 @@ Nghe/nói script-only; che mẫu trước lượt, không audio/điểm.
 | D47 | 你明天和谁玩？ | Nǐ míngtiān hé shéi wán? | Ngày mai bạn chơi cùng ai? | Hỏi người đi cùng; 谁 chọn shéi. |
 | D48 | 我明天和同学玩。 | Wǒ míngtiān hé tóngxué wán. | Ngày mai tôi chơi cùng bạn học. | Không tên thật. |
 | D49 | 我明天和朋友玩。 | Wǒ míngtiān hé péngyou wán. | Ngày mai tôi chơi cùng bạn bè. | Không coi bạn/bạn học là hai loại loại trừ. |
-| D50 | 我看了电影。 | Wǒ kàn le diànyǐng. | Tôi đã xem phim. | Không biết địa điểm/đánh giá. |
+| D50 | 我看了电影。 | Wǒ kànle diànyǐng. | Tôi đã xem phim. | Sự việc đã xảy ra trong cảnh; không biết ngày, nơi hoặc đánh giá. 了 động thái trước tân ngữ: dạng chính tả kànle, tách kàn le chỉ phục vụ chiếu token. |
 | D51 | 我觉得电影很好看，我不喜欢看电视。 | Wǒ juéde diànyǐng hěn hǎokàn, wǒ bù xǐhuan kàn diànshì. | Tôi thấy bộ phim hay, tôi không thích xem ti vi. | Nhận xét một phim khác sở thích TV. |
 | D52 | 你想和我去电影院看电影吗？ | Nǐ xiǎng hé wǒ qù diànyǐngyuàn kàn diànyǐng ma? | Bạn muốn đi rạp xem phim cùng tôi không? | Lời mời; chưa xác nhận đi. |
 | D53 | 我想和你去电影院看电影。 | Wǒ xiǎng hé nǐ qù diànyǐngyuàn kàn diànyǐng. | Tôi muốn đi rạp xem phim cùng bạn. | Đồng ý về ý muốn, chưa chốt giờ/đặt vé. |
+| D61 | 我喜欢唱歌，我也喜欢看电视。 | Wǒ xǐhuan chàng gē, wǒ yě xǐhuan kàn diànshì. | Tôi thích hát, tôi cũng thích xem ti vi. | Hai sở thích cùng tồn tại; không suy sở thích nào mạnh hơn. |
+| D62 | 我喜欢看电影，今天没有看电影。 | Wǒ xǐhuan kàn diànyǐng, jīntiān méiyǒu kàn diànyǐng. | Tôi thích xem phim, hôm nay chưa xem phim. | Phủ định đến lúc nói trong ngày; sở thích không đồng nghĩa hành động đã diễn ra. |
+| D63 | 这件衣服很好看。 | Zhè jiàn yīfu hěn hǎokàn. | Món quần áo này đẹp. | Đánh giá hình thức món đồ trong cảnh, không biết giá hoặc chất lượng. |
 | R04 | 看电影：明天下午三点 | Kàn diànyǐng: míngtiān xiàwǔ sān diǎn | Xem phim: 3 giờ chiều mai | Mốc hoạt động trong phiếu kế hoạch, không giờ chiếu. |
 | R05 | 电影院 | Diànyǐngyuàn | Rạp chiếu phim | Địa điểm của R04–R05. |
 | R06 | 唱歌：今天晚上七点 | Chàng gē: jīntiān wǎnshang qī diǎn | Hát: 7 giờ tối nay | Mốc hoạt động trong phiếu khác. |
 | R07 | 学校 | Xuéxiào | Trường học | Địa điểm của R06–R07. |
-| R08 | 电视 | Diànshì | Ti vi | Nhãn độc lập. |
+| R08 | 电视 | Diànshì | Ti vi | Nhãn độc lập nhận diện ti vi; không suy ai xem hoặc chương trình. |
 
-Nghe/nói script-only; che mẫu trước lượt, không audio/điểm.
+Nghe/nói script-only; che mẫu trước lượt, chưa audio/điểm.
 
 ## 4. Pinyin và nhận đọc
 
@@ -135,7 +149,7 @@ Nghe/nói script-only; che mẫu trước lượt, không audio/điểm.
 | 181 | 玩 · wán |
 | 218 | 影 · yǐng (电影/电影院) |
 
-Không chữ viết chung mới. Ôn nhận đọc/chép tự chọn; chưa IME. shíhou thanh nhẹ theo từ; hǎowánr không đọc thêm ér. Thanh gốc ứng viên, chưa xác nhận biến điệu toàn câu.
+Không chữ viết chung mới; ôn nhận đọc/chép tự chọn, chưa IME. shíhou thanh nhẹ theo từ; hǎowánr không thêm ér. D50 chính tả ứng viên Wǒ kànle diànyǐng.; pinyinTeaching giữ Wǒ kàn le diànyǐng. để chiếu token, không là chính tả thay thế. Chưa xác nhận toàn bộ chính tả/biến điệu/audio.
 
 ## 5. Nhận diện và ngữ pháp
 
@@ -161,22 +175,22 @@ Không chữ viết chung mới. Ôn nhận đọc/chép tự chọn; chưa IME.
 
 | ID / R1 | Mẫu | Hỏi | Phản hồi |
 | --- | --- | --- | --- |
-| GC01 / R1-387-04 | D17 | Trong 我生病的时候, phần chủ–vị là gì? | 我 là chủ thể, 生病 nói việc của chủ thể; 我生病 bổ nghĩa cho 时候 qua 的, không đồng nhất với cả câu. |
+| GC01 / R1-387-04 | D17 | Trong 我生病的时候, phần chủ–vị là gì? | 我 chủ thể, 生病 vị ngữ. 我生病 là cấu trúc chủ–vị; cả 我生病的时候 là phần thời gian qua 的时候, không đồng nhất với câu hoàn chỉnh. |
 | GC02 / R1-387-04 | D18 | Trong 他生病的时候, ai bị ốm? | 他 bị ốm; 他生病 là chủ–vị bên trong phần thời gian, chủ thể vế sau là 我. |
 | GC03 / R1-387-04 | D17 | Lúc nào mẹ đến thăm? | 我生病的时候; không có ngày/giờ cụ thể. |
 | GC04 / R1-387-04 | D18 | Phần nào chỉ lúc và phần nào là việc chính? | 他生病的时候 chỉ lúc; 我去看他了 là việc chính trong hồi tưởng. |
 | GC05 / R1-387-04 | E03 | 他今天生病了 là câu hay phần thời gian có 的时候? | Là câu báo sự việc trong cảnh; 他 chủ ngữ, 今天 thời gian, 生病了 vị ngữ; khác cụm 他生病 trong D18. |
-| GC06 / R1-387-04 | D12 | 这是什么病？ có phải mẫu chủ–vị trong 的时候 không? | Không phải mẫu đang luyện: câu hỏi nhận diện 病 danh từ; không suy tên bệnh. |
+| GC06 / R1-387-04 | D12 | 这是什么病？ có chứa cụm thời gian kiểu 我生病的时候 không? | Không. Đây vẫn là câu chủ–vị nghi vấn (这 + 是什么病), không có cụm thời gian 的时候. Chỉ nhận diện 病 danh từ, không suy chẩn đoán. |
 
 ## 6. Phiếu đọc
 
-Chỉ cảnh ngắn, chữ Hán/người nói trước lượt; ẩn reviewNoteVi, ID nguồn, Pinyin và đáp án. Nhãn chỉ giả định; không xác nhận giờ khám/chiếu hoặc đã mua vé.
+Chỉ cảnh ngắn, chữ Hán/người nói trước lượt; ẩn reviewNoteVi, ID nguồn, Pinyin và đáp án. Nhãn cá nhân khác giờ hẹn khám/chiếu; các phiếu độc lập trừ nhãn cùng phiếu nêu rõ.
 
-**P29-R-A** — Hai vai nói chuyện trong cảnh giả định.
+**P29-R-A** — Hai vai nói chuyện trong cảnh giả định, hỏi trong ngày.
 
 | Người nói | Chữ Hán |
 | --- | --- |
-| A | 你生病了吗？ |
+| A | 你今天生病了吗？ |
 | B | 我今天生病了。 |
 
 **P29-R-B** — A nói một ý muốn giả định.
@@ -189,7 +203,7 @@ Chỉ cảnh ngắn, chữ Hán/người nói trước lượt; ẩn reviewNoteV
 
 | Người nói | Chữ Hán |
 | --- | --- |
-| A | 你什么时候去医院？ |
+| A | 你明天什么时候去医院？ |
 | B | 我明天早上八点去医院。 |
 
 **P29-R-D** — A kể lại một việc trong vai giả định.
@@ -204,12 +218,30 @@ Chỉ cảnh ngắn, chữ Hán/người nói trước lượt; ẩn reviewNoteV
 | --- | --- |
 | A | 医生正在看病。 |
 
-**P29-R-F** — Ba nhãn giả định độc lập; giờ là kế hoạch cá nhân.
+**P29-R-F** — Hai nhãn nhận diện độc lập, không chung hồ sơ/bác sĩ.
 
 |   |
 | --- |
 | 医生 |
 | 医院 |
+
+**P29-R-G** — A nói về cùng một bác sĩ trong cảnh giả định; người này muốn được khám cho chính mình.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 医生生病了。 |
+| A | 医生明天想去医院看病。 |
+
+**P29-R-H** — A nêu kế hoạch trong cảnh giả định.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我明天去医院看朋友。 |
+
+**P29-R-I** — Một nhãn kế hoạch cá nhân độc lập, không thuộc hai nhãn nghề/nơi.
+
+|   |
+| --- |
 | 看病：明天早上八点 |
 
 **P30-R-A** — A nói về hai hoạt động.
@@ -253,6 +285,30 @@ Chỉ cảnh ngắn, chữ Hán/người nói trước lượt; ẩn reviewNoteV
 | 唱歌：今天晚上七点 |
 | 学校 |
 
+**P30-R-G** — Nhãn đồ vật độc lập.
+
+|   |
+| --- |
+| 电视 |
+
+**P30-R-H** — A nói về hai hoạt động.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我喜欢唱歌，我也喜欢看电视。 |
+
+**P30-R-I** — A nói về sở thích và việc trong ngày tính đến lúc nói.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 我喜欢看电影，今天没有看电影。 |
+
+**P30-R-J** — A nhận xét một món đồ giả định.
+
+| Người nói | Chữ Hán |
+| --- | --- |
+| A | 这件衣服很好看。 |
+
 | ID | Phiếu | Hỏi | Dữ kiện sau lượt |
 | --- | --- | --- | --- |
 | RC01 | P29-R-A | B bị ốm không? | Có |
@@ -275,7 +331,7 @@ Chỉ cảnh ngắn, chữ Hán/người nói trước lượt; ẩn reviewNoteV
 | RC18 | P29-R-E | Có biết chẩn đoán không? | Không có dữ kiện |
 | RC19 | P29-R-F | Chọn nhãn bác sĩ. | 医生 |
 | RC20 | P29-R-F | Chọn nhãn bệnh viện. | 医院 |
-| RC21 | P29-R-F | Nhãn kế hoạch ghi giờ nào (24h)? | 08:00 |
+| RC21 | P29-R-I | Nhãn kế hoạch cá nhân ghi giờ nào (24h)? | 08:00 |
 | RC22 | P29-R-F | Có biết lịch làm bác sĩ không? | Không có dữ kiện |
 | RC23 | P30-R-A | A thích hát không? | Không |
 | RC24 | P30-R-A | A thích nghe bài hát không? | Có |
@@ -298,31 +354,52 @@ Chỉ cảnh ngắn, chữ Hán/người nói trước lượt; ẩn reviewNoteV
 | RC41 | P30-R-F | Mốc hoạt động (24h)? | 19:00 |
 | RC42 | P30-R-F | Địa điểm nào? | 学校 |
 | RC43 | P30-R-F | Có biết ai tham gia không? | Không có dữ kiện |
+| RC44 | P29-R-G | Người được nói tới làm nghề gì? | 医生 |
+| RC45 | P29-R-G | Người ấy bị ốm không? | Có |
+| RC46 | P29-R-G | Dự định ngày nào? | 明天 |
+| RC47 | P29-R-G | Muốn đi đâu? | 医院 |
+| RC48 | P29-R-G | Có biết đã đi chưa? | Không có dữ kiện |
+| RC49 | P29-R-H | Dự định ngày nào? | 明天 |
+| RC50 | P29-R-H | Đích đi đâu? | 医院 |
+| RC51 | P29-R-H | A đi để làm gì? | 看朋友 |
+| RC52 | P29-R-H | Có biết bạn bị ốm không? | Không có dữ kiện |
+| RC53 | P29-R-I | Có biết giờ hẹn khám đã được xác nhận không? | Không có dữ kiện |
+| RC54 | P30-R-G | Chọn nhãn ti vi. | 电视 |
+| RC55 | P30-R-G | Có biết ai đang xem không? | Không có dữ kiện |
+| RC56 | P30-R-H | A thích hát không? | Có |
+| RC57 | P30-R-H | A thích xem ti vi không? | Có |
+| RC58 | P30-R-H | Có biết thích hoạt động nào hơn không? | Không có dữ kiện |
+| RC59 | P30-R-I | A thích xem phim không? | Có |
+| RC60 | P30-R-I | Hôm nay tính đến lúc nói A đã xem phim chưa? | Không |
+| RC61 | P30-R-I | Có biết A sẽ xem sau đó không? | Không có dữ kiện |
+| RC62 | P30-R-J | A nói về loại đồ gì? | 衣服 |
+| RC63 | P30-R-J | A nhận xét thế nào? | 好看 |
+| RC64 | P30-R-J | Có biết giá không? | Không có dữ kiện |
 
 ## 7. Thẻ giao tiếp
 
-Cùng câu hỏi/cảnh chung; dữ kiện riêng chỉ vai đáp; mẫu sau lượt. Đáp tương đương chấp nhận. Không thu dữ liệu thật.
+Cùng câu hỏi/cảnh chung; dữ kiện riêng chỉ vai đáp; mẫu sau lượt. Đáp tương đương chấp nhận, sở thích không loại trừ. Không thu dữ liệu thật.
 
 | ID | Hỏi | Dữ kiện riêng | Mẫu | Cảnh chung |
 | --- | --- | --- | --- | --- |
-| P29-X1 | D01 | ill=Có | D14 | Hai vai giả định; hỏi có bị ốm hay không. |
-| P29-X2 | D01 | ill=Không | D02 | Hai vai giả định; hỏi có bị ốm hay không. |
+| P29-X1 | D56 | ill=Có | D14 | Hai vai giả định; hỏi tình hình hôm nay tính đến lúc nói, không hỏi sức khỏe thật. |
+| P29-X2 | D56 | ill=Không | D57 | Hai vai giả định; hỏi tình hình hôm nay tính đến lúc nói, không hỏi sức khỏe thật. |
 | P29-X3 | D03 | wantsVisitDoctor=Có | D05 | B giữ ý muốn đi khám; không phải khuyên từ chối điều trị. |
 | P29-X4 | D03 | wantsVisitDoctor=Không | D04 | B giữ ý muốn đi khám; không phải khuyên từ chối điều trị. |
 | P29-X5 | D08 | currentLocation=医院 | D07 | Hai vai liên lạc; B giữ vị trí giả định, không suy mục đích. |
 | P29-X6 | D08 | currentLocation=家 | D09 | Hai vai liên lạc; B giữ vị trí giả định, không suy mục đích. |
-| P29-X7 | E06 | planTime24=08:00 | D10 | B dự định đi bệnh viện ngày mai; giữ giờ đi và buổi. |
-| P29-X8 | E06 | planTime24=15:00 | D11 | B dự định đi bệnh viện ngày mai; giữ giờ đi và buổi. |
+| P29-X7 | D58 | planTime24=08:00 | D10 | B dự định đi bệnh viện ngày mai; A hỏi mốc dự định đi, không phải giờ đến hoặc hẹn khám. |
+| P29-X8 | D58 | planTime24=15:00 | D11 | B dự định đi bệnh viện ngày mai; A hỏi mốc dự định đi, không phải giờ đến hoặc hẹn khám. |
 | P29-X9 | D19 | isDoctor=Có | D20 | Vai giả định; hỏi có phải bác sĩ không. |
 | P29-X10 | D19 | isDoctor=Không | D21 | Vai giả định; hỏi có phải bác sĩ không. |
-| P30-X1 | D24 | preferredActivity=唱歌 | E07 | Hỏi mở; B giữ một sở thích cần diễn đạt, không loại trừ sở thích khác. |
-| P30-X2 | D24 | preferredActivity=看电视 | D25 | Hỏi mở; B giữ một sở thích cần diễn đạt, không loại trừ sở thích khác. |
+| P30-X1 | D24 | preferredActivity=唱歌 | E07 | A hỏi mở; B giữ một hoạt động cần nói trong vai. Có thể thích nhiều hoạt động; không chấm sở thích loại trừ. |
+| P30-X2 | D24 | preferredActivity=看电视 | D25 | A hỏi mở; B giữ một hoạt động cần nói trong vai. Có thể thích nhiều hoạt động; không chấm sở thích loại trừ. |
 | P30-X3 | D26 | likesSinging=Có | E07 | Hỏi sở thích, không khả năng hát. |
 | P30-X4 | D26 | likesSinging=Không | D27 | Hỏi sở thích, không khả năng hát. |
 | P30-X5 | D28 | likesFilms=Có | D29 | Hỏi sở thích, không hỏi đã xem. |
 | P30-X6 | D28 | likesFilms=Không | D30 | Hỏi sở thích, không hỏi đã xem. |
-| P30-X7 | D31 | wantedActivity=看电影 | E10 | B giữ hoạt động muốn làm ngày mai, chưa thực hiện. |
-| P30-X8 | D31 | wantedActivity=唱歌 | D32 | B giữ hoạt động muốn làm ngày mai, chưa thực hiện. |
+| P30-X7 | D31 | wantedActivity=看电影 | E10 | B giữ một hoạt động muốn nêu cho ngày mai; không phải lựa chọn độc quyền, chưa thực hiện. |
+| P30-X8 | D31 | wantedActivity=唱歌 | D32 | B giữ một hoạt động muốn nêu cho ngày mai; không phải lựa chọn độc quyền, chưa thực hiện. |
 | P30-X9 | D33 | planTime24=15:00 | D34 | Cùng ngày mai; B giữ mốc đi, không giờ chiếu. |
 | P30-X10 | D33 | planTime24=19:00 | D35 | Cùng ngày mai; B giữ mốc đi, không giờ chiếu. |
 | P30-X11 | D36 | place=家 | D37 | B giữ nơi xem ngày mai, không suy đã xem. |
@@ -333,6 +410,8 @@ Cùng câu hỏi/cảnh chung; dữ kiện riêng chỉ vai đáp; mẫu sau lư
 | P30-X16 | D41 | opinion=不好听 | D42 | Cùng bài hát giả định, B giữ nhận xét chủ quan. |
 | P30-X17 | D43 | opinion=好玩儿 | E14 | Cùng nơi giả định, B giữ nhận xét chủ quan. |
 | P30-X18 | D43 | opinion=不好玩儿 | D44 | Cùng nơi giả định, B giữ nhận xét chủ quan. |
+| P30-X19 | D24 | activitiesToMention=唱歌 + 看电视 | D61 | B giữ hai hoạt động muốn nêu; câu hỏi mở, thứ tự không quan trọng, không suy không thích hoạt động khác. |
+| P30-X20 | D24 | activitiesToMention=看电影 + 听歌 | D29/E08 | B giữ hai hoạt động muốn nêu; câu hỏi mở, thứ tự không quan trọng, không suy không thích hoạt động khác. |
 
 ## 8. Đối chiếu
 
@@ -350,9 +429,15 @@ Cùng câu hỏi/cảnh chung; dữ kiện riêng chỉ vai đáp; mẫu sau lư
 | P30-C4 | D34/D35/R04/R05 | Mốc đi rạp khác mốc hoạt động thế nào? | D34/D35 mốc đi, R04/R05 phiếu kế hoạch độc lập, không suy giờ chiếu. |
 | P30-C5 | D46/D47/D48/D49 | Kế hoạch, người đi cùng và trò chơi có tự suy được không? | D46/D48/D49 nêu người đi cùng, D47 hỏi ai; không suy trò chơi. Bạn/bạn học không loại trừ nhau. |
 | P30-C6 | D27/D29/D50 | Không thích hát, thích xem phim, đã xem phim là loại thông tin gì? | Sở thích khác việc đã xảy ra; không suy năng lực/địa điểm. |
+| P29-C7 | D06/D54/D55 | Chỉ vì chủ ngữ 医生 có xác định vai 看病 không? | Không. D06 bác sĩ thực hiện khám trong cảnh; D54/D55 người có nghề bác sĩ đang ốm và muốn được khám trong cảnh khác. |
+| P29-C8 | D56/D14/D57/D13/D60 | Báo ốm trong hôm nay và hỏi thăm hiện tại có xác định khỏi bệnh không? | D56/D14/D57 nói hôm nay; D13 hỏi tình hình, D60 tự báo ổn hiện tại, không khẳng định chẩn đoán/khỏi bệnh. |
+| P29-C9 | E02/D58/D10/D59/R03 | Ý muốn đi khám, mốc đi, mục đích thăm và nhãn kế hoạch có phải giờ hẹn khám không? | Không. E02 ý muốn đi khám; D58/D10 giờ đi; D59 mục đích thăm; R03 là nhãn cá nhân độc lập, không xác nhận hẹn khám. |
+| P30-C7 | D24/D61/D45/D62 | Có thể thích nhiều hoạt động hoặc thích một hoạt động nhưng chưa làm hôm nay không? | Có. D61 thích hát và TV; D45 không thích hát nhưng thích nghe; D62 thích phim nhưng hôm nay đến lúc nói chưa xem. |
+| P30-C8 | D63/E12/E13/E14 | 好看 trong hai cảnh, 好听 và 好玩儿 khác gì? | D63 đẹp mắt, E12 phim hay; E13 đánh giá âm thanh, E14 đánh giá trải nghiệm/nơi. Không suy giá, chất lượng khách quan hoặc sở thích chung. |
+| P30-C9 | D50/D62 | 了 trong D50 báo gì? Pinyin ứng viên khác chiếu token thế nào? | D50 báo đã xem trong cảnh, 了 động thái trước tân ngữ nên kànle theo quy tắc; kàn le chỉ tách token. D62 chưa xem hôm nay, không suy sẽ không xem sau đó. |
 
 ## 9. QA và khóa
 
-Actual V8: 15/9/0 source rows, 76 lines (68 utterances + 8 labels)/15 keys, 76 lexical Pinyin projections, 28 roles/14 pairs, 12 reading/43 checks, 6 R1 checks/1 checkpoint, 12 context contrasts, 35 V8 rejects. 295/300 initial content, not approval. Negative controls: approve; score; plan pin; source hash; 病 POS; 看病 boundary; 时候 neutral; 儿化; CEDICT locator; future token; Hanzi; Pinyin; duplicate ID; target; option scope; key; recognition; writing; audio; partition; grammar; extra checkpoint; role leak; role context; role model; role crossing; reading refs; reading layout; appointment conflation; showtime conflation; false/null; reading leak; overlay; learner; medical role. Actual ephemeral V8 lexical token projection against source rows, lesson scope (including question options), role/reading references and facts, source/plan/prior blob pins, no-score and gate checks. Structural only; not persisted CI checker, independent semantics, full orthography/audio/learner/device validation.
+Actual R2 V8: 15/9/0 source rows, 86 lines (78 utterances + 8 labels; 76 old IDs stable, 1 targeted orthography correction)/15 keys, 86 lexical Pinyin projections, 30 roles/15 pairs, 19 reading/64 checks, 6 R1 checks/1 checkpoint, 18 context contrasts, 1 task phrase exception, 36 V8 rejects. 295/300 initial content, not approval. Negative controls: approval; hash; pin; 病 POS; 看病 boundary; 时候 neutral; 儿化; CEDICT locator; old line; old teaching; aspect 了; future token; new pinyin; duplicate; recognition; writing; key; option scope; audio; new checkpoint; role leak; role context; today scope; preference conflation; medical labels; label transfer; appointment; showtime; false/null; phrase exception; phrase expansion; reading leak; learner; overlay; score; partition. Actual ephemeral V8 source-row lexical projection, D50 targeted orthography vs token teaching, full line/option scope, stable old IDs/tokens/Hán/teaching Pinyin, source/plan/previous blob pins, structural references/role/facts and no-score/review locks. Not a persisted CI checker, independent semantic validation, whole-corpus orthography or audio/learner/device evidence. R1 QA retained at exact parent.
 
-Parent `096837c9b6440b91082b1077080261d14fa8827b6b3325f32b5695be7e573919` [#932](https://github.com/phavathag/phanvanthang/actions/runs/48058029210)/[#933](https://github.com/phavathag/phanvanthang/actions/runs/48058039858) exact test/browser PASS (Chromium, WebKit, PWA normal/update, artifact verification). New CI pending. Next R2 before P31. No runtime change (dev.20.97), CT17/import/score/migrate/merge/deploy. Independent/rights/audio/learner/IME/device/owner pending.
+Parent `2d6ac4b071bfb3ce8938d0d34c141783a2f32ac2843e815ec16fa96386b43d21` [#934](https://github.com/phavathag/phanvanthang/actions/runs/48061270592)/[#935](https://github.com/phavathag/phanvanthang/actions/runs/48061282871) exact test/browser PASS, Chromium/WebKit, PWA normal/update and artifact verification. R2 CI pending. Next P31 only after exact R2 CI. No runtime change (dev.20.97), CT17/import/score/migrate/merge/deploy. Independent/rights/audio/learner/IME/device/owner pending.

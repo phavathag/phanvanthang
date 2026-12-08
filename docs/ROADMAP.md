@@ -1,5 +1,11 @@
 # Kế hoạch triển khai theo mốc
 
+## 2026-12-08 — HSK1 P29/P30 R2 review
+
+- [x] [#934](https://github.com/phavathag/phanvanthang/actions/runs/48061270592)/[#935](https://github.com/phavathag/phanvanthang/actions/runs/48061282871) exact parent test/browser PASS.
+- [x] [R2](HSK1_SEQUENCE_P29_P30.md): 15/9/0 source rows, 86 lines (78 utterances + 8 labels; 76 old IDs stable, 1 targeted orthography correction)/15 keys, 86 lexical Pinyin projections, 30 roles/15 pairs, 19 reading/64 checks, 6 R1 checks/1 checkpoint, 18 context contrasts, 1 task phrase exception, 36 V8 rejects. 295/300 initial content, not approval. R2: 看病 roles including doctor as patient; today/tomorrow scope, visiting vs exam, nonexclusive hobbies; independent R03/R08 labels; 多休息 task-only exception (PDF7; No.46 PDF81 secondary POS); D50 kànle orthography vs kàn le token teaching. No runtime/import/approval/independent/audio/learner.
+- [ ] Verify exact R2 CI before P31 (5 remaining words); independent/rights/audio/learner/IME/device/owner gates pending.
+
 ## 2026-12-08 — HSK1 P29/P30 bounded sequence
 
 - [x] [#932](https://github.com/phavathag/phanvanthang/actions/runs/48058029210)/[#933](https://github.com/phavathag/phanvanthang/actions/runs/48058039858) exact parent test/browser PASS.

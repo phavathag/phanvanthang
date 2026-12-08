@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P29/P30 R2 role, time and orthography review
+
+[R2](docs/HSK1_SEQUENCE_P29_P30.md) / [JSON](docs/HSK1_SEQUENCE_P29_P30.json): 15/9/0 source rows, 86 lines (78 utterances + 8 labels; 76 old IDs stable, 1 targeted orthography correction)/15 keys, 86 lexical Pinyin projections, 30 roles/15 pairs, 19 reading/64 checks, 6 R1 checks/1 checkpoint, 18 context contrasts, 1 task phrase exception, 36 V8 rejects. 295/300 initial content, not approval. [#934](https://github.com/phavathag/phanvanthang/actions/runs/48061270592)/[#935](https://github.com/phavathag/phanvanthang/actions/runs/48061282871) exact parent PASS; R2 CI pending. 看病 two contextual roles, today/tomorrow scope, visiting vs exam, nonexclusive preferences, independent R03/R08 labels; 多休息 task-only exception, D50 kànle orthography vs kàn le token teaching. No CT17/runtime/import/approval/independent/audio/learner/merge/deploy.
+
 ## 2026-12-08 — HSK1 P29/P30 illness, visiting and leisure draft
 
 [Lessons](docs/HSK1_SEQUENCE_P29_P30.md) / [JSON](docs/HSK1_SEQUENCE_P29_P30.json): 15/9/0 source rows, 76 lines (68 utterances + 8 labels)/15 keys, 76 lexical Pinyin projections, 28 roles/14 pairs, 12 reading/43 checks, 6 R1 checks/1 checkpoint, 12 context contrasts, 35 V8 rejects. 295/300 initial content, not approval. [#932](https://github.com/phavathag/phanvanthang/actions/runs/48058029210)/[#933](https://github.com/phavathag/phanvanthang/actions/runs/48058039858) exact parent PASS; new CI pending. 病 noun/verb, 看病 patient/doctor, 时候 and 主谓短语, leisure preferences, plans and labels. Artificial medical dialogues only; no CT17/runtime/import/approval/independent/audio/learner/merge/deploy.
