@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — HSK1 P25/P26 clothing, pets, travel and directions draft
+
+[Lessons](docs/HSK1_SEQUENCE_P25_P26.md) / [JSON](docs/HSK1_SEQUENCE_P25_P26.json): 15/17/1 source rows, 1 stroke code, 77 lines (67 utterances + 10 labels)/15 keys, 77 lexical Pinyin projections, 34 selected boundary checks, 26 roles/13 pairs, 10 reading/37 checks, 11 R1 checks/3 checkpoints, 9 context contrasts, 34 V8 rejects. 268/300 initial content, not approval. #924/#925 exact test/browser PASS; new CI pending. Next R2; no runtime/import/approval/merge/deploy.
+
 ## 2026-12-08 — HSK1 P23/P24 R2 shopping stock, total price and labels
 
 [R2](docs/HSK1_SEQUENCE_P23_P24.md#10-r2--rà-soát-mua-hàng-giá-và-lượng-từ): 17/13/1 source rows, 1 stroke code, 92 lines/17 stable keys (78 old), 92 lexical Pinyin projections, 13 selected boundary/scope checks, 26 roles/13 pairs, 14 reading/55 checks, 16 R1 checks/3 checkpoints, 11 context contrasts, 39 V8 rejects. 253/300 initial content, not approval. #922/#923 exact test/browser PASS; R2 CI pending. GC08/D01 corrections, explicit total and current stock, hidden notes and shuffled labels. Next P25/P26 after exact CI; no runtime/import/approval/merge/deploy.
