@@ -1,8 +1,12 @@
 # PROJECT_STATE
 
+## 2026-12-08 — CT15 review, compact field kit and coverage
+
+CT15 actual report received: 10/10 original pairs compatible, 16/16 cards, 80/80 fields, 16 sequence reviews; reviewer independence unverified. All flagged words HSK1; 面条儿 no.127 retained, accept 面条 as equivalent in context only, no extra mandatory vocabulary. Source/checker/packet unchanged, audio:null. [CT15 details](HSK1_TASK_BRIDGE_13.md#5-phản-biện-thực-nhận-bộ-thực-hành-tinh-gọn-và-độ-bao-phủ). Compact 26-entry kit, 12233 bytes, 59 projections/15 controls/25 hashes PASS local; 10 shared models and card map, no repeated model sheets; raw/receipt/ZIP outside repo. [CT15 overlay](HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT15.json): 58P/1S/0G, T07.3 S→P direct partial design only, T13.3 remains S. Shared checker core V8 PASS with 59 IDs/15 groups, 21 legacy controls +8 CT15 mutations rejected; exact new filesystem/pin CLI pending CI. Exact #864–867 all jobs PASS; #866/#867 exact CT15 Node/packet, chain, retired-file guard, browser PWA normal/update/sealed readback PASS. New exact CI pending. Next CT16 T13.3 (official scope and CT07/D02/GP03 audit), then bounded residual audit within all 59 objectives. No actual learner/audio/device/rights/owner acceptance, no import/approval/scoring/migration/merge/deploy.
+
 ## 2026-12-08 — CT15 compact meal and cooking-ability introduction draft
 
-[CT15 nguồn và bằng chứng](HSK1_TASK_BRIDGE_13.md): 15 official entries, 10 shared fact/model pairs, 16 cards/80 projections; 20 unique lines, 22 negative controls V8 PASS, 9 pins, exact neutral packet 6436 bytes. Chưa phản biện, audio:null, chưa kit/nhập/duyệt. Giữ 57P/2S/0G. Exact parent `2ea8b7701431dd7ee5ce02017b8639420a48728dd0d252573f3a5d1b42004f39`, [#864](https://github.com/phavathag/phanvanthang/actions/runs/47972839900)/[#865](https://github.com/phavathag/phanvanthang/actions/runs/47972846413): 3/4 jobs completed/success at observation. test 147162931753 completed/success; browser 147162932147 in_progress; test 147162954870 completed/success; browser 147162955318 completed/success. Both test jobs PASS cumulative coverage-chain, retired history guard, CT14 exporter, exact kit ZIP and neutral packet. Browser jobs not all complete; no cross-SHA PASS. New exact CI pending. Next actual CT15 review, compact kit, overlay, then CT16.
+[Nguyên văn tại checkpoint 2bd33cc30216](https://github.com/phavathag/phanvanthang/blob/2bd33cc3021626122e4b74491434e63b9ab6057d28396830e0164e3718561b37/docs/PROJECT_STATE.md#2026-12-08--ct15-compact-meal-and-cooking-ability-introduction-draft).
 
 ## 2026-12-08 — CT14 review, compact field kit and coverage
 

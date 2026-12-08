@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — CT15 review, compact field kit and coverage
+
+- CT15 actual report: 10 pairs/16 cards/80 fields compatible; retain 面条儿 official form and accept 面条 in context; no mandatory edits. Compact 26-entry kit exporter 59/15/25 checks PASS local. [Overlay CT15](docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT15.json) 58P/1S/0G, shared checker V8 21 existing +8 target mutations PASS, no extra checker.
+- Exact #864–867 all jobs PASS; #866/#867 exact CT15 Node/packet, chain, retired-file guard, browser PWA normal/update/sealed readback PASS. New exact CI pending. [Details](docs/HSK1_TASK_BRIDGE_13.md). Next CT16; no approval/import/runtime changes.
+
 ## 2026-12-08 — CT15 compact meal and cooking-ability introduction draft
 
 - [CT15](docs/HSK1_TASK_BRIDGE_13.md): 15 terms, 10 fact/model pairs stored once, 16 cards/80 references; 22 controls V8 PASS, 9 pins and exact neutral projection. No audio, kit, review or approval yet; 57P/2S/0G unchanged.

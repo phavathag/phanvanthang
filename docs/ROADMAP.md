@@ -8,11 +8,13 @@
 - [x] #860/#861 exact test jobs PASS (Node chain, retired reference guard).
 - [x] #860–862 exact full jobs PASS; #863 test PASS, browser update/readback pending at observation.
 - [x] #863 complete PASS, #864/#865 exact CT14 kit/overlay test jobs PASS.
-- [ ] Verify exact remaining/new CI; no cross-SHA PASS.
+- [x] #864–867 exact full jobs PASS, including CT15 source and packet.
+- [ ] Verify exact new kit/overlay CI; no cross-SHA PASS.
 - [x] CT14: T14.1–3 source-checked draft, 22 terms/4 questions/8 cards, shared response sentences; [details](HSK1_TASK_BRIDGE_12.md).
 - [x] CT14 actual review/adjudication, compact kit and bounded overlay 57P/2S/0G; no audio/approval/import.
 - [x] [CT15 T07.3](HSK1_TASK_BRIDGE_13.md) source-checked compact draft, 10 shared pairs / 16 cards.
-- [ ] CT15 actual separate review, compact kit, bounded overlay; CT16 T13.3. Reassess without implying HSK1 readiness.
+- [x] CT15 actual review, compact kit and bounded overlay 58P/1S/0G; no audio/approval/import.
+- [ ] CT16 T13.3 after source/prior audit; separate review and kit, then bounded residual audit. Reassess without implying HSK1 readiness.
 - [ ] Actual independent-review, audio, device, IME, native accessibility, rights and owner gates remain. No import/merge/deploy.
 
 [Chi tiết](PROJECT_STATE.md) · [HANDOFF](HANDOFF.md).

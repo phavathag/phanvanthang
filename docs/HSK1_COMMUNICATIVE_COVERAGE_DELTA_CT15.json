@@ -1,0 +1,88 @@
+{
+  "format": "pvt-hsk1-coverage-overlay-v2",
+  "status": "editorial-audit-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activity": "CT15",
+  "baseRevision": "2bd33cc3021626122e4b74491434e63b9ab6057d28396830e0164e3718561b37",
+  "sourcePath": "docs/HSK1_TASK_BRIDGE_13.json",
+  "scopeVi": "Bổ sung riêng CT15 sau phản biện văn bản và bộ thực hành; P là thiết kế trực tiếp từng phần, không xác nhận nói/nghe thực tế hay hoàn thành HSK1.",
+  "pins": [
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+      "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+      "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.json",
+      "gitBlob": "d9a9fedeeca143390fab91b65790d7075208a8a0a07b7dd213e26607324140b2"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT13.json",
+      "gitBlob": "8ec2477734ccaa6526ad0d9c01c593af07bfc58322ee8cb5fedf4b4fb0bdb205"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT14.json",
+      "gitBlob": "24e52ce2d90a55ae6a0189666513a56fd68764b31e770f246326c00d64d2a843"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_13.json",
+      "gitBlob": "45fef17b30a6402f0f4c596eb024b61a747fe3b6046979f6a34b205ba4f5adee"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_13.md",
+      "gitBlob": "0ff99346ebd0180abe8de9d7913118ca56eabe3c19e9dacd34fabb71c517f10d"
+    },
+    {
+      "path": "scripts/check-hsk1-task-bridge-13.mjs",
+      "gitBlob": "165e60afa07840652febf53a5f0680c63e4b5c044f93f9c610eecef763abde77"
+    },
+    {
+      "path": "scripts/export-hsk1-ct15-field-kit.py",
+      "gitBlob": "37a313bb1d08e7ccdae63c63a0350b2e648e3da75da627e73f072a6dd8d5ebde"
+    }
+  ],
+  "baselineCounts": {
+    "P": 41,
+    "S": 14,
+    "G": 4
+  },
+  "priorCounts": {
+    "P": 57,
+    "S": 2,
+    "G": 0
+  },
+  "effectiveCounts": {
+    "P": 58,
+    "S": 1,
+    "G": 0
+  },
+  "records": [
+    {
+      "id": "T07.3",
+      "activity": "CT15",
+      "from": "S",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "options",
+        "cards"
+      ],
+      "addedVi": "Giới thiệu ba bữa, món ăn thích và khả năng nấu ăn theo 16 thẻ kín, 10 cặp dữ kiện/mẫu dùng chung; ghi lời thực tế và nguồn tạo câu, người nghe ghi từng trường trước đối chiếu.",
+      "remainingVi": "Chỉ bốn chiều biến thiên, trưa và tối phụ thuộc; nhãn cung cấp từ và cấu trúc. Chưa đo nói tự phát hoặc nghe hiểu thực, audio:null. Không bao quát tần suất/thói quen thực sự nấu, món nấu, số người, thời gian/địa điểm, nhận xét món hoặc dinh dưỡng."
+    }
+  ],
+  "remainingNonDirect": [
+    "T13.3"
+  ],
+  "next": {
+    "activity": "CT16",
+    "targets": [
+      "T13.3"
+    ],
+    "scopeVi": "Giới thiệu trường học và hoạt động sau giờ học; kiểm đề cương, CT07/D02/GP03, từ và ngữ pháp trước soạn. Chưa soạn."
+  }
+}

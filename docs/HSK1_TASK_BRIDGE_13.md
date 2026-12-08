@@ -35,3 +35,35 @@ Actual Project SHA-256 rehashed: syllabus d8b6646599bc9a0c9616a4cb06d4b37461f879
 Exact parent `2ea8b7701431dd7ee5ce02017b8639420a48728dd0d252573f3a5d1b42004f39`, [#864](https://github.com/phavathag/phanvanthang/actions/runs/47972839900)/[#865](https://github.com/phavathag/phanvanthang/actions/runs/47972846413): 3/4 jobs completed/success at observation. test 147162931753 completed/success; browser 147162932147 in_progress; test 147162954870 completed/success; browser 147162955318 completed/success. Both test jobs PASS cumulative coverage-chain, retired history guard, CT14 exporter, exact kit ZIP and neutral packet. Browser jobs not all complete; no cross-SHA PASS. New exact CI pending.
 
 Next verify exact CI, actual CT15 review, compact kit with shared models, then bounded overlay using existing coverage-chain checker and CT16 T13.3. No new coverage checker, no redundant history snapshots. MASTER BLUEPRINT, Dev.20.97, learner data/schema/FSRS/deps/main/production unchanged; no import/approval/scoring/migration/merge/deploy. Actual learner/audio/pronunciation/device/IME/native accessibility/rights/owner gates remain. 0 VND.
+
+## 5. Phản biện thực nhận, bộ thực hành tinh gọn và độ bao phủ
+
+2026-12-08 · REVIEW RECEIVED / NOT IMPORTED / NOT APPROVED / NO SCORE.
+
+Báo cáo thực nhận 435 dòng/24957 bytes SHA-256 `b3060a27f450cb8cef243bd73b8bca64ef93a2fe0c7e25b7690298a8709cc197`; reviewer khai chỉ dùng packet, đã thấy toàn bộ mẫu, không dùng phản biện cũ/nguồn ngoài. Không xác thực độc lập phiên. Local Python tái tạo exact 16258 bytes nguồn Git blob `45fef17b30a6402f0f4c596eb024b61a747fe3b6046979f6a34b205ba4f5adee` từ packet và dữ liệu tác giả, đối chiếu 10 cặp fact/model và 16 thẻ. Phân tích hàng bảng/căn cứ trong báo cáo: 10/10 dữ kiện và mẫu trích đúng, 10 nhận xét phù hợp; 16 thẻ/80 trường đúng nghĩa, 16 chuỗi tham chiếu đúng, một phản biện thiết kế. Không có mẫu mới bắt buộc, không phải tạo câu mù. Receipt riêng HSK1_CT15_receipt_received.json 17375 bytes SHA-256 `8f0b7dfae6ddd95eda966e6aeb5fd1d39c97651e14d86cd8ff2994d646b27308` JSON readback PASS; raw/receipt ngoài repo, lưu lâu dài chưa xác nhận.
+
+### Cấp từ và biến thể
+
+Rehash đúng 3 nguồn Project, trích lại danh mục HSK1 và kiểm chính xác 15/15 dòng CC-CEDICT. Các mục reviewer lưu ý đều có trong nguồn chính thức: 包子 8, 鸡蛋 84, 饺子 90, 面条儿 127, 晚饭 216, 午饭 224, 早饭 274, 做饭 300; 会1 82, 不 13. Mở lại ảnh render PDF83 (in80) xác nhận mục 127 面条儿 miàntiáor; giữ xác minh watermark từ lượt soạn trước. CC-CEDICT 123950 面条 [mian4 tiao2], 123951 面条儿 [mian4 tiao2 r5] ghi biến thể nhi hóa; [汉典 面条](https://zdic.net/hant/%E9%9D%A2%E6%9D%A1) và [MOE 麵條](https://dict.concised.moe.edu.tw/dictView.jsp?ID=4700&la=0&powerMode=0) đối chiếu nghĩa ngày 2026-12-08. Không tìm thấy mục từ riêng 面条 trong text trích 300 từ HSK1; không kết luận vượt cấp hay thay chuẩn từ chính thức. Giữ nguyên 面条儿 trong dữ liệu và gợi ý, chấp nhận 面条 tương đương trong ngữ cảnh giao tiếp; không thêm một mục từ bắt buộc, không đánh giá phát âm. Giữ bù huì dạng ghép từ điển, không phải xác nhận biến điệu thực tế. Không bắt buộc đổi trật tự hoặc thêm câu phản biện. Không coi các ví dụ khác nghĩa trong báo cáo là mẫu học. Nguồn/checker/packet giữ nguyên byte.
+
+### Bộ thực hành
+
+- Người tổ chức giữ ZIP và các bảng riêng; chỉ đưa nội dung một thẻ kín, che mã/tên tệp/roster. Ghi cách chọn, thứ tự, tiếp xúc trước, gợi ý, nghe lại, tiết lộ sớm và quyền dừng. Không khẳng định ngẫu nhiên độc lập.
+- Ghi từng trường nghe/suy ra/chưa rõ; trưa–tối liên kết, năm trường chỉ có bốn chiều nhị phân. Nhãn thẻ hỗ trợ từ và cấu trúc, nhất là 会做饭. Ghi lời thực tế và nguồn tạo câu, không suy nói tự phát hoặc hiểu nghe độc lập. Chấp nhận diễn đạt/gộp câu/thứ tự tương đương. Giữ ghi nhận trước đối chiếu.
+- Không đổi sở thích thành thích nhất, duy nhất hoặc tần suất; không đổi khả năng thành hành động hoặc sở thích nấu. Chỉ một món mỗi bữa, không phải thực đơn đầy đủ, không suy dinh dưỡng/khẩu phần/ai nấu thay. Dữ kiện giả định, không lấy thông tin thật.
+- Chỉ một bảng 10 mẫu và một bảng ánh xạ 16 thẻ, một bảng 15 gợi ý; người tổ chức trích phần cần thiết sau ghi nhận hoặc khi cần, không đưa cả bảng. Ba phiếu ghi nhận trống. Không tạo 16 bản sao mẫu.
+
+```sh
+python3 -I -B -S scripts/export-hsk1-ct15-field-kit.py --self-test
+python3 -I -B -S scripts/export-hsk1-ct15-field-kit.py --zip > PVT-HSK1-CT15-practice-field-kit.zip
+```
+
+Exporter Git blob `37a313bb1d08e7ccdae63c63a0350b2e648e3da75da627e73f072a6dd8d5ebde` (9788 bytes) exact local bytes; isolated Python CLI PASS: 59 sheet/row projections and role-isolation checks, 15 rejected mutations, 26 ZIP entries CRC/readback, 25 manifest hashes and deterministic repeat. ZIP 12233 bytes SHA-256 `9b45dcacd6fada1cf9232d9f5734eff3f9835d4aacdc269a62bee0d9f4542c8c` delivered outside repo: 16 bare cards, 2 role sheets, 3 organizer tables, 3 blank records, guide, manifest. No ZIP/raw/receipt committed. New organization protocol not separately reviewed or learner-tested.
+
+### Độ bao phủ và CI
+
+T07.3 S→P: 16 lượt giới thiệu theo thẻ năm trường, 10 cặp mẫu dùng chung. Direct partial design only; thiếu giới thiệu thói quen/tần suất nấu thật, món nấu, người/giờ/nơi và nhận xét món; chưa có audio, lời nói tự phát hoặc dữ liệu người học. [Overlay CT15](HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT15.json) 58P/1S/0G, T13.3 còn S. Baseline và các overlay cũ giữ nguyên. Dùng checker chain chung, không thêm checker riêng.
+
+Exact parent `2bd33cc3021626122e4b74491434e63b9ab6057d28396830e0164e3718561b37` [#866](https://github.com/phavathag/phanvanthang/actions/runs/47973869059)/[#867](https://github.com/phavathag/phanvanthang/actions/runs/47973877019): 4/4 whole jobs completed/success (test 147166349968/147166376247, browser 147166349777/147166376521). CT15 Node exact source/pins, neutral packet, shared coverage checker, retired-file guard, accessibility/learning/PWA normal/update and sealed artifact readback PASS. New exact CI pending.
+
+Next verify exact new CI; CT16 T13.3 after official scope and prior CT07/D02/GP03 audit, then bounded residual audit inside all 59 objectives. No actual learner/audio/pronunciation/device/IME/native accessibility/rights/owner acceptance, no approval/import/score/migration/merge/deploy; MASTER BLUEPRINT, Dev.20.97, schema/IDs/FSRS/learner data/deps/main/production unchanged. 0 VND added.
