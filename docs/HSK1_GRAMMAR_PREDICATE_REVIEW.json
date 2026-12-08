@@ -1,0 +1,92 @@
+{
+  "format": "pvt-hsk1-partial-audit-overlay-v2",
+  "status": "draft-not-approved",
+  "reviewMode": "same-session-ai-editorial",
+  "baselineSha": "cf5d4c94c7f5c1f6333eee1fc370705e84d75919f20d8e6e60998bc39fd1c778",
+  "baseAuditRevision": "351e9b42fbee584bfb998b5147dde1513497f2e1c92993945e77145d9a7f1889",
+  "unitId": "hsk1-grammar-partial-22",
+  "reverseId": "R1-387-09",
+  "ordinalPolicy": "reference-id-only",
+  "pins": {
+    "audit": "d7ffe2db21c6a31293e78e07da1b18ea1e2d8621aa774ec527a0e66e27fe62ab",
+    "draft": "ac7ec19b35faa60e5d12f76de672150b170aae305b78c49138f34696f8445b18",
+    "markdown": "6d74606cfe6a4db87b3cf856dfb1de93067d8b930c70830c92aa91bcd43b9bdc"
+  },
+  "inventory": {
+    "baseUnits": 35,
+    "baseExamples": 109,
+    "baseQuestions": 109,
+    "basePending": 288,
+    "overlayExamples": 4,
+    "overlayQuestions": 4,
+    "overlayPendingRecords": 8,
+    "overlayPendingGates": 6,
+    "coverageState": "focus-gap-retained"
+  },
+  "rows": [
+    {
+      "gap": "代词",
+      "exampleId": "hsk1-grammar-predicate-supplement-01",
+      "questionId": "hsk1-grammar-predicate-supplement-01-q",
+      "exampleStatus": "pending",
+      "questionStatus": "pending",
+      "finding": "Đại từ nghi vấn: làm rõ nhóm người nghe và cụm chủ ngữ; không nhầm 你们 hoặc 学校 riêng lẻ với toàn bộ chủ ngữ."
+    },
+    {
+      "gap": "数词",
+      "exampleId": "hsk1-grammar-predicate-supplement-02",
+      "questionId": "hsk1-grammar-predicate-supplement-02-q",
+      "exampleStatus": "pending",
+      "questionStatus": "pending",
+      "finding": "Số tuổi trần: chỉ dạy nhận diện trong ngữ cảnh đã biết đơn vị; nêu khả năng phân tích lược 岁 và ưu tiên mẫu đủ 岁 khi giao tiếp."
+    },
+    {
+      "gap": "动词（单独）",
+      "exampleId": "hsk1-grammar-predicate-supplement-03",
+      "questionId": "hsk1-grammar-predicate-supplement-03-q",
+      "exampleStatus": "pending",
+      "questionStatus": "pending",
+      "finding": "Động từ đơn: sửa dịch thành Tôi sẽ đến; làm rõ hướng 来 và ngữ cảnh thời gian, phân biệt nghĩa nhận làm việc."
+    },
+    {
+      "gap": "形容词（单独）",
+      "exampleId": "hsk1-grammar-predicate-supplement-04",
+      "questionId": "hsk1-grammar-predicate-supplement-04-q",
+      "exampleStatus": "pending",
+      "questionStatus": "pending",
+      "finding": "Tính từ đơn: làm rõ điều kiện đối chiếu; không biến việc có hoặc không có 很 thành quy tắc tuyệt đối."
+    }
+  ],
+  "gates": [
+    {
+      "id": "independent-content-review",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "syllabus-provenance",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "owner",
+      "status": "pending",
+      "evidence": []
+    }
+  ]
+}

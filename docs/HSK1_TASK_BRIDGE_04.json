@@ -1,0 +1,662 @@
+{
+  "format": "pvt-hsk1-task-bridge-04-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activityId": "CT06",
+  "titleVi": "Đọc thực đơn và hỏi sở thích ăn uống",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "taskPdfPage": 8,
+    "taskPrintedPage": 5,
+    "taskGroup": 15,
+    "grammarPdfPages": [
+      386,
+      387
+    ],
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "pilotPins": [
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_01.json",
+        "gitBlob": "5fe12fff3a1313e8ed3185868f4f9bd80c55f9d2237c9a1b929505456166fabb"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_02.json",
+        "gitBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_03.json",
+        "gitBlob": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_04.json",
+        "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_02.json",
+        "gitBlob": "8da94e84366a3f3b879fbb3e7648f0ea0ef07a78e4136b75ba74bf940713c468"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_03.json",
+        "gitBlob": "4fad866af7227723d50c005e4445a77f0029e094bfcb20d32934da67ecde09be"
+      }
+    ]
+  },
+  "scenarioRuleVi": "Hai người bạn thực hành với một thực đơn giả định. Sở thích là dữ kiện giả lập, không phải món đặt mua, giá tiền, thực đơn nhà hàng thật hoặc sở thích chung của người Trung Quốc. Mỗi thẻ ghi đúng một món ăn và một đồ uống được thích trong lượt này; không suy ra người đó không thích những món còn lại.",
+  "roleInstructionVi": "Cả hai có thể đọc thực đơn chung trước khi thực hành; sau đó úp thực đơn và gợi ý. Chỉ người đáp nhận một thẻ A–F, người hỏi không nhìn thẻ, mã thẻ hoặc câu mẫu. Hỏi Q1 rồi Q2; người đáp nói món ăn và đồ uống theo thẻ, không tiết lộ trước đáp án Q2. Người hỏi ghi điều thực sự nghe được trước khi mở thực đơn; phân biệt nghe được, suy ra, chưa rõ. Sau đó mở thực đơn Hán tự, tìm hai mục tương ứng và ghi mã mục; giữ phần ghi trước không sửa. Gợi ý chỉ mở khi cần, mẫu sau khi ghi và tìm mục. Đổi vai/thẻ nếu muốn. Không chấm điểm hoặc buộc đáp nguyên văn.",
+  "vocabulary": [
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "你",
+      "officialSerial": 146,
+      "pdfPage": 83,
+      "pinyin": "nǐ",
+      "cedictLine": 7533,
+      "cedictReading": "ni3",
+      "meaningVi": "bạn"
+    },
+    {
+      "hanzi": "喜欢",
+      "officialSerial": 225,
+      "pdfPage": 85,
+      "pinyin": "xǐhuan",
+      "cedictLine": 22665,
+      "cedictReading": "xi3 huan5",
+      "meaningVi": "thích"
+    },
+    {
+      "hanzi": "吃",
+      "officialSerial": 21,
+      "pdfPage": 80,
+      "pinyin": "chī",
+      "cedictLine": 19568,
+      "cedictReading": "chi1",
+      "meaningVi": "ăn"
+    },
+    {
+      "hanzi": "喝",
+      "officialSerial": 77,
+      "pdfPage": 81,
+      "pinyin": "hē",
+      "cedictLine": 22699,
+      "cedictReading": "he1",
+      "meaningVi": "uống"
+    },
+    {
+      "hanzi": "什么",
+      "officialSerial": 182,
+      "pdfPage": 84,
+      "pinyin": "shénme",
+      "cedictLine": 6044,
+      "cedictReading": "shen2 me5",
+      "meaningVi": "gì, cái gì"
+    },
+    {
+      "hanzi": "包子",
+      "officialSerial": 8,
+      "pdfPage": 80,
+      "pinyin": "bāozi",
+      "cedictLine": 16039,
+      "cedictReading": "bao1 zi5",
+      "meaningVi": "bánh bao có nhân"
+    },
+    {
+      "hanzi": "饺子",
+      "officialSerial": 90,
+      "pdfPage": 82,
+      "pinyin": "jiǎozi",
+      "cedictLine": 120283,
+      "cedictReading": "jiao3 zi5",
+      "meaningVi": "sủi cảo"
+    },
+    {
+      "hanzi": "面条儿",
+      "officialSerial": 127,
+      "pdfPage": 83,
+      "pinyin": "miàntiáor",
+      "cedictLine": 123951,
+      "cedictReading": "mian4 tiao2 r5",
+      "meaningVi": "mì sợi (dạng nhi hóa)"
+    },
+    {
+      "hanzi": "茶",
+      "officialSerial": 17,
+      "pdfPage": 80,
+      "pinyin": "chá",
+      "cedictLine": 94189,
+      "cedictReading": "cha2",
+      "meaningVi": "trà, nước trà"
+    },
+    {
+      "hanzi": "水",
+      "officialSerial": 192,
+      "pdfPage": 84,
+      "pinyin": "shuǐ",
+      "cedictLine": 62390,
+      "cedictReading": "shui3",
+      "meaningVi": "nước uống"
+    }
+  ],
+  "menu": [
+    {
+      "id": "M1",
+      "kind": "food",
+      "line": {
+        "zh": "饺子",
+        "pinyin": "Jiǎozi",
+        "meaningVi": "sủi cảo",
+        "tokens": [
+          "饺子"
+        ]
+      }
+    },
+    {
+      "id": "M2",
+      "kind": "food",
+      "line": {
+        "zh": "面条儿",
+        "pinyin": "Miàntiáor",
+        "meaningVi": "mì sợi (dạng nhi hóa)",
+        "tokens": [
+          "面条儿"
+        ]
+      }
+    },
+    {
+      "id": "M3",
+      "kind": "food",
+      "line": {
+        "zh": "包子",
+        "pinyin": "Bāozi",
+        "meaningVi": "bánh bao có nhân",
+        "tokens": [
+          "包子"
+        ]
+      }
+    },
+    {
+      "id": "M4",
+      "kind": "drink",
+      "line": {
+        "zh": "水",
+        "pinyin": "Shuǐ",
+        "meaningVi": "nước uống",
+        "tokens": [
+          "水"
+        ]
+      }
+    },
+    {
+      "id": "M5",
+      "kind": "drink",
+      "line": {
+        "zh": "茶",
+        "pinyin": "Chá",
+        "meaningVi": "trà, nước trà",
+        "tokens": [
+          "茶"
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "CT06-Q1",
+      "purpose": "retrieve-food-preference",
+      "line": {
+        "zh": "你喜欢吃什么？",
+        "pinyin": "Nǐ xǐhuan chī shénme?",
+        "meaningVi": "Bạn thích ăn gì?",
+        "tokens": [
+          "你",
+          "喜欢",
+          "吃",
+          "什么"
+        ]
+      }
+    },
+    {
+      "id": "CT06-Q2",
+      "purpose": "retrieve-drink-preference",
+      "line": {
+        "zh": "你喜欢喝什么？",
+        "pinyin": "Nǐ xǐhuan hē shénme?",
+        "meaningVi": "Bạn thích uống gì?",
+        "tokens": [
+          "你",
+          "喜欢",
+          "喝",
+          "什么"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "A",
+      "food": "包子",
+      "drink": "茶",
+      "rows": [
+        {
+          "kind": "food",
+          "line": {
+            "zh": "包子",
+            "pinyin": "Bāozi",
+            "meaningVi": "bánh bao có nhân",
+            "tokens": [
+              "包子"
+            ]
+          }
+        },
+        {
+          "kind": "drink",
+          "line": {
+            "zh": "茶",
+            "pinyin": "Chá",
+            "meaningVi": "trà, nước trà",
+            "tokens": [
+              "茶"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT06-Q1",
+          "line": {
+            "zh": "我喜欢吃包子。",
+            "pinyin": "Wǒ xǐhuan chī bāozi.",
+            "meaningVi": "Tôi thích ăn bánh bao có nhân.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "吃",
+              "包子"
+            ]
+          }
+        },
+        {
+          "questionId": "CT06-Q2",
+          "line": {
+            "zh": "我喜欢喝茶。",
+            "pinyin": "Wǒ xǐhuan hē chá.",
+            "meaningVi": "Tôi thích uống trà.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "喝",
+              "茶"
+            ]
+          }
+        }
+      ],
+      "menuMatches": [
+        {
+          "questionId": "CT06-Q1",
+          "menuId": "M3"
+        },
+        {
+          "questionId": "CT06-Q2",
+          "menuId": "M5"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "food": "包子",
+      "drink": "水",
+      "rows": [
+        {
+          "kind": "food",
+          "line": {
+            "zh": "包子",
+            "pinyin": "Bāozi",
+            "meaningVi": "bánh bao có nhân",
+            "tokens": [
+              "包子"
+            ]
+          }
+        },
+        {
+          "kind": "drink",
+          "line": {
+            "zh": "水",
+            "pinyin": "Shuǐ",
+            "meaningVi": "nước uống",
+            "tokens": [
+              "水"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT06-Q1",
+          "line": {
+            "zh": "我喜欢吃包子。",
+            "pinyin": "Wǒ xǐhuan chī bāozi.",
+            "meaningVi": "Tôi thích ăn bánh bao có nhân.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "吃",
+              "包子"
+            ]
+          }
+        },
+        {
+          "questionId": "CT06-Q2",
+          "line": {
+            "zh": "我喜欢喝水。",
+            "pinyin": "Wǒ xǐhuan hē shuǐ.",
+            "meaningVi": "Tôi thích uống nước.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "喝",
+              "水"
+            ]
+          }
+        }
+      ],
+      "menuMatches": [
+        {
+          "questionId": "CT06-Q1",
+          "menuId": "M3"
+        },
+        {
+          "questionId": "CT06-Q2",
+          "menuId": "M4"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "food": "饺子",
+      "drink": "茶",
+      "rows": [
+        {
+          "kind": "food",
+          "line": {
+            "zh": "饺子",
+            "pinyin": "Jiǎozi",
+            "meaningVi": "sủi cảo",
+            "tokens": [
+              "饺子"
+            ]
+          }
+        },
+        {
+          "kind": "drink",
+          "line": {
+            "zh": "茶",
+            "pinyin": "Chá",
+            "meaningVi": "trà, nước trà",
+            "tokens": [
+              "茶"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT06-Q1",
+          "line": {
+            "zh": "我喜欢吃饺子。",
+            "pinyin": "Wǒ xǐhuan chī jiǎozi.",
+            "meaningVi": "Tôi thích ăn sủi cảo.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "吃",
+              "饺子"
+            ]
+          }
+        },
+        {
+          "questionId": "CT06-Q2",
+          "line": {
+            "zh": "我喜欢喝茶。",
+            "pinyin": "Wǒ xǐhuan hē chá.",
+            "meaningVi": "Tôi thích uống trà.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "喝",
+              "茶"
+            ]
+          }
+        }
+      ],
+      "menuMatches": [
+        {
+          "questionId": "CT06-Q1",
+          "menuId": "M1"
+        },
+        {
+          "questionId": "CT06-Q2",
+          "menuId": "M5"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "food": "饺子",
+      "drink": "水",
+      "rows": [
+        {
+          "kind": "food",
+          "line": {
+            "zh": "饺子",
+            "pinyin": "Jiǎozi",
+            "meaningVi": "sủi cảo",
+            "tokens": [
+              "饺子"
+            ]
+          }
+        },
+        {
+          "kind": "drink",
+          "line": {
+            "zh": "水",
+            "pinyin": "Shuǐ",
+            "meaningVi": "nước uống",
+            "tokens": [
+              "水"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT06-Q1",
+          "line": {
+            "zh": "我喜欢吃饺子。",
+            "pinyin": "Wǒ xǐhuan chī jiǎozi.",
+            "meaningVi": "Tôi thích ăn sủi cảo.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "吃",
+              "饺子"
+            ]
+          }
+        },
+        {
+          "questionId": "CT06-Q2",
+          "line": {
+            "zh": "我喜欢喝水。",
+            "pinyin": "Wǒ xǐhuan hē shuǐ.",
+            "meaningVi": "Tôi thích uống nước.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "喝",
+              "水"
+            ]
+          }
+        }
+      ],
+      "menuMatches": [
+        {
+          "questionId": "CT06-Q1",
+          "menuId": "M1"
+        },
+        {
+          "questionId": "CT06-Q2",
+          "menuId": "M4"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "food": "面条儿",
+      "drink": "茶",
+      "rows": [
+        {
+          "kind": "food",
+          "line": {
+            "zh": "面条儿",
+            "pinyin": "Miàntiáor",
+            "meaningVi": "mì sợi (dạng nhi hóa)",
+            "tokens": [
+              "面条儿"
+            ]
+          }
+        },
+        {
+          "kind": "drink",
+          "line": {
+            "zh": "茶",
+            "pinyin": "Chá",
+            "meaningVi": "trà, nước trà",
+            "tokens": [
+              "茶"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT06-Q1",
+          "line": {
+            "zh": "我喜欢吃面条儿。",
+            "pinyin": "Wǒ xǐhuan chī miàntiáor.",
+            "meaningVi": "Tôi thích ăn mì sợi (dạng nhi hóa).",
+            "tokens": [
+              "我",
+              "喜欢",
+              "吃",
+              "面条儿"
+            ]
+          }
+        },
+        {
+          "questionId": "CT06-Q2",
+          "line": {
+            "zh": "我喜欢喝茶。",
+            "pinyin": "Wǒ xǐhuan hē chá.",
+            "meaningVi": "Tôi thích uống trà.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "喝",
+              "茶"
+            ]
+          }
+        }
+      ],
+      "menuMatches": [
+        {
+          "questionId": "CT06-Q1",
+          "menuId": "M2"
+        },
+        {
+          "questionId": "CT06-Q2",
+          "menuId": "M5"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "food": "面条儿",
+      "drink": "水",
+      "rows": [
+        {
+          "kind": "food",
+          "line": {
+            "zh": "面条儿",
+            "pinyin": "Miàntiáor",
+            "meaningVi": "mì sợi (dạng nhi hóa)",
+            "tokens": [
+              "面条儿"
+            ]
+          }
+        },
+        {
+          "kind": "drink",
+          "line": {
+            "zh": "水",
+            "pinyin": "Shuǐ",
+            "meaningVi": "nước uống",
+            "tokens": [
+              "水"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT06-Q1",
+          "line": {
+            "zh": "我喜欢吃面条儿。",
+            "pinyin": "Wǒ xǐhuan chī miàntiáor.",
+            "meaningVi": "Tôi thích ăn mì sợi (dạng nhi hóa).",
+            "tokens": [
+              "我",
+              "喜欢",
+              "吃",
+              "面条儿"
+            ]
+          }
+        },
+        {
+          "questionId": "CT06-Q2",
+          "line": {
+            "zh": "我喜欢喝水。",
+            "pinyin": "Wǒ xǐhuan hē shuǐ.",
+            "meaningVi": "Tôi thích uống nước.",
+            "tokens": [
+              "我",
+              "喜欢",
+              "喝",
+              "水"
+            ]
+          }
+        }
+      ],
+      "menuMatches": [
+        {
+          "questionId": "CT06-Q1",
+          "menuId": "M2"
+        },
+        {
+          "questionId": "CT06-Q2",
+          "menuId": "M4"
+        }
+      ]
+    }
+  ]
+}

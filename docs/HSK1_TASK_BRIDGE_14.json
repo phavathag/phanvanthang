@@ -1,0 +1,652 @@
+{
+  "format": "pvt-hsk1-task-bridge-14-v1",
+  "activityId": "CT16",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "titleVi": "Giới thiệu trường, giáo viên, bạn học và dự định sau giờ",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "taskPdfPages": [
+      8
+    ],
+    "taskPrintedPages": [
+      5
+    ],
+    "taskGroup": 13,
+    "targets": [
+      "T13.3"
+    ],
+    "grammarPdfPages": [
+      386,
+      387
+    ],
+    "pins": [
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+        "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+        "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.json",
+        "gitBlob": "d9a9fedeeca143390fab91b65790d7075208a8a0a07b7dd213e26607324140b2"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT13.json",
+        "gitBlob": "8ec2477734ccaa6526ad0d9c01c593af07bfc58322ee8cb5fedf4b4fb0bdb205"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT14.json",
+        "gitBlob": "24e52ce2d90a55ae6a0189666513a56fd68764b31e770f246326c00d64d2a843"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT15.json",
+        "gitBlob": "2e72075ba00630cb16f26814dd7cbc982052120feed47da237844c2c56f749ce"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_05.json",
+        "gitBlob": "49e141b487cbc11feb6d903bce27f778e44c05fa05f91989179e2e3509e986ef"
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258"
+      },
+      {
+        "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+        "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_02_REVISION4.json",
+        "gitBlob": "ff7736292cd771904360eb19b5e16e7409b37b153bfe319ac8c0e75db085ef6a"
+      }
+    ]
+  },
+  "scenarioVi": "Một người học giả định giới thiệu trường của mình, một giáo viên phụ trách lớp và các bạn học cùng lớp nhỏ, rồi nêu điều muốn làm sau tiết cuối của một ngày giả định. Quy mô trường chỉ là nhận xét lớn/nhỏ, không phải diện tích hoặc số học sinh cụ thể; tuổi giáo viên là dữ kiện hư cấu. Số bạn học chỉ đếm người khác trong lớp nhỏ đang nói tới, không tính người nói, không phải tổng số học sinh trường. 同学 ở đây là bạn cùng lớp, không nhất thiết là bạn thân. Hoạt động sau giờ là mong muốn của người nói cùng một hoặc vài bạn học, không quy định tất cả bạn học, giờ, nơi, sự đồng ý của bạn hay lịch đã chắc chắn. Không có tên, địa chỉ, trường hoặc người thật.",
+  "practiceVi": "Người tổ chức giữ bảng lựa chọn, mã và mẫu, chỉ đưa bốn dòng dữ kiện của một thẻ kín cho người giới thiệu. Người nghe không thấy chữ hoặc thẻ, ghi quy mô trường, tuổi giáo viên, số bạn học và dự định sau giờ trước đối chiếu, tách hoạt động và người cùng tham gia nếu nguồn khác nhau. Chấp nhận thứ tự, gộp câu và cách nói tương đương; ghi đọc mẫu/nhớ mẫu/tạo từ thẻ/hỗ trợ/chưa rõ, nghe/suy ra/chưa rõ, tiếp xúc trước, gợi ý và quyền dừng. Bốn chiều nhị phân được kết hợp chéo; phần sau giờ, mong muốn và người cùng tham gia cố định trong ngữ cảnh, không phải biến độc lập. Không ép đủ thẻ; không đo nói tự phát hoặc nghe hiểu thực, audio:null.",
+  "audio": null,
+  "instructionsVi": [
+    "Chỉ dùng gói này, khai báo tiếp xúc với nội dung người soạn hoặc phản biện trước đó; không truy cập repo hay nguồn ngoài. Gói có tám cặp dữ kiện–mẫu thực tế, không phải bài tạo câu mù.",
+    "Với từng lựa chọn S1–A2 (8 hàng), diễn giải dữ kiện và câu mẫu, đối chiếu ngữ nghĩa, ngữ pháp, độ tự nhiên và ngôi người nói. Kiểm tra câu tuổi không cần 是, lượng từ 个, 很 với tính từ, phạm vi 同学 và 下课后, cách dùng 想和同学. Đề xuất sửa nếu cần; ghi rõ từ có khả năng vượt cấp, không tự xác nhận cấp nếu không có danh mục chính thức.",
+    "Với từng thẻ A–P, tra bốn mã trong bảng options, ghi bốn trường (quy mô trường, tuổi giáo viên, số bạn học, dự định gồm hoạt động và người đi cùng) và nhận xét chuỗi bốn câu tương ứng. Không cần chép lại toàn bộ mẫu; nêu mã đã kiểm và lỗi nếu có. Không suy số học sinh trường, số người cùng tham gia, địa điểm hoặc giờ cụ thể.",
+    "Nhận xét thiết kế 2×2×2×2, độ hỗ trợ của nhãn, các thành phần cố định, tiếp xúc trước và cách ghi nhận từng trường. Phân biệt mong muốn với kế hoạch đã xác nhận và bạn học với bạn thân; không suy người học đã thực hiện lời nói hay lượt nghe.",
+    "Trả 8 diễn giải dữ kiện và 8 nhận xét mẫu/căn cứ, 16 hàng thẻ đủ 64 trường và 16 nhận xét chuỗi giới thiệu, 1 nhận xét thiết kế tổng hợp. Không chấm điểm, phê duyệt, xác nhận phát âm hoặc hiệu quả học tập."
+  ],
+  "vocabulary": [
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "的",
+      "officialSerial": 30,
+      "pdfPage": 80,
+      "pinyin": "de",
+      "cedictLine": 77293,
+      "cedictReading": "de5",
+      "meaningVi": "trợ từ sở thuộc"
+    },
+    {
+      "hanzi": "学校",
+      "officialSerial": 250,
+      "pdfPage": 86,
+      "pinyin": "xuéxiào",
+      "cedictLine": 31820,
+      "cedictReading": "xue2 xiao4",
+      "meaningVi": "trường học"
+    },
+    {
+      "hanzi": "很",
+      "officialSerial": 79,
+      "pdfPage": 81,
+      "pinyin": "hěn",
+      "cedictLine": 40074,
+      "cedictReading": "hen3",
+      "meaningVi": "rất; đứng trước tính từ, không nhất thiết nhấn mạnh mức độ"
+    },
+    {
+      "hanzi": "大",
+      "officialSerial": 25,
+      "pdfPage": 80,
+      "pinyin": "dà",
+      "cedictLine": 27728,
+      "cedictReading": "da4",
+      "meaningVi": "lớn"
+    },
+    {
+      "hanzi": "小",
+      "officialSerial": 234,
+      "pdfPage": 85,
+      "pinyin": "xiǎo",
+      "cedictLine": 34457,
+      "cedictReading": "xiao3",
+      "meaningVi": "nhỏ"
+    },
+    {
+      "hanzi": "老师",
+      "officialSerial": 107,
+      "pdfPage": 82,
+      "pinyin": "lǎoshī",
+      "cedictLine": 88864,
+      "cedictReading": "lao3 shi1",
+      "meaningVi": "giáo viên"
+    },
+    {
+      "hanzi": "三",
+      "officialSerial": 173,
+      "pdfPage": 84,
+      "pinyin": "sān",
+      "cedictLine": 1189,
+      "cedictReading": "san1",
+      "meaningVi": "ba"
+    },
+    {
+      "hanzi": "四",
+      "officialSerial": 198,
+      "pdfPage": 84,
+      "pinyin": "sì",
+      "cedictLine": 23761,
+      "cedictReading": "si4",
+      "meaningVi": "bốn"
+    },
+    {
+      "hanzi": "十",
+      "officialSerial": 184,
+      "pdfPage": 84,
+      "pinyin": "shí",
+      "cedictLine": 16580,
+      "cedictReading": "shi2",
+      "meaningVi": "mười"
+    },
+    {
+      "hanzi": "岁",
+      "officialSerial": 199,
+      "pdfPage": 84,
+      "pinyin": "suì",
+      "cedictLine": 60963,
+      "cedictReading": "sui4",
+      "meaningVi": "tuổi"
+    },
+    {
+      "hanzi": "有",
+      "officialSerial": 263,
+      "pdfPage": 86,
+      "pinyin": "yǒu",
+      "cedictLine": 55013,
+      "cedictReading": "you3",
+      "meaningVi": "có"
+    },
+    {
+      "hanzi": "个",
+      "officialSerial": 60,
+      "pdfPage": 81,
+      "pinyin": "gè",
+      "cedictLine": 8581,
+      "cedictReading": "ge4",
+      "meaningVi": "lượng từ chung"
+    },
+    {
+      "hanzi": "同学",
+      "officialSerial": 211,
+      "pdfPage": 85,
+      "pinyin": "tóngxué",
+      "cedictLine": 20110,
+      "cedictReading": "tong2 xue2",
+      "meaningVi": "bạn học; trong bài là người học cùng lớp"
+    },
+    {
+      "hanzi": "下课",
+      "officialSerial": 228,
+      "pdfPage": 85,
+      "pinyin": "xiàkè",
+      "cedictLine": 2070,
+      "cedictReading": "xia4 ke4",
+      "meaningVi": "kết thúc tiết học"
+    },
+    {
+      "hanzi": "后",
+      "officialSerial": 80,
+      "pdfPage": 81,
+      "pinyin": "hòu",
+      "cedictLine": 40089,
+      "cedictReading": "hou4",
+      "meaningVi": "sau một mốc thời gian"
+    },
+    {
+      "hanzi": "想",
+      "officialSerial": 233,
+      "pdfPage": 85,
+      "pinyin": "xiǎng",
+      "cedictLine": 42623,
+      "cedictReading": "xiang3",
+      "meaningVi": "muốn, có dự định"
+    },
+    {
+      "hanzi": "和",
+      "officialSerial": 78,
+      "pdfPage": 81,
+      "pinyin": "hé",
+      "cedictLine": 21262,
+      "cedictReading": "he2",
+      "meaningVi": "với, cùng (和1)"
+    },
+    {
+      "hanzi": "看",
+      "officialSerial": 99,
+      "pdfPage": 82,
+      "pinyin": "kàn",
+      "cedictLine": 78396,
+      "cedictReading": "kan4",
+      "meaningVi": "đọc, xem trong 看书/看电影"
+    },
+    {
+      "hanzi": "书",
+      "officialSerial": 190,
+      "pdfPage": 84,
+      "pinyin": "shū",
+      "cedictLine": 54575,
+      "cedictReading": "shu1",
+      "meaningVi": "sách"
+    },
+    {
+      "hanzi": "电影",
+      "officialSerial": 37,
+      "pdfPage": 80,
+      "pinyin": "diànyǐng",
+      "cedictLine": 117333,
+      "cedictReading": "dian4 ying3",
+      "meaningVi": "phim"
+    }
+  ],
+  "options": [
+    {
+      "id": "S1",
+      "field": "school",
+      "fact": {
+        "zh": "学校：很大",
+        "pinyin": "Xuéxiào: hěn dà",
+        "meaningVi": "Trường: lớn",
+        "tokens": [
+          "学校",
+          "：",
+          "很",
+          "大"
+        ]
+      },
+      "model": {
+        "zh": "我的学校很大。",
+        "pinyin": "Wǒ de xuéxiào hěn dà.",
+        "meaningVi": "Trường của tôi lớn.",
+        "tokens": [
+          "我",
+          "的",
+          "学校",
+          "很",
+          "大"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "field": "school",
+      "fact": {
+        "zh": "学校：很小",
+        "pinyin": "Xuéxiào: hěn xiǎo",
+        "meaningVi": "Trường: nhỏ",
+        "tokens": [
+          "学校",
+          "：",
+          "很",
+          "小"
+        ]
+      },
+      "model": {
+        "zh": "我的学校很小。",
+        "pinyin": "Wǒ de xuéxiào hěn xiǎo.",
+        "meaningVi": "Trường của tôi nhỏ.",
+        "tokens": [
+          "我",
+          "的",
+          "学校",
+          "很",
+          "小"
+        ]
+      }
+    },
+    {
+      "id": "T1",
+      "field": "teacher",
+      "fact": {
+        "zh": "老师：三十岁",
+        "pinyin": "Lǎoshī: sān shí suì",
+        "meaningVi": "Giáo viên: 30 tuổi",
+        "tokens": [
+          "老师",
+          "：",
+          "三",
+          "十",
+          "岁"
+        ]
+      },
+      "model": {
+        "zh": "我的老师三十岁。",
+        "pinyin": "Wǒ de lǎoshī sān shí suì.",
+        "meaningVi": "Giáo viên của tôi 30 tuổi.",
+        "tokens": [
+          "我",
+          "的",
+          "老师",
+          "三",
+          "十",
+          "岁"
+        ]
+      }
+    },
+    {
+      "id": "T2",
+      "field": "teacher",
+      "fact": {
+        "zh": "老师：四十岁",
+        "pinyin": "Lǎoshī: sì shí suì",
+        "meaningVi": "Giáo viên: 40 tuổi",
+        "tokens": [
+          "老师",
+          "：",
+          "四",
+          "十",
+          "岁"
+        ]
+      },
+      "model": {
+        "zh": "我的老师四十岁。",
+        "pinyin": "Wǒ de lǎoshī sì shí suì.",
+        "meaningVi": "Giáo viên của tôi 40 tuổi.",
+        "tokens": [
+          "我",
+          "的",
+          "老师",
+          "四",
+          "十",
+          "岁"
+        ]
+      }
+    },
+    {
+      "id": "C1",
+      "field": "classmates",
+      "fact": {
+        "zh": "同学：三个",
+        "pinyin": "Tóngxué: sān gè",
+        "meaningVi": "Bạn học: 3 người",
+        "tokens": [
+          "同学",
+          "：",
+          "三",
+          "个"
+        ]
+      },
+      "model": {
+        "zh": "我有三个同学。",
+        "pinyin": "Wǒ yǒu sān gè tóngxué.",
+        "meaningVi": "Tôi có ba bạn học.",
+        "tokens": [
+          "我",
+          "有",
+          "三",
+          "个",
+          "同学"
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "field": "classmates",
+      "fact": {
+        "zh": "同学：四个",
+        "pinyin": "Tóngxué: sì gè",
+        "meaningVi": "Bạn học: 4 người",
+        "tokens": [
+          "同学",
+          "：",
+          "四",
+          "个"
+        ]
+      },
+      "model": {
+        "zh": "我有四个同学。",
+        "pinyin": "Wǒ yǒu sì gè tóngxué.",
+        "meaningVi": "Tôi có bốn bạn học.",
+        "tokens": [
+          "我",
+          "有",
+          "四",
+          "个",
+          "同学"
+        ]
+      }
+    },
+    {
+      "id": "A1",
+      "field": "afterClass",
+      "fact": {
+        "zh": "下课后：想和同学看书",
+        "pinyin": "Xiàkè hòu: xiǎng hé tóngxué kàn shū",
+        "meaningVi": "Sau giờ học: muốn đọc sách cùng bạn học",
+        "tokens": [
+          "下课",
+          "后",
+          "：",
+          "想",
+          "和",
+          "同学",
+          "看",
+          "书"
+        ]
+      },
+      "model": {
+        "zh": "我下课后想和同学看书。",
+        "pinyin": "Wǒ xiàkè hòu xiǎng hé tóngxué kàn shū.",
+        "meaningVi": "Sau giờ học tôi muốn đọc sách cùng bạn học.",
+        "tokens": [
+          "我",
+          "下课",
+          "后",
+          "想",
+          "和",
+          "同学",
+          "看",
+          "书"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "field": "afterClass",
+      "fact": {
+        "zh": "下课后：想和同学看电影",
+        "pinyin": "Xiàkè hòu: xiǎng hé tóngxué kàn diànyǐng",
+        "meaningVi": "Sau giờ học: muốn xem phim cùng bạn học",
+        "tokens": [
+          "下课",
+          "后",
+          "：",
+          "想",
+          "和",
+          "同学",
+          "看",
+          "电影"
+        ]
+      },
+      "model": {
+        "zh": "我下课后想和同学看电影。",
+        "pinyin": "Wǒ xiàkè hòu xiǎng hé tóngxué kàn diànyǐng.",
+        "meaningVi": "Sau giờ học tôi muốn xem phim cùng bạn học.",
+        "tokens": [
+          "我",
+          "下课",
+          "后",
+          "想",
+          "和",
+          "同学",
+          "看",
+          "电影"
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "A",
+      "optionIds": [
+        "S1",
+        "T1",
+        "C1",
+        "A1"
+      ]
+    },
+    {
+      "id": "B",
+      "optionIds": [
+        "S1",
+        "T1",
+        "C1",
+        "A2"
+      ]
+    },
+    {
+      "id": "C",
+      "optionIds": [
+        "S1",
+        "T1",
+        "C2",
+        "A1"
+      ]
+    },
+    {
+      "id": "D",
+      "optionIds": [
+        "S1",
+        "T1",
+        "C2",
+        "A2"
+      ]
+    },
+    {
+      "id": "E",
+      "optionIds": [
+        "S1",
+        "T2",
+        "C1",
+        "A1"
+      ]
+    },
+    {
+      "id": "F",
+      "optionIds": [
+        "S1",
+        "T2",
+        "C1",
+        "A2"
+      ]
+    },
+    {
+      "id": "G",
+      "optionIds": [
+        "S1",
+        "T2",
+        "C2",
+        "A1"
+      ]
+    },
+    {
+      "id": "H",
+      "optionIds": [
+        "S1",
+        "T2",
+        "C2",
+        "A2"
+      ]
+    },
+    {
+      "id": "I",
+      "optionIds": [
+        "S2",
+        "T1",
+        "C1",
+        "A1"
+      ]
+    },
+    {
+      "id": "J",
+      "optionIds": [
+        "S2",
+        "T1",
+        "C1",
+        "A2"
+      ]
+    },
+    {
+      "id": "K",
+      "optionIds": [
+        "S2",
+        "T1",
+        "C2",
+        "A1"
+      ]
+    },
+    {
+      "id": "L",
+      "optionIds": [
+        "S2",
+        "T1",
+        "C2",
+        "A2"
+      ]
+    },
+    {
+      "id": "M",
+      "optionIds": [
+        "S2",
+        "T2",
+        "C1",
+        "A1"
+      ]
+    },
+    {
+      "id": "N",
+      "optionIds": [
+        "S2",
+        "T2",
+        "C1",
+        "A2"
+      ]
+    },
+    {
+      "id": "O",
+      "optionIds": [
+        "S2",
+        "T2",
+        "C2",
+        "A1"
+      ]
+    },
+    {
+      "id": "P",
+      "optionIds": [
+        "S2",
+        "T2",
+        "C2",
+        "A2"
+      ]
+    }
+  ]
+}

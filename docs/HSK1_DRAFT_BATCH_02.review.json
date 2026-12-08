@@ -1,0 +1,224 @@
+{
+  "format": "pvt-hsk1-draft-review-v2",
+  "batch": "hsk1-draft-batch-02",
+  "draft_sha256": "f3f01fb77f3081359295ef944609d90aa263422a15f1d0fa1f89093e96999725",
+  "catalog_sha256": "e40a78b52d0b1d517b6f8746b555012492e5f6184964f2d39579c7e13e6e2eba",
+  "prerequisite_draft_sha256": "eeca8e6bbc5360420f8b9446d7aeafa10851d7ded905d470e549595cf0af5694",
+  "release_state": "draft-not-approved",
+  "items": [
+    {
+      "id": "hsk1-draft-03",
+      "kind": "session",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-you",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-meiyou",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-ji",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-ge",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-liang",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-ren",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-q-you",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-q-meiyou",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-q-ji",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-q-ge",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-q-liang",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-03-q-ren",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04",
+      "kind": "session",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-jintian",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-mingtian",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-zuotian",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-xingqi",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-yue",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-hao",
+      "kind": "word",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-q-jintian",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-q-mingtian",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-q-zuotian",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-q-xingqi",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-q-yue",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-draft-04-q-hao",
+      "kind": "question",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "foundation-review",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "batch-01-review",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    }
+  ]
+}

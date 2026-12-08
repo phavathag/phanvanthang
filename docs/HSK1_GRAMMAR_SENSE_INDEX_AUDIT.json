@@ -1,0 +1,271 @@
+{
+  "format": "pvt-hsk1-sense-index-audit-v1",
+  "status": "draft-not-approved",
+  "baselineSha": "64cdc710c5f0183cddaf52268918956d01dabb3d7ca5281e39451e6744dec7d9",
+  "baseAuditRevision": "351e9b42fbee584bfb998b5147dde1513497f2e1c92993945e77145d9a7f1889",
+  "ordinalPolicy": "reference-id-only",
+  "source": {
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "grammarSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+    "pdfPages": [
+      386,
+      387,
+      388,
+      389
+    ],
+    "printedPages": [
+      383,
+      384,
+      385,
+      386
+    ],
+    "definitionTable": "NOT_FOUND_IN_CHECKED_SOURCES"
+  },
+  "pins": {
+    "docs/HSK1_GRAMMAR_PARTIAL_AUDIT.json": "d7ffe2db21c6a31293e78e07da1b18ea1e2d8621aa774ec527a0e66e27fe62ab",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_01.json": "919a1e8a42e79296d1d19f0d30043d91db1968364d6897d22d700c94eb956593",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_02.json": "54e1a644d2f5e88f2e25bfc2eafc4e899f4ed56a33732b5053650f44f97a2722",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_03.json": "abc9842c167ca7ca29ab135a4c26faa702f491e27a65bc2f62abe87dd0966675",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_04.json": "78bb54986f56bfee83615a6944054bbec8e3cf55eea2e90cb631f9f33b4f988b",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_05.json": "0aaa3d0e915f9cb207de57b5c76a94c3887dce19cc83f25e5f76bdc1dbc79ffe",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_06.json": "d73e1ed70455907008a555ad2809e50683eb85f6ac758e899350ec635599a1d0",
+    "docs/HSK1_GRAMMAR_PARTIAL_BATCH_07.json": "666c594bd55795e7765b072226111531b2a2e84ceba728a1bcd907d4c61e024e",
+    "docs/HSK1_GRAMMAR_PREDICATE_SUPPLEMENT.json": "ac7ec19b35faa60e5d12f76de672150b170aae305b78c49138f34696f8445b18",
+    "docs/HSK1_GRAMMAR_GAP_BATCH_01.json": "2ad415bd3444634d826366e680a3722ab09cd42efd0c3747e296862f381bcf70",
+    "docs/HSK1_GRAMMAR_GAP_BATCH_02.json": "11b3f1099e0c26a7920944d643fd11fb7af4607d5a731d656e412b756f3dd3c6",
+    "docs/HSK1_GRAMMAR_PRODUCTION.json": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194",
+    "docs/HSK1_GRAMMAR_INTERROGATIVE_SUPPLEMENT.json": "04c0b5069f06a2ea1cb6026b20378f9a6d396d8872ff037351f9e4c992fa7723",
+    "docs/HSK1_GRAMMAR_PRONOUN_SUPPLEMENT.json": "adb2d407308f772a46f20fc7a535737ea5119d74d16ecb34861b0eba2cdcc71f",
+    "docs/HSK1_GRAMMAR_CLASSIFIER_SUPPLEMENT.json": "4730f28d7580f7dfd1ebe152885b26150b3d1937194c9badc061f453c65ce8b8"
+  },
+  "groups": [
+    {
+      "unitId": "hsk1-grammar-partial-10",
+      "reverseId": "R1-386-18",
+      "term": "再",
+      "labels": [
+        "再1"
+      ],
+      "category": "频率副词",
+      "mapping": "category-aligned",
+      "officialDefinitionVerified": false,
+      "examples": [
+        {
+          "exampleId": "hsk1-grammar-partial-10-ex-1",
+          "questionId": "hsk1-grammar-partial-10-q-1",
+          "function": "repeat-request"
+        },
+        {
+          "exampleId": "hsk1-grammar-partial-10-ex-2",
+          "questionId": "hsk1-grammar-partial-10-q-2",
+          "function": "repeat-return"
+        }
+      ],
+      "relatedIds": [],
+      "tokenIds": [
+        "hsk1-grammar-partial-10-ex-1",
+        "hsk1-grammar-partial-10-ex-2"
+      ],
+      "later": [
+        "再2：HSK2 关联副词（PDF389）"
+      ],
+      "note": "Hai mẫu có ngữ cảnh lặp lại; không đánh đồng với trình tự rồi mới làm. G26 nêu tương lai quá tuyệt đối; không nhập 常/常常 hoặc 又 vào mục này."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-11",
+      "reverseId": "R1-386-19",
+      "term": "还",
+      "labels": [
+        "还1"
+      ],
+      "category": "关联副词",
+      "mapping": "category-aligned",
+      "officialDefinitionVerified": false,
+      "examples": [
+        {
+          "exampleId": "hsk1-grammar-partial-11-ex-1",
+          "questionId": "hsk1-grammar-partial-11-q-1",
+          "function": "addition-intention"
+        },
+        {
+          "exampleId": "hsk1-grammar-partial-11-ex-2",
+          "questionId": "hsk1-grammar-partial-11-q-2",
+          "function": "addition-ability"
+        }
+      ],
+      "relatedIds": [
+        "hsk1-grammar-partial-27-ex-1",
+        "hsk1-grammar-partial-27-ex-2",
+        "hsk1-grammar-partial-27-ex-3"
+      ],
+      "tokenIds": [
+        "hsk1-grammar-partial-11-ex-1",
+        "hsk1-grammar-partial-11-ex-2",
+        "hsk1-grammar-partial-27-ex-1",
+        "hsk1-grammar-partial-27-ex-2",
+        "hsk1-grammar-partial-27-ex-3"
+      ],
+      "later": [
+        "还2：HSK2 时间副词（PDF389）"
+      ],
+      "note": "Hai mẫu bổ sung ý phù hợp nhóm liên kết và cấu trúc song song PDF388. G26 gộp vẫn/còn với thêm; không lấy nghĩa vẫn đang thay chức năng này."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-13",
+      "reverseId": "R1-386-26",
+      "term": "的",
+      "labels": [
+        "的1"
+      ],
+      "category": "结构助词",
+      "mapping": "category-aligned",
+      "officialDefinitionVerified": false,
+      "examples": [
+        {
+          "exampleId": "hsk1-grammar-partial-13-ex-1",
+          "questionId": "hsk1-grammar-partial-13-q-1",
+          "function": "possessive-attribute"
+        },
+        {
+          "exampleId": "hsk1-grammar-partial-13-ex-2",
+          "questionId": "hsk1-grammar-partial-13-q-2",
+          "function": "relational-attribute"
+        },
+        {
+          "exampleId": "hsk1-grammar-partial-13-ex-3",
+          "questionId": "hsk1-grammar-partial-13-q-3",
+          "function": "adjective-attribute"
+        }
+      ],
+      "relatedIds": [
+        "hsk1-grammar-partial-15-ex-2",
+        "hsk1-grammar-partial-17-ex-2",
+        "hsk1-grammar-partial-24-ex-1",
+        "hsk1-grammar-partial-24-ex-2"
+      ],
+      "tokenIds": [
+        "hsk1-grammar-partial-03-ex-2",
+        "hsk1-grammar-partial-13-ex-1",
+        "hsk1-grammar-partial-13-ex-2",
+        "hsk1-grammar-partial-13-ex-3",
+        "hsk1-grammar-partial-15-ex-2",
+        "hsk1-grammar-partial-17-ex-2",
+        "hsk1-grammar-partial-24-ex-1",
+        "hsk1-grammar-partial-24-ex-2",
+        "hsk1-grammar-predicate-supplement-01",
+        "hsk1-grammar-gap-08-ex-2",
+        "hsk1-grammar-production-08-sample-2",
+        "hsk1-grammar-interrogative-supplement-07",
+        "hsk1-grammar-interrogative-supplement-09",
+        "hsk1-grammar-pronoun-supplement-01",
+        "hsk1-grammar-pronoun-supplement-05",
+        "hsk1-grammar-pronoun-supplement-09"
+      ],
+      "later": [
+        "的2：HSK2 语气助词（PDF389）"
+      ],
+      "note": "Danh từ trung tâm hiện diện; có đại từ làm định ngữ ở unit15/17 và cụm tính từ ở unit24. G36 gộp cụm chữ 的 tỉnh lược; PDF389 liệt kê 的字短语 ở HSK2. Không gán mọi 的 cho sở hữu."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-14",
+      "reverseId": "R1-386-28",
+      "term": "吧",
+      "labels": [
+        "吧1"
+      ],
+      "category": "语气助词",
+      "mapping": "candidate-only",
+      "officialDefinitionVerified": false,
+      "examples": [
+        {
+          "exampleId": "hsk1-grammar-partial-14-ex-1",
+          "questionId": "hsk1-grammar-partial-14-q-1",
+          "function": "invitation"
+        },
+        {
+          "exampleId": "hsk1-grammar-partial-14-ex-2",
+          "questionId": "hsk1-grammar-partial-14-q-2",
+          "function": "suggestion"
+        }
+      ],
+      "relatedIds": [
+        "hsk1-grammar-partial-33-ex-3"
+      ],
+      "tokenIds": [
+        "hsk1-grammar-partial-14-ex-1",
+        "hsk1-grammar-partial-14-ex-2",
+        "hsk1-grammar-partial-33-ex-3"
+      ],
+      "later": [
+        "吧2：HSK2 语气助词（PDF389）"
+      ],
+      "note": "Lời rủ/đề nghị có căn cứ ngữ pháp; PDF387 liệt kê câu cầu khiến nhưng không định nghĩa riêng 吧1. G39 gộp phỏng đoán với đề nghị, tỷ lệ 70–80% không có căn cứ trong nguồn đã kiểm. Không dùng tỷ lệ này hoặc tự gán 吧2."
+    },
+    {
+      "unitId": "hsk1-grammar-partial-15",
+      "reverseId": "R1-386-31",
+      "term": "呢",
+      "labels": [
+        "呢1",
+        "呢2",
+        "呢3"
+      ],
+      "category": "语气助词",
+      "mapping": "group-unmapped",
+      "officialDefinitionVerified": false,
+      "examples": [
+        {
+          "exampleId": "hsk1-grammar-partial-15-ex-1",
+          "questionId": "hsk1-grammar-partial-15-q-1",
+          "function": "followup"
+        },
+        {
+          "exampleId": "hsk1-grammar-partial-15-ex-2",
+          "questionId": "hsk1-grammar-partial-15-q-2",
+          "function": "where"
+        },
+        {
+          "exampleId": "hsk1-grammar-partial-15-ex-3",
+          "questionId": "hsk1-grammar-partial-15-q-3",
+          "function": "ongoing"
+        }
+      ],
+      "relatedIds": [
+        "hsk1-grammar-partial-29-ex-1",
+        "hsk1-grammar-partial-29-ex-2",
+        "hsk1-grammar-partial-29-ex-3",
+        "hsk1-grammar-partial-30-ex-1",
+        "hsk1-grammar-partial-30-ex-2",
+        "hsk1-grammar-partial-30-ex-3"
+      ],
+      "tokenIds": [
+        "hsk1-grammar-partial-15-ex-1",
+        "hsk1-grammar-partial-15-ex-2",
+        "hsk1-grammar-partial-15-ex-3",
+        "hsk1-grammar-partial-29-ex-1",
+        "hsk1-grammar-partial-29-ex-2",
+        "hsk1-grammar-partial-29-ex-3",
+        "hsk1-grammar-partial-30-ex-1",
+        "hsk1-grammar-partial-30-ex-2",
+        "hsk1-grammar-partial-30-ex-3"
+      ],
+      "later": [
+        "呢4：HSK2 语气助词（PDF389）"
+      ],
+      "note": "Hỏi tiếp, hỏi vị trí theo ngữ cảnh và nhấn tiếp diễn là ba chức năng mẫu, không phải ba định nghĩa đánh số. PDF388 xác nhận cấu trúc tiến hành có 呢 nhưng không chỉ rõ số nào. Không gán một-một; G38/G61 không phải bảng nghĩa chính thức. Không suy mọi 呢 chỉ tiếp diễn."
+    }
+  ],
+  "inventory": {
+    "groups": 5,
+    "labels": 7,
+    "primaryExamples": 12,
+    "primaryQuestions": 12,
+    "categoryAlignedLabels": 3,
+    "candidateOnlyLabels": 1,
+    "unmappedLabels": 3,
+    "verifiedDefinitions": 0,
+    "corpusExamples": 183
+  },
+  "approval": "NOT IMPORTED / NOT APPROVED"
+}

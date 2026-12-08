@@ -1,0 +1,19 @@
+{
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "sourceLesson": 1,
+  "idPolicy": "reference IDs only; project PDF numbers separate; no learner IDs",
+  "examples": [
+    {"referenceId":3660,"pdfNumber":3660,"pdfPage":171,"cedictLine":12205,"target":"兵","hanzi":"他年轻时当过兵。","pinyin":"Tā niánqīng shí dāngguo bīng.","meaningVi":"Hồi còn trẻ anh ấy từng đi lính.","usageVi":"当兵 là đi lính, làm lính; 过 guo là trợ từ chỉ kinh nghiệm, không phải động từ guò.","refs":[200,784,431,1135,351,3660]},
+    {"referenceId":3661,"pdfNumber":3661,"pdfPage":171,"cedictLine":75969,"target":"病毒","hanzi":"医生发现了一种新的病毒。","pinyin":"Yīshēng fāxiàn le yī zhǒng xīn de bìngdú.","meaningVi":"Bác sĩ phát hiện một loại virus mới.","usageVi":"一种病毒 chỉ một loại virus; đây là tình huống minh họa giả định, không phải tin y tế thực tế.","refs":[256,617,108,254,984,242,30,3661]},
+    {"referenceId":3666,"pdfNumber":3664,"pdfPage":171,"cedictLine":90863,"target":"脖子","hanzi":"她的脖子疼了两天。","pinyin":"Tā de bózi téng le liǎng tiān.","meaningVi":"Cổ của cô ấy đã đau hai ngày.","usageVi":"脖子 chỉ phần cổ bên ngoài; 子 trong từ này đọc thanh nhẹ. Không đồng nhất với 嗓子 (họng/giọng).","refs":[202,30,3666,440,108,111,207]},
+    {"referenceId":3667,"pdfNumber":3680,"pdfPage":171,"cedictLine":2805,"target":"不耐烦","hanzi":"等了半个小时，他开始不耐烦了。","pinyin":"Děng le bàn gè xiǎoshí, tā kāishǐ bú nàifán le.","meaningVi":"Đợi nửa tiếng, anh ấy bắt đầu mất kiên nhẫn.","usageVi":"开始不耐烦 diễn tả sự mất kiên nhẫn. Thanh gốc theo CC-CEDICT là bù nàifán; PDF và nguồn tham khảo ghi bú nàifán do 不 đứng trước âm tiết thanh 4. Câu giữ cách ghi của PDF cho mục này.","refs":[334,108,7,60,236,200,378,3667,108]},
+    {"referenceId":3678,"pdfNumber":3688,"pdfPage":172,"cedictLine":37149,"target":"布","hanzi":"她买了一块布，准备做衣服。","pinyin":"Tā mǎi le yī kuài bù, zhǔnbèi zuò yīfu.","meaningVi":"Cô ấy mua một mảnh vải, định may quần áo.","usageVi":"一块布 chỉ một mảnh vải; ví dụ dùng danh từ 布, không phải động từ 布置.","refs":[202,116,108,254,105,3678,493,299,255]},
+    {"referenceId":3683,"pdfNumber":3691,"pdfPage":172,"cedictLine":110059,"target":"部队","hanzi":"他哥哥在部队工作。","pinyin":"Tā gēge zài bùduì gōngzuò.","meaningVi":"Anh trai anh ấy làm việc trong quân đội.","usageVi":"在部队工作 chỉ công việc trong một đơn vị hoặc lực lượng quân đội; không suy ra cấp bậc hay chức vụ.","refs":[200,59,271,3683,63]},
+    {"referenceId":3686,"pdfNumber":3692,"pdfPage":172,"cedictLine":110042,"target":"部位","hanzi":"医生检查了受伤的部位。","pinyin":"Yīshēng jiǎnchá le shòushāng de bùwèi.","meaningVi":"Bác sĩ đã kiểm tra vùng bị thương.","usageVi":"受伤的部位 là phần cơ thể bị thương; 部位 cũng có thể chỉ một phần của vật thể trong ngữ cảnh khác.","refs":[256,698,108,1686,30,3686]},
+    {"referenceId":3692,"pdfNumber":3690,"pdfPage":172,"cedictLine":60811,"target":"步骤","hanzi":"请按照说明书上的步骤操作。","pinyin":"Qǐng ànzhào shuōmíngshū shàng de bùzhòu cāozuò.","meaningVi":"Vui lòng thao tác theo các bước trong sách hướng dẫn.","usageVi":"按照……步骤操作 diễn tả làm theo trình tự; không dùng 步骤 để chỉ bước chân trong ví dụ này.","refs":[165,1008,1701,175,30,3692,2093]},
+    {"referenceId":3696,"pdfNumber":3694,"pdfPage":172,"cedictLine":44650,"target":"才华","hanzi":"她在音乐方面很有才华。","pinyin":"Tā zài yīnyuè fāngmiàn hěn yǒu cáihuá.","meaningVi":"Cô ấy rất có tài năng về âm nhạc.","usageVi":"有才华 thường nhấn mạnh năng khiếu hoặc tài năng thể hiện ra, đặc biệt trong văn học nghệ thuật; không giới hạn ở nghệ thuật.","refs":[202,271,935,1193,79,263,3696]},
+    {"referenceId":3697,"pdfNumber":3695,"pdfPage":172,"cedictLine":44649,"target":"才能","hanzi":"他有组织活动的才能。","pinyin":"Tā yǒu zǔzhī huódòng de cáinéng.","meaningVi":"Anh ấy có tài tổ chức hoạt động.","usageVi":"有……的才能 chỉ năng lực/tài năng làm việc gì; 才能 ở đây là danh từ, không phải cấu trúc 才 + 能 (chỉ khi đó mới có thể).","refs":[200,263,3593,1312,30,3697]}
+  ]
+}

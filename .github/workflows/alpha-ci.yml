@@ -2,27 +2,763 @@ name: Alpha regression tests
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, feature/alpha-offline-qa, feature/core-learning-020]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout exact revision with matching Git object format
+        env:
+          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha || github.sha }}
+          SOURCE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && format('refs/heads/{0}', github.event.pull_request.head.ref) || github.ref }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          case "$EXPECTED_SHA" in
+            *[!0-9a-f]*) exit 1 ;;
+          esac
+          case "${#EXPECTED_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) exit 1 ;;
+          esac
+          git init --quiet --object-format="$format" .
+          git config --local core.autocrlf false
+          git remote add origin "$REPOSITORY_URL"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$EXPECTED_SHA" ||
+            git -c protocol.version=2 fetch --no-tags --depth=1 origin "$SOURCE_REF"
+          actual="$(git rev-parse --verify FETCH_HEAD)"
+          test "$actual" = "$EXPECTED_SHA"
+          git checkout --quiet --detach "$actual"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse --show-object-format)" = "$format"
+          echo "Verified revision $actual ($format)"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
-      - run: node --test tests/alpha.test.mjs
+          package-manager-cache: false
+      - name: Check checkout script consistency
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          script = Path('scripts/checkout-revision.sh').read_text().rstrip('\n')
+          inline = '\n'.join('          ' + line for line in script.split('\n'))
+          assert Path('.github/workflows/alpha-ci.yml').read_text().count(inline) == 2
+          PY
+      - run: python3 tests/preview-build-id-test.py
+      - run: python3 tests/checkout-regression.py
+      - run: python3 tests/verify-preview-test.py
+      - run: python3 tests/pwa-release-test.py
+      - run: python3 tests/serve-verified-pwa-test.py
+      - run: python3 tests/device-qa-report-test.py
+      - run: python3 -I -B -S tests/dev2020-device-qa-report-test.py
+      - run: python3 tests/dev2019-desktop-kit-test.py
+      - run: python3 tests/dev2019-kit-input-test.py
+      - run: python3 -m py_compile tests/dev2019-artifact-browser.py
+      - run: python3 tests/dev2019-artifact-browser.py --help
+      - run: node --test tests/dev2019-source-parity-test.mjs
+      - run: python3 tests/pwa-upload-test.py
+      - run: python3 tests/ci-upload-test.py
+      - run: python3 tests/artifact-download-test.py
+      - run: python3 tests/hsk-reference-test.py
+      - run: python3 -I -B -S tests/private-hsk-source-test.py
+      - run: python3 -I -B -S tests/hsk3-reading-audit-test.py
+      - run: python3 -I -B -S tests/hsk79-reuse-test.py
+      - run: python3 -I -B -S tests/hsk79-reading-shape-test.py
+      - run: python3 -I -B -S tests/hsk79-mock-pinyin-test.py
+      - run: python3 -I -B -S tests/hsk79-speaking-pinyin-test.py
+      - run: python3 -I -B -S tests/hsk79-listening-pinyin-test.py
+      - run: python3 -I -B -S tests/hsk79-dialogue-turns-test.py
+      - run: python3 -I -B -S tests/hsk79-dialogue-pinyin-test.py
+      - run: python3 -I -B -S tests/hsk79-dialogue-pinyin-full-test.py
+      - run: python3 -I -B -S tests/hsk79-dialogue-vi-test.py
+      - run: python3 -I -B -S tests/hsk79-dialogue-orthography-test.py
+      - run: python3 -I -B -S tests/hsk79-dialogue-options-test.py
+      - run: python3 -I -B -S tests/hsk79-dialogue-receipt-test.py
+      - run: node --test tests/hsk79-pilot-review.test.mjs
+      - run: node --test tests/hsk79-review-receipt.test.mjs
+      - run: python3 -I -B -S tests/hsk-identity-audit-test.py
+      - run: python3 tests/hsk-mock-intake-test.py
+      - run: python3 tests/hsk-mock-level1-test.py
+      - run: node --test tests/hsk3-exam-format-test.mjs
+      - run: node scripts/check-hsk3-exam-format.mjs
+      - run: node --test tests/hsk1-reading-pilot-test.mjs
+      - run: node scripts/check-hsk1-reading-pilot.mjs
+      - run: node --test tests/hsk1-reading-r3-test.mjs
+      - run: node scripts/check-hsk1-reading-r3.mjs
+      - run: node --test tests/hsk1-reading-lexical-test.mjs
+      - run: node scripts/check-hsk1-reading-lexical.mjs
+      - run: node --test tests/hsk1-reading-r1-test.mjs
+      - run: node scripts/check-hsk1-reading-r1.mjs
+      - run: node --test tests/hsk1-listening-l1-test.mjs
+      - run: node scripts/check-hsk1-listening-l1.mjs
+      - run: node --test tests/hsk1-listening-l2-test.mjs
+      - run: node scripts/check-hsk1-listening-l2.mjs
+      - run: node scripts/check-hsk1-l2-distractor-revision.mjs
+      - run: node scripts/check-hsk1-l2-distractor-batch02.mjs
+      - run: node scripts/check-hsk1-l2-length-balance.mjs
+      - run: node scripts/check-hsk1-l2-referent-audit.mjs
+      - run: node scripts/check-hsk1-l2-pinyin-balance.mjs
+      - run: node --test tests/hsk1-listening-l3-test.mjs
+      - run: node scripts/check-hsk1-listening-l3.mjs
+      - run: node scripts/check-hsk1-l3-dialogue-revision.mjs
+      - run: node scripts/check-hsk1-l3-cue-revision.mjs
+      - run: node scripts/check-hsk1-l3-shared-bank-cues.mjs
+      - run: node scripts/check-hsk1-l3-context-revision.mjs
+      - run: node scripts/check-hsk1-l3-composed-review.mjs
+      - run: node scripts/check-hsk1-listening-composed-qa.mjs
+      - run: node scripts/check-hsk1-learner-preview.mjs --self-test
+      - run: node scripts/render-hsk1-learner-preview.mjs --self-test
+      - run: node scripts/hsk1-l3-recognition-packet.mjs --self-test
+      - run: node --test tests/hsk1-listening-l4-test.mjs
+      - run: node scripts/check-hsk1-listening-l4.mjs
+      - run: node --test tests/hsk1-draft-review-test.mjs
+      - run: node scripts/check-hsk1-draft-review.mjs
+      - run: node scripts/check-hsk1-readiness.mjs --self-test
+      - run: node scripts/check-hsk1-pilot-task-map.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-02.mjs --self-test
+      - run: node scripts/export-hsk1-task-bridge-02-sheets.mjs --self-test
+      - run: node scripts/export-hsk1-task-bridge-02-review.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-02-revision4.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-03.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-04.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-05.mjs --self-test
+      - run: node scripts/check-hsk1-communicative-coverage.mjs --self-test
+      - run: node scripts/check-hsk1-coverage-delta-ct08-11.mjs --self-test
+      - run: node scripts/check-hsk1-coverage-delta-ct12.mjs --self-test
+      - run: node scripts/check-hsk1-coverage-chain.mjs --self-test
+      - name: Verify retired duplicate history paths stay absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(git ls-files -- '*_HISTORY_2026-12-07_0e8bcdf.md')"
+          if git grep -n -F -e '_HISTORY_2026-12-07_0e8bcdf' -- . ':!.github/workflows/alpha-ci.yml'; then
+            echo "Retired local history reference found; use immutable checkpoint URL."
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+      - run: node scripts/check-hsk1-task-bridge-06.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-07.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-08.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-09.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-10.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-11.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-12.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-13.mjs --self-test
+      - run: node scripts/check-hsk1-task-bridge-14.mjs --self-test
+      - run: python3 -I -B -S scripts/export-hsk1-ct16-field-kit.py --self-test
+      - name: Verify CT16 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct16-field-kit.py --zip > "$kit_tmp/ct16.zip"
+          printf '%s  %s\n' '9ee09c59a35fd59baa2d6faa16552d78f5a21f4301d43c1d53ce3fce2d906eb0' "$kit_tmp/ct16.zip" | sha256sum --check
+      - name: Verify CT16 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-14.mjs --packet > "$review_tmp/ct16.json"
+          printf '%s  %s\n' '7d3894fd96d91c10812259c0765a226ff7981a5c2aae467d194dba45d79ff468' "$review_tmp/ct16.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct15-field-kit.py --self-test
+      - name: Verify CT15 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct15-field-kit.py --zip > "$kit_tmp/ct15.zip"
+          printf '%s  %s\n' '9b45dcacd6fada1cf9232d9f5734eff3f9835d4aacdc269a62bee0d9f4542c8c' "$kit_tmp/ct15.zip" | sha256sum --check
+      - name: Verify CT15 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-13.mjs --packet > "$review_tmp/ct15.json"
+          printf '%s  %s\n' '5036d7790e5f902789acf72a43bf3444182999712af03b5e7b5d3fe1611420a9' "$review_tmp/ct15.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct14-field-kit.py --self-test
+      - name: Verify CT14 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct14-field-kit.py --zip > "$kit_tmp/ct14.zip"
+          printf '%s  %s\n' '6b1023e60354f3e496a196cc4d514f9f209b759f84b474ff4ac166b1b06a57ca' "$kit_tmp/ct14.zip" | sha256sum --check
+      - name: Verify CT14 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-12.mjs --packet > "$review_tmp/ct14.json"
+          printf '%s  %s\n' '10a32000672b31815c7c440ac76ed7f8ba41ca682fbf7011f21a7ac8994f1995' "$review_tmp/ct14.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct13-field-kit.py --self-test
+      - name: Verify CT13 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct13-field-kit.py --zip > "$kit_tmp/ct13.zip"
+          printf '%s  %s\n' '7989989d0a7992e05ee2b3d33c9770d8fb04e5b255545f69a26e8e4a9dd25d02' "$kit_tmp/ct13.zip" | sha256sum --check
+      - name: Verify CT13 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-11.mjs --packet > "$review_tmp/ct13.json"
+          printf '%s  %s\n' '8fce3470cf0fca1f9d520fb7eba03f4147e1749070ed9ff3145ca528730a4ee3' "$review_tmp/ct13.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct12-field-kit.py --self-test
+      - name: Verify CT12 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct12-field-kit.py --zip > "$kit_tmp/ct12.zip"
+          printf '%s  %s\n' '6ba86656c323f7b182969aa1e34339380e7e735e725937091083df1b3fe0d626' "$kit_tmp/ct12.zip" | sha256sum --check
+      - name: Verify CT12 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-10.mjs --packet > "$review_tmp/ct12.json"
+          printf '%s  %s\n' 'e2088a9ff760584cce5b65b3676392e0e38abdf7487befaff4181eed05f2dec4' "$review_tmp/ct12.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct11-field-kit.py --self-test
+      - name: Verify CT11 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct11-field-kit.py --zip > "$kit_tmp/ct11.zip"
+          printf '%s  %s\n' '38cb5982157e0c594ca69da33ac9d71d35029997f86920f07ebfe612ec902327' "$kit_tmp/ct11.zip" | sha256sum --check
+      - name: Verify CT11 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-09.mjs --packet > "$review_tmp/ct11.json"
+          printf '%s  %s\n' '9006e9d6279972e47976a712824b802a09b27217293d7170ebfd88a4b137d87d' "$review_tmp/ct11.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct10-field-kit.py --self-test
+      - name: Verify CT10 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct10-field-kit.py --zip > "$kit_tmp/ct10.zip"
+          printf '%s  %s\n' '92ac6aedeb2f62974f6aeb2e4a8d862f2e2b868fd1471cb783b10bce0496c549' "$kit_tmp/ct10.zip" | sha256sum --check
+      - name: Verify CT10 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-08.mjs --packet > "$review_tmp/ct10.json"
+          printf '%s  %s\n' 'f39c5f045b6b42cf93096a2364120e84887deb4c7cc019cece8ee8dc06717339' "$review_tmp/ct10.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct09-field-kit.py --self-test
+      - name: Verify CT09 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct09-field-kit.py --zip > "$kit_tmp/ct09.zip"
+          printf '%s  %s\n' '87da0c2fe7e941abe7e6cf07ae62905e606bba5f2077959016e40d7ec94e7c94' "$kit_tmp/ct09.zip" | sha256sum --check
+      - name: Verify CT09 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-07.mjs --packet > "$review_tmp/ct09.json"
+          printf '%s  %s\n' '8289c72b421119916d213ca3328163654a9f290639e9b243fddd463e7f14bdb3' "$review_tmp/ct09.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct08-field-kit.py --self-test
+      - name: Verify CT08 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct08-field-kit.py --zip > "$kit_tmp/ct08.zip"
+          printf '%s  %s\n' '9ad269b36dccc10ea39b363094f2e610ed0db1ac29301fb78f40eee004d421ac' "$kit_tmp/ct08.zip" | sha256sum --check
+      - name: Verify CT08 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-06.mjs --packet > "$review_tmp/ct08.json"
+          printf '%s  %s\n' '2a9627c045aca606615f076eb5e252ea6838351ca4fc3fdb4a646a795427a006' "$review_tmp/ct08.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct07-field-kit.py --self-test
+      - name: Verify CT07 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct07-field-kit.py --zip > "$kit_tmp/ct07.zip"
+          printf '%s  %s\n' 'ae2246339f3eaae1ebfc2b61b9bb349603e359d22551c595a60b946e4e192680' "$kit_tmp/ct07.zip" | sha256sum --check
+      - name: Verify CT07 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-05.mjs --packet > "$review_tmp/ct07.json"
+          printf '%s  %s\n' '2c303482c44b30b7fe5500e05cbeb7573288af1cba694eb9c2e04cdc39a440b6' "$review_tmp/ct07.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct06-field-kit.py --self-test
+      - name: Verify CT06 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct06-field-kit.py --zip > "$kit_tmp/ct06.zip"
+          printf '%s  %s\n' '4fd4af6601b23fea497425123a8c434790e38d443481554761425854808db9b7' "$kit_tmp/ct06.zip" | sha256sum --check
+      - name: Verify CT06 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-04.mjs --packet > "$review_tmp/ct06.json"
+          printf '%s  %s\n' '6eff02e659c5f0be72b8308a5193d4d5e9554aaece2e0d78416036d7f31540b9' "$review_tmp/ct06.json" | sha256sum --check
+      - run: python3 -I -B -S scripts/export-hsk1-ct05-field-kit.py --self-test
+      - name: Verify CT05 field kit exact ZIP bytes
+        run: |
+          kit_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$kit_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-ct05-field-kit.py --zip > "$kit_tmp/ct05.zip"
+          printf '%s  %s\n' 'a672635ea04389574cb4ff8a047c2a4e9193571b87742ea55dbb006571c806dd' "$kit_tmp/ct05.zip" | sha256sum --check
+      - name: Verify CT05 neutral review packet bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/check-hsk1-task-bridge-03.mjs --packet > "$review_tmp/ct05.json"
+          printf '%s  %s\n' '7afffb71caf09c66a09f1d67ea43501dbebd00f4c13a171e93dcb197686231de' "$review_tmp/ct05.json" | sha256sum --check
+      - run: node scripts/export-hsk1-task-bridge-02-revision4.mjs --self-test
+      - name: Verify HSK1 revision 4 exported bytes
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/export-hsk1-task-bridge-02-revision4.mjs --packet > "$review_tmp/packet.json"
+          node scripts/export-hsk1-task-bridge-02-revision4.mjs --bundle > "$review_tmp/bundle.json"
+          printf '%s  %s\n' 'c540385763d03abc6814f204f7863fc0f308328474b90fafea9e05b571362506' "$review_tmp/packet.json" 'c8c167713032cace555d15ee4192382d3ac65c2ad50bd6a6e4d7217c66f20221' "$review_tmp/bundle.json" | sha256sum --check
+      - name: Check HSK1 task bridge review receipt intake
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          node scripts/export-hsk1-task-bridge-02-review.mjs --packet > "$review_tmp/packet.json"
+          python3 -I -B -S scripts/check-hsk1-task-bridge-02-receipt.py --self-test "$review_tmp/packet.json"
+          python3 -I -B -S scripts/check-hsk1-task-bridge-02-receipt.py --template "$review_tmp/packet.json" > "$review_tmp/template.json"
+          python3 -I -B -S -c 'import json,sys; d=json.load(open(sys.argv[1],encoding="utf-8")); assert d["status"]=="TEMPLATE_NOT_SUBMITTED" and d["rawResponseSha256"] is None and len(d["cards"])==8 and sum(len(c["answers"]) for c in d["cards"])==32 and len(d["questions"])==8 and all(a["outcome"] is None for c in d["cards"] for a in c["answers"])' "$review_tmp/template.json"
+          printf '%s\n' 'SYNTHETIC TEST ONLY' > "$review_tmp/raw.txt"
+          if python3 -I -B -S scripts/check-hsk1-task-bridge-02-receipt.py --check "$review_tmp/packet.json" "$review_tmp/raw.txt" "$review_tmp/template.json"; then
+            exit 1
+          else
+            test "$?" -eq 2
+          fi
+      - run: python3 -S scripts/check-hsk-sample-archive.py --self-test
+      - run: node scripts/check-hsk1-l3-quantity-candidate.mjs
+      - run: node scripts/check-hsk1-l3-quantity-weather-candidate.mjs
+      - run: node --experimental-strip-types scripts/check-foundation-assessment-order.mjs
+      - run: node --test tests/hsk1-speech-review-test.mjs
+      - run: python3 tests/hsk-lesson-intake-test.py
+      - run: python3 -I -B -S scripts/check-hsk6-title-pinyin.py --self-test
+      - run: python3 -I -B -S scripts/check-hsk6-title-pinyin-batch02.py --self-test
+      - run: python3 -I -B -S tests/hsk5-context-batch01-test.py
+      - run: python3 -I -B -S tests/hsk1-guided-grammar01-test.py
+      - run: python3 -I -B -S scripts/check-hsk1-guided-grammar-pinyin.py --self-test
+      - run: python3 -I -B -S scripts/check-hsk1-guided-grammar-pinyin.py
+      - run: python3 -I -B -S scripts/export-hsk1-guided-grammar-blind01.py --self-test
+      - run: python3 -I -B -S scripts/export-hsk1-guided-speech-blind01.py --self-test
+      - run: python3 -I -B -S scripts/check-hsk1-guided-speech-receipt.py --self-test
+      - name: Smoke test HSK1 written speech receipt template
+        shell: bash
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-guided-speech-blind01.py > "$review_tmp/packet.json"
+          python3 -I -B -S scripts/check-hsk1-guided-speech-receipt.py --template "$review_tmp/packet.json" > "$review_tmp/template.json"
+          python3 -I -B -S -c 'import json,sys; d=json.load(open(sys.argv[1],encoding="utf-8")); assert d["status"]=="TEMPLATE_NOT_SUBMITTED" and d["rawResponseSha256"] is None and d["clozeReviewExposure"] is None and [r["itemId"] for r in d["responses"]]==["S%02d"%i for i in range(1,11)] and all(r["verdict"] is None and not r["sourcesConsulted"] for r in d["responses"])' "$review_tmp/template.json"
+      - run: python3 -I -B -S scripts/check-hsk1-guided-grammar-receipt.py --self-test
+      - name: Smoke test HSK1 guided grammar receipt template
+        shell: bash
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf "$review_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk1-guided-grammar-blind01.py > "$review_tmp/packet.json"
+          python3 -I -B -S scripts/check-hsk1-guided-grammar-receipt.py --template "$review_tmp/packet.json" > "$review_tmp/template.json"
+          python3 -I -B -S -c 'import json,sys; d=json.load(open(sys.argv[1],encoding="utf-8")); assert d["status"]=="TEMPLATE_NOT_SUBMITTED" and len(d["responses"])==10 and sum(len(r["options"]) for r in d["responses"])==30' "$review_tmp/template.json"
+          python3 -I -B -S tests/hsk1-guided-grammar-receipt-cli-test.py "$review_tmp/packet.json"
+      - run: python3 -I -B -S scripts/export-hsk5-context-blind01.py --self-test
+      - run: python3 -I -B -S scripts/check-hsk5-context-receipt.py --self-test
+      - name: Smoke-test exact neutral HSK5 packet and blank receipt
+        run: |
+          review_tmp=$(mktemp -d)
+          trap 'rm -rf -- "$review_tmp"' EXIT
+          python3 -I -B -S scripts/export-hsk5-context-blind01.py > "$review_tmp/packet.json"
+          python3 -I -B -S scripts/check-hsk5-context-receipt.py --template "$review_tmp/packet.json" > "$review_tmp/receipt-template.json"
+      - run: python3 -I -B -S scripts/check-hsk6-context-lesson01.py
+      - run: python3 -I -B -S scripts/check-grammar-mcq-screen.py --self-test
+      - run: python3 -I -B -S scripts/export-grammar-mcq-blind01.py --self-test
+      - run: python3 -I -B -S scripts/check-grammar-mcq-receipt.py --self-test
+      - run: node --test tests/hsk-grammar-intake-test.mjs
+      - run: node --test tests/hsk1-grammar-scope-test.mjs
+      - run: node scripts/check-hsk1-grammar-scope.mjs
+      - run: node --test tests/hsk1-grammar-reverse-test.mjs
+      - run: node scripts/check-hsk1-grammar-reverse.mjs
+      - run: node --test tests/hsk1-grammar-gap-draft-test.mjs
+      - run: node scripts/check-hsk1-grammar-gap-draft.mjs
+      - run: node --test tests/hsk1-grammar-gap-batch02-test.mjs
+      - run: node scripts/check-hsk1-grammar-gap-batch02.mjs
+      - run: node --test tests/hsk1-grammar-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-review.mjs --check-isolation
+      - run: node --test tests/hsk1-grammar-production-test.mjs
+      - run: node scripts/check-hsk1-grammar-production.mjs --check-isolation
+      - run: node --test tests/hsk1-visual-audit-test.mjs
+      - run: node scripts/check-hsk1-visual-audit.mjs --check-isolation
+      - run: node --test tests/hsk1-full-visual-review-test.mjs
+      - run: node scripts/check-hsk1-full-visual-review.mjs --check-isolation
+      - run: node --test tests/hsk1-migration-rehearsal-test.mjs
+      - run: node scripts/check-hsk1-migration-rehearsal.mjs --check-isolation
+      - run: node --test tests/hsk1-grammar-partial-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial.mjs
+      - run: node --test tests/hsk1-grammar-partial-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial-review.mjs --check-isolation
+      - run: node --test tests/hsk1-grammar-partial02-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial02.mjs
+      - run: node --test tests/hsk1-grammar-partial02-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial02-review.mjs --check-isolation
+      - run: node --test tests/hsk1-grammar-partial03-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial03.mjs
+      - run: node --test tests/hsk1-grammar-partial03-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial03-review.mjs --check-isolation
+      - run: node --test tests/hsk1-grammar-partial04-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial04.mjs
+      - run: node --test tests/hsk1-grammar-partial04-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial04-review.mjs --check-isolation
+      - run: node --test tests/hsk1-grammar-partial05-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial05.mjs
+      - run: node --test tests/hsk1-grammar-partial05-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial05-review.mjs --check-isolation
+      - run: node --test tests/hsk1-grammar-partial06-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial06.mjs
+      - run: node --test tests/hsk1-grammar-partial06-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial06-review.mjs --check-isolation
+      - run: node --test tests/hsk1-grammar-partial07-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial07.mjs
+      - run: node --test tests/hsk1-grammar-partial07-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial07-review.mjs --check-isolation
+      - run: node --test tests/hsk1-grammar-partial-audit-test.mjs
+      - run: node scripts/check-hsk1-grammar-partial-audit.mjs
+      - run: node --test tests/hsk1-grammar-predicate-supplement-test.mjs
+      - run: node scripts/check-hsk1-grammar-predicate-supplement.mjs
+      - run: node --test tests/hsk1-grammar-predicate-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-predicate-review.mjs
+      - run: node --test tests/hsk1-grammar-word-class-audit-test.mjs
+      - run: node scripts/check-hsk1-grammar-word-class-audit.mjs
+      - run: node --test tests/hsk1-grammar-interrogative-supplement-test.mjs
+      - run: node scripts/check-hsk1-grammar-interrogative-supplement.mjs
+      - run: node --test tests/hsk1-grammar-pronoun-supplement-test.mjs
+      - run: node scripts/check-hsk1-grammar-pronoun-supplement.mjs
+      - run: node --test tests/hsk1-grammar-classifier-supplement-test.mjs
+      - run: node scripts/check-hsk1-grammar-classifier-supplement.mjs
+      - run: node --test tests/hsk1-grammar-sense-index-audit-test.mjs
+      - run: node scripts/check-hsk1-grammar-sense-index-audit.mjs
+      - run: node --test tests/hsk1-grammar-supplement-editorial-review-test.mjs
+      - run: node scripts/check-hsk1-grammar-supplement-editorial-review.mjs
+      - run: node --test tests/hsk1-grammar-supplement-review-packet-test.mjs
+      - run: node scripts/check-hsk1-grammar-supplement-review-packet.mjs
+      - run: node --test tests/hsk1-source-provenance-test.mjs
+      - run: node scripts/check-hsk1-source-provenance.mjs
+      - run: node --test tests/hsk1-field-provenance-pilot-test.mjs
+      - run: node scripts/check-hsk1-field-provenance-pilot.mjs
+      - run: node --test tests/hsk1-gloss-review-test.mjs
+      - run: node scripts/check-hsk1-gloss-review.mjs
+      - run: node --test tests/hsk1-gloss-editorial-overlay-test.mjs
+      - run: node scripts/check-hsk1-gloss-editorial-overlay.mjs
+      - run: node --test tests/local-review-input-test.mjs
+      - run: node --test tests/hsk1-review-status-test.mjs
+      - run: node scripts/check-hsk1-review-status.mjs
+      - run: node --test tests/hsk2-grammar-scope-test.mjs
+      - run: node scripts/check-hsk2-grammar-scope.mjs
+      - run: node --test tests/hsk2-grammar-reverse-test.mjs
+      - run: node scripts/check-hsk2-grammar-reverse.mjs
+      - run: node scripts/check-hsk2-grammar-gap-batch01.mjs
+      - run: node scripts/check-hsk2-grammar-gap-batch02.mjs
+      - run: node scripts/check-hsk2-grammar-gap-batch03.mjs
+      - run: node scripts/check-hsk2-gap-review-package.mjs
+      - run: node scripts/check-hsk2-grammar-transfer-review.mjs
+      - run: node scripts/check-hsk2-grammar-partial-review01.mjs
+      - run: node scripts/check-hsk2-grammar-partial-review02.mjs
+      - run: node scripts/check-hsk2-directional-v2.mjs
+      - run: node scripts/check-hsk2-result-negation.mjs
+      - run: node scripts/check-hsk2-gap-context-refinement.mjs
+      - run: node scripts/check-hsk2-grammar-direct-review01.mjs
+      - run: node scripts/check-hsk2-grammar-direct-review02.mjs
+      - run: node scripts/check-hsk2-grammar-editorial-index.mjs
+      - run: node scripts/check-hsk2-grammar-aabb-evidence.mjs
+      - run: node scripts/check-hsk2-grammar-indexed-sense-evidence.mjs
+      - run: node scripts/check-hsk2-evidence-review-package.mjs
+      - run: node scripts/check-hsk2-evidence-review-responses.mjs
+      - run: node --test tests/hsk2-evidence-response-cli-test.mjs
+      - run: node --test tests/hsk2-review-response-file-test.mjs
+      - run: node --test tests/foundation-review-response-cli-test.mjs
+      - run: node --test tests/hsk1-l3-review-response-cli-test.mjs
+      - run: node --test tests/hsk2-gap-review-response-cli-test.mjs
+      - run: node --test tests/open-review-stage-test.mjs tests/review-overview-test.mjs tests/review-choice-diagnostics-test.mjs tests/hsk3-multiple-reading-review-packet.test.mjs tests/hsk3-review-responses-test.mjs
+      - run: node --test tests/hsk1-crosswalk-test.mjs
+      - run: node scripts/check-hsk1-crosswalk.mjs
+      - run: node scripts/check-hsk-source-revision.mjs --self-test
+      - run: python3 tests/hsk-draft-review-test.py
+      - run: python3 scripts/check-hsk-draft-review.py --check-isolation
+      - run: python3 scripts/check-hsk-draft-review.py --batch 02 --check-isolation
+      - run: node --test tests/alpha.test.mjs tests/preview-release.test.mjs
+      - run: npx --yes --package typescript@5.8.3 -c "tsc -p tsconfig.core.json && node scripts/sync-core.mjs --check"
+      - run: node --experimental-strip-types --test tests/core.test.mjs tests/exercises.test.mjs tests/practice-ambiguity.test.mjs tests/formative-round.test.mjs tests/formative-skip.test.mjs tests/formative-outcomes.test.mjs tests/formative-pinyin-outcomes.test.mjs tests/formative-matching-outcomes.test.mjs tests/formative-draft.test.mjs tests/formative-typing-clear.test.mjs tests/formative-typing-outcomes.test.mjs tests/formative-order-draft.test.mjs tests/formative-order-outcomes.test.mjs tests/study-download-probe.test.mjs tests/study-backup.test.mjs tests/backup-file-read.test.mjs tests/backup-preview-focus.test.mjs tests/local-speech-engine.test.mjs tests/speech-page-lifecycle.test.mjs tests/speech-focus.test.mjs tests/listening-choice-focus.test.mjs tests/choice-clear-focus.test.mjs tests/listening-round.test.mjs tests/listening-reference.test.mjs tests/listening-catalog-outcomes.test.mjs tests/practice-coverage.test.mjs tests/lesson-navigation.test.mjs tests/lesson-vocabulary-navigation.test.mjs tests/next-lesson.test.mjs tests/assessment-result.test.mjs tests/assessment-vocabulary.test.mjs tests/enrollment-focus.test.mjs tests/lesson-progress.test.mjs tests/assessment-history.test.mjs tests/assessment-history-detail.test.mjs tests/notebook-coverage.test.mjs tests/notebook-selection.test.mjs tests/notebook-focus.test.mjs tests/mistake-recall.test.mjs tests/assessment-submission.test.mjs tests/assessment-draft.test.mjs tests/pwa-registration.test.mjs tests/pwa-update-gate.test.mjs tests/pwa-build-id.test.mjs tests/review-presentation.test.mjs tests/review-rating-summary.test.mjs tests/review-readiness.test.mjs tests/review-controls.test.mjs tests/fsrs-model.test.mjs tests/review-state.test.mjs tests/review-store.test.mjs tests/review-cas.test.mjs tests/foundation-expansion.test.mjs
+      - run: node --experimental-strip-types --test tests/backup-preflight.test.mjs tests/backup-compare.test.mjs tests/checkpoint-validation.test.mjs tests/content-feedback.test.mjs tests/study-snapshot.test.mjs tests/v3-import.test.mjs tests/v3-legacy-read.test.mjs
+      - run: node --experimental-strip-types --test tests/hsk1-append-rehearsal.test.mjs
+      - run: npx --yes --package typescript@5.8.3 -c "node scripts/test-fsrs.mjs"
+      - name: Verify committed Vitest lockfile
+        run: node scripts/verify-architecture-lock.mjs vitest
+      - name: Install isolated Vitest dependencies
+        working-directory: architecture-preview/unit-tests
+        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Validate installed Vitest dependency graph
+        working-directory: architecture-preview/unit-tests
+        run: npm ls --all
+      - name: Run Vitest workspace and FSRS session coverage
+        working-directory: architecture-preview/unit-tests
+        run: |
+          set -euo pipefail
+          npm run coverage
+          git diff --exit-code -- package-lock.json
+      - name: Audit Vitest dependencies
+        working-directory: architecture-preview/unit-tests
+        run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: coverage_upload
+        with:
+          name: pvt-vitest-coverage
+          path: |
+            architecture-preview/unit-tests/coverage/coverage-summary.json
+            architecture-preview/unit-tests/coverage/lcov.info
+            architecture-preview/unit-tests/package-lock.json
+          retention-days: 14
+          archive: true
+          if-no-files-found: error
+      - name: Verify downloaded pvt-vitest-coverage
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.coverage_upload.outputs.artifact-id }}
+          UPLOAD_DIGEST: ${{ steps.coverage_upload.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          git diff --exit-code HEAD -- architecture-preview/unit-tests/package-lock.json
+          bash scripts/readback-ci-upload.sh pvt-vitest-coverage
   browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    # Bound slow runner setup separately from the unchanged application tests.
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout exact revision with matching Git object format
+        env:
+          EXPECTED_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha || github.sha }}
+          SOURCE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && format('refs/heads/{0}', github.event.pull_request.head.ref) || github.ref }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          case "$EXPECTED_SHA" in
+            *[!0-9a-f]*) exit 1 ;;
+          esac
+          case "${#EXPECTED_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) exit 1 ;;
+          esac
+          git init --quiet --object-format="$format" .
+          git config --local core.autocrlf false
+          git remote add origin "$REPOSITORY_URL"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$EXPECTED_SHA" ||
+            git -c protocol.version=2 fetch --no-tags --depth=1 origin "$SOURCE_REF"
+          actual="$(git rev-parse --verify FETCH_HEAD)"
+          test "$actual" = "$EXPECTED_SHA"
+          git checkout --quiet --detach "$actual"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse --show-object-format)" = "$format"
+          echo "Verified revision $actual ($format)"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
+        timeout-minutes: 20
+      - run: python tests/hsk1-reading-r1-browser.py --engine chromium
+      - run: python tests/hsk1-speech-review-browser.py --engine chromium
+      - run: python tests/hsk1-speech-review-browser.py --engine chromium --queue composed
+      - run: python tests/hsk1-l1-visual-revision-browser.py --engine chromium
+      - run: python tests/hsk1-l2-l4-layout-browser.py --engine chromium
+      - run: python tests/hsk1-l3-recognition-packet-browser.py --engine chromium --transport native-file
+      - run: python tests/hsk1-learner-preview-browser.py --engine chromium --transport native-file
       - run: python tests/browser_smoke.py
+      - run: npx --yes --package typescript@5.8.3 -c "python tests/review-storage-browser.py"
+      - run: npx --yes --package typescript@5.8.3 -c "python tests/review-panel-browser.py"
+      - run: npx --yes --package typescript@5.8.3 -c "python tests/v3-preview-browser.py"
+      - run: python -m playwright install --with-deps webkit
+        timeout-minutes: 30
+      - run: python tests/hsk1-reading-r1-browser.py --engine webkit
+      - run: python tests/hsk1-speech-review-browser.py --engine webkit
+      - run: python tests/hsk1-speech-review-browser.py --engine webkit --queue composed
+      - run: python tests/hsk1-l1-visual-revision-browser.py --engine webkit
+      - run: python tests/hsk1-l2-l4-layout-browser.py --engine webkit
+      - run: python tests/hsk1-l3-recognition-packet-browser.py --engine webkit --transport offline-html
+      - run: python tests/hsk1-learner-preview-browser.py --engine webkit --transport offline-html
+      - run: npx --yes --package typescript@5.8.3 -c "python tests/v3-preview-browser.py --engine webkit"
+      - run: npx --yes --package typescript@5.8.3 -c "node scripts/build-v3-preview.mjs preview-v3"
+      - name: Verify reproducible preview before upload
+        run: |
+          set -euo pipefail
+          second="$(mktemp -d)"
+          trap 'rm -rf "$second"' EXIT
+          npx --yes --package typescript@5.8.3 -c "node scripts/build-v3-preview.mjs $second/preview"
+          python3 scripts/verify-preview.py preview-v3 --compare "$second/preview"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: v3_upload
+        with:
+          name: pvt-v3-preview
+          path: preview-v3/
+          retention-days: 14
+          archive: true
+          if-no-files-found: error
+      - name: Verify downloaded pvt-v3-preview
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.v3_upload.outputs.artifact-id }}
+          UPLOAD_DIGEST: ${{ steps.v3_upload.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          bash scripts/readback-ci-upload.sh pvt-v3-preview
+      - name: Verify committed architecture lockfile
+        run: node scripts/verify-architecture-lock.mjs
+      - name: Install isolated architecture dependencies
+        working-directory: architecture-preview
+        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Verify committed data-layer QA lockfile
+        run: node scripts/verify-architecture-lock.mjs data
+      - name: Install data-layer QA dependencies
+        working-directory: architecture-preview/data-layer
+        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Verify committed Hanzi lockfile
+        run: node scripts/verify-architecture-lock.mjs hanzi
+      - name: Install isolated Hanzi dependencies
+        working-directory: architecture-preview/hanzi
+        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Audit Hanzi dependencies
+        working-directory: architecture-preview/hanzi
+        run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
+      - name: Build isolated React architecture
+        working-directory: architecture-preview
+        run: npm run build
+      - name: Verify reproducible architecture build
+        working-directory: architecture-preview
+        run: |
+          set -euo pipefail
+          second="$(mktemp -d)"
+          trap 'rm -rf "$second"' EXIT
+          cp -a dist "$second/dist"
+          npm run build
+          diff -r "$second/dist" dist
+          git diff --exit-code -- package-lock.json hanzi/package-lock.json
+          echo "PASS architecture build byte-identical; lockfiles unchanged"
+      - run: python tests/architecture-browser.py
+      - run: python tests/accessibility-browser.py
+      - run: python tests/learning-browser.py
+      - run: python tests/foundation-expansion-browser.py
+      - run: python tests/checkpoint-browser.py
+      - run: python tests/migration-rehearsal-browser.py
+      - run: python tests/hanzi-browser.py --normal
+      - name: Audit architecture dependencies
+        working-directory: architecture-preview
+        run: npm audit --audit-level=high --registry=https://registry.npmjs.org
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: architecture_upload
+        with:
+          name: pvt-architecture-preview
+          path: |
+            architecture-preview/dist/
+            architecture-preview/package-lock.json
+            architecture-preview/data-layer/package-lock.json
+            architecture-preview/hanzi/package-lock.json
+          retention-days: 14
+          archive: true
+          if-no-files-found: error
+      - name: Verify downloaded pvt-architecture-preview
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.architecture_upload.outputs.artifact-id }}
+          UPLOAD_DIGEST: ${{ steps.architecture_upload.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          git diff --exit-code HEAD -- architecture-preview/package-lock.json architecture-preview/data-layer/package-lock.json architecture-preview/hanzi/package-lock.json
+          bash scripts/readback-ci-upload.sh pvt-architecture-preview
+      - name: Build data-layer QA
+        working-directory: architecture-preview/data-layer
+        run: npm run build
+      - name: Verify reproducible data-layer QA build
+        working-directory: architecture-preview/data-layer
+        run: |
+          set -euo pipefail
+          second="$(mktemp -d)"
+          trap 'rm -rf "$second"' EXIT
+          cp -a dist "$second/dist"
+          npm run build
+          diff -r "$second/dist" dist
+          git diff --exit-code -- package-lock.json
+          echo "PASS data-layer build byte-identical; lockfile unchanged"
+      - run: python tests/data-layer-browser.py
+      - name: Audit data-layer QA dependencies
+        working-directory: architecture-preview/data-layer
+        run: npm audit --audit-level=high --registry=https://registry.npmjs.org
+      - name: Verify committed PWA build lockfile
+        run: node scripts/verify-architecture-lock.mjs pwa
+      - name: Install isolated PWA build dependencies
+        working-directory: architecture-preview/pwa
+        run: npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
+      - name: Build and verify reproducible React PWA
+        working-directory: architecture-preview
+        run: |
+          set -euo pipefail
+          node pwa/build.mjs
+          second="$(mktemp -d)"
+          trap 'rm -rf "$second"' EXIT
+          cp -a dist-pwa "$second/dist-pwa"
+          node pwa/build.mjs
+          diff -r "$second/dist-pwa" dist-pwa
+          git diff --exit-code -- package-lock.json data-layer/package-lock.json pwa/package-lock.json hanzi/package-lock.json
+          echo "PASS React PWA build byte-identical"
+      - run: python tests/react-pwa-browser.py
+      - run: python tests/hanzi-browser.py --pwa
+      - name: Build distinct PWA update fixture
+        working-directory: architecture-preview
+        env:
+          PVT_PWA_QA_UPDATE: '1'
+        run: node pwa/build.mjs
+      - run: python tests/react-pwa-update.py
+      - name: Audit PWA build dependencies (moderate gate)
+        working-directory: architecture-preview/pwa
+        run: npm audit --audit-level=moderate --registry=https://registry.npmjs.org
+      - name: Seal and verify PWA release artifact
+        run: |
+          set -euo pipefail
+          sha="$(git rev-parse HEAD)"
+          python3 scripts/pwa-release.py seal architecture-preview --commit "$sha"
+          python3 scripts/pwa-release.py verify architecture-preview --commit "$sha"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: pwa_upload
+        with:
+          name: pvt-react-pwa-preview
+          path: |
+            architecture-preview/dist-pwa/
+            architecture-preview/pwa/package-lock.json
+            architecture-preview/hanzi/package-lock.json
+            architecture-preview/pwa-release.json
+          retention-days: 14
+          archive: true
+          if-no-files-found: error
+      - name: Verify downloaded PWA artifact against the sealed build
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.pwa_upload.outputs.artifact-id }}
+          UPLOAD_DIGEST: ${{ steps.pwa_upload.outputs.artifact-digest }}
+        shell: bash
+        run: |
+          bash scripts/readback-ci-upload.sh pvt-react-pwa-preview

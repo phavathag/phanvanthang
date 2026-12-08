@@ -1,0 +1,1791 @@
+{
+  "format": "pvt-hsk1-task-bridge-11-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activityId": "CT13",
+  "titleVi": "Giới thiệu sự kiện và đọc thông báo mời tham gia",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "taskPdfPages": [
+      5
+    ],
+    "taskPrintedPages": [
+      2
+    ],
+    "taskGroup": 2,
+    "targets": [
+      "T02.3",
+      "T02.4"
+    ],
+    "grammarPdfPages": [
+      386,
+      387
+    ],
+    "pins": [
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+        "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+        "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.json",
+        "gitBlob": "d9a9fedeeca143390fab91b65790d7075208a8a0a07b7dd213e26607324140b2"
+      },
+      {
+        "path": "docs/HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md",
+        "gitBlob": "a8600ce20bee1a8ea7bb51fbe2561ea97864655568696915c235f855fe61ed40"
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd"
+      },
+      {
+        "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+        "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_03.json",
+        "gitBlob": "4fad866af7227723d50c005e4445a77f0029e094bfcb20d32934da67ecde09be"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_02.json",
+        "gitBlob": "0884de7676d641caef3a4c529312bed9c8283570c46906a714899d56bf825253"
+      }
+    ]
+  },
+  "speakingRuleVi": "Nhóm bạn giả định đã có kế hoạch chung; người giới thiệu thuộc nhóm và chỉ nhận một thẻ, người nghe chưa thấy thẻ. Dòng 1 ngày trong tháng, dòng 2 buổi và giờ hẹn, dòng 3 nơi, dòng 4 hoạt động. Hai nơi giả định khác nhau: một trường học và một trường đại học, không hàm ý hai khái niệm luôn loại trừ nhau. Cả hai nơi đều có thể tổ chức hát hoặc xem phim. Người giới thiệu nói kế hoạch của nhóm (không phải ý định cá nhân hay sự kiện đã xảy ra), người nghe ghi bốn trường trước khi đối chiếu; không bắt buộc nói nguyên văn. Không có năm, thứ, giờ kết thúc, người tham gia cụ thể, số điện thoại, địa chỉ hoặc sự kiện thật.",
+  "readingRuleVi": "Thông báo giả lập do rạp chiếu phim hoặc hiệu sách đăng để mời người đọc tới tham gia. Dòng 1 ngày, dòng 2 buổi/giờ hẹn, dòng 3 lời mời nêu nơi và hoạt động. 读书 ở đây là đọc sách, không phải đi học. Giờ là giờ hẹn trong ngữ cảnh, không tự suy giờ bắt đầu phim, giờ kết thúc, thời lượng, giá vé, tự do vào cửa, đăng ký hay ngày thật. Không có năm. Chọn riêng thông báo, không nối mã với thẻ nói. Hai cặp nơi–hoạt động cố định trong bộ đọc: xem phim tại rạp, đọc sách tại hiệu sách.",
+  "vocabulary": [
+    {
+      "hanzi": "五",
+      "officialSerial": 223,
+      "pdfPage": 85,
+      "pinyin": "wǔ",
+      "cedictLine": 4984,
+      "cedictReading": "wu3",
+      "meaningVi": "năm"
+    },
+    {
+      "hanzi": "月",
+      "officialSerial": 269,
+      "pdfPage": 86,
+      "pinyin": "yuè",
+      "cedictLine": 54911,
+      "cedictReading": "yue4",
+      "meaningVi": "tháng (trong ngày tháng)"
+    },
+    {
+      "hanzi": "六",
+      "officialSerial": 113,
+      "pdfPage": 82,
+      "pinyin": "liù",
+      "cedictLine": 12045,
+      "cedictReading": "liu4",
+      "meaningVi": "sáu"
+    },
+    {
+      "hanzi": "七",
+      "officialSerial": 160,
+      "pdfPage": 83,
+      "pinyin": "qī",
+      "cedictLine": 1098,
+      "cedictReading": "qi1",
+      "meaningVi": "bảy"
+    },
+    {
+      "hanzi": "号",
+      "officialSerial": 76,
+      "pdfPage": 81,
+      "pinyin": "hào",
+      "cedictLine": 97170,
+      "cedictReading": "hao4",
+      "meaningVi": "ngày trong tháng, sau số"
+    },
+    {
+      "hanzi": "上午",
+      "officialSerial": 178,
+      "pdfPage": 84,
+      "pinyin": "shàngwǔ",
+      "cedictLine": 1621,
+      "cedictReading": "shang4 wu3",
+      "meaningVi": "buổi sáng"
+    },
+    {
+      "hanzi": "八",
+      "officialSerial": 2,
+      "pdfPage": 80,
+      "pinyin": "bā",
+      "cedictLine": 11615,
+      "cedictReading": "ba1",
+      "meaningVi": "tám"
+    },
+    {
+      "hanzi": "点",
+      "officialSerial": 33,
+      "pdfPage": 80,
+      "pinyin": "diǎn",
+      "cedictLine": 124758,
+      "cedictReading": "dian3",
+      "meaningVi": "giờ (mốc giờ; 点1)"
+    },
+    {
+      "hanzi": "下午",
+      "officialSerial": 229,
+      "pdfPage": 85,
+      "pinyin": "xiàwǔ",
+      "cedictLine": 1930,
+      "cedictReading": "xia4 wu3",
+      "meaningVi": "buổi chiều"
+    },
+    {
+      "hanzi": "三",
+      "officialSerial": 173,
+      "pdfPage": 84,
+      "pinyin": "sān",
+      "cedictLine": 1189,
+      "cedictReading": "san1",
+      "meaningVi": "ba"
+    },
+    {
+      "hanzi": "我们",
+      "officialSerial": 222,
+      "pdfPage": 85,
+      "pinyin": "wǒmen",
+      "cedictLine": 43994,
+      "cedictReading": "wo3 men5",
+      "meaningVi": "chúng tôi/chúng ta; nhóm người nói trong bài"
+    },
+    {
+      "hanzi": "在",
+      "officialSerial": 272,
+      "pdfPage": 86,
+      "pinyin": "zài",
+      "cedictLine": 24966,
+      "cedictReading": "zai4",
+      "meaningVi": "ở/tại; dẫn nơi diễn ra hoạt động"
+    },
+    {
+      "hanzi": "学校",
+      "officialSerial": 250,
+      "pdfPage": 86,
+      "pinyin": "xuéxiào",
+      "cedictLine": 31820,
+      "cedictReading": "xue2 xiao4",
+      "meaningVi": "trường học"
+    },
+    {
+      "hanzi": "唱",
+      "officialSerial": 18,
+      "pdfPage": 80,
+      "pinyin": "chàng",
+      "cedictLine": 22124,
+      "cedictReading": "chang4",
+      "meaningVi": "hát"
+    },
+    {
+      "hanzi": "歌",
+      "officialSerial": 59,
+      "pdfPage": 81,
+      "pinyin": "gē",
+      "cedictLine": 60324,
+      "cedictReading": "ge1",
+      "meaningVi": "bài hát"
+    },
+    {
+      "hanzi": "大学",
+      "officialSerial": 27,
+      "pdfPage": 80,
+      "pinyin": "dàxué",
+      "cedictLine": 27961,
+      "cedictReading": "da4 xue2",
+      "meaningVi": "trường đại học"
+    },
+    {
+      "hanzi": "看",
+      "officialSerial": 99,
+      "pdfPage": 82,
+      "pinyin": "kàn",
+      "cedictLine": 78396,
+      "cedictReading": "kan4",
+      "meaningVi": "xem (trong xem phim)"
+    },
+    {
+      "hanzi": "电影",
+      "officialSerial": 37,
+      "pdfPage": 80,
+      "pinyin": "diànyǐng",
+      "cedictLine": 117333,
+      "cedictReading": "dian4 ying3",
+      "meaningVi": "phim"
+    },
+    {
+      "hanzi": "日",
+      "officialSerial": 172,
+      "pdfPage": 84,
+      "pinyin": "rì",
+      "cedictLine": 52683,
+      "cedictReading": "ri4",
+      "meaningVi": "ngày trong tháng, cách ghi ngày"
+    },
+    {
+      "hanzi": "九",
+      "officialSerial": 95,
+      "pdfPage": 82,
+      "pinyin": "jiǔ",
+      "cedictLine": 4291,
+      "cedictReading": "jiu3",
+      "meaningVi": "chín"
+    },
+    {
+      "hanzi": "请",
+      "officialSerial": 165,
+      "pdfPage": 84,
+      "pinyin": "qǐng",
+      "cedictLine": 101946,
+      "cedictReading": "qing3",
+      "meaningVi": "mời, xin (lời mời lịch sự)"
+    },
+    {
+      "hanzi": "来",
+      "officialSerial": 106,
+      "pdfPage": 82,
+      "pinyin": "lái",
+      "cedictLine": 7674,
+      "cedictReading": "lai2",
+      "meaningVi": "đến (nơi mời đến)"
+    },
+    {
+      "hanzi": "电影院",
+      "officialSerial": 38,
+      "pdfPage": 80,
+      "pinyin": "diànyǐngyuàn",
+      "cedictLine": 117343,
+      "cedictReading": "dian4 ying3 yuan4",
+      "meaningVi": "rạp chiếu phim"
+    },
+    {
+      "hanzi": "书店",
+      "officialSerial": 191,
+      "pdfPage": 84,
+      "pinyin": "shūdiàn",
+      "cedictLine": 54599,
+      "cedictReading": "shu1 dian4",
+      "meaningVi": "hiệu sách"
+    },
+    {
+      "hanzi": "读书",
+      "officialSerial": 43,
+      "pdfPage": 81,
+      "pinyin": "dúshū",
+      "cedictLine": 102659,
+      "cedictReading": "du2 shu1",
+      "meaningVi": "đọc sách (trong ngữ cảnh này)"
+    }
+  ],
+  "cards": [
+    {
+      "id": "A",
+      "month": 5,
+      "day": 6,
+      "period": "上午",
+      "hour": 8,
+      "venue": "学校",
+      "activity": "唱歌",
+      "fields": [
+        {
+          "zh": "五月六号",
+          "pinyin": "Wǔ yuè liù hào",
+          "meaningVi": "ngày 6 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "六",
+            "号"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "唱歌",
+          "pinyin": "Chàng gē",
+          "meaningVi": "hát",
+          "tokens": [
+            "唱",
+            "歌"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月六号上午八点，我们在学校唱歌。",
+        "pinyin": "Wǔ yuè liù hào shàngwǔ bā diǎn, wǒmen zài xuéxiào chàng gē.",
+        "meaningVi": "Vào 8 giờ sáng ngày 6 tháng 5, nhóm chúng tôi hát tại trường học.",
+        "tokens": [
+          "五",
+          "月",
+          "六",
+          "号",
+          "上午",
+          "八",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "学校",
+          "唱",
+          "歌"
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "month": 5,
+      "day": 6,
+      "period": "上午",
+      "hour": 8,
+      "venue": "学校",
+      "activity": "看电影",
+      "fields": [
+        {
+          "zh": "五月六号",
+          "pinyin": "Wǔ yuè liù hào",
+          "meaningVi": "ngày 6 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "六",
+            "号"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "看电影",
+          "pinyin": "Kàn diànyǐng",
+          "meaningVi": "xem phim",
+          "tokens": [
+            "看",
+            "电影"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月六号上午八点，我们在学校看电影。",
+        "pinyin": "Wǔ yuè liù hào shàngwǔ bā diǎn, wǒmen zài xuéxiào kàn diànyǐng.",
+        "meaningVi": "Vào 8 giờ sáng ngày 6 tháng 5, nhóm chúng tôi xem phim tại trường học.",
+        "tokens": [
+          "五",
+          "月",
+          "六",
+          "号",
+          "上午",
+          "八",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "学校",
+          "看",
+          "电影"
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "month": 5,
+      "day": 6,
+      "period": "上午",
+      "hour": 8,
+      "venue": "大学",
+      "activity": "唱歌",
+      "fields": [
+        {
+          "zh": "五月六号",
+          "pinyin": "Wǔ yuè liù hào",
+          "meaningVi": "ngày 6 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "六",
+            "号"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "zh": "大学",
+          "pinyin": "Dàxué",
+          "meaningVi": "trường đại học",
+          "tokens": [
+            "大学"
+          ]
+        },
+        {
+          "zh": "唱歌",
+          "pinyin": "Chàng gē",
+          "meaningVi": "hát",
+          "tokens": [
+            "唱",
+            "歌"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月六号上午八点，我们在大学唱歌。",
+        "pinyin": "Wǔ yuè liù hào shàngwǔ bā diǎn, wǒmen zài dàxué chàng gē.",
+        "meaningVi": "Vào 8 giờ sáng ngày 6 tháng 5, nhóm chúng tôi hát tại trường đại học.",
+        "tokens": [
+          "五",
+          "月",
+          "六",
+          "号",
+          "上午",
+          "八",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "大学",
+          "唱",
+          "歌"
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "month": 5,
+      "day": 6,
+      "period": "上午",
+      "hour": 8,
+      "venue": "大学",
+      "activity": "看电影",
+      "fields": [
+        {
+          "zh": "五月六号",
+          "pinyin": "Wǔ yuè liù hào",
+          "meaningVi": "ngày 6 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "六",
+            "号"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "zh": "大学",
+          "pinyin": "Dàxué",
+          "meaningVi": "trường đại học",
+          "tokens": [
+            "大学"
+          ]
+        },
+        {
+          "zh": "看电影",
+          "pinyin": "Kàn diànyǐng",
+          "meaningVi": "xem phim",
+          "tokens": [
+            "看",
+            "电影"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月六号上午八点，我们在大学看电影。",
+        "pinyin": "Wǔ yuè liù hào shàngwǔ bā diǎn, wǒmen zài dàxué kàn diànyǐng.",
+        "meaningVi": "Vào 8 giờ sáng ngày 6 tháng 5, nhóm chúng tôi xem phim tại trường đại học.",
+        "tokens": [
+          "五",
+          "月",
+          "六",
+          "号",
+          "上午",
+          "八",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "大学",
+          "看",
+          "电影"
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "month": 5,
+      "day": 6,
+      "period": "下午",
+      "hour": 3,
+      "venue": "学校",
+      "activity": "唱歌",
+      "fields": [
+        {
+          "zh": "五月六号",
+          "pinyin": "Wǔ yuè liù hào",
+          "meaningVi": "ngày 6 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "六",
+            "号"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "唱歌",
+          "pinyin": "Chàng gē",
+          "meaningVi": "hát",
+          "tokens": [
+            "唱",
+            "歌"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月六号下午三点，我们在学校唱歌。",
+        "pinyin": "Wǔ yuè liù hào xiàwǔ sān diǎn, wǒmen zài xuéxiào chàng gē.",
+        "meaningVi": "Vào 3 giờ chiều ngày 6 tháng 5, nhóm chúng tôi hát tại trường học.",
+        "tokens": [
+          "五",
+          "月",
+          "六",
+          "号",
+          "下午",
+          "三",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "学校",
+          "唱",
+          "歌"
+        ]
+      }
+    },
+    {
+      "id": "F",
+      "month": 5,
+      "day": 6,
+      "period": "下午",
+      "hour": 3,
+      "venue": "学校",
+      "activity": "看电影",
+      "fields": [
+        {
+          "zh": "五月六号",
+          "pinyin": "Wǔ yuè liù hào",
+          "meaningVi": "ngày 6 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "六",
+            "号"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "看电影",
+          "pinyin": "Kàn diànyǐng",
+          "meaningVi": "xem phim",
+          "tokens": [
+            "看",
+            "电影"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月六号下午三点，我们在学校看电影。",
+        "pinyin": "Wǔ yuè liù hào xiàwǔ sān diǎn, wǒmen zài xuéxiào kàn diànyǐng.",
+        "meaningVi": "Vào 3 giờ chiều ngày 6 tháng 5, nhóm chúng tôi xem phim tại trường học.",
+        "tokens": [
+          "五",
+          "月",
+          "六",
+          "号",
+          "下午",
+          "三",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "学校",
+          "看",
+          "电影"
+        ]
+      }
+    },
+    {
+      "id": "G",
+      "month": 5,
+      "day": 6,
+      "period": "下午",
+      "hour": 3,
+      "venue": "大学",
+      "activity": "唱歌",
+      "fields": [
+        {
+          "zh": "五月六号",
+          "pinyin": "Wǔ yuè liù hào",
+          "meaningVi": "ngày 6 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "六",
+            "号"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "大学",
+          "pinyin": "Dàxué",
+          "meaningVi": "trường đại học",
+          "tokens": [
+            "大学"
+          ]
+        },
+        {
+          "zh": "唱歌",
+          "pinyin": "Chàng gē",
+          "meaningVi": "hát",
+          "tokens": [
+            "唱",
+            "歌"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月六号下午三点，我们在大学唱歌。",
+        "pinyin": "Wǔ yuè liù hào xiàwǔ sān diǎn, wǒmen zài dàxué chàng gē.",
+        "meaningVi": "Vào 3 giờ chiều ngày 6 tháng 5, nhóm chúng tôi hát tại trường đại học.",
+        "tokens": [
+          "五",
+          "月",
+          "六",
+          "号",
+          "下午",
+          "三",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "大学",
+          "唱",
+          "歌"
+        ]
+      }
+    },
+    {
+      "id": "H",
+      "month": 5,
+      "day": 6,
+      "period": "下午",
+      "hour": 3,
+      "venue": "大学",
+      "activity": "看电影",
+      "fields": [
+        {
+          "zh": "五月六号",
+          "pinyin": "Wǔ yuè liù hào",
+          "meaningVi": "ngày 6 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "六",
+            "号"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "大学",
+          "pinyin": "Dàxué",
+          "meaningVi": "trường đại học",
+          "tokens": [
+            "大学"
+          ]
+        },
+        {
+          "zh": "看电影",
+          "pinyin": "Kàn diànyǐng",
+          "meaningVi": "xem phim",
+          "tokens": [
+            "看",
+            "电影"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月六号下午三点，我们在大学看电影。",
+        "pinyin": "Wǔ yuè liù hào xiàwǔ sān diǎn, wǒmen zài dàxué kàn diànyǐng.",
+        "meaningVi": "Vào 3 giờ chiều ngày 6 tháng 5, nhóm chúng tôi xem phim tại trường đại học.",
+        "tokens": [
+          "五",
+          "月",
+          "六",
+          "号",
+          "下午",
+          "三",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "大学",
+          "看",
+          "电影"
+        ]
+      }
+    },
+    {
+      "id": "I",
+      "month": 5,
+      "day": 7,
+      "period": "上午",
+      "hour": 8,
+      "venue": "学校",
+      "activity": "唱歌",
+      "fields": [
+        {
+          "zh": "五月七号",
+          "pinyin": "Wǔ yuè qī hào",
+          "meaningVi": "ngày 7 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "七",
+            "号"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "唱歌",
+          "pinyin": "Chàng gē",
+          "meaningVi": "hát",
+          "tokens": [
+            "唱",
+            "歌"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月七号上午八点，我们在学校唱歌。",
+        "pinyin": "Wǔ yuè qī hào shàngwǔ bā diǎn, wǒmen zài xuéxiào chàng gē.",
+        "meaningVi": "Vào 8 giờ sáng ngày 7 tháng 5, nhóm chúng tôi hát tại trường học.",
+        "tokens": [
+          "五",
+          "月",
+          "七",
+          "号",
+          "上午",
+          "八",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "学校",
+          "唱",
+          "歌"
+        ]
+      }
+    },
+    {
+      "id": "J",
+      "month": 5,
+      "day": 7,
+      "period": "上午",
+      "hour": 8,
+      "venue": "学校",
+      "activity": "看电影",
+      "fields": [
+        {
+          "zh": "五月七号",
+          "pinyin": "Wǔ yuè qī hào",
+          "meaningVi": "ngày 7 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "七",
+            "号"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "看电影",
+          "pinyin": "Kàn diànyǐng",
+          "meaningVi": "xem phim",
+          "tokens": [
+            "看",
+            "电影"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月七号上午八点，我们在学校看电影。",
+        "pinyin": "Wǔ yuè qī hào shàngwǔ bā diǎn, wǒmen zài xuéxiào kàn diànyǐng.",
+        "meaningVi": "Vào 8 giờ sáng ngày 7 tháng 5, nhóm chúng tôi xem phim tại trường học.",
+        "tokens": [
+          "五",
+          "月",
+          "七",
+          "号",
+          "上午",
+          "八",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "学校",
+          "看",
+          "电影"
+        ]
+      }
+    },
+    {
+      "id": "K",
+      "month": 5,
+      "day": 7,
+      "period": "上午",
+      "hour": 8,
+      "venue": "大学",
+      "activity": "唱歌",
+      "fields": [
+        {
+          "zh": "五月七号",
+          "pinyin": "Wǔ yuè qī hào",
+          "meaningVi": "ngày 7 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "七",
+            "号"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "zh": "大学",
+          "pinyin": "Dàxué",
+          "meaningVi": "trường đại học",
+          "tokens": [
+            "大学"
+          ]
+        },
+        {
+          "zh": "唱歌",
+          "pinyin": "Chàng gē",
+          "meaningVi": "hát",
+          "tokens": [
+            "唱",
+            "歌"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月七号上午八点，我们在大学唱歌。",
+        "pinyin": "Wǔ yuè qī hào shàngwǔ bā diǎn, wǒmen zài dàxué chàng gē.",
+        "meaningVi": "Vào 8 giờ sáng ngày 7 tháng 5, nhóm chúng tôi hát tại trường đại học.",
+        "tokens": [
+          "五",
+          "月",
+          "七",
+          "号",
+          "上午",
+          "八",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "大学",
+          "唱",
+          "歌"
+        ]
+      }
+    },
+    {
+      "id": "L",
+      "month": 5,
+      "day": 7,
+      "period": "上午",
+      "hour": 8,
+      "venue": "大学",
+      "activity": "看电影",
+      "fields": [
+        {
+          "zh": "五月七号",
+          "pinyin": "Wǔ yuè qī hào",
+          "meaningVi": "ngày 7 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "七",
+            "号"
+          ]
+        },
+        {
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "zh": "大学",
+          "pinyin": "Dàxué",
+          "meaningVi": "trường đại học",
+          "tokens": [
+            "大学"
+          ]
+        },
+        {
+          "zh": "看电影",
+          "pinyin": "Kàn diànyǐng",
+          "meaningVi": "xem phim",
+          "tokens": [
+            "看",
+            "电影"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月七号上午八点，我们在大学看电影。",
+        "pinyin": "Wǔ yuè qī hào shàngwǔ bā diǎn, wǒmen zài dàxué kàn diànyǐng.",
+        "meaningVi": "Vào 8 giờ sáng ngày 7 tháng 5, nhóm chúng tôi xem phim tại trường đại học.",
+        "tokens": [
+          "五",
+          "月",
+          "七",
+          "号",
+          "上午",
+          "八",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "大学",
+          "看",
+          "电影"
+        ]
+      }
+    },
+    {
+      "id": "M",
+      "month": 5,
+      "day": 7,
+      "period": "下午",
+      "hour": 3,
+      "venue": "学校",
+      "activity": "唱歌",
+      "fields": [
+        {
+          "zh": "五月七号",
+          "pinyin": "Wǔ yuè qī hào",
+          "meaningVi": "ngày 7 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "七",
+            "号"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "唱歌",
+          "pinyin": "Chàng gē",
+          "meaningVi": "hát",
+          "tokens": [
+            "唱",
+            "歌"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月七号下午三点，我们在学校唱歌。",
+        "pinyin": "Wǔ yuè qī hào xiàwǔ sān diǎn, wǒmen zài xuéxiào chàng gē.",
+        "meaningVi": "Vào 3 giờ chiều ngày 7 tháng 5, nhóm chúng tôi hát tại trường học.",
+        "tokens": [
+          "五",
+          "月",
+          "七",
+          "号",
+          "下午",
+          "三",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "学校",
+          "唱",
+          "歌"
+        ]
+      }
+    },
+    {
+      "id": "N",
+      "month": 5,
+      "day": 7,
+      "period": "下午",
+      "hour": 3,
+      "venue": "学校",
+      "activity": "看电影",
+      "fields": [
+        {
+          "zh": "五月七号",
+          "pinyin": "Wǔ yuè qī hào",
+          "meaningVi": "ngày 7 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "七",
+            "号"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "zh": "看电影",
+          "pinyin": "Kàn diànyǐng",
+          "meaningVi": "xem phim",
+          "tokens": [
+            "看",
+            "电影"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月七号下午三点，我们在学校看电影。",
+        "pinyin": "Wǔ yuè qī hào xiàwǔ sān diǎn, wǒmen zài xuéxiào kàn diànyǐng.",
+        "meaningVi": "Vào 3 giờ chiều ngày 7 tháng 5, nhóm chúng tôi xem phim tại trường học.",
+        "tokens": [
+          "五",
+          "月",
+          "七",
+          "号",
+          "下午",
+          "三",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "学校",
+          "看",
+          "电影"
+        ]
+      }
+    },
+    {
+      "id": "O",
+      "month": 5,
+      "day": 7,
+      "period": "下午",
+      "hour": 3,
+      "venue": "大学",
+      "activity": "唱歌",
+      "fields": [
+        {
+          "zh": "五月七号",
+          "pinyin": "Wǔ yuè qī hào",
+          "meaningVi": "ngày 7 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "七",
+            "号"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "大学",
+          "pinyin": "Dàxué",
+          "meaningVi": "trường đại học",
+          "tokens": [
+            "大学"
+          ]
+        },
+        {
+          "zh": "唱歌",
+          "pinyin": "Chàng gē",
+          "meaningVi": "hát",
+          "tokens": [
+            "唱",
+            "歌"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月七号下午三点，我们在大学唱歌。",
+        "pinyin": "Wǔ yuè qī hào xiàwǔ sān diǎn, wǒmen zài dàxué chàng gē.",
+        "meaningVi": "Vào 3 giờ chiều ngày 7 tháng 5, nhóm chúng tôi hát tại trường đại học.",
+        "tokens": [
+          "五",
+          "月",
+          "七",
+          "号",
+          "下午",
+          "三",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "大学",
+          "唱",
+          "歌"
+        ]
+      }
+    },
+    {
+      "id": "P",
+      "month": 5,
+      "day": 7,
+      "period": "下午",
+      "hour": 3,
+      "venue": "大学",
+      "activity": "看电影",
+      "fields": [
+        {
+          "zh": "五月七号",
+          "pinyin": "Wǔ yuè qī hào",
+          "meaningVi": "ngày 7 tháng 5",
+          "tokens": [
+            "五",
+            "月",
+            "七",
+            "号"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "大学",
+          "pinyin": "Dàxué",
+          "meaningVi": "trường đại học",
+          "tokens": [
+            "大学"
+          ]
+        },
+        {
+          "zh": "看电影",
+          "pinyin": "Kàn diànyǐng",
+          "meaningVi": "xem phim",
+          "tokens": [
+            "看",
+            "电影"
+          ]
+        }
+      ],
+      "introduction": {
+        "zh": "五月七号下午三点，我们在大学看电影。",
+        "pinyin": "Wǔ yuè qī hào xiàwǔ sān diǎn, wǒmen zài dàxué kàn diànyǐng.",
+        "meaningVi": "Vào 3 giờ chiều ngày 7 tháng 5, nhóm chúng tôi xem phim tại trường đại học.",
+        "tokens": [
+          "五",
+          "月",
+          "七",
+          "号",
+          "下午",
+          "三",
+          "点",
+          "，",
+          "我们",
+          "在",
+          "大学",
+          "看",
+          "电影"
+        ]
+      }
+    }
+  ],
+  "notices": [
+    {
+      "id": "N1",
+      "month": 6,
+      "day": 8,
+      "period": "上午",
+      "hour": 9,
+      "venue": "电影院",
+      "activity": "看电影",
+      "display": [
+        "6月8日",
+        "上午9点",
+        "请来电影院看电影。"
+      ],
+      "reading": [
+        {
+          "zh": "六月八日",
+          "pinyin": "Liù yuè bā rì",
+          "meaningVi": "ngày 8 tháng 6",
+          "tokens": [
+            "六",
+            "月",
+            "八",
+            "日"
+          ]
+        },
+        {
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        },
+        {
+          "zh": "请来电影院看电影。",
+          "pinyin": "Qǐng lái diànyǐngyuàn kàn diànyǐng.",
+          "meaningVi": "Mời đến rạp chiếu phim xem phim.",
+          "tokens": [
+            "请",
+            "来",
+            "电影院",
+            "看",
+            "电影"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "month": 6,
+      "day": 8,
+      "period": "下午",
+      "hour": 3,
+      "venue": "电影院",
+      "activity": "看电影",
+      "display": [
+        "6月8日",
+        "下午3点",
+        "请来电影院看电影。"
+      ],
+      "reading": [
+        {
+          "zh": "六月八日",
+          "pinyin": "Liù yuè bā rì",
+          "meaningVi": "ngày 8 tháng 6",
+          "tokens": [
+            "六",
+            "月",
+            "八",
+            "日"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "请来电影院看电影。",
+          "pinyin": "Qǐng lái diànyǐngyuàn kàn diànyǐng.",
+          "meaningVi": "Mời đến rạp chiếu phim xem phim.",
+          "tokens": [
+            "请",
+            "来",
+            "电影院",
+            "看",
+            "电影"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "month": 6,
+      "day": 9,
+      "period": "上午",
+      "hour": 9,
+      "venue": "电影院",
+      "activity": "看电影",
+      "display": [
+        "6月9日",
+        "上午9点",
+        "请来电影院看电影。"
+      ],
+      "reading": [
+        {
+          "zh": "六月九日",
+          "pinyin": "Liù yuè jiǔ rì",
+          "meaningVi": "ngày 9 tháng 6",
+          "tokens": [
+            "六",
+            "月",
+            "九",
+            "日"
+          ]
+        },
+        {
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        },
+        {
+          "zh": "请来电影院看电影。",
+          "pinyin": "Qǐng lái diànyǐngyuàn kàn diànyǐng.",
+          "meaningVi": "Mời đến rạp chiếu phim xem phim.",
+          "tokens": [
+            "请",
+            "来",
+            "电影院",
+            "看",
+            "电影"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "month": 6,
+      "day": 9,
+      "period": "下午",
+      "hour": 3,
+      "venue": "电影院",
+      "activity": "看电影",
+      "display": [
+        "6月9日",
+        "下午3点",
+        "请来电影院看电影。"
+      ],
+      "reading": [
+        {
+          "zh": "六月九日",
+          "pinyin": "Liù yuè jiǔ rì",
+          "meaningVi": "ngày 9 tháng 6",
+          "tokens": [
+            "六",
+            "月",
+            "九",
+            "日"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "请来电影院看电影。",
+          "pinyin": "Qǐng lái diànyǐngyuàn kàn diànyǐng.",
+          "meaningVi": "Mời đến rạp chiếu phim xem phim.",
+          "tokens": [
+            "请",
+            "来",
+            "电影院",
+            "看",
+            "电影"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "month": 6,
+      "day": 8,
+      "period": "上午",
+      "hour": 9,
+      "venue": "书店",
+      "activity": "读书",
+      "display": [
+        "6月8日",
+        "上午9点",
+        "请来书店读书。"
+      ],
+      "reading": [
+        {
+          "zh": "六月八日",
+          "pinyin": "Liù yuè bā rì",
+          "meaningVi": "ngày 8 tháng 6",
+          "tokens": [
+            "六",
+            "月",
+            "八",
+            "日"
+          ]
+        },
+        {
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        },
+        {
+          "zh": "请来书店读书。",
+          "pinyin": "Qǐng lái shūdiàn dúshū.",
+          "meaningVi": "Mời đến hiệu sách đọc sách.",
+          "tokens": [
+            "请",
+            "来",
+            "书店",
+            "读书"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "month": 6,
+      "day": 8,
+      "period": "下午",
+      "hour": 3,
+      "venue": "书店",
+      "activity": "读书",
+      "display": [
+        "6月8日",
+        "下午3点",
+        "请来书店读书。"
+      ],
+      "reading": [
+        {
+          "zh": "六月八日",
+          "pinyin": "Liù yuè bā rì",
+          "meaningVi": "ngày 8 tháng 6",
+          "tokens": [
+            "六",
+            "月",
+            "八",
+            "日"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "请来书店读书。",
+          "pinyin": "Qǐng lái shūdiàn dúshū.",
+          "meaningVi": "Mời đến hiệu sách đọc sách.",
+          "tokens": [
+            "请",
+            "来",
+            "书店",
+            "读书"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N7",
+      "month": 6,
+      "day": 9,
+      "period": "上午",
+      "hour": 9,
+      "venue": "书店",
+      "activity": "读书",
+      "display": [
+        "6月9日",
+        "上午9点",
+        "请来书店读书。"
+      ],
+      "reading": [
+        {
+          "zh": "六月九日",
+          "pinyin": "Liù yuè jiǔ rì",
+          "meaningVi": "ngày 9 tháng 6",
+          "tokens": [
+            "六",
+            "月",
+            "九",
+            "日"
+          ]
+        },
+        {
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        },
+        {
+          "zh": "请来书店读书。",
+          "pinyin": "Qǐng lái shūdiàn dúshū.",
+          "meaningVi": "Mời đến hiệu sách đọc sách.",
+          "tokens": [
+            "请",
+            "来",
+            "书店",
+            "读书"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N8",
+      "month": 6,
+      "day": 9,
+      "period": "下午",
+      "hour": 3,
+      "venue": "书店",
+      "activity": "读书",
+      "display": [
+        "6月9日",
+        "下午3点",
+        "请来书店读书。"
+      ],
+      "reading": [
+        {
+          "zh": "六月九日",
+          "pinyin": "Liù yuè jiǔ rì",
+          "meaningVi": "ngày 9 tháng 6",
+          "tokens": [
+            "六",
+            "月",
+            "九",
+            "日"
+          ]
+        },
+        {
+          "zh": "下午三点",
+          "pinyin": "Xiàwǔ sān diǎn",
+          "meaningVi": "3 giờ chiều",
+          "tokens": [
+            "下午",
+            "三",
+            "点"
+          ]
+        },
+        {
+          "zh": "请来书店读书。",
+          "pinyin": "Qǐng lái shūdiàn dúshū.",
+          "meaningVi": "Mời đến hiệu sách đọc sách.",
+          "tokens": [
+            "请",
+            "来",
+            "书店",
+            "读书"
+          ]
+        }
+      ]
+    }
+  ]
+}

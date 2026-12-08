@@ -1,0 +1,1136 @@
+{
+  "format": "pvt-hsk1-sequence-inventory-audit-v1",
+  "date": "2026-12-08",
+  "status": "author-inventory-audit-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "9f37f30b4e56bb36532ebfd6f63260bfaff679db9af596c69067e00692b381aa",
+  "sourceHashes": [
+    "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c"
+  ],
+  "sourceVectorFingerprints": {
+    "heads": "eb2397684c82c462",
+    "pinyin": "e44b6c564777a4c3",
+    "levels": "4e176684e3497f26",
+    "pos": "6cfebeda1c7a6237",
+    "recognition": "78aa89cd8719b679",
+    "writing": "f3ecc20c68611404"
+  },
+  "sourceMethod": "Current Project bytes SHA-256 verified; PyMuPDF coordinate extraction of 300/246/100 rows on physical PDF80–87/356–357/377. Removed watermark text, visually confirmed row 71 level. Source vectors verified in V8 against local extraction by NFC code-point FNV-1a-64 transfer checks (not cryptographic integrity). Actual catalog/entry bodies read and 59 surfaces mapped in separate execution; 16 exact draft JSON bodies checked in this execution. No raw source vectors committed. Not every row visually rechecked this turn.",
+  "pins": [
+    {
+      "path": "docs/HSK1_CURRICULUM_SEQUENCE.json",
+      "gitBlob": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e"
+    },
+    {
+      "path": "content/foundation.json",
+      "gitBlob": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_01.md",
+      "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_02.md",
+      "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd"
+    },
+    {
+      "path": "docs/HSK1_GRAMMAR_REVERSE.json",
+      "gitBlob": "6a6a377a3b06f8b6e6c1fdd7b36af1d7bfc240c11f509615ce9a066cad7339bd"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+      "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT16.json",
+      "gitBlob": "1eeefdc3148031b6f77711431de69b4d7cfe0435c75ad8689dfb0a3ddc49bf7f"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "gitBlob": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.json",
+      "gitBlob": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P09_P10.json",
+      "gitBlob": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "gitBlob": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "gitBlob": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "gitBlob": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "gitBlob": "9a75993853c37d4b6c6ccd99858aeb5d88dfe9b42b82de62adad86899e14af20"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P19_P20.json",
+      "gitBlob": "88efabf5347ac55ad1643dc456a74163c9b5975145dd09f52c499a074fc51e90"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P21_P22.json",
+      "gitBlob": "0421a633b9625e166014cb2512bbfc51bb0335bd50a2f0d1e42d05a040ce6ad4"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P23_P24.json",
+      "gitBlob": "d15fca7aaf9ca7965ab0d4bf1649ef872d999e3843adc6f7545c7389b3e24dec"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P25_P26.json",
+      "gitBlob": "75f22d233c8fa9a6917f00f2a76d9623c072b44a7489cf138f47fd6f1bde158a"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P27_P28.json",
+      "gitBlob": "2ab7b8b293747f7e51516136cc3f0aa3cbc8773ad06604efbad265652376d7b1"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P29_P30.json",
+      "gitBlob": "687e9c65b99e82b0c751351b12c4b4d774964a7cd46b4fdddb426e7ea53f14a3"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P31.json",
+      "gitBlob": "7f527b297c994de3cbe21388b8ed67be05747ea747684cc9522b59f9577e52ed"
+    }
+  ],
+  "summary": {
+    "officialVocabulary": {
+      "actual": 300,
+      "foundation": 35,
+      "entry": 24,
+      "pDrafts": 241,
+      "duplicate": 0,
+      "missing": 0,
+      "compositeNotCounted": 1
+    },
+    "plannedDraftBatches": 16,
+    "plannedDraftSessions": 31,
+    "counts": {
+      "words": 241,
+      "recognition": 175,
+      "writing": 45,
+      "grammarCheckpointIds": 68,
+      "grammarChecks": 143,
+      "lines": 895,
+      "questions": 241,
+      "roles": 284,
+      "readingCards": 142,
+      "readingChecks": 499,
+      "contrasts": 109
+    },
+    "recognition": {
+      "official": 246,
+      "explicitP": 175,
+      "uniqueExplicitP": 175,
+      "earlyScheduled": 71,
+      "unverifiedExplicitIds": [
+        2,
+        3,
+        15,
+        33,
+        40,
+        42,
+        43,
+        51,
+        53,
+        58,
+        64,
+        65,
+        66,
+        79,
+        80,
+        82,
+        84,
+        85,
+        86,
+        87,
+        92,
+        97,
+        101,
+        103,
+        104,
+        105,
+        106,
+        111,
+        112,
+        113,
+        117,
+        118,
+        120,
+        126,
+        130,
+        131,
+        134,
+        135,
+        136,
+        137,
+        144,
+        147,
+        152,
+        153,
+        154,
+        155,
+        162,
+        164,
+        169,
+        171,
+        173,
+        176,
+        179,
+        186,
+        187,
+        191,
+        193,
+        199,
+        202,
+        204,
+        207,
+        212,
+        219,
+        220,
+        222,
+        225,
+        226,
+        231,
+        240,
+        241,
+        243
+      ]
+    },
+    "writing": {
+      "officialShared": 100,
+      "scheduled": 95,
+      "explicitP": 45,
+      "uniqueExplicitP": 45,
+      "earlyScheduled": 50,
+      "deferred": [
+        6,
+        12,
+        25,
+        75,
+        94
+      ],
+      "unverifiedExplicitIds": [
+        2,
+        3,
+        6,
+        8,
+        12,
+        15,
+        17,
+        18,
+        20,
+        21,
+        25,
+        27,
+        28,
+        33,
+        34,
+        36,
+        37,
+        38,
+        40,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        51,
+        52,
+        53,
+        55,
+        57,
+        59,
+        62,
+        63,
+        64,
+        66,
+        67,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        80,
+        85,
+        88,
+        90,
+        91,
+        92,
+        94,
+        95,
+        97,
+        98,
+        99
+      ]
+    },
+    "grammar": {
+      "editorialUnits": 74,
+      "explicitPCheckpoints": 68,
+      "uniqueExplicitPCheckpoints": 68,
+      "earlyScheduled": [
+        "R1-386-30",
+        "R1-387-18",
+        "R1-387-19",
+        "R1-387-24",
+        "R1-387-14",
+        "R1-387-25"
+      ],
+      "uniqueWithStructuredChecks": 66,
+      "withoutStructuredChecks": [
+        "R1-386-30",
+        "R1-387-18",
+        "R1-387-19",
+        "R1-387-24",
+        "R1-387-14",
+        "R1-387-25",
+        "R1-386-02",
+        "R1-386-08"
+      ],
+      "historicalReverseStates": {
+        "direct": 30,
+        "partial": 35,
+        "gap": 9
+      }
+    },
+    "task": {
+      "editorialObjectives": 59,
+      "groups": 15,
+      "explicitRehearsalTags": 38,
+      "missingExplicitTag": [
+        "T01.1",
+        "T01.2",
+        "T01.3",
+        "T01.4",
+        "T02.1",
+        "T02.2",
+        "T02.3",
+        "T02.4",
+        "T05.1",
+        "T06.1",
+        "T06.2",
+        "T06.3",
+        "T06.4",
+        "T12.1",
+        "T12.2",
+        "T12.3",
+        "T12.4",
+        "T13.1",
+        "T13.2",
+        "T13.3",
+        "T13.4"
+      ],
+      "existingOverlay": {
+        "P": 59,
+        "S": 0,
+        "G": 0
+      }
+    },
+    "sourceLocatorsPresent": 241,
+    "priorPinsChecked": 119,
+    "findingsByKind": {
+      "level-metadata-absent": 17
+    },
+    "referenceIssues": 0,
+    "keyIssues": 0,
+    "hanziProjectionIssues": 0,
+    "scopeCandidates": 0,
+    "declaredSupportUses": 8,
+    "unassignedLines": 12
+  },
+  "batches": [
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "sessions": [
+        "P01",
+        "P02"
+      ],
+      "words": 17,
+      "recognition": 11,
+      "writing": 6,
+      "grammarCheckpointIds": 2,
+      "grammarChecks": 0,
+      "lines": 25,
+      "questions": 17,
+      "roles": 8,
+      "readingCards": 0,
+      "readingChecks": 0,
+      "contrasts": 0,
+      "referenceChecks": {
+        "role": 20,
+        "readingLine": 0,
+        "readingCheck": 0,
+        "grammar": 0,
+        "listening": 6
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "gitBlob": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+      "sessions": [
+        "P03",
+        "P04"
+      ],
+      "words": 16,
+      "recognition": 13,
+      "writing": 5,
+      "grammarCheckpointIds": 5,
+      "grammarChecks": 5,
+      "lines": 31,
+      "questions": 16,
+      "roles": 8,
+      "readingCards": 4,
+      "readingChecks": 10,
+      "contrasts": 0,
+      "referenceChecks": {
+        "role": 24,
+        "readingLine": 8,
+        "readingCheck": 10,
+        "grammar": 5,
+        "listening": 6
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.json",
+      "gitBlob": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+      "sessions": [
+        "P05",
+        "P06"
+      ],
+      "words": 16,
+      "recognition": 13,
+      "writing": 0,
+      "grammarCheckpointIds": 3,
+      "grammarChecks": 3,
+      "lines": 28,
+      "questions": 16,
+      "roles": 10,
+      "readingCards": 4,
+      "readingChecks": 12,
+      "contrasts": 0,
+      "referenceChecks": {
+        "role": 28,
+        "readingLine": 8,
+        "readingCheck": 12,
+        "grammar": 3,
+        "listening": 8
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+      "sessions": [
+        "P07",
+        "P08"
+      ],
+      "words": 17,
+      "recognition": 15,
+      "writing": 10,
+      "grammarCheckpointIds": 6,
+      "grammarChecks": 6,
+      "lines": 33,
+      "questions": 17,
+      "roles": 10,
+      "readingCards": 4,
+      "readingChecks": 12,
+      "contrasts": 0,
+      "referenceChecks": {
+        "role": 28,
+        "readingLine": 8,
+        "readingCheck": 12,
+        "grammar": 6,
+        "listening": 8
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P09_P10.json",
+      "gitBlob": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1",
+      "sessions": [
+        "P09",
+        "P10"
+      ],
+      "words": 16,
+      "recognition": 7,
+      "writing": 5,
+      "grammarCheckpointIds": 7,
+      "grammarChecks": 7,
+      "lines": 39,
+      "questions": 16,
+      "roles": 10,
+      "readingCards": 4,
+      "readingChecks": 14,
+      "contrasts": 0,
+      "referenceChecks": {
+        "role": 28,
+        "readingLine": 8,
+        "readingCheck": 14,
+        "grammar": 7,
+        "listening": 10
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "gitBlob": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c",
+      "sessions": [
+        "P11",
+        "P12"
+      ],
+      "words": 16,
+      "recognition": 7,
+      "writing": 4,
+      "grammarCheckpointIds": 5,
+      "grammarChecks": 5,
+      "lines": 45,
+      "questions": 16,
+      "roles": 10,
+      "readingCards": 5,
+      "readingChecks": 15,
+      "contrasts": 0,
+      "referenceChecks": {
+        "role": 20,
+        "readingLine": 9,
+        "readingCheck": 15,
+        "grammar": 5,
+        "listening": 11
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "gitBlob": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f",
+      "sessions": [
+        "P13",
+        "P14"
+      ],
+      "words": 17,
+      "recognition": 9,
+      "writing": 2,
+      "grammarCheckpointIds": 3,
+      "grammarChecks": 7,
+      "lines": 45,
+      "questions": 17,
+      "roles": 12,
+      "readingCards": 5,
+      "readingChecks": 17,
+      "contrasts": 4,
+      "referenceChecks": {
+        "role": 24,
+        "readingLine": 13,
+        "readingCheck": 17,
+        "grammar": 7,
+        "listening": 23
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "gitBlob": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844",
+      "sessions": [
+        "P15",
+        "P16"
+      ],
+      "words": 17,
+      "recognition": 13,
+      "writing": 4,
+      "grammarCheckpointIds": 4,
+      "grammarChecks": 10,
+      "lines": 46,
+      "questions": 17,
+      "roles": 16,
+      "readingCards": 5,
+      "readingChecks": 16,
+      "contrasts": 6,
+      "referenceChecks": {
+        "role": 32,
+        "readingLine": 12,
+        "readingCheck": 16,
+        "grammar": 10,
+        "listening": 46
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "gitBlob": "9a75993853c37d4b6c6ccd99858aeb5d88dfe9b42b82de62adad86899e14af20",
+      "sessions": [
+        "P17",
+        "P18"
+      ],
+      "words": 16,
+      "recognition": 12,
+      "writing": 2,
+      "grammarCheckpointIds": 10,
+      "grammarChecks": 15,
+      "lines": 55,
+      "questions": 16,
+      "roles": 20,
+      "readingCards": 8,
+      "readingChecks": 26,
+      "contrasts": 9,
+      "referenceChecks": {
+        "role": 40,
+        "readingLine": 20,
+        "readingCheck": 26,
+        "grammar": 15,
+        "listening": 54
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P19_P20.json",
+      "gitBlob": "88efabf5347ac55ad1643dc456a74163c9b5975145dd09f52c499a074fc51e90",
+      "sessions": [
+        "P19",
+        "P20"
+      ],
+      "words": 13,
+      "recognition": 13,
+      "writing": 2,
+      "grammarCheckpointIds": 10,
+      "grammarChecks": 19,
+      "lines": 69,
+      "questions": 13,
+      "roles": 22,
+      "readingCards": 10,
+      "readingChecks": 37,
+      "contrasts": 10,
+      "referenceChecks": {
+        "role": 44,
+        "readingLine": 30,
+        "readingCheck": 37,
+        "grammar": 19,
+        "listening": 63
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P21_P22.json",
+      "gitBlob": "0421a633b9625e166014cb2512bbfc51bb0335bd50a2f0d1e42d05a040ce6ad4",
+      "sessions": [
+        "P21",
+        "P22"
+      ],
+      "words": 16,
+      "recognition": 8,
+      "writing": 1,
+      "grammarCheckpointIds": 3,
+      "grammarChecks": 12,
+      "lines": 77,
+      "questions": 16,
+      "roles": 26,
+      "readingCards": 14,
+      "readingChecks": 49,
+      "contrasts": 11,
+      "referenceChecks": {
+        "role": 52,
+        "readingLine": 42,
+        "readingCheck": 49,
+        "grammar": 12,
+        "listening": 67
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P23_P24.json",
+      "gitBlob": "d15fca7aaf9ca7965ab0d4bf1649ef872d999e3843adc6f7545c7389b3e24dec",
+      "sessions": [
+        "P23",
+        "P24"
+      ],
+      "words": 17,
+      "recognition": 13,
+      "writing": 1,
+      "grammarCheckpointIds": 3,
+      "grammarChecks": 16,
+      "lines": 92,
+      "questions": 17,
+      "roles": 26,
+      "readingCards": 14,
+      "readingChecks": 55,
+      "contrasts": 11,
+      "referenceChecks": {
+        "role": 52,
+        "readingLine": 37,
+        "readingCheck": 55,
+        "grammar": 16,
+        "listening": 80
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P25_P26.json",
+      "gitBlob": "75f22d233c8fa9a6917f00f2a76d9623c072b44a7489cf138f47fd6f1bde158a",
+      "sessions": [
+        "P25",
+        "P26"
+      ],
+      "words": 15,
+      "recognition": 17,
+      "writing": 1,
+      "grammarCheckpointIds": 3,
+      "grammarChecks": 16,
+      "lines": 96,
+      "questions": 15,
+      "roles": 32,
+      "readingCards": 17,
+      "readingChecks": 65,
+      "contrasts": 13,
+      "referenceChecks": {
+        "role": 64,
+        "readingLine": 38,
+        "readingCheck": 65,
+        "grammar": 16,
+        "listening": 86
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P27_P28.json",
+      "gitBlob": "2ab7b8b293747f7e51516136cc3f0aa3cbc8773ad06604efbad265652376d7b1",
+      "sessions": [
+        "P27",
+        "P28"
+      ],
+      "words": 12,
+      "recognition": 9,
+      "writing": 0,
+      "grammarCheckpointIds": 1,
+      "grammarChecks": 6,
+      "lines": 74,
+      "questions": 12,
+      "roles": 26,
+      "readingCards": 15,
+      "readingChecks": 59,
+      "contrasts": 12,
+      "referenceChecks": {
+        "role": 52,
+        "readingLine": 24,
+        "readingCheck": 59,
+        "grammar": 6,
+        "listening": 66
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P29_P30.json",
+      "gitBlob": "687e9c65b99e82b0c751351b12c4b4d774964a7cd46b4fdddb426e7ea53f14a3",
+      "sessions": [
+        "P29",
+        "P30"
+      ],
+      "words": 15,
+      "recognition": 9,
+      "writing": 0,
+      "grammarCheckpointIds": 1,
+      "grammarChecks": 6,
+      "lines": 86,
+      "questions": 15,
+      "roles": 30,
+      "readingCards": 19,
+      "readingChecks": 64,
+      "contrasts": 18,
+      "referenceChecks": {
+        "role": 61,
+        "readingLine": 28,
+        "readingCheck": 64,
+        "grammar": 6,
+        "listening": 78
+      }
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P31.json",
+      "gitBlob": "7f527b297c994de3cbe21388b8ed67be05747ea747684cc9522b59f9577e52ed",
+      "sessions": [
+        "P31"
+      ],
+      "words": 5,
+      "recognition": 6,
+      "writing": 2,
+      "grammarCheckpointIds": 2,
+      "grammarChecks": 10,
+      "lines": 54,
+      "questions": 5,
+      "roles": 18,
+      "readingCards": 14,
+      "readingChecks": 48,
+      "contrasts": 15,
+      "referenceChecks": {
+        "role": 36,
+        "readingLine": 19,
+        "readingCheck": 48,
+        "grammar": 10,
+        "listening": 48
+      }
+    }
+  ],
+  "early": {
+    "actualOfficialNos": [
+      2,
+      3,
+      13,
+      14,
+      31,
+      45,
+      48,
+      49,
+      58,
+      60,
+      69,
+      76,
+      85,
+      86,
+      87,
+      91,
+      92,
+      94,
+      95,
+      107,
+      111,
+      112,
+      113,
+      114,
+      115,
+      120,
+      122,
+      123,
+      128,
+      130,
+      136,
+      146,
+      147,
+      153,
+      156,
+      160,
+      170,
+      173,
+      182,
+      184,
+      188,
+      190,
+      198,
+      200,
+      204,
+      211,
+      221,
+      223,
+      241,
+      243,
+      248,
+      249,
+      250,
+      254,
+      263,
+      269,
+      271,
+      279,
+      297
+    ],
+    "foundationCatalogWords": 36,
+    "foundationQuestions": 36,
+    "entryQuestions": 24,
+    "composite": {
+      "id": "f04-shiyi",
+      "hanzi": "十一",
+      "components": [
+        184,
+        254
+      ]
+    },
+    "pinyinDifferences": [
+      {
+        "officialNumber": 14,
+        "id": "f01-bukeqi",
+        "draft": "bù kèqi",
+        "source": "bú kèqi",
+        "kind": "tone policy"
+      },
+      {
+        "officialNumber": 120,
+        "id": "f01-meiguanxi",
+        "draft": "méiguānxi",
+        "source": "méi guānxi",
+        "kind": "word boundary"
+      },
+      {
+        "officialNumber": 153,
+        "id": "f06-nver",
+        "draft": "nǚ'ér",
+        "source": "nǚ’ér",
+        "kind": "apostrophe typography"
+      }
+    ],
+    "recognitionAndWritingLimit": "Early 10 sessions mapped actual vocabulary; explicit official-ID recognition/writing evidence not counted in this audit; 71/50 are plan assignments, not a finding that all lack other existing materials."
+  },
+  "findings": [
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 26,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 124,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 148,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 150,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 201,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 202,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 203,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 205,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 222,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 66,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 142,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 152,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 155,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 231,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 199,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 181,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    },
+    {
+      "kind": "level-metadata-absent",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": 289,
+      "actual": null,
+      "expected": "1",
+      "disposition": "review-not-auto-correct"
+    }
+  ],
+  "referenceIssues": [],
+  "keyProjectionIssues": [],
+  "hanziProjectionIssues": [],
+  "scopeCandidates": [],
+  "declaredSupportUses": [
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": "E01",
+      "number": 71,
+      "earliestSession": "P01",
+      "plannedSession": "P04"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": "E02",
+      "number": 71,
+      "earliestSession": "P01",
+      "plannedSession": "P04"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": "E04",
+      "number": 71,
+      "earliestSession": "P01",
+      "plannedSession": "P04"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": "E06",
+      "number": 119,
+      "earliestSession": "P01",
+      "plannedSession": "P25"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": "E07",
+      "number": 119,
+      "earliestSession": "P01",
+      "plannedSession": "P25"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": "E13",
+      "number": 71,
+      "earliestSession": "P02",
+      "plannedSession": "P04"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "id": "E14",
+      "number": 108,
+      "earliestSession": "P04",
+      "plannedSession": "P19"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.json",
+      "id": "E14",
+      "number": 258,
+      "earliestSession": "P06",
+      "plannedSession": "P24"
+    }
+  ],
+  "unassignedLines": [
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "id": "T01"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "id": "D06"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "id": "D12"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "id": "D13"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.json",
+      "id": "D09"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.json",
+      "id": "D10"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "id": "D05"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "id": "D06"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "id": "D07"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "id": "D11"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "id": "D12"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "id": "D13"
+    }
+  ],
+  "scopeMethod": "Ordinary lexical lines projected using official surfaces and declared support. Earliest associated lesson inferred from example/additional/reading/review/listening IDs plus role/card/contrast plan IDs. Unassigned lines are not scope-verified; candidates need author context. Number/morphology/orthography and full semantics not exhaustively validated. Reading answer check is shallow field equality, not language validation. Foundation q index/word reference checked; entry q/key marker counts only. 74 units/59 bullets are editorial IDs; existing coverage overlay unchanged.",
+  "remaining": [
+    "Recheck all flagged source metadata/semantic cases and CEDICT locators on private bytes, without auto-fixes.",
+    "Resolve scope candidates and unassigned associations; independently check meanings, Pinyin sentence boundaries/phonology, answers and naturalness.",
+    "Reconcile early recognition/writing/grammar and integrated task evidence without changing coverage; no independent/rights/audio/learner/IME/device/owner approval. No CT17/import/migrate/merge/deploy."
+  ]
+}

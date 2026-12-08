@@ -1,0 +1,54 @@
+import {test} from 'node:test';
+import {equal} from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {readInputs} from '../scripts/check-hsk1-grammar-partial.mjs';
+import {verifyPartial02Reference} from '../scripts/check-hsk1-grammar-partial02.mjs';
+import {validatePartial06,validatePartial06Markdown} from '../scripts/check-hsk1-grammar-partial06.mjs';
+const readText=p=>new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(new URL('../'+p,import.meta.url)));
+const read=p=>JSON.parse(readText(p)),inputs=readInputs(read),draft=read('docs/HSK1_GRAMMAR_PARTIAL_BATCH_06.json'),prior=read('docs/HSK1_GRAMMAR_PARTIAL_BATCH_01.json'),prior02=read('docs/HSK1_GRAMMAR_PARTIAL_BATCH_02.json'),prior03=read('docs/HSK1_GRAMMAR_PARTIAL_BATCH_03.json'),prior04=read('docs/HSK1_GRAMMAR_PARTIAL_BATCH_04.json'),prior05=read('docs/HSK1_GRAMMAR_PARTIAL_BATCH_05.json'),md=readText('docs/HSK1_GRAMMAR_PARTIAL_BATCH_06.md');
+function cases(draft,md,inputs,prior,prior02,prior03,prior04,prior05,validate,mirror,verify){
+ const cp=x=>JSON.parse(JSON.stringify(x));let n=0;const yes=v=>{if(!v)throw Error('partial06 assertion '+n);n++},no=f=>{let fail=false;try{f()}catch{fail=true}yes(fail)};
+ const run=(d=draft,i=inputs,p=prior,q=prior02,r=prior03,s=prior04,t=prior05)=>validate(d,i,p,q,r,s,t);
+ const report=run();yes(report.integrity==='PASS'&&report.partialUnitsWithDrafts===30&&report.remainingPartialUnitsWithoutDrafts===5&&report.examples===15&&report.questions===15&&report.tokens===92&&report.distinctReferenceIds===46&&report.clauseBoundaries===6&&report.markerAnchors===18&&report.priorExamples===112&&report.pinyinBoundaries===15);
+ yes(report.approval==='NOT IMPORTED / NOT APPROVED'&&report.sourceCheck==='NOT_RUN'&&report.reviewStatus==='PENDING');yes(mirror(draft,md)===15);
+ let x=cp(draft);x.status='approved';no(()=>run(x));x=cp(draft);x.ordinalPolicy='official-number';no(()=>run(x));x=cp(draft);x.source.pdfPage=387;no(()=>run(x));x=cp(draft);x.source.referenceProjectionSha256='f'.repeat(64);no(()=>run(x));
+ x=cp(draft);x.units.pop();no(()=>run(x));x=cp(draft);x.units[0].reverseId=prior05.units[0].reverseId;no(()=>run(x));x=cp(draft);x.units[0].id=prior05.units[0].id;no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].split=3;no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].hanzi=x.units[0].examples[0].hanzi.replace('茶，妈妈','，茶妈妈');no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].pinyinStandard=x.units[0].examples[0].pinyinStandard.replace('chá, māma',', chá māma');no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].pinyinStandard=x.units[0].examples[0].pinyinStandard.replace(', ', ' ');no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].markers[0].index--;no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].markers=[];no(()=>run(x));
+ x=cp(draft);x.units[3].examples[0].markers.pop();no(()=>run(x));
+ x=cp(draft);x.units[4].examples[0].split=1;no(()=>run(x));
+ x=cp(draft);x.units[4].examples[0].role='progressive-zai-ne';no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].contextVi=' ';no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].tokens[0].officialNumber=3;no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].tokens[0].referenceId=301;no(()=>run(x));
+ x=cp(draft);x.units[0].examples[0].pinyinStandard=x.units[0].examples[0].pinyinStandard.replace('Bàba xǐhuan','Bàbaxǐhuan');no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].correctIndex=3;no(()=>run(x));x=cp(draft);x.units[0].questions[0].optionsVi[0]=x.units[0].questions[0].optionsVi[1];no(()=>run(x));
+ x=cp(draft);[x.units[0].questions[0].correctIndex,x.units[0].questions[1].correctIndex]=[x.units[0].questions[1].correctIndex,x.units[0].questions[0].correctIndex];no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].optionsVi[x.units[0].questions[0].correctIndex]='Thông tin khác';no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].exampleId=x.units[0].examples[1].id;no(()=>run(x));
+ let i=cp(inputs);i.reverse.items.find(t=>t.id===draft.units[0].reverseId).state='direct';no(()=>run(draft,i));
+ x=cp(draft);x.units[0].examples[0].hanzi=prior05.units[0].examples[0].hanzi;no(()=>run(x));
+ no(()=>mirror(draft,md.replace(draft.units[0].questions[0].promptVi,'Sai câu hỏi')));
+ no(()=>mirror(draft,md.replace(draft.units[0].examples[0].contextVi,'Sai ngữ cảnh')));
+ no(()=>mirror(draft,md.replace('ngắt vế: 4.','ngắt vế: 3.')));
+ // Mutations that previously passed the per-answer pin but broke item coupling.
+ x=cp(draft);x.units[0].examples[0].contextVi='Nói về giá sách.';no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].promptVi='Câu này có mấy từ?';no(()=>run(x));
+ x=cp(draft);x.units[0].questions[0].optionsVi[0]='Hai người cùng thích uống trà';no(()=>run(x));
+ x=cp(draft);let e=x.units[4].examples[0];e.tokens[0]=cp(draft.units[0].examples[0].tokens[0]);e.hanzi='爸爸看电视呢。';e.pinyinStandard='Bàba kàn diànshì ne.';no(()=>run(x));
+ const rows=Array.from({length:300},(_,i)=>[i+1,'synthetic','ma',[],'1','synthetic']);for(const u of draft.units)for(const e of u.examples)for(const t of e.tokens)rows[t.referenceId-1]=[t.referenceId,t.hanzi,t.pinyin,[],'1','synthetic'];
+ yes(verify(draft,{},()=>draft.source.referenceProjectionSha256,()=>rows)==='PINNED_REFERENCE_TOKENS_MATCH');no(()=>verify(draft,{},()=>'f'.repeat(64),()=>rows));rows[draft.units[0].examples[0].tokens[0].referenceId-1][1]='甲';no(()=>verify(draft,{},()=>draft.source.referenceProjectionSha256,()=>rows));
+ return n;
+}
+test('partial06 contexts, clause boundaries, marker anchors, Pinyin, answer pins and source isolation',()=>equal(cases(draft,md,inputs,prior,prior02,prior03,prior04,prior05,validatePartial06,validatePartial06Markdown,verifyPartial02Reference),40));
+test('partial06 CLI integrity only, rejects apply and hides private paths',()=>{
+ const path=fileURLToPath(new URL('../scripts/check-hsk1-grammar-partial06.mjs',import.meta.url));
+ let r=spawnSync(process.execPath,[path],{encoding:'utf8'});equal(r.status,0);const report=JSON.parse(r.stdout);equal(report.sourceCheck,'NOT_RUN');equal(report.reviewStatus,'PENDING');equal(report.approval,'NOT IMPORTED / NOT APPROVED');
+ r=spawnSync(process.execPath,[path,'--reference','private-test-path'],{encoding:'utf8'});equal(r.status,2);equal((r.stdout+r.stderr).includes('private-test-path'),false);equal(spawnSync(process.execPath,[path,'--apply'],{encoding:'utf8'}).status,2);
+});

@@ -1,0 +1,19 @@
+{
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "sourceLesson": 1,
+  "idPolicy": "reference IDs only; project PDF numbers separate; no learner IDs",
+  "examples": [
+    {"referenceId":4124,"pdfNumber":4122,"pdfPage":183,"cedictLine":20610,"target":"含义","hanzi":"这个词在这里有什么含义？","pinyin":"Zhège cí zài zhèlǐ yǒu shénme hányì?","meaningVi":"Từ này ở đây mang hàm ý gì?","usageVi":"Hỏi nghĩa của từ trong một ngữ cảnh cụ thể.","refs":[281,322,271,282,263,182,4124]},
+    {"referenceId":4549,"pdfNumber":4549,"pdfPage":193,"cedictLine":11202,"target":"内涵","hanzi":"这部作品有丰富的文化内涵。","pinyin":"Zhè bù zuòpǐn yǒu fēngfù de wénhuà nèihán.","meaningVi":"Tác phẩm này có nội hàm văn hóa phong phú.","usageVi":"文化内涵 nói về chiều sâu nội dung văn hóa, không chỉ nghĩa của một từ.","refs":[279,1050,1995,263,1204,30,878,4549]},
+    {"referenceId":4793,"pdfNumber":4792,"pdfPage":199,"cedictLine":33553,"target":"实质","hanzi":"问题的实质是缺少资金。","pinyin":"Wèntí de shízhì shì quēshǎo zījīn.","meaningVi":"Bản chất của vấn đề là thiếu vốn.","usageVi":"问题的实质 chỉ bản chất vấn đề, không phải biểu hiện bên ngoài.","refs":[220,30,4793,188,1605,3568]},
+    {"referenceId":5074,"pdfNumber":5074,"pdfPage":206,"cedictLine":8336,"target":"信念","hanzi":"他始终坚持自己的信念。","pinyin":"Tā shǐzhōng jiānchí zìjǐ de xìnniàn.","meaningVi":"Anh ấy luôn giữ vững niềm tin của mình.","usageVi":"坚持信念 diễn tả sự kiên định với điều mình tin tưởng.","refs":[200,3027,697,494,30,5074]},
+    {"referenceId":3607,"pdfNumber":3607,"pdfPage":170,"cedictLine":77040,"target":"白领","hanzi":"这家公司的白领每天都很忙。","pinyin":"Zhè jiā gōngsī de báilǐng měi tiān dōu hěn máng.","meaningVi":"Nhân viên văn phòng của công ty này ngày nào cũng rất bận.","usageVi":"白领 chỉ người lao động cổ cồn trắng; không chỉ người mặc áo trắng.","refs":[279,86,62,30,3607,399,207,41,79,118]},
+    {"referenceId":3610,"pdfNumber":3608,"pdfPage":170,"cedictLine":77137,"target":"百分点","hanzi":"今年的失业率比去年下降了两个百分点。","pinyin":"Jīnnián de shīyèlǜ bǐ qùnián xiàjiàng le liǎng gè bǎifēndiǎn.","meaningVi":"Tỷ lệ thất nghiệp năm nay giảm hai điểm phần trăm so với năm ngoái.","usageVi":"Giả sử tỷ lệ từ 10% xuống 8%: giảm 2 điểm phần trăm, tương đương giảm 20% so với tỷ lệ ban đầu. Câu không nêu số liệu thực tế.","refs":[93,30,3009,4473,309,168,1793,108,111,60,3610]},
+    {"referenceId":3611,"pdfNumber":3609,"pdfPage":170,"cedictLine":77262,"target":"百货","hanzi":"这家百货商店已经经营了二十年。","pinyin":"Zhè jiā bǎihuò shāngdiàn yǐjīng jīngyíng le èrshí nián.","meaningVi":"Cửa hàng bách hóa này đã hoạt động được hai mươi năm.","usageVi":"百货商店 chỉ cửa hàng bán nhiều loại hàng hóa, không đồng nhất với cửa hàng tạp hóa nhỏ.","refs":[279,86,3611,174,472,2625,108,49,184,149]},
+    {"referenceId":3616,"pdfNumber":3616,"pdfPage":170,"cedictLine":71652,"target":"版","hanzi":"这本书的第二版明年出版。","pinyin":"Zhè běn shū de dì-èr bǎn míngnián chūbǎn.","meaningVi":"Ấn bản thứ hai của cuốn sách này sẽ được xuất bản vào năm sau.","usageVi":"第二版 chỉ lần/phiên bản xuất bản; không nhầm với động từ 出版.","refs":[279,10,190,30,31,49,3616,128,2171]},
+    {"referenceId":3617,"pdfNumber":3617,"pdfPage":170,"cedictLine":71658,"target":"版本","hanzi":"请下载最新的版本。","pinyin":"Qǐng xiàzài zuì xīn de bǎnběn.","meaningVi":"Vui lòng tải xuống phiên bản mới nhất.","usageVi":"版本 có thể chỉ phiên bản phần mềm, không chỉ ấn bản sách.","refs":[165,3230,498,242,30,3617]},
+    {"referenceId":3620,"pdfNumber":3620,"pdfPage":170,"cedictLine":58896,"target":"榜样","hanzi":"她是我们学习的榜样。","pinyin":"Tā shì wǒmen xuéxí de bǎngyàng.","meaningVi":"Cô ấy là tấm gương để chúng ta noi theo.","usageVi":"学习的榜样 là người hoặc hình mẫu đáng noi theo.","refs":[202,188,222,249,30,3620]}
+  ]
+}

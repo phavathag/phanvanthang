@@ -1,0 +1,30 @@
+{
+  "app": "phanvanthang",
+  "exportedAt": "2026-01-01T00:00:00.000Z",
+  "state": {
+    "schema": 1,
+    "seen": [
+      "f01-nihao",
+      "f01-xiexie",
+      "f01-bukeqi",
+      "f01-duibuqi",
+      "f01-meiguanxi",
+      "f01-zaijian"
+    ],
+    "cards": {
+      "f01-nihao": {
+        "stage": 2,
+        "due": 1767225600000
+      }
+    },
+    "completed": true,
+    "attempts": [
+      {
+        "time": 1767225600000,
+        "score": 5
+      }
+    ],
+    "pinyin": false,
+    "minutes": 20
+  }
+}

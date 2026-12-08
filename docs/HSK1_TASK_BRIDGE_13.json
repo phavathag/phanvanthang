@@ -1,0 +1,626 @@
+{
+  "format": "pvt-hsk1-task-bridge-13-v1",
+  "activityId": "CT15",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "titleVi": "Giới thiệu ba bữa ăn, sở thích và khả năng nấu ăn",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "taskPdfPages": [
+      6
+    ],
+    "taskPrintedPages": [
+      3
+    ],
+    "taskGroup": 7,
+    "targets": [
+      "T07.3"
+    ],
+    "grammarPdfPages": [
+      386,
+      387
+    ],
+    "pins": [
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+        "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+        "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.json",
+        "gitBlob": "d9a9fedeeca143390fab91b65790d7075208a8a0a07b7dd213e26607324140b2"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT13.json",
+        "gitBlob": "8ec2477734ccaa6526ad0d9c01c593af07bfc58322ee8cb5fedf4b4fb0bdb205"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT14.json",
+        "gitBlob": "24e52ce2d90a55ae6a0189666513a56fd68764b31e770f246326c00d64d2a843"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_04.json",
+        "gitBlob": "cafabafe3edacecad6b5358547ae01026ee3369e8536e1840a720655d6aa31a6"
+      },
+      {
+        "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+        "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_04.json",
+        "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      }
+    ]
+  },
+  "scenarioVi": "Hai người bạn giả định giới thiệu thói quen ăn uống và khả năng nấu ăn. Người nói nhập vai theo một thẻ về một ngày sinh hoạt điển hình, không phải thực đơn đầy đủ, khuyến nghị dinh dưỡng, ngày cụ thể hoặc dữ liệu thật. Mỗi bữa chỉ nêu một món, không suy chỉ ăn món đó hoặc món thích nhất. Món được thích là sở thích riêng, không nhất thiết có trong ba bữa. 会做饭/不会做饭 chỉ biết hoặc không biết nấu, không suy người đó có nấu thường xuyên, nơi nấu, món nấu hay ai nấu thay.",
+  "practiceVi": "Người tổ chức giữ bảng lựa chọn, mã và toàn bộ mẫu; chỉ đưa năm dòng dữ kiện của một thẻ kín (không đưa mã lựa chọn hoặc mẫu) cho người giới thiệu. Người nghe chưa thấy thẻ, ghi ba bữa, món thích và khả năng nấu trước đối chiếu. Chấp nhận cách nói, thứ tự và cách gộp câu tương đương; ghi đọc mẫu/nhớ mẫu/tạo từ thẻ/hỗ trợ/chưa rõ, nghe/suy ra/chưa rõ, tiếp xúc trước và quyền dừng. Không ép đủ 16 tổ hợp. Không đo nói tự phát, không có audio nghiệm thu. Bữa trưa/tối ghép cặp đảo món cơm/mì, nên một trường có thể gợi trường kia; không xem năm trường là năm biến độc lập.",
+  "audio": null,
+  "instructionsVi": [
+    "Chỉ dùng gói này; khai báo mọi tiếp xúc với nội dung người soạn hoặc phản biện trước đó. Không truy cập repo hay nguồn ngoài. Gói chứa 10 cặp dữ kiện–câu mẫu của tác giả, không phải bài tạo câu mù.",
+    "Với từng lựa chọn B1–C2 (10 dòng), diễn giải dữ kiện và mẫu bằng tiếng Việt, đối chiếu ngữ nghĩa, ngữ pháp, độ tự nhiên, ngôi thứ nhất. Kiểm tra nhãn thẻ và câu hoàn chỉnh; đề xuất sửa nếu cần, ghi rõ từ có khả năng vượt cấp.",
+    "Với từng thẻ A–P, mở đúng năm mã trong bảng options. Ghi năm dữ kiện (bữa sáng, trưa, tối, món thích, khả năng nấu) và nhận xét chuỗi năm câu ghép từ các mẫu tương ứng. Không cần chép lặp lại toàn bộ câu mẫu; nêu mã đã kiểm, nếu có lỗi chỉ rõ. Không suy dinh dưỡng, khẩu phần, tần suất hoặc món thích nhất.",
+    "Nhận xét thiết kế: 2 bữa sáng × 2 cặp trưa–tối đảo món × 2 món thích × 2 khả năng nấu; có 4 biến nhị phân, không phải 5. Phân biệt khả năng nấu với thói quen nấu, thẻ có nhãn hỗ trợ, cách nói tương đương và tiếp xúc trước. Nêu giới hạn nghe/nói và cấp từ chưa kiểm được nếu không có nguồn chính thức.",
+    "Trả 10 diễn giải dữ kiện/10 nhận xét mẫu và căn cứ, 16 hàng thẻ đủ 80 trường diễn giải cùng 16 nhận xét chuỗi giới thiệu, 1 nhận xét thiết kế tổng hợp. Không chấm điểm, phê duyệt, xác nhận phát âm hoặc hiệu quả người học."
+  ],
+  "vocabulary": [
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "早饭",
+      "officialSerial": 274,
+      "pdfPage": 86,
+      "pinyin": "zǎofàn",
+      "cedictLine": 52927,
+      "cedictReading": "zao3 fan4",
+      "meaningVi": "bữa sáng"
+    },
+    {
+      "hanzi": "午饭",
+      "officialSerial": 224,
+      "pdfPage": 85,
+      "pinyin": "wǔfàn",
+      "cedictLine": 16841,
+      "cedictReading": "wu3 fan4",
+      "meaningVi": "bữa trưa"
+    },
+    {
+      "hanzi": "晚饭",
+      "officialSerial": 216,
+      "pdfPage": 85,
+      "pinyin": "wǎnfàn",
+      "cedictLine": 53758,
+      "cedictReading": "wan3 fan4",
+      "meaningVi": "bữa tối"
+    },
+    {
+      "hanzi": "吃",
+      "officialSerial": 21,
+      "pdfPage": 80,
+      "pinyin": "chī",
+      "cedictLine": 19568,
+      "cedictReading": "chi1",
+      "meaningVi": "ăn"
+    },
+    {
+      "hanzi": "包子",
+      "officialSerial": 8,
+      "pdfPage": 80,
+      "pinyin": "bāozi",
+      "cedictLine": 16039,
+      "cedictReading": "bao1 zi5",
+      "meaningVi": "bánh bao có nhân"
+    },
+    {
+      "hanzi": "鸡蛋",
+      "officialSerial": 84,
+      "pdfPage": 82,
+      "pinyin": "jīdàn",
+      "cedictLine": 116713,
+      "cedictReading": "ji1 dan4",
+      "meaningVi": "trứng gà"
+    },
+    {
+      "hanzi": "米饭",
+      "officialSerial": 125,
+      "pdfPage": 83,
+      "pinyin": "mǐfàn",
+      "cedictLine": 84125,
+      "cedictReading": "mi3 fan4",
+      "meaningVi": "cơm đã nấu chín"
+    },
+    {
+      "hanzi": "面条儿",
+      "officialSerial": 127,
+      "pdfPage": 83,
+      "pinyin": "miàntiáor",
+      "cedictLine": 123951,
+      "cedictReading": "mian4 tiao2 r5",
+      "meaningVi": "mì sợi (dạng nhi hóa)"
+    },
+    {
+      "hanzi": "喜欢",
+      "officialSerial": 225,
+      "pdfPage": 85,
+      "pinyin": "xǐhuan",
+      "cedictLine": 22665,
+      "cedictReading": "xi3 huan5",
+      "meaningVi": "thích"
+    },
+    {
+      "hanzi": "苹果",
+      "officialSerial": 159,
+      "pdfPage": 83,
+      "pinyin": "píngguǒ",
+      "cedictLine": 96854,
+      "cedictReading": "ping2 guo3",
+      "meaningVi": "quả táo"
+    },
+    {
+      "hanzi": "饺子",
+      "officialSerial": 90,
+      "pdfPage": 82,
+      "pinyin": "jiǎozi",
+      "cedictLine": 120283,
+      "cedictReading": "jiao3 zi5",
+      "meaningVi": "sủi cảo"
+    },
+    {
+      "hanzi": "会",
+      "officialSerial": 82,
+      "pdfPage": 82,
+      "pinyin": "huì",
+      "cedictLine": 54820,
+      "cedictReading": "hui4",
+      "meaningVi": "biết làm, có kỹ năng (会1)"
+    },
+    {
+      "hanzi": "不",
+      "officialSerial": 13,
+      "pdfPage": 80,
+      "pinyin": "bù",
+      "cedictLine": 2130,
+      "cedictReading": "bu4",
+      "meaningVi": "không (phủ định)"
+    },
+    {
+      "hanzi": "做饭",
+      "officialSerial": 300,
+      "pdfPage": 87,
+      "pinyin": "zuò fàn",
+      "cedictLine": 9257,
+      "cedictReading": "zuo4 fan4",
+      "meaningVi": "nấu ăn, chuẩn bị bữa ăn"
+    }
+  ],
+  "options": [
+    {
+      "id": "B1",
+      "field": "breakfast",
+      "fact": {
+        "zh": "早饭：包子",
+        "pinyin": "Zǎofàn: bāozi",
+        "meaningVi": "Bữa sáng: bánh bao có nhân",
+        "tokens": [
+          "早饭",
+          "：",
+          "包子"
+        ]
+      },
+      "model": {
+        "zh": "我早饭吃包子。",
+        "pinyin": "Wǒ zǎofàn chī bāozi.",
+        "meaningVi": "Bữa sáng tôi ăn bánh bao có nhân.",
+        "tokens": [
+          "我",
+          "早饭",
+          "吃",
+          "包子"
+        ]
+      }
+    },
+    {
+      "id": "B2",
+      "field": "breakfast",
+      "fact": {
+        "zh": "早饭：鸡蛋",
+        "pinyin": "Zǎofàn: jīdàn",
+        "meaningVi": "Bữa sáng: trứng gà",
+        "tokens": [
+          "早饭",
+          "：",
+          "鸡蛋"
+        ]
+      },
+      "model": {
+        "zh": "我早饭吃鸡蛋。",
+        "pinyin": "Wǒ zǎofàn chī jīdàn.",
+        "meaningVi": "Bữa sáng tôi ăn trứng gà.",
+        "tokens": [
+          "我",
+          "早饭",
+          "吃",
+          "鸡蛋"
+        ]
+      }
+    },
+    {
+      "id": "L1",
+      "field": "lunch",
+      "fact": {
+        "zh": "午饭：米饭",
+        "pinyin": "Wǔfàn: mǐfàn",
+        "meaningVi": "Bữa trưa: cơm",
+        "tokens": [
+          "午饭",
+          "：",
+          "米饭"
+        ]
+      },
+      "model": {
+        "zh": "我午饭吃米饭。",
+        "pinyin": "Wǒ wǔfàn chī mǐfàn.",
+        "meaningVi": "Bữa trưa tôi ăn cơm.",
+        "tokens": [
+          "我",
+          "午饭",
+          "吃",
+          "米饭"
+        ]
+      }
+    },
+    {
+      "id": "L2",
+      "field": "lunch",
+      "fact": {
+        "zh": "午饭：面条儿",
+        "pinyin": "Wǔfàn: miàntiáor",
+        "meaningVi": "Bữa trưa: mì sợi",
+        "tokens": [
+          "午饭",
+          "：",
+          "面条儿"
+        ]
+      },
+      "model": {
+        "zh": "我午饭吃面条儿。",
+        "pinyin": "Wǒ wǔfàn chī miàntiáor.",
+        "meaningVi": "Bữa trưa tôi ăn mì sợi.",
+        "tokens": [
+          "我",
+          "午饭",
+          "吃",
+          "面条儿"
+        ]
+      }
+    },
+    {
+      "id": "D1",
+      "field": "dinner",
+      "fact": {
+        "zh": "晚饭：米饭",
+        "pinyin": "Wǎnfàn: mǐfàn",
+        "meaningVi": "Bữa tối: cơm",
+        "tokens": [
+          "晚饭",
+          "：",
+          "米饭"
+        ]
+      },
+      "model": {
+        "zh": "我晚饭吃米饭。",
+        "pinyin": "Wǒ wǎnfàn chī mǐfàn.",
+        "meaningVi": "Bữa tối tôi ăn cơm.",
+        "tokens": [
+          "我",
+          "晚饭",
+          "吃",
+          "米饭"
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "field": "dinner",
+      "fact": {
+        "zh": "晚饭：面条儿",
+        "pinyin": "Wǎnfàn: miàntiáor",
+        "meaningVi": "Bữa tối: mì sợi",
+        "tokens": [
+          "晚饭",
+          "：",
+          "面条儿"
+        ]
+      },
+      "model": {
+        "zh": "我晚饭吃面条儿。",
+        "pinyin": "Wǒ wǎnfàn chī miàntiáor.",
+        "meaningVi": "Bữa tối tôi ăn mì sợi.",
+        "tokens": [
+          "我",
+          "晚饭",
+          "吃",
+          "面条儿"
+        ]
+      }
+    },
+    {
+      "id": "P1",
+      "field": "preference",
+      "fact": {
+        "zh": "喜欢吃：苹果",
+        "pinyin": "Xǐhuan chī: píngguǒ",
+        "meaningVi": "Thích ăn: táo",
+        "tokens": [
+          "喜欢",
+          "吃",
+          "：",
+          "苹果"
+        ]
+      },
+      "model": {
+        "zh": "我喜欢吃苹果。",
+        "pinyin": "Wǒ xǐhuan chī píngguǒ.",
+        "meaningVi": "Tôi thích ăn táo.",
+        "tokens": [
+          "我",
+          "喜欢",
+          "吃",
+          "苹果"
+        ]
+      }
+    },
+    {
+      "id": "P2",
+      "field": "preference",
+      "fact": {
+        "zh": "喜欢吃：饺子",
+        "pinyin": "Xǐhuan chī: jiǎozi",
+        "meaningVi": "Thích ăn: sủi cảo",
+        "tokens": [
+          "喜欢",
+          "吃",
+          "：",
+          "饺子"
+        ]
+      },
+      "model": {
+        "zh": "我喜欢吃饺子。",
+        "pinyin": "Wǒ xǐhuan chī jiǎozi.",
+        "meaningVi": "Tôi thích ăn sủi cảo.",
+        "tokens": [
+          "我",
+          "喜欢",
+          "吃",
+          "饺子"
+        ]
+      }
+    },
+    {
+      "id": "C1",
+      "field": "cooking",
+      "fact": {
+        "zh": "会做饭",
+        "pinyin": "Huì zuò fàn",
+        "meaningVi": "biết nấu ăn",
+        "tokens": [
+          "会",
+          "做饭"
+        ]
+      },
+      "model": {
+        "zh": "我会做饭。",
+        "pinyin": "Wǒ huì zuò fàn.",
+        "meaningVi": "Tôi biết nấu ăn.",
+        "tokens": [
+          "我",
+          "会",
+          "做饭"
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "field": "cooking",
+      "fact": {
+        "zh": "不会做饭",
+        "pinyin": "Bù huì zuò fàn",
+        "meaningVi": "không biết nấu ăn",
+        "tokens": [
+          "不",
+          "会",
+          "做饭"
+        ]
+      },
+      "model": {
+        "zh": "我不会做饭。",
+        "pinyin": "Wǒ bù huì zuò fàn.",
+        "meaningVi": "Tôi không biết nấu ăn.",
+        "tokens": [
+          "我",
+          "不",
+          "会",
+          "做饭"
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "A",
+      "optionIds": [
+        "B1",
+        "L1",
+        "D2",
+        "P1",
+        "C1"
+      ]
+    },
+    {
+      "id": "B",
+      "optionIds": [
+        "B1",
+        "L1",
+        "D2",
+        "P1",
+        "C2"
+      ]
+    },
+    {
+      "id": "C",
+      "optionIds": [
+        "B1",
+        "L1",
+        "D2",
+        "P2",
+        "C1"
+      ]
+    },
+    {
+      "id": "D",
+      "optionIds": [
+        "B1",
+        "L1",
+        "D2",
+        "P2",
+        "C2"
+      ]
+    },
+    {
+      "id": "E",
+      "optionIds": [
+        "B1",
+        "L2",
+        "D1",
+        "P1",
+        "C1"
+      ]
+    },
+    {
+      "id": "F",
+      "optionIds": [
+        "B1",
+        "L2",
+        "D1",
+        "P1",
+        "C2"
+      ]
+    },
+    {
+      "id": "G",
+      "optionIds": [
+        "B1",
+        "L2",
+        "D1",
+        "P2",
+        "C1"
+      ]
+    },
+    {
+      "id": "H",
+      "optionIds": [
+        "B1",
+        "L2",
+        "D1",
+        "P2",
+        "C2"
+      ]
+    },
+    {
+      "id": "I",
+      "optionIds": [
+        "B2",
+        "L1",
+        "D2",
+        "P1",
+        "C1"
+      ]
+    },
+    {
+      "id": "J",
+      "optionIds": [
+        "B2",
+        "L1",
+        "D2",
+        "P1",
+        "C2"
+      ]
+    },
+    {
+      "id": "K",
+      "optionIds": [
+        "B2",
+        "L1",
+        "D2",
+        "P2",
+        "C1"
+      ]
+    },
+    {
+      "id": "L",
+      "optionIds": [
+        "B2",
+        "L1",
+        "D2",
+        "P2",
+        "C2"
+      ]
+    },
+    {
+      "id": "M",
+      "optionIds": [
+        "B2",
+        "L2",
+        "D1",
+        "P1",
+        "C1"
+      ]
+    },
+    {
+      "id": "N",
+      "optionIds": [
+        "B2",
+        "L2",
+        "D1",
+        "P1",
+        "C2"
+      ]
+    },
+    {
+      "id": "O",
+      "optionIds": [
+        "B2",
+        "L2",
+        "D1",
+        "P2",
+        "C1"
+      ]
+    },
+    {
+      "id": "P",
+      "optionIds": [
+        "B2",
+        "L2",
+        "D1",
+        "P2",
+        "C2"
+      ]
+    }
+  ]
+}

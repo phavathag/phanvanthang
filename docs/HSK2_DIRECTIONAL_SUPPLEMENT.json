@@ -1,0 +1,439 @@
+{
+  "format": "pvt-hsk2-directional-supplement-v1",
+  "status": "same-session-candidate-not-imported",
+  "scorePolicy": "none",
+  "approved": false,
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfPage": 390,
+    "printedPage": 387,
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "vocabSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "hsk1ReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "hsk2ReferenceSha256": "36a774da43e4e7204938be1ba7a64803733517cfcc9df195adeacffaa8a2d622",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "gitPins": [
+      {
+        "path": "docs/HSK2_GRAMMAR_REVERSE.json",
+        "sha": "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_GAP_BATCH_01.json",
+        "sha": "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_GAP_BATCH_02.json",
+        "sha": "1bc6ba038a35ccf697cce4959a0aec4266d761d09bb5b864c467ec4ef610cd85"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_GAP_BATCH_03.json",
+        "sha": "8e53fc1f696efb3f095287a2fd64bf691601e73c70f5c70e1f220d2d7e455066"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_TRANSFER_REVIEW.json",
+        "sha": "3001d68d5800841d7b64dfea646117173481c9460d64b74ad32cb4e0c0140578"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_PARTIAL_REVIEW_01.json",
+        "sha": "7f734afc8304ecd10bb308f477f150c2508a753144636976b10fe2082441151a"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_PARTIAL_REVIEW_02.json",
+        "sha": "9c0a801fe2aca2e1e07d161915dff16904b844065f4fc99c6e8bfbcd46147aa3"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_DIRECT_REVIEW_01.json",
+        "sha": "fe9887d55594c55c1279a2c69fb66673c001a5452307ca265826cd9b3a87662f"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_DIRECT_REVIEW_02.json",
+        "sha": "670922ba7db6f2202c9847987ce758cdc49bb9a1aea17ea16da5b16764259071"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_AABB_EVIDENCE.json",
+        "sha": "8f7bb937d68547a246582cc1c77d2c57e1cd0e1060d7eb489df2528af902b380"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_INDEXED_SENSE_EVIDENCE.json",
+        "sha": "5a8f07fd812ce3018877ab2d7e1c2d45c8801e060643cf2f9cf9a9669ccb85fa"
+      },
+      {
+        "path": "docs/HSK2_GAP_CONTEXT_REFINEMENT.json",
+        "sha": "64c04ef8ad67c2b3407e9f4ca27c4cfa9558ddd38e85991a43f77c59c5d248d6"
+      }
+    ]
+  },
+  "scopes": [
+    {
+      "unit": "R2-390-15",
+      "forms": [
+        "来",
+        "去"
+      ],
+      "historical": [
+        [
+          "来",
+          "R2-390-15-P1"
+        ],
+        [
+          "去",
+          "R2-390-15-P2"
+        ]
+      ],
+      "refs": [
+        "HSK2-G57",
+        "HSK2-G58"
+      ]
+    },
+    {
+      "unit": "R2-390-16",
+      "forms": [
+        "上",
+        "下",
+        "进",
+        "出",
+        "过",
+        "回"
+      ],
+      "historical": [
+        [
+          "进",
+          "R2-390-16-P1"
+        ],
+        [
+          "回",
+          "R2-390-16-P2"
+        ]
+      ],
+      "refs": [
+        "HSK2-G57"
+      ]
+    },
+    {
+      "unit": "R2-390-17",
+      "forms": [
+        "出来",
+        "出去",
+        "过来",
+        "过去",
+        "回来",
+        "回去",
+        "进来",
+        "进去",
+        "起来",
+        "上来",
+        "上去",
+        "下来",
+        "下去"
+      ],
+      "historical": [
+        [
+          "出来",
+          "R2-390-17-P1"
+        ],
+        [
+          "过去",
+          "R2-390-17-P2"
+        ]
+      ],
+      "refs": [
+        "HSK2-G57",
+        "HSK2-G58"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "R2-390-16-T01",
+      "unit": "R2-390-16",
+      "form": "上",
+      "hanzi": "他走上楼了。",
+      "pinyinReference": "tā zǒu shàng lóu le",
+      "vi": "Anh ấy đã đi bộ lên tầng trên.",
+      "contextVi": "Quan sát anh ấy đi từ tầng dưới lên tầng trên.",
+      "note": "Chuyển động lên cao, không phải nghĩa kết quả như gắn vào.",
+      "referenceIds": [
+        200,
+        495,
+        175,
+        391,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-16-T02",
+      "unit": "R2-390-16",
+      "form": "下",
+      "hanzi": "她走下楼了。",
+      "pinyinReference": "tā zǒu xià lóu le",
+      "vi": "Cô ấy đã đi bộ xuống tầng dưới.",
+      "contextVi": "Quan sát cô ấy từ tầng trên đi xuống tầng dưới.",
+      "note": "Chuyển động xuống thấp; không suy diễn hướng về người nói.",
+      "referenceIds": [
+        202,
+        495,
+        226,
+        391,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-16-T03",
+      "unit": "R2-390-16",
+      "form": "出",
+      "hanzi": "孩子跑出房间了。",
+      "pinyinReference": "háizi pǎo chū fángjiān le",
+      "vi": "Đứa trẻ đã chạy ra khỏi phòng.",
+      "contextVi": "Đứa trẻ ở trong phòng rồi chạy ra ngoài qua cửa.",
+      "note": "出 chỉ hướng từ trong ra ngoài; 房间 là nơi xuất phát.",
+      "referenceIds": [
+        68,
+        414,
+        316,
+        52,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-16-T04",
+      "unit": "R2-390-16",
+      "form": "过",
+      "hanzi": "他走过了学校门口。",
+      "pinyinReference": "tā zǒu guò le xuéxiào ménkǒu",
+      "vi": "Anh ấy đã đi bộ qua cổng trường.",
+      "contextVi": "Người kể quan sát anh ấy đi ngang qua cổng trường, không dừng lại.",
+      "note": "过 guò chỉ đi qua mốc không gian; ref347, không dùng trợ từ kinh nghiệm guo ref351.",
+      "referenceIds": [
+        200,
+        495,
+        347,
+        108,
+        250,
+        401
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T01",
+      "unit": "R2-390-17",
+      "form": "出去",
+      "hanzi": "她跑出去了。",
+      "pinyinReference": "tā pǎo chūqù le",
+      "vi": "Cô ấy đã chạy ra ngoài.",
+      "contextVi": "Người nói ở trong phòng, cô ấy chạy ra ngoài, xa điểm quy chiếu.",
+      "note": "出 chỉ hướng ra; 去 chỉ rời xa điểm quy chiếu.",
+      "referenceIds": [
+        202,
+        414,
+        320,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T02",
+      "unit": "R2-390-17",
+      "form": "过来",
+      "hanzi": "请你走过来。",
+      "pinyinReference": "qǐng nǐ zǒu guòlái",
+      "vi": "Mời bạn đi sang đây.",
+      "contextVi": "Người nói đứng một bên, mời người nghe ở phía bên kia đi về phía mình.",
+      "note": "Đối chiếu ví dụ cũ 请你走过去。 khi điểm đến ở phía xa.",
+      "referenceIds": [
+        165,
+        146,
+        495,
+        348
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T03",
+      "unit": "R2-390-17",
+      "form": "回来",
+      "hanzi": "爸爸走回来了。",
+      "pinyinReference": "bàba zǒu huílái le",
+      "vi": "Bố đã đi bộ trở về đây.",
+      "contextVi": "Người nói ở nhà, bố đi bộ trở về nhà sau khi ra ngoài.",
+      "note": "回 chỉ trở lại nơi đã biết; 来 hướng về điểm quy chiếu.",
+      "referenceIds": [
+        3,
+        495,
+        361,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T04",
+      "unit": "R2-390-17",
+      "form": "回去",
+      "hanzi": "姐姐走回去了。",
+      "pinyinReference": "jiějie zǒu huíqù le",
+      "vi": "Chị gái đã đi bộ trở về chỗ đó.",
+      "contextVi": "Người nói ở lại nơi gặp mặt; chị gái đi bộ về nhà ở nơi khác.",
+      "note": "回 chỉ trở lại; 去 hướng ra xa điểm quy chiếu.",
+      "referenceIds": [
+        92,
+        495,
+        362,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T05",
+      "unit": "R2-390-17",
+      "form": "进来",
+      "hanzi": "老师走进来了。",
+      "pinyinReference": "lǎoshī zǒu jìnlái le",
+      "vi": "Thầy/cô giáo đã bước vào đây.",
+      "contextVi": "Người nói đang ở trong lớp; giáo viên từ ngoài bước vào.",
+      "note": "进 chỉ vào trong; 来 hướng về điểm quy chiếu.",
+      "referenceIds": [
+        107,
+        495,
+        372,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T06",
+      "unit": "R2-390-17",
+      "form": "进去",
+      "hanzi": "孩子跑进去了。",
+      "pinyinReference": "háizi pǎo jìnqù le",
+      "vi": "Đứa trẻ đã chạy vào trong.",
+      "contextVi": "Người nói ở bên ngoài phòng; đứa trẻ chạy vào phòng, xa điểm quy chiếu.",
+      "note": "进 chỉ vào trong; 去 hướng ra xa điểm quy chiếu.",
+      "referenceIds": [
+        68,
+        414,
+        373,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T07",
+      "unit": "R2-390-17",
+      "form": "起来",
+      "hanzi": "孩子坐起来了。",
+      "pinyinReference": "háizi zuò qǐlái le",
+      "vi": "Đứa trẻ đã ngồi dậy.",
+      "contextVi": "Đứa trẻ đang nằm trên giường rồi nâng thân người lên thành tư thế ngồi.",
+      "note": "Chuyển động nâng thân người lên, không phải nghĩa bắt đầu hoạt động; không tạo 起去.",
+      "referenceIds": [
+        68,
+        298,
+        418,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T08",
+      "unit": "R2-390-17",
+      "form": "上来",
+      "hanzi": "你走上来吧。",
+      "pinyinReference": "nǐ zǒu shànglái ba",
+      "vi": "Bạn đi bộ lên đây nhé.",
+      "contextVi": "Người nói ở tầng trên, người nghe ở tầng dưới; mời người nghe đi lên phía mình.",
+      "note": "上 chỉ lên cao, 来 hướng về điểm quy chiếu.",
+      "referenceIds": [
+        146,
+        495,
+        425,
+        4
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T09",
+      "unit": "R2-390-17",
+      "form": "上去",
+      "hanzi": "妹妹走上去了。",
+      "pinyinReference": "mèimei zǒu shàngqù le",
+      "vi": "Em gái đã đi bộ lên trên đó.",
+      "contextVi": "Người nói ở tầng dưới, em gái đi lên tầng trên, rời xa vị trí người nói.",
+      "note": "上 chỉ lên cao, 去 hướng ra xa điểm quy chiếu.",
+      "referenceIds": [
+        123,
+        495,
+        427,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T10",
+      "unit": "R2-390-17",
+      "form": "下来",
+      "hanzi": "弟弟跑下来了。",
+      "pinyinReference": "dìdi pǎo xiàlái le",
+      "vi": "Em trai đã chạy xuống đây.",
+      "contextVi": "Người nói ở tầng dưới, em trai chạy từ tầng trên xuống phía người nói.",
+      "note": "下 chỉ xuống thấp, 来 hướng về điểm quy chiếu.",
+      "referenceIds": [
+        32,
+        414,
+        458,
+        108
+      ],
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-17-T11",
+      "unit": "R2-390-17",
+      "form": "下去",
+      "hanzi": "他走下去了。",
+      "pinyinReference": "tā zǒu xiàqù le",
+      "vi": "Anh ấy đã đi bộ xuống dưới đó.",
+      "contextVi": "Người nói ở tầng trên, anh ấy đi xuống tầng dưới, xa điểm quy chiếu.",
+      "note": "下 chỉ xuống thấp, 去 hướng ra xa điểm quy chiếu; không phải nghĩa tiếp tục.",
+      "referenceIds": [
+        200,
+        495,
+        460,
+        108
+      ],
+      "mode": "unscored-candidate"
+    }
+  ],
+  "policy": {
+    "meaning": "physical-direction-only",
+    "referencePoint": "speaker or contextually selected point of view; 起来 upward movement not necessarily toward speaker",
+    "pinyin": "reference-token projection only; preserve neutral-tone variants for later orthography/audio review",
+    "excluded": [
+      "起去",
+      "non-directional meanings",
+      "absolute object-order grading rules",
+      "ref351 过 guo experiential",
+      "ref660 过去 noun",
+      "ref486 站 station vs ref966 stand",
+      "level3+ words in Chinese examples"
+    ],
+    "review": "same-session AI candidate; independent review, source authority, rights, audio and explicit import decision pending"
+  },
+  "externalEvidence": [
+    {
+      "url": "https://yyyj.cbpt.cnki.net/portal/journal/portal/client/paper/b5f5cb3986b671ce30626ec5708cbc80",
+      "access": "opened HTML abstract and notes only",
+      "finding": "刘月华 1988: contextual reference point may be speaker or narrated person/object/place; no full text access."
+    },
+    {
+      "url": "https://ccss.cbpt.cnki.net/portal/journal/portal/client/paper/055a211411cd282722dde1964e041b7a",
+      "access": "search excerpt; direct open failed",
+      "finding": "封帆 2010: 起来 can indicate physical displacement or extended aspectual meaning."
+    },
+    {
+      "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001272001",
+      "access": "search excerpt; direct open failed",
+      "finding": "翟英华 2008: directional meaning is primary; different groups have different grammatical features."
+    }
+  ]
+}

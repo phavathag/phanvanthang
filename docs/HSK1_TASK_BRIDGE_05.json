@@ -1,0 +1,569 @@
+{
+  "format": "pvt-hsk1-task-bridge-05-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activityId": "CT07",
+  "titleVi": "Hỏi dự định sau giờ học và đọc lịch",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "taskPdfPage": 8,
+    "taskPrintedPage": 5,
+    "taskGroup": 13,
+    "grammarPdfPages": [
+      386,
+      387,
+      388
+    ],
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "comparisonPins": [
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_01.json",
+        "gitBlob": "5fe12fff3a1313e8ed3185868f4f9bd80c55f9d2237c9a1b929505456166fabb"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_02.json",
+        "gitBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_03.json",
+        "gitBlob": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_04.json",
+        "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_02.json",
+        "gitBlob": "8da94e84366a3f3b879fbb3e7648f0ea0ef07a78e4136b75ba74bf940713c468"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_03.json",
+        "gitBlob": "4fad866af7227723d50c005e4445a77f0029e094bfcb20d32934da67ecde09be"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_02.json",
+        "gitBlob": "0884de7676d641caef3a4c529312bed9c8283570c46906a714899d56bf825253"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_03.json",
+        "gitBlob": "4101b0cf2fe1de785103f975a53886028dffc627d506a34662fcf2b88f28fed5"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_04.json",
+        "gitBlob": "cafabafe3edacecad6b5358547ae01026ee3369e8536e1840a720655d6aa31a6"
+      }
+    ]
+  },
+  "scenarioRuleVi": "Hai bạn cùng lớp nói về dự định sau tiết học cuối của một ngày giả định. Lịch chung ghi lớp kết thúc lúc 3 giờ chiều. Mỗi thẻ riêng ghi một hoạt động có địa điểm/đích đến và một giờ muốn xuất phát từ trường. Không phải giờ chiếu phim, giờ mua sách, lịch hẹn chắc chắn hoặc lịch thực tế. Cả hai đều biết giờ tan lớp, nhưng người hỏi chưa biết dự định trên thẻ.",
+  "roleInstructionVi": "Đọc lịch chung trước. Người tổ chức chọn kín một thẻ A–D, tránh thứ tự cố định; chỉ người đáp đọc thẻ, người hỏi không nhìn mã, dữ kiện hoặc mẫu. Hỏi Q1 trước để biết hoạt động và địa điểm, Q2 sau để hỏi giờ muốn đi tới nơi vừa nêu. Người đáp chỉ nêu hoạt động/địa điểm ở Q1, chưa nói giờ; Q2 nêu cả buổi và giờ theo yêu cầu riêng. Nếu Q1 chưa rõ đích đến, làm rõ trước Q2 và ghi nhận trợ giúp. Ghi hoạt động, buổi và giờ thực sự nghe được bằng tiếng Việt, Pinyin hoặc Hán tự trước khi mở thẻ; phân biệt nghe được, suy ra, chưa rõ. Gợi ý đúng vai khi cần, ghi thời điểm trợ giúp. Sau đó mới xem thẻ và mẫu để đối chiếu; không sửa phần ghi trước, không chấm điểm, không ép nói nguyên văn.",
+  "vocabulary": [
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "你",
+      "officialSerial": 146,
+      "pdfPage": 83,
+      "pinyin": "nǐ",
+      "cedictLine": 7533,
+      "cedictReading": "ni3",
+      "meaningVi": "bạn"
+    },
+    {
+      "hanzi": "下课",
+      "officialSerial": 228,
+      "pdfPage": 85,
+      "pinyin": "xiàkè",
+      "cedictLine": 2070,
+      "cedictReading": "xia4 ke4",
+      "meaningVi": "tan tiết học, kết thúc giờ học"
+    },
+    {
+      "hanzi": "后",
+      "officialSerial": 80,
+      "pdfPage": 81,
+      "pinyin": "hòu",
+      "cedictLine": 40089,
+      "cedictReading": "hou4",
+      "meaningVi": "sau (mốc thời gian)"
+    },
+    {
+      "hanzi": "想",
+      "officialSerial": 233,
+      "pdfPage": 85,
+      "pinyin": "xiǎng",
+      "cedictLine": 42623,
+      "cedictReading": "xiang3",
+      "meaningVi": "muốn, có ý định"
+    },
+    {
+      "hanzi": "做",
+      "officialSerial": 299,
+      "pdfPage": 87,
+      "pinyin": "zuò",
+      "cedictLine": 9180,
+      "cedictReading": "zuo4",
+      "meaningVi": "làm"
+    },
+    {
+      "hanzi": "什么",
+      "officialSerial": 182,
+      "pdfPage": 84,
+      "pinyin": "shénme",
+      "cedictLine": 6044,
+      "cedictReading": "shen2 me5",
+      "meaningVi": "gì"
+    },
+    {
+      "hanzi": "去",
+      "officialSerial": 167,
+      "pdfPage": 84,
+      "pinyin": "qù",
+      "cedictLine": 18111,
+      "cedictReading": "qu4",
+      "meaningVi": "đi"
+    },
+    {
+      "hanzi": "几",
+      "officialSerial": 85,
+      "pdfPage": 82,
+      "pinyin": "jǐ",
+      "cedictLine": 38273,
+      "cedictReading": "ji3",
+      "meaningVi": "mấy"
+    },
+    {
+      "hanzi": "点",
+      "officialSerial": 33,
+      "pdfPage": 80,
+      "pinyin": "diǎn",
+      "cedictLine": 124758,
+      "cedictReading": "dian3",
+      "meaningVi": "giờ"
+    },
+    {
+      "hanzi": "下午",
+      "officialSerial": 229,
+      "pdfPage": 85,
+      "pinyin": "xiàwǔ",
+      "cedictLine": 1930,
+      "cedictReading": "xia4 wu3",
+      "meaningVi": "buổi chiều"
+    },
+    {
+      "hanzi": "三",
+      "officialSerial": 173,
+      "pdfPage": 84,
+      "pinyin": "sān",
+      "cedictLine": 1189,
+      "cedictReading": "san1",
+      "meaningVi": "ba"
+    },
+    {
+      "hanzi": "四",
+      "officialSerial": 198,
+      "pdfPage": 84,
+      "pinyin": "sì",
+      "cedictLine": 23761,
+      "cedictReading": "si4",
+      "meaningVi": "bốn"
+    },
+    {
+      "hanzi": "五",
+      "officialSerial": 223,
+      "pdfPage": 85,
+      "pinyin": "wǔ",
+      "cedictLine": 4984,
+      "cedictReading": "wu3",
+      "meaningVi": "năm"
+    },
+    {
+      "hanzi": "书店",
+      "officialSerial": 191,
+      "pdfPage": 84,
+      "pinyin": "shūdiàn",
+      "cedictLine": 54599,
+      "cedictReading": "shu1 dian4",
+      "meaningVi": "hiệu sách"
+    },
+    {
+      "hanzi": "买",
+      "officialSerial": 116,
+      "pdfPage": 82,
+      "pinyin": "mǎi",
+      "cedictLine": 103705,
+      "cedictReading": "mai3",
+      "meaningVi": "mua"
+    },
+    {
+      "hanzi": "书",
+      "officialSerial": 190,
+      "pdfPage": 84,
+      "pinyin": "shū",
+      "cedictLine": 54575,
+      "cedictReading": "shu1",
+      "meaningVi": "sách"
+    },
+    {
+      "hanzi": "电影院",
+      "officialSerial": 38,
+      "pdfPage": 80,
+      "pinyin": "diànyǐngyuàn",
+      "cedictLine": 117343,
+      "cedictReading": "dian4 ying3 yuan4",
+      "meaningVi": "rạp chiếu phim"
+    },
+    {
+      "hanzi": "看",
+      "officialSerial": 99,
+      "pdfPage": 82,
+      "pinyin": "kàn",
+      "cedictLine": 78396,
+      "cedictReading": "kan4",
+      "meaningVi": "xem (trong 看电影)"
+    },
+    {
+      "hanzi": "电影",
+      "officialSerial": 37,
+      "pdfPage": 80,
+      "pinyin": "diànyǐng",
+      "cedictLine": 117333,
+      "cedictReading": "dian4 ying3",
+      "meaningVi": "phim"
+    }
+  ],
+  "sharedSchedule": {
+    "id": "CT07-S0",
+    "line": {
+      "zh": "下午三点下课。",
+      "pinyin": "Xiàwǔ sān diǎn xiàkè.",
+      "meaningVi": "Tan tiết học cuối lúc 3 giờ chiều (theo quy ước tình huống).",
+      "tokens": [
+        "下午",
+        "三",
+        "点",
+        "下课"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "CT07-Q1",
+      "purpose": "retrieve-activity",
+      "line": {
+        "zh": "你下课后想做什么？",
+        "pinyin": "Nǐ xiàkè hòu xiǎng zuò shénme?",
+        "meaningVi": "Bạn muốn làm gì sau giờ học?",
+        "tokens": [
+          "你",
+          "下课",
+          "后",
+          "想",
+          "做",
+          "什么"
+        ]
+      }
+    },
+    {
+      "id": "CT07-Q2",
+      "purpose": "retrieve-departure",
+      "line": {
+        "zh": "你想几点去？",
+        "pinyin": "Nǐ xiǎng jǐ diǎn qù?",
+        "meaningVi": "Bạn muốn đi lúc mấy giờ?",
+        "tokens": [
+          "你",
+          "想",
+          "几",
+          "点",
+          "去"
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "A",
+      "activity": "bookshop",
+      "departure": "four",
+      "rows": [
+        {
+          "kind": "activity",
+          "line": {
+            "zh": "去书店买书",
+            "pinyin": "Qù shūdiàn mǎi shū",
+            "meaningVi": "đi hiệu sách mua sách",
+            "tokens": [
+              "去",
+              "书店",
+              "买",
+              "书"
+            ]
+          }
+        },
+        {
+          "kind": "departure",
+          "line": {
+            "zh": "下午四点",
+            "pinyin": "Xiàwǔ sì diǎn",
+            "meaningVi": "4 giờ chiều",
+            "tokens": [
+              "下午",
+              "四",
+              "点"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT07-Q1",
+          "line": {
+            "zh": "我想去书店买书。",
+            "pinyin": "Wǒ xiǎng qù shūdiàn mǎi shū.",
+            "meaningVi": "Tôi muốn đi hiệu sách mua sách.",
+            "tokens": [
+              "我",
+              "想",
+              "去",
+              "书店",
+              "买",
+              "书"
+            ]
+          }
+        },
+        {
+          "questionId": "CT07-Q2",
+          "line": {
+            "zh": "我想下午四点去。",
+            "pinyin": "Wǒ xiǎng xiàwǔ sì diǎn qù.",
+            "meaningVi": "Tôi muốn đi lúc 4 giờ chiều.",
+            "tokens": [
+              "我",
+              "想",
+              "下午",
+              "四",
+              "点",
+              "去"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "activity": "bookshop",
+      "departure": "five",
+      "rows": [
+        {
+          "kind": "activity",
+          "line": {
+            "zh": "去书店买书",
+            "pinyin": "Qù shūdiàn mǎi shū",
+            "meaningVi": "đi hiệu sách mua sách",
+            "tokens": [
+              "去",
+              "书店",
+              "买",
+              "书"
+            ]
+          }
+        },
+        {
+          "kind": "departure",
+          "line": {
+            "zh": "下午五点",
+            "pinyin": "Xiàwǔ wǔ diǎn",
+            "meaningVi": "5 giờ chiều",
+            "tokens": [
+              "下午",
+              "五",
+              "点"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT07-Q1",
+          "line": {
+            "zh": "我想去书店买书。",
+            "pinyin": "Wǒ xiǎng qù shūdiàn mǎi shū.",
+            "meaningVi": "Tôi muốn đi hiệu sách mua sách.",
+            "tokens": [
+              "我",
+              "想",
+              "去",
+              "书店",
+              "买",
+              "书"
+            ]
+          }
+        },
+        {
+          "questionId": "CT07-Q2",
+          "line": {
+            "zh": "我想下午五点去。",
+            "pinyin": "Wǒ xiǎng xiàwǔ wǔ diǎn qù.",
+            "meaningVi": "Tôi muốn đi lúc 5 giờ chiều.",
+            "tokens": [
+              "我",
+              "想",
+              "下午",
+              "五",
+              "点",
+              "去"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "activity": "cinema",
+      "departure": "four",
+      "rows": [
+        {
+          "kind": "activity",
+          "line": {
+            "zh": "去电影院看电影",
+            "pinyin": "Qù diànyǐngyuàn kàn diànyǐng",
+            "meaningVi": "đi rạp chiếu phim xem phim",
+            "tokens": [
+              "去",
+              "电影院",
+              "看",
+              "电影"
+            ]
+          }
+        },
+        {
+          "kind": "departure",
+          "line": {
+            "zh": "下午四点",
+            "pinyin": "Xiàwǔ sì diǎn",
+            "meaningVi": "4 giờ chiều",
+            "tokens": [
+              "下午",
+              "四",
+              "点"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT07-Q1",
+          "line": {
+            "zh": "我想去电影院看电影。",
+            "pinyin": "Wǒ xiǎng qù diànyǐngyuàn kàn diànyǐng.",
+            "meaningVi": "Tôi muốn đi rạp chiếu phim xem phim.",
+            "tokens": [
+              "我",
+              "想",
+              "去",
+              "电影院",
+              "看",
+              "电影"
+            ]
+          }
+        },
+        {
+          "questionId": "CT07-Q2",
+          "line": {
+            "zh": "我想下午四点去。",
+            "pinyin": "Wǒ xiǎng xiàwǔ sì diǎn qù.",
+            "meaningVi": "Tôi muốn đi lúc 4 giờ chiều.",
+            "tokens": [
+              "我",
+              "想",
+              "下午",
+              "四",
+              "点",
+              "去"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "activity": "cinema",
+      "departure": "five",
+      "rows": [
+        {
+          "kind": "activity",
+          "line": {
+            "zh": "去电影院看电影",
+            "pinyin": "Qù diànyǐngyuàn kàn diànyǐng",
+            "meaningVi": "đi rạp chiếu phim xem phim",
+            "tokens": [
+              "去",
+              "电影院",
+              "看",
+              "电影"
+            ]
+          }
+        },
+        {
+          "kind": "departure",
+          "line": {
+            "zh": "下午五点",
+            "pinyin": "Xiàwǔ wǔ diǎn",
+            "meaningVi": "5 giờ chiều",
+            "tokens": [
+              "下午",
+              "五",
+              "点"
+            ]
+          }
+        }
+      ],
+      "models": [
+        {
+          "questionId": "CT07-Q1",
+          "line": {
+            "zh": "我想去电影院看电影。",
+            "pinyin": "Wǒ xiǎng qù diànyǐngyuàn kàn diànyǐng.",
+            "meaningVi": "Tôi muốn đi rạp chiếu phim xem phim.",
+            "tokens": [
+              "我",
+              "想",
+              "去",
+              "电影院",
+              "看",
+              "电影"
+            ]
+          }
+        },
+        {
+          "questionId": "CT07-Q2",
+          "line": {
+            "zh": "我想下午五点去。",
+            "pinyin": "Wǒ xiǎng xiàwǔ wǔ diǎn qù.",
+            "meaningVi": "Tôi muốn đi lúc 5 giờ chiều.",
+            "tokens": [
+              "我",
+              "想",
+              "下午",
+              "五",
+              "点",
+              "去"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

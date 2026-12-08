@@ -1,0 +1,214 @@
+{
+  "format": "pvt-hsk2-result-negation-supplement-v1",
+  "status": "same-session-candidate-not-imported",
+  "reviewType": "same-session-ai",
+  "priorExposure": true,
+  "approved": false,
+  "scorePolicy": "none",
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfPage": 390,
+    "printedPage": 387,
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "vocabSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "hsk1ReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "hsk2ReferenceSha256": "36a774da43e4e7204938be1ba7a64803733517cfcc9df195adeacffaa8a2d622",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "gitPins": [
+      {
+        "path": "docs/HSK2_GRAMMAR_REVERSE.json",
+        "sha": "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_GAP_BATCH_01.json",
+        "sha": "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_GAP_BATCH_02.json",
+        "sha": "1bc6ba038a35ccf697cce4959a0aec4266d761d09bb5b864c467ec4ef610cd85"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_GAP_BATCH_03.json",
+        "sha": "8e53fc1f696efb3f095287a2fd64bf691601e73c70f5c70e1f220d2d7e455066"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_TRANSFER_REVIEW.json",
+        "sha": "3001d68d5800841d7b64dfea646117173481c9460d64b74ad32cb4e0c0140578"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_PARTIAL_REVIEW_01.json",
+        "sha": "7f734afc8304ecd10bb308f477f150c2508a753144636976b10fe2082441151a"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_PARTIAL_REVIEW_02.json",
+        "sha": "9c0a801fe2aca2e1e07d161915dff16904b844065f4fc99c6e8bfbcd46147aa3"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_DIRECT_REVIEW_01.json",
+        "sha": "fe9887d55594c55c1279a2c69fb66673c001a5452307ca265826cd9b3a87662f"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_DIRECT_REVIEW_02.json",
+        "sha": "670922ba7db6f2202c9847987ce758cdc49bb9a1aea17ea16da5b16764259071"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_AABB_EVIDENCE.json",
+        "sha": "8f7bb937d68547a246582cc1c77d2c57e1cd0e1060d7eb489df2528af902b380"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_INDEXED_SENSE_EVIDENCE.json",
+        "sha": "5a8f07fd812ce3018877ab2d7e1c2d45c8801e060643cf2f9cf9a9669ccb85fa"
+      },
+      {
+        "path": "docs/HSK2_GAP_CONTEXT_REFINEMENT.json",
+        "sha": "64c04ef8ad67c2b3407e9f4ca27c4cfa9558ddd38e85991a43f77c59c5d248d6"
+      },
+      {
+        "path": "docs/HSK2_DIRECTIONAL_SUPPLEMENT.json",
+        "sha": "2bd4f655c3e254ec01aa38d7530c561182113fa456738123704742a1b9224dc5"
+      }
+    ]
+  },
+  "scope": {
+    "unit": "R2-390-14",
+    "forms": [
+      "错",
+      "懂",
+      "好",
+      "会",
+      "完"
+    ],
+    "refs": [
+      "HSK2-G49",
+      "HSK2-G50",
+      "HSK2-G51"
+    ],
+    "pattern": "negative-actual-event-with-meiyou",
+    "limits": "Use the five PDF390 result forms only. Actual-event negation is not a universal rule for every potential, conditional, habitual, intention or other construction. Do not import other complement forms from older syllabi, apps or reference grammar. No new scored question."
+  },
+  "examples": [
+    {
+      "id": "R2-390-14-N01",
+      "unit": "R2-390-14",
+      "form": "错",
+      "formReferenceId": 326,
+      "sourceExampleId": "R2-390-14-P1",
+      "referenceIds": [
+        221,
+        122,
+        240,
+        326
+      ],
+      "hanzi": "我没有写错。",
+      "pinyinReference": "wǒ méiyǒu xiě cuò",
+      "vi": "Tôi không viết sai.",
+      "contextVi": "Người nói đã viết chữ được yêu cầu và đối chiếu với mẫu; chữ đã viết không sai.",
+      "interpretation": "nonoccurrence-of-error",
+      "note": "没有 phủ định kết quả sai, không phủ định riêng hành động viết. Chỉ trong ngữ cảnh đã cho mới biết người nói thực sự đã viết.",
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-14-N02",
+      "unit": "R2-390-14",
+      "form": "懂",
+      "formReferenceId": 337,
+      "sourceExampleId": "R2-390-14-P2",
+      "referenceIds": [
+        221,
+        122,
+        209,
+        337
+      ],
+      "hanzi": "我没有听懂。",
+      "pinyinReference": "wǒ méiyǒu tīng dǒng",
+      "vi": "Tôi đã nghe nhưng không hiểu.",
+      "contextVi": "Giáo viên vừa giải thích một lần; người nói đã nghe nhưng chưa hiểu nội dung giải thích đó.",
+      "interpretation": "result-not-achieved",
+      "note": "没有听懂 nói về kết quả của lần nghe cụ thể, không kết luận người nói luôn không có khả năng hiểu. Câu nguồn là câu hỏi về kết quả, không phải lời khẳng định đã hiểu.",
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-14-N03",
+      "unit": "R2-390-14",
+      "form": "好",
+      "formReferenceId": 71,
+      "sourceExampleId": "R2-390-14-P3",
+      "referenceIds": [
+        114,
+        122,
+        299,
+        71,
+        50
+      ],
+      "hanzi": "妈妈没有做好饭。",
+      "pinyinReference": "māma méiyǒu zuò hǎo fàn",
+      "vi": "Mẹ chưa nấu cơm xong.",
+      "contextVi": "Mẹ đã bắt đầu chuẩn bị bữa cơm; tại mốc được nói đến, bữa cơm chưa sẵn sàng để ăn.",
+      "interpretation": "result-not-achieved",
+      "note": "做好 trong tình huống chuẩn bị bữa ăn chỉ kết quả hoàn tất, sẵn sàng. Không mặc định mọi V+好 chỉ sự hoàn thành, cũng không đồng nhất với làm tốt trong mọi ngữ cảnh.",
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-14-N04",
+      "unit": "R2-390-14",
+      "form": "会",
+      "formReferenceId": 82,
+      "sourceExampleId": "R2-390-14-P4",
+      "referenceIds": [
+        3,
+        122,
+        367,
+        82,
+        221,
+        478
+      ],
+      "hanzi": "爸爸没有教会我游泳。",
+      "pinyinReference": "bàba méiyǒu jiāo huì wǒ yóuyǒng",
+      "vi": "Bố đã dạy tôi bơi, nhưng tôi vẫn chưa biết bơi.",
+      "contextVi": "Bố đã hướng dẫn tôi bơi trong một buổi; sau buổi đó tôi vẫn chưa tự bơi được.",
+      "interpretation": "result-not-achieved",
+      "note": "教+会 là kết quả người được dạy đạt kỹ năng; không suy ra người được dạy không thể học bơi sau này. Dùng 教 jiāo và 会 huì như hai tham chiếu thành tố, không tạo ID mới cho 教会, không nhầm danh từ jiàohuì.",
+      "mode": "unscored-candidate"
+    },
+    {
+      "id": "R2-390-14-N05",
+      "unit": "R2-390-14",
+      "form": "完",
+      "formReferenceId": 448,
+      "sourceExampleId": "R2-390-14-P5",
+      "referenceIds": [
+        221,
+        122,
+        42,
+        448,
+        279,
+        10,
+        190
+      ],
+      "hanzi": "我没有读完这本书。",
+      "pinyinReference": "wǒ méiyǒu dú wán zhè běn shū",
+      "vi": "Tôi chưa đọc xong quyển sách này.",
+      "contextVi": "Người nói đã đọc một phần quyển sách, nhưng chưa đến trang cuối ở mốc đang được kể.",
+      "interpretation": "result-not-achieved",
+      "note": "没有读完 phủ định việc đạt mốc đọc hết; không đồng nghĩa chưa đọc một trang nào. Ngữ cảnh xác định việc đọc đã diễn ra.",
+      "mode": "unscored-candidate"
+    }
+  ],
+  "externalEvidence": [
+    {
+      "url": "https://www.senmandarin.com/grammar/hsk-3-0/level-2/result-complements/",
+      "access": "search excerpt; direct open failed",
+      "finding": "Separates actual result negation from ability to reach a result."
+    },
+    {
+      "url": "https://flumi.io/grammar/zh/jieguo-buyu-dong-qingchu-cuo-zhu",
+      "access": "search excerpt; direct open failed",
+      "finding": "Distinguishes negated error result from no writing and actual noncomprehension from potential."
+    },
+    {
+      "url": "https://hsk.wordswing.com/grammar/result-complements/",
+      "access": "search excerpt; direct open failed",
+      "finding": "Lists five result forms and contrasts negative actual result with potential; its extra examples do not set the Project syllabus scope."
+    }
+  ]
+}

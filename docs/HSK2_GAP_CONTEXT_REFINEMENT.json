@@ -1,0 +1,269 @@
+{
+  "format": "pvt-hsk2-gap-editorial-candidate-v1",
+  "status": "same-session-candidate-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "reviewType": "same-session-ai",
+  "priorExposure": true,
+  "date": "2026-12-06",
+  "sources": {
+    "privateRawSha256": {
+      "vocab": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+      "hsk1": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+      "hsk2": "36a774da43e4e7204938be1ba7a64803733517cfcc9df195adeacffaa8a2d622",
+      "cedict": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c"
+    },
+    "gitPins": [
+      {
+        "path": "docs/HSK2_GRAMMAR_GAP_BATCH_01.json",
+        "sha": "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_GAP_BATCH_02.json",
+        "sha": "1bc6ba038a35ccf697cce4959a0aec4266d761d09bb5b864c467ec4ef610cd85"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_GAP_BATCH_03.json",
+        "sha": "8e53fc1f696efb3f095287a2fd64bf691601e73c70f5c70e1f220d2d7e455066"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_REVERSE.json",
+        "sha": "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_TRANSFER_REVIEW.json",
+        "sha": "3001d68d5800841d7b64dfea646117173481c9460d64b74ad32cb4e0c0140578"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_PARTIAL_REVIEW_01.json",
+        "sha": "7f734afc8304ecd10bb308f477f150c2508a753144636976b10fe2082441151a"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_PARTIAL_REVIEW_02.json",
+        "sha": "9c0a801fe2aca2e1e07d161915dff16904b844065f4fc99c6e8bfbcd46147aa3"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_DIRECT_REVIEW_01.json",
+        "sha": "fe9887d55594c55c1279a2c69fb66673c001a5452307ca265826cd9b3a87662f"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_DIRECT_REVIEW_02.json",
+        "sha": "670922ba7db6f2202c9847987ce758cdc49bb9a1aea17ea16da5b16764259071"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_AABB_EVIDENCE.json",
+        "sha": "8f7bb937d68547a246582cc1c77d2c57e1cd0e1060d7eb489df2528af902b380"
+      },
+      {
+        "path": "docs/HSK2_GRAMMAR_INDEXED_SENSE_EVIDENCE.json",
+        "sha": "5a8f07fd812ce3018877ab2d7e1c2d45c8801e060643cf2f9cf9a9669ccb85fa"
+      }
+    ],
+    "basis": "same-session targeted editorial review; PDF not reopened in this milestone; source scope and indexed meanings unchanged",
+    "citations": [
+      {
+        "key": "cedict",
+        "access": "local exact pinned bytes",
+        "locator": "lines 6051, 107983, 109722, 109854, 109884",
+        "finding": "Open-ended enumeration, manner deixis, continued intention and discourse continuation; dictionary definitions are not official HSK sense-index keys."
+      },
+      {
+        "key": "wang2022",
+        "url": "https://www.sohu.com/a/544251315_121124334",
+        "access": "opened HTML",
+        "locator": "王世凯, 语言教学与研究 2022(1), introduction and discussion of proximity",
+        "finding": "Distinguishes manner/state deixis and contextual proximity; do not reduce all uses to physical distance."
+      },
+      {
+        "key": "moe-haishi",
+        "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=80071&q=1&word=%E9%82%84",
+        "access": "search excerpt; direct open failed",
+        "finding": "Continued state, alternative and suggestion distinguished; not a key for numbered HSK senses."
+      },
+      {
+        "key": "moe-na",
+        "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=2930&q=1&word=%E9%82%A3",
+        "access": "search excerpt",
+        "finding": "Distinguishes demonstrative and discourse connective usage."
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "R2-389-10",
+      "sourceTarget": "这样 / 那样",
+      "sourceExampleIds": [
+        "R2-389-10-E1",
+        "R2-389-10-E2"
+      ],
+      "beforeCheck": {
+        "prompt": "Hai ví dụ khác nhau chủ yếu ở đâu?",
+        "choices": [
+          "Số lượng người viết",
+          "Cách thức được chỉ ra và lời yêu cầu",
+          "Thời gian viết"
+        ],
+        "answer": 1,
+        "feedback": "这样/那样 quy chiếu cách thức; 别 tạo lời ngăn cấm ở ví dụ thứ hai."
+      },
+      "issue": "Cặp cũ thay đổi cả đại từ chỉ cách thức và việc có 别, khiến hai chức năng bị trộn. Giữ cùng hành vi hướng dẫn trong hai tình huống riêng; câu cũ vẫn hợp ngữ pháp.",
+      "contextVi": [
+        "E1: Giáo viên đang làm mẫu cách viết và yêu cầu học sinh làm theo mẫu này.",
+        "E2: Giáo viên chỉ vào một mẫu khác đã nhắc tới và yêu cầu học sinh viết theo mẫu đó."
+      ],
+      "replacementExample": {
+        "id": "R2-389-10-E2",
+        "hanzi": "你那样写。",
+        "pinyinReference": "Nǐ nàyàng xiě.",
+        "vi": "Bạn viết như thế kia.",
+        "referenceIds": [
+          146,
+          407,
+          240
+        ]
+      },
+      "proposedCheck": {
+        "prompt": "Trong hai tình huống hướng dẫn trên, 这样 và 那样 khác nhau ở điểm nào?",
+        "choices": [
+          "Cách viết mà người nói đang chỉ ra",
+          "Câu thứ hai có lời cấm",
+          "Số lượng người viết"
+        ],
+        "answer": 0,
+        "feedback": "这样 chỉ cách đang làm mẫu; 那样 chỉ cách ở mẫu khác đã được nhắc tới. Cả hai câu đều dùng như lời hướng dẫn trong ngữ cảnh đã cho. Không suy rằng 这样/那样 luôn phân biệt khoảng cách vật lý."
+      },
+      "disposition": "candidate-needs-independent-review",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "R2-389-45",
+      "sourceTarget": "那",
+      "sourceExampleIds": [
+        "R2-389-45-E1"
+      ],
+      "beforeCheck": {
+        "prompt": "那 trong lời đáp có chức năng gì?",
+        "choices": [
+          "Chỉ một người ở xa",
+          "Nối với tình huống trước để đề xuất phương án",
+          "Hỏi địa điểm"
+        ],
+        "answer": 1,
+        "feedback": "那 chuyển ý từ lời trước sang quyết định; ví dụ là lời đáp giả định."
+      },
+      "issue": "Câu trả lời có 好 và 那 nhưng thiếu lời trước. Bổ sung tình huống không thay chữ Hán hoặc ID.",
+      "contextVi": [
+        "Một người vừa đề nghị hai người đi ăn cơm vì đã đến giờ ăn. Người nói đồng ý và đáp bằng câu đã cho."
+      ],
+      "replacementExample": null,
+      "proposedCheck": {
+        "prompt": "Trong lời đáp sau đề nghị đi ăn, 那 có chức năng gì?",
+        "choices": [
+          "Chỉ một người ở xa",
+          "Tiếp nối ý của lời trước để đưa ra quyết định",
+          "Hỏi địa điểm"
+        ],
+        "answer": 1,
+        "feedback": "那 ở đầu lời đáp có nghĩa gần với 'vậy thì', nối tình huống vừa nêu với quyết định đi ăn. Không phải đại từ chỉ người trong câu này."
+      },
+      "disposition": "candidate-needs-independent-review",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "R2-389-35",
+      "sourceTarget": "还是¹",
+      "sourceExampleIds": [
+        "R2-389-35-E1"
+      ],
+      "beforeCheck": {
+        "prompt": "Với ngữ cảnh được nêu, người nói muốn gì?",
+        "choices": [
+          "Hỏi người nghe có đi hay không",
+          "Xác nhận đã đi xong",
+          "Vẫn giữ ý định đi dù có lời khuyên khác"
+        ],
+        "answer": 2,
+        "feedback": "还是 ở đây làm phó từ trước 想去; không nối hai vế lựa chọn."
+      },
+      "issue": "Prompt cũ nhắc đến ngữ cảnh nằm trong rule, không hiện trong bản B. Nghĩa duy trì ý định không tự nó xác minh chỉ số ¹.",
+      "contextVi": [
+        "Ban đầu người nói muốn đi. Bạn của người nói khuyên nên ở nhà. Sau khi cân nhắc, người nói đáp bằng câu đã cho."
+      ],
+      "replacementExample": null,
+      "proposedCheck": {
+        "prompt": "Sau khi nghe lời khuyên ở nhà, người nói muốn gì?",
+        "choices": [
+          "Hỏi người nghe có đi hay không",
+          "Xác nhận đã đi xong",
+          "Vẫn muốn đi dù đã nghe lời khuyên ở nhà"
+        ],
+        "answer": 2,
+        "feedback": "Trong tình huống này, 还是 trước 想去 cho biết ý định vẫn được giữ. Không phải 还是 nối hai phương án trong câu hỏi. Cách dùng này chưa xác định toàn bộ phạm vi chỉ số ¹."
+      },
+      "disposition": "candidate-needs-independent-review",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "R2-390-07",
+      "sourceTarget": "什么的",
+      "sourceExampleIds": [
+        "R2-390-07-E1"
+      ],
+      "beforeCheck": {
+        "prompt": "Danh sách đồ mua có nhất thiết đầy đủ không?",
+        "choices": [
+          "Chỉ mua nước",
+          "Chỉ mua táo",
+          "Không; còn có thể có những thứ tương tự"
+        ],
+        "answer": 2,
+        "feedback": "什么的 cho biết danh sách chưa liệt kê hết; không suy cụ thể còn mua gì."
+      },
+      "issue": "Lời giải cũ nói danh sách chưa liệt kê hết. Cần tránh suy ra sự tồn tại chắc chắn của một món khác hoặc một số lượng cụ thể; đây là làm rõ lời giải, không khẳng định đáp án cũ sai.",
+      "contextVi": [
+        "Người nói kể vài ví dụ về những thứ mình mua, không đưa ra bảng kê đầy đủ."
+      ],
+      "replacementExample": null,
+      "proposedCheck": {
+        "prompt": "Cách nói 什么的 có giới hạn danh sách chỉ ở táo và nước không?",
+        "choices": [
+          "Có, chắc chắn chỉ có táo và nước",
+          "Chỉ mua nước",
+          "Không; đây là cách nêu ví dụ, có thể còn đồ tương tự"
+        ],
+        "answer": 2,
+        "feedback": "什么的 làm danh sách có tính mở, gần nghĩa 'vân vân, những thứ tương tự'. Câu không cho biết thêm món nào hoặc số lượng bao nhiêu; không khẳng định chắc chắn đã mua thêm món khác."
+      },
+      "disposition": "candidate-needs-independent-review",
+      "scorePolicy": "none"
+    }
+  ],
+  "unmodifiedGapIds": [
+    "R2-389-08",
+    "R2-389-14",
+    "R2-389-15",
+    "R2-389-18",
+    "R2-389-19",
+    "R2-389-43",
+    "R2-391-06",
+    "R2-390-02",
+    "R2-390-04",
+    "R2-390-05",
+    "R2-390-06",
+    "R2-390-08",
+    "R2-390-10",
+    "R2-390-11",
+    "R2-390-12",
+    "R2-390-21",
+    "R2-391-02",
+    "R2-389-21",
+    "R2-389-33",
+    "R2-389-42",
+    "R2-389-55",
+    "R2-389-56",
+    "R2-390-24",
+    "R2-390-25",
+    "R2-391-10"
+  ],
+  "policy": "Do not alter pinned drafts or A/B/C projections. These proposed edits require independent review and an explicitly versioned future revision; no scoring or import."
+}

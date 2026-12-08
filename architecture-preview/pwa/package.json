@@ -1,0 +1,21 @@
+{
+  "name": "pvt-pwa-build",
+  "version": "0.2.0-dev.18.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.8",
+    "vite-plugin-pwa": "1.3.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": {
+        ".": "14.0.7",
+        "minimatch": "11.0.9"
+      }
+    }
+  }
+}

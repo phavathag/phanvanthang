@@ -1,0 +1,18 @@
+# HSK7–9 listening dialogue turns — private structural audit
+
+2026-12-07 · SCREEN ONLY / NOT APPROVED / NOT IMPORTED
+
+## Evidence
+HSK7–9 listening dialogue turn audit: exact private 123919-byte mock SHA-256 7db783ff0dfead67e84ecbf5e1c25d310092781ae5d81ac787b9e21e53d5b157 re-read; all nine listening part-2 dialogues across three exams contain 18 Chinese turns, 9 Pinyin turns, 18 Vietnamese turns. All 9 Pinyin role sequences retain only the second role; manual inspection confirms absent first utterances and shortened second utterances. All 9 Vietnamese role sequences match, not proof of translation completeness. Strict source-specific role-label parser (not general language parser or Pinyin/semantic/official scope validation); duplicate IDs/keys, malformed role labels, NFD/NFC, order and missing/tampered/symlink source checked, aggregate-only stdout; no private text or question IDs committed. Actual local Python 3.13.5 5/5 synthetic tests PASS, two pinned runs byte-identical report SHA-256 c53ebb8397728c41d4332bb9db9a26f581adf402031149092e076706ce3834fd; source hash unchanged. Exploratory all-section listing initially stopped on speaking section without parts; scoped audit runs successfully. Locally tested Git blobs c86bdda17043578ed1c72537e03c11901f910dda746e64467b140573e84f02ec (3871 bytes) and 875917b7b7abd2d533b31a96308ef6d27e25e67a50a8977edc236e5f9b68befc (4251 bytes) exactly match created blobs. Synthetic-only CI step added; exact parent 84cb19671d3a6840ca1351cd23af9cd342c32d24df80abf28c5e21e39928ad24 #666/#667 4/4 jobs success (test 146355846776/146355867775, browser 146355846998/146355868073); actual test logs both 231/231 core and five listening pilot tests. New exact CI pending, no cross-SHA PASS. Local Git DNS exit128, no full local React/browser/device/audio/IME run. Previous private speaking/listening overlays not available in this session, not changed or reverified. Runtime Dev.20.70, Blueprint/catalog/IDs/schema/FSRS/learner data/deps/candidate/main/production unchanged. No import/migrate/merge/deploy/approval, 0 VND. Next verify exact CI; prioritize full original-Hanzi transcription of both turns (including numbers/proper nouns), translation completeness and independent contextual review, retain prior overlays privately; physical-device and content-review gates remain.
+
+## Scope and interpretation
+The audit targets only part 2 of the listening section in the pinned reference, with exactly three two-role MCQs per exam. It recognizes the observed Chinese, Pinyin and Vietnamese speaker labels, normalizes Unicode and compares role sequences; it never derives a Pinyin transcription or judges pronunciation, translation adequacy, official level coverage, answer validity or rights. A role sequence can match even when words are missing. The source and learner data are read-only. Only aggregate counts are output; raw dialogues, keys, IDs and overlays remain private.
+
+## Reproduce privately
+
+```sh
+python3 -I -B -S scripts/audit-hsk79-dialogue-turns.py /private/hsk3_hsk7_9_mock_exams.json
+python3 -I -B -S tests/hsk79-dialogue-turns-test.py
+```
+
+Exit 0 means the structural screen ran, not that the reference passed review. Exit 2 blocks unknown/malformed/unpinned input. The parser is intentionally source-specific, not a generic dialogue parser; use trusted stationary files. CI executes only synthetic fixtures. Review both turns against the complete Chinese text and dictionary, without automatically changing or publishing any source. See [listening pilot](HSK79_LISTENING_PINYIN_PILOT.md) and [Pinyin length screening](HSK79_MOCK_PINYIN_SCREENING.md).

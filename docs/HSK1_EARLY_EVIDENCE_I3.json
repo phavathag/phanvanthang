@@ -1,0 +1,2380 @@
+{
+  "format": "pvt-hsk1-early-evidence-i3-v1",
+  "status": "author-evidence-audit-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "ba92418baf918f57a48a89dfe3313a6b40ae8e5b812242244e9fa5b50b06654a",
+  "sourceHashes": [
+    "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c"
+  ],
+  "projectionTransferFnv64": "97af057c58228f1d",
+  "pins": [
+    {
+      "path": "docs/HSK1_CURRICULUM_SEQUENCE.json",
+      "gitBlob": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e"
+    },
+    {
+      "path": "content/foundation.json",
+      "gitBlob": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_01.md",
+      "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_02.md",
+      "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_INVENTORY_AUDIT.json",
+      "gitBlob": "ec348ce1d5558e64c732749ad1240012448ff04b6210ad70625371987c752ed8"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_SOURCE_RECONCILIATION.json",
+      "gitBlob": "e583847f5c658ffdc72505a81c4845650e624f7a85b45be35f76984ccac7c7a2"
+    },
+    {
+      "path": "docs/HSK1_GRAMMAR_REVERSE.json",
+      "gitBlob": "6a6a377a3b06f8b6e6c1fdd7b36af1d7bfc240c11f509615ce9a066cad7339bd"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288"
+    },
+    {
+      "path": "architecture-preview/hanzi/prepare.mjs",
+      "gitBlob": "c126cb66ddddb0ebe8fcd9810e058c94954f9f380265aa5a25732b2db0b6ba33"
+    }
+  ],
+  "sourceMethod": "Exact Project source SHA-256 checked; physical pages 356-357, 377 and 386-387 rendered and inspected in author session; character numbers parsed from text, lexical surfaces extracted by coordinates on pages 80-87. Exact pinned repository bodies read through GitHub, reduced projection transferred with NFC code-point FNV-1a-64 equality. FNV is only a transfer check, not a cryptographic hash.",
+  "summary": {
+    "earlySessions": 10,
+    "recognitionOccurrences": 71,
+    "sharedWritingOccurrences": 50,
+    "wordLinks": 135,
+    "foundationGlyphScope": 32,
+    "entryOnlyWriting": 18,
+    "foundationDistinctGlyphs": 45,
+    "grammarCandidates": 8,
+    "undeclaredFutureTokens": 0,
+    "declaredFormulaSupportUses": 1,
+    "deferredSharedWritingNos": [
+      6,
+      12,
+      25,
+      75,
+      94
+    ]
+  },
+  "sessions": [
+    {
+      "session": "F01",
+      "recognition": [
+        {
+          "officialNumber": 15,
+          "hanzi": "不",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-bukeqi",
+              "hanzi": "不客气"
+            },
+            {
+              "path": "content/foundation.json",
+              "id": "f01-duibuqi",
+              "hanzi": "对不起"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 40,
+          "hanzi": "对",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-duibuqi",
+              "hanzi": "对不起"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 58,
+          "hanzi": "关",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-meiguanxi",
+              "hanzi": "没关系"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 65,
+          "hanzi": "好",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-nihao",
+              "hanzi": "你好"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 82,
+          "hanzi": "见",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-zaijian",
+              "hanzi": "再见"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 92,
+          "hanzi": "客",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-bukeqi",
+              "hanzi": "不客气"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 112,
+          "hanzi": "没",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-meiguanxi",
+              "hanzi": "没关系"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 126,
+          "hanzi": "你",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-nihao",
+              "hanzi": "你好"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 136,
+          "hanzi": "起",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-duibuqi",
+              "hanzi": "对不起"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 137,
+          "hanzi": "气",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-bukeqi",
+              "hanzi": "不客气"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 193,
+          "hanzi": "系",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-meiguanxi",
+              "hanzi": "没关系"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 202,
+          "hanzi": "谢",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-xiexie",
+              "hanzi": "谢谢"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 226,
+          "hanzi": "再",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-zaijian",
+              "hanzi": "再见"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 8,
+          "hanzi": "不",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-bukeqi",
+              "hanzi": "不客气"
+            },
+            {
+              "path": "content/foundation.json",
+              "id": "f01-duibuqi",
+              "hanzi": "对不起"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 15,
+          "hanzi": "对",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-duibuqi",
+              "hanzi": "对不起"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 28,
+          "hanzi": "好",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-nihao",
+              "hanzi": "你好"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 49,
+          "hanzi": "没",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-meiguanxi",
+              "hanzi": "没关系"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 53,
+          "hanzi": "你",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f01-nihao",
+              "hanzi": "你好"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    },
+    {
+      "session": "F02",
+      "recognition": [
+        {
+          "officialNumber": 84,
+          "hanzi": "叫",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-jiao",
+              "hanzi": "叫"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 117,
+          "hanzi": "名",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-mingzi",
+              "hanzi": "名字"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 171,
+          "hanzi": "他",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-ta-m",
+              "hanzi": "他"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 173,
+          "hanzi": "她",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-ta-f",
+              "hanzi": "她"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 186,
+          "hanzi": "我",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-wo",
+              "hanzi": "我"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 241,
+          "hanzi": "字",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-mingzi",
+              "hanzi": "名字"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 36,
+          "hanzi": "叫",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-jiao",
+              "hanzi": "叫"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 51,
+          "hanzi": "名",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-mingzi",
+              "hanzi": "名字"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 71,
+          "hanzi": "他",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-ta-m",
+              "hanzi": "他"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 72,
+          "hanzi": "她",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-ta-f",
+              "hanzi": "她"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 77,
+          "hanzi": "我",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-wo",
+              "hanzi": "我"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 99,
+          "hanzi": "字",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f02-mingzi",
+              "hanzi": "名字"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    },
+    {
+      "session": "F03",
+      "recognition": [
+        {
+          "officialNumber": 43,
+          "hanzi": "二",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-er",
+              "hanzi": "二"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 103,
+          "hanzi": "零",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-ling",
+              "hanzi": "零"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 147,
+          "hanzi": "三",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-san",
+              "hanzi": "三"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 169,
+          "hanzi": "四",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-si",
+              "hanzi": "四"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 187,
+          "hanzi": "五",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-wu",
+              "hanzi": "五"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 212,
+          "hanzi": "一",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-yi",
+              "hanzi": "一"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 18,
+          "hanzi": "二",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-er",
+              "hanzi": "二"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 59,
+          "hanzi": "三",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-san",
+              "hanzi": "三"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 69,
+          "hanzi": "四",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-si",
+              "hanzi": "四"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 78,
+          "hanzi": "五",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-wu",
+              "hanzi": "五"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 88,
+          "hanzi": "一",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f03-yi",
+              "hanzi": "一"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    },
+    {
+      "session": "F04",
+      "recognition": [
+        {
+          "officialNumber": 2,
+          "hanzi": "八",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-ba",
+              "hanzi": "八"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 87,
+          "hanzi": "九",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-jiu",
+              "hanzi": "九"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 104,
+          "hanzi": "六",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-liu",
+              "hanzi": "六"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 134,
+          "hanzi": "七",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-qi",
+              "hanzi": "七"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 155,
+          "hanzi": "十",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-shi",
+              "hanzi": "十"
+            },
+            {
+              "path": "content/foundation.json",
+              "id": "f04-shiyi",
+              "hanzi": "十一"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 2,
+          "hanzi": "八",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-ba",
+              "hanzi": "八"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 40,
+          "hanzi": "九",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-jiu",
+              "hanzi": "九"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 45,
+          "hanzi": "六",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-liu",
+              "hanzi": "六"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 55,
+          "hanzi": "七",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-qi",
+              "hanzi": "七"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 64,
+          "hanzi": "十",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f04-shi",
+              "hanzi": "十"
+            },
+            {
+              "path": "content/foundation.json",
+              "id": "f04-shiyi",
+              "hanzi": "十一"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    },
+    {
+      "session": "F05",
+      "recognition": [
+        {
+          "officialNumber": 3,
+          "hanzi": "爸",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-baba",
+              "hanzi": "爸爸"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 33,
+          "hanzi": "弟",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-didi",
+              "hanzi": "弟弟"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 51,
+          "hanzi": "哥",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-gege",
+              "hanzi": "哥哥"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 85,
+          "hanzi": "姐",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-jiejie",
+              "hanzi": "姐姐"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 105,
+          "hanzi": "妈",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-mama",
+              "hanzi": "妈妈"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 113,
+          "hanzi": "妹",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-meimei",
+              "hanzi": "妹妹"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 3,
+          "hanzi": "爸",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-baba",
+              "hanzi": "爸爸"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 20,
+          "hanzi": "哥",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-gege",
+              "hanzi": "哥哥"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 37,
+          "hanzi": "姐",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-jiejie",
+              "hanzi": "姐姐"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 46,
+          "hanzi": "妈",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f05-mama",
+              "hanzi": "妈妈"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    },
+    {
+      "session": "F06",
+      "recognition": [
+        {
+          "officialNumber": 42,
+          "hanzi": "儿",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-erzi",
+              "hanzi": "儿子"
+            },
+            {
+              "path": "content/foundation.json",
+              "id": "f06-nver",
+              "hanzi": "女儿"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 80,
+          "hanzi": "家",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-jia",
+              "hanzi": "家"
+            },
+            {
+              "path": "content/foundation.json",
+              "id": "f06-jiaren",
+              "hanzi": "家人"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 130,
+          "hanzi": "女",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-nver",
+              "hanzi": "女儿"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 131,
+          "hanzi": "朋",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-pengyou",
+              "hanzi": "朋友"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 144,
+          "hanzi": "人",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-jiaren",
+              "hanzi": "家人"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 179,
+          "hanzi": "同",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-tongxue",
+              "hanzi": "同学"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 207,
+          "hanzi": "学",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-tongxue",
+              "hanzi": "同学"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 219,
+          "hanzi": "友",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-pengyou",
+              "hanzi": "朋友"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 240,
+          "hanzi": "子",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-erzi",
+              "hanzi": "儿子"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 17,
+          "hanzi": "儿",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-erzi",
+              "hanzi": "儿子"
+            },
+            {
+              "path": "content/foundation.json",
+              "id": "f06-nver",
+              "hanzi": "女儿"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 34,
+          "hanzi": "家",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-jia",
+              "hanzi": "家"
+            },
+            {
+              "path": "content/foundation.json",
+              "id": "f06-jiaren",
+              "hanzi": "家人"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 57,
+          "hanzi": "人",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-jiaren",
+              "hanzi": "家人"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 74,
+          "hanzi": "同",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-tongxue",
+              "hanzi": "同学"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 85,
+          "hanzi": "学",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-tongxue",
+              "hanzi": "同学"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 97,
+          "hanzi": "子",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-erzi",
+              "hanzi": "儿子"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 98,
+          "hanzi": "女",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "content/foundation.json",
+              "id": "f06-nver",
+              "hanzi": "女儿"
+            }
+          ],
+          "evidenceKind": "foundation-generated-glyph-scope",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    },
+    {
+      "session": "D01",
+      "recognition": [
+        {
+          "officialNumber": 97,
+          "hanzi": "老",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-laoshi",
+              "hanzi": "老师"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 106,
+          "hanzi": "吗",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-ma",
+              "hanzi": "吗"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 111,
+          "hanzi": "么",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-shenme",
+              "hanzi": "什么"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 152,
+          "hanzi": "什",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-shenme",
+              "hanzi": "什么"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 153,
+          "hanzi": "生",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-xuesheng",
+              "hanzi": "学生"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 154,
+          "hanzi": "师",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-laoshi",
+              "hanzi": "老师"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 162,
+          "hanzi": "是",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-shi",
+              "hanzi": "是"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 47,
+          "hanzi": "吗",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-ma",
+              "hanzi": "吗"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 48,
+          "hanzi": "么",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-shenme",
+              "hanzi": "什么"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 62,
+          "hanzi": "什",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-shenme",
+              "hanzi": "什么"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 63,
+          "hanzi": "生",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-xuesheng",
+              "hanzi": "学生"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 66,
+          "hanzi": "是",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-01-shi",
+              "hanzi": "是"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    },
+    {
+      "session": "D02",
+      "recognition": [
+        {
+          "officialNumber": 64,
+          "hanzi": "汉",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-hanyu",
+              "hanzi": "汉语"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 120,
+          "hanzi": "那",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-na",
+              "hanzi": "那"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 164,
+          "hanzi": "书",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-shu",
+              "hanzi": "书"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 191,
+          "hanzi": "习",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-xuexi",
+              "hanzi": "学习"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 199,
+          "hanzi": "校",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-xuexiao",
+              "hanzi": "学校"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 222,
+          "hanzi": "语",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-hanyu",
+              "hanzi": "汉语"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 231,
+          "hanzi": "这",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-zhe",
+              "hanzi": "这"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 27,
+          "hanzi": "汉",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-hanyu",
+              "hanzi": "汉语"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 52,
+          "hanzi": "那",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-na",
+              "hanzi": "那"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 67,
+          "hanzi": "书",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-shu",
+              "hanzi": "书"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 80,
+          "hanzi": "习",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-xuexi",
+              "hanzi": "学习"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 91,
+          "hanzi": "语",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-hanyu",
+              "hanzi": "汉语"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 95,
+          "hanzi": "这",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_01.md",
+              "id": "hsk1-draft-02-zhe",
+              "hanzi": "这"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    },
+    {
+      "session": "D03",
+      "recognition": [
+        {
+          "officialNumber": 53,
+          "hanzi": "个",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-ge",
+              "hanzi": "个"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 79,
+          "hanzi": "几",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-ji",
+              "hanzi": "几"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 101,
+          "hanzi": "两",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-liang",
+              "hanzi": "两"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 220,
+          "hanzi": "有",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-you",
+              "hanzi": "有"
+            },
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-meiyou",
+              "hanzi": "没有"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 21,
+          "hanzi": "个",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-ge",
+              "hanzi": "个"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 33,
+          "hanzi": "几",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-ji",
+              "hanzi": "几"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 44,
+          "hanzi": "两",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-liang",
+              "hanzi": "两"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 90,
+          "hanzi": "有",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-you",
+              "hanzi": "有"
+            },
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-03-meiyou",
+              "hanzi": "没有"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    },
+    {
+      "session": "D04",
+      "recognition": [
+        {
+          "officialNumber": 66,
+          "hanzi": "号",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-hao",
+              "hanzi": "号"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 86,
+          "hanzi": "今",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-jintian",
+              "hanzi": "今天"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 118,
+          "hanzi": "明",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-mingtian",
+              "hanzi": "明天"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 135,
+          "hanzi": "期",
+          "sourcePdfPage": 356,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-xingqi",
+              "hanzi": "星期"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 176,
+          "hanzi": "天",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-jintian",
+              "hanzi": "今天"
+            },
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-mingtian",
+              "hanzi": "明天"
+            },
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-zuotian",
+              "hanzi": "昨天"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 204,
+          "hanzi": "星",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-xingqi",
+              "hanzi": "星期"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 225,
+          "hanzi": "月",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-yue",
+              "hanzi": "月"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        },
+        {
+          "officialNumber": 243,
+          "hanzi": "昨",
+          "sourcePdfPage": 357,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-zuotian",
+              "hanzi": "昨天"
+            }
+          ],
+          "evidenceKind": "word-occurrence",
+          "individualAssessment": null
+        }
+      ],
+      "writing": [
+        {
+          "officialNumber": 38,
+          "hanzi": "今",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-jintian",
+              "hanzi": "今天"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 73,
+          "hanzi": "天",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-jintian",
+              "hanzi": "今天"
+            },
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-mingtian",
+              "hanzi": "明天"
+            },
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-zuotian",
+              "hanzi": "昨天"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        },
+        {
+          "officialNumber": 92,
+          "hanzi": "月",
+          "sourcePdfPage": 377,
+          "wordRefs": [
+            {
+              "path": "docs/HSK1_DRAFT_BATCH_02.md",
+              "id": "hsk1-draft-04-yue",
+              "hanzi": "月"
+            }
+          ],
+          "evidenceKind": "entry-word-occurrence-only",
+          "individualAssessment": null,
+          "strokeOrderVerified": false,
+          "assetGeneratedByThisAudit": false
+        }
+      ]
+    }
+  ],
+  "grammarCandidates": [
+    {
+      "id": "EG01",
+      "session": "D01",
+      "checkpointId": "R1-386-30",
+      "sourceCategory": "语气助词 吗",
+      "sourcePdfPage": 386,
+      "historicalReverseState": "direct",
+      "historicalRefs": [
+        "HSK1-G37"
+      ],
+      "sourceRef": {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "id": "hsk1-draft-01-ma"
+      },
+      "hanzi": "你是学生吗？",
+      "tokenIds": [
+        146,
+        188,
+        248,
+        115,
+        "？"
+      ],
+      "declaredSupportNos": [],
+      "promptVi": "Trong câu này, 吗 có chức năng gì?",
+      "expectedVi": "Đánh dấu câu hỏi có/không ở cuối câu; chưa khẳng định người nghe là học sinh.",
+      "scenarioFact": null,
+      "modelAnswer": null,
+      "mode": "guided-written-grammar",
+      "hideExpectedUntilAttempt": true,
+      "scorePolicy": "none",
+      "audio": null,
+      "applied": false,
+      "actualLearnerEvidence": null
+    },
+    {
+      "id": "EG02",
+      "session": "D01",
+      "checkpointId": "R1-387-18",
+      "sourceCategory": "陈述句",
+      "sourcePdfPage": 387,
+      "historicalReverseState": "partial",
+      "historicalRefs": [
+        "HSK1-G50",
+        "HSK1-G51",
+        "HSK1-G52",
+        "HSK1-G53"
+      ],
+      "sourceRef": {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "id": "hsk1-draft-01-xuesheng"
+      },
+      "hanzi": "他是学生。",
+      "tokenIds": [
+        200,
+        188,
+        248,
+        "。"
+      ],
+      "declaredSupportNos": [],
+      "promptVi": "Câu này đang thông báo hay hỏi?",
+      "expectedVi": "Thông báo người được nhắc đến là học sinh; khác chức năng hỏi ở EG01, không chỉ dựa vào dấu câu.",
+      "scenarioFact": null,
+      "modelAnswer": null,
+      "mode": "guided-written-grammar",
+      "hideExpectedUntilAttempt": true,
+      "scorePolicy": "none",
+      "audio": null,
+      "applied": false,
+      "actualLearnerEvidence": null
+    },
+    {
+      "id": "EG03",
+      "session": "D01",
+      "checkpointId": "R1-387-19",
+      "sourceCategory": "是非问句",
+      "sourcePdfPage": 387,
+      "historicalReverseState": "direct",
+      "historicalRefs": [
+        "HSK1-G37"
+      ],
+      "sourceRef": {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "id": "hsk1-draft-01-ma"
+      },
+      "hanzi": "你是学生吗？",
+      "tokenIds": [
+        146,
+        188,
+        248,
+        115,
+        "？"
+      ],
+      "declaredSupportNos": [],
+      "promptVi": "Vai giả định cho biết rõ bạn không phải học sinh. Hãy trả lời câu hỏi.",
+      "expectedVi": "Có thể đáp 我不是学生。 Dữ kiện phủ định đã được cho, không suy rằng mọi giáo viên đều không phải học sinh. Chấp nhận câu tương đương.",
+      "scenarioFact": {
+        "isStudent": false
+      },
+      "modelAnswer": {
+        "hanzi": "我不是学生。",
+        "tokenIds": [
+          221,
+          13,
+          188,
+          248,
+          "。"
+        ],
+        "existingLineId": null
+      },
+      "mode": "guided-written-grammar",
+      "hideExpectedUntilAttempt": true,
+      "scorePolicy": "none",
+      "audio": null,
+      "applied": false,
+      "actualLearnerEvidence": null
+    },
+    {
+      "id": "EG04",
+      "session": "D01",
+      "checkpointId": "R1-387-24",
+      "sourceCategory": "“是”字句1",
+      "sourcePdfPage": 387,
+      "historicalReverseState": "direct",
+      "historicalRefs": [
+        "HSK1-G53"
+      ],
+      "sourceRef": {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "id": "hsk1-draft-01-shi"
+      },
+      "hanzi": "我是老师。",
+      "tokenIds": [
+        221,
+        188,
+        107,
+        "。"
+      ],
+      "declaredSupportNos": [],
+      "promptVi": "是 ở đây nối chủ thể với danh từ chỉ vai trò hay biểu thị sở hữu?",
+      "expectedVi": "Nối 我 với danh từ 老师 để xác định/phân loại vai trò; không biểu thị sở hữu.",
+      "scenarioFact": null,
+      "modelAnswer": null,
+      "mode": "guided-written-grammar",
+      "hideExpectedUntilAttempt": true,
+      "scorePolicy": "none",
+      "audio": null,
+      "applied": false,
+      "actualLearnerEvidence": null
+    },
+    {
+      "id": "EG05",
+      "session": "D02",
+      "checkpointId": "R1-387-14",
+      "sourceCategory": "主谓句1：动词谓语句",
+      "sourcePdfPage": 387,
+      "historicalReverseState": "direct",
+      "historicalRefs": [
+        "HSK1-G50"
+      ],
+      "sourceRef": {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "id": "hsk1-draft-02-xuexi"
+      },
+      "hanzi": "我学习汉语。",
+      "tokenIds": [
+        221,
+        249,
+        69,
+        "。"
+      ],
+      "declaredSupportNos": [],
+      "promptVi": "Chỉ chủ ngữ và vị ngữ; đâu là nội dung học?",
+      "expectedVi": "我 là chủ ngữ; 学习汉语 là vị ngữ động từ, 汉语 là tân ngữ.",
+      "scenarioFact": null,
+      "modelAnswer": null,
+      "mode": "guided-written-grammar",
+      "hideExpectedUntilAttempt": true,
+      "scorePolicy": "none",
+      "audio": null,
+      "applied": false,
+      "actualLearnerEvidence": null
+    },
+    {
+      "id": "EG06",
+      "session": "D03",
+      "checkpointId": "R1-387-25",
+      "sourceCategory": "“有”字句1",
+      "sourcePdfPage": 387,
+      "historicalReverseState": "direct",
+      "historicalRefs": [
+        "HSK1-G22",
+        "HSK1-G54"
+      ],
+      "sourceRef": {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "id": "hsk1-draft-03-you"
+      },
+      "hanzi": "我有一个姐姐。",
+      "tokenIds": [
+        221,
+        263,
+        254,
+        60,
+        92,
+        "。"
+      ],
+      "declaredSupportNos": [],
+      "promptVi": "有 diễn đạt quan hệ gì?",
+      "expectedVi": "Có một chị gái, quan hệ gia đình; khác mẫu xác định danh tính bằng 是 và mẫu tồn tại ở nơi chốn. Không suy số người khác.",
+      "scenarioFact": null,
+      "modelAnswer": null,
+      "mode": "guided-written-grammar",
+      "hideExpectedUntilAttempt": true,
+      "scorePolicy": "none",
+      "audio": null,
+      "applied": false,
+      "actualLearnerEvidence": null
+    },
+    {
+      "id": "EG07",
+      "session": "P01",
+      "checkpointId": "R1-386-02",
+      "sourceCategory": "后缀 —们",
+      "sourcePdfPage": 386,
+      "historicalReverseState": "direct",
+      "historicalRefs": [
+        "HSK1-G03"
+      ],
+      "sourceRef": {
+        "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+        "id": "E02"
+      },
+      "hanzi": "同学们好！",
+      "tokenIds": [
+        211,
+        124,
+        71,
+        "！"
+      ],
+      "declaredSupportNos": [
+        71
+      ],
+      "promptVi": "们 gắn sau từ nào? Câu chào có cho biết chính xác số người không?",
+      "expectedVi": "Gắn sau 同学 để gọi nhóm học viên; không cho biết số lượng cụ thể. Không suy mọi danh từ số nhiều đều cần 们; 好 là công thức hỗ trợ đã khai báo.",
+      "scenarioFact": null,
+      "modelAnswer": null,
+      "mode": "guided-written-grammar",
+      "hideExpectedUntilAttempt": true,
+      "scorePolicy": "none",
+      "audio": null,
+      "applied": false,
+      "actualLearnerEvidence": null
+    },
+    {
+      "id": "EG08",
+      "session": "P01",
+      "checkpointId": "R1-386-08",
+      "sourceCategory": "人称代词",
+      "sourcePdfPage": 386,
+      "historicalReverseState": "partial",
+      "historicalRefs": [
+        "HSK1-G03",
+        "HSK1-G06"
+      ],
+      "sourceRef": {
+        "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+        "id": "E03"
+      },
+      "hanzi": "你们是学生吗？",
+      "tokenIds": [
+        148,
+        188,
+        248,
+        115,
+        "？"
+      ],
+      "declaredSupportNos": [],
+      "promptVi": "Hai người nghe đều là học sinh; một người đáp thay nhóm. Dùng đại từ nào?",
+      "expectedVi": "你们 chỉ nhóm người nghe; 我们 gồm người nói. Có thể đáp 我们是学生。 Không suy mọi 我们 đều bao gồm người nghe.",
+      "scenarioFact": {
+        "groupIsStudent": true,
+        "groupSize": 2
+      },
+      "modelAnswer": {
+        "hanzi": "我们是学生。",
+        "tokenIds": [
+          222,
+          188,
+          248,
+          "。"
+        ],
+        "existingLineId": "E09"
+      },
+      "mode": "guided-written-grammar",
+      "hideExpectedUntilAttempt": true,
+      "scorePolicy": "none",
+      "audio": null,
+      "applied": false,
+      "actualLearnerEvidence": null
+    }
+  ],
+  "releaseLocks": {
+    "imported": false,
+    "overlayChanged": false,
+    "audioApproved": false,
+    "learnerEvidence": null,
+    "deviceApproved": false,
+    "ownerApproved": false,
+    "independentReview": false
+  },
+  "limits": [
+    "Word occurrence does not prove individual recognition mastery. Generated glyph scope is not proof of stroke accuracy, actual asset generation in this audit, or handwriting acceptance.",
+    "Eight check candidates do not change reverse states, original draft blobs, or coverage. No whole-corpus semantic/Pinyin audit or independent/rights/audio/IME/device approval.",
+    "Five shared-writing IDs remain deferred according to Sequence V1. No runtime, learner data or source ID change."
+  ],
+  "authorQa": {
+    "method": "Exact reconstruction from fixed projection and current private source bytes; field equality with generated candidates and negative mutation rejection; not a semantic or independent review.",
+    "negativeControlsRejected": 17,
+    "negativeControls": [
+      "approval",
+      "score",
+      "source hash",
+      "source pin",
+      "recognition ID",
+      "missing link",
+      "wrong glyph",
+      "false stroke approval",
+      "entry asset false claim",
+      "missing grammar",
+      "role fact",
+      "wrong answer",
+      "support removed",
+      "answer leak",
+      "import",
+      "overlay",
+      "learner"
+    ]
+  },
+  "gate": {
+    "verifiedCommit": "ba92418baf918f57a48a89dfe3313a6b40ae8e5b812242244e9fa5b50b06654a",
+    "ci": [
+      {
+        "runNumber": 946,
+        "runId": 48077352577,
+        "event": "push",
+        "conclusion": "success",
+        "testSteps": 286,
+        "browserSteps": 67
+      },
+      {
+        "runNumber": 947,
+        "runId": 48077375235,
+        "event": "pull_request",
+        "conclusion": "success",
+        "testSteps": 286,
+        "browserSteps": 67
+      }
+    ],
+    "mitigationIssue": 3,
+    "originalFailureRunNumber": 944,
+    "historicalRootCause": "not retrospectively proven",
+    "i3Ci": "pending-at-commit"
+  },
+  "precommitVerification": {
+    "archiveSha256": "aae8ebd05836f85b9b2cba5857be82ed0c86339b04295afcff61304fbe03469d",
+    "jsonSha256": "3d69b3bb33f8444cc08bf911485ac9577d98845b9602e8e53582f60480e4937b",
+    "projectionSha256": "f65f241f1458fbc4c32d99107965b7ab6988969aa3c894049a90278da5b930a3",
+    "verifierSha256": "80b07781c5dec30c493c330c6964889e87005bba0784ba4ecf6a9a266aa75889",
+    "precommitCompactJsonFnv64": "0299d130265c20d2",
+    "statusAtLocalCheck": "local-precommit-candidate-gate-pending",
+    "method": "Reopened ZIP, verified all four member hashes and CRC; reran exact offline Python verifier on three pinned private sources, 17/17 mutation controls rejected. Rebuilt JSON from exact GitHub projection and compared compact NFC FNV-1a-64. Only status and appended gate/precommitVerification differ from local candidate. No raw source bytes, private PDF images or learner data committed."
+  }
+}

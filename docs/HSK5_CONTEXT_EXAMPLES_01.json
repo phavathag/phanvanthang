@@ -1,0 +1,19 @@
+{
+  "status":"draft-not-imported",
+  "approved":false,
+  "scorePolicy":"none",
+  "sourceLesson":1,
+  "idPolicy":"reference IDs only; official scope unresolved; no learner IDs",
+  "examples":[
+    {"referenceId":2004,"cedictLine":42952,"target":"爱护","hanzi":"我们应该爱护公共设施。","pinyin":"Wǒmen yīnggāi àihù gōnggòng shèshī.","meaningVi":"Chúng ta nên giữ gìn các công trình và tiện ích công cộng.","usageVi":"爱护 + đối tượng cần được bảo vệ, giữ gìn; ở đây là cơ sở vật chất công cộng.","refs":[222,939,2004,1252,2976]},
+    {"referenceId":2012,"cedictLine":76646,"target":"白","hanzi":"我白等了半个小时。","pinyin":"Wǒ bái děng le bàn gè xiǎoshí.","meaningVi":"Tôi đã chờ uổng công nửa tiếng.","usageVi":"白 đứng trước động từ 等, diễn tả việc làm không mang lại kết quả mong muốn, không phải màu trắng.","refs":[221,2012,334,108,7,60,236]},
+    {"referenceId":2023,"cedictLine":33874,"target":"宝贝","hanzi":"宝贝，别怕，妈妈在这儿。","pinyin":"Bǎobèi, bié pà, māma zài zhèr.","meaningVi":"Con yêu, đừng sợ, mẹ ở đây.","usageVi":"宝贝 dùng làm cách gọi thân mật; tình huống này là mẹ trấn an con.","refs":[2023,311,790,114,271,283]},
+    {"referenceId":2038,"cedictLine":90446,"target":"背景","hanzi":"每个孩子的家庭背景都不同。","pinyin":"Měi gè háizi de jiātíng bèijǐng dōu bùtóng.","meaningVi":"Hoàn cảnh gia đình của mỗi đứa trẻ đều khác nhau.","usageVi":"家庭背景 nói về hoàn cảnh xuất thân, không phải phông nền hình ảnh.","refs":[399,60,68,30,1340,2038,41,541]},
+    {"referenceId":2075,"cedictLine":2853,"target":"不要紧","hanzi":"你来晚了也不要紧。","pinyin":"Nǐ lái wǎn le yě bùyàojǐn.","meaningVi":"Bạn đến muộn cũng không sao.","usageVi":"不要紧 dùng để trấn an. Pinyin ghi thanh gốc bù; khi nói trước yào thanh 4, 不 thường đọc bú. Tệp tham chiếu ghi biến điệu; không sửa mục từ gốc.","refs":[146,106,215,108,253,2075]},
+    {"referenceId":2078,"cedictLine":2769,"target":"不符","hanzi":"他说的和事实不符。","pinyin":"Tā shuō de hé shìshí bùfú.","meaningVi":"Những gì anh ấy nói không phù hợp với sự thật.","usageVi":"A 和 B 不符: A không khớp với B; 他说的 chỉ nội dung anh ấy nói.","refs":[200,196,30,78,3035,2078]},
+    {"referenceId":2079,"cedictLine":2830,"target":"不良","hanzi":"不良的生活习惯会影响健康。","pinyin":"Bùliáng de shēnghuó xíguàn huì yǐngxiǎng jiànkāng.","meaningVi":"Thói quen sinh hoạt không tốt sẽ ảnh hưởng đến sức khỏe.","usageVi":"不良 bổ nghĩa cho 生活习惯, nêu tính chất tiêu cực hoặc có hại.","refs":[2079,30,829,885,82,940,701]},
+    {"referenceId":2080,"cedictLine":2679,"target":"不然","hanzi":"快出门吧，不然要迟到了。","pinyin":"Kuài chūmén ba, bùrán yào chídào le.","meaningVi":"Mau ra khỏi nhà đi, nếu không sẽ muộn mất.","usageVi":"不然 nối với hậu quả nếu không thực hiện điều vừa nêu.","refs":[384,319,4,2080,252,561,108]},
+    {"referenceId":2082,"cedictLine":2924,"target":"不足","hanzi":"这次活动的资金不足。","pinyin":"Zhè cì huódòng de zījīn bùzú.","meaningVi":"Kinh phí cho hoạt động lần này không đủ.","usageVi":"不足 làm vị ngữ, chỉ nguồn lực không đủ so với nhu cầu.","refs":[279,323,1312,30,3568,2082]},
+    {"referenceId":2107,"cedictLine":74814,"target":"产业","hanzi":"当地的旅游产业发展很快。","pinyin":"Dāngdì de lǚyóu chǎnyè fāzhǎn hěn kuài.","meaningVi":"Ngành du lịch địa phương phát triển rất nhanh.","usageVi":"旅游产业 chỉ một ngành kinh tế, không chỉ một chuyến đi du lịch. Đây là ví dụ giả định, không phải số liệu thực tế.","refs":[2245,30,394,2107,618,79,384]}
+  ]
+}

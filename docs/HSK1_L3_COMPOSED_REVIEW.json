@@ -1,0 +1,296 @@
+{
+  "format": "pvt-hsk1-l3-composed-review-v1",
+  "status": "qa-only-not-applied-to-source",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "sourcePins": [
+    "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385",
+    "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75",
+    "c7b0d7962c9509ad7a8f62d1364d596f304863423c620b943c7606832318badb",
+    "1f772fe0fae11a10ee13b3746179523a13c4070a4ca94bde252a19238aed3595",
+    "29170c70ffe239b0089d771660110e8fe9a9603aee005a1bf8efa116c56639f8"
+  ],
+  "scope": "operator-only-script-and-feedback-review",
+  "gates": {
+    "language": "pending",
+    "pinyin": "pending",
+    "recognition": "pending",
+    "accessibility": "pending",
+    "audio": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "audioPolicy": {
+    "status": "script-only",
+    "renderedAudio": false,
+    "localVoiceVerified": false,
+    "remoteFallbackAllowed": false,
+    "playbackCount": null,
+    "timingVerified": false
+  },
+  "sourcePart": 3,
+  "sourceInstructionVi": "Nghe hội thoại và chọn hình phù hợp trong sáu phương án. Ví dụ không tính điểm; mỗi hình dùng một lần trong bản thảo này. Chưa phát âm thanh.",
+  "assets": [
+    {
+      "id": "A",
+      "gitBlob": "69dd265568018afe3092a30759640baf0b92aa445af0691cb874dcacc525591c"
+    },
+    {
+      "id": "B",
+      "gitBlob": "e01cdd328e0401d9c754201f5b018d108f3509b1d2177fcab08f498c8434e465"
+    },
+    {
+      "id": "C",
+      "gitBlob": "242c7ee38cc021ee7cf5257369019a6b00042ac7505cbb9625fb9b22fa2177c7"
+    },
+    {
+      "id": "D",
+      "gitBlob": "20e2dccd1626b456308e2d63f4ff7129eca737576ad25c7f872dcf65f0cf92e9"
+    },
+    {
+      "id": "E",
+      "gitBlob": "0a3f735c2e67b438ea0881b5874ce68269a83ce0cfe0d55bfc41d34b5b6f7e9f"
+    },
+    {
+      "id": "F",
+      "gitBlob": "24be6d217a44143ddd8be0fbcbf931261a82a006f23c0701239f4ad24d2ffcba"
+    }
+  ],
+  "example": {
+    "id": "pvt-hsk1-listening-pilot03-l3-example",
+    "answerId": "E",
+    "audio": null,
+    "turns": [
+      {
+        "speaker": "speaker1",
+        "text": {
+          "zh": "你想吃什么？",
+          "pinyin": "Nǐ xiǎng chī shénme?",
+          "referenceIds": [
+            146,
+            233,
+            21,
+            182
+          ]
+        }
+      },
+      {
+        "speaker": "speaker2",
+        "text": {
+          "zh": "我想吃米饭。",
+          "pinyin": "Wǒ xiǎng chī mǐfàn.",
+          "referenceIds": [
+            221,
+            233,
+            21,
+            125
+          ]
+        }
+      }
+    ],
+    "feedbackVi": "Câu hỏi và lời đáp nói về món muốn ăn; 米饭 là cơm, phù hợp hình bát cơm."
+  },
+  "items": [
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-11",
+      "slot": 11,
+      "answerId": "D",
+      "audio": null,
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你想买书吗？",
+            "pinyin": "Nǐ xiǎng mǎi shū ma?",
+            "referenceIds": [
+              146,
+              233,
+              116,
+              190,
+              115
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "我想买手机，不想买书。",
+            "pinyin": "Wǒ xiǎng mǎi shǒujī, bù xiǎng mǎi shū.",
+            "referenceIds": [
+              221,
+              233,
+              116,
+              189,
+              13,
+              233,
+              116,
+              190
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "Người thứ hai nói muốn mua điện thoại và không muốn mua sách. Chọn hình điện thoại; từ 书 ở cuối thuộc mệnh đề phủ định."
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-12",
+      "slot": 12,
+      "answerId": "A",
+      "audio": null,
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你家有几只狗？",
+            "pinyin": "Nǐ jiā yǒu jǐ zhī gǒu?",
+            "referenceIds": [
+              146,
+              86,
+              263,
+              85,
+              287,
+              64
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "我家有两只。",
+            "pinyin": "Wǒ jiā yǒu liǎng zhī.",
+            "referenceIds": [
+              221,
+              86,
+              263,
+              111,
+              287
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "几只狗 hỏi số chó trong nhà; 两只 là hai con, lược 狗 vì đã rõ trong câu hỏi. Hình A có hai con chó. Chỉ có một hình chó trong ngân hàng nên chưa tách được năng lực nhận biết số lượng khỏi nhận biết từ khóa."
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-13",
+      "slot": 13,
+      "answerId": "B",
+      "audio": null,
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你在看手机吗？",
+            "pinyin": "Nǐ zài kàn shǒujī ma?",
+            "referenceIds": [
+              146,
+              271,
+              99,
+              189,
+              115
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "不，我在看书。",
+            "pinyin": "Bù, wǒ zài kàn shū.",
+            "referenceIds": [
+              13,
+              221,
+              271,
+              99,
+              190
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "Người thứ hai phủ định đang xem điện thoại, xác nhận đang đọc sách. Hình quyển sách mở là biểu tượng của hoạt động đọc, không phải bằng chứng hoạt động thực tế."
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-14",
+      "slot": 14,
+      "answerId": "F",
+      "audio": null,
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "你坐车回家吗？",
+            "pinyin": "Nǐ zuò chē huí jiā ma?",
+            "referenceIds": [
+              146,
+              298,
+              20,
+              81,
+              86,
+              115
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "不，我坐飞机回家。",
+            "pinyin": "Bù, wǒ zuò fēijī huí jiā.",
+            "referenceIds": [
+              13,
+              221,
+              298,
+              54,
+              81,
+              86
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "Người thứ hai phủ định đi xe về nhà và nói đi máy bay về nhà. Chọn hình máy bay; không suy điểm xuất phát hoặc khoảng cách. Xe không phải một phương án trong ngân hàng hình."
+    },
+    {
+      "id": "pvt-hsk1-listening-pilot03-l3-15",
+      "slot": 15,
+      "answerId": "C",
+      "audio": null,
+      "turns": [
+        {
+          "speaker": "speaker1",
+          "text": {
+            "zh": "今天天气怎么样？",
+            "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+            "referenceIds": [
+              94,
+              208,
+              277
+            ]
+          }
+        },
+        {
+          "speaker": "speaker2",
+          "text": {
+            "zh": "下雨了。",
+            "pinyin": "Xiàyǔ le.",
+            "referenceIds": [
+              227,
+              108
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "天气怎么样 hỏi thời tiết thế nào; 下雨了 cho biết trời đã mưa/đang mưa trong ngữ cảnh. Hình mây và mưa phù hợp; không suy thời lượng hay mức độ mưa."
+    }
+  ],
+  "diagnostic": {
+    "textFields": 12,
+    "tokenOccurrences": 59,
+    "referenceIds": 28,
+    "changedTurns": 9,
+    "changedFeedback": 5,
+    "forcedSlots": [
+      12,
+      14,
+      15
+    ],
+    "feasibleAssignments": 2,
+    "recognition": "NOT RUN",
+    "integration": "BLOCKED"
+  }
+}

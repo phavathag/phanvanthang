@@ -1,0 +1,1377 @@
+{
+  "format": "pvt-hsk1-task-bridge-10-v1",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activityId": "CT12",
+  "titleVi": "Đọc biển chỉ dẫn, hỏi và xác nhận vị trí, giới thiệu nơi chốn",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "taskPdfPages": [
+      6,
+      7
+    ],
+    "taskPrintedPages": [
+      3,
+      4
+    ],
+    "taskGroups": [
+      5,
+      8
+    ],
+    "targets": [
+      "T05.3",
+      "T05.4",
+      "T08.4"
+    ],
+    "grammarPdfPages": [
+      386,
+      387
+    ],
+    "pins": [
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+        "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+        "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_02.json",
+        "gitBlob": "0884de7676d641caef3a4c529312bed9c8283570c46906a714899d56bf825253"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_02_REVISION4.json",
+        "gitBlob": "ff7736292cd771904360eb19b5e16e7409b37b153bfe319ac8c0e75db085ef6a"
+      },
+      {
+        "path": "docs/HSK1_TASK_BRIDGE_09.json",
+        "gitBlob": "94465827e84a6aecf3186aad43b8b060ac4609d7abf40f0cf983eeb23c96a933"
+      },
+      {
+        "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+        "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+      }
+    ]
+  },
+  "scenarioRuleVi": "Khu vực giả định, người hỏi tìm một siêu thị hoặc rạp chiếu phim; trường học là mốc chung có mặt trước/mặt sau đã thống nhất. Vị trí trước/sau quy chiếu trường học, không quy chiếu hướng nhìn của người hỏi. Mỗi lượt một nơi và một thẻ kín. Người hỏi chọn một câu hỏi mở hoặc một câu xác nhận vị trí dự đoán; không hỏi cả ba như ba dữ kiện độc lập. Nếu dự đoán sai, người đáp sửa vị trí. Lượt giới thiệu nơi chốn riêng dùng vị trí và kích thước trên thẻ, không phải sở thích thật hoặc đường đi nhiều bước.",
+  "readingRuleVi": "Biển thông tin giả lập gồm hai dòng: dòng 1 là nơi cần tìm, dòng 2 là mốc và phương vị của nơi đó. Mốc có mặt trước/mặt sau theo quy ước chung; không suy trái/phải, hướng nhìn, khoảng cách, đường đi, địa chỉ thật. Chọn biển riêng, không nối mã với thẻ nói.",
+  "vocabulary": [
+    {
+      "hanzi": "请问",
+      "officialSerial": 166,
+      "pdfPage": 84,
+      "pinyin": "qǐngwèn",
+      "cedictLine": 101956,
+      "cedictReading": "qing3 wen4",
+      "meaningVi": "Xin hỏi (lời mở đầu lịch sự)"
+    },
+    {
+      "hanzi": "超市",
+      "officialSerial": 19,
+      "pdfPage": 80,
+      "pinyin": "chāoshì",
+      "cedictLine": 104873,
+      "cedictReading": "chao1 shi4",
+      "meaningVi": "siêu thị"
+    },
+    {
+      "hanzi": "电影院",
+      "officialSerial": 38,
+      "pdfPage": 80,
+      "pinyin": "diànyǐngyuàn",
+      "cedictLine": 117343,
+      "cedictReading": "dian4 ying3 yuan4",
+      "meaningVi": "rạp chiếu phim"
+    },
+    {
+      "hanzi": "在",
+      "officialSerial": 272,
+      "pdfPage": 86,
+      "pinyin": "zài",
+      "cedictLine": 24966,
+      "cedictReading": "zai4",
+      "meaningVi": "ở, nằm tại"
+    },
+    {
+      "hanzi": "哪儿",
+      "officialSerial": 134,
+      "pdfPage": 83,
+      "pinyin": "nǎr",
+      "cedictLine": 21863,
+      "cedictReading": "na3 r5",
+      "meaningVi": "ở đâu"
+    },
+    {
+      "hanzi": "学校",
+      "officialSerial": 250,
+      "pdfPage": 86,
+      "pinyin": "xuéxiào",
+      "cedictLine": 31820,
+      "cedictReading": "xue2 xiao4",
+      "meaningVi": "trường học"
+    },
+    {
+      "hanzi": "前",
+      "officialSerial": 163,
+      "pdfPage": 84,
+      "pinyin": "qián",
+      "cedictLine": 14428,
+      "cedictReading": "qian2",
+      "meaningVi": "phía trước (thành tố phương vị)"
+    },
+    {
+      "hanzi": "后",
+      "officialSerial": 80,
+      "pdfPage": 81,
+      "pinyin": "hòu",
+      "cedictLine": 40089,
+      "cedictReading": "hou4",
+      "meaningVi": "phía sau (thành tố phương vị)"
+    },
+    {
+      "hanzi": "边",
+      "officialSerial": 11,
+      "pdfPage": 80,
+      "pinyin": "biān",
+      "cedictLine": 109749,
+      "cedictReading": "bian1",
+      "meaningVi": "bên; hậu tố phương vị trong bài (đọc nhẹ)"
+    },
+    {
+      "hanzi": "吗",
+      "officialSerial": 115,
+      "pdfPage": 82,
+      "pinyin": "ma",
+      "cedictLine": 23039,
+      "cedictReading": "ma5",
+      "meaningVi": "trợ từ hỏi có-không"
+    },
+    {
+      "hanzi": "对",
+      "officialSerial": 44,
+      "pdfPage": 81,
+      "pinyin": "duì",
+      "cedictLine": 34223,
+      "cedictReading": "dui4",
+      "meaningVi": "đúng"
+    },
+    {
+      "hanzi": "不",
+      "officialSerial": 13,
+      "pdfPage": 80,
+      "pinyin": "bù",
+      "cedictLine": 2130,
+      "cedictReading": "bu4",
+      "meaningVi": "không"
+    },
+    {
+      "hanzi": "很",
+      "officialSerial": 79,
+      "pdfPage": 81,
+      "pinyin": "hěn",
+      "cedictLine": 40074,
+      "cedictReading": "hen3",
+      "meaningVi": "phó từ mức độ; không luôn nhấn mạnh rất"
+    },
+    {
+      "hanzi": "大",
+      "officialSerial": 25,
+      "pdfPage": 80,
+      "pinyin": "dà",
+      "cedictLine": 27728,
+      "cedictReading": "da4",
+      "meaningVi": "lớn"
+    },
+    {
+      "hanzi": "小",
+      "officialSerial": 234,
+      "pdfPage": 85,
+      "pinyin": "xiǎo",
+      "cedictLine": 34457,
+      "cedictReading": "xiao3",
+      "meaningVi": "nhỏ"
+    },
+    {
+      "hanzi": "医院",
+      "officialSerial": 261,
+      "pdfPage": 86,
+      "pinyin": "yīyuàn",
+      "cedictLine": 110896,
+      "cedictReading": "yi1 yuan4",
+      "meaningVi": "bệnh viện"
+    },
+    {
+      "hanzi": "书店",
+      "officialSerial": 191,
+      "pdfPage": 84,
+      "pinyin": "shūdiàn",
+      "cedictLine": 54599,
+      "cedictReading": "shu1 dian4",
+      "meaningVi": "hiệu sách"
+    }
+  ],
+  "derivedForms": [
+    {
+      "hanzi": "前边",
+      "pinyin": "qiánbian",
+      "components": [
+        "前",
+        "边"
+      ],
+      "grammarPdfPage": 386,
+      "cedictLine": 14600,
+      "cedictReading": "qian2 bian5",
+      "suffixCedictLine": 109750,
+      "suffixCedictReading": "bian5",
+      "meaningVi": "phía trước"
+    },
+    {
+      "hanzi": "后边",
+      "pinyin": "hòubian",
+      "components": [
+        "后",
+        "边"
+      ],
+      "grammarPdfPage": 386,
+      "cedictLine": 40239,
+      "cedictReading": "hou4 bian5",
+      "suffixCedictLine": 109750,
+      "suffixCedictReading": "bian5",
+      "meaningVi": "phía sau"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1O",
+      "place": "超市",
+      "kind": "open",
+      "guess": null,
+      "line": {
+        "zh": "请问，超市在哪儿？",
+        "pinyin": "Qǐngwèn, chāoshì zài nǎr?",
+        "meaningVi": "Xin hỏi, siêu thị ở đâu?",
+        "tokens": [
+          "请问",
+          "，",
+          "超市",
+          "在",
+          "哪儿"
+        ]
+      }
+    },
+    {
+      "id": "Q1F",
+      "place": "超市",
+      "kind": "confirm",
+      "guess": "前边",
+      "line": {
+        "zh": "请问，超市在学校前边吗？",
+        "pinyin": "Qǐngwèn, chāoshì zài xuéxiào qiánbian ma?",
+        "meaningVi": "Xin hỏi, siêu thị ở phía trước trường học phải không?",
+        "tokens": [
+          "请问",
+          "，",
+          "超市",
+          "在",
+          "学校",
+          "前边",
+          "吗"
+        ]
+      }
+    },
+    {
+      "id": "Q1B",
+      "place": "超市",
+      "kind": "confirm",
+      "guess": "后边",
+      "line": {
+        "zh": "请问，超市在学校后边吗？",
+        "pinyin": "Qǐngwèn, chāoshì zài xuéxiào hòubian ma?",
+        "meaningVi": "Xin hỏi, siêu thị ở phía sau trường học phải không?",
+        "tokens": [
+          "请问",
+          "，",
+          "超市",
+          "在",
+          "学校",
+          "后边",
+          "吗"
+        ]
+      }
+    },
+    {
+      "id": "Q2O",
+      "place": "电影院",
+      "kind": "open",
+      "guess": null,
+      "line": {
+        "zh": "请问，电影院在哪儿？",
+        "pinyin": "Qǐngwèn, diànyǐngyuàn zài nǎr?",
+        "meaningVi": "Xin hỏi, rạp chiếu phim ở đâu?",
+        "tokens": [
+          "请问",
+          "，",
+          "电影院",
+          "在",
+          "哪儿"
+        ]
+      }
+    },
+    {
+      "id": "Q2F",
+      "place": "电影院",
+      "kind": "confirm",
+      "guess": "前边",
+      "line": {
+        "zh": "请问，电影院在学校前边吗？",
+        "pinyin": "Qǐngwèn, diànyǐngyuàn zài xuéxiào qiánbian ma?",
+        "meaningVi": "Xin hỏi, rạp chiếu phim ở phía trước trường học phải không?",
+        "tokens": [
+          "请问",
+          "，",
+          "电影院",
+          "在",
+          "学校",
+          "前边",
+          "吗"
+        ]
+      }
+    },
+    {
+      "id": "Q2B",
+      "place": "电影院",
+      "kind": "confirm",
+      "guess": "后边",
+      "line": {
+        "zh": "请问，电影院在学校后边吗？",
+        "pinyin": "Qǐngwèn, diànyǐngyuàn zài xuéxiào hòubian ma?",
+        "meaningVi": "Xin hỏi, rạp chiếu phim ở phía sau trường học phải không?",
+        "tokens": [
+          "请问",
+          "，",
+          "电影院",
+          "在",
+          "学校",
+          "后边",
+          "吗"
+        ]
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "A",
+      "place": "超市",
+      "anchor": "学校",
+      "direction": "前边",
+      "size": "大",
+      "fields": [
+        {
+          "zh": "超市",
+          "pinyin": "Chāoshì",
+          "meaningVi": "siêu thị",
+          "tokens": [
+            "超市"
+          ]
+        },
+        {
+          "zh": "学校前边",
+          "pinyin": "Xuéxiào qiánbian",
+          "meaningVi": "phía trước trường học",
+          "tokens": [
+            "学校",
+            "前边"
+          ]
+        },
+        {
+          "zh": "大",
+          "pinyin": "Dà",
+          "meaningVi": "lớn",
+          "tokens": [
+            "大"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1O",
+          "verdict": null,
+          "line": {
+            "zh": "在学校前边。",
+            "pinyin": "Zài xuéxiào qiánbian.",
+            "meaningVi": "ở phía trước trường học.",
+            "tokens": [
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q1F",
+          "verdict": true,
+          "line": {
+            "zh": "对，在学校前边。",
+            "pinyin": "Duì, zài xuéxiào qiánbian.",
+            "meaningVi": "Đúng, ở phía trước trường học.",
+            "tokens": [
+              "对",
+              "，",
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q1B",
+          "verdict": false,
+          "line": {
+            "zh": "不对，在学校前边。",
+            "pinyin": "Bù duì, zài xuéxiào qiánbian.",
+            "meaningVi": "Không đúng, ở phía trước trường học.",
+            "tokens": [
+              "不",
+              "对",
+              "，",
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "超市在学校前边，很大。",
+        "pinyin": "Chāoshì zài xuéxiào qiánbian, hěn dà.",
+        "meaningVi": "siêu thị ở phía trước trường học, lớn.",
+        "tokens": [
+          "超市",
+          "在",
+          "学校",
+          "前边",
+          "，",
+          "很",
+          "大"
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "place": "超市",
+      "anchor": "学校",
+      "direction": "前边",
+      "size": "小",
+      "fields": [
+        {
+          "zh": "超市",
+          "pinyin": "Chāoshì",
+          "meaningVi": "siêu thị",
+          "tokens": [
+            "超市"
+          ]
+        },
+        {
+          "zh": "学校前边",
+          "pinyin": "Xuéxiào qiánbian",
+          "meaningVi": "phía trước trường học",
+          "tokens": [
+            "学校",
+            "前边"
+          ]
+        },
+        {
+          "zh": "小",
+          "pinyin": "Xiǎo",
+          "meaningVi": "nhỏ",
+          "tokens": [
+            "小"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1O",
+          "verdict": null,
+          "line": {
+            "zh": "在学校前边。",
+            "pinyin": "Zài xuéxiào qiánbian.",
+            "meaningVi": "ở phía trước trường học.",
+            "tokens": [
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q1F",
+          "verdict": true,
+          "line": {
+            "zh": "对，在学校前边。",
+            "pinyin": "Duì, zài xuéxiào qiánbian.",
+            "meaningVi": "Đúng, ở phía trước trường học.",
+            "tokens": [
+              "对",
+              "，",
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q1B",
+          "verdict": false,
+          "line": {
+            "zh": "不对，在学校前边。",
+            "pinyin": "Bù duì, zài xuéxiào qiánbian.",
+            "meaningVi": "Không đúng, ở phía trước trường học.",
+            "tokens": [
+              "不",
+              "对",
+              "，",
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "超市在学校前边，很小。",
+        "pinyin": "Chāoshì zài xuéxiào qiánbian, hěn xiǎo.",
+        "meaningVi": "siêu thị ở phía trước trường học, nhỏ.",
+        "tokens": [
+          "超市",
+          "在",
+          "学校",
+          "前边",
+          "，",
+          "很",
+          "小"
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "place": "超市",
+      "anchor": "学校",
+      "direction": "后边",
+      "size": "大",
+      "fields": [
+        {
+          "zh": "超市",
+          "pinyin": "Chāoshì",
+          "meaningVi": "siêu thị",
+          "tokens": [
+            "超市"
+          ]
+        },
+        {
+          "zh": "学校后边",
+          "pinyin": "Xuéxiào hòubian",
+          "meaningVi": "phía sau trường học",
+          "tokens": [
+            "学校",
+            "后边"
+          ]
+        },
+        {
+          "zh": "大",
+          "pinyin": "Dà",
+          "meaningVi": "lớn",
+          "tokens": [
+            "大"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1O",
+          "verdict": null,
+          "line": {
+            "zh": "在学校后边。",
+            "pinyin": "Zài xuéxiào hòubian.",
+            "meaningVi": "ở phía sau trường học.",
+            "tokens": [
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q1F",
+          "verdict": false,
+          "line": {
+            "zh": "不对，在学校后边。",
+            "pinyin": "Bù duì, zài xuéxiào hòubian.",
+            "meaningVi": "Không đúng, ở phía sau trường học.",
+            "tokens": [
+              "不",
+              "对",
+              "，",
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q1B",
+          "verdict": true,
+          "line": {
+            "zh": "对，在学校后边。",
+            "pinyin": "Duì, zài xuéxiào hòubian.",
+            "meaningVi": "Đúng, ở phía sau trường học.",
+            "tokens": [
+              "对",
+              "，",
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "超市在学校后边，很大。",
+        "pinyin": "Chāoshì zài xuéxiào hòubian, hěn dà.",
+        "meaningVi": "siêu thị ở phía sau trường học, lớn.",
+        "tokens": [
+          "超市",
+          "在",
+          "学校",
+          "后边",
+          "，",
+          "很",
+          "大"
+        ]
+      }
+    },
+    {
+      "id": "D",
+      "place": "超市",
+      "anchor": "学校",
+      "direction": "后边",
+      "size": "小",
+      "fields": [
+        {
+          "zh": "超市",
+          "pinyin": "Chāoshì",
+          "meaningVi": "siêu thị",
+          "tokens": [
+            "超市"
+          ]
+        },
+        {
+          "zh": "学校后边",
+          "pinyin": "Xuéxiào hòubian",
+          "meaningVi": "phía sau trường học",
+          "tokens": [
+            "学校",
+            "后边"
+          ]
+        },
+        {
+          "zh": "小",
+          "pinyin": "Xiǎo",
+          "meaningVi": "nhỏ",
+          "tokens": [
+            "小"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q1O",
+          "verdict": null,
+          "line": {
+            "zh": "在学校后边。",
+            "pinyin": "Zài xuéxiào hòubian.",
+            "meaningVi": "ở phía sau trường học.",
+            "tokens": [
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q1F",
+          "verdict": false,
+          "line": {
+            "zh": "不对，在学校后边。",
+            "pinyin": "Bù duì, zài xuéxiào hòubian.",
+            "meaningVi": "Không đúng, ở phía sau trường học.",
+            "tokens": [
+              "不",
+              "对",
+              "，",
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q1B",
+          "verdict": true,
+          "line": {
+            "zh": "对，在学校后边。",
+            "pinyin": "Duì, zài xuéxiào hòubian.",
+            "meaningVi": "Đúng, ở phía sau trường học.",
+            "tokens": [
+              "对",
+              "，",
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "超市在学校后边，很小。",
+        "pinyin": "Chāoshì zài xuéxiào hòubian, hěn xiǎo.",
+        "meaningVi": "siêu thị ở phía sau trường học, nhỏ.",
+        "tokens": [
+          "超市",
+          "在",
+          "学校",
+          "后边",
+          "，",
+          "很",
+          "小"
+        ]
+      }
+    },
+    {
+      "id": "E",
+      "place": "电影院",
+      "anchor": "学校",
+      "direction": "前边",
+      "size": "大",
+      "fields": [
+        {
+          "zh": "电影院",
+          "pinyin": "Diànyǐngyuàn",
+          "meaningVi": "rạp chiếu phim",
+          "tokens": [
+            "电影院"
+          ]
+        },
+        {
+          "zh": "学校前边",
+          "pinyin": "Xuéxiào qiánbian",
+          "meaningVi": "phía trước trường học",
+          "tokens": [
+            "学校",
+            "前边"
+          ]
+        },
+        {
+          "zh": "大",
+          "pinyin": "Dà",
+          "meaningVi": "lớn",
+          "tokens": [
+            "大"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q2O",
+          "verdict": null,
+          "line": {
+            "zh": "在学校前边。",
+            "pinyin": "Zài xuéxiào qiánbian.",
+            "meaningVi": "ở phía trước trường học.",
+            "tokens": [
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2F",
+          "verdict": true,
+          "line": {
+            "zh": "对，在学校前边。",
+            "pinyin": "Duì, zài xuéxiào qiánbian.",
+            "meaningVi": "Đúng, ở phía trước trường học.",
+            "tokens": [
+              "对",
+              "，",
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2B",
+          "verdict": false,
+          "line": {
+            "zh": "不对，在学校前边。",
+            "pinyin": "Bù duì, zài xuéxiào qiánbian.",
+            "meaningVi": "Không đúng, ở phía trước trường học.",
+            "tokens": [
+              "不",
+              "对",
+              "，",
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "电影院在学校前边，很大。",
+        "pinyin": "Diànyǐngyuàn zài xuéxiào qiánbian, hěn dà.",
+        "meaningVi": "rạp chiếu phim ở phía trước trường học, lớn.",
+        "tokens": [
+          "电影院",
+          "在",
+          "学校",
+          "前边",
+          "，",
+          "很",
+          "大"
+        ]
+      }
+    },
+    {
+      "id": "F",
+      "place": "电影院",
+      "anchor": "学校",
+      "direction": "前边",
+      "size": "小",
+      "fields": [
+        {
+          "zh": "电影院",
+          "pinyin": "Diànyǐngyuàn",
+          "meaningVi": "rạp chiếu phim",
+          "tokens": [
+            "电影院"
+          ]
+        },
+        {
+          "zh": "学校前边",
+          "pinyin": "Xuéxiào qiánbian",
+          "meaningVi": "phía trước trường học",
+          "tokens": [
+            "学校",
+            "前边"
+          ]
+        },
+        {
+          "zh": "小",
+          "pinyin": "Xiǎo",
+          "meaningVi": "nhỏ",
+          "tokens": [
+            "小"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q2O",
+          "verdict": null,
+          "line": {
+            "zh": "在学校前边。",
+            "pinyin": "Zài xuéxiào qiánbian.",
+            "meaningVi": "ở phía trước trường học.",
+            "tokens": [
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2F",
+          "verdict": true,
+          "line": {
+            "zh": "对，在学校前边。",
+            "pinyin": "Duì, zài xuéxiào qiánbian.",
+            "meaningVi": "Đúng, ở phía trước trường học.",
+            "tokens": [
+              "对",
+              "，",
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2B",
+          "verdict": false,
+          "line": {
+            "zh": "不对，在学校前边。",
+            "pinyin": "Bù duì, zài xuéxiào qiánbian.",
+            "meaningVi": "Không đúng, ở phía trước trường học.",
+            "tokens": [
+              "不",
+              "对",
+              "，",
+              "在",
+              "学校",
+              "前边"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "电影院在学校前边，很小。",
+        "pinyin": "Diànyǐngyuàn zài xuéxiào qiánbian, hěn xiǎo.",
+        "meaningVi": "rạp chiếu phim ở phía trước trường học, nhỏ.",
+        "tokens": [
+          "电影院",
+          "在",
+          "学校",
+          "前边",
+          "，",
+          "很",
+          "小"
+        ]
+      }
+    },
+    {
+      "id": "G",
+      "place": "电影院",
+      "anchor": "学校",
+      "direction": "后边",
+      "size": "大",
+      "fields": [
+        {
+          "zh": "电影院",
+          "pinyin": "Diànyǐngyuàn",
+          "meaningVi": "rạp chiếu phim",
+          "tokens": [
+            "电影院"
+          ]
+        },
+        {
+          "zh": "学校后边",
+          "pinyin": "Xuéxiào hòubian",
+          "meaningVi": "phía sau trường học",
+          "tokens": [
+            "学校",
+            "后边"
+          ]
+        },
+        {
+          "zh": "大",
+          "pinyin": "Dà",
+          "meaningVi": "lớn",
+          "tokens": [
+            "大"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q2O",
+          "verdict": null,
+          "line": {
+            "zh": "在学校后边。",
+            "pinyin": "Zài xuéxiào hòubian.",
+            "meaningVi": "ở phía sau trường học.",
+            "tokens": [
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2F",
+          "verdict": false,
+          "line": {
+            "zh": "不对，在学校后边。",
+            "pinyin": "Bù duì, zài xuéxiào hòubian.",
+            "meaningVi": "Không đúng, ở phía sau trường học.",
+            "tokens": [
+              "不",
+              "对",
+              "，",
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2B",
+          "verdict": true,
+          "line": {
+            "zh": "对，在学校后边。",
+            "pinyin": "Duì, zài xuéxiào hòubian.",
+            "meaningVi": "Đúng, ở phía sau trường học.",
+            "tokens": [
+              "对",
+              "，",
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "电影院在学校后边，很大。",
+        "pinyin": "Diànyǐngyuàn zài xuéxiào hòubian, hěn dà.",
+        "meaningVi": "rạp chiếu phim ở phía sau trường học, lớn.",
+        "tokens": [
+          "电影院",
+          "在",
+          "学校",
+          "后边",
+          "，",
+          "很",
+          "大"
+        ]
+      }
+    },
+    {
+      "id": "H",
+      "place": "电影院",
+      "anchor": "学校",
+      "direction": "后边",
+      "size": "小",
+      "fields": [
+        {
+          "zh": "电影院",
+          "pinyin": "Diànyǐngyuàn",
+          "meaningVi": "rạp chiếu phim",
+          "tokens": [
+            "电影院"
+          ]
+        },
+        {
+          "zh": "学校后边",
+          "pinyin": "Xuéxiào hòubian",
+          "meaningVi": "phía sau trường học",
+          "tokens": [
+            "学校",
+            "后边"
+          ]
+        },
+        {
+          "zh": "小",
+          "pinyin": "Xiǎo",
+          "meaningVi": "nhỏ",
+          "tokens": [
+            "小"
+          ]
+        }
+      ],
+      "models": [
+        {
+          "questionId": "Q2O",
+          "verdict": null,
+          "line": {
+            "zh": "在学校后边。",
+            "pinyin": "Zài xuéxiào hòubian.",
+            "meaningVi": "ở phía sau trường học.",
+            "tokens": [
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2F",
+          "verdict": false,
+          "line": {
+            "zh": "不对，在学校后边。",
+            "pinyin": "Bù duì, zài xuéxiào hòubian.",
+            "meaningVi": "Không đúng, ở phía sau trường học.",
+            "tokens": [
+              "不",
+              "对",
+              "，",
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        },
+        {
+          "questionId": "Q2B",
+          "verdict": true,
+          "line": {
+            "zh": "对，在学校后边。",
+            "pinyin": "Duì, zài xuéxiào hòubian.",
+            "meaningVi": "Đúng, ở phía sau trường học.",
+            "tokens": [
+              "对",
+              "，",
+              "在",
+              "学校",
+              "后边"
+            ]
+          }
+        }
+      ],
+      "introduction": {
+        "zh": "电影院在学校后边，很小。",
+        "pinyin": "Diànyǐngyuàn zài xuéxiào hòubian, hěn xiǎo.",
+        "meaningVi": "rạp chiếu phim ở phía sau trường học, nhỏ.",
+        "tokens": [
+          "电影院",
+          "在",
+          "学校",
+          "后边",
+          "，",
+          "很",
+          "小"
+        ]
+      }
+    }
+  ],
+  "signs": [
+    {
+      "id": "S1",
+      "place": "医院",
+      "anchor": "学校",
+      "direction": "前边",
+      "display": [
+        "医院",
+        "学校前边"
+      ],
+      "reading": [
+        {
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "zh": "学校前边",
+          "pinyin": "Xuéxiào qiánbian",
+          "meaningVi": "phía trước trường học",
+          "tokens": [
+            "学校",
+            "前边"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "place": "医院",
+      "anchor": "学校",
+      "direction": "后边",
+      "display": [
+        "医院",
+        "学校后边"
+      ],
+      "reading": [
+        {
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "zh": "学校后边",
+          "pinyin": "Xuéxiào hòubian",
+          "meaningVi": "phía sau trường học",
+          "tokens": [
+            "学校",
+            "后边"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "place": "医院",
+      "anchor": "电影院",
+      "direction": "前边",
+      "display": [
+        "医院",
+        "电影院前边"
+      ],
+      "reading": [
+        {
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "zh": "电影院前边",
+          "pinyin": "Diànyǐngyuàn qiánbian",
+          "meaningVi": "phía trước rạp chiếu phim",
+          "tokens": [
+            "电影院",
+            "前边"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "place": "医院",
+      "anchor": "电影院",
+      "direction": "后边",
+      "display": [
+        "医院",
+        "电影院后边"
+      ],
+      "reading": [
+        {
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "zh": "电影院后边",
+          "pinyin": "Diànyǐngyuàn hòubian",
+          "meaningVi": "phía sau rạp chiếu phim",
+          "tokens": [
+            "电影院",
+            "后边"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "place": "书店",
+      "anchor": "学校",
+      "direction": "前边",
+      "display": [
+        "书店",
+        "学校前边"
+      ],
+      "reading": [
+        {
+          "zh": "书店",
+          "pinyin": "Shūdiàn",
+          "meaningVi": "hiệu sách",
+          "tokens": [
+            "书店"
+          ]
+        },
+        {
+          "zh": "学校前边",
+          "pinyin": "Xuéxiào qiánbian",
+          "meaningVi": "phía trước trường học",
+          "tokens": [
+            "学校",
+            "前边"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "place": "书店",
+      "anchor": "学校",
+      "direction": "后边",
+      "display": [
+        "书店",
+        "学校后边"
+      ],
+      "reading": [
+        {
+          "zh": "书店",
+          "pinyin": "Shūdiàn",
+          "meaningVi": "hiệu sách",
+          "tokens": [
+            "书店"
+          ]
+        },
+        {
+          "zh": "学校后边",
+          "pinyin": "Xuéxiào hòubian",
+          "meaningVi": "phía sau trường học",
+          "tokens": [
+            "学校",
+            "后边"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "place": "书店",
+      "anchor": "电影院",
+      "direction": "前边",
+      "display": [
+        "书店",
+        "电影院前边"
+      ],
+      "reading": [
+        {
+          "zh": "书店",
+          "pinyin": "Shūdiàn",
+          "meaningVi": "hiệu sách",
+          "tokens": [
+            "书店"
+          ]
+        },
+        {
+          "zh": "电影院前边",
+          "pinyin": "Diànyǐngyuàn qiánbian",
+          "meaningVi": "phía trước rạp chiếu phim",
+          "tokens": [
+            "电影院",
+            "前边"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "place": "书店",
+      "anchor": "电影院",
+      "direction": "后边",
+      "display": [
+        "书店",
+        "电影院后边"
+      ],
+      "reading": [
+        {
+          "zh": "书店",
+          "pinyin": "Shūdiàn",
+          "meaningVi": "hiệu sách",
+          "tokens": [
+            "书店"
+          ]
+        },
+        {
+          "zh": "电影院后边",
+          "pinyin": "Diànyǐngyuàn hòubian",
+          "meaningVi": "phía sau rạp chiếu phim",
+          "tokens": [
+            "电影院",
+            "后边"
+          ]
+        }
+      ]
+    }
+  ]
+}

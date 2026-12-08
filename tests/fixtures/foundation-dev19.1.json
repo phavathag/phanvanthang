@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "title": "MDBG / CC-CEDICT – tra từ 你好, 谢谢, 再见, 对不起, 没关系",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E4%BD%A0%E5%A5%BD%E5%90%97%E6%88%91%E5%BE%88%E5%AF%B9%E4%B8%8D%E8%B5%B7%E6%B2%A1%E5%85%B3%E7%B3%BB%E5%86%8D%E8%A7%81%E8%B0%A2%E8%B0%A2%E6%82%A8%E4%B8%8D%E7%94%A8%E8%B0%A2&wdrst=0"
+    },
+    {
+      "title": "MDBG / CC-CEDICT – 不客气, 再见, 谢谢",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=you&wdrst=0"
+    },
+    {
+      "title": "Chiny – Greetings, ghi chú biến điệu 你好",
+      "url": "https://www.chiny.org/words/greetings"
+    },
+    {
+      "title": "Chinese Tools – Introductions (từ vựng và Pinyin)",
+      "url": "https://chine.in/method/index.php?lesson=5"
+    },
+    {
+      "title": "MDBG / CC-CEDICT – 名字",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=mingzi&wdrst=0"
+    },
+    {
+      "title": "Cambridge Dictionary – name (ngữ cảnh giới thiệu tên)",
+      "url": "https://dictionary.cambridge.org/dictionary/english-chinese-simplified/name"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "foundation-01",
+      "title": "Chào hỏi đầu tiên",
+      "objective": "Nhận biết và sử dụng 6 cách nói chào hỏi, cảm ơn, xin lỗi và tạm biệt.",
+      "status": "ai-reviewed-draft",
+      "version": "0.1.0",
+      "words": [
+        {
+          "id": "f01-nihao",
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "Xin chào",
+          "note": "Cách chào thông dụng. Hai thanh 3 liền nhau: khi nói thường nghe như ní hǎo. Pinyin từ điển vẫn là nǐ hǎo.",
+          "source": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "f01-xiexie",
+          "hanzi": "谢谢",
+          "pinyin": "xièxie",
+          "meaning": "Cảm ơn",
+          "note": "Âm tiết thứ hai thường đọc thanh nhẹ.",
+          "source": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "f01-bukeqi",
+          "hanzi": "不客气",
+          "pinyin": "bù kèqi",
+          "meaning": "Không có gì (đáp lời cảm ơn)",
+          "note": "Khi nói, 不 trước thanh 4 thường đổi thành thanh 2: bú kèqi.",
+          "source": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "f01-duibuqi",
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning": "Xin lỗi",
+          "note": "Dùng để xin lỗi. Âm bu có thể đọc thanh nhẹ.",
+          "source": [
+            0
+          ]
+        },
+        {
+          "id": "f01-meiguanxi",
+          "hanzi": "没关系",
+          "pinyin": "méiguānxi",
+          "meaning": "Không sao",
+          "note": "Có thể đáp lại lời xin lỗi.",
+          "source": [
+            0
+          ]
+        },
+        {
+          "id": "f01-zaijian",
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning": "Tạm biệt",
+          "note": "Dùng khi chào tạm biệt.",
+          "source": [
+            0,
+            1
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "word": "f01-nihao",
+          "prompt": "Bạn gặp một người và muốn chào hỏi. Chọn cách nói phù hợp.",
+          "options": [
+            "再见",
+            "你好",
+            "谢谢"
+          ],
+          "answer": 1,
+          "explanation": "你好 nghĩa là xin chào."
+        },
+        {
+          "id": "q2",
+          "word": "f01-xiexie",
+          "prompt": "谢谢 có nghĩa là gì?",
+          "options": [
+            "Cảm ơn",
+            "Xin lỗi",
+            "Không sao"
+          ],
+          "answer": 0,
+          "explanation": "谢谢 (xièxie) là cảm ơn."
+        },
+        {
+          "id": "q3",
+          "word": "f01-bukeqi",
+          "prompt": "Bạn có thể đáp gì khi người khác nói 谢谢?",
+          "options": [
+            "对不起",
+            "再见",
+            "不客气"
+          ],
+          "answer": 2,
+          "explanation": "不客气 là cách đáp lời cảm ơn."
+        },
+        {
+          "id": "q4",
+          "word": "f01-duibuqi",
+          "prompt": "Bạn muốn xin lỗi. Chọn câu phù hợp.",
+          "options": [
+            "对不起",
+            "谢谢",
+            "你好"
+          ],
+          "answer": 0,
+          "explanation": "对不起 (duìbuqǐ) là xin lỗi."
+        },
+        {
+          "id": "q5",
+          "word": "f01-meiguanxi",
+          "prompt": "Đáp lại lời xin lỗi 对不起 một cách phù hợp.",
+          "options": [
+            "再见",
+            "没关系",
+            "你好"
+          ],
+          "answer": 1,
+          "explanation": "没关系 nghĩa là không sao."
+        },
+        {
+          "id": "q6",
+          "word": "f01-zaijian",
+          "prompt": "Từ nào có nghĩa là tạm biệt?",
+          "options": [
+            "不客气",
+            "你好",
+            "再见"
+          ],
+          "answer": 2,
+          "explanation": "再见 (zàijiàn) là tạm biệt."
+        }
+      ],
+      "passCount": 5
+    },
+    {
+      "id": "foundation-02",
+      "title": "Xưng hô và giới thiệu tên",
+      "objective": "Phân biệt bốn đại từ và sử dụng mẫu 我叫 + tên.",
+      "status": "source-checked",
+      "version": "0.2.0-dev.3",
+      "words": [
+        {
+          "id": "f02-wo",
+          "hanzi": "我",
+          "pinyin": "wǒ",
+          "meaning": "Tôi",
+          "note": "Đại từ ngôi thứ nhất số ít. Ví dụ tự biên soạn: 我叫小安。",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-ni",
+          "hanzi": "你",
+          "pinyin": "nǐ",
+          "meaning": "Bạn",
+          "note": "Dùng để nói trực tiếp với một người. Cách xưng hô lịch sự hơn sẽ học sau.",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-ta-m",
+          "hanzi": "他",
+          "pinyin": "tā",
+          "meaning": "Anh ấy / ông ấy",
+          "note": "Đại từ ngôi thứ ba; trong bài này chỉ người nam.",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-ta-f",
+          "hanzi": "她",
+          "pinyin": "tā",
+          "meaning": "Cô ấy / bà ấy",
+          "note": "Đại từ ngôi thứ ba chỉ người nữ; phát âm giống 他, phân biệt bằng chữ viết hoặc ngữ cảnh.",
+          "source": [
+            3
+          ]
+        },
+        {
+          "id": "f02-jiao",
+          "hanzi": "叫",
+          "pinyin": "jiào",
+          "meaning": "Tên là (trong giới thiệu)",
+          "note": "Mẫu: 我叫 + tên. 叫 còn có nghĩa khác, bài này chỉ luyện giới thiệu tên.",
+          "source": [
+            3,
+            5
+          ]
+        },
+        {
+          "id": "f02-mingzi",
+          "hanzi": "名字",
+          "pinyin": "míngzi",
+          "meaning": "Tên",
+          "note": "Chỉ tên người hoặc vật. Âm zi thường là thanh nhẹ.",
+          "source": [
+            3,
+            4
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "f02-q1",
+          "word": "f02-wo",
+          "prompt": "Chữ nào chỉ người đang nói?",
+          "options": [
+            "你",
+            "我",
+            "她"
+          ],
+          "answer": 1,
+          "explanation": "我 là tôi."
+        },
+        {
+          "id": "f02-q2",
+          "word": "f02-ni",
+          "prompt": "Khi nói trực tiếp với một người, từ nào nghĩa là bạn?",
+          "options": [
+            "你",
+            "他",
+            "我"
+          ],
+          "answer": 0,
+          "explanation": "你 là bạn (ngôi thứ hai)."
+        },
+        {
+          "id": "f02-q3",
+          "word": "f02-ta-m",
+          "prompt": "Chữ viết nào thường chỉ một người nam đang được nhắc tới?",
+          "options": [
+            "她",
+            "我",
+            "他"
+          ],
+          "answer": 2,
+          "explanation": "他 chỉ anh ấy/ông ấy trong ngữ cảnh này."
+        },
+        {
+          "id": "f02-q4",
+          "word": "f02-ta-f",
+          "prompt": "Chữ viết nào chỉ một người nữ đang được nhắc tới?",
+          "options": [
+            "她",
+            "你",
+            "他"
+          ],
+          "answer": 0,
+          "explanation": "她 chỉ cô ấy/bà ấy; cùng phát âm tā với 他."
+        },
+        {
+          "id": "f02-q5",
+          "word": "f02-jiao",
+          "prompt": "Điền từ để giới thiệu tên: 我___小安。",
+          "options": [
+            "你",
+            "叫",
+            "名字"
+          ],
+          "answer": 1,
+          "explanation": "我叫小安。 nghĩa là Tôi tên là Tiểu An."
+        },
+        {
+          "id": "f02-q6",
+          "word": "f02-mingzi",
+          "prompt": "Từ nào có nghĩa là tên?",
+          "options": [
+            "叫",
+            "他",
+            "名字"
+          ],
+          "answer": 2,
+          "explanation": "名字 nghĩa là tên."
+        }
+      ],
+      "passCount": 5,
+      "intro": [
+        "Dùng 我叫 + tên để nói tên mình. Ví dụ: 我叫小安。 (Wǒ jiào Xiǎo Ān.) – Tôi tên là Tiểu An.",
+        "他 và 她 đều đọc là tā; dùng chữ viết và ngữ cảnh để phân biệt."
+      ],
+      "practiceSentences": [
+        {
+          "id": "self-intro",
+          "tokens": [
+            "我",
+            "叫",
+            "小安"
+          ],
+          "meaning": "Tôi tên là Tiểu An.",
+          "explanation": "Dùng 我叫 + tên để nói tên mình. Ví dụ: 我叫小安。 (Wǒ jiào Xiǎo Ān.) – Tôi tên là Tiểu An."
+        }
+      ]
+    }
+  ]
+}

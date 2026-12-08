@@ -1,0 +1,226 @@
+{
+  "format": "pvt-hsk1-production-review-v1",
+  "status": "draft-not-approved",
+  "pins": {
+    "parentRevision": "1faf6af8b632a89dcb32879a98c59bb42567448f065029b05e06582bd0c92cb1",
+    "draftSha256": "e331b76c979bcc1eef0b49c1c072bc53d14c411bb3bad05bcc1e53a176cdd6ab"
+  },
+  "revision": "53593ddcc7ab6aea14ae1904f66ac76ae326a9f999cc4045f374736701c3e63d",
+  "records": [
+    {
+      "id": "hsk1-grammar-production-01",
+      "kind": "task",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-01-sample-1",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-01-sample-2",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-02",
+      "kind": "task",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-02-sample-1",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-02-sample-2",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-03",
+      "kind": "task",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-03-sample-1",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-03-sample-2",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-04",
+      "kind": "task",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-04-sample-1",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-04-sample-2",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-05",
+      "kind": "task",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-05-sample-1",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-05-sample-2",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-06",
+      "kind": "task",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-06-sample-1",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-06-sample-2",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-07",
+      "kind": "task",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-07-sample-1",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-07-sample-2",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-08",
+      "kind": "task",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-08-sample-1",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-08-sample-2",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-09",
+      "kind": "task",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-09-sample-1",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "hsk1-grammar-production-09-sample-2",
+      "kind": "sample",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    }
+  ],
+  "gates": [
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    },
+    {
+      "id": "owner",
+      "status": "pending",
+      "evidence": [],
+      "revision": null
+    }
+  ]
+}

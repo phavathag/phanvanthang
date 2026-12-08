@@ -1,0 +1,97 @@
+{
+  "format": "pvt-hsk1-coverage-overlay-v2",
+  "status": "editorial-audit-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activity": "CT13",
+  "baseRevision": "ad0acbb45ff7340c8bb6bbbf73c7c4a7e471b14ec7fe65546179127c1f659122",
+  "sourcePath": "docs/HSK1_TASK_BRIDGE_11.json",
+  "scopeVi": "Bổ sung riêng CT13 trên baseline 59 mục và hai overlay cũ. Chỉ xác nhận thiết kế trực tiếp từng phần, không xác nhận năng lực, audio, duyệt hoặc nhập.",
+  "pins": [
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+      "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+      "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.json",
+      "gitBlob": "d9a9fedeeca143390fab91b65790d7075208a8a0a07b7dd213e26607324140b2"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_11.json",
+      "gitBlob": "2c60f4a8055943855033f467d91d46e0e0a92774feedd1277dc0e4f5070afcf3"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_11.md",
+      "gitBlob": "bcb3cbe7a5f1fa4f47b7614e08c7b6a29071eb064522199cb68c92e307fcdb2d"
+    },
+    {
+      "path": "scripts/check-hsk1-task-bridge-11.mjs",
+      "gitBlob": "afa7cc02f7fbb8b7f7dc4cad55a3daf363f2bfd159869f6f62468ea0b8a37f69"
+    },
+    {
+      "path": "scripts/export-hsk1-ct13-field-kit.py",
+      "gitBlob": "85e13ea3dba789cd3af0081a7a51f6f0b712dd517425bc4c0e0087f6be238c9e"
+    }
+  ],
+  "baselineCounts": {
+    "P": 41,
+    "S": 14,
+    "G": 4
+  },
+  "priorCounts": {
+    "P": 52,
+    "S": 7,
+    "G": 0
+  },
+  "effectiveCounts": {
+    "P": 54,
+    "S": 5,
+    "G": 0
+  },
+  "records": [
+    {
+      "id": "T02.3",
+      "activity": "CT13",
+      "from": "S",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "cards"
+      ],
+      "addedVi": "Giới thiệu kế hoạch sự kiện của nhóm bằng bốn trường từ một trong 16 thẻ kín: ngày, cặp buổi/giờ, nơi, hoạt động; 16 mẫu HSK1 nguyên bản, chấp nhận cách nói tương đương.",
+      "remainingVi": "Dữ kiện cho sẵn; tháng cố định và buổi/giờ liên kết. Không đo nói tự phát, không có audio hoặc người học thực. Không bao quát người tham dự, phương vị, số liên lạc. 见面 (HSK3) và 一起 (HSK2) trong phản biện không phải mẫu HSK1 bắt buộc."
+    },
+    {
+      "id": "T02.4",
+      "activity": "CT13",
+      "from": "S",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "notices"
+      ],
+      "addedVi": "Đọc riêng tám thông báo mời giả lập tại rạp chiếu phim/hiệu sách, ba dòng và bốn trường ngày, buổi/giờ, nơi, hoạt động; diễn giải lời mời.",
+      "remainingVi": "Tháng cố định, nơi/hoạt động và buổi/giờ ghép cặp; 32 trường không độc lập. Chữ số Ả Rập, bố cục và ngữ cảnh cho sẵn có thể gợi đáp; chưa xác minh thông báo thực tế hoặc quan sát người học."
+    }
+  ],
+  "remainingNonDirect": [
+    "T07.3",
+    "T13.3",
+    "T14.1",
+    "T14.2",
+    "T14.3"
+  ],
+  "next": {
+    "activity": "CT14",
+    "targets": [
+      "T14.1",
+      "T14.2",
+      "T14.3"
+    ],
+    "scopeVi": "交流工作信息: nghe, hỏi đáp và giới thiệu công việc. Đối chiếu đề cương và D01/DEMO-L4/S27/S29/GP09; chưa soạn."
+  }
+}

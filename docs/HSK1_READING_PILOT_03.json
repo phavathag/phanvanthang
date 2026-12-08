@@ -1,0 +1,304 @@
+{
+  "format": "pvt-hsk1-reading-r1-v1",
+  "id": "pvt-hsk1-reading-pilot03",
+  "status": "draft",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "origin": "original-ai-draft",
+  "scope": "reading-part-1-only",
+  "pinyinMode": "lexical-tones-with-neutral-syllables-not-audio",
+  "snapshotBlob": "91944886f6e90781a3f3e4160fd86899385dcba14e83715b9fa7e8c27bf66774",
+  "priorPilotBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173",
+  "r3Blob": "8da94e84366a3f3b879fbb3e7648f0ea0ef07a78e4136b75ba74bf940713c468",
+  "sourceEvidence": {
+    "illustration": "https://indopanda.co.id/wp-content/uploads/2026/01/HSK-3.0-HSK-1-Model-Test.pdf",
+    "illustrationPdfPage": 5,
+    "syllabus": "新版HSK考试大纲1219.pdf",
+    "vocabulary": "hsk3_all.json",
+    "fullSampleVerified": false,
+    "rawSourceIdentityVerified": false
+  },
+  "gates": {
+    "languageReview": "pending",
+    "pinyinReview": "pending",
+    "visualReview": "pending",
+    "accessibility": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "vocabulary": [
+    {
+      "referenceId": 7,
+      "hanzi": "半",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 10,
+      "hanzi": "本",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 33,
+      "hanzi": "点",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 60,
+      "hanzi": "个",
+      "syllabusPdfPage": 81
+    },
+    {
+      "referenceId": 95,
+      "hanzi": "九",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 111,
+      "hanzi": "两",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 119,
+      "hanzi": "猫",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 159,
+      "hanzi": "苹果",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 173,
+      "hanzi": "三",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 175,
+      "hanzi": "上",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 190,
+      "hanzi": "书",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 198,
+      "hanzi": "四",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 226,
+      "hanzi": "下",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 232,
+      "hanzi": "现在",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 254,
+      "hanzi": "一",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 260,
+      "hanzi": "椅子",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 263,
+      "hanzi": "有",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 287,
+      "hanzi": "只",
+      "syllabusPdfPage": 87
+    },
+    {
+      "referenceId": 295,
+      "hanzi": "桌子",
+      "syllabusPdfPage": 87
+    }
+  ],
+  "part": {
+    "part": 1,
+    "kind": "shared-picture-bank-matching",
+    "instructionVi": "Đọc câu và ghép với hình phù hợp. Ví dụ không tính điểm; mỗi câu còn lại dùng một hình khác nhau.",
+    "options": [
+      {
+        "id": "A",
+        "path": "docs/hsk1-reading-r1-assets/a.svg",
+        "gitBlob": "7ba1c033fa5b94c2dab992c73794f951630912036aaf33f9cc8919261f8108a6",
+        "bytes": 1178,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Bốn quả táo, xếp thành hai hàng."
+      },
+      {
+        "id": "B",
+        "path": "docs/hsk1-reading-r1-assets/b.svg",
+        "gitBlob": "602e4079e798d5683391a19068048e22b63f8689e7fdd45b401d0cd7cd0d8eba",
+        "bytes": 964,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Một con mèo ngồi dưới mặt ghế, giữa hai chân ghế."
+      },
+      {
+        "id": "C",
+        "path": "docs/hsk1-reading-r1-assets/c.svg",
+        "gitBlob": "3e96c9dea62aaa29858f1b8f9a4918f0ae162cb25d8b77c6b12d5524422da614",
+        "bytes": 1229,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Đồng hồ kim: kim dài chỉ vị trí số sáu, kim ngắn ở giữa vị trí số chín và số mười."
+      },
+      {
+        "id": "D",
+        "path": "docs/hsk1-reading-r1-assets/d.svg",
+        "gitBlob": "f97c4a08eea2270cb66e33f4ea9916d25bd81e61ec2a8c347bf421108ef98b5f",
+        "bytes": 839,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Hai quyển sách đặt trên mặt bàn."
+      },
+      {
+        "id": "E",
+        "path": "docs/hsk1-reading-r1-assets/e.svg",
+        "gitBlob": "976c651c08e0897004f23c286b8e44a1b41610310de21226f0ed31f2137e6388",
+        "bytes": 1079,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Ba quyển sách đặt trên mặt bàn."
+      },
+      {
+        "id": "F",
+        "path": "docs/hsk1-reading-r1-assets/f.svg",
+        "gitBlob": "4ede430b592f22f987764119f81f1558b247de19ac5355b7b0ed57fa35feb22e",
+        "bytes": 963,
+        "width": 240,
+        "height": 200,
+        "origin": "original-ai-vector-code",
+        "rights": "pending-owner-review",
+        "altVi": "Một con mèo ngồi trên mặt ghế."
+      }
+    ],
+    "example": {
+      "id": "pvt-hsk1-reading-pilot03-r1-example",
+      "prompt": {
+        "zh": "桌子上有两本书。",
+        "pinyin": "Zhuōzi shàng yǒu liǎng běn shū.",
+        "referenceIds": [
+          295,
+          175,
+          263,
+          111,
+          10,
+          190
+        ]
+      },
+      "answerId": "D",
+      "feedbackVi": "Trong hình có hai quyển sách trên bàn. 两本 dùng lượng từ 本 để đếm sách."
+    },
+    "items": [
+      {
+        "id": "pvt-hsk1-reading-pilot03-r1-21",
+        "slot": 21,
+        "prompt": {
+          "zh": "椅子下有一只猫。",
+          "pinyin": "Yǐzi xià yǒu yī zhī māo.",
+          "referenceIds": [
+            260,
+            226,
+            263,
+            254,
+            287,
+            119
+          ]
+        },
+        "answerId": "B",
+        "feedbackVi": "下 chỉ vị trí phía dưới; con mèo ở giữa hai chân ghế."
+      },
+      {
+        "id": "pvt-hsk1-reading-pilot03-r1-22",
+        "slot": 22,
+        "prompt": {
+          "zh": "桌子上有三本书。",
+          "pinyin": "Zhuōzi shàng yǒu sān běn shū.",
+          "referenceIds": [
+            295,
+            175,
+            263,
+            173,
+            10,
+            190
+          ]
+        },
+        "answerId": "E",
+        "feedbackVi": "三本书 là ba quyển sách; 上 chỉ vị trí trên mặt bàn."
+      },
+      {
+        "id": "pvt-hsk1-reading-pilot03-r1-23",
+        "slot": 23,
+        "prompt": {
+          "zh": "有四个苹果。",
+          "pinyin": "Yǒu sì gè píngguǒ.",
+          "referenceIds": [
+            263,
+            198,
+            60,
+            159
+          ]
+        },
+        "answerId": "A",
+        "feedbackVi": "四个苹果 nghĩa là bốn quả táo, không chỉ dựa vào màu sắc."
+      },
+      {
+        "id": "pvt-hsk1-reading-pilot03-r1-24",
+        "slot": 24,
+        "prompt": {
+          "zh": "椅子上有一只猫。",
+          "pinyin": "Yǐzi shàng yǒu yī zhī māo.",
+          "referenceIds": [
+            260,
+            175,
+            263,
+            254,
+            287,
+            119
+          ]
+        },
+        "answerId": "F",
+        "feedbackVi": "上 chỉ vị trí trên ghế; phân biệt với 椅子下."
+      },
+      {
+        "id": "pvt-hsk1-reading-pilot03-r1-25",
+        "slot": 25,
+        "prompt": {
+          "zh": "现在九点半。",
+          "pinyin": "Xiànzài jiǔ diǎn bàn.",
+          "referenceIds": [
+            232,
+            95,
+            33,
+            7
+          ]
+        },
+        "answerId": "C",
+        "feedbackVi": "九点半 là chín giờ rưỡi; kim phút chỉ vị trí số sáu, kim giờ giữa chín và mười."
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "format": "pvt-hsk1-l3-cue-revision-v1",
+  "status": "candidate-not-applied-to-source",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "sourcePins": [
+    "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385",
+    "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75",
+    "c7b0d7962c9509ad7a8f62d1364d596f304863423c620b943c7606832318badb"
+  ],
+  "scope": "slot11-response-order-only",
+  "gates": {
+    "language": "pending",
+    "pinyin": "pending",
+    "recognition": "pending",
+    "accessibility": "pending",
+    "audio": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "changes": [
+    {
+      "slot": 11,
+      "itemId": "pvt-hsk1-listening-pilot03-l3-11",
+      "sourceAnswerId": "D",
+      "speaker": "speaker2",
+      "text": {
+        "zh": "我想买手机，不想买书。",
+        "pinyin": "Wǒ xiǎng mǎi shǒujī, bù xiǎng mǎi shū.",
+        "referenceIds": [
+          221,
+          233,
+          116,
+          189,
+          13,
+          233,
+          116,
+          190
+        ]
+      },
+      "feedbackVi": "Người thứ hai nói muốn mua điện thoại và không muốn mua sách. Chọn hình điện thoại; từ 书 ở cuối thuộc mệnh đề phủ định."
+    }
+  ]
+}

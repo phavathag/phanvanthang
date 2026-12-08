@@ -1,0 +1,5852 @@
+{
+  "format": "pvt-hsk1-sequence-lesson-draft-v1",
+  "status": "author-reviewed-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "9336140228e3923b7950a1ebbc7985d1d1093aaa09f707e0faf44a18a7b322ef",
+  "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+  "priorDraftPins": {
+    "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "P03P04": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+    "P05P06": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+    "P07P08": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+    "P09P10": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1",
+    "P11P12": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c",
+    "P13P14": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f",
+    "P15P16": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844",
+    "P17P18": "9a75993853c37d4b6c6ccd99858aeb5d88dfe9b42b82de62adad86899e14af20",
+    "P19P20": "88efabf5347ac55ad1643dc456a74163c9b5975145dd09f52c499a074fc51e90",
+    "P21P22": "0421a633b9625e166014cb2512bbfc51bb0335bd50a2f0d1e42d05a040ce6ad4",
+    "P23P24": "d15fca7aaf9ca7965ab0d4bf1649ef872d999e3843adc6f7545c7389b3e24dec"
+  },
+  "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+  "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+  "policyVi": "15 mục Sequence V1; 真 1（4）/副、（形）, 回 1（3）/动、（量） giữ nguyên, chỉ chức năng cấp 1. P25 luyện T03/T09 kết nối, P26 T08 bước đầu. Không CT17/overlay/import/điểm, không learner ID.",
+  "support": [],
+  "words": [
+    {
+      "officialNumber": 259,
+      "hanzi": "衣服",
+      "sourceHeadword": "衣服",
+      "pinyin": "yīfu",
+      "lexicalPinyinCandidate": "yīfu",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 98661,
+        "readingRaw": "yi1 fu5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/衣服",
+      "meaningVi": "Quần áo.",
+      "usageVi": "件 đếm từng món quần áo, không loại/cỡ/màu mặc định; exact CEDICT 98661. 汉典 giải nghĩa yīfu và 国语辞典 yī fu nhẹ, tiêu đề khác; giữ PDF.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 23,
+      "hanzi": "穿",
+      "sourceHeadword": "穿",
+      "pinyin": "chuān",
+      "lexicalPinyinCandidate": "chuān",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 82404,
+        "readingRaw": "chuan1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/穿",
+      "meaningVi": "Mặc, mang (quần áo, giày...).",
+      "usageVi": "Mặc/mặc vào tùy ngữ cảnh, CEDICT và 汉典 có cả nghĩa khác, chỉ chọn quần áo ở đây. 正在穿衣服 hành động đang mặc vào; không khẳng định mặc xong.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 242,
+      "hanzi": "新",
+      "sourceHeadword": "新",
+      "pinyin": "xīn",
+      "lexicalPinyinCandidate": "xīn",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 51943,
+        "readingRaw": "xin1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/新",
+      "meaningVi": "Mới.",
+      "usageVi": "新衣服/新的衣服; 不新 hoặc 不是新的 phủ định mới trong cảnh, không suy cũ bao lâu hay đã qua sử dụng. 旧 ngoài lô; không dùng mục tên riêng 51942.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 158,
+      "hanzi": "漂亮",
+      "sourceHeadword": "漂亮",
+      "pinyin": "piàoliang",
+      "lexicalPinyinCandidate": "piàoliang",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 67951,
+        "readingRaw": "piao4 liang5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/漂亮",
+      "meaningVi": "Đẹp, đẹp mắt.",
+      "usageVi": "Đẹp, đẹp mắt theo người nói; không suy chất lượng/giá. 汉典 国语辞典 piào liang nhẹ, chính tả mục tiêu PDF piàoliang, không mở nghĩa xuất sắc.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 285,
+      "hanzi": "真",
+      "sourceHeadword": "真",
+      "pinyin": "zhēn",
+      "lexicalPinyinCandidate": "zhēn",
+      "pos": "副、（形）",
+      "levelLabel": "1（4）",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 78503,
+        "readingRaw": "zhen1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/真",
+      "meaningVi": "Thật, thực sự (phó từ).",
+      "usageVi": "Phó từ nhấn nhận xét/cảm thán; không chứng minh hàng thật. Giữ 1（4）/副、（形）; chức năng tính từ cấp 4.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 64,
+      "hanzi": "狗",
+      "sourceHeadword": "狗",
+      "pinyin": "gǒu",
+      "lexicalPinyinCandidate": "gǒu",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 72411,
+        "readingRaw": "gou3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/狗",
+      "meaningVi": "Chó.",
+      "usageVi": "一只狗/两只狗; 只 đã học. CEDICT còn 条 ngoài phạm vi này; không suy giống, tuổi, hành vi hay tình trạng nuôi thật.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 119,
+      "hanzi": "猫",
+      "sourceHeadword": "猫",
+      "pinyin": "māo",
+      "lexicalPinyinCandidate": "māo",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 103209,
+        "readingRaw": "mao1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/猫",
+      "meaningVi": "Mèo.",
+      "usageVi": "一只猫, 两只猫. Chỉ māo danh từ theo đề cương; máo ở mục khác không luyện; không suy giống/tuổi.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 167,
+      "hanzi": "去",
+      "sourceHeadword": "去",
+      "pinyin": "qù",
+      "lexicalPinyinCandidate": "qù",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 18111,
+        "readingRaw": "qu4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/去",
+      "meaningVi": "Đi, đi đến.",
+      "usageVi": "去 đi đến đích theo điểm nhìn; không khẳng định đã tới. D66 ở nhà nói đi trường. 去书店买书: mục đích, không khẳng định mua.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 106,
+      "hanzi": "来",
+      "sourceHeadword": "来",
+      "pinyin": "lái",
+      "lexicalPinyinCandidate": "lái",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 7674,
+        "readingRaw": "lai2"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/来",
+      "meaningVi": "Đến, tới.",
+      "usageVi": "来 hướng tới điểm nhìn người nói hoặc điểm tham chiếu trong hội thoại. D34/D35 điểm hẹn trường, B có thể nói 去 theo điểm nhìn của mình; D71 tại nhà mời đến. Chưa dạy bổ ngữ hướng.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 29,
+      "hanzi": "到",
+      "sourceHeadword": "到",
+      "pinyin": "dào",
+      "lexicalPinyinCandidate": "dào",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 14196,
+        "readingRaw": "dao4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/到",
+      "meaningVi": "Đến, tới nơi.",
+      "usageVi": "Đến, tới nơi trong ngữ cảnh. 七点/八点 không tự cho buổi; D61/D62 nói 早上, phân biệt mốc đến với mốc đi D63. D30 tự báo đã tới; chưa dạy bổ ngữ hoặc nghĩa đến thời hạn.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 81,
+      "hanzi": "回",
+      "sourceHeadword": "回",
+      "pinyin": "huí",
+      "lexicalPinyinCandidate": "huí",
+      "pos": "动、（量）",
+      "levelLabel": "1（3）",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 23935,
+        "readingRaw": "hui2"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/回",
+      "meaningVi": "Trở về, quay lại.",
+      "usageVi": "Trở về trong 回家/回学校, không đồng nhất mọi di chuyển; chỉ động từ cấp 1 (1（3）/动、（量）), chưa lượng từ.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 278,
+      "hanzi": "找",
+      "sourceHeadword": "找",
+      "pinyin": "zhǎo",
+      "lexicalPinyinCandidate": "zhǎo",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 45339,
+        "readingRaw": "zhao3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/找",
+      "meaningVi": "Tìm, tìm gặp.",
+      "usageVi": "Tìm/tìm gặp; câu mục đích không chứng minh gặp. Có nghĩa khác trong CEDICT nhưng ngoài phạm vi.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 20,
+      "hanzi": "车",
+      "sourceHeadword": "车",
+      "pinyin": "chē",
+      "lexicalPinyinCandidate": "chē",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 106031,
+        "readingRaw": "che1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/车",
+      "meaningVi": "Xe, phương tiện có bánh.",
+      "usageVi": "Xe nói chung; 坐车 không đủ xác định taxi hay loại khác. Không dùng loại chung và taxi như hai loại loại trừ. Không luyện jū/辆.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 22,
+      "hanzi": "出租车",
+      "sourceHeadword": "出租车",
+      "pinyin": "chūzūchē",
+      "lexicalPinyinCandidate": "chūzūchē",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 13303,
+        "readingRaw": "chu1 zu1 che1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/出租汽车",
+      "chineseDictionaryStatus": "direct 出租车/出租車 unavailable R2; related 出租汽车 opened and exact CEDICT checked",
+      "meaningVi": "Taxi.",
+      "usageVi": "Taxi theo tiếng Phổ thông đại lục; exact CEDICT 13303, 汉典 mục trực tiếp vẫn lỗi, 出租汽车 mở R2. D64–65 đối chiếu có/không đi taxi, không suy phương tiện thay thế.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 298,
+      "hanzi": "坐",
+      "sourceHeadword": "坐",
+      "pinyin": "zuò",
+      "lexicalPinyinCandidate": "zuò",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 25378,
+        "readingRaw": "zuo4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/坐",
+      "meaningVi": "Ngồi; đi bằng phương tiện.",
+      "usageVi": "请坐 mời ngồi; 坐车/坐出租车 đi bằng xe, không suy ai lái. Câu phương thức là ôn giao tiếp sớm; R1-387-29 vẫn P27.",
+      "review": "author-source-checked-draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E01",
+      "tokens": [
+        221,
+        233,
+        116,
+        254,
+        89,
+        259,
+        "。"
+      ],
+      "hanzi": "我想买一件衣服。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng mǎi yī jiàn yīfu.",
+      "pinyinTeaching": "Wǒ xiǎng mǎi yí jiàn yīfu.",
+      "meaningVi": "Tôi muốn mua một món quần áo.",
+      "contextVi": "Ý muốn, chưa mua; 件 đếm món.",
+      "speechNoteVi": "Lớp luyện biến điệu 一/不, chính tả thanh gốc.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 259,
+      "targetRole": "token"
+    },
+    {
+      "id": "E02",
+      "tokens": [
+        200,
+        286,
+        23,
+        259,
+        "。"
+      ],
+      "hanzi": "他正在穿衣服。",
+      "pinyinOrthographyCandidate": "Tā zhèngzài chuān yīfu.",
+      "pinyinTeaching": "Tā zhèngzài chuān yīfu.",
+      "meaningVi": "Anh ấy đang mặc quần áo vào.",
+      "contextVi": "Hành động đang diễn ra, chưa xong.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 23,
+      "targetRole": "token"
+    },
+    {
+      "id": "E03",
+      "tokens": [
+        279,
+        89,
+        259,
+        79,
+        242,
+        "。"
+      ],
+      "hanzi": "这件衣服很新。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu hěn xīn.",
+      "pinyinTeaching": "Zhè jiàn yīfu hěn xīn.",
+      "meaningVi": "Món quần áo này mới.",
+      "contextVi": "Nhận xét là mới; 很 trong câu tính từ không luôn nhấn mạnh. Không biết ngày mua.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 242,
+      "targetRole": "token"
+    },
+    {
+      "id": "E04",
+      "tokens": [
+        279,
+        89,
+        259,
+        79,
+        158,
+        "。"
+      ],
+      "hanzi": "这件衣服很漂亮。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu hěn piàoliang.",
+      "pinyinTeaching": "Zhè jiàn yīfu hěn piàoliang.",
+      "meaningVi": "Món quần áo này đẹp.",
+      "contextVi": "Đánh giá chủ quan.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 158,
+      "targetRole": "token"
+    },
+    {
+      "id": "E05",
+      "tokens": [
+        279,
+        89,
+        259,
+        285,
+        158,
+        "！"
+      ],
+      "hanzi": "这件衣服真漂亮！",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu zhēn piàoliang!",
+      "pinyinTeaching": "Zhè jiàn yīfu zhēn piàoliang!",
+      "meaningVi": "Món quần áo này đẹp thật!",
+      "contextVi": "Cảm thán, 真 phó từ.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 285,
+      "targetRole": "token"
+    },
+    {
+      "id": "E06",
+      "tokens": [
+        221,
+        86,
+        263,
+        254,
+        287,
+        64,
+        "。"
+      ],
+      "hanzi": "我家有一只狗。",
+      "pinyinOrthographyCandidate": "Wǒ jiā yǒu yī zhī gǒu.",
+      "pinyinTeaching": "Wǒ jiā yǒu yì zhī gǒu.",
+      "meaningVi": "Nhà tôi có một con chó.",
+      "contextVi": "Gia đình giả định, không suy tuổi/giống.",
+      "speechNoteVi": "Lớp luyện biến điệu 一/不, chính tả thanh gốc.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 64,
+      "targetRole": "token"
+    },
+    {
+      "id": "E07",
+      "tokens": [
+        221,
+        225,
+        119,
+        "。"
+      ],
+      "hanzi": "我喜欢猫。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan māo.",
+      "pinyinTeaching": "Wǒ xǐhuan māo.",
+      "meaningVi": "Tôi thích mèo.",
+      "contextVi": "Sở thích không chứng minh có nuôi.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 119,
+      "targetRole": "token"
+    },
+    {
+      "id": "E08",
+      "tokens": [
+        221,
+        130,
+        167,
+        191,
+        116,
+        190,
+        "。"
+      ],
+      "hanzi": "我明天去书店买书。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān qù shūdiàn mǎi shū.",
+      "pinyinTeaching": "Wǒ míngtiān qù shūdiàn mǎi shū.",
+      "meaningVi": "Ngày mai tôi đi hiệu sách để mua sách.",
+      "contextVi": "Mục đích, kế hoạch chưa thực hiện.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 167,
+      "targetRole": "token"
+    },
+    {
+      "id": "E09",
+      "tokens": [
+        146,
+        130,
+        106,
+        282,
+        115,
+        "？"
+      ],
+      "hanzi": "你明天来这里吗？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān lái zhèlǐ ma?",
+      "pinyinTeaching": "Nǐ míngtiān lái zhèlǐ ma?",
+      "meaningVi": "Ngày mai bạn đến đây không?",
+      "contextVi": "Điểm nhìn nơi hai vai hẹn.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 106,
+      "targetRole": "token"
+    },
+    {
+      "id": "E10",
+      "tokens": [
+        221,
+        130,
+        2,
+        33,
+        29,
+        250,
+        "。"
+      ],
+      "hanzi": "我明天八点到学校。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān bā diǎn dào xuéxiào.",
+      "pinyinTeaching": "Wǒ míngtiān bā diǎn dào xuéxiào.",
+      "meaningVi": "Ngày mai tôi đến trường lúc tám giờ.",
+      "contextVi": "Mốc đến dự định lúc tám giờ, chưa nêu buổi; không quy 08:00 khi đứng riêng. D61/D62 thêm 早上.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 29,
+      "targetRole": "token"
+    },
+    {
+      "id": "E11",
+      "tokens": [
+        221,
+        130,
+        81,
+        86,
+        "。"
+      ],
+      "hanzi": "我明天回家。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān huí jiā.",
+      "pinyinTeaching": "Wǒ míngtiān huí jiā.",
+      "meaningVi": "Ngày mai tôi về nhà.",
+      "contextVi": "Đích trở về, chưa thực hiện.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 81,
+      "targetRole": "token"
+    },
+    {
+      "id": "E12",
+      "tokens": [
+        221,
+        233,
+        278,
+        107,
+        "。"
+      ],
+      "hanzi": "我想找老师。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng zhǎo lǎoshī.",
+      "pinyinTeaching": "Wǒ xiǎng zhǎo lǎoshī.",
+      "meaningVi": "Tôi muốn tìm gặp giáo viên.",
+      "contextVi": "Ý muốn, chưa gặp.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 278,
+      "targetRole": "token"
+    },
+    {
+      "id": "E13",
+      "tokens": [
+        221,
+        298,
+        20,
+        167,
+        250,
+        "。"
+      ],
+      "hanzi": "我坐车去学校。",
+      "pinyinOrthographyCandidate": "Wǒ zuò chē qù xuéxiào.",
+      "pinyinTeaching": "Wǒ zuò chē qù xuéxiào.",
+      "meaningVi": "Tôi đi xe đến trường.",
+      "contextVi": "Đi xe nói chung, chưa xác định loại; có thể là taxi. Không dùng như phương tiện đối lập với taxi.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 20,
+      "targetRole": "token"
+    },
+    {
+      "id": "E14",
+      "tokens": [
+        221,
+        233,
+        298,
+        22,
+        "。"
+      ],
+      "hanzi": "我想坐出租车。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng zuò chūzūchē.",
+      "pinyinTeaching": "Wǒ xiǎng zuò chūzūchē.",
+      "meaningVi": "Tôi muốn đi taxi.",
+      "contextVi": "Ý muốn, chưa đặt/đi.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 22,
+      "targetRole": "token"
+    },
+    {
+      "id": "E15",
+      "tokens": [
+        165,
+        298,
+        "。"
+      ],
+      "hanzi": "请坐。",
+      "pinyinOrthographyCandidate": "Qǐng zuò.",
+      "pinyinTeaching": "Qǐng zuò.",
+      "meaningVi": "Mời ngồi.",
+      "contextVi": "坐 là tư thế, không phải phương tiện.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 298,
+      "targetRole": "token"
+    }
+  ],
+  "additionalLines": [
+    {
+      "id": "D01",
+      "tokens": [
+        146,
+        233,
+        116,
+        85,
+        89,
+        259,
+        "？"
+      ],
+      "hanzi": "你想买几件衣服？",
+      "pinyinOrthographyCandidate": "Nǐ xiǎng mǎi jǐ jiàn yīfu?",
+      "pinyinTeaching": "Nǐ xiǎng mǎi jǐ jiàn yīfu?",
+      "meaningVi": "Bạn muốn mua mấy món quần áo?",
+      "contextVi": "Hỏi số món, không cỡ.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D02",
+      "tokens": [
+        221,
+        233,
+        116,
+        111,
+        89,
+        259,
+        "。"
+      ],
+      "hanzi": "我想买两件衣服。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng mǎi liǎng jiàn yīfu.",
+      "pinyinTeaching": "Wǒ xiǎng mǎi liǎng jiàn yīfu.",
+      "meaningVi": "Tôi muốn mua hai món quần áo.",
+      "contextVi": "Chưa mua.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D03",
+      "tokens": [
+        279,
+        89,
+        259,
+        242,
+        115,
+        "？"
+      ],
+      "hanzi": "这件衣服新吗？",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu xīn ma?",
+      "pinyinTeaching": "Zhè jiàn yīfu xīn ma?",
+      "meaningVi": "Món quần áo này mới không?",
+      "contextVi": "Hỏi tình trạng.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D04",
+      "tokens": [
+        279,
+        89,
+        259,
+        13,
+        188,
+        242,
+        30,
+        "。"
+      ],
+      "hanzi": "这件衣服不是新的。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu bù shì xīn de.",
+      "pinyinTeaching": "Zhè jiàn yīfu bú shì xīn de.",
+      "meaningVi": "Món quần áo này không phải đồ mới.",
+      "contextVi": "Không suy mức độ đã dùng.",
+      "speechNoteVi": "Lớp luyện biến điệu 一/不, chính tả thanh gốc.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D05",
+      "tokens": [
+        146,
+        96,
+        279,
+        89,
+        259,
+        277,
+        "？"
+      ],
+      "hanzi": "你觉得这件衣服怎么样？",
+      "pinyinOrthographyCandidate": "Nǐ juéde zhè jiàn yīfu zěnmeyàng?",
+      "pinyinTeaching": "Nǐ juéde zhè jiàn yīfu zěnmeyàng?",
+      "meaningVi": "Bạn thấy món quần áo này thế nào?",
+      "contextVi": "Cảnh chọn cỡ, cùng chỉ vật; câu hỏi mở có thể nhận nhiều nhận xét; vai B giữ riêng đánh giá cỡ.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D06",
+      "tokens": [
+        279,
+        89,
+        259,
+        206,
+        25,
+        108,
+        "！"
+      ],
+      "hanzi": "这件衣服太大了！",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu tài dà le!",
+      "pinyinTeaching": "Zhè jiàn yīfu tài dà le!",
+      "meaningVi": "Món quần áo này to quá!",
+      "contextVi": "Cảnh thử chọn cỡ; 了 cuối câu, không phải quá khứ.",
+      "speechNoteVi": "了 động thái nối mǎi; 了 ngữ khí cuối câu tách trong mẫu, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D07",
+      "tokens": [
+        279,
+        89,
+        259,
+        265,
+        234,
+        "。"
+      ],
+      "hanzi": "这件衣服有点儿小。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu yǒudiǎnr xiǎo.",
+      "pinyinTeaching": "Zhè jiàn yīfu yǒudiǎnr xiǎo.",
+      "meaningVi": "Món quần áo này hơi nhỏ.",
+      "contextVi": "Nhận xét theo người nói.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D08",
+      "tokens": [
+        279,
+        89,
+        259,
+        54,
+        158,
+        "。"
+      ],
+      "hanzi": "这件衣服非常漂亮。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu fēicháng piàoliang.",
+      "pinyinTeaching": "Zhè jiàn yīfu fēicháng piàoliang.",
+      "meaningVi": "Món quần áo này rất đẹp.",
+      "contextVi": "Nhấn mạnh, không xếp thứ bậc tuyệt đối với 真.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D09",
+      "tokens": [
+        279,
+        89,
+        259,
+        79,
+        157,
+        "。"
+      ],
+      "hanzi": "这件衣服很便宜。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu hěn piányi.",
+      "pinyinTeaching": "Zhè jiàn yīfu hěn piányi.",
+      "meaningVi": "Món quần áo này rẻ.",
+      "contextVi": "Không có giá cụ thể.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D10",
+      "tokens": [
+        279,
+        89,
+        259,
+        47,
+        164,
+        "？"
+      ],
+      "hanzi": "这件衣服多少钱？",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu duōshao qián?",
+      "pinyinTeaching": "Zhè jiàn yīfu duōshao qián?",
+      "meaningVi": "Món quần áo này giá bao nhiêu?",
+      "contextVi": "Giá một món.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D11",
+      "tokens": [
+        223,
+        184,
+        268,
+        "。"
+      ],
+      "hanzi": "五十元。",
+      "pinyinOrthographyCandidate": "Wǔshí yuán.",
+      "pinyinTeaching": "Wǔshí yuán.",
+      "meaningVi": "Năm mươi tệ.",
+      "contextVi": "Giá giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D12",
+      "tokens": [
+        173,
+        184,
+        105,
+        164,
+        "。"
+      ],
+      "hanzi": "三十块钱。",
+      "pinyinOrthographyCandidate": "Sānshí kuài qián.",
+      "pinyinTeaching": "Sānshí kuài qián.",
+      "meaningVi": "Ba mươi tệ.",
+      "contextVi": "Giá giả định khác.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D13",
+      "tokens": [
+        221,
+        297,
+        116,
+        108,
+        111,
+        89,
+        259,
+        "。"
+      ],
+      "hanzi": "我昨天买了两件衣服。",
+      "pinyinOrthographyCandidate": "Wǒ zuótiān mǎile liǎng jiàn yīfu.",
+      "pinyinTeaching": "Wǒ zuótiān mǎile liǎng jiàn yīfu.",
+      "meaningVi": "Hôm qua tôi mua hai món quần áo.",
+      "contextVi": "Tự báo, không nêu giá.",
+      "speechNoteVi": "了 động thái nối mǎi; 了 ngữ khí cuối câu tách trong mẫu, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D14",
+      "tokens": [
+        221,
+        297,
+        116,
+        108,
+        254,
+        89,
+        242,
+        259,
+        "。"
+      ],
+      "hanzi": "我昨天买了一件新衣服。",
+      "pinyinOrthographyCandidate": "Wǒ zuótiān mǎile yī jiàn xīn yīfu.",
+      "pinyinTeaching": "Wǒ zuótiān mǎile yí jiàn xīn yīfu.",
+      "meaningVi": "Hôm qua tôi mua một món quần áo mới.",
+      "contextVi": "Tự báo đặc điểm, không giá.",
+      "speechNoteVi": "Lớp luyện biến điệu 一/不, chính tả thanh gốc.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D15",
+      "tokens": [
+        146,
+        86,
+        263,
+        119,
+        115,
+        "？"
+      ],
+      "hanzi": "你家有猫吗？",
+      "pinyinOrthographyCandidate": "Nǐ jiā yǒu māo ma?",
+      "pinyinTeaching": "Nǐ jiā yǒu māo ma?",
+      "meaningVi": "Nhà bạn có mèo không?",
+      "contextVi": "Vai giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D16",
+      "tokens": [
+        221,
+        86,
+        263,
+        111,
+        287,
+        119,
+        "。"
+      ],
+      "hanzi": "我家有两只猫。",
+      "pinyinOrthographyCandidate": "Wǒ jiā yǒu liǎng zhī māo.",
+      "pinyinTeaching": "Wǒ jiā yǒu liǎng zhī māo.",
+      "meaningVi": "Nhà tôi có hai con mèo.",
+      "contextVi": "Không suy có chó.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D17",
+      "tokens": [
+        221,
+        86,
+        122,
+        119,
+        "。"
+      ],
+      "hanzi": "我家没有猫。",
+      "pinyinOrthographyCandidate": "Wǒ jiā méiyǒu māo.",
+      "pinyinTeaching": "Wǒ jiā méiyǒu māo.",
+      "meaningVi": "Nhà tôi không có mèo.",
+      "contextVi": "Không suy không thích mèo.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D18",
+      "tokens": [
+        146,
+        225,
+        64,
+        115,
+        "？"
+      ],
+      "hanzi": "你喜欢狗吗？",
+      "pinyinOrthographyCandidate": "Nǐ xǐhuan gǒu ma?",
+      "pinyinTeaching": "Nǐ xǐhuan gǒu ma?",
+      "meaningVi": "Bạn thích chó không?",
+      "contextVi": "Sở thích vai.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D19",
+      "tokens": [
+        221,
+        225,
+        64,
+        "。"
+      ],
+      "hanzi": "我喜欢狗。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan gǒu.",
+      "pinyinTeaching": "Wǒ xǐhuan gǒu.",
+      "meaningVi": "Tôi thích chó.",
+      "contextVi": "Không suy sở hữu.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D20",
+      "tokens": [
+        221,
+        13,
+        225,
+        64,
+        "。"
+      ],
+      "hanzi": "我不喜欢狗。",
+      "pinyinOrthographyCandidate": "Wǒ bù xǐhuan gǒu.",
+      "pinyinTeaching": "Wǒ bù xǐhuan gǒu.",
+      "meaningVi": "Tôi không thích chó.",
+      "contextVi": "Không suy sợ chó.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D21",
+      "tokens": [
+        279,
+        287,
+        119,
+        285,
+        158,
+        "！"
+      ],
+      "hanzi": "这只猫真漂亮！",
+      "pinyinOrthographyCandidate": "Zhè zhī māo zhēn piàoliang!",
+      "pinyinTeaching": "Zhè zhī māo zhēn piàoliang!",
+      "meaningVi": "Con mèo này đẹp thật!",
+      "contextVi": "Cảm thán đánh giá vẻ ngoài.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D22",
+      "tokens": [
+        279,
+        287,
+        64,
+        79,
+        25,
+        "。"
+      ],
+      "hanzi": "这只狗很大。",
+      "pinyinOrthographyCandidate": "Zhè zhī gǒu hěn dà.",
+      "pinyinTeaching": "Zhè zhī gǒu hěn dà.",
+      "meaningVi": "Con chó này to.",
+      "contextVi": "Không suy tuổi/giống.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D23",
+      "tokens": [
+        174,
+        110,
+        263,
+        259,
+        115,
+        "？"
+      ],
+      "hanzi": "商店里有衣服吗？",
+      "pinyinOrthographyCandidate": "Shāngdiàn lǐ yǒu yīfu ma?",
+      "pinyinTeaching": "Shāngdiàn lǐ yǒu yīfu ma?",
+      "meaningVi": "Trong cửa hàng có quần áo không?",
+      "contextVi": "Hỏi hàng có sẵn.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D24",
+      "tokens": [
+        263,
+        259,
+        "。"
+      ],
+      "hanzi": "有衣服。",
+      "pinyinOrthographyCandidate": "Yǒu yīfu.",
+      "pinyinTeaching": "Yǒu yīfu.",
+      "meaningVi": "Có quần áo.",
+      "contextVi": "Không nêu số.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D25",
+      "tokens": [
+        122,
+        259,
+        "。"
+      ],
+      "hanzi": "没有衣服。",
+      "pinyinOrthographyCandidate": "Méiyǒu yīfu.",
+      "pinyinTeaching": "Méiyǒu yīfu.",
+      "meaningVi": "Không có quần áo.",
+      "contextVi": "Không suy lý do.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D26",
+      "tokens": [
+        146,
+        130,
+        167,
+        134,
+        "？"
+      ],
+      "hanzi": "你明天去哪儿？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān qù nǎr?",
+      "pinyinTeaching": "Nǐ míngtiān qù nǎr?",
+      "meaningVi": "Ngày mai bạn đi đâu?",
+      "contextVi": "Đích dự định.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D27",
+      "tokens": [
+        221,
+        130,
+        167,
+        19,
+        "。"
+      ],
+      "hanzi": "我明天去超市。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān qù chāoshì.",
+      "pinyinTeaching": "Wǒ míngtiān qù chāoshì.",
+      "meaningVi": "Ngày mai tôi đi siêu thị.",
+      "contextVi": "Đích khác E08; không biết mục đích.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D28",
+      "tokens": [
+        146,
+        130,
+        85,
+        33,
+        29,
+        250,
+        "？"
+      ],
+      "hanzi": "你明天几点到学校？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān jǐ diǎn dào xuéxiào?",
+      "pinyinTeaching": "Nǐ míngtiān jǐ diǎn dào xuéxiào?",
+      "meaningVi": "Ngày mai bạn đến trường mấy giờ?",
+      "contextVi": "Hỏi giờ đến, chưa nêu buổi; D60 thêm buổi sáng.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D29",
+      "tokens": [
+        221,
+        130,
+        160,
+        33,
+        29,
+        250,
+        "。"
+      ],
+      "hanzi": "我明天七点到学校。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān qī diǎn dào xuéxiào.",
+      "pinyinTeaching": "Wǒ míngtiān qī diǎn dào xuéxiào.",
+      "meaningVi": "Ngày mai tôi đến trường lúc bảy giờ.",
+      "contextVi": "Bảy giờ dự định đến; chưa nêu buổi khi đứng riêng. D61 thêm 早上.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D30",
+      "tokens": [
+        221,
+        29,
+        250,
+        108,
+        "。"
+      ],
+      "hanzi": "我到学校了。",
+      "pinyinOrthographyCandidate": "Wǒ dào xuéxiào le.",
+      "pinyinTeaching": "Wǒ dào xuéxiào le.",
+      "meaningVi": "Tôi đến trường rồi.",
+      "contextVi": "Báo đã đến trong cảnh, 了 cuối câu tách; không biết giờ.",
+      "speechNoteVi": "了 động thái nối mǎi; 了 ngữ khí cuối câu tách trong mẫu, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D31",
+      "tokens": [
+        146,
+        232,
+        272,
+        134,
+        "？"
+      ],
+      "hanzi": "你现在在哪儿？",
+      "pinyinOrthographyCandidate": "Nǐ xiànzài zài nǎr?",
+      "pinyinTeaching": "Nǐ xiànzài zài nǎr?",
+      "meaningVi": "Bây giờ bạn ở đâu?",
+      "contextVi": "Hỏi vị trí hiện tại.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D32",
+      "tokens": [
+        221,
+        232,
+        272,
+        86,
+        "。"
+      ],
+      "hanzi": "我现在在家。",
+      "pinyinOrthographyCandidate": "Wǒ xiànzài zài jiā.",
+      "pinyinTeaching": "Wǒ xiànzài zài jiā.",
+      "meaningVi": "Bây giờ tôi ở nhà.",
+      "contextVi": "Trạng thái vị trí, không nói di chuyển.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D33",
+      "tokens": [
+        221,
+        232,
+        272,
+        250,
+        "。"
+      ],
+      "hanzi": "我现在在学校。",
+      "pinyinOrthographyCandidate": "Wǒ xiànzài zài xuéxiào.",
+      "pinyinTeaching": "Wǒ xiànzài zài xuéxiào.",
+      "meaningVi": "Bây giờ tôi ở trường.",
+      "contextVi": "Vị trí khác D32.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D34",
+      "tokens": [
+        146,
+        130,
+        106,
+        250,
+        115,
+        "？"
+      ],
+      "hanzi": "你明天来学校吗？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān lái xuéxiào ma?",
+      "pinyinTeaching": "Nǐ míngtiān lái xuéxiào ma?",
+      "meaningVi": "Ngày mai bạn đến trường không?",
+      "contextVi": "A ở trường hoặc lấy trường làm điểm hẹn; B có thể tiếp nhận điểm nhìn chung hoặc dùng 去 từ điểm nhìn mình.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D35",
+      "tokens": [
+        221,
+        130,
+        106,
+        250,
+        "。"
+      ],
+      "hanzi": "我明天来学校。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān lái xuéxiào.",
+      "pinyinTeaching": "Wǒ míngtiān lái xuéxiào.",
+      "meaningVi": "Ngày mai tôi đến trường.",
+      "contextVi": "B đáp theo điểm nhìn trường là điểm hẹn; không ép 来 là cách đáp duy nhất. D66 minh họa 去 khi lấy điểm nhìn B ở nhà.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D36",
+      "tokens": [
+        221,
+        130,
+        13,
+        106,
+        250,
+        "。"
+      ],
+      "hanzi": "我明天不来学校。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān bù lái xuéxiào.",
+      "pinyinTeaching": "Wǒ míngtiān bù lái xuéxiào.",
+      "meaningVi": "Ngày mai tôi không đến trường.",
+      "contextVi": "Phủ định dự định, không suy lý do.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D37",
+      "tokens": [
+        146,
+        130,
+        81,
+        86,
+        115,
+        "？"
+      ],
+      "hanzi": "你明天回家吗？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān huí jiā ma?",
+      "pinyinTeaching": "Nǐ míngtiān huí jiā ma?",
+      "meaningVi": "Ngày mai bạn về nhà không?",
+      "contextVi": "Hỏi trở về.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D38",
+      "tokens": [
+        221,
+        130,
+        13,
+        81,
+        86,
+        "。"
+      ],
+      "hanzi": "我明天不回家。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān bù huí jiā.",
+      "pinyinTeaching": "Wǒ míngtiān bù huí jiā.",
+      "meaningVi": "Ngày mai tôi không về nhà.",
+      "contextVi": "Không suy nơi khác.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D39",
+      "tokens": [
+        166,
+        "，",
+        191,
+        272,
+        134,
+        "？"
+      ],
+      "hanzi": "请问，书店在哪儿？",
+      "pinyinOrthographyCandidate": "Qǐngwèn, shūdiàn zài nǎr?",
+      "pinyinTeaching": "Qǐngwèn, shūdiàn zài nǎr?",
+      "meaningVi": "Xin hỏi, hiệu sách ở đâu?",
+      "contextVi": "Hai vai cùng đứng ở điểm tham chiếu giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D40",
+      "tokens": [
+        191,
+        272,
+        137,
+        "。"
+      ],
+      "hanzi": "书店在那边。",
+      "pinyinOrthographyCandidate": "Shūdiàn zài nàbiān.",
+      "pinyinTeaching": "Shūdiàn zài nàbiān.",
+      "meaningVi": "Hiệu sách ở đằng kia.",
+      "contextVi": "Chỉ phương vị tương đối theo cảnh, không tuyến đường thật.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D41",
+      "tokens": [
+        191,
+        272,
+        280,
+        "。"
+      ],
+      "hanzi": "书店在这边。",
+      "pinyinOrthographyCandidate": "Shūdiàn zài zhèbiān.",
+      "pinyinTeaching": "Shūdiàn zài zhèbiān.",
+      "meaningVi": "Hiệu sách ở phía này.",
+      "contextVi": "Đáp khác D40.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D42",
+      "tokens": [
+        250,
+        163,
+        263,
+        254,
+        86,
+        191,
+        "。"
+      ],
+      "hanzi": "学校前有一家书店。",
+      "pinyinOrthographyCandidate": "Xuéxiào qián yǒu yī jiā shūdiàn.",
+      "pinyinTeaching": "Xuéxiào qián yǒu yì jiā shūdiàn.",
+      "meaningVi": "Trước trường có một hiệu sách.",
+      "contextVi": "Sơ đồ giả định có hướng trước/sau cố định của trường; không khoảng cách hay tuyến.",
+      "speechNoteVi": "Lớp luyện biến điệu 一/不, chính tả thanh gốc.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D43",
+      "tokens": [
+        250,
+        80,
+        263,
+        254,
+        86,
+        174,
+        "。"
+      ],
+      "hanzi": "学校后有一家商店。",
+      "pinyinOrthographyCandidate": "Xuéxiào hòu yǒu yī jiā shāngdiàn.",
+      "pinyinTeaching": "Xuéxiào hòu yǒu yì jiā shāngdiàn.",
+      "meaningVi": "Sau trường có một cửa hàng.",
+      "contextVi": "Cùng mốc trước/sau cố định của trường như D42.",
+      "speechNoteVi": "Lớp luyện biến điệu 一/不, chính tả thanh gốc.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D44",
+      "tokens": [
+        146,
+        276,
+        167,
+        250,
+        "？"
+      ],
+      "hanzi": "你怎么去学校？",
+      "pinyinOrthographyCandidate": "Nǐ zěnme qù xuéxiào?",
+      "pinyinTeaching": "Nǐ zěnme qù xuéxiào?",
+      "meaningVi": "Bạn đến trường bằng cách nào?",
+      "contextVi": "Hỏi cách đi, không giờ.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D45",
+      "tokens": [
+        221,
+        298,
+        22,
+        167,
+        250,
+        "。"
+      ],
+      "hanzi": "我坐出租车去学校。",
+      "pinyinOrthographyCandidate": "Wǒ zuò chūzūchē qù xuéxiào.",
+      "pinyinTeaching": "Wǒ zuò chūzūchē qù xuéxiào.",
+      "meaningVi": "Tôi đi taxi đến trường.",
+      "contextVi": "Phương thức cụ thể, ôn giao tiếp, checkpoint phương thức P27.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D46",
+      "tokens": [
+        200,
+        167,
+        51,
+        21,
+        50,
+        "。"
+      ],
+      "hanzi": "他去饭店吃饭。",
+      "pinyinOrthographyCandidate": "Tā qù fàndiàn chī fàn.",
+      "pinyinTeaching": "Tā qù fàndiàn chī fàn.",
+      "meaningVi": "Anh ấy đi nhà hàng để ăn cơm.",
+      "contextVi": "Mục đích, không suy đã ăn.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D47",
+      "tokens": [
+        114,
+        81,
+        86,
+        246,
+        "。"
+      ],
+      "hanzi": "妈妈回家休息。",
+      "pinyinOrthographyCandidate": "Māma huí jiā xiūxi.",
+      "pinyinTeaching": "Māma huí jiā xiūxi.",
+      "meaningVi": "Mẹ về nhà để nghỉ ngơi.",
+      "contextVi": "Mục đích về, chưa xác nhận đã nghỉ.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D48",
+      "tokens": [
+        221,
+        167,
+        250,
+        278,
+        107,
+        "。"
+      ],
+      "hanzi": "我去学校找老师。",
+      "pinyinOrthographyCandidate": "Wǒ qù xuéxiào zhǎo lǎoshī.",
+      "pinyinTeaching": "Wǒ qù xuéxiào zhǎo lǎoshī.",
+      "meaningVi": "Tôi đến trường để tìm gặp giáo viên.",
+      "contextVi": "Mục đích; chưa xác nhận gặp.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D49",
+      "tokens": [
+        146,
+        278,
+        182,
+        "？"
+      ],
+      "hanzi": "你找什么？",
+      "pinyinOrthographyCandidate": "Nǐ zhǎo shénme?",
+      "pinyinTeaching": "Nǐ zhǎo shénme?",
+      "meaningVi": "Bạn tìm gì?",
+      "contextVi": "Hỏi vật đang tìm.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D50",
+      "tokens": [
+        221,
+        278,
+        189,
+        "。"
+      ],
+      "hanzi": "我找手机。",
+      "pinyinOrthographyCandidate": "Wǒ zhǎo shǒujī.",
+      "pinyinTeaching": "Wǒ zhǎo shǒujī.",
+      "meaningVi": "Tôi tìm điện thoại.",
+      "contextVi": "Không suy đã tìm thấy.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D51",
+      "tokens": [
+        221,
+        278,
+        190,
+        "。"
+      ],
+      "hanzi": "我找书。",
+      "pinyinOrthographyCandidate": "Wǒ zhǎo shū.",
+      "pinyinTeaching": "Wǒ zhǎo shū.",
+      "meaningVi": "Tôi tìm sách.",
+      "contextVi": "Đáp khác D50.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D52",
+      "tokens": [
+        221,
+        130,
+        2,
+        33,
+        167,
+        250,
+        "。"
+      ],
+      "hanzi": "我明天八点去学校。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān bā diǎn qù xuéxiào.",
+      "pinyinTeaching": "Wǒ míngtiān bā diǎn qù xuéxiào.",
+      "meaningVi": "Ngày mai tôi đi đến trường lúc tám giờ.",
+      "contextVi": "Mốc đi lúc tám giờ theo cảnh, chưa nêu buổi; không xác định chính xác lúc rời nhà hoặc tới nơi. D63 thêm 早上.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D53",
+      "tokens": [
+        279,
+        89,
+        259,
+        188,
+        181,
+        30,
+        "？"
+      ],
+      "hanzi": "这件衣服是谁的？",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu shì shéi de?",
+      "pinyinTeaching": "Zhè jiàn yīfu shì shéi de?",
+      "meaningVi": "Món quần áo này là của ai?",
+      "contextVi": "Cùng chỉ một món, hỏi sở hữu; 谁 PDF shéi/shuí, mẫu shéi.",
+      "speechNoteVi": "PDF shéi/shuí, mẫu shéi; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D54",
+      "tokens": [
+        279,
+        89,
+        259,
+        188,
+        221,
+        30,
+        "。"
+      ],
+      "hanzi": "这件衣服是我的。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu shì wǒ de.",
+      "pinyinTeaching": "Zhè jiàn yīfu shì wǒ de.",
+      "meaningVi": "Món quần áo này là của tôi.",
+      "contextVi": "Sở hữu vai, không chứng minh người mua.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D55",
+      "tokens": [
+        279,
+        89,
+        259,
+        188,
+        114,
+        30,
+        "。"
+      ],
+      "hanzi": "这件衣服是妈妈的。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu shì māma de.",
+      "pinyinTeaching": "Zhè jiàn yīfu shì māma de.",
+      "meaningVi": "Món quần áo này là của mẹ.",
+      "contextVi": "Dữ kiện khác D54.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D56",
+      "tokens": [
+        279,
+        89,
+        259,
+        206,
+        158,
+        108,
+        "！"
+      ],
+      "hanzi": "这件衣服太漂亮了！",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu tài piàoliang le!",
+      "pinyinTeaching": "Zhè jiàn yīfu tài piàoliang le!",
+      "meaningVi": "Món quần áo này đẹp quá!",
+      "contextVi": "Cảm thán tích cực; 太…了 không luôn tiêu cực.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D57",
+      "tokens": [
+        221,
+        225,
+        119,
+        "，",
+        221,
+        86,
+        122,
+        119,
+        "。"
+      ],
+      "hanzi": "我喜欢猫，我家没有猫。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan māo, wǒ jiā méiyǒu māo.",
+      "pinyinTeaching": "Wǒ xǐhuan māo, wǒ jiā méiyǒu māo.",
+      "meaningVi": "Tôi thích mèo, nhà tôi không có mèo.",
+      "contextVi": "Tách sở thích và có vật nuôi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D58",
+      "tokens": [
+        279,
+        89,
+        259,
+        223,
+        184,
+        268,
+        "。"
+      ],
+      "hanzi": "这件衣服五十元。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu wǔshí yuán.",
+      "pinyinTeaching": "Zhè jiàn yīfu wǔshí yuán.",
+      "meaningVi": "Món quần áo này giá năm mươi tệ.",
+      "contextVi": "Trong phiếu R-F cùng món vừa mua D14, không suy cách thanh toán.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D59",
+      "tokens": [
+        279,
+        89,
+        259,
+        285,
+        71,
+        "！"
+      ],
+      "hanzi": "这件衣服真好！",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu zhēn hǎo!",
+      "pinyinTeaching": "Zhè jiàn yīfu zhēn hǎo!",
+      "meaningVi": "Món quần áo này tốt thật!",
+      "contextVi": "Đánh giá chung, không đủ xác định độ bền hoặc giá.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D60",
+      "tokens": [
+        146,
+        130,
+        275,
+        85,
+        33,
+        29,
+        250,
+        "？"
+      ],
+      "hanzi": "你明天早上几点到学校？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān zǎoshang jǐ diǎn dào xuéxiào?",
+      "pinyinTeaching": "Nǐ míngtiān zǎoshang jǐ diǎn dào xuéxiào?",
+      "meaningVi": "Sáng mai bạn đến trường lúc mấy giờ?",
+      "contextVi": "Hỏi mốc đến có buổi rõ.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D61",
+      "tokens": [
+        221,
+        130,
+        275,
+        160,
+        33,
+        29,
+        250,
+        "。"
+      ],
+      "hanzi": "我明天早上七点到学校。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān zǎoshang qī diǎn dào xuéxiào.",
+      "pinyinTeaching": "Wǒ míngtiān zǎoshang qī diǎn dào xuéxiào.",
+      "meaningVi": "Sáng mai tôi đến trường lúc bảy giờ.",
+      "contextVi": "Mốc đến dự định 07:00.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D62",
+      "tokens": [
+        221,
+        130,
+        275,
+        2,
+        33,
+        29,
+        250,
+        "。"
+      ],
+      "hanzi": "我明天早上八点到学校。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān zǎoshang bā diǎn dào xuéxiào.",
+      "pinyinTeaching": "Wǒ míngtiān zǎoshang bā diǎn dào xuéxiào.",
+      "meaningVi": "Sáng mai tôi đến trường lúc tám giờ.",
+      "contextVi": "Mốc đến dự định 08:00.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D63",
+      "tokens": [
+        221,
+        130,
+        275,
+        2,
+        33,
+        167,
+        250,
+        "。"
+      ],
+      "hanzi": "我明天早上八点去学校。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān zǎoshang bā diǎn qù xuéxiào.",
+      "pinyinTeaching": "Wǒ míngtiān zǎoshang bā diǎn qù xuéxiào.",
+      "meaningVi": "Sáng mai tôi đi đến trường lúc tám giờ.",
+      "contextVi": "Mốc đi dự định; không khẳng định lúc tới hoặc lúc rời nhà chính xác.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D64",
+      "tokens": [
+        146,
+        298,
+        22,
+        167,
+        250,
+        115,
+        "？"
+      ],
+      "hanzi": "你坐出租车去学校吗？",
+      "pinyinOrthographyCandidate": "Nǐ zuò chūzūchē qù xuéxiào ma?",
+      "pinyinTeaching": "Nǐ zuò chūzūchē qù xuéxiào ma?",
+      "meaningVi": "Bạn đi taxi đến trường phải không?",
+      "contextVi": "Hỏi có dùng taxi, không hỏi mọi phương thức.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D65",
+      "tokens": [
+        221,
+        13,
+        298,
+        22,
+        167,
+        250,
+        "。"
+      ],
+      "hanzi": "我不坐出租车去学校。",
+      "pinyinOrthographyCandidate": "Wǒ bù zuò chūzūchē qù xuéxiào.",
+      "pinyinTeaching": "Wǒ bú zuò chūzūchē qù xuéxiào.",
+      "meaningVi": "Tôi không đi taxi đến trường.",
+      "contextVi": "Phủ định taxi, không nêu phương tiện thay thế.",
+      "speechNoteVi": "不 trước thanh 4 luyện bú, chính tả thanh gốc.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D66",
+      "tokens": [
+        221,
+        130,
+        167,
+        250,
+        "。"
+      ],
+      "hanzi": "我明天去学校。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān qù xuéxiào.",
+      "pinyinTeaching": "Wǒ míngtiān qù xuéxiào.",
+      "meaningVi": "Ngày mai tôi đi đến trường.",
+      "contextVi": "Cảnh B ở nhà kể dự định đi trường, điểm nhìn khác D35.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D67",
+      "tokens": [
+        166,
+        "，",
+        191,
+        272,
+        137,
+        115,
+        "？"
+      ],
+      "hanzi": "请问，书店在那边吗？",
+      "pinyinOrthographyCandidate": "Qǐngwèn, shūdiàn zài nàbiān ma?",
+      "pinyinTeaching": "Qǐngwèn, shūdiàn zài nàbiān ma?",
+      "meaningVi": "Xin hỏi, hiệu sách ở đằng kia phải không?",
+      "contextVi": "Hỏi xác nhận vị trí, hai người cùng mốc chỉ.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D68",
+      "tokens": [
+        13,
+        272,
+        137,
+        "，",
+        272,
+        280,
+        "。"
+      ],
+      "hanzi": "不在那边，在这边。",
+      "pinyinOrthographyCandidate": "Bù zài nàbiān, zài zhèbiān.",
+      "pinyinTeaching": "Bú zài nàbiān, zài zhèbiān.",
+      "meaningVi": "Không ở đằng kia, ở phía này.",
+      "contextVi": "Sửa xác nhận vị trí, chủ ngữ lược theo D67.",
+      "speechNoteVi": "不 trước thanh 4 luyện bú, chính tả thanh gốc.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D69",
+      "tokens": [
+        114,
+        130,
+        298,
+        22,
+        167,
+        250,
+        "。"
+      ],
+      "hanzi": "妈妈明天坐出租车去学校。",
+      "pinyinOrthographyCandidate": "Māma míngtiān zuò chūzūchē qù xuéxiào.",
+      "pinyinTeaching": "Māma míngtiān zuò chūzūchē qù xuéxiào.",
+      "meaningVi": "Ngày mai mẹ đi taxi đến trường.",
+      "contextVi": "Mô tả kế hoạch người thân giả định, phương thức.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D70",
+      "tokens": [
+        114,
+        130,
+        167,
+        250,
+        278,
+        107,
+        "。"
+      ],
+      "hanzi": "妈妈明天去学校找老师。",
+      "pinyinOrthographyCandidate": "Māma míngtiān qù xuéxiào zhǎo lǎoshī.",
+      "pinyinTeaching": "Māma míngtiān qù xuéxiào zhǎo lǎoshī.",
+      "meaningVi": "Ngày mai mẹ đến trường để tìm gặp giáo viên.",
+      "contextVi": "Cùng kế hoạch nếu ngữ cảnh phiếu nói rõ; mục đích, chưa gặp.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D71",
+      "tokens": [
+        146,
+        106,
+        221,
+        86,
+        21,
+        50,
+        4,
+        "。"
+      ],
+      "hanzi": "你来我家吃饭吧。",
+      "pinyinOrthographyCandidate": "Nǐ lái wǒ jiā chī fàn ba.",
+      "pinyinTeaching": "Nǐ lái wǒ jiā chī fàn ba.",
+      "meaningVi": "Bạn đến nhà tôi ăn cơm nhé.",
+      "contextVi": "Lời mời, điểm nhìn nhà người nói, ăn cơm là mục đích; chưa nhận lời.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        259
+      ],
+      "hanzi": "衣服",
+      "pinyinOrthographyCandidate": "Yīfu",
+      "pinyinTeaching": "Yīfu",
+      "meaningVi": "Quần áo",
+      "contextVi": "Tên hàng, không giá.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R02",
+      "tokens": [
+        254,
+        89,
+        259,
+        "：",
+        223,
+        184,
+        268
+      ],
+      "hanzi": "一件衣服：五十元",
+      "pinyinOrthographyCandidate": "Yī jiàn yīfu: wǔshí yuán",
+      "pinyinTeaching": "Yí jiàn yīfu: wǔshí yuán",
+      "meaningVi": "Một món quần áo: 50 tệ",
+      "contextVi": "Giá giả định.",
+      "speechNoteVi": "Lớp luyện biến điệu 一/不, chính tả thanh gốc.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R03",
+      "tokens": [
+        111,
+        89,
+        242,
+        259
+      ],
+      "hanzi": "两件新衣服",
+      "pinyinOrthographyCandidate": "Liǎng jiàn xīn yīfu",
+      "pinyinTeaching": "Liǎng jiàn xīn yīfu",
+      "meaningVi": "Hai món quần áo mới",
+      "contextVi": "Nhãn mô tả giả định, không giá.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R04",
+      "tokens": [
+        254,
+        287,
+        64
+      ],
+      "hanzi": "一只狗",
+      "pinyinOrthographyCandidate": "Yī zhī gǒu",
+      "pinyinTeaching": "Yì zhī gǒu",
+      "meaningVi": "Một con chó",
+      "contextVi": "Nhãn minh họa, không giống.",
+      "speechNoteVi": "Lớp luyện biến điệu 一/不, chính tả thanh gốc.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R05",
+      "tokens": [
+        111,
+        287,
+        119
+      ],
+      "hanzi": "两只猫",
+      "pinyinOrthographyCandidate": "Liǎng zhī māo",
+      "pinyinTeaching": "Liǎng zhī māo",
+      "meaningVi": "Hai con mèo",
+      "contextVi": "Nhãn minh họa.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R06",
+      "tokens": [
+        159
+      ],
+      "hanzi": "苹果",
+      "pinyinOrthographyCandidate": "Píngguǒ",
+      "pinyinTeaching": "Píngguǒ",
+      "meaningVi": "Táo",
+      "contextVi": "Tên hàng.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R07",
+      "tokens": [
+        250
+      ],
+      "hanzi": "学校",
+      "pinyinOrthographyCandidate": "Xuéxiào",
+      "pinyinTeaching": "Xuéxiào",
+      "meaningVi": "Trường học",
+      "contextVi": "Biển địa điểm.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R08",
+      "tokens": [
+        191
+      ],
+      "hanzi": "书店",
+      "pinyinOrthographyCandidate": "Shūdiàn",
+      "pinyinTeaching": "Shūdiàn",
+      "meaningVi": "Hiệu sách",
+      "contextVi": "Biển địa điểm.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R09",
+      "tokens": [
+        19
+      ],
+      "hanzi": "超市",
+      "pinyinOrthographyCandidate": "Chāoshì",
+      "pinyinTeaching": "Chāoshì",
+      "meaningVi": "Siêu thị",
+      "contextVi": "Biển địa điểm.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R10",
+      "tokens": [
+        22
+      ],
+      "hanzi": "出租车",
+      "pinyinOrthographyCandidate": "Chūzūchē",
+      "pinyinTeaching": "Chūzūchē",
+      "meaningVi": "Taxi",
+      "contextVi": "Nhãn phương tiện, không lịch hoặc giá.",
+      "speechNoteVi": "Thanh gốc ứng viên, chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "targetOfficialNumber": 259,
+      "stemVi": "Chọn danh từ yīfu chỉ quần áo.",
+      "options": [
+        "衣服",
+        "书",
+        "杯子"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Quần áo. 一件衣服 một món quần áo; 件 đếm từng món, không suy loại áo/quần, cỡ, màu. Nguồn 汉典 có yī fú ở phần tiêu đề và yī fu ở 国语辞典; giữ thanh nhẹ PDF/CEDICT.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q02",
+      "targetOfficialNumber": 23,
+      "stemVi": "Chọn động từ chuān nghĩa mặc.",
+      "options": [
+        "买",
+        "穿",
+        "看"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Mặc, mang (quần áo, giày...). 穿衣服 có thể là mặc vào hoặc đang mặc theo ngữ cảnh. Mẫu 正在穿衣服 nêu hành động đang mặc vào, chưa xong; không mở nghĩa xuyên/đi qua.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q03",
+      "targetOfficialNumber": 242,
+      "stemVi": "Chọn tính từ xīn nghĩa mới.",
+      "options": [
+        "大",
+        "小",
+        "新"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Mới. 新衣服/新的衣服; 不新 hoặc 不是新的 phủ định mới trong cảnh, không suy cũ bao lâu hay đã qua sử dụng. 旧 ngoài lô; không dùng mục tên riêng 51942.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q04",
+      "targetOfficialNumber": 158,
+      "stemVi": "Chọn tính từ piàoliang nghĩa đẹp.",
+      "options": [
+        "漂亮",
+        "便宜",
+        "好"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Đẹp, đẹp mắt. Đánh giá chủ quan; không suy giá/chất lượng. Nguồn 汉典 phần 国语辞典 có liang nhẹ, giữ PDF/CEDICT; nghĩa xuất sắc ngoài bài.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q05",
+      "targetOfficialNumber": 285,
+      "stemVi": "Chọn phó từ zhēn trong lời cảm thán.",
+      "options": [
+        "很",
+        "真",
+        "太"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Thật, thực sự (phó từ). 真漂亮/真好 trong cảm thán theo cảnh; không tự xác minh tính xác thực. PDF 1（4）/副、（形）: chức năng tính từ cấp 4, chưa luyện thật/giả.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q06",
+      "targetOfficialNumber": 64,
+      "stemVi": "Chọn danh từ gǒu nghĩa chó.",
+      "options": [
+        "猫",
+        "人",
+        "狗"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Chó. 一只狗/两只狗; 只 đã học. CEDICT còn 条 ngoài phạm vi này; không suy giống, tuổi, hành vi hay tình trạng nuôi thật.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q07",
+      "targetOfficialNumber": 119,
+      "stemVi": "Chọn danh từ māo nghĩa mèo.",
+      "options": [
+        "猫",
+        "狗",
+        "衣服"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Mèo. 一只猫, 两只猫. Chỉ māo danh từ theo đề cương; máo ở mục khác không luyện; không suy giống/tuổi.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q08",
+      "targetOfficialNumber": 167,
+      "stemVi": "Chọn động từ qù nghĩa đi.",
+      "options": [
+        "来",
+        "去",
+        "到"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Đi, đi đến. 去学校: hướng đi đến đích theo điểm nhìn; 去书店买书 đi để mua, không khẳng định đã mua. Không đồng nhất 去 với đã đến.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q09",
+      "targetOfficialNumber": 106,
+      "stemVi": "Chọn động từ lái nghĩa đến phía điểm hẹn.",
+      "options": [
+        "到",
+        "回",
+        "来"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Đến, tới. 来这里/来学校 từ điểm nhìn người nói/đích hội thoại; không ép luôn đến nhà người nói. Chưa dạy hệ bổ ngữ hướng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q10",
+      "targetOfficialNumber": 29,
+      "stemVi": "Chọn động từ dào nêu mốc đến nơi.",
+      "options": [
+        "到",
+        "去",
+        "找"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Đến, tới nơi. 八点到学校 nêu mốc đến, không phải mốc khởi hành. Mốc dự định không chứng minh đến thật; 到学校了 báo đã đến trong cảnh. Chưa dạy 到 bổ ngữ hoặc giới hạn thời gian.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q11",
+      "targetOfficialNumber": 81,
+      "stemVi": "Chọn động từ huí nghĩa trở về.",
+      "options": [
+        "来",
+        "回",
+        "去"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Trở về, quay lại. 回家/回学校 chỉ trở về đích có liên hệ trước; không đồng nhất mọi chuyển động với 回. Giữ 1（3）/动、（量）, lượng từ cấp 3 chưa luyện. Không dùng mục tên dân tộc Hui2.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q12",
+      "targetOfficialNumber": 278,
+      "stemVi": "Chọn động từ zhǎo nghĩa tìm.",
+      "options": [
+        "看",
+        "买",
+        "找"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Tìm, tìm gặp. 找书/找老师 là hành động tìm hoặc tìm gặp theo cảnh; không chứng minh đã tìm thấy. Nghĩa trả tiền thừa chưa luyện.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q13",
+      "targetOfficialNumber": 20,
+      "stemVi": "Chọn danh từ một chữ chē nghĩa xe.",
+      "options": [
+        "车",
+        "出租车",
+        "书"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Xe, phương tiện có bánh. 坐车 nói đi xe nhưng không xác định loại xe; 车 không mặc định taxi hoặc ô tô riêng. CEDICT 辆 ngoài lô; không đưa lượng từ mới. Không dạy jū cờ tướng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q14",
+      "targetOfficialNumber": 22,
+      "stemVi": "Chọn danh từ chūzūchē nghĩa taxi.",
+      "options": [
+        "车",
+        "出租车",
+        "商店"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Taxi. Trong tiếng Phổ thông đại lục ở bài: taxi. CEDICT ghi thêm nghĩa xe thuê ở Đài Loan; không mở nghĩa vùng đó. 汉典 trực tiếp chưa truy cập được, dùng 出租汽车 và CEDICT.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q15",
+      "targetOfficialNumber": 298,
+      "stemVi": "Chọn động từ zuò nghĩa ngồi/đi bằng xe.",
+      "options": [
+        "去",
+        "来",
+        "坐"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Ngồi; đi bằng phương tiện. 请坐 mời ngồi, 坐车/坐出租车 đi bằng xe; không đồng nhất 坐 với lái xe. Không suy ai lái. R1-387-29 phương thức là checkpoint P27, chỉ dùng mẫu giao tiếp đơn giản ở P26.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    }
+  ],
+  "lessons": [
+    {
+      "planId": "P25",
+      "titleVi": "Quần áo, đặc điểm và vật nuôi",
+      "wordNos": [
+        259,
+        23,
+        242,
+        158,
+        285,
+        64,
+        119
+      ],
+      "exampleIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 24,
+          "hanzi": "穿",
+          "pinyinContext": "chuān",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 49,
+          "hanzi": "服",
+          "pinyinContext": "fu (衣服)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 57,
+          "hanzi": "狗",
+          "pinyinContext": "gǒu",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 102,
+          "hanzi": "亮",
+          "pinyinContext": "liang (漂亮)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 110,
+          "hanzi": "猫",
+          "pinyinContext": "māo",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 132,
+          "hanzi": "漂",
+          "pinyinContext": "piào (漂亮)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 203,
+          "hanzi": "新",
+          "pinyinContext": "xīn",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 213,
+          "hanzi": "衣",
+          "pinyinContext": "yī (衣服)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 232,
+          "hanzi": "真",
+          "pinyinContext": "zhēn",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-14",
+          "R1-387-23"
+        ],
+        "noteVi": "R1-386-14 phó từ mức độ, R1-387-23 cảm thán; ôn 件/只, mô tả đồ vật và giao dịch. 真 phó từ HSK1."
+      },
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04",
+        "GC05",
+        "GC06",
+        "GC07",
+        "GC12",
+        "GC13",
+        "GC14"
+      ],
+      "additionalPracticeLineIds": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D24",
+        "D25",
+        "D53",
+        "D54",
+        "D55",
+        "D56",
+        "D57",
+        "D58",
+        "D59"
+      ],
+      "readingLineIds": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "readingCardIds": [
+        "P25-R-A",
+        "P25-R-B",
+        "P25-R-C",
+        "P25-R-D",
+        "P25-R-E",
+        "P25-R-F",
+        "P25-R-G",
+        "P25-R-H"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "E07",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20",
+          "D21",
+          "D22",
+          "D23",
+          "D24",
+          "D25",
+          "D53",
+          "D54",
+          "D55",
+          "D56",
+          "D57",
+          "D58",
+          "D59"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Vai hỏi số món, cỡ, giá, có hàng, mô tả món đã mua/vật nuôi; tình huống giả định.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P25-C1",
+        "P25-C2",
+        "P25-C3",
+        "P25-C4",
+        "P25-C5"
+      ]
+    },
+    {
+      "planId": "P26",
+      "titleVi": "Đi lại và hỏi đường",
+      "wordNos": [
+        167,
+        106,
+        29,
+        81,
+        278,
+        20,
+        22,
+        298
+      ],
+      "exampleIds": [
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "questionIds": [
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 21,
+          "hanzi": "车",
+          "pinyinContext": "chē",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 23,
+          "hanzi": "出",
+          "pinyinContext": "chū (出租车)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 29,
+          "hanzi": "到",
+          "pinyinContext": "dào",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 74,
+          "hanzi": "回",
+          "pinyinContext": "huí",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 96,
+          "hanzi": "来",
+          "pinyinContext": "lái",
+          "sharedWritingNo": 42,
+          "strokeCategories": "1431234",
+          "noteVi": "7 nét, mã nhóm nét 1431234 theo 汉典. Không thay asset.",
+          "strokeSource": "https://zdic.net/hans/来"
+        },
+        {
+          "recognitionNo": 230,
+          "hanzi": "找",
+          "pinyinContext": "zhǎo",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 242,
+          "hanzi": "租",
+          "pinyinContext": "zū (出租车)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        },
+        {
+          "recognitionNo": 245,
+          "hanzi": "坐",
+          "pinyinContext": "zuò",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh, không suy mọi âm/nghĩa."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-387-28"
+        ],
+        "noteVi": "R1-387-28 liên động mục đích; 坐车去学校 là mẫu giao tiếp sớm, không dời R1-387-29 phương thức P27. Không dạy bổ ngữ hướng, 走/左/右 ngoài lô."
+      },
+      "grammarCheckIds": [
+        "GC08",
+        "GC09",
+        "GC10",
+        "GC11",
+        "GC15",
+        "GC16"
+      ],
+      "additionalPracticeLineIds": [
+        "D26",
+        "D27",
+        "D28",
+        "D29",
+        "D30",
+        "D31",
+        "D32",
+        "D33",
+        "D34",
+        "D35",
+        "D36",
+        "D37",
+        "D38",
+        "D39",
+        "D40",
+        "D41",
+        "D42",
+        "D43",
+        "D44",
+        "D45",
+        "D46",
+        "D47",
+        "D48",
+        "D49",
+        "D50",
+        "D51",
+        "D52",
+        "D60",
+        "D61",
+        "D62",
+        "D63",
+        "D64",
+        "D65",
+        "D66",
+        "D67",
+        "D68",
+        "D69",
+        "D70",
+        "D71"
+      ],
+      "readingLineIds": [
+        "R07",
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "readingCardIds": [
+        "P26-R-A",
+        "P26-R-B",
+        "P26-R-C",
+        "P26-R-D",
+        "P26-R-E",
+        "P26-R-F",
+        "P26-R-G",
+        "P26-R-H",
+        "P26-R-I"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E08",
+          "E09",
+          "E10",
+          "E11",
+          "E12",
+          "E13",
+          "E14",
+          "E15",
+          "D26",
+          "D27",
+          "D28",
+          "D29",
+          "D30",
+          "D31",
+          "D32",
+          "D33",
+          "D34",
+          "D35",
+          "D36",
+          "D37",
+          "D38",
+          "D39",
+          "D40",
+          "D41",
+          "D42",
+          "D43",
+          "D44",
+          "D45",
+          "D46",
+          "D47",
+          "D48",
+          "D49",
+          "D50",
+          "D51",
+          "D52",
+          "D60",
+          "D61",
+          "D62",
+          "D63",
+          "D64",
+          "D65",
+          "D66",
+          "D67",
+          "D68",
+          "D69",
+          "D70",
+          "D71"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Vai hỏi đích, mốc đến, cách đi, vị trí; nêu mục đích đi, không chỉ dẫn tuyến thật.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P26-C1",
+        "P26-C2",
+        "P26-C3",
+        "P26-C4",
+        "P26-C5",
+        "P26-C6",
+        "P26-C7",
+        "P26-C8"
+      ]
+    }
+  ],
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-386-14",
+      "lineId": "E04",
+      "promptVi": "很 trong lời nhận xét làm gì?",
+      "expectedVi": "Nêu mức độ/tạo mẫu vị ngữ tính từ tự nhiên; không luôn dịch 'rất' mạnh.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-386-14",
+      "lineId": "E05",
+      "promptVi": "真 đứng đâu và biểu thị gì?",
+      "expectedVi": "Trước 漂亮, nhấn cảm nhận; chỉ phó từ cấp 1.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-386-14",
+      "lineId": "D06",
+      "promptVi": "太大了 trong cảnh chọn cỡ nghĩa gì?",
+      "expectedVi": "To quá so với nhu cầu; không phải lúc nào 太…了 tiêu cực. 了 cuối câu không đánh dấu quá khứ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC04",
+      "checkpointId": "R1-386-14",
+      "lineId": "D07",
+      "promptVi": "有点儿小 khác 太大了 ở đâu?",
+      "expectedVi": "Mức hơi nhỏ so với đánh giá to quá; không xác định số cm.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC05",
+      "checkpointId": "R1-386-14",
+      "lineId": "D08",
+      "promptVi": "非常 và 真 có bắt buộc xếp mức độ tuyệt đối không?",
+      "expectedVi": "Không. 非常 nhấn mức, 真 nhấn nhận xét/cảm xúc; ngữ cảnh quyết định.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC06",
+      "checkpointId": "R1-387-23",
+      "lineId": "E05",
+      "promptVi": "Câu này là nhận xét hay cảm thán?",
+      "expectedVi": "真漂亮！lời cảm thán, không phải hỏi hoặc xác nhận hàng thật.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC07",
+      "checkpointId": "R1-387-23",
+      "lineId": "D21",
+      "promptVi": "Cảm thán đang nói về gì?",
+      "expectedVi": "Con mèo đang chỉ; không suy giống, tuổi hoặc giá.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC08",
+      "checkpointId": "R1-387-28",
+      "lineId": "E08",
+      "promptVi": "Hai hành động và mục đích là gì?",
+      "expectedVi": "去书店 đi hiệu sách; 买书 mua sách là mục đích. Ngày mai, chưa xác nhận thực hiện.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC09",
+      "checkpointId": "R1-387-28",
+      "lineId": "D46",
+      "promptVi": "去饭店吃饭: vì sao đi nhà hàng?",
+      "expectedVi": "Để ăn cơm/bữa ăn, không khẳng định đã ăn.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC10",
+      "checkpointId": "R1-387-28",
+      "lineId": "D47",
+      "promptVi": "回家休息: hành động sau có vai trò gì?",
+      "expectedVi": "Nghỉ ngơi là mục đích trở về nhà, cùng chủ ngữ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC11",
+      "checkpointId": "R1-387-28",
+      "lineId": "D48",
+      "promptVi": "去学校找老师 có chứng minh gặp giáo viên không?",
+      "expectedVi": "Không; tìm gặp là mục đích. 找 không khẳng định kết quả.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC12",
+      "checkpointId": "R1-386-14",
+      "lineId": "D56",
+      "promptVi": "太漂亮了 trong cảnh này có phải phàn nàn không?",
+      "expectedVi": "Không, lời khen; so D06 to quá trong cảnh chọn cỡ. 太…了 tùy nhận xét và ngữ cảnh.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC13",
+      "checkpointId": "R1-386-14",
+      "lineId": "D59",
+      "promptVi": "真好 xác nhận tính thật/giả hay đánh giá?",
+      "expectedVi": "Đánh giá tốt theo người nói; 真 là phó từ cấp 1, không suy chất lượng khách quan.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC14",
+      "checkpointId": "R1-387-23",
+      "lineId": "D56",
+      "promptVi": "Người nói đang cảm thán điều gì?",
+      "expectedVi": "Món quần áo đẹp quá; không xác nhận giá.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC15",
+      "checkpointId": "R1-387-28",
+      "lineId": "D71",
+      "promptVi": "来我家吃饭 nêu mục đích nào?",
+      "expectedVi": "Ăn cơm là mục đích đến nhà người nói. 吧 tạo lời mời, không khẳng định người nghe đến.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC16",
+      "checkpointId": "R1-387-28",
+      "lineId": "D70",
+      "promptVi": "Phân biệt hành động sau trong D70 và D69.",
+      "expectedVi": "D70 找老师 là mục đích đi trường; D69 坐出租车 là phương thức của 去学校, chỉ ôn trước R1-387-29 P27.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    }
+  ],
+  "transferCards": [
+    {
+      "id": "P25-X1",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-count",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-count",
+        "desiredClothesCount": 1
+      },
+      "fact": {
+        "kind": "clothes-count",
+        "desiredClothesCount": 1
+      },
+      "modelLineIds": [
+        "E01"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-X2",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-count",
+        "questionLineIds": [
+          "D01"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-count",
+        "desiredClothesCount": 2
+      },
+      "fact": {
+        "kind": "clothes-count",
+        "desiredClothesCount": 2
+      },
+      "modelLineIds": [
+        "D02"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-X3",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-new",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-new",
+        "isNew": true
+      },
+      "fact": {
+        "kind": "clothes-new",
+        "isNew": true
+      },
+      "modelLineIds": [
+        "E03"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-X4",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-new",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-new",
+        "isNew": false
+      },
+      "fact": {
+        "kind": "clothes-new",
+        "isNew": false
+      },
+      "modelLineIds": [
+        "D04"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-X5",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-size",
+        "questionLineIds": [
+          "D05"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-size",
+        "sizeOpinion": "太大"
+      },
+      "fact": {
+        "kind": "clothes-size",
+        "sizeOpinion": "太大"
+      },
+      "modelLineIds": [
+        "D06"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng chỉ một món quần áo. B giữ riêng nhận xét về cỡ."
+      }
+    },
+    {
+      "id": "P25-X6",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-size",
+        "questionLineIds": [
+          "D05"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-size",
+        "sizeOpinion": "有点儿小"
+      },
+      "fact": {
+        "kind": "clothes-size",
+        "sizeOpinion": "有点儿小"
+      },
+      "modelLineIds": [
+        "D07"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng chỉ một món quần áo. B giữ riêng nhận xét về cỡ."
+      }
+    },
+    {
+      "id": "P25-X7",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-price",
+        "questionLineIds": [
+          "D10"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-price",
+        "priceCny": 50
+      },
+      "fact": {
+        "kind": "clothes-price",
+        "priceCny": 50
+      },
+      "modelLineIds": [
+        "D11"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai hỏi cùng một món quần áo giả định; chỉ B biết giá."
+      }
+    },
+    {
+      "id": "P25-X8",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-price",
+        "questionLineIds": [
+          "D10"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-price",
+        "priceCny": 30
+      },
+      "fact": {
+        "kind": "clothes-price",
+        "priceCny": 30
+      },
+      "modelLineIds": [
+        "D12"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai hỏi cùng một món quần áo giả định; chỉ B biết giá."
+      }
+    },
+    {
+      "id": "P25-X9",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "cat-ownership",
+        "questionLineIds": [
+          "D15"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "cat-ownership",
+        "catsPresent": true,
+        "catCount": 2
+      },
+      "fact": {
+        "kind": "cat-ownership",
+        "catsPresent": true,
+        "catCount": 2
+      },
+      "modelLineIds": [
+        "D16"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-X10",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "cat-ownership",
+        "questionLineIds": [
+          "D15"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "cat-ownership",
+        "catsPresent": false
+      },
+      "fact": {
+        "kind": "cat-ownership",
+        "catsPresent": false
+      },
+      "modelLineIds": [
+        "D17"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-X11",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-stock",
+        "questionLineIds": [
+          "D23"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-stock",
+        "clothesAvailable": true
+      },
+      "fact": {
+        "kind": "clothes-stock",
+        "clothesAvailable": true
+      },
+      "modelLineIds": [
+        "D24"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-X12",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "clothes-stock",
+        "questionLineIds": [
+          "D23"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clothes-stock",
+        "clothesAvailable": false
+      },
+      "fact": {
+        "kind": "clothes-stock",
+        "clothesAvailable": false
+      },
+      "modelLineIds": [
+        "D25"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X1",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "destination",
+        "questionLineIds": [
+          "D26"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "destination",
+        "destination": "书店",
+        "plannedDay": "明天"
+      },
+      "fact": {
+        "kind": "destination",
+        "destination": "书店",
+        "plannedDay": "明天"
+      },
+      "modelLineIds": [
+        "E08"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X2",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "destination",
+        "questionLineIds": [
+          "D26"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "destination",
+        "destination": "超市",
+        "plannedDay": "明天"
+      },
+      "fact": {
+        "kind": "destination",
+        "destination": "超市",
+        "plannedDay": "明天"
+      },
+      "modelLineIds": [
+        "D27"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X3",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "arrival-time",
+        "questionLineIds": [
+          "D60"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "arrival-time",
+        "arrivalTime24": "08:00"
+      },
+      "fact": {
+        "kind": "arrival-time",
+        "arrivalTime24": "08:00"
+      },
+      "modelLineIds": [
+        "D62"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X4",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "arrival-time",
+        "questionLineIds": [
+          "D60"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "arrival-time",
+        "arrivalTime24": "07:00"
+      },
+      "fact": {
+        "kind": "arrival-time",
+        "arrivalTime24": "07:00"
+      },
+      "modelLineIds": [
+        "D61"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X5",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "current-place",
+        "questionLineIds": [
+          "D31"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "current-place",
+        "currentPlace": "家"
+      },
+      "fact": {
+        "kind": "current-place",
+        "currentPlace": "家"
+      },
+      "modelLineIds": [
+        "D32"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X6",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "current-place",
+        "questionLineIds": [
+          "D31"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "current-place",
+        "currentPlace": "学校"
+      },
+      "fact": {
+        "kind": "current-place",
+        "currentPlace": "学校"
+      },
+      "modelLineIds": [
+        "D33"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X7",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "come-plan",
+        "questionLineIds": [
+          "D34"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "come-plan",
+        "plansCome": true
+      },
+      "fact": {
+        "kind": "come-plan",
+        "plansCome": true
+      },
+      "modelLineIds": [
+        "D35"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai hẹn tại trường, người hỏi đứng ở trường; chỉ B biết dự định."
+      }
+    },
+    {
+      "id": "P26-X8",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "come-plan",
+        "questionLineIds": [
+          "D34"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "come-plan",
+        "plansCome": false
+      },
+      "fact": {
+        "kind": "come-plan",
+        "plansCome": false
+      },
+      "modelLineIds": [
+        "D36"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai hẹn tại trường, người hỏi đứng ở trường; chỉ B biết dự định."
+      }
+    },
+    {
+      "id": "P26-X9",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "bookshop-position",
+        "questionLineIds": [
+          "D39"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "bookshop-position",
+        "position": "那边"
+      },
+      "fact": {
+        "kind": "bookshop-position",
+        "position": "那边"
+      },
+      "modelLineIds": [
+        "D40"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai đứng cùng mốc tham chiếu giả định; B giữ vị trí hiệu sách bên này hoặc bên kia."
+      }
+    },
+    {
+      "id": "P26-X10",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "bookshop-position",
+        "questionLineIds": [
+          "D39"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "bookshop-position",
+        "position": "这边"
+      },
+      "fact": {
+        "kind": "bookshop-position",
+        "position": "这边"
+      },
+      "modelLineIds": [
+        "D41"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai đứng cùng mốc tham chiếu giả định; B giữ vị trí hiệu sách bên này hoặc bên kia."
+      }
+    },
+    {
+      "id": "P26-X11",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "taxi-use",
+        "questionLineIds": [
+          "D64"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "taxi-use",
+        "usesTaxi": false
+      },
+      "fact": {
+        "kind": "taxi-use",
+        "usesTaxi": false
+      },
+      "modelLineIds": [
+        "D65"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, nếu không taxi không suy phương tiện thay thế.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai biết đích là trường; B giữ riêng việc có dùng taxi hay không."
+      }
+    },
+    {
+      "id": "P26-X12",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "taxi-use",
+        "questionLineIds": [
+          "D64"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "taxi-use",
+        "usesTaxi": true
+      },
+      "fact": {
+        "kind": "taxi-use",
+        "usesTaxi": true
+      },
+      "modelLineIds": [
+        "D45"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, nếu không taxi không suy phương tiện thay thế.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai biết đích là trường; B giữ riêng việc có dùng taxi hay không."
+      }
+    },
+    {
+      "id": "P26-X13",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "search-item",
+        "questionLineIds": [
+          "D49"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "search-item",
+        "searchedItem": "手机"
+      },
+      "fact": {
+        "kind": "search-item",
+        "searchedItem": "手机"
+      },
+      "modelLineIds": [
+        "D50"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X14",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "search-item",
+        "questionLineIds": [
+          "D49"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "search-item",
+        "searchedItem": "书"
+      },
+      "fact": {
+        "kind": "search-item",
+        "searchedItem": "书"
+      },
+      "modelLineIds": [
+        "D51"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, mẫu sau lượt, chấp nhận diễn đạt tương đương. Không thu thông tin cá nhân/thật.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-X13",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "garment-owner",
+        "questionLineIds": [
+          "D53"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "garment-owner",
+        "owner": "我"
+      },
+      "fact": {
+        "kind": "garment-owner",
+        "owner": "我"
+      },
+      "modelLineIds": [
+        "D54"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, không thu thông tin thật; chấp nhận đáp tương đương.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng chỉ một món quần áo; chỉ B biết chủ sở hữu."
+      }
+    },
+    {
+      "id": "P25-X14",
+      "planId": "P25",
+      "askerPrivate": {
+        "kind": "garment-owner",
+        "questionLineIds": [
+          "D53"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "garment-owner",
+        "owner": "妈妈"
+      },
+      "fact": {
+        "kind": "garment-owner",
+        "owner": "妈妈"
+      },
+      "modelLineIds": [
+        "D55"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, không thu thông tin thật; chấp nhận đáp tương đương.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai cùng chỉ một món quần áo; chỉ B biết chủ sở hữu."
+      }
+    },
+    {
+      "id": "P26-X15",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "return-plan",
+        "questionLineIds": [
+          "D37"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "return-plan",
+        "plansReturnHome": true
+      },
+      "fact": {
+        "kind": "return-plan",
+        "plansReturnHome": true
+      },
+      "modelLineIds": [
+        "E11"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, không thu thông tin thật; chấp nhận đáp tương đương.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X16",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "return-plan",
+        "questionLineIds": [
+          "D37"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "return-plan",
+        "plansReturnHome": false
+      },
+      "fact": {
+        "kind": "return-plan",
+        "plansReturnHome": false
+      },
+      "modelLineIds": [
+        "D38"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, không thu thông tin thật; chấp nhận đáp tương đương.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-X17",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "confirm-position",
+        "questionLineIds": [
+          "D67"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "confirm-position",
+        "position": "那边"
+      },
+      "fact": {
+        "kind": "confirm-position",
+        "position": "那边"
+      },
+      "modelLineIds": [
+        "D40"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, không thu thông tin thật; chấp nhận đáp tương đương.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai đứng cùng mốc chỉ; B biết vị trí hiệu sách."
+      }
+    },
+    {
+      "id": "P26-X18",
+      "planId": "P26",
+      "askerPrivate": {
+        "kind": "confirm-position",
+        "questionLineIds": [
+          "D67"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "confirm-position",
+        "position": "这边"
+      },
+      "fact": {
+        "kind": "confirm-position",
+        "position": "这边"
+      },
+      "modelLineIds": [
+        "D68"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định, không thu thông tin thật; chấp nhận đáp tương đương.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai đứng cùng mốc chỉ; B biết vị trí hiệu sách."
+      }
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "hideModelsUntilAttempt": true,
+    "showBeforeAnswer": [
+      "askerPrivate",
+      "sharedScene"
+    ],
+    "hideBeforeAnswer": [
+      "responderPrivate",
+      "fact",
+      "modelLineIds",
+      "expected"
+    ],
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "instructionsVi": "Câu hỏi/cảnh chung, bên đáp giữ dữ kiện riêng; mẫu sau lượt, chấp nhận diễn đạt cùng nghĩa. R2 X3/X4 P26 dùng D60–62 nêu buổi sáng. X11/X12 hỏi có đi taxi không, không còn đối lập 车 và 出租车. Đi xe nói chung E13 vẫn hợp lệ, không xác định loại. Không thu dữ liệu thật, chưa audio/điểm."
+  },
+  "readingCards": [
+    {
+      "id": "P25-R-A",
+      "planId": "P25",
+      "speaker": "A/B",
+      "lineIds": [
+        "D10",
+        "D11"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "item": "衣服",
+        "unitPriceCny": 50
+      },
+      "contextVi": "A hỏi B về giá một món hàng.",
+      "reviewNoteVi": "Không xác nhận đã mua."
+    },
+    {
+      "id": "P25-R-B",
+      "planId": "P25",
+      "speaker": "A",
+      "lineIds": [
+        "D14"
+      ],
+      "facts": {
+        "reportedDay": "昨天",
+        "reportedCount": 1,
+        "item": "衣服",
+        "isNew": true
+      },
+      "contextVi": "A kể một việc đã làm.",
+      "reviewNoteVi": "Không có giá."
+    },
+    {
+      "id": "P25-R-C",
+      "planId": "P25",
+      "speaker": "Nhãn giả định",
+      "displayKind": "guided-goods-and-animal-labels",
+      "lineIds": [
+        "R02",
+        "R05",
+        "R06",
+        "R04",
+        "R03",
+        "R01"
+      ],
+      "labelRows": [
+        [
+          "R02",
+          "R05",
+          "R06"
+        ],
+        [
+          "R04",
+          "R03",
+          "R01"
+        ]
+      ],
+      "facts": {
+        "clothesUnitPriceCny": 50,
+        "newClothesCount": 2,
+        "dogCount": 1,
+        "catCount": 2
+      },
+      "contextVi": "Sáu nhãn minh họa không cùng một giao dịch.",
+      "reviewNoteVi": "Không gắn giá một món với nhãn hai món mới."
+    },
+    {
+      "id": "P25-R-D",
+      "planId": "P25",
+      "speaker": "A/B",
+      "lineIds": [
+        "D15",
+        "D16"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "catCount": 2
+      },
+      "contextVi": "A hỏi B về vật nuôi trong vai.",
+      "reviewNoteVi": "Không biết có chó không."
+    },
+    {
+      "id": "P25-R-E",
+      "planId": "P25",
+      "speaker": "A/B",
+      "lineIds": [
+        "D05",
+        "D06"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "sizeOpinion": "太大"
+      },
+      "contextVi": "Hai vai cùng chỉ một món quần áo.",
+      "reviewNoteVi": "Không biết giá hoặc kích thước cụ thể."
+    },
+    {
+      "id": "P26-R-A",
+      "planId": "P26",
+      "speaker": "A/B",
+      "lineIds": [
+        "D60",
+        "D61"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "plannedDay": "明天",
+        "arrivalTime24": "07:00",
+        "destination": "学校"
+      },
+      "contextVi": "A hỏi B về kế hoạch đi lại.",
+      "reviewNoteVi": "Không biết giờ đi."
+    },
+    {
+      "id": "P26-R-B",
+      "planId": "P26",
+      "speaker": "A/B",
+      "lineIds": [
+        "D39",
+        "D40"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "place": "书店",
+        "position": "那边"
+      },
+      "contextVi": "Hai người đứng cùng điểm tham chiếu giả định.",
+      "reviewNoteVi": "Không có khoảng cách/tuyến đường."
+    },
+    {
+      "id": "P26-R-C",
+      "planId": "P26",
+      "speaker": "A",
+      "lineIds": [
+        "D42",
+        "D43"
+      ],
+      "facts": {
+        "frontPlace": "书店",
+        "backPlace": "商店",
+        "reference": "学校"
+      },
+      "contextVi": "Hai thông tin về vị trí so với một trường giả định.",
+      "reviewNoteVi": "Không có khoảng cách."
+    },
+    {
+      "id": "P26-R-D",
+      "planId": "P26",
+      "speaker": "Biển giả định",
+      "displayKind": "guided-place-transport-signs",
+      "lineIds": [
+        "R10",
+        "R08",
+        "R07",
+        "R09"
+      ],
+      "labelRows": [
+        [
+          "R10",
+          "R08"
+        ],
+        [
+          "R07",
+          "R09"
+        ]
+      ],
+      "facts": {
+        "taxiLabel": "出租车",
+        "bookshopLabel": "书店",
+        "schoolLabel": "学校",
+        "supermarketLabel": "超市"
+      },
+      "contextVi": "Bốn biển/nhãn giả định.",
+      "reviewNoteVi": "Không có giá hoặc giờ chuyến."
+    },
+    {
+      "id": "P26-R-E",
+      "planId": "P26",
+      "speaker": "A",
+      "lineIds": [
+        "E08"
+      ],
+      "facts": {
+        "plannedDay": "明天",
+        "destination": "书店",
+        "purpose": "买书"
+      },
+      "contextVi": "A nêu kế hoạch.",
+      "reviewNoteVi": "Không xác nhận đã mua."
+    },
+    {
+      "id": "P25-R-F",
+      "planId": "P25",
+      "speaker": "A",
+      "lineIds": [
+        "D14",
+        "D58"
+      ],
+      "facts": {
+        "day": "昨天",
+        "count": 1,
+        "item": "衣服",
+        "isNew": true,
+        "priceCny": 50
+      },
+      "contextVi": "A giới thiệu cùng một món hàng trong hai câu.",
+      "reviewNoteVi": "Một món, giá 50 tệ; không có cách thanh toán."
+    },
+    {
+      "id": "P25-R-G",
+      "planId": "P25",
+      "speaker": "A/B",
+      "lineIds": [
+        "D53",
+        "D55"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "owner": "妈妈"
+      },
+      "contextVi": "Hai người cùng chỉ một món đồ.",
+      "reviewNoteVi": "Sở hữu không chứng minh ai đã mua."
+    },
+    {
+      "id": "P25-R-H",
+      "planId": "P25",
+      "speaker": "A",
+      "lineIds": [
+        "D57"
+      ],
+      "facts": {
+        "likesCats": true,
+        "catsPresent": false
+      },
+      "contextVi": "A tự giới thiệu hai thông tin trong vai.",
+      "reviewNoteVi": "Thích mèo nhưng không có mèo; không suy có chó."
+    },
+    {
+      "id": "P26-R-F",
+      "planId": "P26",
+      "speaker": "A",
+      "lineIds": [
+        "E13"
+      ],
+      "facts": {
+        "destination": "学校",
+        "reportedTransport": "车"
+      },
+      "contextVi": "A kể cách đi học.",
+      "reviewNoteVi": "Không xác định có phải taxi."
+    },
+    {
+      "id": "P26-R-G",
+      "planId": "P26",
+      "speaker": "A",
+      "lineIds": [
+        "D69",
+        "D70"
+      ],
+      "facts": {
+        "person": "妈妈",
+        "plannedDay": "明天",
+        "transport": "出租车",
+        "destination": "学校",
+        "purpose": "找老师"
+      },
+      "contextVi": "A kể về cùng một kế hoạch đi lại của người thân.",
+      "reviewNoteVi": "Kế hoạch không chứng minh đã gặp giáo viên."
+    },
+    {
+      "id": "P26-R-H",
+      "planId": "P26",
+      "speaker": "A/B",
+      "lineIds": [
+        "D67",
+        "D68"
+      ],
+      "speakerByLine": [
+        "A",
+        "B"
+      ],
+      "facts": {
+        "place": "书店",
+        "position": "这边"
+      },
+      "contextVi": "Hai người cùng đứng ở một mốc tham chiếu.",
+      "reviewNoteVi": "Phủ định vị trí kia, xác nhận phía này; không tuyến đường."
+    },
+    {
+      "id": "P26-R-I",
+      "planId": "P26",
+      "speaker": "Biển giả định",
+      "displayKind": "guided-place-transport-signs",
+      "lineIds": [
+        "R09",
+        "R07",
+        "R10",
+        "R08"
+      ],
+      "labelRows": [
+        [
+          "R09",
+          "R07"
+        ],
+        [
+          "R10",
+          "R08"
+        ]
+      ],
+      "facts": {
+        "taxiLabel": "出租车",
+        "bookshopLabel": "书店",
+        "schoolLabel": "学校",
+        "supermarketLabel": "超市"
+      },
+      "contextVi": "Bốn biển/nhãn giả định, vị trí khác phiếu trước.",
+      "reviewNoteVi": "Không có lịch hoặc giá."
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P25-R-A",
+      "field": "item",
+      "promptVi": "A hỏi giá món gì?",
+      "expected": "衣服",
+      "sourceLineIds": [
+        "D10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P25-R-A",
+      "field": "unitPriceCny",
+      "promptVi": "Giá một món bao nhiêu tệ?",
+      "expected": 50,
+      "sourceLineIds": [
+        "D11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P25-R-A",
+      "field": "purchased",
+      "promptVi": "Có xác nhận đã mua không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D10",
+        "D11"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P25-R-B",
+      "field": "reportedDay",
+      "promptVi": "A kể mua hôm nào?",
+      "expected": "昨天",
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P25-R-B",
+      "field": "reportedCount",
+      "promptVi": "Mấy món?",
+      "expected": 1,
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P25-R-B",
+      "field": "item",
+      "promptVi": "Mua gì?",
+      "expected": "衣服",
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P25-R-B",
+      "field": "isNew",
+      "promptVi": "A nói đồ mới không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P25-R-B",
+      "field": "priceCny",
+      "promptVi": "Có biết giá không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P25-R-C",
+      "field": "clothesUnitPriceCny",
+      "promptVi": "Nhãn một món quần áo có giá bao nhiêu?",
+      "expected": 50,
+      "sourceLineIds": [
+        "R02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P25-R-C",
+      "field": "newClothesCount",
+      "promptVi": "Nhãn quần áo mới ghi mấy món?",
+      "expected": 2,
+      "sourceLineIds": [
+        "R03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC11",
+      "cardId": "P25-R-C",
+      "field": "dogCount",
+      "promptVi": "Nhãn chó ghi mấy con?",
+      "expected": 1,
+      "sourceLineIds": [
+        "R04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC12",
+      "cardId": "P25-R-C",
+      "field": "catCount",
+      "promptVi": "Nhãn mèo ghi mấy con?",
+      "expected": 2,
+      "sourceLineIds": [
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC13",
+      "cardId": "P25-R-C",
+      "field": "newClothesTotalPrice",
+      "promptVi": "Có biết giá cả hai món mới không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R02",
+        "R03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC14",
+      "cardId": "P25-R-D",
+      "field": "catCount",
+      "promptVi": "B nói nhà có mấy con mèo?",
+      "expected": 2,
+      "sourceLineIds": [
+        "D16"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC15",
+      "cardId": "P25-R-D",
+      "field": "dogCount",
+      "promptVi": "Có biết nhà B có mấy con chó không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D15",
+        "D16"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC16",
+      "cardId": "P25-R-E",
+      "field": "sizeOpinion",
+      "promptVi": "B nhận xét cỡ thế nào?",
+      "expected": "太大",
+      "sourceLineIds": [
+        "D06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC17",
+      "cardId": "P25-R-E",
+      "field": "price",
+      "promptVi": "Có biết giá không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D05",
+        "D06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC18",
+      "cardId": "P26-R-A",
+      "field": "plannedDay",
+      "promptVi": "Dự định ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "D60",
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC19",
+      "cardId": "P26-R-A",
+      "field": "arrivalTime24",
+      "promptVi": "Dự định đến lúc mấy giờ?",
+      "expected": "07:00",
+      "sourceLineIds": [
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC20",
+      "cardId": "P26-R-A",
+      "field": "destination",
+      "promptVi": "Đến đâu?",
+      "expected": "学校",
+      "sourceLineIds": [
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC21",
+      "cardId": "P26-R-A",
+      "field": "departureTime24",
+      "promptVi": "Có biết giờ xuất phát không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D60",
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC22",
+      "cardId": "P26-R-B",
+      "field": "place",
+      "promptVi": "A hỏi nơi nào?",
+      "expected": "书店",
+      "sourceLineIds": [
+        "D39"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC23",
+      "cardId": "P26-R-B",
+      "field": "position",
+      "promptVi": "B chỉ phía nào?",
+      "expected": "那边",
+      "sourceLineIds": [
+        "D40"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC24",
+      "cardId": "P26-R-B",
+      "field": "distance",
+      "promptVi": "Có biết khoảng cách không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D39",
+        "D40"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC25",
+      "cardId": "P26-R-C",
+      "field": "frontPlace",
+      "promptVi": "Trước trường có nơi nào?",
+      "expected": "书店",
+      "sourceLineIds": [
+        "D42"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC26",
+      "cardId": "P26-R-C",
+      "field": "backPlace",
+      "promptVi": "Sau trường có nơi nào?",
+      "expected": "商店",
+      "sourceLineIds": [
+        "D43"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC27",
+      "cardId": "P26-R-C",
+      "field": "reference",
+      "promptVi": "Mốc tham chiếu là gì?",
+      "expected": "学校",
+      "sourceLineIds": [
+        "D42",
+        "D43"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC28",
+      "cardId": "P26-R-C",
+      "field": "distance",
+      "promptVi": "Có biết khoảng cách không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D42",
+        "D43"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC29",
+      "cardId": "P26-R-D",
+      "field": "taxiLabel",
+      "promptVi": "Chọn nhãn taxi.",
+      "expected": "出租车",
+      "sourceLineIds": [
+        "R10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC30",
+      "cardId": "P26-R-D",
+      "field": "bookshopLabel",
+      "promptVi": "Chọn biển hiệu sách.",
+      "expected": "书店",
+      "sourceLineIds": [
+        "R08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC31",
+      "cardId": "P26-R-D",
+      "field": "schoolLabel",
+      "promptVi": "Chọn biển trường.",
+      "expected": "学校",
+      "sourceLineIds": [
+        "R07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC32",
+      "cardId": "P26-R-D",
+      "field": "supermarketLabel",
+      "promptVi": "Chọn biển siêu thị.",
+      "expected": "超市",
+      "sourceLineIds": [
+        "R09"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC33",
+      "cardId": "P26-R-D",
+      "field": "departureTime",
+      "promptVi": "Có biết giờ xe chạy không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R10",
+        "R08",
+        "R07",
+        "R09"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC34",
+      "cardId": "P26-R-E",
+      "field": "plannedDay",
+      "promptVi": "A dự định ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC35",
+      "cardId": "P26-R-E",
+      "field": "destination",
+      "promptVi": "Đi đâu?",
+      "expected": "书店",
+      "sourceLineIds": [
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC36",
+      "cardId": "P26-R-E",
+      "field": "purpose",
+      "promptVi": "Đi để làm gì?",
+      "expected": "买书",
+      "sourceLineIds": [
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC37",
+      "cardId": "P26-R-E",
+      "field": "completedPurchase",
+      "promptVi": "Có xác nhận đã mua sách không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC38",
+      "cardId": "P25-R-F",
+      "field": "day",
+      "promptVi": "A nói mua hôm nào?",
+      "expected": "昨天",
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC39",
+      "cardId": "P25-R-F",
+      "field": "count",
+      "promptVi": "A mua mấy món?",
+      "expected": 1,
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC40",
+      "cardId": "P25-R-F",
+      "field": "item",
+      "promptVi": "A nói mua gì?",
+      "expected": "衣服",
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC41",
+      "cardId": "P25-R-F",
+      "field": "isNew",
+      "promptVi": "A nói món này mới không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC42",
+      "cardId": "P25-R-F",
+      "field": "priceCny",
+      "promptVi": "Món đó giá bao nhiêu tệ?",
+      "expected": 50,
+      "sourceLineIds": [
+        "D58"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC43",
+      "cardId": "P25-R-F",
+      "field": "paymentMethod",
+      "promptVi": "Có biết cách thanh toán không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D14",
+        "D58"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC44",
+      "cardId": "P25-R-G",
+      "field": "owner",
+      "promptVi": "B nói món đồ của ai?",
+      "expected": "妈妈",
+      "sourceLineIds": [
+        "D55"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC45",
+      "cardId": "P25-R-G",
+      "field": "buyer",
+      "promptVi": "Có biết ai mua không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D53",
+        "D55"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC46",
+      "cardId": "P25-R-H",
+      "field": "likesCats",
+      "promptVi": "A thích mèo không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D57"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC47",
+      "cardId": "P25-R-H",
+      "field": "catsPresent",
+      "promptVi": "A nói nhà có mèo không?",
+      "expected": false,
+      "sourceLineIds": [
+        "D57"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC48",
+      "cardId": "P25-R-H",
+      "field": "dogsPresent",
+      "promptVi": "Có biết nhà A có chó không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D57"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC49",
+      "cardId": "P26-R-F",
+      "field": "destination",
+      "promptVi": "A đi đâu?",
+      "expected": "学校",
+      "sourceLineIds": [
+        "E13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC50",
+      "cardId": "P26-R-F",
+      "field": "reportedTransport",
+      "promptVi": "A dùng danh từ nào để nói phương tiện?",
+      "expected": "车",
+      "sourceLineIds": [
+        "E13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC51",
+      "cardId": "P26-R-F",
+      "field": "usesTaxi",
+      "promptVi": "Có biết chắc đó là taxi không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC52",
+      "cardId": "P26-R-G",
+      "field": "person",
+      "promptVi": "A kể về ai?",
+      "expected": "妈妈",
+      "sourceLineIds": [
+        "D69"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC53",
+      "cardId": "P26-R-G",
+      "field": "plannedDay",
+      "promptVi": "Kế hoạch ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "D69"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC54",
+      "cardId": "P26-R-G",
+      "field": "transport",
+      "promptVi": "Phương tiện gì?",
+      "expected": "出租车",
+      "sourceLineIds": [
+        "D69"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC55",
+      "cardId": "P26-R-G",
+      "field": "destination",
+      "promptVi": "Đi đâu?",
+      "expected": "学校",
+      "sourceLineIds": [
+        "D69",
+        "D70"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC56",
+      "cardId": "P26-R-G",
+      "field": "purpose",
+      "promptVi": "Đi để làm gì?",
+      "expected": "找老师",
+      "sourceLineIds": [
+        "D70"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC57",
+      "cardId": "P26-R-G",
+      "field": "teacherMet",
+      "promptVi": "Có xác nhận đã gặp giáo viên không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D69",
+        "D70"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC58",
+      "cardId": "P26-R-H",
+      "field": "place",
+      "promptVi": "A hỏi nơi nào?",
+      "expected": "书店",
+      "sourceLineIds": [
+        "D67"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC59",
+      "cardId": "P26-R-H",
+      "field": "position",
+      "promptVi": "B xác nhận phía nào?",
+      "expected": "这边",
+      "sourceLineIds": [
+        "D68"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC60",
+      "cardId": "P26-R-H",
+      "field": "route",
+      "promptVi": "Có đủ dữ kiện chỉ tuyến đường không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D67",
+        "D68"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC61",
+      "cardId": "P26-R-I",
+      "field": "taxiLabel",
+      "promptVi": "Chọn nhãn taxi.",
+      "expected": "出租车",
+      "sourceLineIds": [
+        "R10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC62",
+      "cardId": "P26-R-I",
+      "field": "bookshopLabel",
+      "promptVi": "Chọn biển hiệu sách.",
+      "expected": "书店",
+      "sourceLineIds": [
+        "R08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC63",
+      "cardId": "P26-R-I",
+      "field": "schoolLabel",
+      "promptVi": "Chọn biển trường.",
+      "expected": "学校",
+      "sourceLineIds": [
+        "R07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC64",
+      "cardId": "P26-R-I",
+      "field": "supermarketLabel",
+      "promptVi": "Chọn biển siêu thị.",
+      "expected": "超市",
+      "sourceLineIds": [
+        "R09"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC65",
+      "cardId": "P26-R-I",
+      "field": "departureTime",
+      "promptVi": "Có biết giờ xe chạy không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R09",
+        "R07",
+        "R10",
+        "R08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi",
+      "speakerByLine",
+      "renderedLabelHanzi"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "meaningVi",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "sourceLineIds",
+      "labelRows",
+      "lineIds",
+      "lineContextVi",
+      "speechNoteVi",
+      "responderPrivate",
+      "modelLineIds",
+      "reviewNoteVi"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Chỉ cảnh ngắn/người nói/chữ Hán trước lượt, không lộ ghi chú. Nhãn giá là giả định; không gắn nhãn khác thành cùng giao dịch. False phủ định, null thiếu dữ kiện; 07:00 mốc đến dự định, không mốc đi. Vị trí tương đối không có tuyến hoặc khoảng cách. R2: phiếu mốc đến dùng D60/D61 có 早上. E13 không đủ kết luận taxi. D14/D58 chung một món qua cảnh rõ. D69/D70 chung kế hoạch; không suy đã gặp. Tách sở hữu/ai mua, sở thích/có nuôi. Phiếu R-I đảo nhãn."
+  },
+  "contrastPractice": [
+    {
+      "id": "P25-C1",
+      "planId": "P25",
+      "lineIds": [
+        "E01",
+        "D02",
+        "D13",
+        "D14"
+      ],
+      "promptVi": "件 và ý muốn/đã mua khác nhau?",
+      "expectedVi": "件 đếm món; E01/D02 muốn mua, D13/D14 tự báo đã mua; không suy giá.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-C2",
+      "planId": "P25",
+      "lineIds": [
+        "E02",
+        "E03",
+        "D04"
+      ],
+      "promptVi": "Mặc vào, mới, không mới khác nhau?",
+      "expectedVi": "穿 hành động/trạng thái theo cảnh, 新 tính từ; D04 phủ định mới không xác định thời gian sử dụng.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-C3",
+      "planId": "P25",
+      "lineIds": [
+        "E04",
+        "E05",
+        "D06",
+        "D07",
+        "D08",
+        "D09"
+      ],
+      "promptVi": "Phân biệt mức độ, cảm thán và giá?",
+      "expectedVi": "很/非常 mức độ; 真 cảm thán; 太大了/hơi nhỏ đánh giá cỡ; rẻ không cho giá.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-C4",
+      "planId": "P25",
+      "lineIds": [
+        "E06",
+        "E07",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20"
+      ],
+      "promptVi": "Sở thích và sở hữu vật nuôi khác gì?",
+      "expectedVi": "Có/không có mèo không quyết định thích/không thích; 只 đếm con.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-C1",
+      "planId": "P26",
+      "lineIds": [
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "D30",
+        "D52"
+      ],
+      "promptVi": "去/来/到/回 phân biệt gì?",
+      "expectedVi": "去 đi, 来 hướng đến điểm nhìn, 到 mốc đến, 回 trở về. D52 mốc đi, E10 mốc đến dự định, D30 tự báo tới.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-C2",
+      "planId": "P26",
+      "lineIds": [
+        "E12",
+        "D48",
+        "D49",
+        "D50",
+        "D51"
+      ],
+      "promptVi": "找 có đảm bảo kết quả không?",
+      "expectedVi": "Không; mục đích tìm/gặp hoặc hành động tìm, chưa chứng minh tìm thấy.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-C3",
+      "planId": "P26",
+      "lineIds": [
+        "E13",
+        "E14",
+        "E15",
+        "D44",
+        "D45"
+      ],
+      "promptVi": "坐/坐车/坐出租车 khác gì?",
+      "expectedVi": "Mời ngồi vs đi bằng xe; 车 không xác định loại, taxi cụ thể. Checkpoint phương thức P27.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-C4",
+      "planId": "P26",
+      "lineIds": [
+        "D39",
+        "D40",
+        "D41",
+        "D42",
+        "D43"
+      ],
+      "promptVi": "Hỏi vị trí và đường đi có giống nhau không?",
+      "expectedVi": "Vị trí này/kia hoặc trước/sau trường; không cho tuyến, khoảng cách, rẽ trái/phải.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-C5",
+      "planId": "P26",
+      "lineIds": [
+        "E08",
+        "D46",
+        "D47",
+        "D48"
+      ],
+      "promptVi": "Hành động sau trong liên động mục đích là gì?",
+      "expectedVi": "Mua sách, ăn cơm, nghỉ ngơi, tìm giáo viên là mục đích; không suy đã làm xong.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P25-C5",
+      "planId": "P25",
+      "lineIds": [
+        "D53",
+        "D54",
+        "D55",
+        "D14",
+        "D58"
+      ],
+      "promptVi": "Sở hữu khác giá và người mua thế nào?",
+      "expectedVi": "谁的 hỏi chủ sở hữu; D54/D55 của tôi/mẹ; D14/D58 tự báo mua và giá trong cảnh chung, không suy chủ sở hữu từ giá.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-C6",
+      "planId": "P26",
+      "lineIds": [
+        "D60",
+        "D61",
+        "D62",
+        "D63",
+        "D30"
+      ],
+      "promptVi": "Giờ đến dự định khác giờ đi và tự báo đã tới thế nào?",
+      "expectedVi": "D60–62 到 sáng mai, 07:00/08:00; D63 去 mốc đi lúc 8 giờ sáng, không mốc tới; D30 báo đã tới, không giờ.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-C7",
+      "planId": "P26",
+      "lineIds": [
+        "E13",
+        "D44",
+        "D45",
+        "D64",
+        "D65"
+      ],
+      "promptVi": "Đi xe, đi taxi và không đi taxi khác nhau thế nào?",
+      "expectedVi": "E13 tên chung, chưa biết loại. D45 taxi cụ thể. D64 hỏi có đi taxi, D65 phủ định taxi, không biết phương thức khác.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P26-C8",
+      "planId": "P26",
+      "lineIds": [
+        "D34",
+        "D35",
+        "D66",
+        "D71"
+      ],
+      "promptVi": "Điểm nhìn thay đổi thế nào khi dùng 来/去?",
+      "expectedVi": "D34/D35 nhận trường là điểm hẹn; D66 B ở nhà nói đi trường. D71 mời đến nhà người nói; không buộc đáp đúng 来 nếu B dùng điểm nhìn mình.",
+      "scorePolicy": "none"
+    }
+  ],
+  "taskRehearsal": {
+    "status": "guided-partial-not-coverage-update",
+    "objectiveIds": [
+      "T03.1",
+      "T03.2",
+      "T03.3",
+      "T03.4",
+      "T09.1",
+      "T09.2",
+      "T09.3",
+      "T09.4",
+      "T08.1",
+      "T08.2",
+      "T08.3",
+      "T08.4"
+    ],
+    "noteVi": "PDF5/7 T03/T09: luyện kết nối tên, cỡ, mới, số lượng, giá, có hàng, ý muốn và đã mua; nhãn ngày ôn P24, chưa tích hợp đủ/đo năng lực. PDF6–7 T08 bước đầu: đích, giờ đến, phương tiện, mục đích, vị trí. T08.5 thông tin tàu/máy bay đợi P27/P29; chưa audio. Không nâng overlay. R2 thêm sở hữu quần áo, giá một món đã mua, thích/không có vật nuôi, mốc sáng, mô tả người thân đi lại, xác nhận nơi chốn. T08.5 vẫn đợi P27/P29; không nâng overlay.",
+    "overlayChanged": false
+  },
+  "review": {
+    "independent": "pending",
+    "rights": "pending",
+    "audio": "pending",
+    "device": "pending",
+    "owner": "pending",
+    "hanViet": "not-verified-not-required",
+    "actualLearnerEvidence": null
+  },
+  "sourceRecheck": {
+    "date": "2026-12-08",
+    "mode": "same-author-r2-source-recheck-not-independent",
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "wordRows": 15,
+    "recognitionRows": 17,
+    "sharedWritingRows": 1,
+    "strokeCategoryRows": 1,
+    "method": "Actual rehash of three Project files; PDF80–87 15 exact rows and fresh viewed composite, PDF356/357/377 17/1, PDF386/387 freshly rendered/viewed, PDF5–7 task text and ability p1. Exact CC-CEDICT 15 entries and supporting source rows incl 谁/早上/的. Reopened 汉典 衣服/漂亮/穿/真/出租汽车, indexed 来 stroke 1431234; 出租车/出租車/回/到 direct unavailable this pass. Hanzistack HTML viewpoint explanation, MOE 出租汽車 supplementary only, exact CEDICT primary for taxi. No original bytes committed.",
+    "sources": [
+      "https://zdic.net/hans/衣服",
+      "https://zdic.net/hans/穿",
+      "https://zdic.net/hans/新",
+      "https://zdic.net/hans/漂亮",
+      "https://zdic.net/hans/真",
+      "https://zdic.net/hans/狗",
+      "https://zdic.net/hans/猫",
+      "https://zdic.net/hans/去",
+      "https://zdic.net/hans/来",
+      "https://zdic.net/hans/到",
+      "https://zdic.net/hans/回",
+      "https://zdic.net/hans/找",
+      "https://zdic.net/hans/车",
+      "https://zdic.net/hans/出租汽车",
+      "https://zdic.net/hans/坐",
+      "https://otterdict.com/en/grammar/liandongju",
+      "https://hanziskills.com/grammar/lian-dong-ju",
+      "https://char.hanzistack.com/grammar/lai-qu-coming-toward-and-going-away",
+      "https://dict.revised.moe.edu.tw/dictView.jsp?ID=125016&la=0&powerMode=0"
+    ],
+    "limits": [
+      "出租车/出租車, 回/到 direct 汉典 unavailable R2; exact CEDICT, prior source checks, related 出租汽车 accessed. 衣服/漂亮 neutral tones as official PDF and dictionary sections.",
+      "Only 真 adverb, 回 verb; no new lexical level or grammar checkpoint. P25 clothes ownership/price guided; P26 travel location, not full directions or timetable.",
+      "Selected Pinyin projection/boundaries only; no audio/orthography certification. Time facts 07/08 fixed by explicit 早上 in D60–62, earlier bare hours not forced to 24h. E13 generic vehicle; corrected taxi yes/no pair. No independent/rights/audio/learner/IME/device/owner approval."
+    ]
+  },
+  "authorQa": {
+    "status": "actual-v8-r2-structural-self-check-not-semantic-validation",
+    "jsonRoundTrip": true,
+    "sourceWordRows": 15,
+    "recognitionRows": 17,
+    "sharedWritingRows": 1,
+    "strokeCategoryRows": 1,
+    "lines": 96,
+    "oldLinesRetained": 77,
+    "utterances": 86,
+    "readingLabelLines": 10,
+    "lexicalPinyinProjections": 96,
+    "selectedBoundaryChecks": 45,
+    "questionKeys": 15,
+    "roleCards": 32,
+    "roleContrastPairs": 16,
+    "readingCards": 17,
+    "readingChecks": 65,
+    "grammarChecks": 16,
+    "contrastCases": 13,
+    "negativeControlsRejected": 40,
+    "negativeControls": [
+      "approval",
+      "score",
+      "hash",
+      "pin",
+      "真 level",
+      "回 POS",
+      "source locator",
+      "task",
+      "overlay",
+      "future token",
+      "Hanzi",
+      "neutral tone",
+      "sandhi",
+      "boundary",
+      "stable line",
+      "duplicate",
+      "key",
+      "stroke",
+      "partition",
+      "audio",
+      "role leak",
+      "role bare hour",
+      "role taxi",
+      "role polarity",
+      "role owner",
+      "role scene",
+      "reading bare hour",
+      "reading departure",
+      "taxi overclaim",
+      "teacher overclaim",
+      "ownership overclaim",
+      "false vs null",
+      "proof",
+      "context leak",
+      "reading leak",
+      "label order",
+      "grammar",
+      "checkpoint",
+      "review",
+      "learner"
+    ],
+    "limits": "Ephemeral V8 structural self-check, exact source pins, prerequisites, lexical projections, selected boundaries, morning/taxi/ownership and visibility. Not persisted CI checker, independent semantics, full orthography, audio or learner validation."
+  },
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "9447f09d83d506d3401de092a4f96e406ab310119f27a27be2bab7da075ed426",
+    "previousGitBlob": "51014371b07e699a0cca02d48999f9ce4858b0fd71cbc96163935e8e3020fbcc",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "wordAudit": [
+      {
+        "officialNumber": 259,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "件 đếm từng món quần áo, không loại/cỡ/màu mặc định; exact CEDICT 98661. 汉典 giải nghĩa yīfu và 国语辞典 yī fu nhẹ, tiêu đề khác; giữ PDF."
+      },
+      {
+        "officialNumber": 23,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Mặc/mặc vào tùy ngữ cảnh, CEDICT và 汉典 có cả nghĩa khác, chỉ chọn quần áo ở đây. 正在穿衣服 hành động đang mặc vào; không khẳng định mặc xong."
+      },
+      {
+        "officialNumber": 242,
+        "decision": "retain-source-checked",
+        "noteVi": "新衣服/新的衣服; 不新 hoặc 不是新的 phủ định mới trong cảnh, không suy cũ bao lâu hay đã qua sử dụng. 旧 ngoài lô; không dùng mục tên riêng 51942."
+      },
+      {
+        "officialNumber": 158,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Đẹp, đẹp mắt theo người nói; không suy chất lượng/giá. 汉典 国语辞典 piào liang nhẹ, chính tả mục tiêu PDF piàoliang, không mở nghĩa xuất sắc."
+      },
+      {
+        "officialNumber": 285,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Phó từ nhấn nhận xét/cảm thán; không chứng minh hàng thật. Giữ 1（4）/副、（形）; chức năng tính từ cấp 4."
+      },
+      {
+        "officialNumber": 64,
+        "decision": "retain-source-checked",
+        "noteVi": "一只狗/两只狗; 只 đã học. CEDICT còn 条 ngoài phạm vi này; không suy giống, tuổi, hành vi hay tình trạng nuôi thật."
+      },
+      {
+        "officialNumber": 119,
+        "decision": "retain-source-checked",
+        "noteVi": "一只猫, 两只猫. Chỉ māo danh từ theo đề cương; máo ở mục khác không luyện; không suy giống/tuổi."
+      },
+      {
+        "officialNumber": 167,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "去 đi đến đích theo điểm nhìn; không khẳng định đã tới. D66 ở nhà nói đi trường. 去书店买书: mục đích, không khẳng định mua."
+      },
+      {
+        "officialNumber": 106,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "来 hướng tới điểm nhìn người nói hoặc điểm tham chiếu trong hội thoại. D34/D35 điểm hẹn trường, B có thể nói 去 theo điểm nhìn của mình; D71 tại nhà mời đến. Chưa dạy bổ ngữ hướng."
+      },
+      {
+        "officialNumber": 29,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Đến, tới nơi trong ngữ cảnh. 七点/八点 không tự cho buổi; D61/D62 nói 早上, phân biệt mốc đến với mốc đi D63. D30 tự báo đã tới; chưa dạy bổ ngữ hoặc nghĩa đến thời hạn."
+      },
+      {
+        "officialNumber": 81,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Trở về trong 回家/回学校, không đồng nhất mọi di chuyển; chỉ động từ cấp 1 (1（3）/动、（量）), chưa lượng từ."
+      },
+      {
+        "officialNumber": 278,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Tìm/tìm gặp; câu mục đích không chứng minh gặp. Có nghĩa khác trong CEDICT nhưng ngoài phạm vi."
+      },
+      {
+        "officialNumber": 20,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Xe nói chung; 坐车 không đủ xác định taxi hay loại khác. Không dùng loại chung và taxi như hai loại loại trừ. Không luyện jū/辆."
+      },
+      {
+        "officialNumber": 22,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "Taxi theo tiếng Phổ thông đại lục; exact CEDICT 13303, 汉典 mục trực tiếp vẫn lỗi, 出租汽车 mở R2. D64–65 đối chiếu có/không đi taxi, không suy phương tiện thay thế."
+      },
+      {
+        "officialNumber": 298,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "请坐 mời ngồi; 坐车/坐出租车 đi bằng xe, không suy ai lái. Câu phương thức là ôn giao tiếp sớm; R1-387-29 vẫn P27."
+      }
+    ],
+    "lineAudit": [
+      {
+        "id": "E01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E03",
+        "decision": "context-clarified",
+        "noteVi": "Nhận xét là mới; 很 trong câu tính từ không luôn nhấn mạnh. Không biết ngày mua."
+      },
+      {
+        "id": "E04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E10",
+        "decision": "context-clarified",
+        "noteVi": "Mốc đến dự định lúc tám giờ, chưa nêu buổi; không quy 08:00 khi đứng riêng. D61/D62 thêm 早上."
+      },
+      {
+        "id": "E11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E13",
+        "decision": "context-clarified",
+        "noteVi": "Đi xe nói chung, chưa xác định loại; có thể là taxi. Không dùng như phương tiện đối lập với taxi."
+      },
+      {
+        "id": "E14",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D05",
+        "decision": "context-clarified",
+        "noteVi": "Cảnh chọn cỡ, cùng chỉ vật; câu hỏi mở có thể nhận nhiều nhận xét; vai B giữ riêng đánh giá cỡ."
+      },
+      {
+        "id": "D06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D13",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D14",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D16",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D17",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D18",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D19",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D20",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D21",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D22",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D23",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D24",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D25",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D26",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D27",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D28",
+        "decision": "context-clarified",
+        "noteVi": "Hỏi giờ đến, chưa nêu buổi; D60 thêm buổi sáng."
+      },
+      {
+        "id": "D29",
+        "decision": "context-clarified",
+        "noteVi": "Bảy giờ dự định đến; chưa nêu buổi khi đứng riêng. D61 thêm 早上."
+      },
+      {
+        "id": "D30",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D31",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D32",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D33",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D34",
+        "decision": "context-clarified",
+        "noteVi": "A ở trường hoặc lấy trường làm điểm hẹn; B có thể tiếp nhận điểm nhìn chung hoặc dùng 去 từ điểm nhìn mình."
+      },
+      {
+        "id": "D35",
+        "decision": "context-clarified",
+        "noteVi": "B đáp theo điểm nhìn trường là điểm hẹn; không ép 来 là cách đáp duy nhất. D66 minh họa 去 khi lấy điểm nhìn B ở nhà."
+      },
+      {
+        "id": "D36",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D37",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D38",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D39",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D40",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D41",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D42",
+        "decision": "context-clarified",
+        "noteVi": "Sơ đồ giả định có hướng trước/sau cố định của trường; không khoảng cách hay tuyến."
+      },
+      {
+        "id": "D43",
+        "decision": "context-clarified",
+        "noteVi": "Cùng mốc trước/sau cố định của trường như D42."
+      },
+      {
+        "id": "D44",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D45",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D46",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D47",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D48",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D49",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D50",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D51",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D52",
+        "decision": "context-clarified",
+        "noteVi": "Mốc đi lúc tám giờ theo cảnh, chưa nêu buổi; không xác định chính xác lúc rời nhà hoặc tới nơi. D63 thêm 早上."
+      },
+      {
+        "id": "R01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q02",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q03",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q06",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q07",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q08",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q09",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q10",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q11",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q12",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q13",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q14",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q15",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      }
+    ],
+    "corrections": [
+      "E03 translation removes obligatory very; 24h times require morning, X3/X4 and P26-R-A now D60–62.",
+      "X11/X12 P26 changed to taxi yes/no, E13 general vehicle not mutually exclusive.",
+      "P25-R-A context no longer reveals item; ownership/price linked only via explicit scenario; 来 viewpoint allows equivalent 去.",
+      "Keep all old line IDs/tokens/Hanzi/Pinyin, 15 keys, three checkpoints; R1-387-29 stays P27."
+    ],
+    "limits": [
+      "Same-author AI review, not independent, no audio, learner evidence, approval, coverage update or import."
+    ]
+  }
+}

@@ -1,0 +1,1131 @@
+{
+  "format": "pvt-hsk1-task-bridge-12-v1",
+  "activityId": "CT14",
+  "status": "draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "titleVi": "Trao đổi thông tin công việc",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "taskPdfPages": [
+      8
+    ],
+    "taskPrintedPages": [
+      5
+    ],
+    "taskGroup": 14,
+    "targets": [
+      "T14.1",
+      "T14.2",
+      "T14.3"
+    ],
+    "grammarPdfPages": [
+      386,
+      387
+    ],
+    "pins": [
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+        "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+        "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.json",
+        "gitBlob": "d9a9fedeeca143390fab91b65790d7075208a8a0a07b7dd213e26607324140b2"
+      },
+      {
+        "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT13.json",
+        "gitBlob": "8ec2477734ccaa6526ad0d9c01c593af07bfc58322ee8cb5fedf4b4fb0bdb205"
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258"
+      },
+      {
+        "path": "docs/HSK1_LISTENING_PILOT_04.json",
+        "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+      },
+      {
+        "path": "docs/HSK1_READING_PILOT_01.json",
+        "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+      },
+      {
+        "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+        "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+      }
+    ]
+  },
+  "scenarioVi": "Hai người bạn giả định nói chuyện về công việc. Người trả lời nhập vai một người đi làm, không cung cấp dữ liệu thật. Bốn trường theo thứ tự trên thẻ: nghề, nơi làm, giờ bắt đầu làm theo lịch, thích hay không thích công việc của mình. Hai cặp nghề–nơi cố định trong bài (giáo viên/trường học, bác sĩ/bệnh viện) không phải quy tắc ngoài đời; giờ đều buổi sáng, 8 hoặc 9. Không suy giờ đến nơi, giờ tan làm, ca làm, lương hoặc lý do thích/không thích.",
+  "modesVi": {
+    "listening": "Người tổ chức giữ chữ: đọc một câu hỏi để người nghe nêu trường được hỏi, hoặc đọc bốn câu trả lời của một thẻ như lời giới thiệu ngôi thứ nhất; người nghe không thấy chữ/thẻ, ghi từng trường trước đối chiếu. Chỉ có kịch bản, audio:null; chưa thực hiện lượt nghe. Chọn riêng lượt, ghi tiếp xúc trước, nguồn nghe/suy ra/chưa rõ và hỗ trợ.",
+    "dialogue": "Người hỏi giữ bốn câu hỏi, người trả lời giữ một thẻ kín. Hỏi theo thứ tự tùy chọn và trả lời theo dữ kiện, không bắt buộc đọc mẫu. Người hỏi ghi trường trước đối chiếu. Có thể đổi vai, không ép đủ thẻ.",
+    "introduction": "Lượt riêng: người giới thiệu nhập vai từ một thẻ kín, nói nghề, nơi làm, giờ bắt đầu và sở thích công việc; bốn câu trả lời theo thứ tự trường đồng thời là mẫu lời giới thiệu, không lưu bản sao. Chấp nhận cách nói tương đương. Người nghe ghi dữ kiện trước đối chiếu. Không đo nói tự phát; ghi lặp lại và tiếp xúc trước."
+  },
+  "audio": null,
+  "instructionsVi": [
+    "Chỉ dùng gói này; khai báo mọi tiếp xúc với nội dung người soạn hoặc phản biện trước đó. Không truy cập repo hay nguồn ngoài.",
+    "Với bốn câu hỏi, ghi nghĩa, trường được hỏi và nhận xét tự nhiên/đúng ngữ cảnh.",
+    "Với từng thẻ A–H, diễn giải bốn dòng, đối chiếu từng câu mẫu với dòng tương ứng và ghi căn cứ; nhận xét ngữ nghĩa, ngữ pháp, tính tự nhiên, điểm nhìn người nói và thứ tự bốn câu khi dùng làm lời giới thiệu. Chấp nhận cách nói tương đương; đề xuất thay đổi chỉ khi cần và nêu rõ từ có thể vượt cấp.",
+    "Nhận xét thiết kế nghe câu hỏi, nghe lời giới thiệu, hỏi đáp và giới thiệu theo thẻ; chỉ có chữ, không có audio. Phân biệt nghề/nơi ghép cặp, giờ cố định buổi sáng, thích hay không thích, mức phụ thuộc thứ tự và tiếp xúc trước. Không suy giờ tan làm, giờ đến nơi, lý do hoặc lịch thật.",
+    "Trả 4 nhận xét câu hỏi, 32 diễn giải dòng thẻ, 32 đối chiếu câu mẫu/căn cứ, 8 nhận xét lời giới thiệu và 1 nhận xét thiết kế. Không chấm điểm, phê duyệt hoặc xác nhận phát âm, hiệu quả người học."
+  ],
+  "vocabulary": [
+    {
+      "hanzi": "你",
+      "officialSerial": 146,
+      "pdfPage": 83,
+      "pinyin": "nǐ",
+      "cedictLine": 7533,
+      "cedictReading": "ni3",
+      "meaningVi": "bạn, anh/chị"
+    },
+    {
+      "hanzi": "做",
+      "officialSerial": 299,
+      "pdfPage": 87,
+      "pinyin": "zuò",
+      "cedictLine": 9180,
+      "cedictReading": "zuo4",
+      "meaningVi": "làm"
+    },
+    {
+      "hanzi": "什么",
+      "officialSerial": 182,
+      "pdfPage": 84,
+      "pinyin": "shénme",
+      "cedictLine": 6044,
+      "cedictReading": "shen2 me5",
+      "meaningVi": "gì"
+    },
+    {
+      "hanzi": "工作",
+      "officialSerial": 62,
+      "pdfPage": 81,
+      "pinyin": "gōngzuò",
+      "cedictLine": 36464,
+      "cedictReading": "gong1 zuo4",
+      "meaningVi": "làm việc; công việc"
+    },
+    {
+      "hanzi": "哪儿",
+      "officialSerial": 134,
+      "pdfPage": 83,
+      "pinyin": "nǎr",
+      "cedictLine": 21863,
+      "cedictReading": "na3 r5",
+      "meaningVi": "ở đâu, đâu"
+    },
+    {
+      "hanzi": "在",
+      "officialSerial": 272,
+      "pdfPage": 86,
+      "pinyin": "zài",
+      "cedictLine": 24966,
+      "cedictReading": "zai4",
+      "meaningVi": "ở, tại; dẫn nơi làm việc"
+    },
+    {
+      "hanzi": "几",
+      "officialSerial": 85,
+      "pdfPage": 82,
+      "pinyin": "jǐ",
+      "cedictLine": 38273,
+      "cedictReading": "ji3",
+      "meaningVi": "mấy, bao nhiêu"
+    },
+    {
+      "hanzi": "点",
+      "officialSerial": 33,
+      "pdfPage": 80,
+      "pinyin": "diǎn",
+      "cedictLine": 124758,
+      "cedictReading": "dian3",
+      "meaningVi": "giờ, mốc giờ (点1)"
+    },
+    {
+      "hanzi": "上班",
+      "officialSerial": 176,
+      "pdfPage": 84,
+      "pinyin": "shàngbān",
+      "cedictLine": 1776,
+      "cedictReading": "shang4 ban1",
+      "meaningVi": "đi làm; bắt đầu làm theo lịch trong bài"
+    },
+    {
+      "hanzi": "喜欢",
+      "officialSerial": 225,
+      "pdfPage": 85,
+      "pinyin": "xǐhuan",
+      "cedictLine": 22665,
+      "cedictReading": "xi3 huan5",
+      "meaningVi": "thích"
+    },
+    {
+      "hanzi": "的",
+      "officialSerial": 30,
+      "pdfPage": 80,
+      "pinyin": "de",
+      "cedictLine": 77293,
+      "cedictReading": "de5",
+      "meaningVi": "trợ từ sở thuộc"
+    },
+    {
+      "hanzi": "吗",
+      "officialSerial": 115,
+      "pdfPage": 82,
+      "pinyin": "ma",
+      "cedictLine": 23039,
+      "cedictReading": "ma5",
+      "meaningVi": "trợ từ hỏi có/không"
+    },
+    {
+      "hanzi": "我",
+      "officialSerial": 221,
+      "pdfPage": 85,
+      "pinyin": "wǒ",
+      "cedictLine": 43991,
+      "cedictReading": "wo3",
+      "meaningVi": "tôi"
+    },
+    {
+      "hanzi": "是",
+      "officialSerial": 188,
+      "pdfPage": 84,
+      "pinyin": "shì",
+      "cedictLine": 53521,
+      "cedictReading": "shi4",
+      "meaningVi": "là (nghề, vai trò)"
+    },
+    {
+      "hanzi": "老师",
+      "officialSerial": 107,
+      "pdfPage": 82,
+      "pinyin": "lǎoshī",
+      "cedictLine": 88864,
+      "cedictReading": "lao3 shi1",
+      "meaningVi": "giáo viên"
+    },
+    {
+      "hanzi": "医生",
+      "officialSerial": 260,
+      "pdfPage": 86,
+      "pinyin": "yīshēng",
+      "cedictLine": 110875,
+      "cedictReading": "yi1 sheng1",
+      "meaningVi": "bác sĩ"
+    },
+    {
+      "hanzi": "学校",
+      "officialSerial": 250,
+      "pdfPage": 86,
+      "pinyin": "xuéxiào",
+      "cedictLine": 31820,
+      "cedictReading": "xue2 xiao4",
+      "meaningVi": "trường học"
+    },
+    {
+      "hanzi": "医院",
+      "officialSerial": 261,
+      "pdfPage": 86,
+      "pinyin": "yīyuàn",
+      "cedictLine": 110896,
+      "cedictReading": "yi1 yuan4",
+      "meaningVi": "bệnh viện"
+    },
+    {
+      "hanzi": "上午",
+      "officialSerial": 178,
+      "pdfPage": 84,
+      "pinyin": "shàngwǔ",
+      "cedictLine": 1621,
+      "cedictReading": "shang4 wu3",
+      "meaningVi": "buổi sáng"
+    },
+    {
+      "hanzi": "八",
+      "officialSerial": 2,
+      "pdfPage": 80,
+      "pinyin": "bā",
+      "cedictLine": 11615,
+      "cedictReading": "ba1",
+      "meaningVi": "tám"
+    },
+    {
+      "hanzi": "九",
+      "officialSerial": 95,
+      "pdfPage": 82,
+      "pinyin": "jiǔ",
+      "cedictLine": 4291,
+      "cedictReading": "jiu3",
+      "meaningVi": "chín"
+    },
+    {
+      "hanzi": "不",
+      "officialSerial": 13,
+      "pdfPage": 80,
+      "pinyin": "bù",
+      "cedictLine": 2130,
+      "cedictReading": "bu4",
+      "meaningVi": "không (phủ định)"
+    }
+  ],
+  "questions": [
+    {
+      "field": "job",
+      "zh": "你做什么工作？",
+      "pinyin": "Nǐ zuò shénme gōngzuò?",
+      "meaningVi": "Bạn làm nghề gì?",
+      "tokens": [
+        "你",
+        "做",
+        "什么",
+        "工作"
+      ]
+    },
+    {
+      "field": "place",
+      "zh": "你在哪儿工作？",
+      "pinyin": "Nǐ zài nǎr gōngzuò?",
+      "meaningVi": "Bạn làm việc ở đâu?",
+      "tokens": [
+        "你",
+        "在",
+        "哪儿",
+        "工作"
+      ]
+    },
+    {
+      "field": "time",
+      "zh": "你几点上班？",
+      "pinyin": "Nǐ jǐ diǎn shàngbān?",
+      "meaningVi": "Bạn bắt đầu làm lúc mấy giờ?",
+      "tokens": [
+        "你",
+        "几",
+        "点",
+        "上班"
+      ]
+    },
+    {
+      "field": "preference",
+      "zh": "你喜欢你的工作吗？",
+      "pinyin": "Nǐ xǐhuan nǐ de gōngzuò ma?",
+      "meaningVi": "Bạn có thích công việc của mình không?",
+      "tokens": [
+        "你",
+        "喜欢",
+        "你",
+        "的",
+        "工作",
+        "吗"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "A",
+      "job": "老师",
+      "place": "学校",
+      "period": "上午",
+      "hour": 8,
+      "likes": true,
+      "fields": [
+        {
+          "field": "job",
+          "zh": "老师",
+          "pinyin": "Lǎoshī",
+          "meaningVi": "giáo viên",
+          "tokens": [
+            "老师"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "喜欢",
+          "pinyin": "Xǐhuan",
+          "meaningVi": "thích",
+          "tokens": [
+            "喜欢"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "field": "job",
+          "zh": "我是老师。",
+          "pinyin": "Wǒ shì lǎoshī.",
+          "meaningVi": "Tôi là giáo viên.",
+          "tokens": [
+            "我",
+            "是",
+            "老师"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "我在学校工作。",
+          "pinyin": "Wǒ zài xuéxiào gōngzuò.",
+          "meaningVi": "Tôi làm việc tại trường học.",
+          "tokens": [
+            "我",
+            "在",
+            "学校",
+            "工作"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "我上午八点上班。",
+          "pinyin": "Wǒ shàngwǔ bā diǎn shàngbān.",
+          "meaningVi": "Tôi bắt đầu làm lúc 8 giờ sáng.",
+          "tokens": [
+            "我",
+            "上午",
+            "八",
+            "点",
+            "上班"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "我喜欢我的工作。",
+          "pinyin": "Wǒ xǐhuan wǒ de gōngzuò.",
+          "meaningVi": "Tôi thích công việc của mình.",
+          "tokens": [
+            "我",
+            "喜欢",
+            "我",
+            "的",
+            "工作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "job": "老师",
+      "place": "学校",
+      "period": "上午",
+      "hour": 8,
+      "likes": false,
+      "fields": [
+        {
+          "field": "job",
+          "zh": "老师",
+          "pinyin": "Lǎoshī",
+          "meaningVi": "giáo viên",
+          "tokens": [
+            "老师"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "不喜欢",
+          "pinyin": "Bù xǐhuan",
+          "meaningVi": "không thích",
+          "tokens": [
+            "不",
+            "喜欢"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "field": "job",
+          "zh": "我是老师。",
+          "pinyin": "Wǒ shì lǎoshī.",
+          "meaningVi": "Tôi là giáo viên.",
+          "tokens": [
+            "我",
+            "是",
+            "老师"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "我在学校工作。",
+          "pinyin": "Wǒ zài xuéxiào gōngzuò.",
+          "meaningVi": "Tôi làm việc tại trường học.",
+          "tokens": [
+            "我",
+            "在",
+            "学校",
+            "工作"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "我上午八点上班。",
+          "pinyin": "Wǒ shàngwǔ bā diǎn shàngbān.",
+          "meaningVi": "Tôi bắt đầu làm lúc 8 giờ sáng.",
+          "tokens": [
+            "我",
+            "上午",
+            "八",
+            "点",
+            "上班"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "我不喜欢我的工作。",
+          "pinyin": "Wǒ bù xǐhuan wǒ de gōngzuò.",
+          "meaningVi": "Tôi không thích công việc của mình.",
+          "tokens": [
+            "我",
+            "不",
+            "喜欢",
+            "我",
+            "的",
+            "工作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "job": "老师",
+      "place": "学校",
+      "period": "上午",
+      "hour": 9,
+      "likes": true,
+      "fields": [
+        {
+          "field": "job",
+          "zh": "老师",
+          "pinyin": "Lǎoshī",
+          "meaningVi": "giáo viên",
+          "tokens": [
+            "老师"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "喜欢",
+          "pinyin": "Xǐhuan",
+          "meaningVi": "thích",
+          "tokens": [
+            "喜欢"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "field": "job",
+          "zh": "我是老师。",
+          "pinyin": "Wǒ shì lǎoshī.",
+          "meaningVi": "Tôi là giáo viên.",
+          "tokens": [
+            "我",
+            "是",
+            "老师"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "我在学校工作。",
+          "pinyin": "Wǒ zài xuéxiào gōngzuò.",
+          "meaningVi": "Tôi làm việc tại trường học.",
+          "tokens": [
+            "我",
+            "在",
+            "学校",
+            "工作"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "我上午九点上班。",
+          "pinyin": "Wǒ shàngwǔ jiǔ diǎn shàngbān.",
+          "meaningVi": "Tôi bắt đầu làm lúc 9 giờ sáng.",
+          "tokens": [
+            "我",
+            "上午",
+            "九",
+            "点",
+            "上班"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "我喜欢我的工作。",
+          "pinyin": "Wǒ xǐhuan wǒ de gōngzuò.",
+          "meaningVi": "Tôi thích công việc của mình.",
+          "tokens": [
+            "我",
+            "喜欢",
+            "我",
+            "的",
+            "工作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "job": "老师",
+      "place": "学校",
+      "period": "上午",
+      "hour": 9,
+      "likes": false,
+      "fields": [
+        {
+          "field": "job",
+          "zh": "老师",
+          "pinyin": "Lǎoshī",
+          "meaningVi": "giáo viên",
+          "tokens": [
+            "老师"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "学校",
+          "pinyin": "Xuéxiào",
+          "meaningVi": "trường học",
+          "tokens": [
+            "学校"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "不喜欢",
+          "pinyin": "Bù xǐhuan",
+          "meaningVi": "không thích",
+          "tokens": [
+            "不",
+            "喜欢"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "field": "job",
+          "zh": "我是老师。",
+          "pinyin": "Wǒ shì lǎoshī.",
+          "meaningVi": "Tôi là giáo viên.",
+          "tokens": [
+            "我",
+            "是",
+            "老师"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "我在学校工作。",
+          "pinyin": "Wǒ zài xuéxiào gōngzuò.",
+          "meaningVi": "Tôi làm việc tại trường học.",
+          "tokens": [
+            "我",
+            "在",
+            "学校",
+            "工作"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "我上午九点上班。",
+          "pinyin": "Wǒ shàngwǔ jiǔ diǎn shàngbān.",
+          "meaningVi": "Tôi bắt đầu làm lúc 9 giờ sáng.",
+          "tokens": [
+            "我",
+            "上午",
+            "九",
+            "点",
+            "上班"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "我不喜欢我的工作。",
+          "pinyin": "Wǒ bù xǐhuan wǒ de gōngzuò.",
+          "meaningVi": "Tôi không thích công việc của mình.",
+          "tokens": [
+            "我",
+            "不",
+            "喜欢",
+            "我",
+            "的",
+            "工作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "job": "医生",
+      "place": "医院",
+      "period": "上午",
+      "hour": 8,
+      "likes": true,
+      "fields": [
+        {
+          "field": "job",
+          "zh": "医生",
+          "pinyin": "Yīshēng",
+          "meaningVi": "bác sĩ",
+          "tokens": [
+            "医生"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "喜欢",
+          "pinyin": "Xǐhuan",
+          "meaningVi": "thích",
+          "tokens": [
+            "喜欢"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "field": "job",
+          "zh": "我是医生。",
+          "pinyin": "Wǒ shì yīshēng.",
+          "meaningVi": "Tôi là bác sĩ.",
+          "tokens": [
+            "我",
+            "是",
+            "医生"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "我在医院工作。",
+          "pinyin": "Wǒ zài yīyuàn gōngzuò.",
+          "meaningVi": "Tôi làm việc tại bệnh viện.",
+          "tokens": [
+            "我",
+            "在",
+            "医院",
+            "工作"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "我上午八点上班。",
+          "pinyin": "Wǒ shàngwǔ bā diǎn shàngbān.",
+          "meaningVi": "Tôi bắt đầu làm lúc 8 giờ sáng.",
+          "tokens": [
+            "我",
+            "上午",
+            "八",
+            "点",
+            "上班"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "我喜欢我的工作。",
+          "pinyin": "Wǒ xǐhuan wǒ de gōngzuò.",
+          "meaningVi": "Tôi thích công việc của mình.",
+          "tokens": [
+            "我",
+            "喜欢",
+            "我",
+            "的",
+            "工作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "job": "医生",
+      "place": "医院",
+      "period": "上午",
+      "hour": 8,
+      "likes": false,
+      "fields": [
+        {
+          "field": "job",
+          "zh": "医生",
+          "pinyin": "Yīshēng",
+          "meaningVi": "bác sĩ",
+          "tokens": [
+            "医生"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "上午八点",
+          "pinyin": "Shàngwǔ bā diǎn",
+          "meaningVi": "8 giờ sáng",
+          "tokens": [
+            "上午",
+            "八",
+            "点"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "不喜欢",
+          "pinyin": "Bù xǐhuan",
+          "meaningVi": "không thích",
+          "tokens": [
+            "不",
+            "喜欢"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "field": "job",
+          "zh": "我是医生。",
+          "pinyin": "Wǒ shì yīshēng.",
+          "meaningVi": "Tôi là bác sĩ.",
+          "tokens": [
+            "我",
+            "是",
+            "医生"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "我在医院工作。",
+          "pinyin": "Wǒ zài yīyuàn gōngzuò.",
+          "meaningVi": "Tôi làm việc tại bệnh viện.",
+          "tokens": [
+            "我",
+            "在",
+            "医院",
+            "工作"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "我上午八点上班。",
+          "pinyin": "Wǒ shàngwǔ bā diǎn shàngbān.",
+          "meaningVi": "Tôi bắt đầu làm lúc 8 giờ sáng.",
+          "tokens": [
+            "我",
+            "上午",
+            "八",
+            "点",
+            "上班"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "我不喜欢我的工作。",
+          "pinyin": "Wǒ bù xǐhuan wǒ de gōngzuò.",
+          "meaningVi": "Tôi không thích công việc của mình.",
+          "tokens": [
+            "我",
+            "不",
+            "喜欢",
+            "我",
+            "的",
+            "工作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "job": "医生",
+      "place": "医院",
+      "period": "上午",
+      "hour": 9,
+      "likes": true,
+      "fields": [
+        {
+          "field": "job",
+          "zh": "医生",
+          "pinyin": "Yīshēng",
+          "meaningVi": "bác sĩ",
+          "tokens": [
+            "医生"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "喜欢",
+          "pinyin": "Xǐhuan",
+          "meaningVi": "thích",
+          "tokens": [
+            "喜欢"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "field": "job",
+          "zh": "我是医生。",
+          "pinyin": "Wǒ shì yīshēng.",
+          "meaningVi": "Tôi là bác sĩ.",
+          "tokens": [
+            "我",
+            "是",
+            "医生"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "我在医院工作。",
+          "pinyin": "Wǒ zài yīyuàn gōngzuò.",
+          "meaningVi": "Tôi làm việc tại bệnh viện.",
+          "tokens": [
+            "我",
+            "在",
+            "医院",
+            "工作"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "我上午九点上班。",
+          "pinyin": "Wǒ shàngwǔ jiǔ diǎn shàngbān.",
+          "meaningVi": "Tôi bắt đầu làm lúc 9 giờ sáng.",
+          "tokens": [
+            "我",
+            "上午",
+            "九",
+            "点",
+            "上班"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "我喜欢我的工作。",
+          "pinyin": "Wǒ xǐhuan wǒ de gōngzuò.",
+          "meaningVi": "Tôi thích công việc của mình.",
+          "tokens": [
+            "我",
+            "喜欢",
+            "我",
+            "的",
+            "工作"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "job": "医生",
+      "place": "医院",
+      "period": "上午",
+      "hour": 9,
+      "likes": false,
+      "fields": [
+        {
+          "field": "job",
+          "zh": "医生",
+          "pinyin": "Yīshēng",
+          "meaningVi": "bác sĩ",
+          "tokens": [
+            "医生"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "医院",
+          "pinyin": "Yīyuàn",
+          "meaningVi": "bệnh viện",
+          "tokens": [
+            "医院"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "上午九点",
+          "pinyin": "Shàngwǔ jiǔ diǎn",
+          "meaningVi": "9 giờ sáng",
+          "tokens": [
+            "上午",
+            "九",
+            "点"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "不喜欢",
+          "pinyin": "Bù xǐhuan",
+          "meaningVi": "không thích",
+          "tokens": [
+            "不",
+            "喜欢"
+          ]
+        }
+      ],
+      "responses": [
+        {
+          "field": "job",
+          "zh": "我是医生。",
+          "pinyin": "Wǒ shì yīshēng.",
+          "meaningVi": "Tôi là bác sĩ.",
+          "tokens": [
+            "我",
+            "是",
+            "医生"
+          ]
+        },
+        {
+          "field": "place",
+          "zh": "我在医院工作。",
+          "pinyin": "Wǒ zài yīyuàn gōngzuò.",
+          "meaningVi": "Tôi làm việc tại bệnh viện.",
+          "tokens": [
+            "我",
+            "在",
+            "医院",
+            "工作"
+          ]
+        },
+        {
+          "field": "time",
+          "zh": "我上午九点上班。",
+          "pinyin": "Wǒ shàngwǔ jiǔ diǎn shàngbān.",
+          "meaningVi": "Tôi bắt đầu làm lúc 9 giờ sáng.",
+          "tokens": [
+            "我",
+            "上午",
+            "九",
+            "点",
+            "上班"
+          ]
+        },
+        {
+          "field": "preference",
+          "zh": "我不喜欢我的工作。",
+          "pinyin": "Wǒ bù xǐhuan wǒ de gōngzuò.",
+          "meaningVi": "Tôi không thích công việc của mình.",
+          "tokens": [
+            "我",
+            "不",
+            "喜欢",
+            "我",
+            "的",
+            "工作"
+          ]
+        }
+      ]
+    }
+  ]
+}

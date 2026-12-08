@@ -1,0 +1,1378 @@
+{
+  "format": "pvt-hsk1-communicative-coverage-v1",
+  "status": "editorial-audit-not-approved",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "5e6adb42d2310af00c029f3c935c6b1e21dae7387303c5943482800936d7dbc6",
+  "syllabus": {
+    "sha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "pages": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "abilityPage": 1
+  },
+  "scope": "DEV foundation, four entry drafts, seven original pilots, CT concepts and five reviewed CT, nine grammar production and ten guided grammar items; not all repo content or production",
+  "legend": {
+    "P": "direct partial design only",
+    "S": "support or adjacent evidence only",
+    "G": "not evidenced in bounded corpus"
+  },
+  "sourcePins": [
+    {
+      "path": "content/foundation.json",
+      "gitBlob": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529"
+    },
+    {
+      "path": "architecture-preview/src/main.tsx",
+      "gitBlob": "07005c9b53a5422e20eb1dad6b60b8c8cf3ea7e385cde48dd94bb9cb5062a0c4"
+    },
+    {
+      "path": "docs/HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md",
+      "gitBlob": "a8600ce20bee1a8ea7bb51fbe2561ea97864655568696915c235f855fe61ed40"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_01.md",
+      "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_02.md",
+      "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd"
+    },
+    {
+      "path": "docs/HSK1_PILOT_TASK_MAP.json",
+      "gitBlob": "21d85d8d722dac6080811d5f8dd528912249927a17eaad02f1a5b837455bc6ac"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_01.json",
+      "gitBlob": "5fe12fff3a1313e8ed3185868f4f9bd80c55f9d2237c9a1b929505456166fabb"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_02.json",
+      "gitBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_03.json",
+      "gitBlob": "6a0fe1f4d90b7fe8faabbacd837cb35323c35c2a0e1f3b6d3c058371d9964d75"
+    },
+    {
+      "path": "docs/HSK1_LISTENING_PILOT_04.json",
+      "gitBlob": "1988f5bbaba102e9332be0d66f827e6908df214609cebd9028be6f5136cb7333"
+    },
+    {
+      "path": "docs/HSK1_READING_PILOT_01.json",
+      "gitBlob": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173"
+    },
+    {
+      "path": "docs/HSK1_READING_PILOT_02.json",
+      "gitBlob": "8da94e84366a3f3b879fbb3e7648f0ea0ef07a78e4136b75ba74bf940713c468"
+    },
+    {
+      "path": "docs/HSK1_READING_PILOT_03.json",
+      "gitBlob": "4fad866af7227723d50c005e4445a77f0029e094bfcb20d32934da67ecde09be"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_02.json",
+      "gitBlob": "0884de7676d641caef3a4c529312bed9c8283570c46906a714899d56bf825253"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_02_REVISION4.json",
+      "gitBlob": "ff7736292cd771904360eb19b5e16e7409b37b153bfe319ac8c0e75db085ef6a"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_03.json",
+      "gitBlob": "4101b0cf2fe1de785103f975a53886028dffc627d506a34662fcf2b88f28fed5"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_04.json",
+      "gitBlob": "cafabafe3edacecad6b5358547ae01026ee3369e8536e1840a720655d6aa31a6"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_05.json",
+      "gitBlob": "49e141b487cbc11feb6d903bce27f778e44c05fa05f91989179e2e3509e986ef"
+    },
+    {
+      "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+      "gitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194"
+    },
+    {
+      "path": "docs/HSK1_GUIDED_GRAMMAR_01.json",
+      "gitBlob": "77613ac5465ab0b97c13577f03cafdf09383e4aa10a43acf42aa47ace200e919"
+    }
+  ],
+  "evidence": {
+    "F01": {
+      "layer": "DEV catalog",
+      "path": "content/foundation.json",
+      "id": "foundation-01"
+    },
+    "F02": {
+      "layer": "DEV catalog",
+      "path": "content/foundation.json",
+      "id": "foundation-02"
+    },
+    "D01": {
+      "layer": "unimported lesson draft",
+      "path": "docs/HSK1_DRAFT_BATCH_01.md",
+      "id": "hsk1-draft-01"
+    },
+    "D02": {
+      "layer": "unimported lesson draft",
+      "path": "docs/HSK1_DRAFT_BATCH_01.md",
+      "id": "hsk1-draft-02"
+    },
+    "D03": {
+      "layer": "unimported lesson draft",
+      "path": "docs/HSK1_DRAFT_BATCH_02.md",
+      "id": "hsk1-draft-03"
+    },
+    "D04": {
+      "layer": "unimported lesson draft",
+      "path": "docs/HSK1_DRAFT_BATCH_02.md",
+      "id": "hsk1-draft-04"
+    },
+    "S02": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot01-l1-02",
+      "part": "L1",
+      "relation": "support",
+      "primaryGroup": 3,
+      "path": "docs/HSK1_LISTENING_PILOT_01.json"
+    },
+    "S03": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot01-l1-03",
+      "part": "L1",
+      "relation": "support",
+      "primaryGroup": 2,
+      "path": "docs/HSK1_LISTENING_PILOT_01.json"
+    },
+    "S06": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot02-l2-06",
+      "part": "L2",
+      "relation": "focus",
+      "primaryGroup": 8,
+      "path": "docs/HSK1_LISTENING_PILOT_02.json"
+    },
+    "S08": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot02-l2-08",
+      "part": "L2",
+      "relation": "focus",
+      "primaryGroup": 9,
+      "path": "docs/HSK1_LISTENING_PILOT_02.json"
+    },
+    "S09": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot02-l2-09",
+      "part": "L2",
+      "relation": "focus",
+      "primaryGroup": 8,
+      "path": "docs/HSK1_LISTENING_PILOT_02.json"
+    },
+    "S10": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot02-l2-10",
+      "part": "L2",
+      "relation": "focus",
+      "primaryGroup": 3,
+      "path": "docs/HSK1_LISTENING_PILOT_02.json"
+    },
+    "S11": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot03-l3-11",
+      "part": "L3",
+      "relation": "support",
+      "primaryGroup": 3,
+      "path": "docs/HSK1_LISTENING_PILOT_03.json"
+    },
+    "S13": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot03-l3-13",
+      "part": "L3",
+      "relation": "support",
+      "primaryGroup": 11,
+      "path": "docs/HSK1_LISTENING_PILOT_03.json"
+    },
+    "S14": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot03-l3-14",
+      "part": "L3",
+      "relation": "focus",
+      "primaryGroup": 8,
+      "path": "docs/HSK1_LISTENING_PILOT_03.json"
+    },
+    "S15": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot03-l3-15",
+      "part": "L3",
+      "relation": "focus",
+      "primaryGroup": 4,
+      "path": "docs/HSK1_LISTENING_PILOT_03.json"
+    },
+    "DEMO-L4": {
+      "layer": "pilot demo",
+      "id": "pvt-hsk1-listening-pilot04-l4-example",
+      "part": "L4",
+      "relation": "focus",
+      "primaryGroup": 14,
+      "path": "docs/HSK1_LISTENING_PILOT_04.json"
+    },
+    "S16": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot04-l4-16",
+      "part": "L4",
+      "relation": "focus",
+      "primaryGroup": 8,
+      "path": "docs/HSK1_LISTENING_PILOT_04.json"
+    },
+    "S17": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot04-l4-17",
+      "part": "L4",
+      "relation": "focus",
+      "primaryGroup": 7,
+      "path": "docs/HSK1_LISTENING_PILOT_04.json"
+    },
+    "S18": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot04-l4-18",
+      "part": "L4",
+      "relation": "focus",
+      "primaryGroup": 9,
+      "path": "docs/HSK1_LISTENING_PILOT_04.json"
+    },
+    "S19": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-listening-pilot04-l4-19",
+      "part": "L4",
+      "relation": "focus",
+      "primaryGroup": 11,
+      "path": "docs/HSK1_LISTENING_PILOT_04.json"
+    },
+    "S22": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot03-r1-22",
+      "part": "R1",
+      "relation": "focus",
+      "primaryGroup": 3,
+      "path": "docs/HSK1_READING_PILOT_03.json"
+    },
+    "S25": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot03-r1-25",
+      "part": "R1",
+      "relation": "support",
+      "primaryGroup": 2,
+      "path": "docs/HSK1_READING_PILOT_03.json"
+    },
+    "S26": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot01-r2-26",
+      "part": "R2",
+      "relation": "focus",
+      "primaryGroup": 1,
+      "path": "docs/HSK1_READING_PILOT_01.json"
+    },
+    "S27": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot01-r2-27",
+      "part": "R2",
+      "relation": "focus",
+      "primaryGroup": 14,
+      "path": "docs/HSK1_READING_PILOT_01.json"
+    },
+    "S28": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot01-r2-28",
+      "part": "R2",
+      "relation": "focus",
+      "primaryGroup": 9,
+      "path": "docs/HSK1_READING_PILOT_01.json"
+    },
+    "S29": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot01-r2-29",
+      "part": "R2",
+      "relation": "focus",
+      "primaryGroup": 14,
+      "path": "docs/HSK1_READING_PILOT_01.json"
+    },
+    "S30": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot01-r2-30",
+      "part": "R2",
+      "relation": "focus",
+      "primaryGroup": 7,
+      "path": "docs/HSK1_READING_PILOT_01.json"
+    },
+    "S32": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot02-r3-32",
+      "part": "R3",
+      "relation": "support",
+      "primaryGroup": 4,
+      "path": "docs/HSK1_READING_PILOT_02.json"
+    },
+    "S33": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot02-r3-33",
+      "part": "R3",
+      "relation": "support",
+      "primaryGroup": 3,
+      "path": "docs/HSK1_READING_PILOT_02.json"
+    },
+    "S34": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot02-r3-34",
+      "part": "R3",
+      "relation": "support",
+      "primaryGroup": 9,
+      "path": "docs/HSK1_READING_PILOT_02.json"
+    },
+    "S37": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot01-r4-37",
+      "part": "R4",
+      "relation": "support",
+      "primaryGroup": 7,
+      "path": "docs/HSK1_READING_PILOT_01.json"
+    },
+    "S38": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot01-r4-38",
+      "part": "R4",
+      "relation": "focus",
+      "primaryGroup": 11,
+      "path": "docs/HSK1_READING_PILOT_01.json"
+    },
+    "S40": {
+      "layer": "pilot draft slot",
+      "id": "pvt-hsk1-reading-pilot01-r4-40",
+      "part": "R4",
+      "relation": "focus",
+      "primaryGroup": 2,
+      "path": "docs/HSK1_READING_PILOT_01.json"
+    },
+    "CT01": {
+      "layer": "unreviewed entry concept",
+      "path": "docs/HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md",
+      "id": "CT01"
+    },
+    "CT02": {
+      "layer": "unreviewed entry concept",
+      "path": "docs/HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md",
+      "id": "CT02"
+    },
+    "CT03": {
+      "layer": "unreviewed entry concept",
+      "path": "docs/HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md",
+      "id": "CT03"
+    },
+    "CT03B": {
+      "layer": "text review received and adjudicated; unimported",
+      "path": "docs/HSK1_TASK_BRIDGE_02_REVISION4.json",
+      "id": "CT03B"
+    },
+    "CT04": {
+      "layer": "text review received and adjudicated; unimported",
+      "path": "docs/HSK1_TASK_BRIDGE_02_REVISION4.json",
+      "id": "CT04"
+    },
+    "CT05": {
+      "layer": "text review received and adjudicated; unimported",
+      "path": "docs/HSK1_TASK_BRIDGE_03.json",
+      "id": "CT05"
+    },
+    "CT06": {
+      "layer": "text review received and adjudicated; unimported",
+      "path": "docs/HSK1_TASK_BRIDGE_04.json",
+      "id": "CT06"
+    },
+    "CT07": {
+      "layer": "text review received and adjudicated; unimported",
+      "path": "docs/HSK1_TASK_BRIDGE_05.json",
+      "id": "CT07"
+    },
+    "GP01": {
+      "layer": "grammar production draft",
+      "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+      "id": "hsk1-grammar-production-01",
+      "mode": "speaking"
+    },
+    "GP02": {
+      "layer": "grammar production draft",
+      "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+      "id": "hsk1-grammar-production-02",
+      "mode": "speaking"
+    },
+    "GP03": {
+      "layer": "grammar production draft",
+      "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+      "id": "hsk1-grammar-production-03",
+      "mode": "speaking"
+    },
+    "GP05": {
+      "layer": "grammar production draft",
+      "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+      "id": "hsk1-grammar-production-05",
+      "mode": "speaking"
+    },
+    "GP08": {
+      "layer": "grammar production draft",
+      "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+      "id": "hsk1-grammar-production-08",
+      "mode": "writing"
+    },
+    "GP09": {
+      "layer": "grammar production draft",
+      "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+      "id": "hsk1-grammar-production-09",
+      "mode": "writing"
+    },
+    "GG08": {
+      "layer": "guided grammar draft",
+      "path": "docs/HSK1_GUIDED_GRAMMAR_01.json",
+      "id": "G08"
+    },
+    "GG09": {
+      "layer": "guided grammar draft",
+      "path": "docs/HSK1_GUIDED_GRAMMAR_01.json",
+      "id": "G09"
+    }
+  },
+  "groups": [
+    {
+      "id": 1,
+      "titleVi": "Thông tin cá nhân",
+      "pdfPages": [
+        5
+      ],
+      "bulletCount": 4,
+      "entryDesign": "F",
+      "pilotFocus": 1,
+      "pilotSupport": 0,
+      "P": 4,
+      "S": 0,
+      "G": 0
+    },
+    {
+      "id": 2,
+      "titleVi": "Thông tin sự kiện",
+      "pdfPages": [
+        5
+      ],
+      "bulletCount": 4,
+      "entryDesign": "D",
+      "pilotFocus": 1,
+      "pilotSupport": 3,
+      "P": 2,
+      "S": 2,
+      "G": 0
+    },
+    {
+      "id": 3,
+      "titleVi": "Thông tin đồ vật",
+      "pdfPages": [
+        5
+      ],
+      "bulletCount": 4,
+      "entryDesign": "D",
+      "pilotFocus": 2,
+      "pilotSupport": 11,
+      "P": 4,
+      "S": 0,
+      "G": 0
+    },
+    {
+      "id": 4,
+      "titleVi": "Thời tiết",
+      "pdfPages": [
+        5,
+        6
+      ],
+      "bulletCount": 4,
+      "entryDesign": "N",
+      "pilotFocus": 1,
+      "pilotSupport": 1,
+      "P": 2,
+      "S": 2,
+      "G": 0
+    },
+    {
+      "id": 5,
+      "titleVi": "Thông tin môi trường/nơi chốn",
+      "pdfPages": [
+        6
+      ],
+      "bulletCount": 4,
+      "entryDesign": "S",
+      "pilotFocus": 0,
+      "pilotSupport": 0,
+      "P": 2,
+      "S": 1,
+      "G": 1
+    },
+    {
+      "id": 6,
+      "titleVi": "Giao tiếp lời nói hằng ngày",
+      "pdfPages": [
+        6
+      ],
+      "bulletCount": 4,
+      "entryDesign": "F",
+      "pilotFocus": 0,
+      "pilotSupport": 1,
+      "P": 3,
+      "S": 0,
+      "G": 1
+    },
+    {
+      "id": 7,
+      "titleVi": "Sở thích ăn uống",
+      "pdfPages": [
+        6
+      ],
+      "bulletCount": 4,
+      "entryDesign": "N",
+      "pilotFocus": 2,
+      "pilotSupport": 2,
+      "P": 3,
+      "S": 1,
+      "G": 0
+    },
+    {
+      "id": 8,
+      "titleVi": "Thông tin đi lại",
+      "pdfPages": [
+        6,
+        7
+      ],
+      "bulletCount": 5,
+      "entryDesign": "N",
+      "pilotFocus": 5,
+      "pilotSupport": 0,
+      "P": 2,
+      "S": 2,
+      "G": 1
+    },
+    {
+      "id": 9,
+      "titleVi": "Thông tin hàng hóa",
+      "pdfPages": [
+        7
+      ],
+      "bulletCount": 4,
+      "entryDesign": "N",
+      "pilotFocus": 3,
+      "pilotSupport": 2,
+      "P": 1,
+      "S": 2,
+      "G": 1
+    },
+    {
+      "id": 10,
+      "titleVi": "Báo bị bệnh/thăm bệnh",
+      "pdfPages": [
+        7
+      ],
+      "bulletCount": 3,
+      "entryDesign": "N",
+      "pilotFocus": 0,
+      "pilotSupport": 0,
+      "P": 3,
+      "S": 0,
+      "G": 0
+    },
+    {
+      "id": 11,
+      "titleVi": "Hoạt động giải trí",
+      "pdfPages": [
+        7
+      ],
+      "bulletCount": 4,
+      "entryDesign": "N",
+      "pilotFocus": 2,
+      "pilotSupport": 1,
+      "P": 4,
+      "S": 0,
+      "G": 0
+    },
+    {
+      "id": 12,
+      "titleVi": "Tình hình học tập",
+      "pdfPages": [
+        7,
+        8
+      ],
+      "bulletCount": 4,
+      "entryDesign": "D",
+      "pilotFocus": 0,
+      "pilotSupport": 0,
+      "P": 4,
+      "S": 0,
+      "G": 0
+    },
+    {
+      "id": 13,
+      "titleVi": "Trường học/hoạt động sau giờ học",
+      "pdfPages": [
+        8
+      ],
+      "bulletCount": 4,
+      "entryDesign": "S",
+      "pilotFocus": 0,
+      "pilotSupport": 0,
+      "P": 3,
+      "S": 1,
+      "G": 0
+    },
+    {
+      "id": 14,
+      "titleVi": "Thông tin công việc",
+      "pdfPages": [
+        8
+      ],
+      "bulletCount": 4,
+      "entryDesign": "S",
+      "pilotFocus": 2,
+      "pilotSupport": 0,
+      "P": 1,
+      "S": 3,
+      "G": 0
+    },
+    {
+      "id": 15,
+      "titleVi": "Ẩm thực truyền thống Trung Quốc",
+      "pdfPages": [
+        8
+      ],
+      "bulletCount": 3,
+      "entryDesign": "N",
+      "pilotFocus": 0,
+      "pilotSupport": 0,
+      "P": 3,
+      "S": 0,
+      "G": 0
+    }
+  ],
+  "records": [
+    {
+      "id": "T01.1",
+      "group": 1,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu thông tin cá nhân",
+      "level": "P",
+      "evidence": [
+        "CT01",
+        "D01"
+      ],
+      "remainingVi": "Tên/vai giả lập; thiếu tuổi, quốc tịch, kỹ năng, thói quen và audio."
+    },
+    {
+      "id": "T01.2",
+      "group": 1,
+      "ordinal": 2,
+      "targetVi": "Hỏi và đáp thông tin cá nhân",
+      "level": "P",
+      "evidence": [
+        "CT01",
+        "D01",
+        "D03"
+      ],
+      "remainingVi": "Tên, vai, số người; cần nhiều trường và đổi vai."
+    },
+    {
+      "id": "T01.3",
+      "group": 1,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu thông tin cá nhân",
+      "level": "P",
+      "evidence": [
+        "F02",
+        "D01",
+        "D03",
+        "CT01"
+      ],
+      "remainingVi": "Tự giới thiệu có hướng dẫn; thiếu kết hợp nhiều trường."
+    },
+    {
+      "id": "T01.4",
+      "group": 1,
+      "ordinal": 4,
+      "targetVi": "Đọc danh thiếp, thẻ hoặc đoạn thông tin cá nhân",
+      "level": "P",
+      "evidence": [
+        "CT01",
+        "S26"
+      ],
+      "remainingVi": "Thẻ tên/vai và câu ghép đọc; thiếu thẻ học sinh nhiều trường."
+    },
+    {
+      "id": "T02.1",
+      "group": 2,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu ngày, giờ, địa điểm, người tham gia, điện thoại",
+      "level": "P",
+      "evidence": [
+        "CT03",
+        "S03"
+      ],
+      "remainingVi": "Ngày/thứ trong tình huống giả lập; thiếu thông báo sự kiện và nhiều trường."
+    },
+    {
+      "id": "T02.2",
+      "group": 2,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp thông tin sự kiện",
+      "level": "P",
+      "evidence": [
+        "CT03",
+        "D04"
+      ],
+      "remainingVi": "Hỏi ngày/thứ; thiếu người tham dự, nơi, số liên lạc giả."
+    },
+    {
+      "id": "T02.3",
+      "group": 2,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu thông tin sự kiện",
+      "level": "S",
+      "evidence": [
+        "D04",
+        "CT03",
+        "GP03"
+      ],
+      "remainingVi": "Mẫu ngày/kế hoạch; thiếu nhiệm vụ thông báo sự kiện."
+    },
+    {
+      "id": "T02.4",
+      "group": 2,
+      "ordinal": 4,
+      "targetVi": "Đọc thông tin sự kiện nơi công cộng",
+      "level": "S",
+      "evidence": [
+        "S40",
+        "S25",
+        "CT03"
+      ],
+      "remainingVi": "Lịch đơn giản, giờ rời; thiếu thông báo công cộng."
+    },
+    {
+      "id": "T03.1",
+      "group": 3,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu tên và đặc điểm đồ vật",
+      "level": "P",
+      "evidence": [
+        "S10",
+        "S11",
+        "S02",
+        "CT02"
+      ],
+      "remainingVi": "Sở hữu/tên/số lượng; thiếu chất lượng, mới cũ, kích thước."
+    },
+    {
+      "id": "T03.2",
+      "group": 3,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp thông tin đồ vật",
+      "level": "P",
+      "evidence": [
+        "CT02",
+        "D02",
+        "D03"
+      ],
+      "remainingVi": "Có sách và vật gần/xa; thêm lượng từ, đặc điểm."
+    },
+    {
+      "id": "T03.3",
+      "group": 3,
+      "ordinal": 3,
+      "targetVi": "Nêu tên và mô tả đồ vật",
+      "level": "P",
+      "evidence": [
+        "CT02",
+        "D02",
+        "GG08",
+        "GG09"
+      ],
+      "remainingVi": "Nêu tên/sở hữu có hướng dẫn; thiếu mô tả ghép đặc điểm."
+    },
+    {
+      "id": "T03.4",
+      "group": 3,
+      "ordinal": 4,
+      "targetVi": "Đọc tên, kích thước, số lượng, sở hữu đồ vật",
+      "level": "P",
+      "evidence": [
+        "S22",
+        "S33",
+        "GG08",
+        "GG09"
+      ],
+      "remainingVi": "Số lượng/vị trí, sở hữu; thiếu nhãn và kích thước."
+    },
+    {
+      "id": "T04.1",
+      "group": 4,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu thời tiết",
+      "level": "P",
+      "evidence": [
+        "S15"
+      ],
+      "remainingVi": "Kịch bản mưa; thiếu nóng/lạnh và nơi chốn."
+    },
+    {
+      "id": "T04.2",
+      "group": 4,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp thời tiết một nơi",
+      "level": "S",
+      "evidence": [
+        "S15",
+        "GP02"
+      ],
+      "remainingVi": "Kịch bản và tự nói; thiếu lượt hai vai với dữ kiện riêng."
+    },
+    {
+      "id": "T04.3",
+      "group": 4,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu thời tiết và sở thích",
+      "level": "P",
+      "evidence": [
+        "GP02"
+      ],
+      "remainingVi": "Hơi nóng/lạnh; thiếu địa điểm, mưa/tuyết và thích/không thích."
+    },
+    {
+      "id": "T04.4",
+      "group": 4,
+      "ordinal": 4,
+      "targetVi": "Đọc giới thiệu thời tiết",
+      "level": "S",
+      "evidence": [
+        "S32",
+        "S38"
+      ],
+      "remainingVi": "Lạnh/mưa trong bài đọc; thiếu đọc bản tin thời tiết."
+    },
+    {
+      "id": "T05.1",
+      "group": 5,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu môi trường/nơi chốn",
+      "level": "P",
+      "evidence": [
+        "CT04"
+      ],
+      "remainingVi": "Kích thước/vị trí qua vai giả định; chưa audio."
+    },
+    {
+      "id": "T05.2",
+      "group": 5,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp vị trí, đặc điểm, sở thích nơi chốn",
+      "level": "P",
+      "evidence": [
+        "CT04"
+      ],
+      "remainingVi": "Vị trí đối bổ, kích thước; thiếu đánh giá/sở thích."
+    },
+    {
+      "id": "T05.3",
+      "group": 5,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu nơi chốn, đặc điểm, sở thích",
+      "level": "S",
+      "evidence": [
+        "CT04",
+        "GP08"
+      ],
+      "remainingVi": "Câu đáp và viết vị trí; thiếu lượt giới thiệu riêng."
+    },
+    {
+      "id": "T05.4",
+      "group": 5,
+      "ordinal": 4,
+      "targetVi": "Đọc tên/vị trí trên biển chỉ dẫn",
+      "level": "G",
+      "evidence": [],
+      "remainingVi": "Sơ đồ CT04 trống không phải biển chỉ dẫn; cần mẫu biển."
+    },
+    {
+      "id": "T06.1",
+      "group": 6,
+      "ordinal": 1,
+      "targetVi": "Hiểu và trao đổi lời lịch sự",
+      "level": "P",
+      "evidence": [
+        "F01",
+        "CT01",
+        "GP05"
+      ],
+      "remainingVi": "MCQ và chào theo vai; thiếu nghe được nghiệm thu."
+    },
+    {
+      "id": "T06.2",
+      "group": 6,
+      "ordinal": 2,
+      "targetVi": "Hiểu và thực hiện hỏi/yêu cầu, giới thiệu, điện thoại",
+      "level": "P",
+      "evidence": [
+        "CT01",
+        "GP05"
+      ],
+      "remainingVi": "Hỏi tên/gọi điện; thiếu yêu cầu trợ giúp và lựa chọn hai chiều."
+    },
+    {
+      "id": "T06.3",
+      "group": 6,
+      "ordinal": 3,
+      "targetVi": "Hiểu và diễn đạt nhu cầu hoặc cảm xúc",
+      "level": "P",
+      "evidence": [
+        "GP01",
+        "CT05",
+        "CT07"
+      ],
+      "remainingVi": "Nói muốn đồ uống/đi khám/hoạt động; thiếu hỏi và nói tâm trạng."
+    },
+    {
+      "id": "T06.4",
+      "group": 6,
+      "ordinal": 4,
+      "targetVi": "Đọc lịch sự và ý nguyện trên tin nhắn/email/mạng xã hội",
+      "level": "G",
+      "evidence": [],
+      "remainingVi": "Chưa thấy tin nhắn đích; cần đọc và hồi đáp ngắn."
+    },
+    {
+      "id": "T07.1",
+      "group": 7,
+      "ordinal": 1,
+      "targetVi": "Nghe biểu đạt bữa ăn và sở thích",
+      "level": "P",
+      "evidence": [
+        "S17",
+        "CT06"
+      ],
+      "remainingVi": "Sở thích món/uống; thiếu bữa ăn, người ăn, giờ/nơi và nhận xét."
+    },
+    {
+      "id": "T07.2",
+      "group": 7,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp ăn uống, bữa ăn, nấu ăn",
+      "level": "P",
+      "evidence": [
+        "CT06",
+        "GP01",
+        "S30"
+      ],
+      "remainingVi": "Hỏi sở thích, gọi đồ; thiếu bữa ăn và nấu."
+    },
+    {
+      "id": "T07.3",
+      "group": 7,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu sở thích ăn uống và nấu ăn",
+      "level": "S",
+      "evidence": [
+        "CT06",
+        "GP01",
+        "GP09"
+      ],
+      "remainingVi": "Câu đáp/nói muốn uống; thiếu giới thiệu bữa ăn/nấu ăn."
+    },
+    {
+      "id": "T07.4",
+      "group": 7,
+      "ordinal": 4,
+      "targetVi": "Đọc tên thực phẩm ở nhà hàng/siêu thị",
+      "level": "P",
+      "evidence": [
+        "CT06",
+        "S37"
+      ],
+      "remainingVi": "Thực đơn năm mục; thiếu nhãn khác."
+    },
+    {
+      "id": "T08.1",
+      "group": 8,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu cách, giờ, đích đến khi đi lại",
+      "level": "P",
+      "evidence": [
+        "S06",
+        "S09",
+        "S14",
+        "S16",
+        "CT07"
+      ],
+      "remainingVi": "Kịch bản phương tiện/thời gian; thiếu nghe được nghiệm thu."
+    },
+    {
+      "id": "T08.2",
+      "group": 8,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp cách và dự định đi lại",
+      "level": "P",
+      "evidence": [
+        "CT07"
+      ],
+      "remainingVi": "Hỏi đích đến/giờ sau học; thiếu hỏi phương tiện trong lượt riêng."
+    },
+    {
+      "id": "T08.3",
+      "group": 8,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu việc đi lại của mình/người thân/bạn",
+      "level": "S",
+      "evidence": [
+        "S09",
+        "S16",
+        "CT07",
+        "GP03"
+      ],
+      "remainingVi": "Kịch bản và câu đáp dự định; thiếu giới thiệu riêng."
+    },
+    {
+      "id": "T08.4",
+      "group": 8,
+      "ordinal": 4,
+      "targetVi": "Trao đổi khi hỏi đường hoặc xác nhận vị trí",
+      "level": "S",
+      "evidence": [
+        "CT04",
+        "GP05",
+        "GP08"
+      ],
+      "remainingVi": "Hỏi vị trí, gọi điện; chưa có bối cảnh hỏi đường."
+    },
+    {
+      "id": "T08.5",
+      "group": 8,
+      "ordinal": 5,
+      "targetVi": "Đọc thông tin tàu hoặc máy bay",
+      "level": "G",
+      "evidence": [],
+      "remainingVi": "Chưa thấy mẫu thông tin chuyến đi."
+    },
+    {
+      "id": "T09.1",
+      "group": 9,
+      "ordinal": 1,
+      "targetVi": "Nghe giới thiệu hàng/giá và hỏi ý định mua",
+      "level": "P",
+      "evidence": [
+        "S08",
+        "S18"
+      ],
+      "remainingVi": "Số lượng mua và giá quần áo; thiếu hàng còn/ người bán."
+    },
+    {
+      "id": "T09.2",
+      "group": 9,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp giá, có hàng và thông tin hàng hóa",
+      "level": "S",
+      "evidence": [
+        "S28",
+        "S08"
+      ],
+      "remainingVi": "Ghép đáp đọc/nghe nhận diện; thiếu giao dịch hai vai."
+    },
+    {
+      "id": "T09.3",
+      "group": 9,
+      "ordinal": 3,
+      "targetVi": "Nói ý định mua và giới thiệu hàng đã mua",
+      "level": "S",
+      "evidence": [
+        "S18",
+        "S34",
+        "CT07"
+      ],
+      "remainingVi": "Kịch bản/điền từ/dự định mua sách; thiếu giới thiệu hàng đã mua."
+    },
+    {
+      "id": "T09.4",
+      "group": 9,
+      "ordinal": 4,
+      "targetVi": "Đọc nhãn hàng tên, giá, ngày",
+      "level": "G",
+      "evidence": [],
+      "remainingVi": "Câu hỏi giá không thay nhãn; cần nhãn giả lập."
+    },
+    {
+      "id": "T10.1",
+      "group": 10,
+      "ordinal": 1,
+      "targetVi": "Nghe báo bệnh, ý định khám, lời dặn ăn/ngủ và an ủi",
+      "level": "P",
+      "evidence": [
+        "CT05"
+      ],
+      "remainingVi": "Lời báo bệnh/ý định/quan tâm; thiếu lời dặn ăn/ngủ giả lập, chưa audio."
+    },
+    {
+      "id": "T10.2",
+      "group": 10,
+      "ordinal": 2,
+      "targetVi": "Báo bị bệnh và bày tỏ ý định khám",
+      "level": "P",
+      "evidence": [
+        "CT05"
+      ],
+      "remainingVi": "Lời cố định và thẻ; cần thử biến đổi, không dữ liệu thật."
+    },
+    {
+      "id": "T10.3",
+      "group": 10,
+      "ordinal": 3,
+      "targetVi": "Bày tỏ muốn thăm người bệnh và an ủi",
+      "level": "P",
+      "evidence": [
+        "CT05"
+      ],
+      "remainingVi": "Thăm và quan tâm mẫu; cần đổi vai, không tư vấn y tế."
+    },
+    {
+      "id": "T11.1",
+      "group": 11,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu giải trí",
+      "level": "P",
+      "evidence": [
+        "S19",
+        "S13",
+        "CT07"
+      ],
+      "remainingVi": "Cuối tuần và dự định; thiếu sở thích hát/xem TV."
+    },
+    {
+      "id": "T11.2",
+      "group": 11,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp sở thích và dự định giải trí",
+      "level": "P",
+      "evidence": [
+        "CT07"
+      ],
+      "remainingVi": "Dự định xem phim/mua sách; phân biệt thích và muốn."
+    },
+    {
+      "id": "T11.3",
+      "group": 11,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu sở thích và lịch giải trí",
+      "level": "P",
+      "evidence": [
+        "GP03"
+      ],
+      "remainingVi": "Tự nói hoạt động muốn làm cùng ai; thiếu lịch/sở thích đầy đủ."
+    },
+    {
+      "id": "T11.4",
+      "group": 11,
+      "ordinal": 4,
+      "targetVi": "Đọc giờ và nơi giải trí",
+      "level": "P",
+      "evidence": [
+        "S38",
+        "CT07"
+      ],
+      "remainingVi": "Đọc nơi hoạt động và thẻ dự định; thiếu thông báo giải trí."
+    },
+    {
+      "id": "T12.1",
+      "group": 12,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu trường, môn, giờ học",
+      "level": "P",
+      "evidence": [
+        "CT03B",
+        "CT03"
+      ],
+      "remainingVi": "Giờ/môn qua thẻ; chưa audio và hỏi trường."
+    },
+    {
+      "id": "T12.2",
+      "group": 12,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp tình hình học tập",
+      "level": "P",
+      "evidence": [
+        "CT03B",
+        "D04"
+      ],
+      "remainingVi": "Giờ hai ngày; môn đã biết, Q3 xác nhận; thiếu trường/nhiều môn."
+    },
+    {
+      "id": "T12.3",
+      "group": 12,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu tình hình học tập",
+      "level": "P",
+      "evidence": [
+        "D02",
+        "D04"
+      ],
+      "remainingVi": "Tự nói học tiếng Trung và ngày; thiếu trường/môn/giờ phối hợp."
+    },
+    {
+      "id": "T12.4",
+      "group": 12,
+      "ordinal": 4,
+      "targetVi": "Đọc thời khóa biểu môn và giờ",
+      "level": "P",
+      "evidence": [
+        "CT03B"
+      ],
+      "remainingVi": "Hai dòng, môn cố định; cần nhiều môn."
+    },
+    {
+      "id": "T13.1",
+      "group": 13,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu trường, giáo viên, bạn học, sau giờ",
+      "level": "P",
+      "evidence": [
+        "CT07"
+      ],
+      "remainingVi": "Dự định sau giờ; thiếu trường/giáo viên/bạn học."
+    },
+    {
+      "id": "T13.2",
+      "group": 13,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp trường và hoạt động sau giờ",
+      "level": "P",
+      "evidence": [
+        "CT07"
+      ],
+      "remainingVi": "Hoạt động/đích/giờ; cần trường/giáo viên/bạn học."
+    },
+    {
+      "id": "T13.3",
+      "group": 13,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu trường và hoạt động sau giờ",
+      "level": "S",
+      "evidence": [
+        "CT07",
+        "D02",
+        "GP03"
+      ],
+      "remainingVi": "Câu đáp và nói học; thiếu lượt giới thiệu riêng."
+    },
+    {
+      "id": "T13.4",
+      "group": 13,
+      "ordinal": 4,
+      "targetVi": "Đọc lịch/bảng học sinh về học và sau giờ",
+      "level": "P",
+      "evidence": [
+        "CT03B",
+        "CT07"
+      ],
+      "remainingVi": "Lịch một/hai dòng; thiếu bảng học sinh giả lập."
+    },
+    {
+      "id": "T14.1",
+      "group": 14,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu nghề, giờ, nơi làm, thích hay không",
+      "level": "S",
+      "evidence": [
+        "DEMO-L4",
+        "S27",
+        "S29"
+      ],
+      "remainingVi": "Demo nghề và bài đọc; chưa có slot nghe chính hay hai vai công việc."
+    },
+    {
+      "id": "T14.2",
+      "group": 14,
+      "ordinal": 2,
+      "targetVi": "Hỏi đáp công việc/nghề",
+      "level": "S",
+      "evidence": [
+        "S27",
+        "S29",
+        "D01"
+      ],
+      "remainingVi": "Ghép đáp đọc giờ/nơi làm và danh tính; thiếu hỏi đáp riêng."
+    },
+    {
+      "id": "T14.3",
+      "group": 14,
+      "ordinal": 3,
+      "targetVi": "Giới thiệu nghề hoặc nội dung công việc",
+      "level": "S",
+      "evidence": [
+        "D01",
+        "DEMO-L4",
+        "GP09"
+      ],
+      "remainingVi": "Thân phận giáo viên/viết hoạt động; thiếu giới thiệu công việc."
+    },
+    {
+      "id": "T14.4",
+      "group": 14,
+      "ordinal": 4,
+      "targetVi": "Đọc giới thiệu nghề, giờ và nơi làm",
+      "level": "P",
+      "evidence": [
+        "S27",
+        "S29"
+      ],
+      "remainingVi": "Ghép đọc giờ/nơi làm; cần đoạn giới thiệu nhiều trường."
+    },
+    {
+      "id": "T15.1",
+      "group": 15,
+      "ordinal": 1,
+      "targetVi": "Nghe hỏi/giới thiệu ẩm thực và tập quán truyền thống",
+      "level": "P",
+      "evidence": [
+        "CT06"
+      ],
+      "remainingVi": "Sở thích món trong danh sách; thiếu giới thiệu tập quán."
+    },
+    {
+      "id": "T15.2",
+      "group": 15,
+      "ordinal": 2,
+      "targetVi": "Hỏi/giới thiệu tập quán, sở thích mình/người nhà",
+      "level": "P",
+      "evidence": [
+        "CT06"
+      ],
+      "remainingVi": "Sở thích cá nhân giả định; thiếu người thân/tập quán."
+    },
+    {
+      "id": "T15.3",
+      "group": 15,
+      "ordinal": 3,
+      "targetVi": "Đọc thực đơn món truyền thống",
+      "level": "P",
+      "evidence": [
+        "CT06"
+      ],
+      "remainingVi": "Nhận diện tên món; chưa có thực đơn nhiều thông tin, không đòi giá ngoài mục."
+    }
+  ],
+  "counts": {
+    "P": 41,
+    "S": 14,
+    "G": 4
+  }
+}

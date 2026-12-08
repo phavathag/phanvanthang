@@ -1,0 +1,1676 @@
+{
+  "format": "pvt-hsk1-curriculum-sequence-plan-v1",
+  "status": "editorial-plan-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "cbd1510901f60989a143852db41c1e41891a7d5b5d1117c93da7f469b92b3517",
+  "source": {
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "vocabularyPdfPages": [
+      80,
+      87
+    ],
+    "recognitionPdfPages": [
+      356,
+      357
+    ],
+    "sharedWritingPdfPage": 377,
+    "grammarPdfPages": [
+      386,
+      388
+    ],
+    "taskPdfPages": [
+      5,
+      8
+    ],
+    "topicPdfPages": [
+      59,
+      60
+    ],
+    "publicRevisionVerified": false
+  },
+  "policyVi": "Số mục là locator Project PDF đã hash, không phải ID tham khảo/learner. First = lần dự kiến tiếp xúc, không phải đã học. Grammar checkpoint không buộc dạy toàn bộ cùng buổi. 100 chữ viết chung HSK1–2, không coi là yêu cầu viết riêng HSK1. Không nhập runtime hoặc chấm.",
+  "counts": {
+    "sessions": 41,
+    "foundation": 6,
+    "entryDraft": 4,
+    "planned": 31,
+    "existingVocabNos": 59,
+    "plannedVocabNos": 241,
+    "vocabularyNos": 300,
+    "recognitionNos": 246,
+    "sharedWritingExposureNos": 95,
+    "sharedWritingDeferredNos": 5,
+    "grammarEditorialUnits": 74,
+    "taskObjectives": 59,
+    "taskGroups": 15,
+    "priorityObjectives": 11,
+    "bridgeSourceRows": 235
+  },
+  "sourcePins": [
+    {
+      "path": "content/foundation.json",
+      "gitBlob": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_01.md",
+      "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_02.md",
+      "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd"
+    },
+    {
+      "path": "docs/HSK1_GRAMMAR_REVERSE.json",
+      "gitBlob": "6a6a377a3b06f8b6e6c1fdd7b36af1d7bfc240c11f509615ce9a066cad7339bd"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+      "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "F01",
+      "titleVi": "Chào hỏi đầu tiên",
+      "phase": "foundation-existing",
+      "existingLessonId": "foundation-01",
+      "firstVocabularyNos": [
+        147,
+        241,
+        14,
+        45,
+        120,
+        271
+      ],
+      "firstRecognitionNos": [
+        15,
+        40,
+        58,
+        65,
+        82,
+        92,
+        112,
+        126,
+        136,
+        137,
+        193,
+        202,
+        226
+      ],
+      "sharedWritingExposureNos": [
+        8,
+        15,
+        28,
+        49,
+        53
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "F02",
+      "titleVi": "Xưng hô và giới thiệu tên",
+      "phase": "foundation-existing",
+      "existingLessonId": "foundation-02",
+      "firstVocabularyNos": [
+        221,
+        146,
+        200,
+        204,
+        91,
+        128
+      ],
+      "firstRecognitionNos": [
+        84,
+        117,
+        171,
+        173,
+        186,
+        241
+      ],
+      "sharedWritingExposureNos": [
+        36,
+        51,
+        71,
+        72,
+        77,
+        99
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "F03",
+      "titleVi": "Số đếm từ 0 đến 5",
+      "phase": "foundation-existing",
+      "existingLessonId": "foundation-03",
+      "firstVocabularyNos": [
+        112,
+        254,
+        49,
+        173,
+        198,
+        223
+      ],
+      "firstRecognitionNos": [
+        43,
+        103,
+        147,
+        169,
+        187,
+        212
+      ],
+      "sharedWritingExposureNos": [
+        18,
+        59,
+        69,
+        78,
+        88
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "F04",
+      "titleVi": "Số đếm từ 6 đến 11",
+      "phase": "foundation-existing",
+      "existingLessonId": "foundation-04",
+      "firstVocabularyNos": [
+        113,
+        160,
+        2,
+        95,
+        184
+      ],
+      "firstRecognitionNos": [
+        2,
+        87,
+        104,
+        134,
+        155
+      ],
+      "sharedWritingExposureNos": [
+        2,
+        40,
+        45,
+        55,
+        64
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "F05",
+      "titleVi": "Gia đình: cha mẹ, anh chị em",
+      "phase": "foundation-existing",
+      "existingLessonId": "foundation-05",
+      "firstVocabularyNos": [
+        3,
+        114,
+        58,
+        92,
+        31,
+        123
+      ],
+      "firstRecognitionNos": [
+        3,
+        33,
+        51,
+        85,
+        105,
+        113
+      ],
+      "sharedWritingExposureNos": [
+        3,
+        20,
+        37,
+        46
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "F06",
+      "titleVi": "Gia đình và bạn học",
+      "phase": "foundation-existing",
+      "existingLessonId": "foundation-06",
+      "firstVocabularyNos": [
+        86,
+        87,
+        48,
+        153,
+        156,
+        211
+      ],
+      "firstRecognitionNos": [
+        42,
+        80,
+        130,
+        131,
+        144,
+        179,
+        207,
+        219,
+        240
+      ],
+      "sharedWritingExposureNos": [
+        17,
+        34,
+        57,
+        74,
+        85,
+        97,
+        98
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "D01",
+      "titleVi": "Danh tính",
+      "phase": "entry-draft",
+      "existingLessonId": "hsk1-draft-01",
+      "firstVocabularyNos": [
+        188,
+        13,
+        115,
+        182,
+        107,
+        248
+      ],
+      "firstRecognitionNos": [
+        97,
+        106,
+        111,
+        152,
+        153,
+        154,
+        162
+      ],
+      "sharedWritingExposureNos": [
+        47,
+        48,
+        62,
+        63,
+        66
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-30",
+        "R1-387-18",
+        "R1-387-19",
+        "R1-387-24"
+      ]
+    },
+    {
+      "id": "D02",
+      "titleVi": "Trường học: đồ vật và hoạt động",
+      "phase": "entry-draft",
+      "existingLessonId": "hsk1-draft-02",
+      "firstVocabularyNos": [
+        250,
+        249,
+        69,
+        190,
+        279,
+        136
+      ],
+      "firstRecognitionNos": [
+        64,
+        120,
+        164,
+        191,
+        199,
+        222,
+        231
+      ],
+      "sharedWritingExposureNos": [
+        27,
+        52,
+        67,
+        80,
+        91,
+        95
+      ],
+      "grammarCheckpointIds": [
+        "R1-387-14"
+      ]
+    },
+    {
+      "id": "D03",
+      "titleVi": "Số lượng người và sở hữu",
+      "phase": "entry-draft",
+      "existingLessonId": "hsk1-draft-03",
+      "firstVocabularyNos": [
+        263,
+        122,
+        85,
+        60,
+        111,
+        170
+      ],
+      "firstRecognitionNos": [
+        53,
+        79,
+        101,
+        220
+      ],
+      "sharedWritingExposureNos": [
+        21,
+        33,
+        44,
+        90
+      ],
+      "grammarCheckpointIds": [
+        "R1-387-25"
+      ]
+    },
+    {
+      "id": "D04",
+      "titleVi": "Hỏi ngày tháng và thứ",
+      "phase": "entry-draft",
+      "existingLessonId": "hsk1-draft-04",
+      "firstVocabularyNos": [
+        94,
+        130,
+        297,
+        243,
+        269,
+        76
+      ],
+      "firstRecognitionNos": [
+        66,
+        86,
+        118,
+        135,
+        176,
+        204,
+        225,
+        243
+      ],
+      "sharedWritingExposureNos": [
+        38,
+        73,
+        92
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "P01",
+      "titleVi": "Đại từ, số nhiều, xưng hô",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        26,
+        124,
+        148,
+        150,
+        201,
+        202,
+        203,
+        205,
+        222
+      ],
+      "firstRecognitionNos": [
+        27,
+        114,
+        128,
+        172
+      ],
+      "sharedWritingExposureNos": [
+        11,
+        50
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-02",
+        "R1-386-08"
+      ]
+    },
+    {
+      "id": "P02",
+      "titleVi": "Danh tính, tuổi, quốc tịch",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        66,
+        142,
+        152,
+        155,
+        231,
+        199,
+        181,
+        289
+      ],
+      "firstRecognitionNos": [
+        60,
+        122,
+        151,
+        158,
+        170,
+        195,
+        236
+      ],
+      "sharedWritingExposureNos": [
+        24,
+        39,
+        70,
+        96
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "P03",
+      "titleVi": "Quan hệ và sở thích",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        171,
+        88,
+        143,
+        154,
+        68,
+        235,
+        1,
+        225
+      ],
+      "firstRecognitionNos": [
+        1,
+        63,
+        73,
+        145,
+        157,
+        192,
+        198
+      ],
+      "sharedWritingExposureNos": [
+        1,
+        82
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "P04",
+      "titleVi": "Mô tả và liên kết",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        25,
+        234,
+        71,
+        79,
+        54,
+        206,
+        30,
+        78
+      ],
+      "firstRecognitionNos": [
+        18,
+        32,
+        47,
+        68,
+        69,
+        174
+      ],
+      "sharedWritingExposureNos": [
+        13,
+        29,
+        30
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-23",
+        "R1-386-25",
+        "R1-386-26",
+        "R1-387-01",
+        "R1-387-15"
+      ]
+    },
+    {
+      "id": "P05",
+      "titleVi": "Đồ dùng và lượng từ",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        9,
+        10,
+        35,
+        189,
+        262,
+        295,
+        40,
+        89
+      ],
+      "firstRecognitionNos": [
+        10,
+        11,
+        36,
+        37,
+        77,
+        83,
+        123,
+        163,
+        189,
+        217,
+        239
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "P06",
+      "titleVi": "Chỉ định, lựa chọn",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        131,
+        132,
+        135,
+        138,
+        141,
+        239,
+        281,
+        284
+      ],
+      "firstRecognitionNos": [
+        119,
+        200
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": [
+        "R1-387-02",
+        "R1-387-08",
+        "R1-387-11"
+      ]
+    },
+    {
+      "id": "P07",
+      "titleVi": "Số lượng và phạm vi",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        6,
+        162,
+        7,
+        255,
+        46,
+        180,
+        47,
+        41,
+        253
+      ],
+      "firstRecognitionNos": [
+        6,
+        8,
+        38,
+        41,
+        138,
+        150,
+        211
+      ],
+      "sharedWritingExposureNos": [
+        4,
+        5,
+        16,
+        60,
+        87
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-10",
+        "R1-386-16",
+        "R1-386-20",
+        "R1-387-05",
+        "R1-388-02"
+      ]
+    },
+    {
+      "id": "P08",
+      "titleVi": "Phương vị cơ bản",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        11,
+        80,
+        110,
+        163,
+        175,
+        226,
+        212,
+        272
+      ],
+      "firstRecognitionNos": [
+        12,
+        70,
+        100,
+        139,
+        149,
+        180,
+        194,
+        227
+      ],
+      "sharedWritingExposureNos": [
+        7,
+        31,
+        61,
+        81,
+        93
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-04"
+      ]
+    },
+    {
+      "id": "P09",
+      "titleVi": "Hỏi và xác định vị trí",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        133,
+        134,
+        137,
+        139,
+        140,
+        213,
+        280,
+        282,
+        283
+      ],
+      "firstRecognitionNos": [],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": [
+        "R1-386-03",
+        "R1-387-07",
+        "R1-387-26",
+        "R1-387-27"
+      ]
+    },
+    {
+      "id": "P10",
+      "titleVi": "Giờ, phút, thứ tự",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        32,
+        33,
+        55,
+        56,
+        186,
+        236,
+        232
+      ],
+      "firstRecognitionNos": [
+        34,
+        35,
+        48,
+        81,
+        156,
+        196,
+        237
+      ],
+      "sharedWritingExposureNos": [
+        14,
+        19,
+        35,
+        65,
+        83
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-01",
+        "R1-388-10",
+        "R1-388-12"
+      ]
+    },
+    {
+      "id": "P11",
+      "titleVi": "Năm, ngày và lịch",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        149,
+        207,
+        93,
+        129,
+        168,
+        172,
+        244,
+        245
+      ],
+      "firstRecognitionNos": [
+        127,
+        142,
+        146
+      ],
+      "sharedWritingExposureNos": [
+        54,
+        56,
+        58
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-13",
+        "R1-387-09",
+        "R1-387-16",
+        "R1-388-11"
+      ]
+    },
+    {
+      "id": "P12",
+      "titleVi": "Các buổi trong ngày",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        5,
+        178,
+        229,
+        217,
+        291,
+        273,
+        215,
+        275
+      ],
+      "firstRecognitionNos": [
+        5,
+        182,
+        188,
+        228
+      ],
+      "sharedWritingExposureNos": [
+        79
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-22"
+      ]
+    },
+    {
+      "id": "P13",
+      "titleVi": "Sinh hoạt và giờ học",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        161,
+        194,
+        195,
+        246,
+        177,
+        228,
+        179,
+        103
+      ],
+      "firstRecognitionNos": [
+        25,
+        88,
+        93,
+        166,
+        190,
+        206
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": [
+        "R1-387-12"
+      ]
+    },
+    {
+      "id": "P14",
+      "titleVi": "Đọc, viết và việc học",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        42,
+        43,
+        247,
+        70,
+        296,
+        240,
+        290,
+        27,
+        28
+      ],
+      "firstRecognitionNos": [
+        39,
+        184,
+        201
+      ],
+      "sharedWritingExposureNos": [
+        76,
+        84
+      ],
+      "grammarCheckpointIds": [
+        "R1-387-03",
+        "R1-387-10"
+      ]
+    },
+    {
+      "id": "P15",
+      "titleVi": "Cấp học, năng lực giao tiếp",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        237,
+        238,
+        292,
+        293,
+        209,
+        196,
+        197,
+        82,
+        145
+      ],
+      "firstRecognitionNos": [
+        72,
+        75,
+        125,
+        167,
+        178
+      ],
+      "sharedWritingExposureNos": [
+        32,
+        68
+      ],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "P16",
+      "titleVi": "Hỏi, yêu cầu và đề nghị",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        219,
+        220,
+        276,
+        277,
+        165,
+        166,
+        102,
+        4
+      ],
+      "firstRecognitionNos": [
+        4,
+        91,
+        141,
+        175,
+        185,
+        209,
+        216,
+        229
+      ],
+      "sharedWritingExposureNos": [
+        41,
+        89
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-07",
+        "R1-386-28",
+        "R1-387-17",
+        "R1-387-20"
+      ]
+    },
+    {
+      "id": "P17",
+      "titleVi": "Cảm xúc, nhu cầu và ý muốn",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        57,
+        96,
+        44,
+        144,
+        233,
+        252,
+        15,
+        121
+      ],
+      "firstRecognitionNos": [
+        31,
+        50,
+        124,
+        160,
+        197,
+        205,
+        210
+      ],
+      "sharedWritingExposureNos": [
+        86
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-05",
+        "R1-386-21",
+        "R1-386-24",
+        "R1-387-06",
+        "R1-387-21",
+        "R1-387-22"
+      ]
+    },
+    {
+      "id": "P18",
+      "titleVi": "Điện thoại và tương tác",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        24,
+        34,
+        218,
+        187,
+        61,
+        270,
+        257,
+        288
+      ],
+      "firstRecognitionNos": [
+        26,
+        30,
+        54,
+        183,
+        234
+      ],
+      "sharedWritingExposureNos": [
+        10
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-18",
+        "R1-386-32",
+        "R1-387-13",
+        "R1-387-30"
+      ]
+    },
+    {
+      "id": "P19",
+      "titleVi": "Quan sát, hoàn thành và tiếp diễn",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        99,
+        101,
+        210,
+        108,
+        286
+      ],
+      "firstRecognitionNos": [
+        90,
+        98,
+        233
+      ],
+      "sharedWritingExposureNos": [
+        43
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-17",
+        "R1-386-27",
+        "R1-386-29",
+        "R1-386-31",
+        "R1-388-04",
+        "R1-388-05",
+        "R1-388-06",
+        "R1-388-07",
+        "R1-388-08"
+      ]
+    },
+    {
+      "id": "P20",
+      "titleVi": "Ăn uống cơ bản",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        21,
+        77,
+        50,
+        16,
+        17,
+        192,
+        151,
+        84
+      ],
+      "firstRecognitionNos": [
+        16,
+        17,
+        22,
+        28,
+        44,
+        67,
+        78,
+        121,
+        129,
+        165
+      ],
+      "sharedWritingExposureNos": [
+        9
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-12"
+      ]
+    },
+    {
+      "id": "P21",
+      "titleVi": "Ba bữa và món ăn",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        274,
+        224,
+        216,
+        125,
+        126,
+        127,
+        8,
+        90
+      ],
+      "firstRecognitionNos": [
+        9,
+        115,
+        116,
+        177
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "P22",
+      "titleVi": "Sở thích ăn uống, nấu ăn",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        159,
+        193,
+        72,
+        300,
+        299,
+        67,
+        256,
+        265
+      ],
+      "firstRecognitionNos": [
+        61,
+        62,
+        133,
+        246
+      ],
+      "sharedWritingExposureNos": [
+        26
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-15",
+        "R1-386-19",
+        "R1-388-03"
+      ]
+    },
+    {
+      "id": "P23",
+      "titleVi": "Cửa hàng và mua hàng",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        19,
+        174,
+        39,
+        51,
+        191,
+        65,
+        157,
+        116
+      ],
+      "firstRecognitionNos": [
+        13,
+        20,
+        59,
+        107,
+        148,
+        159,
+        215
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "P24",
+      "titleVi": "Giá tiền, lượng từ và lựa chọn",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        117,
+        164,
+        268,
+        105,
+        104,
+        287,
+        258,
+        264,
+        266
+      ],
+      "firstRecognitionNos": [
+        94,
+        95,
+        108,
+        140,
+        223,
+        235
+      ],
+      "sharedWritingExposureNos": [
+        23
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-09",
+        "R1-386-11",
+        "R1-388-09"
+      ]
+    },
+    {
+      "id": "P25",
+      "titleVi": "Quần áo, đặc điểm và vật nuôi",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        259,
+        23,
+        242,
+        158,
+        285,
+        64,
+        119
+      ],
+      "firstRecognitionNos": [
+        24,
+        49,
+        57,
+        102,
+        110,
+        132,
+        203,
+        213,
+        232
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": [
+        "R1-386-14",
+        "R1-387-23"
+      ]
+    },
+    {
+      "id": "P26",
+      "titleVi": "Đi lại và hỏi đường",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        167,
+        106,
+        29,
+        81,
+        278,
+        20,
+        22,
+        298
+      ],
+      "firstRecognitionNos": [
+        21,
+        23,
+        29,
+        74,
+        96,
+        230,
+        242,
+        245
+      ],
+      "sharedWritingExposureNos": [
+        42
+      ],
+      "grammarCheckpointIds": [
+        "R1-387-28"
+      ]
+    },
+    {
+      "id": "P27",
+      "titleVi": "Phương tiện, chỗ ở",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        53,
+        83,
+        97,
+        98,
+        294,
+        52
+      ],
+      "firstRecognitionNos": [
+        45,
+        46,
+        76,
+        89,
+        238
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": [
+        "R1-387-29"
+      ]
+    },
+    {
+      "id": "P28",
+      "titleVi": "Thời tiết",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        208,
+        109,
+        169,
+        267,
+        230,
+        251
+      ],
+      "firstRecognitionNos": [
+        99,
+        143,
+        208,
+        221
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "P29",
+      "titleVi": "Bệnh và thăm hỏi",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        12,
+        100,
+        183,
+        260,
+        261,
+        185
+      ],
+      "firstRecognitionNos": [
+        14,
+        71,
+        214,
+        224
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": [
+        "R1-387-04"
+      ]
+    },
+    {
+      "id": "P30",
+      "titleVi": "Giải trí và sở thích",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        18,
+        59,
+        36,
+        37,
+        38,
+        73,
+        74,
+        75,
+        214
+      ],
+      "firstRecognitionNos": [
+        19,
+        52,
+        161,
+        181,
+        218
+      ],
+      "sharedWritingExposureNos": [],
+      "grammarCheckpointIds": []
+    },
+    {
+      "id": "P31",
+      "titleVi": "Nghề nghiệp, giờ làm",
+      "phase": "planned-only",
+      "firstVocabularyNos": [
+        62,
+        63,
+        176,
+        227,
+        118
+      ],
+      "firstRecognitionNos": [
+        7,
+        55,
+        56,
+        109,
+        168,
+        244
+      ],
+      "sharedWritingExposureNos": [
+        22,
+        100
+      ],
+      "grammarCheckpointIds": [
+        "R1-386-06",
+        "R1-388-01"
+      ]
+    }
+  ],
+  "compositeExisting": [
+    {
+      "lessonId": "foundation-04",
+      "wordId": "f04-shiyi",
+      "components": [
+        184,
+        254
+      ],
+      "officialVocabularyNo": null
+    }
+  ],
+  "deferredSharedWritingNos": [
+    6,
+    12,
+    25,
+    75,
+    94
+  ],
+  "recognitionExceptions": [
+    {
+      "hanzi": "店",
+      "vocabularyNos": [
+        39,
+        51,
+        174,
+        191
+      ]
+    },
+    {
+      "hanzi": "饺",
+      "vocabularyNos": [
+        90
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "group": 1,
+      "objectiveIds": [
+        "T01.1",
+        "T01.2",
+        "T01.3",
+        "T01.4"
+      ],
+      "initialAfter": "P03",
+      "integratedAfter": "P30",
+      "priorityIds": []
+    },
+    {
+      "group": 2,
+      "objectiveIds": [
+        "T02.1",
+        "T02.2",
+        "T02.3",
+        "T02.4"
+      ],
+      "initialAfter": "P12",
+      "integratedAfter": "P30",
+      "priorityIds": []
+    },
+    {
+      "group": 3,
+      "objectiveIds": [
+        "T03.1",
+        "T03.2",
+        "T03.3",
+        "T03.4"
+      ],
+      "initialAfter": "P06",
+      "integratedAfter": "P25",
+      "priorityIds": []
+    },
+    {
+      "group": 4,
+      "objectiveIds": [
+        "T04.1",
+        "T04.2",
+        "T04.3",
+        "T04.4"
+      ],
+      "initialAfter": "P28",
+      "integratedAfter": "P28",
+      "priorityIds": [
+        "T04.3"
+      ]
+    },
+    {
+      "group": 5,
+      "objectiveIds": [
+        "T05.1",
+        "T05.2",
+        "T05.3",
+        "T05.4"
+      ],
+      "initialAfter": "P09",
+      "integratedAfter": "P30",
+      "priorityIds": []
+    },
+    {
+      "group": 6,
+      "objectiveIds": [
+        "T06.1",
+        "T06.2",
+        "T06.3",
+        "T06.4"
+      ],
+      "initialAfter": "P16",
+      "integratedAfter": "P19",
+      "priorityIds": [
+        "T06.2",
+        "T06.3"
+      ]
+    },
+    {
+      "group": 7,
+      "objectiveIds": [
+        "T07.1",
+        "T07.2",
+        "T07.3",
+        "T07.4"
+      ],
+      "initialAfter": "P20",
+      "integratedAfter": "P22",
+      "priorityIds": []
+    },
+    {
+      "group": 8,
+      "objectiveIds": [
+        "T08.1",
+        "T08.2",
+        "T08.3",
+        "T08.4",
+        "T08.5"
+      ],
+      "initialAfter": "P26",
+      "integratedAfter": "P29",
+      "priorityIds": []
+    },
+    {
+      "group": 9,
+      "objectiveIds": [
+        "T09.1",
+        "T09.2",
+        "T09.3",
+        "T09.4"
+      ],
+      "initialAfter": "P23",
+      "integratedAfter": "P25",
+      "priorityIds": [
+        "T09.1",
+        "T09.3"
+      ]
+    },
+    {
+      "group": 10,
+      "objectiveIds": [
+        "T10.1",
+        "T10.2",
+        "T10.3"
+      ],
+      "initialAfter": "P29",
+      "integratedAfter": "P29",
+      "priorityIds": [
+        "T10.1"
+      ]
+    },
+    {
+      "group": 11,
+      "objectiveIds": [
+        "T11.1",
+        "T11.2",
+        "T11.3",
+        "T11.4"
+      ],
+      "initialAfter": "P30",
+      "integratedAfter": "P30",
+      "priorityIds": [
+        "T11.3"
+      ]
+    },
+    {
+      "group": 12,
+      "objectiveIds": [
+        "T12.1",
+        "T12.2",
+        "T12.3",
+        "T12.4"
+      ],
+      "initialAfter": "P13",
+      "integratedAfter": "P23",
+      "priorityIds": []
+    },
+    {
+      "group": 13,
+      "objectiveIds": [
+        "T13.1",
+        "T13.2",
+        "T13.3",
+        "T13.4"
+      ],
+      "initialAfter": "P13",
+      "integratedAfter": "P30",
+      "priorityIds": [
+        "T13.1",
+        "T13.2"
+      ]
+    },
+    {
+      "group": 14,
+      "objectiveIds": [
+        "T14.1",
+        "T14.2",
+        "T14.3",
+        "T14.4"
+      ],
+      "initialAfter": "P31",
+      "integratedAfter": "P31",
+      "priorityIds": []
+    },
+    {
+      "group": 15,
+      "objectiveIds": [
+        "T15.1",
+        "T15.2",
+        "T15.3"
+      ],
+      "initialAfter": "P21",
+      "integratedAfter": "P22",
+      "priorityIds": [
+        "T15.1",
+        "T15.2"
+      ]
+    }
+  ],
+  "bridgeReuse": [
+    {
+      "activityIds": [
+        "CT03B",
+        "CT04"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_02.json",
+      "gitBlob": "0884de7676d641caef3a4c529312bed9c8283570c46906a714899d56bf825253",
+      "declaredVocabularyRows": 13,
+      "earliestLexicalAfter": "P23",
+      "scheduledAfter": "P23",
+      "revisionOverlayPath": "docs/HSK1_TASK_BRIDGE_02_REVISION4.json",
+      "noteVi": "Bảng từ chung; mốc bảo thủ cho hai hoạt động, chưa xác định riêng theo từng token."
+    },
+    {
+      "activityIds": [
+        "CT05"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_03.json",
+      "gitBlob": "4101b0cf2fe1de785103f975a53886028dffc627d506a34662fcf2b88f28fed5",
+      "declaredVocabularyRows": 22,
+      "earliestLexicalAfter": "P29",
+      "scheduledAfter": "P29"
+    },
+    {
+      "activityIds": [
+        "CT06"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_04.json",
+      "gitBlob": "cafabafe3edacecad6b5358547ae01026ee3369e8536e1840a720655d6aa31a6",
+      "declaredVocabularyRows": 11,
+      "earliestLexicalAfter": "P21",
+      "scheduledAfter": "P22"
+    },
+    {
+      "activityIds": [
+        "CT07"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_05.json",
+      "gitBlob": "49e141b487cbc11feb6d903bce27f778e44c05fa05f91989179e2e3509e986ef",
+      "declaredVocabularyRows": 20,
+      "earliestLexicalAfter": "P30",
+      "scheduledAfter": "P30"
+    },
+    {
+      "activityIds": [
+        "CT08"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_06.json",
+      "gitBlob": "548dd7b8e364ab84e5e2d721e5db77b12b9759fdcc1d0f714ca3320f75e9d569",
+      "declaredVocabularyRows": 16,
+      "earliestLexicalAfter": "P18",
+      "scheduledAfter": "P18"
+    },
+    {
+      "activityIds": [
+        "CT09"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_07.json",
+      "gitBlob": "56d3cd7012653ac13fe523f9f2bf2bdc65ca149374552477f56e7148f158f25e",
+      "declaredVocabularyRows": 16,
+      "earliestLexicalAfter": "P28",
+      "scheduledAfter": "P28"
+    },
+    {
+      "activityIds": [
+        "CT10"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_08.json",
+      "gitBlob": "f506f791813684b266e78f068fed0caa466a47bb6688b33a82bc4587f1876765",
+      "declaredVocabularyRows": 19,
+      "earliestLexicalAfter": "P24",
+      "scheduledAfter": "P25"
+    },
+    {
+      "activityIds": [
+        "CT11"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_09.json",
+      "gitBlob": "94465827e84a6aecf3186aad43b8b060ac4609d7abf40f0cf983eeb23c96a933",
+      "declaredVocabularyRows": 18,
+      "earliestLexicalAfter": "P29",
+      "scheduledAfter": "P29"
+    },
+    {
+      "activityIds": [
+        "CT12"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_10.json",
+      "gitBlob": "f6e738bda3aab3c37d1c2095b0012c48c1df408922ba2b6a6aa91fd3bb24b19e",
+      "declaredVocabularyRows": 17,
+      "earliestLexicalAfter": "P30",
+      "scheduledAfter": "P30"
+    },
+    {
+      "activityIds": [
+        "CT13"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_11.json",
+      "gitBlob": "2c60f4a8055943855033f467d91d46e0e0a92774feedd1277dc0e4f5070afcf3",
+      "declaredVocabularyRows": 25,
+      "earliestLexicalAfter": "P30",
+      "scheduledAfter": "P30"
+    },
+    {
+      "activityIds": [
+        "CT14"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_12.json",
+      "gitBlob": "5849b4f0efdb0849c21b532d928c49a329badf4d0b8f65812cd5799c7ced0935",
+      "declaredVocabularyRows": 22,
+      "earliestLexicalAfter": "P31",
+      "scheduledAfter": "P31"
+    },
+    {
+      "activityIds": [
+        "CT15"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_13.json",
+      "gitBlob": "45fef17b30a6402f0f4c596eb024b61a747fe3b6046979f6a34b205ba4f5adee",
+      "declaredVocabularyRows": 15,
+      "earliestLexicalAfter": "P22",
+      "scheduledAfter": "P22"
+    },
+    {
+      "activityIds": [
+        "CT16"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_14.json",
+      "gitBlob": "3fb4c332eeda9f48a1baa395cb97653319ac10cb8bc7c36c20f4ac4c5c352243",
+      "declaredVocabularyRows": 21,
+      "earliestLexicalAfter": "P30",
+      "scheduledAfter": "P30"
+    }
+  ]
+}

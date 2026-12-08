@@ -1,0 +1,365 @@
+{
+  "format": "pvt-hsk1-semantic-audit-i5-part01-v1",
+  "date": "2026-12-08",
+  "status": "partial-author-audit-proposals-not-applied",
+  "baselineCommit": "0b2c05ba1131a545727e7fe6985b022bcca76c2a836ce454553adf2eafb66e8f",
+  "runtime": "dev.20.97",
+  "approved": false,
+  "applied": false,
+  "scorePolicy": "none",
+  "actualLearnerEvidence": null,
+  "independentReview": "pending",
+  "sourceHashes": {
+    "syllabus": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "ability": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedict": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c"
+  },
+  "scope": {
+    "targetWords": 66,
+    "denominator": 300,
+    "batches": [
+      {
+        "batch": "P01_P02",
+        "sourcePath": "docs/HSK1_SEQUENCE_P01_P02.json",
+        "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+        "targetOfficialNumbers": [
+          26,
+          124,
+          148,
+          150,
+          201,
+          202,
+          203,
+          205,
+          222,
+          66,
+          142,
+          152,
+          155,
+          231,
+          199,
+          181,
+          289
+        ],
+        "targetWords": 17,
+        "lines": 25,
+        "questionKeys": 17,
+        "transferCards": 8,
+        "readingChecks": 0,
+        "grammarChecks": 0,
+        "numberExamples": 0,
+        "halfChecks": 0,
+        "negativeControlsRejected": 8,
+        "applied": false,
+        "approved": false,
+        "reviewMode": "same-author-ai-preflight"
+      },
+      {
+        "batch": "P03_P04",
+        "sourcePath": "docs/HSK1_SEQUENCE_P03_P04.json",
+        "gitBlob": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+        "targetOfficialNumbers": [
+          171,
+          88,
+          143,
+          154,
+          68,
+          235,
+          1,
+          225,
+          25,
+          234,
+          71,
+          79,
+          54,
+          206,
+          30,
+          78
+        ],
+        "targetWords": 16,
+        "lines": 31,
+        "questionKeys": 16,
+        "transferCards": 8,
+        "readingChecks": 10,
+        "grammarChecks": 5,
+        "numberExamples": 0,
+        "halfChecks": 0,
+        "negativeControlsRejected": 12,
+        "applied": false,
+        "approved": false,
+        "reviewMode": "same-author-ai-preflight"
+      },
+      {
+        "batch": "P05_P06",
+        "sourcePath": "docs/HSK1_SEQUENCE_P05_P06.json",
+        "gitBlob": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+        "targetOfficialNumbers": [
+          9,
+          10,
+          35,
+          189,
+          262,
+          295,
+          40,
+          89,
+          131,
+          132,
+          135,
+          138,
+          141,
+          239,
+          281,
+          284
+        ],
+        "targetWords": 16,
+        "lines": 28,
+        "questionKeys": 16,
+        "transferCards": 10,
+        "readingChecks": 12,
+        "grammarChecks": 3,
+        "numberExamples": 0,
+        "halfChecks": 0,
+        "negativeControlsRejected": 14,
+        "applied": false,
+        "approved": false,
+        "reviewMode": "same-author-ai-preflight"
+      },
+      {
+        "batch": "P07_P08",
+        "sourcePath": "docs/HSK1_SEQUENCE_P07_P08.json",
+        "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+        "targetOfficialNumbers": [
+          6,
+          162,
+          7,
+          255,
+          46,
+          180,
+          47,
+          41,
+          253,
+          11,
+          80,
+          110,
+          163,
+          175,
+          226,
+          212,
+          272
+        ],
+        "targetWords": 17,
+        "lines": 33,
+        "questionKeys": 17,
+        "transferCards": 10,
+        "readingChecks": 12,
+        "grammarChecks": 6,
+        "numberExamples": 17,
+        "halfChecks": 4,
+        "negativeControlsRejected": 17,
+        "applied": false,
+        "approved": false,
+        "reviewMode": "same-author-ai-preflight"
+      }
+    ],
+    "counts": {
+      "targetWords": 66,
+      "lines": 117,
+      "questionKeys": 66,
+      "transferCards": 36,
+      "readingChecks": 34,
+      "grammarChecks": 14,
+      "numberExamples": 17,
+      "halfChecks": 4,
+      "negativeControlsRejected": 51
+    },
+    "laterSequenceScan": {
+      "batches": 12,
+      "lines": 778,
+      "selectedOfficialNos": [
+        46,
+        11,
+        175,
+        226,
+        272
+      ],
+      "scope": "top-level id/hanzi/tokens arrays, dedup within batch; not full CT/GP/entry, no competency"
+    }
+  },
+  "proposals": [
+    {
+      "id": "I5-P01-01",
+      "batch": "P01_P02",
+      "kind": "integrated-task-gap",
+      "anchors": [
+        "P02-X1",
+        "P02-X2",
+        "P02-X3",
+        "P02-X4",
+        "P02 openPractice",
+        "I4 T01.3"
+      ],
+      "decision": "open-review",
+      "noteVi": "Thẻ chứa tuổi và quốc tịch, không có trường tên; không nâng thành lượt phối hợp nhiều trường. Không tạo CT17.",
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P01-02",
+      "batch": "P01_P02",
+      "kind": "source-variant",
+      "anchors": [
+        "no.26",
+        "no.124",
+        "no.231",
+        "reused no.248"
+      ],
+      "decision": "retain-draft",
+      "noteVi": "Giữ từ vựng/Pinyin ghim; ghi khác biệt header/section hoặc thanh nhẹ; 学生 đã có I2, không tạo bản sửa trùng.",
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P03-01",
+      "batch": "P03_P04",
+      "kind": "meaning-boundary",
+      "anchors": [
+        "E09",
+        "E10",
+        "E12",
+        "E14",
+        "D12",
+        "P04-X2",
+        "P04-X4"
+      ],
+      "decision": "retain-context",
+      "noteVi": "Nhà lớn theo cảnh kích thước nơi ở; không tuyệt đối hóa 很/非常/太. Không to không tự suy nhỏ; không đổi khóa.",
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P05-01",
+      "batch": "P05_P06",
+      "kind": "contextual-orthography",
+      "anchors": [
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E15",
+        "E16",
+        "D07",
+        "D08"
+      ],
+      "decision": "open-review",
+      "noteVi": "GB/T 6.1.4.2 tách demonstrative + classifier, 6.1.7 có ví dụ ghép zhègè trước danh từ; giữ mục từ PDF, hỏi phản biện cách phân đoạn theo ngữ cảnh, không coi 8 lỗi đã xác nhận.",
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P05-02",
+      "batch": "P05_P06",
+      "kind": "support-only",
+      "anchors": [
+        "E14",
+        "no.258"
+      ],
+      "decision": "retain-draft",
+      "noteVi": "一些 yìxiē dạy âm/yīxiē chính tả; P24 mới là target, không đếm thêm.",
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P07-01",
+      "batch": "P07_P08",
+      "kind": "main-level-pos",
+      "anchors": [
+        "no.46",
+        "E05",
+        "D05",
+        "P29_P30 D16/D23"
+      ],
+      "decision": "open-review",
+      "noteVi": "Chưa thấy mẫu động từ 多 riêng trong selected P sequence scan. 多休息 là task formula, không bù POS. Ứng viên tương phản dư/thiếu một quyển, cần kiểm thêm CT/GP/entry và phản biện trước áp dụng.",
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P07-02",
+      "batch": "P07_P08",
+      "kind": "main-level-pos",
+      "anchors": [
+        "no.11",
+        "E10",
+        "E11",
+        "P09_P10 E06"
+      ],
+      "decision": "open-review",
+      "noteVi": "Hậu tố 前边/后边 có evidence; 外边 là mục ghép riêng, chưa xác nhận danh từ 边 trong phạm vi scan.",
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P07-03",
+      "batch": "P07_P08",
+      "kind": "main-level-pos",
+      "anchors": [
+        "no.175",
+        "no.226",
+        "E14",
+        "E15",
+        "P13_P14 D07"
+      ],
+      "decision": "open-review",
+      "noteVi": "Phương vị có mẫu; động từ 上/下 và lượng từ 下 cần kiểm scope riêng; mục ghép 上课/下班 không tự bù.",
+      "applied": false,
+      "approved": false
+    },
+    {
+      "id": "I5-P07-04",
+      "batch": "P07_P08",
+      "kind": "cross-batch-evidence",
+      "anchors": [
+        "no.272",
+        "E17",
+        "D11",
+        "P11_P12 D14",
+        "P19_P20 D01/D05/D14/GC01"
+      ],
+      "decision": "retain-evidence",
+      "noteVi": "在 động/giới/phó có ví dụ trực tiếp; không claim đã đạt kỹ năng.",
+      "applied": false,
+      "approved": false
+    }
+  ],
+  "gate": {
+    "exactHead": "0b2c05ba1131a545727e7fe6985b022bcca76c2a836ce454553adf2eafb66e8f",
+    "push": {
+      "run": 950,
+      "id": 48088365543,
+      "attempt": 1,
+      "conclusion": "success",
+      "testSteps": 286,
+      "browserSteps": 67
+    },
+    "pullRequest": {
+      "run": 951,
+      "id": 48088385561,
+      "attempt": 1,
+      "conclusion": "success",
+      "testSteps": 286,
+      "browserSteps": 67
+    },
+    "ownCI": "pending-at-commit"
+  },
+  "locks": {
+    "import": false,
+    "approval": false,
+    "scoring": false,
+    "runtimeChange": false,
+    "overlayChange": false,
+    "newTask": false,
+    "merge": false,
+    "deploy": false
+  },
+  "next": "P09–P10 author audit; reconcile prior proposals, separate independent AI review and rights/audio/learner/IME/device/owner gates."
+}

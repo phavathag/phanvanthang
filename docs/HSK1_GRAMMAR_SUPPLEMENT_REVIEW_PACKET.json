@@ -1,0 +1,74 @@
+{
+  "format": "pvt-hsk1-supplement-review-packet-v1",
+  "status": "draft-not-approved",
+  "baselineSha": "3b68b7e5e3c72d480d89e58dbaa9d56bd336837683806aa7f1563517c5a89663",
+  "revision": "b74121fdb7e9743e07026dad196766f14b0f4fc9c155d70c48a154def9a81cb5",
+  "pins": {
+    "docs/HSK1_GRAMMAR_SUPPLEMENT_EDITORIAL_REVIEW.json": "b74121fdb7e9743e07026dad196766f14b0f4fc9c155d70c48a154def9a81cb5",
+    "docs/HSK1_GRAMMAR_PREDICATE_SUPPLEMENT.json": "ac7ec19b35faa60e5d12f76de672150b170aae305b78c49138f34696f8445b18",
+    "docs/HSK1_GRAMMAR_INTERROGATIVE_SUPPLEMENT.json": "04c0b5069f06a2ea1cb6026b20378f9a6d396d8872ff037351f9e4c992fa7723",
+    "docs/HSK1_GRAMMAR_PRONOUN_SUPPLEMENT.json": "adb2d407308f772a46f20fc7a535737ea5119d74d16ecb34861b0eba2cdcc71f",
+    "docs/HSK1_GRAMMAR_CLASSIFIER_SUPPLEMENT.json": "4730f28d7580f7dfd1ebe152885b26150b3d1937194c9badc061f453c65ce8b8",
+    "docs/HSK1_GRAMMAR_SENSE_INDEX_AUDIT.json": "6c117684b156a511a1e2e0706bc83a8718cab2225c4fe256bf115a79f3600134",
+    "docs/HSK1_GRAMMAR_PARTIAL_AUDIT.json": "d7ffe2db21c6a31293e78e07da1b18ea1e2d8621aa774ec527a0e66e27fe62ab"
+  },
+  "scope": {
+    "examples": 38,
+    "questions": 38,
+    "revisions": 9,
+    "retainedDrafts": 29,
+    "basePending": 288,
+    "overlayPending": {
+      "predicate": 14,
+      "interrogative": 30,
+      "pronoun": 38,
+      "classifier": 18
+    },
+    "numberedDefinitionsVerified": 0
+  },
+  "policy": {
+    "phaseA": "answer-before-viewing-key",
+    "phaseB": "review-language-and-evidence",
+    "response": "local-only",
+    "integration": "BLOCKED",
+    "approval": "NOT IMPORTED / NOT APPROVED"
+  },
+  "gates": [
+    {
+      "id": "independent-content-review",
+      "required": "Phiên khác, giải 38 câu hỏi trước khi xem khóa cũ; rà 38 ví dụ, nghĩa/Pinyin/độ tự nhiên và nguồn theo ID. Ghi kết quả thật, giải quyết mọi bất đồng.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "syllabus-provenance",
+      "required": "Đối chiếu bytes/public-private đề cương và trang chính xác; không gán chỉ số 吧/呢 khi chưa có nguồn cùng hệ đánh số.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "rights",
+      "required": "Rà provenance và giấy phép từng tài liệu/dữ liệu; ghi attribution CC-CEDICT/CC BY-SA 4.0 khi áp dụng; không coi tải công khai hay phi thương mại là quyền tái phân phối.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "audio",
+      "required": "Nghe thật từng mẫu trên thiết bị, ghi nguồn/giấy phép hoặc TTS local, biến điệu và biến thể; không giả chấm phát âm.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "device-qa",
+      "required": "Verify-pair và D01–D10 theo DEVICE_QA.md trên candidate đúng SHA; chỉ dùng dữ liệu tổng hợp. CI không thay thiết bị thật.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "owner",
+      "required": "Chủ dự án xác nhận riêng việc tích hợp, schema/backup/rollback, merge/deploy; không suy từ review hoàn tất.",
+      "status": "pending",
+      "evidence": []
+    }
+  ]
+}

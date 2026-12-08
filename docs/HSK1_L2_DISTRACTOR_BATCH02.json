@@ -1,0 +1,125 @@
+{
+  "format": "pvt-hsk1-l2-distractor-batch02-v1",
+  "status": "candidate-not-applied-to-source",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "sourceBlob": "8bcb184ef67bd09d673a826a62153facb91287aec6b4cf97e75c2804d1a46385",
+  "priorCandidateBlob": "ddd52587f7abe0e43ff375b8ea1c8bd1eacc99f89af891c28fa1404326c6c957",
+  "scope": "three-items-distractors-only",
+  "gates": {
+    "language": "pending",
+    "pinyin": "pending",
+    "difficulty": "pending",
+    "accessibility": "pending",
+    "audio": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "changes": [
+    {
+      "slot": 7,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-07",
+      "sourceAnswerId": "A",
+      "replacements": [
+        {
+          "id": "B",
+          "text": {
+            "zh": "这个人在学校。",
+            "pinyin": "Zhège rén zài xuéxiào.",
+            "referenceIds": [
+              281,
+              170,
+              271,
+              250
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "text": {
+            "zh": "他在买书。",
+            "pinyin": "Tā zài mǎi shū.",
+            "referenceIds": [
+              200,
+              271,
+              116,
+              190
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "认识 hỏi có quen biết người này hay không; A phủ định trực tiếp. B nói nơi chốn, C nói hành động đang diễn ra; quan sát không đồng nghĩa quen biết."
+    },
+    {
+      "slot": 8,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-08",
+      "sourceAnswerId": "C",
+      "replacements": [
+        {
+          "id": "A",
+          "text": {
+            "zh": "我想去书店。",
+            "pinyin": "Wǒ xiǎng qù shūdiàn.",
+            "referenceIds": [
+              221,
+              233,
+              167,
+              191
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "text": {
+            "zh": "那本书三十块。",
+            "pinyin": "Nà běn shū sānshí kuài.",
+            "referenceIds": [
+              136,
+              10,
+              190,
+              173,
+              184,
+              105
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "几本 hỏi số quyển; C trả lời hai quyển. A nêu ý định đi nhà sách, B nêu giá một quyển sách, không trả lời số lượng."
+    },
+    {
+      "slot": 9,
+      "itemId": "pvt-hsk1-listening-pilot02-l2-09",
+      "sourceAnswerId": "A",
+      "replacements": [
+        {
+          "id": "B",
+          "text": {
+            "zh": "我爸爸在医院。",
+            "pinyin": "Wǒ bàba zài yīyuàn.",
+            "referenceIds": [
+              221,
+              3,
+              271,
+              257
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "text": {
+            "zh": "他坐车回家。",
+            "pinyin": "Tā zuò chē huí jiā.",
+            "referenceIds": [
+              200,
+              298,
+              20,
+              81,
+              86
+            ]
+          }
+        }
+      ],
+      "feedbackVi": "什么时候 hỏi lúc nào; A nêu tám giờ tối. B nêu vị trí của bố, C nêu cách về nhà, không trả lời thời gian."
+    }
+  ]
+}

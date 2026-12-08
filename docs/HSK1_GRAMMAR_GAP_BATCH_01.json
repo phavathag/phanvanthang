@@ -1,0 +1,657 @@
+{
+  "format": "pvt-hsk1-grammar-gap-batch-v1",
+  "batch": "01",
+  "status": "draft-not-approved",
+  "source": {
+    "pdfPages": [
+      386
+    ],
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+    "grammarReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5"
+  },
+  "units": [
+    {
+      "id": "hsk1-grammar-gap-01",
+      "reverseId": "R1-386-12",
+      "page": 386,
+      "status": "draft",
+      "title": "Lượng từ 杯 — cốc, ly",
+      "focus": "杯",
+      "goal": "Diễn đạt số cốc đồ uống, phân biệt lượng từ 杯 và danh từ 杯子.",
+      "pattern": "Số từ + 杯 + danh từ chỉ đồ uống.",
+      "explanation": "杯 dùng để đếm lượng chất lỏng tính theo cốc/ly. Đơn vị được chọn là cốc, không phải số vật rời; trong ngữ cảnh gọi đồ uống có thể lược danh từ khi người nghe hiểu.",
+      "pitfall": "Không nhầm 杯 với 杯子. Không khẳng định mỗi cốc có dung tích cố định. 杯 là token ngữ pháp riêng, không phải mục từ mới được cấp ID trong danh sách 300.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-gap-01-ex-1",
+          "hanzi": "我喝一杯茶。",
+          "pinyinStandard": "Wǒ hē yī bēi chá.",
+          "pinyinSpoken": "Wǒ hē yì bēi chá.",
+          "meaningVi": "Tôi uống một cốc trà.",
+          "spokenNote": "一 đọc yì trước bēi thanh 1.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "喝",
+              "referenceId": 77,
+              "officialNumber": 77,
+              "pinyin": "hē",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "一",
+              "referenceId": 254,
+              "officialNumber": 254,
+              "pinyin": "yī",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "杯",
+              "referenceId": null,
+              "officialNumber": null,
+              "pinyin": "bēi",
+              "grammarOnly": true
+            },
+            {
+              "hanzi": "茶",
+              "referenceId": 17,
+              "officialNumber": 17,
+              "pinyin": "chá",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-gap-01-ex-2",
+          "hanzi": "我要两杯牛奶。",
+          "pinyinStandard": "Wǒ yào liǎng bēi niúnǎi.",
+          "pinyinSpoken": "Wǒ yào liǎng bēi niúnǎi.",
+          "meaningVi": "Tôi muốn hai cốc sữa.",
+          "spokenNote": "Không đổi số thanh được ghi trong bản đọc đề xuất.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "要",
+              "referenceId": 252,
+              "officialNumber": 252,
+              "pinyin": "yào",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "两",
+              "referenceId": 111,
+              "officialNumber": 111,
+              "pinyin": "liǎng",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "杯",
+              "referenceId": null,
+              "officialNumber": null,
+              "pinyin": "bēi",
+              "grammarOnly": true
+            },
+            {
+              "hanzi": "牛奶",
+              "referenceId": 151,
+              "officialNumber": 151,
+              "pinyin": "niúnǎi",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-gap-01-q-1",
+          "exampleId": "hsk1-grammar-gap-01-ex-1",
+          "promptVi": "Lượng trà được tính theo đơn vị nào?",
+          "optionsVi": [
+            "Cốc/ly",
+            "Quyển",
+            "Ngụm"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "杯 là lượng từ chỉ đơn vị cốc; 一 chỉ số lượng một."
+        },
+        {
+          "id": "hsk1-grammar-gap-01-q-2",
+          "exampleId": "hsk1-grammar-gap-01-ex-2",
+          "promptVi": "Người nói muốn gọi bao nhiêu cốc sữa?",
+          "optionsVi": [
+            "Một cốc",
+            "Hai cốc",
+            "Ba cốc"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "两 đứng trước 杯 để chỉ hai cốc."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-gap-02",
+      "reverseId": "R1-386-15",
+      "page": 386,
+      "status": "draft",
+      "title": "Phó từ mức độ 有点儿",
+      "focus": "有点儿",
+      "goal": "Diễn đạt mức độ hơi, một chút trước tính từ.",
+      "pattern": "Chủ ngữ + 有点儿 + tính từ.",
+      "explanation": "有点儿 đặt trước tính từ để biểu đạt mức độ nhẹ, thường gặp khi người nói cảm nhận điều gì đó chưa vừa ý hoặc muốn nói giảm. Không phải mọi ngữ cảnh đều tiêu cực.",
+      "pitfall": "Phân biệt 有点儿 + tính từ với số lượng nhỏ của 一点儿 + danh từ; không thay thế máy móc trong mọi cấu trúc.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-gap-02-ex-1",
+          "hanzi": "这件衣服有点儿贵。",
+          "pinyinStandard": "Zhè jiàn yīfu yǒudiǎnr guì.",
+          "pinyinSpoken": "Zhè jiàn yīfu yóudiǎnr guì.",
+          "meaningVi": "Bộ quần áo này hơi đắt.",
+          "spokenNote": "Biến điệu thanh 3 ở âm đầu của 有点儿.",
+          "tokens": [
+            {
+              "hanzi": "这",
+              "referenceId": 279,
+              "officialNumber": 279,
+              "pinyin": "zhè",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "件",
+              "referenceId": 89,
+              "officialNumber": 89,
+              "pinyin": "jiàn",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "衣服",
+              "referenceId": 255,
+              "officialNumber": 259,
+              "pinyin": "yīfu",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "有点儿",
+              "referenceId": 265,
+              "officialNumber": 265,
+              "pinyin": "yǒudiǎnr",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "贵",
+              "referenceId": 65,
+              "officialNumber": 65,
+              "pinyin": "guì",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-gap-02-ex-2",
+          "hanzi": "我今天有点儿忙。",
+          "pinyinStandard": "Wǒ jīntiān yǒudiǎnr máng.",
+          "pinyinSpoken": "Wǒ jīntiān yóudiǎnr máng.",
+          "meaningVi": "Hôm nay tôi hơi bận.",
+          "spokenNote": "Biến điệu thanh 3 ở âm đầu của 有点儿.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "今天",
+              "referenceId": 94,
+              "officialNumber": 94,
+              "pinyin": "jīntiān",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "有点儿",
+              "referenceId": 265,
+              "officialNumber": 265,
+              "pinyin": "yǒudiǎnr",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "忙",
+              "referenceId": 118,
+              "officialNumber": 118,
+              "pinyin": "máng",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-gap-02-q-1",
+          "exampleId": "hsk1-grammar-gap-02-ex-1",
+          "promptVi": "Cụm chỉ mức độ trong câu diễn đạt ý nào?",
+          "optionsVi": [
+            "Không đắt",
+            "Rất đắt",
+            "Hơi đắt"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "有点儿 trước 贵 biểu thị mức độ hơi đắt, không phủ định và không nhấn mạnh mức rất cao."
+        },
+        {
+          "id": "hsk1-grammar-gap-02-q-2",
+          "exampleId": "hsk1-grammar-gap-02-ex-2",
+          "promptVi": "Có thể hiểu mức độ bận của người nói là gì?",
+          "optionsVi": [
+            "Hơi bận",
+            "Không bận",
+            "Cực kỳ bận"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "有点儿 biểu thị mức độ nhẹ."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-gap-03",
+      "reverseId": "R1-386-23",
+      "page": 386,
+      "status": "draft",
+      "title": "Giới từ 和1 — cùng, với",
+      "focus": "和",
+      "goal": "Nhận diện người cùng tham gia hoạt động trong một mẫu câu đơn giản.",
+      "pattern": "Chủ ngữ + (năng nguyện/thời gian) + 和 + người + động từ (+ tân ngữ).",
+      "explanation": "Trong các mẫu này, 和 dẫn người cùng tham gia hoặc cùng tương tác với chủ ngữ. Phân biệt với 和 nối hai danh từ hoặc cụm ngang hàng. Vị trí và ngữ cảnh giúp nhận diện chức năng.",
+      "pitfall": "Không khẳng định mọi 和 giữa hai người đều là giới từ; một số cấu trúc có thể có cách phân tích khác. Bài chọn nghĩa, không chấm mọi trật tự khác sai.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-gap-03-ex-1",
+          "hanzi": "我想和爸爸说话。",
+          "pinyinStandard": "Wǒ xiǎng hé bàba shuōhuà.",
+          "pinyinSpoken": "Wó xiǎng hé bàba shuōhuà.",
+          "meaningVi": "Tôi muốn nói chuyện với bố.",
+          "spokenNote": "Bản đọc đề xuất đổi wǒ thành wó trước xiǎng trong cùng cụm thanh 3.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "想",
+              "referenceId": 233,
+              "officialNumber": 233,
+              "pinyin": "xiǎng",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "和",
+              "referenceId": 78,
+              "officialNumber": 78,
+              "pinyin": "hé",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "爸爸",
+              "referenceId": 3,
+              "officialNumber": 3,
+              "pinyin": "bàba",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "说话",
+              "referenceId": 197,
+              "officialNumber": 197,
+              "pinyin": "shuōhuà",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-gap-03-ex-2",
+          "hanzi": "她明天和我去学校。",
+          "pinyinStandard": "Tā míngtiān hé wǒ qù xuéxiào.",
+          "pinyinSpoken": "Tā míngtiān hé wǒ qù xuéxiào.",
+          "meaningVi": "Ngày mai cô ấy cùng tôi đến trường.",
+          "spokenNote": "Không đổi số thanh được ghi trong bản đọc đề xuất.",
+          "tokens": [
+            {
+              "hanzi": "她",
+              "referenceId": 202,
+              "officialNumber": 204,
+              "pinyin": "tā",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "明天",
+              "referenceId": 129,
+              "officialNumber": 130,
+              "pinyin": "míngtiān",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "和",
+              "referenceId": 78,
+              "officialNumber": 78,
+              "pinyin": "hé",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "去",
+              "referenceId": 167,
+              "officialNumber": 167,
+              "pinyin": "qù",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "学校",
+              "referenceId": 250,
+              "officialNumber": 250,
+              "pinyin": "xuéxiào",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-gap-03-q-1",
+          "exampleId": "hsk1-grammar-gap-03-ex-1",
+          "promptVi": "Người nói muốn trò chuyện với ai?",
+          "optionsVi": [
+            "Mẹ",
+            "Bố",
+            "Thầy/cô giáo"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "和爸爸 giới thiệu người cùng tham gia cuộc trò chuyện."
+        },
+        {
+          "id": "hsk1-grammar-gap-03-q-2",
+          "exampleId": "hsk1-grammar-gap-03-ex-2",
+          "promptVi": "Ngày mai ai đi đến trường cùng cô ấy?",
+          "optionsVi": [
+            "Bố cô ấy",
+            "Bạn học của cô ấy",
+            "Người nói"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "我 chỉ người nói; 和我 cho biết người đi cùng."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-gap-04",
+      "reverseId": "R1-386-24",
+      "page": 386,
+      "status": "draft",
+      "title": "Giới từ 对 — đối tượng hướng tới",
+      "focus": "对",
+      "goal": "Nhận diện người tiếp nhận lời nói trong mẫu 对 + người + 说.",
+      "pattern": "Chủ ngữ + 对 + người + 说 (+ nội dung lời nói).",
+      "explanation": "对 đưa đối tượng mà lời nói hoặc hành động hướng tới. Trong bài này chỉ luyện chức năng giới từ trong mẫu nói với ai, không gộp mọi nghĩa của chữ 对.",
+      "pitfall": "Không dịch 对 ở đây là đúng; không đồng nhất máy móc 对 với 和, vì 和 trong mẫu cùng tham gia có chức năng khác.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-gap-04-ex-1",
+          "hanzi": "妈妈对我说：“再见！”",
+          "pinyinStandard": "Māma duì wǒ shuō: “Zàijiàn!”",
+          "pinyinSpoken": "Māma duì wǒ shuō: “Zàijiàn!”",
+          "meaningVi": "Mẹ nói với tôi: “Tạm biệt!”",
+          "spokenNote": "Không đổi số thanh được ghi trong bản đọc đề xuất.",
+          "tokens": [
+            {
+              "hanzi": "妈妈",
+              "referenceId": 114,
+              "officialNumber": 114,
+              "pinyin": "māma",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "对",
+              "referenceId": 44,
+              "officialNumber": 44,
+              "pinyin": "duì",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "officialNumber": 221,
+              "pinyin": "wǒ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "说",
+              "referenceId": 196,
+              "officialNumber": 196,
+              "pinyin": "shuō",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "再见",
+              "referenceId": 272,
+              "officialNumber": 271,
+              "pinyin": "zàijiàn",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-gap-04-ex-2",
+          "hanzi": "老师对她说：“请坐。”",
+          "pinyinStandard": "Lǎoshī duì tā shuō: “Qǐng zuò.”",
+          "pinyinSpoken": "Lǎoshī duì tā shuō: “Qǐng zuò.”",
+          "meaningVi": "Thầy/cô giáo nói với cô ấy: “Mời ngồi.”",
+          "spokenNote": "Không đổi số thanh được ghi trong bản đọc đề xuất.",
+          "tokens": [
+            {
+              "hanzi": "老师",
+              "referenceId": 107,
+              "officialNumber": 107,
+              "pinyin": "lǎoshī",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "对",
+              "referenceId": 44,
+              "officialNumber": 44,
+              "pinyin": "duì",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "她",
+              "referenceId": 202,
+              "officialNumber": 204,
+              "pinyin": "tā",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "说",
+              "referenceId": 196,
+              "officialNumber": 196,
+              "pinyin": "shuō",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "请",
+              "referenceId": 165,
+              "officialNumber": 165,
+              "pinyin": "qǐng",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "坐",
+              "referenceId": 298,
+              "officialNumber": 298,
+              "pinyin": "zuò",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-gap-04-q-1",
+          "exampleId": "hsk1-grammar-gap-04-ex-1",
+          "promptVi": "Theo lời người kể, mẹ nói lời tạm biệt với ai?",
+          "optionsVi": [
+            "Người kể lại câu chuyện",
+            "Một người bạn",
+            "Bố"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "对我 chỉ người tiếp nhận lời nói của mẹ; 我 ở đây là người kể lại câu chuyện."
+        },
+        {
+          "id": "hsk1-grammar-gap-04-q-2",
+          "exampleId": "hsk1-grammar-gap-04-ex-2",
+          "promptVi": "Đối tượng mà lời mời ngồi hướng tới là ai?",
+          "optionsVi": [
+            "Người kể lại câu chuyện",
+            "Cô ấy",
+            "Tất cả học sinh"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "对她 xác định người tiếp nhận lời mời."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-gap-05",
+      "reverseId": "R1-386-32",
+      "page": 386,
+      "status": "draft",
+      "title": "Thán từ 喂 — a lô, gọi chú ý",
+      "focus": "喂",
+      "goal": "Nhận biết lời mở đầu cuộc gọi và phân biệt nhãn Pinyin với cách phát âm nghe được.",
+      "pattern": "喂 + dấu ngắt + câu chào hoặc câu hỏi.",
+      "explanation": "喂 là thán từ dùng khi gọi chú ý hoặc mở đầu cuộc nói chuyện qua điện thoại. Trong phạm vi này ghi wèi theo mục 218 của đề cương; CC-CEDICT ghi thêm wéi khi nghe điện thoại. Hai bản đọc minh họa là lựa chọn có căn cứ, không khẳng định một biến thể duy nhất.",
+      "pitfall": "Không dùng bài này để chấm thanh điệu tự động; cách gọi người trực tiếp có thể thiếu lịch sự tùy tình huống. Nghĩa động từ cho ăn không phải mục tiêu của bài.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-gap-05-ex-1",
+          "hanzi": "喂，您好！",
+          "pinyinStandard": "Wèi, nín hǎo!",
+          "pinyinSpoken": "Wéi, nín hǎo!",
+          "meaningVi": "A lô, xin chào ông/bà/anh/chị!",
+          "spokenNote": "Bản đọc điện thoại minh họa wéi; nhãn đề cương wèi. Không bắt buộc đổi thanh.",
+          "tokens": [
+            {
+              "hanzi": "喂",
+              "referenceId": 218,
+              "officialNumber": 218,
+              "pinyin": "wèi",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "您",
+              "referenceId": 150,
+              "officialNumber": 150,
+              "pinyin": "nín",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "好",
+              "referenceId": 71,
+              "officialNumber": 71,
+              "pinyin": "hǎo",
+              "grammarOnly": false
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-gap-05-ex-2",
+          "hanzi": "喂，你在家吗？",
+          "pinyinStandard": "Wèi, nǐ zài jiā ma?",
+          "pinyinSpoken": "Wéi, nǐ zài jiā ma?",
+          "meaningVi": "A lô, bạn có ở nhà không?",
+          "spokenNote": "Bản đọc điện thoại minh họa wéi; nhãn đề cương wèi. Không bắt buộc đổi thanh.",
+          "tokens": [
+            {
+              "hanzi": "喂",
+              "referenceId": 218,
+              "officialNumber": 218,
+              "pinyin": "wèi",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "你",
+              "referenceId": 146,
+              "officialNumber": 146,
+              "pinyin": "nǐ",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "在",
+              "referenceId": 271,
+              "officialNumber": 272,
+              "pinyin": "zài",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "家",
+              "referenceId": 86,
+              "officialNumber": 86,
+              "pinyin": "jiā",
+              "grammarOnly": false
+            },
+            {
+              "hanzi": "吗",
+              "referenceId": 115,
+              "officialNumber": 115,
+              "pinyin": "ma",
+              "grammarOnly": false
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-gap-05-q-1",
+          "exampleId": "hsk1-grammar-gap-05-ex-1",
+          "promptVi": "Trong ngữ cảnh đang nghe điện thoại, 喂 có chức năng gì?",
+          "optionsVi": [
+            "Hỏi giá tiền",
+            "Cảm ơn",
+            "Mở lời hoặc gọi chú ý"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "喂 đứng đầu lời thoại; bài hỏi chức năng chứ không kiểm tra thanh điệu."
+        },
+        {
+          "id": "hsk1-grammar-gap-05-q-2",
+          "exampleId": "hsk1-grammar-gap-05-ex-2",
+          "promptVi": "Sau lời mở đầu, người nói hỏi điều gì?",
+          "optionsVi": [
+            "Bạn có ở nhà không?",
+            "Bạn tên là gì?",
+            "Bạn có muốn uống nước không?"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "在家吗 là câu hỏi có/không về việc ở nhà; 喂 mở đầu lời thoại."
+        }
+      ]
+    }
+  ]
+}

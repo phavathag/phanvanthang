@@ -1,0 +1,5585 @@
+{
+  "format": "pvt-hsk1-sequence-lesson-draft-v1",
+  "status": "author-reviewed-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "2d6ac4b071bfb3ce8938d0d34c141783a2f32ac2843e815ec16fa96386b43d21",
+  "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+  "priorDraftPins": {
+    "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "P03P04": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+    "P05P06": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+    "P07P08": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+    "P09P10": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1",
+    "P11P12": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c",
+    "P13P14": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f",
+    "P15P16": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844",
+    "P17P18": "9a75993853c37d4b6c6ccd99858aeb5d88dfe9b42b82de62adad86899e14af20",
+    "P19P20": "88efabf5347ac55ad1643dc456a74163c9b5975145dd09f52c499a074fc51e90",
+    "P21P22": "0421a633b9625e166014cb2512bbfc51bb0335bd50a2f0d1e42d05a040ce6ad4",
+    "P23P24": "d15fca7aaf9ca7965ab0d4bf1649ef872d999e3843adc6f7545c7389b3e24dec",
+    "P25P26": "75f22d233c8fa9a6917f00f2a76d9623c072b44a7489cf138f47fd6f1bde158a",
+    "P27P28": "2ab7b8b293747f7e51516136cc3f0aa3cbc8773ad06604efbad265652376d7b1"
+  },
+  "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+  "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+  "policyVi": "15 mục theo Sequence V1. 病 giữ 名、动; 看病/生病 viết liền theo PDF, 时候 shíhou, 好玩儿 hǎowánr. Chỉ R1-387-04 mới ở P29; P30 ôn. 295/300 initial content. No CT17/import/score. R2: exception 多休息 thuộc nhiệm vụ T10.1 PDF7; không mở nghĩa phó từ 多 cấp 2. D50 kànle dạng chính tả ứng viên, kàn le chiếu token phục vụ sư phạm; không dùng thay thế chính tả.",
+  "support": [],
+  "words": [
+    {
+      "officialNumber": 12,
+      "hanzi": "病",
+      "sourceHeadword": "病",
+      "pinyin": "bìng",
+      "lexicalPinyinCandidate": "bìng",
+      "pos": "名、动",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 75917,
+        "readingRaw": "bing4"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/病",
+      "meaningVi": "Bệnh; bị bệnh.",
+      "usageVi": "Danh từ 这是什么病？ chỉ câu hỏi ngôn ngữ giả định, không chẩn đoán. Động từ 我病了 tự báo ốm; không cho biết bệnh gì/mức độ.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 100,
+      "hanzi": "看病",
+      "sourceHeadword": "看病",
+      "pinyin": "kànbìng",
+      "lexicalPinyinCandidate": "kànbìng",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 82,
+      "cedict": {
+        "line": 78462,
+        "readingRaw": "kan4 bing4"
+      },
+      "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=77414&la=0&powerMode=0",
+      "meaningVi": "Đi khám bệnh; khám bệnh cho người bệnh.",
+      "usageVi": "看病 có hai vai; CEDICT/MOE xác nhận. E02 người muốn đi khám; D06 bác sĩ đang khám người khác trong cảnh; D54/D55 cùng bác sĩ bị ốm và muốn được khám. Chủ ngữ là bác sĩ không tự quyết định nghĩa. MOE kàn bìng; PDF kànbìng, giữ ứng viên, không kết luận chính tả chung.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 183,
+      "hanzi": "生病",
+      "sourceHeadword": "生病",
+      "pinyin": "shēngbìng",
+      "lexicalPinyinCandidate": "shēngbìng",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 74725,
+        "readingRaw": "sheng1 bing4"
+      },
+      "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=132278&la=0&powerMode=0",
+      "meaningVi": "Bị ốm, mắc bệnh.",
+      "usageVi": "生病了 tự báo ốm, không suy bệnh cụ thể, thời gian hay nguyên nhân. MOE shēng bìng; giữ shēngbìng theo PDF.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 260,
+      "hanzi": "医生",
+      "sourceHeadword": "医生",
+      "pinyin": "yīshēng",
+      "lexicalPinyinCandidate": "yīshēng",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 110875,
+        "readingRaw": "yi1 sheng1"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/医生",
+      "meaningVi": "Bác sĩ.",
+      "usageVi": "是医生 nói nghề; 找医生 muốn gặp bác sĩ không chứng minh đã khám. Không suy chuyên khoa/giới tính.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 261,
+      "hanzi": "医院",
+      "sourceHeadword": "医院",
+      "pinyin": "yīyuàn",
+      "lexicalPinyinCandidate": "yīyuàn",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 110896,
+        "readingRaw": "yi1 yuan4"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/医院",
+      "meaningVi": "Bệnh viện.",
+      "usageVi": "去医院 chỉ đích; 去医院看病 thêm mục đích, không suy nhập viện/kết quả.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 185,
+      "hanzi": "时候",
+      "sourceHeadword": "时候",
+      "pinyin": "shíhou",
+      "lexicalPinyinCandidate": "shíhou",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 53578,
+        "readingRaw": "shi2 hou5"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/时候",
+      "meaningVi": "Lúc, thời điểm.",
+      "usageVi": "什么时候 hỏi thời điểm; X 的时候 nêu lúc/khoảng thời gian gắn với X, không tự xác định thời lượng. 我生病/他生病 là cấu trúc chủ–vị bên trong cụm thời gian. 汉典 tiêu đề shí hòu, giải nghĩa shíhou; giữ PDF/CEDICT shíhou, không suy 候 luôn thanh nhẹ.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 18,
+      "hanzi": "唱",
+      "sourceHeadword": "唱",
+      "pinyin": "chàng",
+      "lexicalPinyinCandidate": "chàng",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 22124,
+        "readingRaw": "chang4"
+      },
+      "chineseDictionaryUrl": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=8493&la=0&powerMode=0",
+      "meaningVi": "Hát.",
+      "usageVi": "唱歌 gồm 唱 + 歌, chàng gē trong mẫu; không suy hát hay, không luyện nghĩa hô.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 59,
+      "hanzi": "歌",
+      "sourceHeadword": "歌",
+      "pinyin": "gē",
+      "lexicalPinyinCandidate": "gē",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 60324,
+        "readingRaw": "ge1"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/歌",
+      "meaningVi": "Bài hát.",
+      "usageVi": "听歌 nghe bài hát, 唱歌 hát; không đưa 首/支 ngoài phạm vi. 歌很好听 đánh giá âm thanh, không tên bài.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 36,
+      "hanzi": "电视",
+      "sourceHeadword": "电视",
+      "pinyin": "diànshì",
+      "lexicalPinyinCandidate": "diànshì",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 117457,
+        "readingRaw": "dian4 shi4"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/电视",
+      "meaningVi": "Ti vi; truyền hình.",
+      "usageVi": "看电视 xem truyền hình, không đồng nghĩa 看电影; có thể xem phim trên TV, không suy chương trình/thiết bị cụ thể.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 37,
+      "hanzi": "电影",
+      "sourceHeadword": "电影",
+      "pinyin": "diànyǐng",
+      "lexicalPinyinCandidate": "diànyǐng",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 117333,
+        "readingRaw": "dian4 ying3"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/电影",
+      "meaningVi": "Phim, điện ảnh.",
+      "usageVi": "看电影 xem phim, chưa biết ở rạp hay nhà. Không thêm lượng từ 部.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 38,
+      "hanzi": "电影院",
+      "sourceHeadword": "电影院",
+      "pinyin": "diànyǐngyuàn",
+      "lexicalPinyinCandidate": "diànyǐngyuàn",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 117343,
+        "readingRaw": "dian4 ying3 yuan4"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/电影院",
+      "meaningVi": "Rạp chiếu phim.",
+      "usageVi": "去电影院看电影 nêu địa điểm và mục đích, không chứng minh mua vé/xem. Không thêm từ vé ngoài cấp.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 73,
+      "hanzi": "好看",
+      "sourceHeadword": "好看",
+      "pinyin": "hǎokàn",
+      "lexicalPinyinCandidate": "hǎokàn",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 30228,
+        "readingRaw": "hao3 kan4"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/好看",
+      "meaningVi": "Đẹp mắt; hay, đáng xem.",
+      "usageVi": "这件衣服很好看 (D63) đánh giá hình thức; E12 đánh giá bộ phim được nói tới. 汉典 mục giải nghĩa hǎokàn và tiêu đề hǎo kàn; giữ theo PDF. Không suy chất lượng, giá hoặc sở thích mọi phim.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 74,
+      "hanzi": "好听",
+      "sourceHeadword": "好听",
+      "pinyin": "hǎotīng",
+      "lexicalPinyinCandidate": "hǎotīng",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 30235,
+        "readingRaw": "hao3 ting1"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/好听",
+      "meaningVi": "Hay, dễ nghe.",
+      "usageVi": "歌好听 đánh giá âm thanh bài hát, không suy người nói thích hát hoặc có khả năng hát. 汉典 mục giải nghĩa hǎotīng, tiêu đề hǎo tīng; giữ theo PDF. Không mở các nghĩa khác.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 75,
+      "hanzi": "好玩儿",
+      "sourceHeadword": "好玩儿",
+      "pinyin": "hǎowánr",
+      "lexicalPinyinCandidate": "hǎowánr",
+      "pos": "形",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 30223,
+        "readingRaw": "hao3 wan2 r5"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/好玩儿",
+      "meaningVi": "Vui, thú vị.",
+      "usageVi": "这里好玩儿 đánh giá trải nghiệm/địa điểm trong cảnh; 儿 hóa gắn r vào âm tiết wán, không thêm âm tiết ér. PDF và phần giải nghĩa 汉典 hǎowánr, tiêu đề 汉典 hǎo wán ér; CEDICT hao3 wan2 r5. Giữ hǎowánr, không đánh giá phát âm bằng chính tả.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 214,
+      "hanzi": "玩",
+      "sourceHeadword": "玩",
+      "pinyin": "wán",
+      "lexicalPinyinCandidate": "wán",
+      "pos": "动",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 73288,
+        "readingRaw": "wan2"
+      },
+      "chineseDictionaryUrl": "https://www.zdic.net/hans/玩",
+      "meaningVi": "Chơi, vui chơi.",
+      "usageVi": "和朋友玩 chơi cùng bạn, không suy trò chơi cụ thể. CEDICT có Taiwan wan4 và biến thể; chỉ wán theo PDF. Không học nghĩa đồ cổ.",
+      "review": "author-source-checked-draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E01",
+      "tokens": [
+        221,
+        12,
+        108,
+        "。"
+      ],
+      "hanzi": "我病了。",
+      "pinyinOrthographyCandidate": "Wǒ bìng le.",
+      "pinyinTeaching": "Wǒ bìng le.",
+      "meaningVi": "Tôi bị ốm rồi.",
+      "contextVi": "病 động từ; tự báo trong vai, không chẩn đoán.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 12,
+      "targetRole": "token"
+    },
+    {
+      "id": "E02",
+      "tokens": [
+        221,
+        233,
+        167,
+        261,
+        100,
+        "。"
+      ],
+      "hanzi": "我想去医院看病。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng qù yīyuàn kànbìng.",
+      "pinyinTeaching": "Wǒ xiǎng qù yīyuàn kànbìng.",
+      "meaningVi": "Tôi muốn đến bệnh viện khám bệnh.",
+      "contextVi": "Ý định người bệnh, chưa đi/được khám.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 100,
+      "targetRole": "token"
+    },
+    {
+      "id": "E03",
+      "tokens": [
+        200,
+        94,
+        183,
+        108,
+        "。"
+      ],
+      "hanzi": "他今天生病了。",
+      "pinyinOrthographyCandidate": "Tā jīntiān shēngbìng le.",
+      "pinyinTeaching": "Tā jīntiān shēngbìng le.",
+      "meaningVi": "Hôm nay anh ấy bị ốm.",
+      "contextVi": "Người giả định; không bệnh cụ thể.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 183,
+      "targetRole": "token"
+    },
+    {
+      "id": "E04",
+      "tokens": [
+        204,
+        188,
+        260,
+        "。"
+      ],
+      "hanzi": "她是医生。",
+      "pinyinOrthographyCandidate": "Tā shì yīshēng.",
+      "pinyinTeaching": "Tā shì yīshēng.",
+      "meaningVi": "Cô ấy là bác sĩ.",
+      "contextVi": "Nghề, không suy chuyên khoa.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 260,
+      "targetRole": "token"
+    },
+    {
+      "id": "E05",
+      "tokens": [
+        221,
+        130,
+        167,
+        261,
+        "。"
+      ],
+      "hanzi": "我明天去医院。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān qù yīyuàn.",
+      "pinyinTeaching": "Wǒ míngtiān qù yīyuàn.",
+      "meaningVi": "Ngày mai tôi đi bệnh viện.",
+      "contextVi": "Đích dự định, chưa biết mục đích.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 261,
+      "targetRole": "token"
+    },
+    {
+      "id": "E06",
+      "tokens": [
+        146,
+        182,
+        185,
+        167,
+        261,
+        "？"
+      ],
+      "hanzi": "你什么时候去医院？",
+      "pinyinOrthographyCandidate": "Nǐ shénme shíhou qù yīyuàn?",
+      "pinyinTeaching": "Nǐ shénme shíhou qù yīyuàn?",
+      "meaningVi": "Khi nào bạn đi bệnh viện?",
+      "contextVi": "Hỏi thời điểm, không thời lượng.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 185,
+      "targetRole": "token"
+    },
+    {
+      "id": "E07",
+      "tokens": [
+        221,
+        225,
+        18,
+        59,
+        "。"
+      ],
+      "hanzi": "我喜欢唱歌。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan chàng gē.",
+      "pinyinTeaching": "Wǒ xǐhuan chàng gē.",
+      "meaningVi": "Tôi thích hát.",
+      "contextVi": "唱 + 歌; sở thích không suy năng lực.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 18,
+      "targetRole": "token"
+    },
+    {
+      "id": "E08",
+      "tokens": [
+        221,
+        225,
+        209,
+        59,
+        "。"
+      ],
+      "hanzi": "我喜欢听歌。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan tīng gē.",
+      "pinyinTeaching": "Wǒ xǐhuan tīng gē.",
+      "meaningVi": "Tôi thích nghe bài hát.",
+      "contextVi": "Không tên bài hay đang nghe.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 59,
+      "targetRole": "token"
+    },
+    {
+      "id": "E09",
+      "tokens": [
+        114,
+        286,
+        99,
+        36,
+        "。"
+      ],
+      "hanzi": "妈妈正在看电视。",
+      "pinyinOrthographyCandidate": "Māma zhèngzài kàn diànshì.",
+      "pinyinTeaching": "Māma zhèngzài kàn diànshì.",
+      "meaningVi": "Mẹ đang xem ti vi.",
+      "contextVi": "Đang xem, không biết chương trình.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 36,
+      "targetRole": "token"
+    },
+    {
+      "id": "E10",
+      "tokens": [
+        221,
+        130,
+        233,
+        99,
+        37,
+        "。"
+      ],
+      "hanzi": "我明天想看电影。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān xiǎng kàn diànyǐng.",
+      "pinyinTeaching": "Wǒ míngtiān xiǎng kàn diànyǐng.",
+      "meaningVi": "Ngày mai tôi muốn xem phim.",
+      "contextVi": "Ý muốn, chưa xem, chưa biết nơi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 37,
+      "targetRole": "token"
+    },
+    {
+      "id": "E11",
+      "tokens": [
+        222,
+        130,
+        167,
+        38,
+        99,
+        37,
+        "。"
+      ],
+      "hanzi": "我们明天去电影院看电影。",
+      "pinyinOrthographyCandidate": "Wǒmen míngtiān qù diànyǐngyuàn kàn diànyǐng.",
+      "pinyinTeaching": "Wǒmen míngtiān qù diànyǐngyuàn kàn diànyǐng.",
+      "meaningVi": "Ngày mai chúng tôi đi rạp xem phim.",
+      "contextVi": "Kế hoạch giả định, chưa mua vé.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 38,
+      "targetRole": "token"
+    },
+    {
+      "id": "E12",
+      "tokens": [
+        221,
+        96,
+        37,
+        79,
+        73,
+        "。"
+      ],
+      "hanzi": "我觉得电影很好看。",
+      "pinyinOrthographyCandidate": "Wǒ juéde diànyǐng hěn hǎokàn.",
+      "pinyinTeaching": "Wǒ juéde diànyǐng hěn hǎokàn.",
+      "meaningVi": "Tôi thấy bộ phim hay.",
+      "contextVi": "Cùng phim trong cảnh, đánh giá chủ quan.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 73,
+      "targetRole": "token"
+    },
+    {
+      "id": "E13",
+      "tokens": [
+        59,
+        79,
+        74,
+        "。"
+      ],
+      "hanzi": "歌很好听。",
+      "pinyinOrthographyCandidate": "Gē hěn hǎotīng.",
+      "pinyinTeaching": "Gē hěn hǎotīng.",
+      "meaningVi": "Bài hát hay.",
+      "contextVi": "Bài hát được chỉ trong cảnh, đánh giá âm thanh.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 74,
+      "targetRole": "token"
+    },
+    {
+      "id": "E14",
+      "tokens": [
+        282,
+        79,
+        75,
+        "。"
+      ],
+      "hanzi": "这里很好玩儿。",
+      "pinyinOrthographyCandidate": "Zhèlǐ hěn hǎowánr.",
+      "pinyinTeaching": "Zhèlǐ hěn hǎowánr.",
+      "meaningVi": "Ở đây rất vui.",
+      "contextVi": "Nơi đang nói tới, không suy hoạt động cụ thể.",
+      "speechNoteVi": "儿 hóa r trong hǎowánr; thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 75,
+      "targetRole": "token"
+    },
+    {
+      "id": "E15",
+      "tokens": [
+        221,
+        225,
+        78,
+        156,
+        214,
+        "。"
+      ],
+      "hanzi": "我喜欢和朋友玩。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan hé péngyou wán.",
+      "pinyinTeaching": "Wǒ xǐhuan hé péngyou wán.",
+      "meaningVi": "Tôi thích chơi cùng bạn bè.",
+      "contextVi": "Không biết trò chơi/thời gian.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 214,
+      "targetRole": "token"
+    }
+  ],
+  "additionalLines": [
+    {
+      "id": "D01",
+      "tokens": [
+        146,
+        183,
+        108,
+        115,
+        "？"
+      ],
+      "hanzi": "你生病了吗？",
+      "pinyinOrthographyCandidate": "Nǐ shēngbìng le ma?",
+      "pinyinTeaching": "Nǐ shēngbìng le ma?",
+      "meaningVi": "Bạn bị ốm rồi à?",
+      "contextVi": "Câu hỏi mở trong cảnh bệnh; không tự giới hạn hôm nay. D56 dùng thẻ hỏi hôm nay.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D02",
+      "tokens": [
+        221,
+        122,
+        183,
+        "。"
+      ],
+      "hanzi": "我没有生病。",
+      "pinyinOrthographyCandidate": "Wǒ méiyǒu shēngbìng.",
+      "pinyinTeaching": "Wǒ méiyǒu shēngbìng.",
+      "meaningVi": "Tôi không bị ốm.",
+      "contextVi": "Phủ định việc bị ốm theo cảnh đang hỏi; không suy lịch sử hoặc tương lai. D57 giới hạn hôm nay.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D03",
+      "tokens": [
+        146,
+        233,
+        167,
+        100,
+        115,
+        "？"
+      ],
+      "hanzi": "你想去看病吗？",
+      "pinyinOrthographyCandidate": "Nǐ xiǎng qù kànbìng ma?",
+      "pinyinTeaching": "Nǐ xiǎng qù kànbìng ma?",
+      "meaningVi": "Bạn muốn đi khám bệnh không?",
+      "contextVi": "Hỏi ý muốn, không hỏi đã khám.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D04",
+      "tokens": [
+        221,
+        13,
+        233,
+        167,
+        100,
+        "。"
+      ],
+      "hanzi": "我不想去看病。",
+      "pinyinOrthographyCandidate": "Wǒ bù xiǎng qù kànbìng.",
+      "pinyinTeaching": "Wǒ bù xiǎng qù kànbìng.",
+      "meaningVi": "Tôi không muốn đi khám bệnh.",
+      "contextVi": "Câu giả định, không khuyến khích từ chối điều trị.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D05",
+      "tokens": [
+        221,
+        233,
+        167,
+        100,
+        "。"
+      ],
+      "hanzi": "我想去看病。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng qù kànbìng.",
+      "pinyinTeaching": "Wǒ xiǎng qù kànbìng.",
+      "meaningVi": "Tôi muốn đi khám bệnh.",
+      "contextVi": "Chưa biết đã đi chưa.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D06",
+      "tokens": [
+        260,
+        286,
+        100,
+        "。"
+      ],
+      "hanzi": "医生正在看病。",
+      "pinyinOrthographyCandidate": "Yīshēng zhèngzài kànbìng.",
+      "pinyinTeaching": "Yīshēng zhèngzài kànbìng.",
+      "meaningVi": "Bác sĩ đang khám bệnh.",
+      "contextVi": "Chỉ trong cảnh đang làm nhiệm vụ khám cho người khác. Nếu bác sĩ là người bệnh, 看病 có thể mang vai đi khám; đối chiếu D54/D55.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D07",
+      "tokens": [
+        221,
+        232,
+        272,
+        261,
+        "。"
+      ],
+      "hanzi": "我现在在医院。",
+      "pinyinOrthographyCandidate": "Wǒ xiànzài zài yīyuàn.",
+      "pinyinTeaching": "Wǒ xiànzài zài yīyuàn.",
+      "meaningVi": "Bây giờ tôi đang ở bệnh viện.",
+      "contextVi": "Vị trí, không suy đang khám/nằm viện.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D08",
+      "tokens": [
+        146,
+        232,
+        272,
+        134,
+        "？"
+      ],
+      "hanzi": "你现在在哪儿？",
+      "pinyinOrthographyCandidate": "Nǐ xiànzài zài nǎr?",
+      "pinyinTeaching": "Nǐ xiànzài zài nǎr?",
+      "meaningVi": "Bây giờ bạn đang ở đâu?",
+      "contextVi": "Vai giả định, không thu vị trí thật.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D09",
+      "tokens": [
+        221,
+        232,
+        272,
+        86,
+        "。"
+      ],
+      "hanzi": "我现在在家。",
+      "pinyinOrthographyCandidate": "Wǒ xiànzài zài jiā.",
+      "pinyinTeaching": "Wǒ xiànzài zài jiā.",
+      "meaningVi": "Bây giờ tôi đang ở nhà.",
+      "contextVi": "Không suy tình trạng bệnh.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D10",
+      "tokens": [
+        221,
+        130,
+        275,
+        2,
+        33,
+        167,
+        261,
+        "。"
+      ],
+      "hanzi": "我明天早上八点去医院。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān zǎoshang bā diǎn qù yīyuàn.",
+      "pinyinTeaching": "Wǒ míngtiān zǎoshang bā diǎn qù yīyuàn.",
+      "meaningVi": "Tôi đi bệnh viện lúc 8 giờ sáng mai.",
+      "contextVi": "Mốc dự định đi, không giờ đến/khám.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D11",
+      "tokens": [
+        221,
+        130,
+        229,
+        173,
+        33,
+        167,
+        261,
+        "。"
+      ],
+      "hanzi": "我明天下午三点去医院。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān xiàwǔ sān diǎn qù yīyuàn.",
+      "pinyinTeaching": "Wǒ míngtiān xiàwǔ sān diǎn qù yīyuàn.",
+      "meaningVi": "Tôi đi bệnh viện lúc 3 giờ chiều mai.",
+      "contextVi": "Mốc dự định đi, không giờ đến/khám.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D12",
+      "tokens": [
+        279,
+        188,
+        182,
+        12,
+        "？"
+      ],
+      "hanzi": "这是什么病？",
+      "pinyinOrthographyCandidate": "Zhè shì shénme bìng?",
+      "pinyinTeaching": "Zhè shì shénme bìng?",
+      "meaningVi": "Đây là bệnh gì?",
+      "contextVi": "病 danh từ; nhận diện ngôn ngữ, không chẩn đoán.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D13",
+      "tokens": [
+        146,
+        277,
+        108,
+        "？"
+      ],
+      "hanzi": "你怎么样了？",
+      "pinyinOrthographyCandidate": "Nǐ zěnmeyàng le?",
+      "pinyinTeaching": "Nǐ zěnmeyàng le?",
+      "meaningVi": "Bạn sao rồi?",
+      "contextVi": "A hỏi thăm tình hình của B trong cảnh giả định; không yêu cầu triệu chứng thật. D60 là một đáp án khả dĩ, không khẳng định khỏi bệnh.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D14",
+      "tokens": [
+        221,
+        94,
+        183,
+        108,
+        "。"
+      ],
+      "hanzi": "我今天生病了。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān shēngbìng le.",
+      "pinyinTeaching": "Wǒ jīntiān shēngbìng le.",
+      "meaningVi": "Hôm nay tôi bị ốm.",
+      "contextVi": "Vai giả định, không suy nặng nhẹ.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D15",
+      "tokens": [
+        221,
+        130,
+        233,
+        167,
+        99,
+        146,
+        "。"
+      ],
+      "hanzi": "我明天想去看你。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān xiǎng qù kàn nǐ.",
+      "pinyinTeaching": "Wǒ míngtiān xiǎng qù kàn nǐ.",
+      "meaningVi": "Ngày mai tôi muốn đến thăm bạn.",
+      "contextVi": "看 người trong cảnh thăm hỏi; chỉ ý định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D16",
+      "tokens": [
+        46,
+        246,
+        "。"
+      ],
+      "hanzi": "多休息。",
+      "pinyinOrthographyCandidate": "Duō xiūxi.",
+      "pinyinTeaching": "Duō xiūxi.",
+      "meaningVi": "Nghỉ ngơi nhiều nhé.",
+      "contextVi": "Cụm 多休息 là ví dụ nhiệm vụ T10.1 chính thức PDF7; chỉ nhận diện/lời an ủi giả định, không mở nghĩa phó từ 多 cấp 2 hoặc tư vấn y tế.",
+      "speechNoteVi": "多休息 là cụm nhiệm vụ PDF7, không mở nghĩa phó từ 多; thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D17",
+      "tokens": [
+        221,
+        183,
+        30,
+        185,
+        "，",
+        114,
+        106,
+        99,
+        221,
+        108,
+        "。"
+      ],
+      "hanzi": "我生病的时候，妈妈来看我了。",
+      "pinyinOrthographyCandidate": "Wǒ shēngbìng de shíhou, māma lái kàn wǒ le.",
+      "pinyinTeaching": "Wǒ shēngbìng de shíhou, māma lái kàn wǒ le.",
+      "meaningVi": "Lúc tôi bị ốm, mẹ đã đến thăm tôi.",
+      "contextVi": "Trong hồi tưởng giả định, 我生病 là cụm chủ–vị; 我生病的时候 là phần thời gian, không phải chính toàn câu. 来看我了 là việc chính.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D18",
+      "tokens": [
+        200,
+        183,
+        30,
+        185,
+        "，",
+        221,
+        167,
+        99,
+        200,
+        108,
+        "。"
+      ],
+      "hanzi": "他生病的时候，我去看他了。",
+      "pinyinOrthographyCandidate": "Tā shēngbìng de shíhou, wǒ qù kàn tā le.",
+      "pinyinTeaching": "Tā shēngbìng de shíhou, wǒ qù kàn tā le.",
+      "meaningVi": "Lúc anh ấy bị ốm, tôi đã đến thăm anh ấy.",
+      "contextVi": "他生病 là cụm chủ–vị trong phần thời gian; chủ ngữ việc chính là 我. Cảnh hồi tưởng, không ngày/giờ cụ thể.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D19",
+      "tokens": [
+        146,
+        188,
+        260,
+        115,
+        "？"
+      ],
+      "hanzi": "你是医生吗？",
+      "pinyinOrthographyCandidate": "Nǐ shì yīshēng ma?",
+      "pinyinTeaching": "Nǐ shì yīshēng ma?",
+      "meaningVi": "Bạn là bác sĩ phải không?",
+      "contextVi": "Hỏi nghề trong vai.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D20",
+      "tokens": [
+        221,
+        188,
+        260,
+        "。"
+      ],
+      "hanzi": "我是医生。",
+      "pinyinOrthographyCandidate": "Wǒ shì yīshēng.",
+      "pinyinTeaching": "Wǒ shì yīshēng.",
+      "meaningVi": "Tôi là bác sĩ.",
+      "contextVi": "Vai giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D21",
+      "tokens": [
+        221,
+        13,
+        188,
+        260,
+        "。"
+      ],
+      "hanzi": "我不是医生。",
+      "pinyinOrthographyCandidate": "Wǒ bù shì yīshēng.",
+      "pinyinTeaching": "Wǒ bù shì yīshēng.",
+      "meaningVi": "Tôi không phải bác sĩ.",
+      "contextVi": "Không biết nghề khác.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D22",
+      "tokens": [
+        221,
+        233,
+        278,
+        260,
+        "。"
+      ],
+      "hanzi": "我想找医生。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng zhǎo yīshēng.",
+      "pinyinTeaching": "Wǒ xiǎng zhǎo yīshēng.",
+      "meaningVi": "Tôi muốn tìm gặp bác sĩ.",
+      "contextVi": "Ý định, chưa gặp.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D23",
+      "tokens": [
+        260,
+        196,
+        "：",
+        46,
+        246,
+        "。"
+      ],
+      "hanzi": "医生说：多休息。",
+      "pinyinOrthographyCandidate": "Yīshēng shuō: duō xiūxi.",
+      "pinyinTeaching": "Yīshēng shuō: duō xiūxi.",
+      "meaningVi": "Bác sĩ nói: nghỉ ngơi nhiều.",
+      "contextVi": "Lời thoại trích giả định, 多休息 là cụm nhiệm vụ T10.1 PDF7, không mở thêm nghĩa phó từ hoặc chỉ định y tế thật.",
+      "speechNoteVi": "多休息 là cụm nhiệm vụ PDF7, không mở nghĩa phó từ 多; thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D24",
+      "tokens": [
+        146,
+        225,
+        299,
+        182,
+        "？"
+      ],
+      "hanzi": "你喜欢做什么？",
+      "pinyinOrthographyCandidate": "Nǐ xǐhuan zuò shénme?",
+      "pinyinTeaching": "Nǐ xǐhuan zuò shénme?",
+      "meaningVi": "Bạn thích làm gì?",
+      "contextVi": "Hỏi mở; có thể nêu nhiều sở thích, không buộc lựa chọn độc quyền.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D25",
+      "tokens": [
+        221,
+        225,
+        99,
+        36,
+        "。"
+      ],
+      "hanzi": "我喜欢看电视。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan kàn diànshì.",
+      "pinyinTeaching": "Wǒ xǐhuan kàn diànshì.",
+      "meaningVi": "Tôi thích xem ti vi.",
+      "contextVi": "Sở thích, không suy đang xem.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D26",
+      "tokens": [
+        146,
+        225,
+        18,
+        59,
+        115,
+        "？"
+      ],
+      "hanzi": "你喜欢唱歌吗？",
+      "pinyinOrthographyCandidate": "Nǐ xǐhuan chàng gē ma?",
+      "pinyinTeaching": "Nǐ xǐhuan chàng gē ma?",
+      "meaningVi": "Bạn thích hát không?",
+      "contextVi": "Thích/không thích.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D27",
+      "tokens": [
+        221,
+        13,
+        225,
+        18,
+        59,
+        "。"
+      ],
+      "hanzi": "我不喜欢唱歌。",
+      "pinyinOrthographyCandidate": "Wǒ bù xǐhuan chàng gē.",
+      "pinyinTeaching": "Wǒ bù xǐhuan chàng gē.",
+      "meaningVi": "Tôi không thích hát.",
+      "contextVi": "Không suy không biết hát.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D28",
+      "tokens": [
+        146,
+        225,
+        99,
+        37,
+        115,
+        "？"
+      ],
+      "hanzi": "你喜欢看电影吗？",
+      "pinyinOrthographyCandidate": "Nǐ xǐhuan kàn diànyǐng ma?",
+      "pinyinTeaching": "Nǐ xǐhuan kàn diànyǐng ma?",
+      "meaningVi": "Bạn thích xem phim không?",
+      "contextVi": "Hỏi sở thích, không hỏi nơi xem.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D29",
+      "tokens": [
+        221,
+        225,
+        99,
+        37,
+        "。"
+      ],
+      "hanzi": "我喜欢看电影。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan kàn diànyǐng.",
+      "pinyinTeaching": "Wǒ xǐhuan kàn diànyǐng.",
+      "meaningVi": "Tôi thích xem phim.",
+      "contextVi": "Không suy ở rạp.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D30",
+      "tokens": [
+        221,
+        13,
+        225,
+        99,
+        37,
+        "。"
+      ],
+      "hanzi": "我不喜欢看电影。",
+      "pinyinOrthographyCandidate": "Wǒ bù xǐhuan kàn diànyǐng.",
+      "pinyinTeaching": "Wǒ bù xǐhuan kàn diànyǐng.",
+      "meaningVi": "Tôi không thích xem phim.",
+      "contextVi": "Không suy lý do.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D31",
+      "tokens": [
+        146,
+        130,
+        233,
+        299,
+        182,
+        "？"
+      ],
+      "hanzi": "你明天想做什么？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān xiǎng zuò shénme?",
+      "pinyinTeaching": "Nǐ míngtiān xiǎng zuò shénme?",
+      "meaningVi": "Ngày mai bạn muốn làm gì?",
+      "contextVi": "Ý muốn, không hỏi đã làm.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D32",
+      "tokens": [
+        221,
+        130,
+        233,
+        18,
+        59,
+        "。"
+      ],
+      "hanzi": "我明天想唱歌。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān xiǎng chàng gē.",
+      "pinyinTeaching": "Wǒ míngtiān xiǎng chàng gē.",
+      "meaningVi": "Ngày mai tôi muốn hát.",
+      "contextVi": "Chưa thực hiện.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D33",
+      "tokens": [
+        146,
+        130,
+        182,
+        185,
+        167,
+        38,
+        "？"
+      ],
+      "hanzi": "你明天什么时候去电影院？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān shénme shíhou qù diànyǐngyuàn?",
+      "pinyinTeaching": "Nǐ míngtiān shénme shíhou qù diànyǐngyuàn?",
+      "meaningVi": "Ngày mai bạn đi rạp khi nào?",
+      "contextVi": "Mốc đi, không hỏi giờ chiếu.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D34",
+      "tokens": [
+        221,
+        130,
+        229,
+        173,
+        33,
+        167,
+        38,
+        "。"
+      ],
+      "hanzi": "我明天下午三点去电影院。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān xiàwǔ sān diǎn qù diànyǐngyuàn.",
+      "pinyinTeaching": "Wǒ míngtiān xiàwǔ sān diǎn qù diànyǐngyuàn.",
+      "meaningVi": "Tôi đi rạp lúc 3 giờ chiều mai.",
+      "contextVi": "Mốc đi, không giờ chiếu.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D35",
+      "tokens": [
+        221,
+        130,
+        217,
+        160,
+        33,
+        167,
+        38,
+        "。"
+      ],
+      "hanzi": "我明天晚上七点去电影院。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān wǎnshang qī diǎn qù diànyǐngyuàn.",
+      "pinyinTeaching": "Wǒ míngtiān wǎnshang qī diǎn qù diànyǐngyuàn.",
+      "meaningVi": "Tôi đi rạp lúc 7 giờ tối mai.",
+      "contextVi": "Mốc đi, không giờ chiếu.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D36",
+      "tokens": [
+        146,
+        130,
+        272,
+        134,
+        99,
+        37,
+        "？"
+      ],
+      "hanzi": "你明天在哪儿看电影？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān zài nǎr kàn diànyǐng?",
+      "pinyinTeaching": "Nǐ míngtiān zài nǎr kàn diànyǐng?",
+      "meaningVi": "Ngày mai bạn xem phim ở đâu?",
+      "contextVi": "Hỏi nơi xem, không giả định phải đi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D37",
+      "tokens": [
+        221,
+        130,
+        272,
+        86,
+        99,
+        37,
+        "。"
+      ],
+      "hanzi": "我明天在家看电影。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān zài jiā kàn diànyǐng.",
+      "pinyinTeaching": "Wǒ míngtiān zài jiā kàn diànyǐng.",
+      "meaningVi": "Ngày mai tôi xem phim ở nhà.",
+      "contextVi": "Nơi xem; chưa thực hiện.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D38",
+      "tokens": [
+        221,
+        130,
+        272,
+        38,
+        99,
+        37,
+        "。"
+      ],
+      "hanzi": "我明天在电影院看电影。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān zài diànyǐngyuàn kàn diànyǐng.",
+      "pinyinTeaching": "Wǒ míngtiān zài diànyǐngyuàn kàn diànyǐng.",
+      "meaningVi": "Ngày mai tôi xem phim ở rạp.",
+      "contextVi": "Nơi xem; chưa thực hiện.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D39",
+      "tokens": [
+        146,
+        96,
+        37,
+        277,
+        "？"
+      ],
+      "hanzi": "你觉得电影怎么样？",
+      "pinyinOrthographyCandidate": "Nǐ juéde diànyǐng zěnmeyàng?",
+      "pinyinTeaching": "Nǐ juéde diànyǐng zěnmeyàng?",
+      "meaningVi": "Bạn thấy bộ phim thế nào?",
+      "contextVi": "Cùng phim được chỉ, hỏi nhận xét.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D40",
+      "tokens": [
+        221,
+        96,
+        37,
+        13,
+        73,
+        "。"
+      ],
+      "hanzi": "我觉得电影不好看。",
+      "pinyinOrthographyCandidate": "Wǒ juéde diànyǐng bù hǎokàn.",
+      "pinyinTeaching": "Wǒ juéde diànyǐng bù hǎokàn.",
+      "meaningVi": "Tôi thấy bộ phim không hay.",
+      "contextVi": "Chủ quan; không suy không thích điện ảnh.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D41",
+      "tokens": [
+        146,
+        96,
+        59,
+        277,
+        "？"
+      ],
+      "hanzi": "你觉得歌怎么样？",
+      "pinyinOrthographyCandidate": "Nǐ juéde gē zěnmeyàng?",
+      "pinyinTeaching": "Nǐ juéde gē zěnmeyàng?",
+      "meaningVi": "Bạn thấy bài hát thế nào?",
+      "contextVi": "Cùng bài hát được chỉ.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D42",
+      "tokens": [
+        221,
+        96,
+        59,
+        13,
+        74,
+        "。"
+      ],
+      "hanzi": "我觉得歌不好听。",
+      "pinyinOrthographyCandidate": "Wǒ juéde gē bù hǎotīng.",
+      "pinyinTeaching": "Wǒ juéde gē bù hǎotīng.",
+      "meaningVi": "Tôi thấy bài hát không hay.",
+      "contextVi": "Âm thanh; không suy người hát.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D43",
+      "tokens": [
+        146,
+        96,
+        282,
+        277,
+        "？"
+      ],
+      "hanzi": "你觉得这里怎么样？",
+      "pinyinOrthographyCandidate": "Nǐ juéde zhèlǐ zěnmeyàng?",
+      "pinyinTeaching": "Nǐ juéde zhèlǐ zěnmeyàng?",
+      "meaningVi": "Bạn thấy ở đây thế nào?",
+      "contextVi": "Cùng nơi giả định; hỏi mở.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D44",
+      "tokens": [
+        221,
+        96,
+        282,
+        13,
+        75,
+        "。"
+      ],
+      "hanzi": "我觉得这里不好玩儿。",
+      "pinyinOrthographyCandidate": "Wǒ juéde zhèlǐ bù hǎowánr.",
+      "pinyinTeaching": "Wǒ juéde zhèlǐ bù hǎowánr.",
+      "meaningVi": "Tôi thấy ở đây không vui.",
+      "contextVi": "Chủ quan; không suy nơi nguy hiểm.",
+      "speechNoteVi": "儿 hóa r trong hǎowánr; thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D45",
+      "tokens": [
+        221,
+        13,
+        225,
+        18,
+        59,
+        "，",
+        221,
+        225,
+        209,
+        59,
+        "。"
+      ],
+      "hanzi": "我不喜欢唱歌，我喜欢听歌。",
+      "pinyinOrthographyCandidate": "Wǒ bù xǐhuan chàng gē, wǒ xǐhuan tīng gē.",
+      "pinyinTeaching": "Wǒ bù xǐhuan chàng gē, wǒ xǐhuan tīng gē.",
+      "meaningVi": "Tôi không thích hát, tôi thích nghe bài hát.",
+      "contextVi": "Hai sở thích; không suy khả năng.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D46",
+      "tokens": [
+        221,
+        130,
+        229,
+        78,
+        156,
+        214,
+        "。"
+      ],
+      "hanzi": "我明天下午和朋友玩。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān xiàwǔ hé péngyou wán.",
+      "pinyinTeaching": "Wǒ míngtiān xiàwǔ hé péngyou wán.",
+      "meaningVi": "Chiều mai tôi chơi cùng bạn bè.",
+      "contextVi": "Kế hoạch, không trò chơi cụ thể.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D47",
+      "tokens": [
+        146,
+        130,
+        78,
+        181,
+        214,
+        "？"
+      ],
+      "hanzi": "你明天和谁玩？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān hé shéi wán?",
+      "pinyinTeaching": "Nǐ míngtiān hé shéi wán?",
+      "meaningVi": "Ngày mai bạn chơi cùng ai?",
+      "contextVi": "Hỏi người đi cùng; 谁 chọn shéi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D48",
+      "tokens": [
+        221,
+        130,
+        78,
+        211,
+        214,
+        "。"
+      ],
+      "hanzi": "我明天和同学玩。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān hé tóngxué wán.",
+      "pinyinTeaching": "Wǒ míngtiān hé tóngxué wán.",
+      "meaningVi": "Ngày mai tôi chơi cùng bạn học.",
+      "contextVi": "Không tên thật.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D49",
+      "tokens": [
+        221,
+        130,
+        78,
+        156,
+        214,
+        "。"
+      ],
+      "hanzi": "我明天和朋友玩。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān hé péngyou wán.",
+      "pinyinTeaching": "Wǒ míngtiān hé péngyou wán.",
+      "meaningVi": "Ngày mai tôi chơi cùng bạn bè.",
+      "contextVi": "Không coi bạn/bạn học là hai loại loại trừ.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D50",
+      "tokens": [
+        221,
+        99,
+        108,
+        37,
+        "。"
+      ],
+      "hanzi": "我看了电影。",
+      "pinyinOrthographyCandidate": "Wǒ kànle diànyǐng.",
+      "pinyinTeaching": "Wǒ kàn le diànyǐng.",
+      "meaningVi": "Tôi đã xem phim.",
+      "contextVi": "Sự việc đã xảy ra trong cảnh; không biết ngày, nơi hoặc đánh giá. 了 động thái trước tân ngữ: dạng chính tả kànle, tách kàn le chỉ phục vụ chiếu token.",
+      "speechNoteVi": "GB/T 16159-2012: 了 động thái gắn động từ (kànle); pinyinTeaching giữ kàn le để chiếu token, không phải chính tả chuẩn thay thế. Không áp quy tắc này máy móc cho 了 cuối câu; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate-aspect-le-attached"
+    },
+    {
+      "id": "D51",
+      "tokens": [
+        221,
+        96,
+        37,
+        79,
+        73,
+        "，",
+        221,
+        13,
+        225,
+        99,
+        36,
+        "。"
+      ],
+      "hanzi": "我觉得电影很好看，我不喜欢看电视。",
+      "pinyinOrthographyCandidate": "Wǒ juéde diànyǐng hěn hǎokàn, wǒ bù xǐhuan kàn diànshì.",
+      "pinyinTeaching": "Wǒ juéde diànyǐng hěn hǎokàn, wǒ bù xǐhuan kàn diànshì.",
+      "meaningVi": "Tôi thấy bộ phim hay, tôi không thích xem ti vi.",
+      "contextVi": "Nhận xét một phim khác sở thích TV.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D52",
+      "tokens": [
+        146,
+        233,
+        78,
+        221,
+        167,
+        38,
+        99,
+        37,
+        115,
+        "？"
+      ],
+      "hanzi": "你想和我去电影院看电影吗？",
+      "pinyinOrthographyCandidate": "Nǐ xiǎng hé wǒ qù diànyǐngyuàn kàn diànyǐng ma?",
+      "pinyinTeaching": "Nǐ xiǎng hé wǒ qù diànyǐngyuàn kàn diànyǐng ma?",
+      "meaningVi": "Bạn muốn đi rạp xem phim cùng tôi không?",
+      "contextVi": "Lời mời; chưa xác nhận đi.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D53",
+      "tokens": [
+        221,
+        233,
+        78,
+        146,
+        167,
+        38,
+        99,
+        37,
+        "。"
+      ],
+      "hanzi": "我想和你去电影院看电影。",
+      "pinyinOrthographyCandidate": "Wǒ xiǎng hé nǐ qù diànyǐngyuàn kàn diànyǐng.",
+      "pinyinTeaching": "Wǒ xiǎng hé nǐ qù diànyǐngyuàn kàn diànyǐng.",
+      "meaningVi": "Tôi muốn đi rạp xem phim cùng bạn.",
+      "contextVi": "Đồng ý về ý muốn, chưa chốt giờ/đặt vé.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D54",
+      "tokens": [
+        260,
+        183,
+        108,
+        "。"
+      ],
+      "hanzi": "医生生病了。",
+      "pinyinOrthographyCandidate": "Yīshēng shēngbìng le.",
+      "pinyinTeaching": "Yīshēng shēngbìng le.",
+      "meaningVi": "Bác sĩ bị ốm rồi.",
+      "contextVi": "Người có nghề bác sĩ cũng có thể là người bệnh trong một cảnh khác.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D55",
+      "tokens": [
+        260,
+        130,
+        233,
+        167,
+        261,
+        100,
+        "。"
+      ],
+      "hanzi": "医生明天想去医院看病。",
+      "pinyinOrthographyCandidate": "Yīshēng míngtiān xiǎng qù yīyuàn kànbìng.",
+      "pinyinTeaching": "Yīshēng míngtiān xiǎng qù yīyuàn kànbìng.",
+      "meaningVi": "Ngày mai bác sĩ muốn đi bệnh viện khám bệnh.",
+      "contextVi": "Cùng người D54; cảnh người này muốn được khám cho chính mình, không mặc định nghề quyết định vai. Chỉ ý muốn.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D56",
+      "tokens": [
+        146,
+        94,
+        183,
+        108,
+        115,
+        "？"
+      ],
+      "hanzi": "你今天生病了吗？",
+      "pinyinOrthographyCandidate": "Nǐ jīntiān shēngbìng le ma?",
+      "pinyinTeaching": "Nǐ jīntiān shēngbìng le ma?",
+      "meaningVi": "Hôm nay bạn bị ốm à?",
+      "contextVi": "Câu hỏi thẻ giả định giới hạn hôm nay, tính đến lúc nói.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D57",
+      "tokens": [
+        221,
+        94,
+        122,
+        183,
+        "。"
+      ],
+      "hanzi": "我今天没有生病。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān méiyǒu shēngbìng.",
+      "pinyinTeaching": "Wǒ jīntiān méiyǒu shēngbìng.",
+      "meaningVi": "Hôm nay tôi không bị ốm.",
+      "contextVi": "Phủ định trong phạm vi hôm nay đến lúc nói; không suy cả đời hay ngày mai.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D58",
+      "tokens": [
+        146,
+        130,
+        182,
+        185,
+        167,
+        261,
+        "？"
+      ],
+      "hanzi": "你明天什么时候去医院？",
+      "pinyinOrthographyCandidate": "Nǐ míngtiān shénme shíhou qù yīyuàn?",
+      "pinyinTeaching": "Nǐ míngtiān shénme shíhou qù yīyuàn?",
+      "meaningVi": "Ngày mai bạn đi bệnh viện khi nào?",
+      "contextVi": "Hỏi mốc dự định đi, không giờ hẹn khám.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D59",
+      "tokens": [
+        221,
+        130,
+        167,
+        261,
+        99,
+        156,
+        "。"
+      ],
+      "hanzi": "我明天去医院看朋友。",
+      "pinyinOrthographyCandidate": "Wǒ míngtiān qù yīyuàn kàn péngyou.",
+      "pinyinTeaching": "Wǒ míngtiān qù yīyuàn kàn péngyou.",
+      "meaningVi": "Ngày mai tôi đến bệnh viện thăm bạn.",
+      "contextVi": "Đi để thăm bạn trong cảnh, không khẳng định chính mình hoặc bạn bị ốm, chưa thực hiện.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D60",
+      "tokens": [
+        221,
+        232,
+        79,
+        71,
+        "。"
+      ],
+      "hanzi": "我现在很好。",
+      "pinyinOrthographyCandidate": "Wǒ xiànzài hěn hǎo.",
+      "pinyinTeaching": "Wǒ xiànzài hěn hǎo.",
+      "meaningVi": "Bây giờ tôi thấy ổn.",
+      "contextVi": "Lời tự báo trong cảnh thăm hỏi; không khẳng định đã khỏi bệnh hay kết quả điều trị.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D61",
+      "tokens": [
+        221,
+        225,
+        18,
+        59,
+        "，",
+        221,
+        253,
+        225,
+        99,
+        36,
+        "。"
+      ],
+      "hanzi": "我喜欢唱歌，我也喜欢看电视。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan chàng gē, wǒ yě xǐhuan kàn diànshì.",
+      "pinyinTeaching": "Wǒ xǐhuan chàng gē, wǒ yě xǐhuan kàn diànshì.",
+      "meaningVi": "Tôi thích hát, tôi cũng thích xem ti vi.",
+      "contextVi": "Hai sở thích cùng tồn tại; không suy sở thích nào mạnh hơn.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D62",
+      "tokens": [
+        221,
+        225,
+        99,
+        37,
+        "，",
+        94,
+        122,
+        99,
+        37,
+        "。"
+      ],
+      "hanzi": "我喜欢看电影，今天没有看电影。",
+      "pinyinOrthographyCandidate": "Wǒ xǐhuan kàn diànyǐng, jīntiān méiyǒu kàn diànyǐng.",
+      "pinyinTeaching": "Wǒ xǐhuan kàn diànyǐng, jīntiān méiyǒu kàn diànyǐng.",
+      "meaningVi": "Tôi thích xem phim, hôm nay chưa xem phim.",
+      "contextVi": "Phủ định đến lúc nói trong ngày; sở thích không đồng nghĩa hành động đã diễn ra.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D63",
+      "tokens": [
+        279,
+        89,
+        259,
+        79,
+        73,
+        "。"
+      ],
+      "hanzi": "这件衣服很好看。",
+      "pinyinOrthographyCandidate": "Zhè jiàn yīfu hěn hǎokàn.",
+      "pinyinTeaching": "Zhè jiàn yīfu hěn hǎokàn.",
+      "meaningVi": "Món quần áo này đẹp.",
+      "contextVi": "Đánh giá hình thức món đồ trong cảnh, không biết giá hoặc chất lượng.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; thanh gốc ứng viên, chưa audio.",
+      "lineKind": "utterance",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        261
+      ],
+      "hanzi": "医院",
+      "pinyinOrthographyCandidate": "Yīyuàn",
+      "pinyinTeaching": "Yīyuàn",
+      "meaningVi": "Bệnh viện",
+      "contextVi": "Nhãn địa điểm giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R02",
+      "tokens": [
+        260
+      ],
+      "hanzi": "医生",
+      "pinyinOrthographyCandidate": "Yīshēng",
+      "pinyinTeaching": "Yīshēng",
+      "meaningVi": "Bác sĩ",
+      "contextVi": "Nhãn nghề giả định.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R03",
+      "tokens": [
+        100,
+        "：",
+        130,
+        275,
+        2,
+        33
+      ],
+      "hanzi": "看病：明天早上八点",
+      "pinyinOrthographyCandidate": "Kànbìng: míngtiān zǎoshang bā diǎn",
+      "pinyinTeaching": "Kànbìng: míngtiān zǎoshang bā diǎn",
+      "meaningVi": "Khám bệnh: 8 giờ sáng mai",
+      "contextVi": "Nhãn kế hoạch cá nhân giả định độc lập với R01/R02, không giờ hẹn khám chính thức.",
+      "speechNoteVi": "Giữ dạng viết liền theo PDF; ứng viên, chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R04",
+      "tokens": [
+        99,
+        37,
+        "：",
+        130,
+        229,
+        173,
+        33
+      ],
+      "hanzi": "看电影：明天下午三点",
+      "pinyinOrthographyCandidate": "Kàn diànyǐng: míngtiān xiàwǔ sān diǎn",
+      "pinyinTeaching": "Kàn diànyǐng: míngtiān xiàwǔ sān diǎn",
+      "meaningVi": "Xem phim: 3 giờ chiều mai",
+      "contextVi": "Mốc hoạt động trong phiếu kế hoạch, không giờ chiếu.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R05",
+      "tokens": [
+        38
+      ],
+      "hanzi": "电影院",
+      "pinyinOrthographyCandidate": "Diànyǐngyuàn",
+      "pinyinTeaching": "Diànyǐngyuàn",
+      "meaningVi": "Rạp chiếu phim",
+      "contextVi": "Địa điểm của R04–R05.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R06",
+      "tokens": [
+        18,
+        59,
+        "：",
+        94,
+        217,
+        160,
+        33
+      ],
+      "hanzi": "唱歌：今天晚上七点",
+      "pinyinOrthographyCandidate": "Chàng gē: jīntiān wǎnshang qī diǎn",
+      "pinyinTeaching": "Chàng gē: jīntiān wǎnshang qī diǎn",
+      "meaningVi": "Hát: 7 giờ tối nay",
+      "contextVi": "Mốc hoạt động trong phiếu khác.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R07",
+      "tokens": [
+        250
+      ],
+      "hanzi": "学校",
+      "pinyinOrthographyCandidate": "Xuéxiào",
+      "pinyinTeaching": "Xuéxiào",
+      "meaningVi": "Trường học",
+      "contextVi": "Địa điểm của R06–R07.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "R08",
+      "tokens": [
+        36
+      ],
+      "hanzi": "电视",
+      "pinyinOrthographyCandidate": "Diànshì",
+      "pinyinTeaching": "Diànshì",
+      "meaningVi": "Ti vi",
+      "contextVi": "Nhãn độc lập nhận diện ti vi; không suy ai xem hoặc chương trình.",
+      "speechNoteVi": "Thanh gốc ứng viên; chưa audio.",
+      "lineKind": "guided-label",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "targetOfficialNumber": 12,
+      "stemVi": "Chọn mục bìng chỉ bệnh hoặc bị bệnh.",
+      "options": [
+        "病",
+        "生病",
+        "医院"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Bệnh; bị bệnh. Danh từ 这是什么病？ chỉ câu hỏi ngôn ngữ giả định, không chẩn đoán. Động từ 我病了 tự báo ốm; không cho biết bệnh gì/mức độ.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q02",
+      "targetOfficialNumber": 100,
+      "stemVi": "Chọn mục kànbìng chỉ việc đi khám hoặc bác sĩ khám bệnh.",
+      "options": [
+        "生病",
+        "看病",
+        "医生"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Đi khám bệnh; khám bệnh cho người bệnh. 看病 có hai vai; CEDICT/MOE xác nhận. E02 người muốn đi khám; D06 bác sĩ đang khám người khác trong cảnh; D54/D55 cùng bác sĩ bị ốm và muốn được khám. Chủ ngữ là bác sĩ không tự quyết định nghĩa. MOE kàn bìng; PDF kànbìng, giữ ứng viên, không kết luận chính tả chung.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q03",
+      "targetOfficialNumber": 183,
+      "stemVi": "Chọn mục shēngbìng chỉ bị ốm.",
+      "options": [
+        "医院",
+        "看病",
+        "生病"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Bị ốm, mắc bệnh. 生病了 tự báo ốm, không suy bệnh cụ thể, thời gian hay nguyên nhân. MOE shēng bìng; giữ shēngbìng theo PDF.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q04",
+      "targetOfficialNumber": 260,
+      "stemVi": "Chọn danh từ yīshēng chỉ bác sĩ.",
+      "options": [
+        "医生",
+        "医院",
+        "老师"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Bác sĩ. 是医生 nói nghề; 找医生 muốn gặp bác sĩ không chứng minh đã khám. Không suy chuyên khoa/giới tính.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q05",
+      "targetOfficialNumber": 261,
+      "stemVi": "Chọn danh từ yīyuàn chỉ bệnh viện.",
+      "options": [
+        "学校",
+        "医院",
+        "医生"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Bệnh viện. 去医院 chỉ đích; 去医院看病 thêm mục đích, không suy nhập viện/kết quả.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q06",
+      "targetOfficialNumber": 185,
+      "stemVi": "Chọn danh từ shíhou chỉ lúc, thời điểm.",
+      "options": [
+        "今天",
+        "时间",
+        "时候"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Lúc, thời điểm. 什么时候 hỏi thời điểm; X 的时候 nêu lúc/khoảng thời gian gắn với X, không tự xác định thời lượng. 我生病/他生病 là cấu trúc chủ–vị bên trong cụm thời gian. 汉典 tiêu đề shí hòu, giải nghĩa shíhou; giữ PDF/CEDICT shíhou, không suy 候 luôn thanh nhẹ.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q07",
+      "targetOfficialNumber": 18,
+      "stemVi": "Chọn động từ chàng chỉ hát.",
+      "options": [
+        "唱",
+        "听",
+        "看"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Hát. 唱歌 gồm 唱 + 歌, chàng gē trong mẫu; không suy hát hay, không luyện nghĩa hô.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q08",
+      "targetOfficialNumber": 59,
+      "stemVi": "Chọn danh từ gē chỉ bài hát.",
+      "options": [
+        "书",
+        "歌",
+        "电影"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Bài hát. 听歌 nghe bài hát, 唱歌 hát; không đưa 首/支 ngoài phạm vi. 歌很好听 đánh giá âm thanh, không tên bài.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q09",
+      "targetOfficialNumber": 36,
+      "stemVi": "Chọn danh từ diànshì chỉ ti vi/truyền hình.",
+      "options": [
+        "电脑",
+        "电影",
+        "电视"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Ti vi; truyền hình. 看电视 xem truyền hình, không đồng nghĩa 看电影; có thể xem phim trên TV, không suy chương trình/thiết bị cụ thể.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q10",
+      "targetOfficialNumber": 37,
+      "stemVi": "Chọn danh từ diànyǐng chỉ phim.",
+      "options": [
+        "电影",
+        "电视",
+        "电影院"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Phim, điện ảnh. 看电影 xem phim, chưa biết ở rạp hay nhà. Không thêm lượng từ 部.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q11",
+      "targetOfficialNumber": 38,
+      "stemVi": "Chọn danh từ diànyǐngyuàn chỉ rạp chiếu phim.",
+      "options": [
+        "医院",
+        "电影院",
+        "电影"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Rạp chiếu phim. 去电影院看电影 nêu địa điểm và mục đích, không chứng minh mua vé/xem. Không thêm từ vé ngoài cấp.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q12",
+      "targetOfficialNumber": 73,
+      "stemVi": "Chọn tính từ hǎokàn nhận xét hình thức hoặc nội dung xem.",
+      "options": [
+        "好吃",
+        "好听",
+        "好看"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Đẹp mắt; hay, đáng xem. 这件衣服很好看 (D63) đánh giá hình thức; E12 đánh giá bộ phim được nói tới. 汉典 mục giải nghĩa hǎokàn và tiêu đề hǎo kàn; giữ theo PDF. Không suy chất lượng, giá hoặc sở thích mọi phim.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q13",
+      "targetOfficialNumber": 74,
+      "stemVi": "Chọn tính từ hǎotīng chỉ âm thanh dễ nghe.",
+      "options": [
+        "好听",
+        "好看",
+        "好玩儿"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "Hay, dễ nghe. 歌好听 đánh giá âm thanh bài hát, không suy người nói thích hát hoặc có khả năng hát. 汉典 mục giải nghĩa hǎotīng, tiêu đề hǎo tīng; giữ theo PDF. Không mở các nghĩa khác.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q14",
+      "targetOfficialNumber": 75,
+      "stemVi": "Chọn tính từ hǎowánr chỉ thú vị/vui.",
+      "options": [
+        "好看",
+        "好玩儿",
+        "好听"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "Vui, thú vị. 这里好玩儿 đánh giá trải nghiệm/địa điểm trong cảnh; 儿 hóa gắn r vào âm tiết wán, không thêm âm tiết ér. PDF và phần giải nghĩa 汉典 hǎowánr, tiêu đề 汉典 hǎo wán ér; CEDICT hao3 wan2 r5. Giữ hǎowánr, không đánh giá phát âm bằng chính tả.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q15",
+      "targetOfficialNumber": 214,
+      "stemVi": "Chọn động từ wán chỉ vui chơi.",
+      "options": [
+        "看",
+        "唱",
+        "玩"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "Chơi, vui chơi. 和朋友玩 chơi cùng bạn, không suy trò chơi cụ thể. CEDICT có Taiwan wan4 và biến thể; chỉ wán theo PDF. Không học nghĩa đồ cổ.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    }
+  ],
+  "lessons": [
+    {
+      "planId": "P29",
+      "titleVi": "Bệnh và thăm hỏi",
+      "wordNos": [
+        12,
+        100,
+        183,
+        260,
+        261,
+        185
+      ],
+      "exampleIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 14,
+          "hanzi": "病",
+          "pinyinContext": "bìng (病/生病)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh; không suy mọi âm/nghĩa; không chữ viết chung mới."
+        },
+        {
+          "recognitionNo": 71,
+          "hanzi": "候",
+          "pinyinContext": "hou (时候)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh; không suy mọi âm/nghĩa; không chữ viết chung mới."
+        },
+        {
+          "recognitionNo": 214,
+          "hanzi": "医",
+          "pinyinContext": "yī (医生/医院)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh; không suy mọi âm/nghĩa; không chữ viết chung mới."
+        },
+        {
+          "recognitionNo": 224,
+          "hanzi": "院",
+          "pinyinContext": "yuàn (医院)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh; không suy mọi âm/nghĩa; không chữ viết chung mới."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-387-04"
+        ],
+        "noteVi": "R1-387-04 主谓短语 theo PDF387. 我生病/他生病 là phần chủ–vị nằm trước 的时候; toàn cụm chỉ thời gian. Câu độc lập có thể cũng có chủ–vị; không gọi mọi câu là một cụm thời gian. Đây là cách biên soạn, PDF không cho ví dụ cụ thể."
+      },
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04",
+        "GC05",
+        "GC06"
+      ],
+      "additionalPracticeLineIds": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23",
+        "D54",
+        "D55",
+        "D56",
+        "D57",
+        "D58",
+        "D59",
+        "D60"
+      ],
+      "readingLineIds": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "readingCardIds": [
+        "P29-R-A",
+        "P29-R-B",
+        "P29-R-C",
+        "P29-R-D",
+        "P29-R-E",
+        "P29-R-F",
+        "P29-R-G",
+        "P29-R-H",
+        "P29-R-I"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "D01",
+          "D02",
+          "D03",
+          "D04",
+          "D05",
+          "D06",
+          "D07",
+          "D08",
+          "D09",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D14",
+          "D15",
+          "D16",
+          "D17",
+          "D18",
+          "D19",
+          "D20",
+          "D21",
+          "D22",
+          "D23",
+          "D54",
+          "D55",
+          "D56",
+          "D57",
+          "D58",
+          "D59",
+          "D60"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Đóng vai báo ốm/thăm hỏi, ý muốn đi khám, giờ dự định đi; dùng cụm chủ–vị trong mốc 时候. Không hỏi dữ liệu sức khỏe thật.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P29-C1",
+        "P29-C2",
+        "P29-C3",
+        "P29-C4",
+        "P29-C5",
+        "P29-C6",
+        "P29-C7",
+        "P29-C8",
+        "P29-C9"
+      ]
+    },
+    {
+      "planId": "P30",
+      "titleVi": "Giải trí và sở thích",
+      "wordNos": [
+        18,
+        59,
+        36,
+        37,
+        38,
+        73,
+        74,
+        75,
+        214
+      ],
+      "exampleIds": [
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "questionIds": [
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 19,
+          "hanzi": "唱",
+          "pinyinContext": "chàng",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh; không suy mọi âm/nghĩa; không chữ viết chung mới."
+        },
+        {
+          "recognitionNo": 52,
+          "hanzi": "歌",
+          "pinyinContext": "gē",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh; không suy mọi âm/nghĩa; không chữ viết chung mới."
+        },
+        {
+          "recognitionNo": 161,
+          "hanzi": "视",
+          "pinyinContext": "shì (电视)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh; không suy mọi âm/nghĩa; không chữ viết chung mới."
+        },
+        {
+          "recognitionNo": 181,
+          "hanzi": "玩",
+          "pinyinContext": "wán",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh; không suy mọi âm/nghĩa; không chữ viết chung mới."
+        },
+        {
+          "recognitionNo": 218,
+          "hanzi": "影",
+          "pinyinContext": "yǐng (电影/电影院)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "Nhận đọc trong từ/cảnh; không suy mọi âm/nghĩa; không chữ viết chung mới."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [],
+        "noteVi": "Không checkpoint mới; ôn động-tân, sở thích, thời gian, phương thức/mục đích, tính từ vị ngữ."
+      },
+      "grammarCheckIds": [],
+      "additionalPracticeLineIds": [
+        "D24",
+        "D25",
+        "D26",
+        "D27",
+        "D28",
+        "D29",
+        "D30",
+        "D31",
+        "D32",
+        "D33",
+        "D34",
+        "D35",
+        "D36",
+        "D37",
+        "D38",
+        "D39",
+        "D40",
+        "D41",
+        "D42",
+        "D43",
+        "D44",
+        "D45",
+        "D46",
+        "D47",
+        "D48",
+        "D49",
+        "D50",
+        "D51",
+        "D52",
+        "D53",
+        "D61",
+        "D62",
+        "D63"
+      ],
+      "readingLineIds": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
+      "readingCardIds": [
+        "P30-R-A",
+        "P30-R-B",
+        "P30-R-C",
+        "P30-R-D",
+        "P30-R-E",
+        "P30-R-F",
+        "P30-R-G",
+        "P30-R-H",
+        "P30-R-I",
+        "P30-R-J"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E07",
+          "E08",
+          "E09",
+          "E10",
+          "E11",
+          "E12",
+          "E13",
+          "E14",
+          "E15",
+          "D24",
+          "D25",
+          "D26",
+          "D27",
+          "D28",
+          "D29",
+          "D30",
+          "D31",
+          "D32",
+          "D33",
+          "D34",
+          "D35",
+          "D36",
+          "D37",
+          "D38",
+          "D39",
+          "D40",
+          "D41",
+          "D42",
+          "D43",
+          "D44",
+          "D45",
+          "D46",
+          "D47",
+          "D48",
+          "D49",
+          "D50",
+          "D51",
+          "D52",
+          "D53",
+          "D61",
+          "D62",
+          "D63"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Nói sở thích, hỏi kế hoạch giải trí, nhận xét phim/bài hát/nơi chơi và đọc nhãn kế hoạch giả định.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "contrastIds": [
+        "P30-C1",
+        "P30-C2",
+        "P30-C3",
+        "P30-C4",
+        "P30-C5",
+        "P30-C6",
+        "P30-C7",
+        "P30-C8",
+        "P30-C9"
+      ]
+    }
+  ],
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-387-04",
+      "lineId": "D17",
+      "promptVi": "Trong 我生病的时候, phần chủ–vị là gì?",
+      "expectedVi": "我 chủ thể, 生病 vị ngữ. 我生病 là cấu trúc chủ–vị; cả 我生病的时候 là phần thời gian qua 的时候, không đồng nhất với câu hoàn chỉnh.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-387-04",
+      "lineId": "D18",
+      "promptVi": "Trong 他生病的时候, ai bị ốm?",
+      "expectedVi": "他 bị ốm; 他生病 là chủ–vị bên trong phần thời gian, chủ thể vế sau là 我.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-387-04",
+      "lineId": "D17",
+      "promptVi": "Lúc nào mẹ đến thăm?",
+      "expectedVi": "我生病的时候; không có ngày/giờ cụ thể.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC04",
+      "checkpointId": "R1-387-04",
+      "lineId": "D18",
+      "promptVi": "Phần nào chỉ lúc và phần nào là việc chính?",
+      "expectedVi": "他生病的时候 chỉ lúc; 我去看他了 là việc chính trong hồi tưởng.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC05",
+      "checkpointId": "R1-387-04",
+      "lineId": "E03",
+      "promptVi": "他今天生病了 là câu hay phần thời gian có 的时候?",
+      "expectedVi": "Là câu báo sự việc trong cảnh; 他 chủ ngữ, 今天 thời gian, 生病了 vị ngữ; khác cụm 他生病 trong D18.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC06",
+      "checkpointId": "R1-387-04",
+      "lineId": "D12",
+      "promptVi": "这是什么病？ có chứa cụm thời gian kiểu 我生病的时候 không?",
+      "expectedVi": "Không. Đây vẫn là câu chủ–vị nghi vấn (这 + 是什么病), không có cụm thời gian 的时候. Chỉ nhận diện 病 danh từ, không suy chẩn đoán.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    }
+  ],
+  "transferCards": [
+    {
+      "id": "P29-X1",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "illness",
+        "questionLineIds": [
+          "D56"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "illness",
+        "ill": true
+      },
+      "fact": {
+        "kind": "illness",
+        "ill": true
+      },
+      "modelLineIds": [
+        "D14"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai giả định; hỏi tình hình hôm nay tính đến lúc nói, không hỏi sức khỏe thật."
+      }
+    },
+    {
+      "id": "P29-X2",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "illness",
+        "questionLineIds": [
+          "D56"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "illness",
+        "ill": false
+      },
+      "fact": {
+        "kind": "illness",
+        "ill": false
+      },
+      "modelLineIds": [
+        "D57"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai giả định; hỏi tình hình hôm nay tính đến lúc nói, không hỏi sức khỏe thật."
+      }
+    },
+    {
+      "id": "P29-X3",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "care-intent",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "care-intent",
+        "wantsVisitDoctor": true
+      },
+      "fact": {
+        "kind": "care-intent",
+        "wantsVisitDoctor": true
+      },
+      "modelLineIds": [
+        "D05"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ ý muốn đi khám; không phải khuyên từ chối điều trị."
+      }
+    },
+    {
+      "id": "P29-X4",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "care-intent",
+        "questionLineIds": [
+          "D03"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "care-intent",
+        "wantsVisitDoctor": false
+      },
+      "fact": {
+        "kind": "care-intent",
+        "wantsVisitDoctor": false
+      },
+      "modelLineIds": [
+        "D04"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ ý muốn đi khám; không phải khuyên từ chối điều trị."
+      }
+    },
+    {
+      "id": "P29-X5",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "current-place",
+        "questionLineIds": [
+          "D08"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "current-place",
+        "currentLocation": "医院"
+      },
+      "fact": {
+        "kind": "current-place",
+        "currentLocation": "医院"
+      },
+      "modelLineIds": [
+        "D07"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai liên lạc; B giữ vị trí giả định, không suy mục đích."
+      }
+    },
+    {
+      "id": "P29-X6",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "current-place",
+        "questionLineIds": [
+          "D08"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "current-place",
+        "currentLocation": "家"
+      },
+      "fact": {
+        "kind": "current-place",
+        "currentLocation": "家"
+      },
+      "modelLineIds": [
+        "D09"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hai vai liên lạc; B giữ vị trí giả định, không suy mục đích."
+      }
+    },
+    {
+      "id": "P29-X7",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "hospital-plan",
+        "questionLineIds": [
+          "D58"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "hospital-plan",
+        "planTime24": "08:00"
+      },
+      "fact": {
+        "kind": "hospital-plan",
+        "planTime24": "08:00"
+      },
+      "modelLineIds": [
+        "D10"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B dự định đi bệnh viện ngày mai; A hỏi mốc dự định đi, không phải giờ đến hoặc hẹn khám."
+      }
+    },
+    {
+      "id": "P29-X8",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "hospital-plan",
+        "questionLineIds": [
+          "D58"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "hospital-plan",
+        "planTime24": "15:00"
+      },
+      "fact": {
+        "kind": "hospital-plan",
+        "planTime24": "15:00"
+      },
+      "modelLineIds": [
+        "D11"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B dự định đi bệnh viện ngày mai; A hỏi mốc dự định đi, không phải giờ đến hoặc hẹn khám."
+      }
+    },
+    {
+      "id": "P29-X9",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "occupation",
+        "questionLineIds": [
+          "D19"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "occupation",
+        "isDoctor": true
+      },
+      "fact": {
+        "kind": "occupation",
+        "isDoctor": true
+      },
+      "modelLineIds": [
+        "D20"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Vai giả định; hỏi có phải bác sĩ không."
+      }
+    },
+    {
+      "id": "P29-X10",
+      "planId": "P29",
+      "askerPrivate": {
+        "kind": "occupation",
+        "questionLineIds": [
+          "D19"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "occupation",
+        "isDoctor": false
+      },
+      "fact": {
+        "kind": "occupation",
+        "isDoctor": false
+      },
+      "modelLineIds": [
+        "D21"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Vai giả định; hỏi có phải bác sĩ không."
+      }
+    },
+    {
+      "id": "P30-X1",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "hobby",
+        "questionLineIds": [
+          "D24"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "hobby",
+        "preferredActivity": "唱歌"
+      },
+      "fact": {
+        "kind": "hobby",
+        "preferredActivity": "唱歌"
+      },
+      "modelLineIds": [
+        "E07"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "A hỏi mở; B giữ một hoạt động cần nói trong vai. Có thể thích nhiều hoạt động; không chấm sở thích loại trừ."
+      }
+    },
+    {
+      "id": "P30-X2",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "hobby",
+        "questionLineIds": [
+          "D24"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "hobby",
+        "preferredActivity": "看电视"
+      },
+      "fact": {
+        "kind": "hobby",
+        "preferredActivity": "看电视"
+      },
+      "modelLineIds": [
+        "D25"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "A hỏi mở; B giữ một hoạt động cần nói trong vai. Có thể thích nhiều hoạt động; không chấm sở thích loại trừ."
+      }
+    },
+    {
+      "id": "P30-X3",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "sing-preference",
+        "questionLineIds": [
+          "D26"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "sing-preference",
+        "likesSinging": true
+      },
+      "fact": {
+        "kind": "sing-preference",
+        "likesSinging": true
+      },
+      "modelLineIds": [
+        "E07"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hỏi sở thích, không khả năng hát."
+      }
+    },
+    {
+      "id": "P30-X4",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "sing-preference",
+        "questionLineIds": [
+          "D26"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "sing-preference",
+        "likesSinging": false
+      },
+      "fact": {
+        "kind": "sing-preference",
+        "likesSinging": false
+      },
+      "modelLineIds": [
+        "D27"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hỏi sở thích, không khả năng hát."
+      }
+    },
+    {
+      "id": "P30-X5",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "film-preference",
+        "questionLineIds": [
+          "D28"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "film-preference",
+        "likesFilms": true
+      },
+      "fact": {
+        "kind": "film-preference",
+        "likesFilms": true
+      },
+      "modelLineIds": [
+        "D29"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hỏi sở thích, không hỏi đã xem."
+      }
+    },
+    {
+      "id": "P30-X6",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "film-preference",
+        "questionLineIds": [
+          "D28"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "film-preference",
+        "likesFilms": false
+      },
+      "fact": {
+        "kind": "film-preference",
+        "likesFilms": false
+      },
+      "modelLineIds": [
+        "D30"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Hỏi sở thích, không hỏi đã xem."
+      }
+    },
+    {
+      "id": "P30-X7",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "tomorrow-plan",
+        "questionLineIds": [
+          "D31"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "tomorrow-plan",
+        "wantedActivity": "看电影"
+      },
+      "fact": {
+        "kind": "tomorrow-plan",
+        "wantedActivity": "看电影"
+      },
+      "modelLineIds": [
+        "E10"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ một hoạt động muốn nêu cho ngày mai; không phải lựa chọn độc quyền, chưa thực hiện."
+      }
+    },
+    {
+      "id": "P30-X8",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "tomorrow-plan",
+        "questionLineIds": [
+          "D31"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "tomorrow-plan",
+        "wantedActivity": "唱歌"
+      },
+      "fact": {
+        "kind": "tomorrow-plan",
+        "wantedActivity": "唱歌"
+      },
+      "modelLineIds": [
+        "D32"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ một hoạt động muốn nêu cho ngày mai; không phải lựa chọn độc quyền, chưa thực hiện."
+      }
+    },
+    {
+      "id": "P30-X9",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "cinema-plan",
+        "questionLineIds": [
+          "D33"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "cinema-plan",
+        "planTime24": "15:00"
+      },
+      "fact": {
+        "kind": "cinema-plan",
+        "planTime24": "15:00"
+      },
+      "modelLineIds": [
+        "D34"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng ngày mai; B giữ mốc đi, không giờ chiếu."
+      }
+    },
+    {
+      "id": "P30-X10",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "cinema-plan",
+        "questionLineIds": [
+          "D33"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "cinema-plan",
+        "planTime24": "19:00"
+      },
+      "fact": {
+        "kind": "cinema-plan",
+        "planTime24": "19:00"
+      },
+      "modelLineIds": [
+        "D35"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng ngày mai; B giữ mốc đi, không giờ chiếu."
+      }
+    },
+    {
+      "id": "P30-X11",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "film-place",
+        "questionLineIds": [
+          "D36"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "film-place",
+        "place": "家"
+      },
+      "fact": {
+        "kind": "film-place",
+        "place": "家"
+      },
+      "modelLineIds": [
+        "D37"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ nơi xem ngày mai, không suy đã xem."
+      }
+    },
+    {
+      "id": "P30-X12",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "film-place",
+        "questionLineIds": [
+          "D36"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "film-place",
+        "place": "电影院"
+      },
+      "fact": {
+        "kind": "film-place",
+        "place": "电影院"
+      },
+      "modelLineIds": [
+        "D38"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ nơi xem ngày mai, không suy đã xem."
+      }
+    },
+    {
+      "id": "P30-X13",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "film-opinion",
+        "questionLineIds": [
+          "D39"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "film-opinion",
+        "opinion": "好看"
+      },
+      "fact": {
+        "kind": "film-opinion",
+        "opinion": "好看"
+      },
+      "modelLineIds": [
+        "E12"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng phim giả định, B giữ nhận xét chủ quan."
+      }
+    },
+    {
+      "id": "P30-X14",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "film-opinion",
+        "questionLineIds": [
+          "D39"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "film-opinion",
+        "opinion": "不好看"
+      },
+      "fact": {
+        "kind": "film-opinion",
+        "opinion": "不好看"
+      },
+      "modelLineIds": [
+        "D40"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng phim giả định, B giữ nhận xét chủ quan."
+      }
+    },
+    {
+      "id": "P30-X15",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "song-opinion",
+        "questionLineIds": [
+          "D41"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "song-opinion",
+        "opinion": "好听"
+      },
+      "fact": {
+        "kind": "song-opinion",
+        "opinion": "好听"
+      },
+      "modelLineIds": [
+        "E13"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng bài hát giả định, B giữ nhận xét chủ quan."
+      }
+    },
+    {
+      "id": "P30-X16",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "song-opinion",
+        "questionLineIds": [
+          "D41"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "song-opinion",
+        "opinion": "不好听"
+      },
+      "fact": {
+        "kind": "song-opinion",
+        "opinion": "不好听"
+      },
+      "modelLineIds": [
+        "D42"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng bài hát giả định, B giữ nhận xét chủ quan."
+      }
+    },
+    {
+      "id": "P30-X17",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "place-opinion",
+        "questionLineIds": [
+          "D43"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "place-opinion",
+        "opinion": "好玩儿"
+      },
+      "fact": {
+        "kind": "place-opinion",
+        "opinion": "好玩儿"
+      },
+      "modelLineIds": [
+        "E14"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng nơi giả định, B giữ nhận xét chủ quan."
+      }
+    },
+    {
+      "id": "P30-X18",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "place-opinion",
+        "questionLineIds": [
+          "D43"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "place-opinion",
+        "opinion": "不好玩儿"
+      },
+      "fact": {
+        "kind": "place-opinion",
+        "opinion": "不好玩儿"
+      },
+      "modelLineIds": [
+        "D44"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương chấp nhận. Không thu thông tin sức khỏe, địa chỉ, nghề hoặc sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "Cùng nơi giả định, B giữ nhận xét chủ quan."
+      }
+    },
+    {
+      "id": "P30-X19",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "hobby-combination",
+        "questionLineIds": [
+          "D24"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "hobby-combination",
+        "activitiesToMention": [
+          "唱歌",
+          "看电视"
+        ]
+      },
+      "fact": {
+        "kind": "hobby-combination",
+        "activitiesToMention": [
+          "唱歌",
+          "看电视"
+        ]
+      },
+      "modelLineIds": [
+        "D61"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương được chấp nhận, không thu sức khỏe/sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ hai hoạt động muốn nêu; câu hỏi mở, thứ tự không quan trọng, không suy không thích hoạt động khác."
+      }
+    },
+    {
+      "id": "P30-X20",
+      "planId": "P30",
+      "askerPrivate": {
+        "kind": "hobby-combination",
+        "questionLineIds": [
+          "D24"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "hobby-combination",
+        "activitiesToMention": [
+          "看电影",
+          "听歌"
+        ]
+      },
+      "fact": {
+        "kind": "hobby-combination",
+        "activitiesToMention": [
+          "看电影",
+          "听歌"
+        ]
+      },
+      "modelLineIds": [
+        "D29",
+        "E08"
+      ],
+      "openResponse": true,
+      "noteVi": "Vai giả định; đáp tương đương được chấp nhận, không thu sức khỏe/sở thích thật.",
+      "scorePolicy": "none",
+      "sharedScene": {
+        "contextVi": "B giữ hai hoạt động muốn nêu; câu hỏi mở, thứ tự không quan trọng, không suy không thích hoạt động khác."
+      }
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "hideModelsUntilAttempt": true,
+    "showBeforeAnswer": [
+      "askerPrivate",
+      "sharedScene"
+    ],
+    "hideBeforeAnswer": [
+      "responderPrivate",
+      "fact",
+      "modelLineIds",
+      "expected"
+    ],
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "instructionsVi": "Cùng câu hỏi/cảnh, B giữ dữ kiện riêng; mẫu sau lượt. Đáp tương đương chấp nhận. Không thu bệnh thật, chẩn đoán, địa chỉ, nghề, kế hoạch hoặc sở thích thật. Mốc 24h có buổi rõ. R2 hỏi rõ hôm nay/ ngày mai trong thẻ; hai sở thích không loại trừ, có thể trả lời cùng câu hoặc nhiều câu."
+  },
+  "readingCards": [
+    {
+      "id": "P29-R-A",
+      "planId": "P29",
+      "speaker": "A/B",
+      "lineIds": [
+        "D56",
+        "D14"
+      ],
+      "facts": {
+        "ill": true,
+        "day": "今天"
+      },
+      "contextVi": "Hai vai nói chuyện trong cảnh giả định, hỏi trong ngày.",
+      "reviewNoteVi": "Không tên bệnh/triệu chứng.",
+      "speakerByLine": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P29-R-B",
+      "planId": "P29",
+      "speaker": "A",
+      "lineIds": [
+        "E02"
+      ],
+      "facts": {
+        "wantsVisitDoctor": true,
+        "destination": "医院"
+      },
+      "contextVi": "A nói một ý muốn giả định.",
+      "reviewNoteVi": "Chưa xác nhận đã đi/được khám.",
+      "speakerByLine": [
+        "A"
+      ]
+    },
+    {
+      "id": "P29-R-C",
+      "planId": "P29",
+      "speaker": "A/B",
+      "lineIds": [
+        "D58",
+        "D10"
+      ],
+      "facts": {
+        "day": "明天",
+        "planTime24": "08:00",
+        "destination": "医院"
+      },
+      "contextVi": "Hai vai trao đổi kế hoạch của B.",
+      "reviewNoteVi": "Không phải giờ hẹn khám hoặc giờ đến.",
+      "speakerByLine": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P29-R-D",
+      "planId": "P29",
+      "speaker": "A",
+      "lineIds": [
+        "D17"
+      ],
+      "facts": {
+        "illPerson": "我",
+        "visitor": "妈妈"
+      },
+      "contextVi": "A kể lại một việc trong vai giả định.",
+      "reviewNoteVi": "Không ngày cụ thể/tên bệnh.",
+      "speakerByLine": [
+        "A"
+      ]
+    },
+    {
+      "id": "P29-R-E",
+      "planId": "P29",
+      "speaker": "A",
+      "lineIds": [
+        "D06"
+      ],
+      "facts": {
+        "actor": "医生",
+        "activity": "看病",
+        "inProgress": true
+      },
+      "contextVi": "A nói về một bác sĩ đang làm nhiệm vụ.",
+      "reviewNoteVi": "Không biết người bệnh hoặc kết quả.",
+      "speakerByLine": [
+        "A"
+      ]
+    },
+    {
+      "id": "P29-R-F",
+      "planId": "P29",
+      "speaker": "Phiếu giả định",
+      "lineIds": [
+        "R02",
+        "R01"
+      ],
+      "facts": {
+        "occupationLabel": "医生",
+        "placeLabel": "医院"
+      },
+      "contextVi": "Hai nhãn nhận diện độc lập, không chung hồ sơ/bác sĩ.",
+      "reviewNoteVi": "Không suy lịch làm bác sĩ hoặc quan hệ giữa nhãn.",
+      "displayKind": "guided-activity-labels",
+      "labelRows": [
+        [
+          "R02"
+        ],
+        [
+          "R01"
+        ]
+      ]
+    },
+    {
+      "id": "P30-R-A",
+      "planId": "P30",
+      "speaker": "A",
+      "lineIds": [
+        "D45"
+      ],
+      "facts": {
+        "likesSinging": false,
+        "likesListeningSongs": true
+      },
+      "contextVi": "A nói về hai hoạt động.",
+      "reviewNoteVi": "Không suy có biết hát.",
+      "speakerByLine": [
+        "A"
+      ]
+    },
+    {
+      "id": "P30-R-B",
+      "planId": "P30",
+      "speaker": "A/B",
+      "lineIds": [
+        "D36",
+        "D38"
+      ],
+      "facts": {
+        "day": "明天",
+        "place": "电影院",
+        "activity": "看电影"
+      },
+      "contextVi": "Hai vai trao đổi kế hoạch của B.",
+      "reviewNoteVi": "Không giờ chiếu/vé.",
+      "speakerByLine": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P30-R-C",
+      "planId": "P30",
+      "speaker": "A/B",
+      "lineIds": [
+        "D39",
+        "D40"
+      ],
+      "facts": {
+        "filmOpinion": "不好看"
+      },
+      "contextVi": "Hai vai nói về cùng một phim.",
+      "reviewNoteVi": "Không suy sở thích mọi phim.",
+      "speakerByLine": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P30-R-D",
+      "planId": "P30",
+      "speaker": "A/B",
+      "lineIds": [
+        "D41",
+        "E13"
+      ],
+      "facts": {
+        "songOpinion": "好听"
+      },
+      "contextVi": "Hai vai nói về cùng một bài hát.",
+      "reviewNoteVi": "Không suy thích hát hoặc khả năng hát.",
+      "speakerByLine": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P30-R-E",
+      "planId": "P30",
+      "speaker": "Phiếu giả định",
+      "lineIds": [
+        "R04",
+        "R05"
+      ],
+      "facts": {
+        "day": "明天",
+        "activity": "看电影",
+        "planTime24": "15:00",
+        "place": "电影院"
+      },
+      "contextVi": "Hai nhãn thuộc cùng một phiếu kế hoạch giả định.",
+      "reviewNoteVi": "Không xác nhận giờ chiếu/đặt vé.",
+      "displayKind": "guided-activity-labels",
+      "labelRows": [
+        [
+          "R04"
+        ],
+        [
+          "R05"
+        ]
+      ]
+    },
+    {
+      "id": "P30-R-F",
+      "planId": "P30",
+      "speaker": "Phiếu giả định",
+      "lineIds": [
+        "R06",
+        "R07"
+      ],
+      "facts": {
+        "day": "今天",
+        "activity": "唱歌",
+        "planTime24": "19:00",
+        "place": "学校"
+      },
+      "contextVi": "Hai nhãn thuộc một phiếu kế hoạch khác.",
+      "reviewNoteVi": "Không suy ai tham gia/đã hát.",
+      "displayKind": "guided-activity-labels",
+      "labelRows": [
+        [
+          "R06"
+        ],
+        [
+          "R07"
+        ]
+      ]
+    },
+    {
+      "id": "P29-R-G",
+      "planId": "P29",
+      "speaker": "A/A",
+      "lineIds": [
+        "D54",
+        "D55"
+      ],
+      "facts": {
+        "actor": "医生",
+        "ill": true,
+        "day": "明天",
+        "destination": "医院",
+        "wantsVisitDoctor": true
+      },
+      "contextVi": "A nói về cùng một bác sĩ trong cảnh giả định; người này muốn được khám cho chính mình.",
+      "reviewNoteVi": "Nghề không tự quyết định vai; chưa xác nhận đã đi hoặc được khám.",
+      "speakerByLine": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "id": "P29-R-H",
+      "planId": "P29",
+      "speaker": "A",
+      "lineIds": [
+        "D59"
+      ],
+      "facts": {
+        "day": "明天",
+        "destination": "医院",
+        "purpose": "看朋友"
+      },
+      "contextVi": "A nêu kế hoạch trong cảnh giả định.",
+      "reviewNoteVi": "Không suy bạn bị ốm, A đi khám hoặc đã đi.",
+      "speakerByLine": [
+        "A"
+      ]
+    },
+    {
+      "id": "P29-R-I",
+      "planId": "P29",
+      "speaker": "Nhãn giả định",
+      "lineIds": [
+        "R03"
+      ],
+      "facts": {
+        "planTime24": "08:00"
+      },
+      "contextVi": "Một nhãn kế hoạch cá nhân độc lập, không thuộc hai nhãn nghề/nơi.",
+      "reviewNoteVi": "Không có giờ hẹn khám chính thức.",
+      "displayKind": "guided-activity-labels",
+      "labelRows": [
+        [
+          "R03"
+        ]
+      ]
+    },
+    {
+      "id": "P30-R-G",
+      "planId": "P30",
+      "speaker": "Nhãn giả định",
+      "lineIds": [
+        "R08"
+      ],
+      "facts": {
+        "objectLabel": "电视"
+      },
+      "contextVi": "Nhãn đồ vật độc lập.",
+      "reviewNoteVi": "Không biết ai xem hoặc chương trình.",
+      "displayKind": "guided-activity-labels",
+      "labelRows": [
+        [
+          "R08"
+        ]
+      ]
+    },
+    {
+      "id": "P30-R-H",
+      "planId": "P30",
+      "speaker": "A",
+      "lineIds": [
+        "D61"
+      ],
+      "facts": {
+        "likesSinging": true,
+        "likesWatchingTV": true
+      },
+      "contextVi": "A nói về hai hoạt động.",
+      "reviewNoteVi": "Không suy ưu tiên hoặc khả năng.",
+      "speakerByLine": [
+        "A"
+      ]
+    },
+    {
+      "id": "P30-R-I",
+      "planId": "P30",
+      "speaker": "A",
+      "lineIds": [
+        "D62"
+      ],
+      "facts": {
+        "likesFilms": true,
+        "watchedToday": false
+      },
+      "contextVi": "A nói về sở thích và việc trong ngày tính đến lúc nói.",
+      "reviewNoteVi": "Không suy sẽ xem sau đó.",
+      "speakerByLine": [
+        "A"
+      ]
+    },
+    {
+      "id": "P30-R-J",
+      "planId": "P30",
+      "speaker": "A",
+      "lineIds": [
+        "D63"
+      ],
+      "facts": {
+        "item": "衣服",
+        "opinion": "好看"
+      },
+      "contextVi": "A nhận xét một món đồ giả định.",
+      "reviewNoteVi": "Không biết giá/chất lượng.",
+      "speakerByLine": [
+        "A"
+      ]
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P29-R-A",
+      "field": "ill",
+      "promptVi": "B bị ốm không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D56",
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P29-R-A",
+      "field": "day",
+      "promptVi": "B nói ngày nào?",
+      "expected": "今天",
+      "sourceLineIds": [
+        "D56",
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P29-R-A",
+      "field": "diagnosis",
+      "promptVi": "Có biết bệnh cụ thể không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D56",
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P29-R-B",
+      "field": "wantsVisitDoctor",
+      "promptVi": "A muốn đi khám không?",
+      "expected": true,
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P29-R-B",
+      "field": "destination",
+      "promptVi": "A muốn đi đâu?",
+      "expected": "医院",
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P29-R-B",
+      "field": "visited",
+      "promptVi": "Có biết đã đến chưa?",
+      "expected": null,
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P29-R-B",
+      "field": "diagnosis",
+      "promptVi": "Có biết kết quả khám không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E02"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P29-R-C",
+      "field": "day",
+      "promptVi": "Dự định ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "D58",
+        "D10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P29-R-C",
+      "field": "planTime24",
+      "promptVi": "Mốc đi (24h)?",
+      "expected": "08:00",
+      "sourceLineIds": [
+        "D58",
+        "D10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P29-R-C",
+      "field": "destination",
+      "promptVi": "Đích đi đâu?",
+      "expected": "医院",
+      "sourceLineIds": [
+        "D58",
+        "D10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC11",
+      "cardId": "P29-R-C",
+      "field": "appointmentTime",
+      "promptVi": "Có biết giờ khám không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D58",
+        "D10"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC12",
+      "cardId": "P29-R-D",
+      "field": "illPerson",
+      "promptVi": "Ai bị ốm?",
+      "expected": "我",
+      "sourceLineIds": [
+        "D17"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC13",
+      "cardId": "P29-R-D",
+      "field": "visitor",
+      "promptVi": "Ai đến thăm?",
+      "expected": "妈妈",
+      "sourceLineIds": [
+        "D17"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC14",
+      "cardId": "P29-R-D",
+      "field": "day",
+      "promptVi": "Có biết ngày nào không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D17"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC15",
+      "cardId": "P29-R-E",
+      "field": "actor",
+      "promptVi": "Ai đang làm việc?",
+      "expected": "医生",
+      "sourceLineIds": [
+        "D06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC16",
+      "cardId": "P29-R-E",
+      "field": "activity",
+      "promptVi": "Đang làm gì?",
+      "expected": "看病",
+      "sourceLineIds": [
+        "D06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC17",
+      "cardId": "P29-R-E",
+      "field": "inProgress",
+      "promptVi": "Đang diễn ra không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC18",
+      "cardId": "P29-R-E",
+      "field": "diagnosis",
+      "promptVi": "Có biết chẩn đoán không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D06"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC19",
+      "cardId": "P29-R-F",
+      "field": "occupationLabel",
+      "promptVi": "Chọn nhãn bác sĩ.",
+      "expected": "医生",
+      "sourceLineIds": [
+        "R02",
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC20",
+      "cardId": "P29-R-F",
+      "field": "placeLabel",
+      "promptVi": "Chọn nhãn bệnh viện.",
+      "expected": "医院",
+      "sourceLineIds": [
+        "R02",
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC21",
+      "cardId": "P29-R-I",
+      "field": "planTime24",
+      "promptVi": "Nhãn kế hoạch cá nhân ghi giờ nào (24h)?",
+      "expected": "08:00",
+      "sourceLineIds": [
+        "R03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC22",
+      "cardId": "P29-R-F",
+      "field": "doctorSchedule",
+      "promptVi": "Có biết lịch làm bác sĩ không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R02",
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC23",
+      "cardId": "P30-R-A",
+      "field": "likesSinging",
+      "promptVi": "A thích hát không?",
+      "expected": false,
+      "sourceLineIds": [
+        "D45"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC24",
+      "cardId": "P30-R-A",
+      "field": "likesListeningSongs",
+      "promptVi": "A thích nghe bài hát không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D45"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC25",
+      "cardId": "P30-R-A",
+      "field": "canSing",
+      "promptVi": "Có biết khả năng hát không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D45"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC26",
+      "cardId": "P30-R-B",
+      "field": "day",
+      "promptVi": "Dự định ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "D36",
+        "D38"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC27",
+      "cardId": "P30-R-B",
+      "field": "place",
+      "promptVi": "Xem ở đâu?",
+      "expected": "电影院",
+      "sourceLineIds": [
+        "D36",
+        "D38"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC28",
+      "cardId": "P30-R-B",
+      "field": "activity",
+      "promptVi": "Hoạt động gì?",
+      "expected": "看电影",
+      "sourceLineIds": [
+        "D36",
+        "D38"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC29",
+      "cardId": "P30-R-B",
+      "field": "showTime",
+      "promptVi": "Có biết giờ chiếu không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D36",
+        "D38"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC30",
+      "cardId": "P30-R-C",
+      "field": "filmOpinion",
+      "promptVi": "B đánh giá phim thế nào?",
+      "expected": "不好看",
+      "sourceLineIds": [
+        "D39",
+        "D40"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC31",
+      "cardId": "P30-R-C",
+      "field": "likesAllFilms",
+      "promptVi": "Có biết B thích phim nói chung không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D39",
+        "D40"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC32",
+      "cardId": "P30-R-D",
+      "field": "songOpinion",
+      "promptVi": "B nhận xét bài hát thế nào?",
+      "expected": "好听",
+      "sourceLineIds": [
+        "D41",
+        "E13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC33",
+      "cardId": "P30-R-D",
+      "field": "likesSinging",
+      "promptVi": "Có biết B thích hát không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D41",
+        "E13"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC34",
+      "cardId": "P30-R-E",
+      "field": "day",
+      "promptVi": "Kế hoạch ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "R04",
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC35",
+      "cardId": "P30-R-E",
+      "field": "activity",
+      "promptVi": "Hoạt động nào?",
+      "expected": "看电影",
+      "sourceLineIds": [
+        "R04",
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC36",
+      "cardId": "P30-R-E",
+      "field": "planTime24",
+      "promptVi": "Mốc hoạt động (24h)?",
+      "expected": "15:00",
+      "sourceLineIds": [
+        "R04",
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC37",
+      "cardId": "P30-R-E",
+      "field": "place",
+      "promptVi": "Địa điểm nào?",
+      "expected": "电影院",
+      "sourceLineIds": [
+        "R04",
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC38",
+      "cardId": "P30-R-E",
+      "field": "ticketBought",
+      "promptVi": "Có biết đã mua vé không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R04",
+        "R05"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC39",
+      "cardId": "P30-R-F",
+      "field": "day",
+      "promptVi": "Kế hoạch ngày nào?",
+      "expected": "今天",
+      "sourceLineIds": [
+        "R06",
+        "R07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC40",
+      "cardId": "P30-R-F",
+      "field": "activity",
+      "promptVi": "Hoạt động nào?",
+      "expected": "唱歌",
+      "sourceLineIds": [
+        "R06",
+        "R07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC41",
+      "cardId": "P30-R-F",
+      "field": "planTime24",
+      "promptVi": "Mốc hoạt động (24h)?",
+      "expected": "19:00",
+      "sourceLineIds": [
+        "R06",
+        "R07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC42",
+      "cardId": "P30-R-F",
+      "field": "place",
+      "promptVi": "Địa điểm nào?",
+      "expected": "学校",
+      "sourceLineIds": [
+        "R06",
+        "R07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC43",
+      "cardId": "P30-R-F",
+      "field": "participants",
+      "promptVi": "Có biết ai tham gia không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R06",
+        "R07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC44",
+      "cardId": "P29-R-G",
+      "field": "actor",
+      "promptVi": "Người được nói tới làm nghề gì?",
+      "expected": "医生",
+      "sourceLineIds": [
+        "D54",
+        "D55"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC45",
+      "cardId": "P29-R-G",
+      "field": "ill",
+      "promptVi": "Người ấy bị ốm không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D54",
+        "D55"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC46",
+      "cardId": "P29-R-G",
+      "field": "day",
+      "promptVi": "Dự định ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "D54",
+        "D55"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC47",
+      "cardId": "P29-R-G",
+      "field": "destination",
+      "promptVi": "Muốn đi đâu?",
+      "expected": "医院",
+      "sourceLineIds": [
+        "D54",
+        "D55"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC48",
+      "cardId": "P29-R-G",
+      "field": "visited",
+      "promptVi": "Có biết đã đi chưa?",
+      "expected": null,
+      "sourceLineIds": [
+        "D54",
+        "D55"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC49",
+      "cardId": "P29-R-H",
+      "field": "day",
+      "promptVi": "Dự định ngày nào?",
+      "expected": "明天",
+      "sourceLineIds": [
+        "D59"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC50",
+      "cardId": "P29-R-H",
+      "field": "destination",
+      "promptVi": "Đích đi đâu?",
+      "expected": "医院",
+      "sourceLineIds": [
+        "D59"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC51",
+      "cardId": "P29-R-H",
+      "field": "purpose",
+      "promptVi": "A đi để làm gì?",
+      "expected": "看朋友",
+      "sourceLineIds": [
+        "D59"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC52",
+      "cardId": "P29-R-H",
+      "field": "friendIll",
+      "promptVi": "Có biết bạn bị ốm không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D59"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC53",
+      "cardId": "P29-R-I",
+      "field": "appointmentTime",
+      "promptVi": "Có biết giờ hẹn khám đã được xác nhận không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC54",
+      "cardId": "P30-R-G",
+      "field": "objectLabel",
+      "promptVi": "Chọn nhãn ti vi.",
+      "expected": "电视",
+      "sourceLineIds": [
+        "R08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC55",
+      "cardId": "P30-R-G",
+      "field": "viewer",
+      "promptVi": "Có biết ai đang xem không?",
+      "expected": null,
+      "sourceLineIds": [
+        "R08"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC56",
+      "cardId": "P30-R-H",
+      "field": "likesSinging",
+      "promptVi": "A thích hát không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC57",
+      "cardId": "P30-R-H",
+      "field": "likesWatchingTV",
+      "promptVi": "A thích xem ti vi không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC58",
+      "cardId": "P30-R-H",
+      "field": "favorite",
+      "promptVi": "Có biết thích hoạt động nào hơn không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D61"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC59",
+      "cardId": "P30-R-I",
+      "field": "likesFilms",
+      "promptVi": "A thích xem phim không?",
+      "expected": true,
+      "sourceLineIds": [
+        "D62"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC60",
+      "cardId": "P30-R-I",
+      "field": "watchedToday",
+      "promptVi": "Hôm nay tính đến lúc nói A đã xem phim chưa?",
+      "expected": false,
+      "sourceLineIds": [
+        "D62"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC61",
+      "cardId": "P30-R-I",
+      "field": "willWatchLater",
+      "promptVi": "Có biết A sẽ xem sau đó không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D62"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC62",
+      "cardId": "P30-R-J",
+      "field": "item",
+      "promptVi": "A nói về loại đồ gì?",
+      "expected": "衣服",
+      "sourceLineIds": [
+        "D63"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC63",
+      "cardId": "P30-R-J",
+      "field": "opinion",
+      "promptVi": "A nhận xét thế nào?",
+      "expected": "好看",
+      "sourceLineIds": [
+        "D63"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC64",
+      "cardId": "P30-R-J",
+      "field": "price",
+      "promptVi": "Có biết giá không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D63"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi",
+      "speakerByLine",
+      "renderedLabelHanzi"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "meaningVi",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "sourceLineIds",
+      "labelRows",
+      "lineIds",
+      "lineContextVi",
+      "speechNoteVi",
+      "responderPrivate",
+      "modelLineIds",
+      "reviewNoteVi"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Chỉ cảnh ngắn/người nói/Hán và nhãn trước lượt; ẩn reviewNoteVi, facts, Pinyin, mẫu và đáp án. Giờ đi khác giờ hẹn khám/giờ chiếu; phiếu độc lập trừ nhãn cùng phiếu nêu rõ. False phủ định, null thiếu dữ kiện. R2 tách R03 thành phiếu cá nhân; R08 có phiếu độc lập; thêm đọc sở thích cùng tồn tại và phạm vi hôm nay."
+  },
+  "contrastPractice": [
+    {
+      "id": "P29-C1",
+      "planId": "P29",
+      "lineIds": [
+        "E01",
+        "D12",
+        "E03"
+      ],
+      "promptVi": "病 trong E01 và D12 khác gì?",
+      "expectedVi": "E01 động từ, D12 danh từ; 生病 báo ốm, không chẩn đoán.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P29-C2",
+      "planId": "P29",
+      "lineIds": [
+        "E02",
+        "D06"
+      ],
+      "promptVi": "看病 trong hai câu là vai nào?",
+      "expectedVi": "E02 người muốn đi khám; D06 bác sĩ đang khám cho người khác trong cảnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P29-C3",
+      "planId": "P29",
+      "lineIds": [
+        "E05",
+        "E02",
+        "D07"
+      ],
+      "promptVi": "Đích, mục đích và vị trí giống nhau không?",
+      "expectedVi": "E05 dự định đi bệnh viện chưa rõ mục đích; E02 muốn đến khám; D07 hiện ở bệnh viện chưa biết mục đích.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P29-C4",
+      "planId": "P29",
+      "lineIds": [
+        "D10",
+        "D11",
+        "R03"
+      ],
+      "promptVi": "Giờ đi có phải giờ khám không?",
+      "expectedVi": "Không. D10/D11 mốc đi, R03 nhãn kế hoạch khác, không xác định giờ khám.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P29-C5",
+      "planId": "P29",
+      "lineIds": [
+        "D17",
+        "D18",
+        "E03"
+      ],
+      "promptVi": "Cụm chủ–vị trong phần thời gian và câu báo ốm khác nhau?",
+      "expectedVi": "我生病/他生病 là chủ–vị trong cụm có 的时候; E03 là câu tự đứng được, không mốc giờ.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P29-C6",
+      "planId": "P29",
+      "lineIds": [
+        "D13",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "promptVi": "Hỏi thăm, báo ốm, ý muốn thăm, an ủi khác gì?",
+      "expectedVi": "D13 hỏi, D14 báo ốm, D15 muốn thăm, D16 an ủi giả định; không chẩn đoán.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P30-C1",
+      "planId": "P30",
+      "lineIds": [
+        "E07",
+        "E08",
+        "D45"
+      ],
+      "promptVi": "唱歌 và 听歌 khác gì?",
+      "expectedVi": "Hát và nghe; thích một không suy thích cái kia hay khả năng hát.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P30-C2",
+      "planId": "P30",
+      "lineIds": [
+        "E09",
+        "E10",
+        "E11",
+        "D37",
+        "D38"
+      ],
+      "promptVi": "看电视、看电影、去电影院 khác nhau?",
+      "expectedVi": "Xem TV, xem phim và đi rạp; có thể xem phim ở nhà hoặc rạp.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P30-C3",
+      "planId": "P30",
+      "lineIds": [
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "promptVi": "好看、好听、好玩儿 đánh giá gì?",
+      "expectedVi": "Hình thức/nội dung xem; âm thanh; trải nghiệm thú vị. Chủ quan; không đồng nghĩa tuyệt đối.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P30-C4",
+      "planId": "P30",
+      "lineIds": [
+        "D34",
+        "D35",
+        "R04",
+        "R05"
+      ],
+      "promptVi": "Mốc đi rạp khác mốc hoạt động thế nào?",
+      "expectedVi": "D34/D35 mốc đi, R04/R05 phiếu kế hoạch độc lập, không suy giờ chiếu.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P30-C5",
+      "planId": "P30",
+      "lineIds": [
+        "D46",
+        "D47",
+        "D48",
+        "D49"
+      ],
+      "promptVi": "Kế hoạch, người đi cùng và trò chơi có tự suy được không?",
+      "expectedVi": "D46/D48/D49 nêu người đi cùng, D47 hỏi ai; không suy trò chơi. Bạn/bạn học không loại trừ nhau.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P30-C6",
+      "planId": "P30",
+      "lineIds": [
+        "D27",
+        "D29",
+        "D50"
+      ],
+      "promptVi": "Không thích hát, thích xem phim, đã xem phim là loại thông tin gì?",
+      "expectedVi": "Sở thích khác việc đã xảy ra; không suy năng lực/địa điểm.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P29-C7",
+      "planId": "P29",
+      "lineIds": [
+        "D06",
+        "D54",
+        "D55"
+      ],
+      "promptVi": "Chỉ vì chủ ngữ 医生 có xác định vai 看病 không?",
+      "expectedVi": "Không. D06 bác sĩ thực hiện khám trong cảnh; D54/D55 người có nghề bác sĩ đang ốm và muốn được khám trong cảnh khác.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P29-C8",
+      "planId": "P29",
+      "lineIds": [
+        "D56",
+        "D14",
+        "D57",
+        "D13",
+        "D60"
+      ],
+      "promptVi": "Báo ốm trong hôm nay và hỏi thăm hiện tại có xác định khỏi bệnh không?",
+      "expectedVi": "D56/D14/D57 nói hôm nay; D13 hỏi tình hình, D60 tự báo ổn hiện tại, không khẳng định chẩn đoán/khỏi bệnh.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P29-C9",
+      "planId": "P29",
+      "lineIds": [
+        "E02",
+        "D58",
+        "D10",
+        "D59",
+        "R03"
+      ],
+      "promptVi": "Ý muốn đi khám, mốc đi, mục đích thăm và nhãn kế hoạch có phải giờ hẹn khám không?",
+      "expectedVi": "Không. E02 ý muốn đi khám; D58/D10 giờ đi; D59 mục đích thăm; R03 là nhãn cá nhân độc lập, không xác nhận hẹn khám.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P30-C7",
+      "planId": "P30",
+      "lineIds": [
+        "D24",
+        "D61",
+        "D45",
+        "D62"
+      ],
+      "promptVi": "Có thể thích nhiều hoạt động hoặc thích một hoạt động nhưng chưa làm hôm nay không?",
+      "expectedVi": "Có. D61 thích hát và TV; D45 không thích hát nhưng thích nghe; D62 thích phim nhưng hôm nay đến lúc nói chưa xem.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P30-C8",
+      "planId": "P30",
+      "lineIds": [
+        "D63",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "promptVi": "好看 trong hai cảnh, 好听 và 好玩儿 khác gì?",
+      "expectedVi": "D63 đẹp mắt, E12 phim hay; E13 đánh giá âm thanh, E14 đánh giá trải nghiệm/nơi. Không suy giá, chất lượng khách quan hoặc sở thích chung.",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P30-C9",
+      "planId": "P30",
+      "lineIds": [
+        "D50",
+        "D62"
+      ],
+      "promptVi": "了 trong D50 báo gì? Pinyin ứng viên khác chiếu token thế nào?",
+      "expectedVi": "D50 báo đã xem trong cảnh, 了 động thái trước tân ngữ nên kànle theo quy tắc; kàn le chỉ tách token. D62 chưa xem hôm nay, không suy sẽ không xem sau đó.",
+      "scorePolicy": "none"
+    }
+  ],
+  "taskRehearsal": {
+    "status": "guided-partial-not-coverage-update",
+    "objectiveIds": [
+      "T10.1",
+      "T10.2",
+      "T10.3",
+      "T11.1",
+      "T11.2",
+      "T11.3",
+      "T11.4"
+    ],
+    "noteVi": "PDF7 T10 báo ốm, ý muốn đi khám, nghe lời dặn/ an ủi, thăm hỏi; chỉ script giả định, không y tế thật. T11 hỏi/đáp sở thích, giới thiệu dự định, đọc nhãn giờ/nơi. T08.5 và T01/T02/T05/T13 integrated milestones vẫn cần tổng hợp riêng; không nâng coverage/CT17 hoặc coi rehearsal là nghe thật.",
+    "overlayChanged": false
+  },
+  "review": {
+    "independent": "pending",
+    "rights": "pending",
+    "audio": "pending",
+    "device": "pending",
+    "owner": "pending",
+    "hanViet": "not-verified-not-required",
+    "actualLearnerEvidence": null
+  },
+  "sourceRecheck": {
+    "date": "2026-12-08",
+    "mode": "same-author-r2-source-recheck-not-independent",
+    "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "wordRows": 15,
+    "recognitionRows": 9,
+    "sharedWritingRows": 0,
+    "strokeCategoryRows": 0,
+    "method": "Actual R2: SHA-256 of three Project files rechecked and match. PDF80–86 exact 15 rows re-read text; 15 CEDICT exact line locators reopened; PDF356/357 recognition text reread (9 IDs; R1 visual record retained), PDF387 grammar text and page image, PDF7 T10/T11 and ability p1 reopened. PDF81 No.46 多 1（2）/形、动、代、（数、副）, PDF7 多休息 explicit T10.1; bounded task phrase exception. MOE 看病/生病 and 汉典 时候/好看/好听/好玩儿 re-opened; GB/T 16159-2012 HTML checked for aspect 了 vs final 了 and word boundaries. No private bytes/crops committed.",
+    "sources": [
+      "https://www.zdic.net/hans/病",
+      "https://dict.revised.moe.edu.tw/dictView.jsp?ID=77414&la=0&powerMode=0",
+      "https://dict.revised.moe.edu.tw/dictView.jsp?ID=132278&la=0&powerMode=0",
+      "https://www.zdic.net/hans/医生",
+      "https://www.zdic.net/hans/医院",
+      "https://www.zdic.net/hans/时候",
+      "https://dict.revised.moe.edu.tw/dictView.jsp?ID=8493&la=0&powerMode=0",
+      "https://www.zdic.net/hans/歌",
+      "https://www.zdic.net/hans/电视",
+      "https://www.zdic.net/hans/电影",
+      "https://www.zdic.net/hans/电影院",
+      "https://www.zdic.net/hans/好看",
+      "https://www.zdic.net/hans/好听",
+      "https://www.zdic.net/hans/好玩儿",
+      "https://www.zdic.net/hans/玩",
+      "https://dict.concised.moe.edu.tw/dictView.jsp?ID=18439&la=0&powerMode=0",
+      "https://www.htu.edu.cn/yw/2018/1008/c14029a129573/page.htm"
+    ],
+    "limits": [
+      "CEDICT 好玩儿 hao3 wan2 r5 vs PDF hǎowánr; 汉典 head hǎo wán ér. Retain source form, no pronunciation score; 看病/生病/好看/好听 word boundaries candidate retain PDF, not universal orthography.",
+      "Medical scenes invented language roles, no diagnosis/prescriptions/treatment guidance; no actual patient information. Activity/appointment labels artificial. 时候 in subject–predicate modifier examples is author pedagogy, not official example.",
+      "No independent/rights/audio/learner/IME/device/owner approval; no overlay/CT17/runtime change.",
+      "R2 reopens selected 6 Chinese dictionary entries, not all 15; no claim of source authority for all examples. D50 only one targeted orthography correction; no whole-corpus orthography approval. 多休息 phrase exception not added ordinary word or sense."
+    ]
+  },
+  "authorQa": {
+    "status": "actual-v8-r2-structural-self-check-not-semantic-validation",
+    "jsonRoundTrip": true,
+    "sourceWordRows": 15,
+    "recognitionRows": 9,
+    "sharedWritingRows": 0,
+    "lines": 86,
+    "utterances": 78,
+    "readingLabelLines": 8,
+    "stableOldLines": 76,
+    "oldOrthographyRetained": 75,
+    "targetedOrthographyCorrections": 1,
+    "lexicalPinyinProjections": 86,
+    "questionKeys": 15,
+    "roleCards": 30,
+    "roleContrastPairs": 15,
+    "readingCards": 19,
+    "readingChecks": 64,
+    "grammarChecks": 6,
+    "contrastCases": 18,
+    "taskPhraseExceptions": 1,
+    "negativeControlsRejected": 36,
+    "negativeControls": [
+      "approval",
+      "hash",
+      "pin",
+      "病 POS",
+      "看病 boundary",
+      "时候 neutral",
+      "儿化",
+      "CEDICT locator",
+      "old line",
+      "old teaching",
+      "aspect 了",
+      "future token",
+      "new pinyin",
+      "duplicate",
+      "recognition",
+      "writing",
+      "key",
+      "option scope",
+      "audio",
+      "new checkpoint",
+      "role leak",
+      "role context",
+      "today scope",
+      "preference conflation",
+      "medical labels",
+      "label transfer",
+      "appointment",
+      "showtime",
+      "false/null",
+      "phrase exception",
+      "phrase expansion",
+      "reading leak",
+      "learner",
+      "overlay",
+      "score",
+      "partition"
+    ],
+    "limits": "Actual ephemeral V8 source-row lexical projection, D50 targeted orthography vs token teaching, full line/option scope, stable old IDs/tokens/Hán/teaching Pinyin, source/plan/previous blob pins, structural references/role/facts and no-score/review locks. Not a persisted CI checker, independent semantic validation, whole-corpus orthography or audio/learner/device evidence. R1 QA retained at exact parent."
+  },
+  "taskPhraseExceptions": [
+    {
+      "phrase": "多休息",
+      "tokens": [
+        46,
+        246
+      ],
+      "taskObjective": "T10.1",
+      "taskPdfPage": 7,
+      "wordNo": 46,
+      "wordPdfPage": 81,
+      "wordLevelLabel": "1（2）",
+      "wordPos": "形、动、代、（数、副）",
+      "lineIds": [
+        "D16",
+        "D23"
+      ],
+      "policyVi": "Giữ cụm nhiệm vụ đã ghi trong PDF7, chỉ nhận diện/lời thoại an ủi giả định. Không mở rộng nghĩa phó từ 多 thuộc cấp 2, không thêm mục từ, không chấm điểm."
+    }
+  ],
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "2d6ac4b071bfb3ce8938d0d34c141783a2f32ac2843e815ec16fa96386b43d21",
+    "previousGitBlob": "208c195f5164f07da55fc193722961fc24ac731045d809a74a6f03cd07e32ddc",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "wordAudit": [
+      {
+        "officialNumber": 12,
+        "decision": "retain-source-checked",
+        "noteVi": "Danh từ 这是什么病？ chỉ câu hỏi ngôn ngữ giả định, không chẩn đoán. Động từ 我病了 tự báo ốm; không cho biết bệnh gì/mức độ."
+      },
+      {
+        "officialNumber": 100,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "看病 có hai vai; CEDICT/MOE xác nhận. E02 người muốn đi khám; D06 bác sĩ đang khám người khác trong cảnh; D54/D55 cùng bác sĩ bị ốm và muốn được khám. Chủ ngữ là bác sĩ không tự quyết định nghĩa. MOE kàn bìng; PDF kànbìng, giữ ứng viên, không kết luận chính tả chung."
+      },
+      {
+        "officialNumber": 183,
+        "decision": "retain-source-checked",
+        "noteVi": "生病了 tự báo ốm, không suy bệnh cụ thể, thời gian hay nguyên nhân. MOE shēng bìng; giữ shēngbìng theo PDF."
+      },
+      {
+        "officialNumber": 260,
+        "decision": "retain-source-checked",
+        "noteVi": "是医生 nói nghề; 找医生 muốn gặp bác sĩ không chứng minh đã khám. Không suy chuyên khoa/giới tính."
+      },
+      {
+        "officialNumber": 261,
+        "decision": "retain-source-checked",
+        "noteVi": "去医院 chỉ đích; 去医院看病 thêm mục đích, không suy nhập viện/kết quả."
+      },
+      {
+        "officialNumber": 185,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "什么时候 hỏi thời điểm; X 的时候 nêu lúc/khoảng thời gian gắn với X, không tự xác định thời lượng. 我生病/他生病 là cấu trúc chủ–vị bên trong cụm thời gian. 汉典 tiêu đề shí hòu, giải nghĩa shíhou; giữ PDF/CEDICT shíhou, không suy 候 luôn thanh nhẹ."
+      },
+      {
+        "officialNumber": 18,
+        "decision": "retain-source-checked",
+        "noteVi": "唱歌 gồm 唱 + 歌, chàng gē trong mẫu; không suy hát hay, không luyện nghĩa hô."
+      },
+      {
+        "officialNumber": 59,
+        "decision": "retain-source-checked",
+        "noteVi": "听歌 nghe bài hát, 唱歌 hát; không đưa 首/支 ngoài phạm vi. 歌很好听 đánh giá âm thanh, không tên bài."
+      },
+      {
+        "officialNumber": 36,
+        "decision": "retain-source-checked",
+        "noteVi": "看电视 xem truyền hình, không đồng nghĩa 看电影; có thể xem phim trên TV, không suy chương trình/thiết bị cụ thể."
+      },
+      {
+        "officialNumber": 37,
+        "decision": "retain-source-checked",
+        "noteVi": "看电影 xem phim, chưa biết ở rạp hay nhà. Không thêm lượng từ 部."
+      },
+      {
+        "officialNumber": 38,
+        "decision": "retain-source-checked",
+        "noteVi": "去电影院看电影 nêu địa điểm và mục đích, không chứng minh mua vé/xem. Không thêm từ vé ngoài cấp."
+      },
+      {
+        "officialNumber": 73,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "这件衣服很好看 (D63) đánh giá hình thức; E12 đánh giá bộ phim được nói tới. 汉典 mục giải nghĩa hǎokàn và tiêu đề hǎo kàn; giữ theo PDF. Không suy chất lượng, giá hoặc sở thích mọi phim."
+      },
+      {
+        "officialNumber": 74,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "歌好听 đánh giá âm thanh bài hát, không suy người nói thích hát hoặc có khả năng hát. 汉典 mục giải nghĩa hǎotīng, tiêu đề hǎo tīng; giữ theo PDF. Không mở các nghĩa khác."
+      },
+      {
+        "officialNumber": 75,
+        "decision": "clarified-context-retain-source",
+        "noteVi": "这里好玩儿 đánh giá trải nghiệm/địa điểm trong cảnh; 儿 hóa gắn r vào âm tiết wán, không thêm âm tiết ér. PDF và phần giải nghĩa 汉典 hǎowánr, tiêu đề 汉典 hǎo wán ér; CEDICT hao3 wan2 r5. Giữ hǎowánr, không đánh giá phát âm bằng chính tả."
+      },
+      {
+        "officialNumber": 214,
+        "decision": "retain-source-checked",
+        "noteVi": "和朋友玩 chơi cùng bạn, không suy trò chơi cụ thể. CEDICT có Taiwan wan4 và biến thể; chỉ wán theo PDF. Không học nghĩa đồ cổ."
+      }
+    ],
+    "lineAudit": [
+      {
+        "id": "E01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E13",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E14",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "E15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D01",
+        "decision": "context-clarified",
+        "noteVi": "Câu hỏi mở trong cảnh bệnh; không tự giới hạn hôm nay. D56 dùng thẻ hỏi hôm nay."
+      },
+      {
+        "id": "D02",
+        "decision": "context-clarified",
+        "noteVi": "Phủ định việc bị ốm theo cảnh đang hỏi; không suy lịch sử hoặc tương lai. D57 giới hạn hôm nay."
+      },
+      {
+        "id": "D03",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D06",
+        "decision": "context-clarified",
+        "noteVi": "Chỉ trong cảnh đang làm nhiệm vụ khám cho người khác. Nếu bác sĩ là người bệnh, 看病 có thể mang vai đi khám; đối chiếu D54/D55."
+      },
+      {
+        "id": "D07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D13",
+        "decision": "context-clarified",
+        "noteVi": "A hỏi thăm tình hình của B trong cảnh giả định; không yêu cầu triệu chứng thật. D60 là một đáp án khả dĩ, không khẳng định khỏi bệnh."
+      },
+      {
+        "id": "D14",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D15",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D16",
+        "decision": "context-clarified",
+        "noteVi": "Cụm 多休息 là ví dụ nhiệm vụ T10.1 chính thức PDF7; chỉ nhận diện/lời an ủi giả định, không mở nghĩa phó từ 多 cấp 2 hoặc tư vấn y tế."
+      },
+      {
+        "id": "D17",
+        "decision": "context-clarified",
+        "noteVi": "Trong hồi tưởng giả định, 我生病 là cụm chủ–vị; 我生病的时候 là phần thời gian, không phải chính toàn câu. 来看我了 là việc chính."
+      },
+      {
+        "id": "D18",
+        "decision": "context-clarified",
+        "noteVi": "他生病 là cụm chủ–vị trong phần thời gian; chủ ngữ việc chính là 我. Cảnh hồi tưởng, không ngày/giờ cụ thể."
+      },
+      {
+        "id": "D19",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D20",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D21",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D22",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D23",
+        "decision": "context-clarified",
+        "noteVi": "Lời thoại trích giả định, 多休息 là cụm nhiệm vụ T10.1 PDF7, không mở thêm nghĩa phó từ hoặc chỉ định y tế thật."
+      },
+      {
+        "id": "D24",
+        "decision": "context-clarified",
+        "noteVi": "Hỏi mở; có thể nêu nhiều sở thích, không buộc lựa chọn độc quyền."
+      },
+      {
+        "id": "D25",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D26",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D27",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D28",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D29",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D30",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D31",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D32",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D33",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D34",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D35",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D36",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D37",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D38",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D39",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D40",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D41",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D42",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D43",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D44",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D45",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D46",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D47",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D48",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D49",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D50",
+        "decision": "targeted-orthography-correction",
+        "noteVi": "GB/T 16159-2012: 了 động thái gắn động từ (kànle); pinyinTeaching giữ kàn le để chiếu token, không phải chính tả chuẩn thay thế. Không áp quy tắc này máy móc cho 了 cuối câu; chưa audio."
+      },
+      {
+        "id": "D51",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D52",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "D53",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R03",
+        "decision": "context-clarified",
+        "noteVi": "Nhãn kế hoạch cá nhân giả định độc lập với R01/R02, không giờ hẹn khám chính thức."
+      },
+      {
+        "id": "R04",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ ID/token/Hán/Pinyin; chưa audio."
+      },
+      {
+        "id": "R08",
+        "decision": "context-clarified",
+        "noteVi": "Nhãn độc lập nhận diện ti vi; không suy ai xem hoặc chương trình."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q02",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q03",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q06",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q07",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q08",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q09",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q10",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q11",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q12",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      },
+      {
+        "id": "Q13",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 0
+      },
+      {
+        "id": "Q14",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 1
+      },
+      {
+        "id": "Q15",
+        "decision": "retain-key",
+        "intendedAnswerIndex": 2
+      }
+    ],
+    "corrections": [
+      "D54–D60 tách hai vai 看病, phạm vi hôm nay/ngày mai, thăm bạn vs khám và hỏi thăm; D61–D63 sở thích không loại trừ, sự việc và 好看 hình thức.",
+      "D56/D57/D58 dùng thẻ; thêm 2 thẻ hai sở thích. R03 tách nhãn độc lập, RC21 chuyển giữ ID; R08 có phiếu; 7 phiếu đọc mới.",
+      "Giữ 76 ID/token/Hán/teaching Pinyin, 75 old orthography unchanged; D50 duy nhất sửa kànle trong orthography, teaching kàn le chỉ chiếu token. 15 khóa, 1 checkpoint, overlay giữ.",
+      "多休息 task phrase T10.1 PDF7, No.46 PDF81 phó từ ở cấp 2; không tăng nghĩa/word count. GC06 làm rõ câu nghi vấn vẫn có chủ–vị."
+    ],
+    "limits": [
+      "Same-author AI review, not independent; no rights/audio/learner/IME/device/owner approval; no import, no coverage update."
+    ]
+  }
+}

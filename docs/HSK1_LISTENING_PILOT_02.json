@@ -1,0 +1,623 @@
+{
+  "format": "pvt-hsk1-listening-l2-v1",
+  "id": "pvt-hsk1-listening-pilot02",
+  "status": "draft",
+  "approval": "NOT IMPORTED / NOT APPROVED",
+  "origin": "original-ai-draft",
+  "scope": "listening-part-2-script-only",
+  "snapshotBlob": "91944886f6e90781a3f3e4160fd86899385dcba14e83715b9fa7e8c27bf66774",
+  "priorL1Blob": "5fe12fff3a1313e8ed3185868f4f9bd80c55f9d2237c9a1b929505456166fabb",
+  "sourceEvidence": {
+    "illustration": "https://indopanda.co.id/wp-content/uploads/2026/01/HSK-3.0-HSK-1-Model-Test.pdf",
+    "illustrationPdfPage": 3,
+    "syllabus": "新版HSK考试大纲1219.pdf",
+    "vocabulary": "hsk3_all.json",
+    "fullSampleVerified": false,
+    "rawSourceIdentityVerified": false
+  },
+  "audioPolicy": {
+    "status": "script-only",
+    "renderedAudio": false,
+    "localVoiceVerified": false,
+    "remoteFallbackAllowed": false,
+    "playbackCount": null,
+    "timingVerified": false
+  },
+  "gates": {
+    "languageReview": "pending",
+    "pinyinReview": "pending",
+    "accessibility": "pending",
+    "audioReview": "pending",
+    "fullSample": "pending",
+    "rights": "pending",
+    "owner": "pending"
+  },
+  "vocabulary": [
+    {
+      "referenceId": 2,
+      "hanzi": "八",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 3,
+      "hanzi": "爸爸",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 7,
+      "hanzi": "半",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 10,
+      "hanzi": "本",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 13,
+      "hanzi": "不",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 20,
+      "hanzi": "车",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 30,
+      "hanzi": "的",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 33,
+      "hanzi": "点",
+      "syllabusPdfPage": 80
+    },
+    {
+      "referenceId": 81,
+      "hanzi": "回",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 85,
+      "hanzi": "几",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 86,
+      "hanzi": "家",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 89,
+      "hanzi": "件",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 92,
+      "hanzi": "姐姐",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 94,
+      "hanzi": "今天",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 95,
+      "hanzi": "九",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 105,
+      "hanzi": "块",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 111,
+      "hanzi": "两",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 115,
+      "hanzi": "吗",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 116,
+      "hanzi": "买",
+      "syllabusPdfPage": 82
+    },
+    {
+      "referenceId": 136,
+      "hanzi": "那",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 146,
+      "hanzi": "你",
+      "syllabusPdfPage": 83
+    },
+    {
+      "referenceId": 167,
+      "hanzi": "去",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 170,
+      "hanzi": "人",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 171,
+      "hanzi": "认识",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 173,
+      "hanzi": "三",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 175,
+      "hanzi": "上",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 181,
+      "hanzi": "谁",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 182,
+      "hanzi": "什么",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 184,
+      "hanzi": "十",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 185,
+      "hanzi": "时候",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 188,
+      "hanzi": "是",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 190,
+      "hanzi": "书",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 191,
+      "hanzi": "书店",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 200,
+      "hanzi": "他",
+      "syllabusPdfPage": 84
+    },
+    {
+      "referenceId": 217,
+      "hanzi": "晚上",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 221,
+      "hanzi": "我",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 223,
+      "hanzi": "五",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 233,
+      "hanzi": "想",
+      "syllabusPdfPage": 85
+    },
+    {
+      "referenceId": 243,
+      "hanzi": "星期",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 250,
+      "hanzi": "学校",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 254,
+      "hanzi": "一",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 255,
+      "hanzi": "衣服",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 257,
+      "hanzi": "医院",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 260,
+      "hanzi": "椅子",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 263,
+      "hanzi": "有",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 271,
+      "hanzi": "在",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 276,
+      "hanzi": "怎么",
+      "syllabusPdfPage": 86
+    },
+    {
+      "referenceId": 281,
+      "hanzi": "这个",
+      "syllabusPdfPage": 87
+    },
+    {
+      "referenceId": 283,
+      "hanzi": "这儿",
+      "syllabusPdfPage": 87
+    },
+    {
+      "referenceId": 298,
+      "hanzi": "坐",
+      "syllabusPdfPage": 87
+    }
+  ],
+  "part": {
+    "part": 2,
+    "kind": "per-item-three-text-response-choice",
+    "instructionVi": "Nghe câu hỏi và chọn lời đáp phù hợp trong ba phương án. Bản thảo chỉ có kịch bản, chưa phát âm thanh.",
+    "example": {
+      "id": "pvt-hsk1-listening-pilot02-l2-example",
+      "script": {
+        "zh": "今天星期几？",
+        "pinyin": "Jīntiān xīngqī jǐ?",
+        "referenceIds": [
+          94,
+          243,
+          85
+        ]
+      },
+      "audio": null,
+      "options": [
+        {
+          "id": "A",
+          "text": {
+            "zh": "星期五。",
+            "pinyin": "Xīngqīwǔ.",
+            "referenceIds": [
+              243,
+              223
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "text": {
+            "zh": "九点半。",
+            "pinyin": "Jiǔ diǎn bàn.",
+            "referenceIds": [
+              95,
+              33,
+              7
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "text": {
+            "zh": "在学校。",
+            "pinyin": "Zài xuéxiào.",
+            "referenceIds": [
+              271,
+              250
+            ]
+          }
+        }
+      ],
+      "answerId": "A",
+      "feedbackVi": "星期几 hỏi thứ trong tuần; 星期五 là thứ Sáu, không phải giờ hay địa điểm."
+    },
+    "items": [
+      {
+        "id": "pvt-hsk1-listening-pilot02-l2-06",
+        "slot": 6,
+        "script": {
+          "zh": "你怎么去医院？",
+          "pinyin": "Nǐ zěnme qù yīyuàn?",
+          "referenceIds": [
+            146,
+            276,
+            167,
+            257
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "在这儿。",
+              "pinyin": "Zài zhèr.",
+              "referenceIds": [
+                271,
+                283
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "坐车去。",
+              "pinyin": "Zuò chē qù.",
+              "referenceIds": [
+                298,
+                20,
+                167
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "星期一。",
+              "pinyin": "Xīngqīyī.",
+              "referenceIds": [
+                243,
+                254
+              ]
+            }
+          }
+        ],
+        "answerId": "B",
+        "feedbackVi": "怎么去 hỏi cách di chuyển; 坐车去 là đi bằng xe, không chỉ rõ loại xe."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot02-l2-07",
+        "slot": 7,
+        "script": {
+          "zh": "你认识这个人吗？",
+          "pinyin": "Nǐ rènshi zhège rén ma?",
+          "referenceIds": [
+            146,
+            171,
+            281,
+            170,
+            115
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "不认识。",
+              "pinyin": "Bù rènshi.",
+              "referenceIds": [
+                13,
+                171
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "我在家。",
+              "pinyin": "Wǒ zài jiā.",
+              "referenceIds": [
+                221,
+                271,
+                86
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "他有一本书。",
+              "pinyin": "Tā yǒu yī běn shū.",
+              "referenceIds": [
+                200,
+                263,
+                254,
+                10,
+                190
+              ]
+            }
+          }
+        ],
+        "answerId": "A",
+        "feedbackVi": "Câu có 吗 hỏi có quen người này hay không; 不认识 trả lời trực tiếp là không quen."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot02-l2-08",
+        "slot": 8,
+        "script": {
+          "zh": "你想买几本书？",
+          "pinyin": "Nǐ xiǎng mǎi jǐ běn shū?",
+          "referenceIds": [
+            146,
+            233,
+            116,
+            85,
+            10,
+            190
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "在书店。",
+              "pinyin": "Zài shūdiàn.",
+              "referenceIds": [
+                271,
+                191
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "三十块。",
+              "pinyin": "Sānshí kuài.",
+              "referenceIds": [
+                173,
+                184,
+                105
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "两本。",
+              "pinyin": "Liǎng běn.",
+              "referenceIds": [
+                111,
+                10
+              ]
+            }
+          }
+        ],
+        "answerId": "C",
+        "feedbackVi": "几本 hỏi số quyển sách; 两本 trả lời hai quyển, không phải địa điểm hay giá tiền."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot02-l2-09",
+        "slot": 9,
+        "script": {
+          "zh": "你爸爸什么时候回家？",
+          "pinyin": "Nǐ bàba shénme shíhou huí jiā?",
+          "referenceIds": [
+            146,
+            3,
+            182,
+            185,
+            81,
+            86
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "晚上八点。",
+              "pinyin": "Wǎnshang bā diǎn.",
+              "referenceIds": [
+                217,
+                2,
+                33
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "他在医院。",
+              "pinyin": "Tā zài yīyuàn.",
+              "referenceIds": [
+                200,
+                271,
+                257
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "坐车。",
+              "pinyin": "Zuò chē.",
+              "referenceIds": [
+                298,
+                20
+              ]
+            }
+          }
+        ],
+        "answerId": "A",
+        "feedbackVi": "什么时候 hỏi thời gian; 晚上八点 là tám giờ tối. Hai phương án kia nói về nơi chốn và phương tiện."
+      },
+      {
+        "id": "pvt-hsk1-listening-pilot02-l2-10",
+        "slot": 10,
+        "script": {
+          "zh": "那件衣服是谁的？",
+          "pinyin": "Nà jiàn yīfu shì shéi de?",
+          "referenceIds": [
+            136,
+            89,
+            255,
+            188,
+            181,
+            30
+          ]
+        },
+        "audio": null,
+        "options": [
+          {
+            "id": "A",
+            "text": {
+              "zh": "在椅子上。",
+              "pinyin": "Zài yǐzi shàng.",
+              "referenceIds": [
+                271,
+                260,
+                175
+              ]
+            }
+          },
+          {
+            "id": "B",
+            "text": {
+              "zh": "是我姐姐的。",
+              "pinyin": "Shì wǒ jiějie de.",
+              "referenceIds": [
+                188,
+                221,
+                92,
+                30
+              ]
+            }
+          },
+          {
+            "id": "C",
+            "text": {
+              "zh": "两件。",
+              "pinyin": "Liǎng jiàn.",
+              "referenceIds": [
+                111,
+                89
+              ]
+            }
+          }
+        ],
+        "answerId": "B",
+        "feedbackVi": "谁的 hỏi đồ thuộc về ai; 是我姐姐的 nghĩa là của chị gái tôi, danh từ 衣服 được lược trong lời đáp."
+      }
+    ]
+  }
+}

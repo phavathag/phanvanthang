@@ -1,0 +1,771 @@
+{
+  "format": "pvt-hsk1-interrogative-supplement-v1",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "baselineSha": "0c13a273ebf117bef16e219e37905b73aa628087fea48e1621ceae5764f7bafe",
+  "wordAuditBlob": "7ebe9fd5cee91580bd2262c8a1156c62ef60ca250060526014f964168f3b0fb4",
+  "baseAuditRevision": "351e9b42fbee584bfb998b5147dde1513497f2e1c92993945e77145d9a7f1889",
+  "unitId": "hsk1-grammar-partial-02",
+  "reverseId": "R1-386-07",
+  "pdfPage": 386,
+  "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+  "targets": [
+    "多",
+    "多少",
+    "几",
+    "哪",
+    "哪儿",
+    "哪里",
+    "什么",
+    "谁",
+    "怎么",
+    "怎么样"
+  ],
+  "existingTarget": {
+    "term": "哪些",
+    "exampleIds": [
+      "hsk1-grammar-partial-02-ex-1",
+      "hsk1-grammar-partial-02-ex-2"
+    ]
+  },
+  "sentenceReadings": {
+    "谁": "shéi"
+  },
+  "examples": [
+    {
+      "id": "hsk1-grammar-interrogative-supplement-01",
+      "status": "pending",
+      "target": "多",
+      "kind": "degree-age",
+      "hanzi": "你妹妹多大？",
+      "pinyinStandard": "Nǐ mèimei duō dà?",
+      "meaningVi": "Em gái bạn bao nhiêu tuổi?",
+      "contextVi": "Hai bạn hỏi tuổi của các thành viên trong gia đình, không hỏi kích thước cơ thể.",
+      "explanationVi": "多 + 大 trong ngữ cảnh này hỏi tuổi. 多 hỏi mức độ; không thay bằng 多少大. Cách dùng 多 + tính từ phụ thuộc nghĩa và ngữ cảnh.",
+      "tokens": [
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 123,
+          "hanzi": "妹妹",
+          "pinyin": "mèimei"
+        },
+        {
+          "referenceId": 46,
+          "hanzi": "多",
+          "pinyin": "duō"
+        },
+        {
+          "referenceId": 25,
+          "hanzi": "大",
+          "pinyin": "dà"
+        }
+      ],
+      "targetIndex": 2,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-01-q",
+        "status": "pending",
+        "promptVi": "Người nói muốn biết điều gì?",
+        "options": [
+          {
+            "kind": "price",
+            "labelVi": "Giá một món đồ"
+          },
+          {
+            "kind": "degree-age",
+            "labelVi": "Tuổi của em gái"
+          },
+          {
+            "kind": "place",
+            "labelVi": "Nơi em gái ở"
+          }
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-02",
+      "status": "pending",
+      "target": "多少",
+      "kind": "price",
+      "hanzi": "那件衣服多少钱？",
+      "pinyinStandard": "Nà jiàn yīfu duōshao qián?",
+      "meaningVi": "Cái áo kia giá bao nhiêu?",
+      "contextVi": "Người mua chỉ một chiếc áo ở cửa hàng và hỏi người bán.",
+      "explanationVi": "多少钱 hỏi số tiền phải trả; không thêm lượng từ 个 giữa 多少 và 钱 trong mẫu này.",
+      "tokens": [
+        {
+          "referenceId": 136,
+          "hanzi": "那",
+          "pinyin": "nà"
+        },
+        {
+          "referenceId": 89,
+          "hanzi": "件",
+          "pinyin": "jiàn"
+        },
+        {
+          "referenceId": 255,
+          "hanzi": "衣服",
+          "pinyin": "yīfu"
+        },
+        {
+          "referenceId": 47,
+          "hanzi": "多少",
+          "pinyin": "duōshao"
+        },
+        {
+          "referenceId": 164,
+          "hanzi": "钱",
+          "pinyin": "qián"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-02-q",
+        "status": "pending",
+        "promptVi": "Câu hỏi yêu cầu thông tin nào?",
+        "options": [
+          {
+            "kind": "price",
+            "labelVi": "Giá của món quần áo kia"
+          },
+          {
+            "kind": "quantity",
+            "labelVi": "Số món quần áo"
+          },
+          {
+            "kind": "person",
+            "labelVi": "Ai là người bán"
+          }
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-03",
+      "status": "pending",
+      "target": "多少",
+      "kind": "quantity",
+      "hanzi": "你们学校有多少老师？",
+      "pinyinStandard": "Nǐmen xuéxiào yǒu duōshao lǎoshī?",
+      "meaningVi": "Trường các bạn có bao nhiêu giáo viên?",
+      "contextVi": "Một người đang tìm hiểu quy mô trường học, không biết số giáo viên khoảng bao nhiêu.",
+      "explanationVi": "多少 + danh từ có thể hỏi số lượng chưa biết. Trong mẫu này không cần 个 trước 老师. Không quy định 多少 chỉ hỏi số trên 10.",
+      "tokens": [
+        {
+          "referenceId": 148,
+          "hanzi": "你们",
+          "pinyin": "nǐmen"
+        },
+        {
+          "referenceId": 250,
+          "hanzi": "学校",
+          "pinyin": "xuéxiào"
+        },
+        {
+          "referenceId": 263,
+          "hanzi": "有",
+          "pinyin": "yǒu"
+        },
+        {
+          "referenceId": 47,
+          "hanzi": "多少",
+          "pinyin": "duōshao"
+        },
+        {
+          "referenceId": 107,
+          "hanzi": "老师",
+          "pinyin": "lǎoshī"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-03-q",
+        "status": "pending",
+        "promptVi": "Người nói hỏi về số lượng nào?",
+        "options": [
+          {
+            "kind": "time",
+            "labelVi": "Số giờ học"
+          },
+          {
+            "kind": "price",
+            "labelVi": "Học phí"
+          },
+          {
+            "kind": "quantity",
+            "labelVi": "Số giáo viên"
+          }
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-04",
+      "status": "pending",
+      "target": "几",
+      "kind": "small-count",
+      "hanzi": "你想买几个苹果？",
+      "pinyinStandard": "Nǐ xiǎng mǎi jǐ gè píngguǒ?",
+      "meaningVi": "Bạn muốn mua mấy quả táo?",
+      "contextVi": "Hai người đang chọn vài quả táo cho bữa ăn; người hỏi cần số lượng muốn mua.",
+      "explanationVi": "几 + lượng từ + danh từ hỏi số lượng trong mẫu đếm đồ vật. 几 thường gợi số lượng tương đối nhỏ, không có giới hạn bắt buộc 1–9. 个 là lượng từ của 苹果 ở đây.",
+      "tokens": [
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 233,
+          "hanzi": "想",
+          "pinyin": "xiǎng"
+        },
+        {
+          "referenceId": 116,
+          "hanzi": "买",
+          "pinyin": "mǎi"
+        },
+        {
+          "referenceId": 85,
+          "hanzi": "几",
+          "pinyin": "jǐ"
+        },
+        {
+          "referenceId": 60,
+          "hanzi": "个",
+          "pinyin": "gè"
+        },
+        {
+          "referenceId": 159,
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-04-q",
+        "status": "pending",
+        "promptVi": "Thông tin cần trả lời là gì?",
+        "options": [
+          {
+            "kind": "selection",
+            "labelVi": "Loại táo muốn mua"
+          },
+          {
+            "kind": "price",
+            "labelVi": "Giá một quả táo"
+          },
+          {
+            "kind": "small-count",
+            "labelVi": "Số quả táo muốn mua"
+          }
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-05",
+      "status": "pending",
+      "target": "哪",
+      "kind": "selection",
+      "hanzi": "你想看哪本书？",
+      "pinyinStandard": "Nǐ xiǎng kàn nǎ běn shū?",
+      "meaningVi": "Bạn muốn đọc quyển sách nào?",
+      "contextVi": "Trên bàn có vài quyển sách khác nhau; người hỏi muốn biết quyển người nghe chọn.",
+      "explanationVi": "哪 + 本 + 书 hỏi lựa chọn một quyển trong tập hợp. 哪 khác 那; 哪些 có thể hỏi những mục nào trong một nhóm. Mẫu có 本 không phải quy tắc duy nhất của 哪.",
+      "tokens": [
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 233,
+          "hanzi": "想",
+          "pinyin": "xiǎng"
+        },
+        {
+          "referenceId": 99,
+          "hanzi": "看",
+          "pinyin": "kàn"
+        },
+        {
+          "referenceId": 131,
+          "hanzi": "哪",
+          "pinyin": "nǎ"
+        },
+        {
+          "referenceId": 10,
+          "hanzi": "本",
+          "pinyin": "běn"
+        },
+        {
+          "referenceId": 190,
+          "hanzi": "书",
+          "pinyin": "shū"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-05-q",
+        "status": "pending",
+        "promptVi": "Câu hỏi hướng đến thông tin nào?",
+        "options": [
+          {
+            "kind": "quantity",
+            "labelVi": "Số quyển muốn đọc"
+          },
+          {
+            "kind": "selection",
+            "labelVi": "Quyển sách được chọn"
+          },
+          {
+            "kind": "price",
+            "labelVi": "Giá của sách"
+          }
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-06",
+      "status": "pending",
+      "target": "哪儿",
+      "kind": "work-place",
+      "hanzi": "你哥哥在哪儿上班？",
+      "pinyinStandard": "Nǐ gēge zài nǎr shàngbān?",
+      "meaningVi": "Anh trai bạn làm việc ở đâu?",
+      "contextVi": "Hai người nói về nơi anh trai của người nghe làm việc.",
+      "explanationVi": "在 + 哪儿 đứng trước 上班, hỏi địa điểm làm việc. 哪儿 có âm cuốn lưỡi nǎr; không coi đây là vị trí duy nhất của từ hỏi nơi chốn.",
+      "tokens": [
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 59,
+          "hanzi": "哥哥",
+          "pinyin": "gēge"
+        },
+        {
+          "referenceId": 271,
+          "hanzi": "在",
+          "pinyin": "zài"
+        },
+        {
+          "referenceId": 134,
+          "hanzi": "哪儿",
+          "pinyin": "nǎr"
+        },
+        {
+          "referenceId": 176,
+          "hanzi": "上班",
+          "pinyin": "shàngbān"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-06-q",
+        "status": "pending",
+        "promptVi": "Người nói muốn biết điều gì?",
+        "options": [
+          {
+            "kind": "work-place",
+            "labelVi": "Nơi anh trai làm việc"
+          },
+          {
+            "kind": "time",
+            "labelVi": "Giờ bắt đầu làm việc"
+          },
+          {
+            "kind": "person",
+            "labelVi": "Tên anh trai"
+          }
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-07",
+      "status": "pending",
+      "target": "哪里",
+      "kind": "residence",
+      "hanzi": "你的朋友住在哪里？",
+      "pinyinStandard": "Nǐ de péngyou zhù zài nǎlǐ?",
+      "meaningVi": "Bạn của bạn sống ở đâu?",
+      "contextVi": "Một người hỏi nơi cư trú của bạn người nghe, không hỏi địa điểm làm việc.",
+      "explanationVi": "住在 + 哪里 hỏi nơi cư trú. 哪里 và 哪儿 thường thay được nhau khi hỏi nơi chốn; mẫu này minh họa cụm 在哪里 sau 住, khác mẫu 在哪儿上班.",
+      "tokens": [
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 30,
+          "hanzi": "的",
+          "pinyin": "de"
+        },
+        {
+          "referenceId": 156,
+          "hanzi": "朋友",
+          "pinyin": "péngyou"
+        },
+        {
+          "referenceId": 294,
+          "hanzi": "住",
+          "pinyin": "zhù"
+        },
+        {
+          "referenceId": 271,
+          "hanzi": "在",
+          "pinyin": "zài"
+        },
+        {
+          "referenceId": 133,
+          "hanzi": "哪里",
+          "pinyin": "nǎlǐ"
+        }
+      ],
+      "targetIndex": 5,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-07-q",
+        "status": "pending",
+        "promptVi": "Câu hỏi yêu cầu thông tin gì?",
+        "options": [
+          {
+            "kind": "time",
+            "labelVi": "Thời gian hai người gặp nhau"
+          },
+          {
+            "kind": "residence",
+            "labelVi": "Nơi người bạn cư trú"
+          },
+          {
+            "kind": "person",
+            "labelVi": "Tên người bạn"
+          }
+        ],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-08",
+      "status": "pending",
+      "target": "什么",
+      "kind": "object",
+      "hanzi": "你想吃什么？",
+      "pinyinStandard": "Nǐ xiǎng chī shénme?",
+      "meaningVi": "Bạn muốn ăn gì?",
+      "contextVi": "Hai người chuẩn bị gọi món và hỏi nhau muốn ăn gì.",
+      "explanationVi": "什么 làm tân ngữ của 吃, hỏi sự vật hoặc nội dung chưa biết. Ở cấu trúc khác 什么 có thể đứng trước danh từ; chưa dạy toàn bộ nghĩa phi nghi vấn.",
+      "tokens": [
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 233,
+          "hanzi": "想",
+          "pinyin": "xiǎng"
+        },
+        {
+          "referenceId": 21,
+          "hanzi": "吃",
+          "pinyin": "chī"
+        },
+        {
+          "referenceId": 182,
+          "hanzi": "什么",
+          "pinyin": "shénme"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-08-q",
+        "status": "pending",
+        "promptVi": "Người nghe cần nêu thông tin nào?",
+        "options": [
+          {
+            "kind": "quantity",
+            "labelVi": "Số người ăn"
+          },
+          {
+            "kind": "place",
+            "labelVi": "Nơi sẽ ăn"
+          },
+          {
+            "kind": "object",
+            "labelVi": "Món muốn ăn"
+          }
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-09",
+      "status": "pending",
+      "target": "谁",
+      "kind": "identity",
+      "hanzi": "谁是你的老师？",
+      "pinyinStandard": "Shéi shì nǐ de lǎoshī?",
+      "meaningVi": "Ai là giáo viên của bạn?",
+      "contextVi": "Người hỏi muốn xác định một người trong số những người đang được nhắc đến.",
+      "explanationVi": "谁 là đại từ nghi vấn làm chủ ngữ trong câu này. Hai cách đọc shéi và shuí đều được ghi nhận; dùng shéi trong Pinyin câu. Cách hỏi sở hữu 谁的 cần mẫu riêng.",
+      "tokens": [
+        {
+          "referenceId": 181,
+          "hanzi": "谁",
+          "pinyin": "shéi/shuí"
+        },
+        {
+          "referenceId": 188,
+          "hanzi": "是",
+          "pinyin": "shì"
+        },
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 30,
+          "hanzi": "的",
+          "pinyin": "de"
+        },
+        {
+          "referenceId": 107,
+          "hanzi": "老师",
+          "pinyin": "lǎoshī"
+        }
+      ],
+      "targetIndex": 0,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-09-q",
+        "status": "pending",
+        "promptVi": "Thông tin được hỏi là gì?",
+        "options": [
+          {
+            "kind": "identity",
+            "labelVi": "Người nào là giáo viên"
+          },
+          {
+            "kind": "place",
+            "labelVi": "Nơi dạy học"
+          },
+          {
+            "kind": "time",
+            "labelVi": "Giờ lên lớp"
+          }
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-10",
+      "status": "pending",
+      "target": "怎么",
+      "kind": "manner",
+      "hanzi": "你怎么去学校？",
+      "pinyinStandard": "Nǐ zěnme qù xuéxiào?",
+      "meaningVi": "Bạn đến trường bằng cách nào?",
+      "contextVi": "Hai người đang nói về phương tiện đi học; người hỏi muốn biết cách di chuyển.",
+      "explanationVi": "怎么 đứng trước 去 trong ngữ cảnh hỏi cách thức. Nếu ngữ cảnh khác, 怎么 có thể hỏi lý do; không tự suy mọi câu 怎么 + động từ đều chỉ cách thức.",
+      "tokens": [
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 276,
+          "hanzi": "怎么",
+          "pinyin": "zěnme"
+        },
+        {
+          "referenceId": 167,
+          "hanzi": "去",
+          "pinyin": "qù"
+        },
+        {
+          "referenceId": 250,
+          "hanzi": "学校",
+          "pinyin": "xuéxiào"
+        }
+      ],
+      "targetIndex": 1,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-10-q",
+        "status": "pending",
+        "promptVi": "Người nói hỏi điều gì trong tình huống này?",
+        "options": [
+          {
+            "kind": "manner",
+            "labelVi": "Cách di chuyển đến trường"
+          },
+          {
+            "kind": "reason",
+            "labelVi": "Lý do nghỉ học"
+          },
+          {
+            "kind": "place",
+            "labelVi": "Tên trường"
+          }
+        ],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-11",
+      "status": "pending",
+      "target": "怎么",
+      "kind": "reason",
+      "hanzi": "你怎么不喝茶？",
+      "pinyinStandard": "Nǐ zěnme bù hē chá?",
+      "meaningVi": "Sao bạn không uống trà vậy?",
+      "contextVi": "Người nói vừa mời trà; người nghe từ chối. Người nói muốn biết lý do từ chối.",
+      "explanationVi": "怎么 kết hợp 不喝茶 trong ngữ cảnh này hỏi nguyên nhân, có thể mang sắc thái ngạc nhiên. Không dịch thành hỏi cách thức uống trà.",
+      "tokens": [
+        {
+          "referenceId": 146,
+          "hanzi": "你",
+          "pinyin": "nǐ"
+        },
+        {
+          "referenceId": 276,
+          "hanzi": "怎么",
+          "pinyin": "zěnme"
+        },
+        {
+          "referenceId": 13,
+          "hanzi": "不",
+          "pinyin": "bù"
+        },
+        {
+          "referenceId": 77,
+          "hanzi": "喝",
+          "pinyin": "hē"
+        },
+        {
+          "referenceId": 17,
+          "hanzi": "茶",
+          "pinyin": "chá"
+        }
+      ],
+      "targetIndex": 1,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-11-q",
+        "status": "pending",
+        "promptVi": "Người nói muốn biết điều gì?",
+        "options": [
+          {
+            "kind": "time",
+            "labelVi": "Giờ uống trà lần sau"
+          },
+          {
+            "kind": "manner",
+            "labelVi": "Cách pha trà"
+          },
+          {
+            "kind": "reason",
+            "labelVi": "Lý do người nghe không uống trà"
+          }
+        ],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "hsk1-grammar-interrogative-supplement-12",
+      "status": "pending",
+      "target": "怎么样",
+      "kind": "evaluation",
+      "hanzi": "这本书怎么样？",
+      "pinyinStandard": "Zhè běn shū zěnmeyàng?",
+      "meaningVi": "Quyển sách này thế nào?",
+      "contextVi": "Một người đã đọc sách; người còn lại hỏi ý kiến đánh giá, không hỏi giá bán.",
+      "explanationVi": "怎么样 làm vị ngữ hỏi đánh giá về 这本书. Phân biệt cách thức 怎么 đi với hành động; không khẳng định 怎么样 luôn chỉ ở cuối câu trong mọi cấu trúc.",
+      "tokens": [
+        {
+          "referenceId": 279,
+          "hanzi": "这",
+          "pinyin": "zhè"
+        },
+        {
+          "referenceId": 10,
+          "hanzi": "本",
+          "pinyin": "běn"
+        },
+        {
+          "referenceId": 190,
+          "hanzi": "书",
+          "pinyin": "shū"
+        },
+        {
+          "referenceId": 277,
+          "hanzi": "怎么样",
+          "pinyin": "zěnmeyàng"
+        }
+      ],
+      "targetIndex": 3,
+      "question": {
+        "id": "hsk1-grammar-interrogative-supplement-12-q",
+        "status": "pending",
+        "promptVi": "Người nói cần loại thông tin nào?",
+        "options": [
+          {
+            "kind": "price",
+            "labelVi": "Giá bán của quyển sách"
+          },
+          {
+            "kind": "evaluation",
+            "labelVi": "Nhận xét về quyển sách"
+          },
+          {
+            "kind": "quantity",
+            "labelVi": "Số trang của quyển sách"
+          }
+        ],
+        "correctIndex": 1
+      }
+    }
+  ],
+  "pendingGates": [
+    {
+      "id": "independent-content-review",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "syllabus-provenance",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "owner",
+      "status": "pending",
+      "evidence": []
+    }
+  ]
+}

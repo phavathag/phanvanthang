@@ -1,0 +1,369 @@
+{
+  "format": "pvt-hsk2-grammar-gap-draft-v1",
+  "status": "ai-authored-draft-not-imported",
+  "scorePolicy": "none",
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "referenceSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "reverseGitBlob": "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe",
+    "numberPolicy": "reference-id-only",
+    "previousBatchGitBlobs": [
+      "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c",
+      "1bc6ba038a35ccf697cce4959a0aec4266d761d09bb5b864c467ec4ef610cd85"
+    ]
+  },
+  "items": [
+    {
+      "id": "R2-389-21",
+      "target": "多 / 好",
+      "title": "Phó từ mức độ trong câu cảm thán",
+      "rule": "多 hoặc 好 đứng trước tính từ có thể nhấn mạnh mức độ trong lời cảm thán. Hai ví dụ là lời bộc lộ cảm xúc, không phải hỏi mức độ với 多 hoặc dùng 好 với nghĩa tính từ tốt.",
+      "scopeNote": "PDF389 ghi nhóm 程度副词. Chỉ minh họa chức năng cảm thán, không khẳng định mọi cách dùng hai từ thuộc cấp 2.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "interpretationStatus": "candidate-not-approved",
+      "examples": [
+        {
+          "id": "R2-389-21-E1",
+          "hanzi": "今天好冷！",
+          "pinyinReference": "Jīntiān hǎo lěng!",
+          "vi": "Hôm nay lạnh quá!",
+          "referenceIds": [
+            94,
+            71,
+            109
+          ]
+        },
+        {
+          "id": "R2-389-21-E2",
+          "hanzi": "这本书多好啊！",
+          "pinyinReference": "Zhè běn shū duō hǎo a!",
+          "vi": "Quyển sách này hay biết bao!",
+          "referenceIds": [
+            279,
+            10,
+            190,
+            46,
+            71,
+            301
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "好 ở ví dụ đầu và 多 ở ví dụ sau đều có chức năng gì?",
+        "choices": [
+          "Nhấn mạnh mức độ của tính từ trong lời cảm thán",
+          "Hỏi số lượng đồ vật",
+          "Chỉ kết quả đã làm xong"
+        ],
+        "answer": 0,
+        "feedback": "好 bổ nghĩa 冷; 多 bổ nghĩa 好. Cả hai ví dụ có ngữ cảnh cảm thán."
+      }
+    },
+    {
+      "id": "R2-389-33",
+      "target": "都²",
+      "title": "Phó từ ngữ khí 都",
+      "rule": "Trong mẫu 一点儿都不 + tính từ, 都 góp phần nhấn mạnh phủ định đến cả mức rất nhỏ. Không hiểu là mọi người đều làm gì. Mẫu này có liên hệ với cấu trúc phủ định hoàn toàn đã xuất hiện trong nguồn tham khảo.",
+      "scopeNote": "PDF389 xếp 都² vào 语气副词; CEDICT và từ điển xác nhận nghĩa nhấn mạnh. Đây là ví dụ ứng viên, chưa xác định toàn bộ nghĩa của chỉ số 2; HSK2-G26 có nội dung liên quan, không coi là một điểm chính thức bổ sung.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "interpretationStatus": "candidate-not-approved",
+      "examples": [
+        {
+          "id": "R2-389-33-E1",
+          "hanzi": "我一点儿都不冷。",
+          "pinyinReference": "Wǒ yìdiǎnr dōu bù lěng.",
+          "vi": "Tôi không thấy lạnh chút nào.",
+          "referenceIds": [
+            221,
+            261,
+            41,
+            13,
+            109
+          ],
+          "spokenNote": "yìdiǎnr là cách ghi có sẵn trong nguồn từ vựng; không tự quy toàn bộ Pinyin tham chiếu về âm gốc."
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Trong câu này, 都 có đóng góp gì?",
+        "choices": [
+          "Chỉ nhiều người cùng cảm thấy lạnh",
+          "Nhấn mạnh hoàn toàn không lạnh",
+          "Chỉ thời gian đã qua"
+        ],
+        "answer": 1,
+        "feedback": "一点儿都不冷 phủ định cả mức lạnh rất nhỏ. Chủ ngữ chỉ một người."
+      }
+    },
+    {
+      "id": "R2-389-35",
+      "target": "还是¹",
+      "title": "Phó từ ngữ khí 还是",
+      "rule": "Trong ngữ cảnh đã cân nhắc ý kiến khác, 还是 trước cụm động từ có thể biểu thị lựa chọn hoặc ý định vẫn được giữ. Ví dụ: người đối thoại khuyên ở nhà, người nói vẫn muốn đi. Không phải liên từ nối hai lựa chọn của câu hỏi.",
+      "scopeNote": "PDF389 xếp 还是¹ vào 语气副词; nguồn từ điển ghi nhiều nghĩa, gồm vẫn và đề nghị. Chưa khẳng định phạm vi trọn vẹn của chỉ số 1; phân biệt với 还是² và mẫu cố định ở lô 02.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "interpretationStatus": "candidate-not-approved",
+      "examples": [
+        {
+          "id": "R2-389-35-E1",
+          "hanzi": "我还是想去。",
+          "pinyinReference": "Wǒ háishi xiǎng qù.",
+          "vi": "Tôi vẫn muốn đi.",
+          "referenceIds": [
+            221,
+            352,
+            233,
+            167
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Với ngữ cảnh được nêu, người nói muốn gì?",
+        "choices": [
+          "Hỏi người nghe có đi hay không",
+          "Xác nhận đã đi xong",
+          "Vẫn giữ ý định đi dù có lời khuyên khác"
+        ],
+        "answer": 2,
+        "feedback": "还是 ở đây làm phó từ trước 想去; không nối hai vế lựa chọn."
+      }
+    },
+    {
+      "id": "R2-389-42",
+      "target": "因为¹",
+      "title": "Giới từ dẫn nguyên nhân",
+      "rule": "Trong cách phân loại của đề cương, 因为 có thể dẫn cụm danh từ chỉ nguyên nhân. Ví dụ này lấy 这件事 làm nguyên nhân của trạng thái vui; phân biệt với cách nối mệnh đề nguyên nhân và kết quả. Không bắt buộc có 所以.",
+      "scopeNote": "PDF389 ghi 因为¹ thuộc 介词 / 引出原因, 因为² ở 连词; CEDICT nêu nghĩa nguyên nhân, một số từ điển chỉ gọi là liên từ. Giữ nhãn nguồn Project, không áp đặt phân loại cho mọi trường hợp.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "interpretationStatus": "candidate-not-approved",
+      "examples": [
+        {
+          "id": "R2-389-42-E1",
+          "hanzi": "因为这件事，我很高兴。",
+          "pinyinReference": "Yīnwèi zhè jiàn shì, wǒ hěn gāoxìng.",
+          "vi": "Vì chuyện này, tôi rất vui.",
+          "referenceIds": [
+            476,
+            279,
+            89,
+            187,
+            221,
+            79,
+            57
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Thành phần nào được 因为 dẫn vào để nêu nguyên nhân?",
+        "choices": [
+          "这件事",
+          "我",
+          "很高兴"
+        ],
+        "answer": 0,
+        "feedback": "这件事 là cụm danh từ nêu nguyên nhân; 我很高兴 là nội dung được giải thích."
+      }
+    },
+    {
+      "id": "R2-389-55",
+      "target": "的²",
+      "title": "Trợ từ ngữ khí 的",
+      "rule": "的 cuối một câu trần thuật có thể biểu thị lời khẳng định chắc chắn hoặc trấn an. Trong ví dụ, người nói trấn an rằng ngày mai sẽ đến; không có danh từ trung tâm bị lược sau 的. Không nhầm với 的 nối định ngữ hoặc mẫu nhấn mạnh thời gian của sự việc đã xảy ra.",
+      "scopeNote": "PDF389 ghi 的² dưới 语气助词. CEDICT và từ điển Trung–Trung xác nhận cách dùng cuối câu khẳng định; không đồng nhất số chỉ mục của từ điển với số mũ đề cương.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "interpretationStatus": "candidate-not-approved",
+      "examples": [
+        {
+          "id": "R2-389-55-E1",
+          "hanzi": "我明天会来的。",
+          "pinyinReference": "Wǒ míngtiān huì lái de.",
+          "vi": "Ngày mai tôi sẽ đến mà.",
+          "referenceIds": [
+            221,
+            129,
+            82,
+            106,
+            30
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Trong ngữ cảnh trấn an, 的 cuối câu chủ yếu có tác dụng gì?",
+        "choices": [
+          "Nối định ngữ với danh từ đứng sau",
+          "Thể hiện lời khẳng định hoặc trấn an",
+          "Đánh dấu câu hỏi lựa chọn"
+        ],
+        "answer": 1,
+        "feedback": "的 cuối câu làm tăng sắc thái khẳng định, không phải từ sở hữu trong ví dụ này."
+      }
+    },
+    {
+      "id": "R2-389-56",
+      "target": "啊¹",
+      "title": "Trợ từ ngữ khí 啊",
+      "rule": "啊 ở cuối lời cảm thán có thể làm nổi bật cảm xúc của người nói. Khác 啊 dùng làm thán từ độc lập; trong ví dụ dùng cách đọc tham chiếu thanh nhẹ a. Phát âm thực tế có thể biến đổi theo âm cuối đứng trước.",
+      "scopeNote": "PDF389 ghi 啊¹ thuộc 语气助词. Từ điển xác nhận chức năng cuối câu; không khẳng định tất cả chức năng của chỉ số 1 hoặc một biến thể phát âm bắt buộc.",
+      "grammarPage": 389,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "interpretationStatus": "candidate-not-approved",
+      "examples": [
+        {
+          "id": "R2-389-56-E1",
+          "hanzi": "今天真热啊！",
+          "pinyinReference": "Jīntiān zhēn rè a!",
+          "vi": "Hôm nay nóng thật đấy!",
+          "referenceIds": [
+            94,
+            285,
+            169,
+            301
+          ],
+          "spokenNote": "a là nhãn từ vựng; âm thực tế có thể biến đổi theo ngữ cảnh âm thanh. Không chấm phát âm theo dòng này."
+        }
+      ],
+      "selfCheck": {
+        "prompt": "啊 ở cuối câu có vai trò gì trong ngữ cảnh cảm thán?",
+        "choices": [
+          "Chỉ thời gian",
+          "Đếm số lần",
+          "Làm nổi bật sắc thái cảm thán"
+        ],
+        "answer": 2,
+        "feedback": "啊 bổ sung ngữ khí cho cả lời nói; không phải thán từ tách riêng ở đầu câu."
+      }
+    },
+    {
+      "id": "R2-390-24",
+      "target": "是字句2",
+      "title": "Câu 是 chỉ đặc trưng",
+      "rule": "是 có thể nối chủ thể với thành phần thuyết minh đặc trưng. Trong mẫu này, 是 + cụm chỉ màu sắc có 的, nêu màu của đồ vật chứ không xác định thời điểm thực hiện một hành động. Không thêm 是 tùy ý trước mọi tính từ.",
+      "scopeNote": "PDF390 ghi 表示说明或特征. Từ điển xác nhận chức năng nêu thuộc tính; tài liệu MandarinAi gắn mục này HSK1, khác phạm vi grammar2 của PDF Project. Không thay pin hay tự quyết định phiên bản.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "interpretationStatus": "candidate-not-approved",
+      "examples": [
+        {
+          "id": "R2-390-24-E1",
+          "hanzi": "这件衣服是红色的。",
+          "pinyinReference": "Zhè jiàn yīfu shì hóngsè de.",
+          "vi": "Món quần áo này có màu đỏ.",
+          "referenceIds": [
+            279,
+            89,
+            255,
+            188,
+            355,
+            30
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Câu trên thuyết minh đặc trưng nào của đồ vật?",
+        "choices": [
+          "Màu sắc",
+          "Người mua",
+          "Thời gian mua"
+        ],
+        "answer": 0,
+        "feedback": "红色的 nêu màu sắc, không phải thời gian hay người thực hiện hành động."
+      }
+    },
+    {
+      "id": "R2-390-25",
+      "target": "有字句2",
+      "title": "Câu 有 biểu thị mức đạt tới",
+      "rule": "有 có thể biểu thị một lượng hoặc mức độ đạt tới. Trong ví dụ, người nói ước chừng tuổi của một người và dùng 吧 để xin xác nhận. Khác 有 nêu sự sở hữu hoặc sự tồn tại; không suy mọi câu 有 + số là mẫu này.",
+      "scopeNote": "PDF390 ghi 表示达到; đối chiếu mục 有 nghĩa đạt số lượng/mức độ. Không dùng 米 hoặc 公里 vì chúng vượt cấp trong nguồn tham khảo hiện tại.",
+      "grammarPage": 390,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "interpretationStatus": "candidate-not-approved",
+      "examples": [
+        {
+          "id": "R2-390-25-E1",
+          "hanzi": "他有五十岁了吧？",
+          "pinyinReference": "Tā yǒu wǔ shí suì le ba?",
+          "vi": "Anh ấy chắc đã đến năm mươi tuổi rồi nhỉ?",
+          "referenceIds": [
+            200,
+            263,
+            223,
+            184,
+            199,
+            108,
+            4
+          ],
+          "spokenNote": "wǔ shí là các âm đọc theo token tham chiếu; cách viết chính tả Pinyin của số 50 là wǔshí."
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Câu trên dùng 有 để diễn đạt điều gì?",
+        "choices": [
+          "Số đồ vật người ấy sở hữu",
+          "Ước lượng tuổi đã đạt đến khoảng năm mươi",
+          "Có người xuất hiện ở một nơi"
+        ],
+        "answer": 1,
+        "feedback": "有 ở đây nói về mức tuổi đạt tới; 吧 gợi yêu cầu xác nhận, không khẳng định tuổi chính xác."
+      }
+    },
+    {
+      "id": "R2-391-10",
+      "target": "序数表示法2",
+      "title": "Số từ + lượng từ biểu thị thứ tự",
+      "rule": "Trong cách gọi ngày đã được quy ước, số từ đứng trước 号 có thể biểu thị vị trí ngày trong tháng mà không có 第. So sánh ngày mùng ba với khoảng thời gian ba ngày. Không coi mọi tổ hợp số từ + lượng từ là số thứ tự.",
+      "scopeNote": "PDF391 ghi 数词+量词. Từ điển 序数 xác nhận cách bỏ 第 trong một số lối gọi đã quy ước; ví dụ giới hạn vào ngữ cảnh lịch, không mở rộng thành quy tắc bỏ 第 tùy ý. HSK1-G63 có kiến thức ngày tháng liên quan, không coi nội dung này là điểm mới độc lập ngoài kế hoạch.",
+      "grammarPage": 391,
+      "grammarLevel": 2,
+      "mode": "formative-only",
+      "interpretationStatus": "candidate-not-approved",
+      "examples": [
+        {
+          "id": "R2-391-10-E1",
+          "hanzi": "五月三号",
+          "pinyinReference": "Wǔ yuè sān hào",
+          "vi": "Ngày 3 tháng 5",
+          "referenceIds": [
+            223,
+            269,
+            173,
+            76
+          ]
+        },
+        {
+          "id": "R2-391-10-E2",
+          "hanzi": "三天",
+          "pinyinReference": "Sān tiān",
+          "vi": "Ba ngày",
+          "referenceIds": [
+            173,
+            207
+          ]
+        }
+      ],
+      "selfCheck": {
+        "prompt": "Cụm nào chỉ vị trí ngày trong tháng, không phải độ dài thời gian?",
+        "choices": [
+          "Cả hai cụm",
+          "三天",
+          "五月三号"
+        ],
+        "answer": 2,
+        "feedback": "三号 trong 五月三号 chỉ ngày thứ ba theo lịch; 三天 đếm độ dài ba ngày."
+      }
+    }
+  ]
+}

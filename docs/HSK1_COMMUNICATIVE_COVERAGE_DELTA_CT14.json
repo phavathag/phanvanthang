@@ -1,0 +1,110 @@
+{
+  "format": "pvt-hsk1-coverage-overlay-v2",
+  "status": "editorial-audit-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "activity": "CT14",
+  "baseRevision": "67dff4e960bf7d90a80bcba3f72fd558d8838be44b8cc2d67ae2716ea5cb0a1e",
+  "sourcePath": "docs/HSK1_TASK_BRIDGE_12.json",
+  "scopeVi": "Chỉ bổ sung CT14 trên baseline và ba overlay trước; P là thiết kế trực tiếp từng phần, kể cả kịch bản nghe chưa có audio. Không xác nhận nghe thật, năng lực, duyệt, nhập hoặc hoàn thành HSK1.",
+  "pins": [
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+      "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json",
+      "gitBlob": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.json",
+      "gitBlob": "d9a9fedeeca143390fab91b65790d7075208a8a0a07b7dd213e26607324140b2"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT13.json",
+      "gitBlob": "8ec2477734ccaa6526ad0d9c01c593af07bfc58322ee8cb5fedf4b4fb0bdb205"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_12.json",
+      "gitBlob": "5849b4f0efdb0849c21b532d928c49a329badf4d0b8f65812cd5799c7ced0935"
+    },
+    {
+      "path": "docs/HSK1_TASK_BRIDGE_12.md",
+      "gitBlob": "6599b84ee9cfff2fc5720e4e5bfcb0a09f4c945b320f0410c9f17090ec9d6bb6"
+    },
+    {
+      "path": "scripts/check-hsk1-task-bridge-12.mjs",
+      "gitBlob": "48814941320155e8d92fa7c2f1473d84b41d441e65670a37448637f5e0edf44b"
+    },
+    {
+      "path": "scripts/export-hsk1-ct14-field-kit.py",
+      "gitBlob": "08f8fea798b959853886b04a6a9d73cbe44256a4283fd7ae419f790ad72ca6e8"
+    }
+  ],
+  "baselineCounts": {
+    "P": 41,
+    "S": 14,
+    "G": 4
+  },
+  "priorCounts": {
+    "P": 54,
+    "S": 5,
+    "G": 0
+  },
+  "effectiveCounts": {
+    "P": 57,
+    "S": 2,
+    "G": 0
+  },
+  "records": [
+    {
+      "id": "T14.1",
+      "activity": "CT14",
+      "from": "S",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "questions",
+        "cards"
+      ],
+      "addedVi": "Kịch bản nghe nhận diện trường của bốn câu hỏi, nghe lời giới thiệu ngôi thứ nhất từ tám thẻ với phiếu riêng; người đọc giữ chữ, người nghe ghi nguồn thông tin.",
+      "remainingVi": "audio:null, chưa có lượt nghe thực, không xác nhận phát âm/tốc độ/nghe hiểu; nghề và nơi phụ thuộc, buổi sáng cố định, thứ tự và tiếp xúc có thể gợi đáp."
+    },
+    {
+      "id": "T14.2",
+      "activity": "CT14",
+      "from": "S",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "questions",
+        "cards"
+      ],
+      "addedVi": "Bốn câu hỏi, tám thẻ kín, 32 hồi đáp mẫu; hỏi theo thứ tự tùy chọn, ghi dữ kiện trước đối chiếu.",
+      "remainingVi": "Chỉ hai cặp nghề–nơi, hai giờ sáng và hai thái độ; câu hỏi được cung cấp, chưa đo hội thoại tự phát hoặc thử người học; không hỏi giờ tan làm/lương/lý do."
+    },
+    {
+      "id": "T14.3",
+      "activity": "CT14",
+      "from": "S",
+      "to": "P",
+      "evidenceKind": "direct",
+      "sections": [
+        "cards"
+      ],
+      "addedVi": "Lượt giới thiệu nghề, nơi làm, giờ và thái độ từ tám thẻ; tái dùng bốn câu đáp làm mẫu, ghi lời nói thực tế và cách tạo câu.",
+      "remainingVi": "Dữ kiện cho sẵn, có thể nhớ mẫu; không đo nói tự phát, nội dung chi tiết nghề, giới thiệu người khác hoặc hiệu quả học tập."
+    }
+  ],
+  "remainingNonDirect": [
+    "T07.3",
+    "T13.3"
+  ],
+  "next": {
+    "activity": "CT15",
+    "targets": [
+      "T07.3"
+    ],
+    "scopeVi": "Giới thiệu thông tin ăn uống/nấu ăn đơn giản; kiểm đề cương và nội dung cũ, từ vựng/ngữ pháp trước soạn. Chưa soạn."
+  }
+}

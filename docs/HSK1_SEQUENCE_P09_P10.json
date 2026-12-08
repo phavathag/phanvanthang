@@ -1,0 +1,2840 @@
+{
+  "format": "pvt-hsk1-sequence-lesson-draft-v1",
+  "status": "author-reviewed-draft-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "2083bb8e88d79fceaa6676c3bb59d56be2eb6eef87eadadd2706101575c432dc",
+  "planPin": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+  "priorDraftPins": {
+    "P01P02": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "P03P04": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+    "P05P06": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+    "P07P08": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4"
+  },
+  "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+  "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+  "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+  "policyVi": "Official number là locator Project, không phải learner ID. Pinyin ứng viên giữ thanh gốc; lớp dạy âm ghi biến điệu chọn lọc. Không chấm âm/ khoảng trắng khi chưa nghiệm thu. 16 mục từ, không có support mới. Chữ viết chung HSK1–2 chỉ tiếp xúc. Không nhập hoặc duyệt.",
+  "support": [],
+  "words": [
+    {
+      "officialNumber": 133,
+      "hanzi": "哪里",
+      "sourceHeadword": "哪里",
+      "pinyin": "nǎlǐ",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 21872,
+        "readingRaw": "na3 li3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/哪里",
+      "meaningVi": "Ở đâu, nơi nào.",
+      "usageVi": "Hỏi địa điểm chưa biết trong mẫu 在哪里; 哪儿 cũng phù hợp trong bài. Giữ nǎlǐ nối theo GB/T 6.1.4.1, hai thanh gốc 3; không thêm 吗 vào mẫu hỏi thông tin. Không mở nghĩa phiếm chỉ/khiêm nhường.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 134,
+      "hanzi": "哪儿",
+      "sourceHeadword": "哪儿",
+      "pinyin": "nǎr",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 21863,
+        "readingRaw": "na3 r5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/哪儿",
+      "meaningVi": "Ở đâu, nơi nào.",
+      "usageVi": "Dạng có âm cuốn lưỡi 儿化, một âm tiết; không đọc tách nǎ ér trong mẫu. Tương đương 哪里 trong câu hỏi địa điểm đang học; không bắt buộc chỉ một cách.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 137,
+      "hanzi": "那边",
+      "sourceHeadword": "那边",
+      "pinyin": "nàbiān",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 109894,
+        "readingRaw": "na4 bian5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/那边",
+      "meaningVi": "Bên kia, đằng kia.",
+      "usageVi": "Chỉ phía/vùng xa hơn hoặc đã xác định theo mốc. PDF nàbiān, CEDICT nàbian (âm cuối nhẹ); giữ cách đọc PDF và ghi biến thể nguồn, không dùng một bản ghi để cấm cách đọc khác. Trang 汉典 trực tiếp không truy cập được lượt R2, giữ tham chiếu R1.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 139,
+      "hanzi": "那里",
+      "sourceHeadword": "那里",
+      "pinyin": "nàlǐ",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 109890,
+        "readingRaw": "na4 li5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/那里",
+      "meaningVi": "Ở đó, chỗ kia.",
+      "usageVi": "PDF/汉典 nàlǐ; CEDICT nàli (âm cuối nhẹ). Giữ nàlǐ nguồn PDF. Đối lập 这里 trong cảnh có mốc, không suy xa tuyệt đối.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 140,
+      "hanzi": "那儿",
+      "sourceHeadword": "那儿",
+      "pinyin": "nàr",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 83,
+      "cedict": {
+        "line": 109863,
+        "readingRaw": "na4 r5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/那儿",
+      "meaningVi": "Ở đó, chỗ kia.",
+      "usageVi": "Dạng 儿化, một âm tiết; trong bài chỉ địa điểm. Không đồng nhất với 哪儿 nǎr; không mở nghĩa thời gian hoặc cách dùng vùng khác.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 213,
+      "hanzi": "外边",
+      "sourceHeadword": "外边",
+      "pinyin": "wàibian",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 27319,
+        "readingRaw": "wai4 bian5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/外边",
+      "meaningVi": "Bên ngoài, phía ngoài.",
+      "usageVi": "PDF/CEDICT wàibian, 汉典 header wài biān. Giữ âm cuối nhẹ theo PDF. Cần mốc phạm vi; 外边 khác 那边: ngoài ranh giới không đồng nghĩa xa người nói.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 280,
+      "hanzi": "这边",
+      "sourceHeadword": "这边",
+      "pinyin": "zhèbiān",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 86,
+      "cedict": {
+        "line": 107992,
+        "readingRaw": "zhe4 bian1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/这边",
+      "meaningVi": "Bên này, phía này.",
+      "usageVi": "Chỉ vùng/phía theo mốc người nói. Không đồng nhất mọi hậu tố 边 với âm nhẹ, PDF/CEDICT biān.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 282,
+      "hanzi": "这里",
+      "sourceHeadword": "这里",
+      "pinyin": "zhèlǐ",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 107990,
+        "readingRaw": "zhe4 li3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/这里",
+      "meaningVi": "Ở đây, chỗ này.",
+      "usageVi": "Chỉ nơi đang được nhắc/chỉ, trong bài gần theo mốc chung. Không tự suy phải đứng ngay sát nơi đó.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 283,
+      "hanzi": "这儿",
+      "sourceHeadword": "这儿",
+      "pinyin": "zhèr",
+      "pos": "代",
+      "levelLabel": "1",
+      "pdfPage": 87,
+      "cedict": {
+        "line": 107969,
+        "readingRaw": "zhe4 r5"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/这儿",
+      "meaningVi": "Ở đây, chỗ này.",
+      "usageVi": "Dạng 儿化, một âm tiết. Có thể thay 这里 trong mẫu địa điểm; không dạy như nghĩa trẻ em của 儿.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 32,
+      "hanzi": "第",
+      "sourceHeadword": "第",
+      "pinyin": "dì",
+      "pos": "前缀",
+      "levelLabel": "1",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 83156,
+        "readingRaw": "di4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/第",
+      "meaningVi": "Thứ (tiền tố số thứ tự).",
+      "usageVi": "第 + số, ví dụ 第一本书, 第二本书. Một mục tiền tố, không dạy nghĩa văn ngôn. Pinyin dì-yī theo GB/T; 一 trong số thứ tự giữ yī.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 33,
+      "hanzi": "点",
+      "sourceHeadword": "点1",
+      "pinyin": "diǎn",
+      "pos": "量、（名）",
+      "levelLabel": "1（3）",
+      "pdfPage": 80,
+      "cedict": {
+        "line": 124758,
+        "readingRaw": "dian3"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/点",
+      "meaningVi": "Giờ (mốc trên đồng hồ).",
+      "usageVi": "Điểm từ vựng 点1: lượng từ thời gian trong 八点/两点半. Bài dùng chỉ mốc giờ, không dùng thay 小时 cho khoảng thời gian. Danh từ cấp phụ 3 và nghĩa chấm/gọi món ngoài phạm vi; không gán từ loại ngoài PDF.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 55,
+      "hanzi": "分",
+      "sourceHeadword": "分",
+      "pinyin": "fēn",
+      "pos": "量、（动、名）",
+      "levelLabel": "1（3）",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 13462,
+        "readingRaw": "fen1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/分",
+      "meaningVi": "Phút (đơn vị thời gian).",
+      "usageVi": "Trong bài chỉ số phút trong 八点十分; 分 có thể chỉ đơn vị thời lượng ở ngữ cảnh khác, nhưng dùng 分钟 để diễn đạt khoảng thời gian rõ hơn. Không mở động từ/danh từ cấp phụ 3 hay âm fèn.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 56,
+      "hanzi": "分钟",
+      "sourceHeadword": "分钟",
+      "pinyin": "fēnzhōng",
+      "pos": "量",
+      "levelLabel": "1",
+      "pdfPage": 81,
+      "cedict": {
+        "line": 13694,
+        "readingRaw": "fen1 zhong1"
+      },
+      "chineseDictionaryUrl": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=5761&la=0&powerMode=0",
+      "meaningVi": "Phút, đơn vị khoảng thời gian.",
+      "usageVi": "Ví dụ 三十分钟, không đồng nhất mốc 八点三十分 với khoảng 30 phút. Có thể gặp 分 trong cách nói thời lượng khác; không cấm tuyệt đối.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 186,
+      "hanzi": "时间",
+      "sourceHeadword": "时间",
+      "pinyin": "shíjiān",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 84,
+      "cedict": {
+        "line": 53653,
+        "readingRaw": "shi2 jian1"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/时间",
+      "meaningVi": "Thời gian.",
+      "usageVi": "Trong 有时间 là có thời gian rảnh/thu xếp được, không cho biết bao lâu. Cũng có nghĩa thời điểm/khoảng thời gian; bài giới hạn ngữ cảnh.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 236,
+      "hanzi": "小时",
+      "sourceHeadword": "小时",
+      "pinyin": "xiǎoshí",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 34670,
+        "readingRaw": "xiao3 shi2"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/小时",
+      "meaningVi": "Giờ (khoảng thời gian).",
+      "usageVi": "Danh từ 小时 theo PDF. Dùng 一个小时/两个小时/半个小时; cũng có 一小时/半小时 trong tiếng Trung. Mẫu bài có 个 để dễ đối chiếu; không bắt buộc 个 ở mọi ngữ cảnh. Không đồng nhất 两点 và 两个小时.",
+      "review": "author-source-checked-draft"
+    },
+    {
+      "officialNumber": 232,
+      "hanzi": "现在",
+      "sourceHeadword": "现在",
+      "pinyin": "xiànzài",
+      "pos": "名",
+      "levelLabel": "1",
+      "pdfPage": 85,
+      "cedict": {
+        "line": 73581,
+        "readingRaw": "xian4 zai4"
+      },
+      "chineseDictionaryUrl": "https://zdic.net/hans/现在",
+      "meaningVi": "Bây giờ, hiện tại.",
+      "usageVi": "Danh từ thời gian theo PDF, có thể làm trạng ngữ. 现在 không tự là dấu hiệu thể tiến hành; ví dụ 现在我在学校 chỉ vị trí hiện tại. Đồng hồ trong bài là dữ kiện giả định, không phải thời gian thật.",
+      "review": "author-source-checked-draft"
+    }
+  ],
+  "examples": [
+    {
+      "id": "E01",
+      "tokens": [
+        190,
+        272,
+        133,
+        "？"
+      ],
+      "hanzi": "书在哪里？",
+      "pinyinOrthographyCandidate": "Shū zài nǎlǐ?",
+      "pinyinTeaching": "Shū zài nǎlǐ?",
+      "meaningVi": "Sách ở đâu?",
+      "contextVi": "Quyển sách đã định danh; vị trí chưa biết.",
+      "speechNoteVi": "nǎlǐ là từ nối theo GB/T 6.1.4.1, nǎ/lǐ thanh gốc 3+3; khi đọc liền nǎ thường biến điệu, giữ chữ gốc.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 133,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E02",
+      "tokens": [
+        107,
+        272,
+        134,
+        "？"
+      ],
+      "hanzi": "老师在哪儿？",
+      "pinyinOrthographyCandidate": "Lǎoshī zài nǎr?",
+      "pinyinTeaching": "Lǎoshī zài nǎr?",
+      "meaningVi": "Giáo viên ở đâu?",
+      "contextVi": "Giáo viên đã xác định; chưa biết nơi.",
+      "speechNoteVi": "nǎr là một âm tiết có 儿化; r5 của CEDICT ghi hậu tố, không đọc riêng ér hoặc r nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 134,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E03",
+      "tokens": [
+        137,
+        188,
+        222,
+        30,
+        250,
+        "。"
+      ],
+      "hanzi": "那边是我们的学校。",
+      "pinyinOrthographyCandidate": "Nàbiān shì wǒmen de xuéxiào.",
+      "pinyinTeaching": "Nàbiān shì wǒmen de xuéxiào.",
+      "meaningVi": "Bên kia là trường của chúng tôi.",
+      "contextVi": "Người nói biết nơi ở vùng B là trường của nhóm mình, đang giới thiệu địa điểm cho người nghe; không suy mọi 是 chỉ nhận dạng một địa điểm.",
+      "speechNoteVi": "PDF nàbiān, CEDICT nàbian; giữ lớp nguồn, không chấm biến thể.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 137,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E04",
+      "tokens": [
+        107,
+        272,
+        139,
+        "。"
+      ],
+      "hanzi": "老师在那里。",
+      "pinyinOrthographyCandidate": "Lǎoshī zài nàlǐ.",
+      "pinyinTeaching": "Lǎoshī zài nàlǐ.",
+      "meaningVi": "Giáo viên ở đằng kia.",
+      "contextVi": "Chỉ vùng xa theo mốc chung.",
+      "speechNoteVi": "PDF/汉典 nàlǐ, CEDICT nàli. Không coi khác biệt nguồn là lỗi phát âm của người học.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 139,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E05",
+      "tokens": [
+        190,
+        272,
+        140,
+        "。"
+      ],
+      "hanzi": "书在那儿。",
+      "pinyinOrthographyCandidate": "Shū zài nàr.",
+      "pinyinTeaching": "Shū zài nàr.",
+      "meaningVi": "Sách ở đằng kia.",
+      "contextVi": "Quyển sách đã định danh ở vùng xa.",
+      "speechNoteVi": "nàr thanh 4, một âm tiết.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 140,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E06",
+      "tokens": [
+        107,
+        272,
+        250,
+        213,
+        "。"
+      ],
+      "hanzi": "老师在学校外边。",
+      "pinyinOrthographyCandidate": "Lǎoshī zài xuéxiào wàibian.",
+      "pinyinTeaching": "Lǎoshī zài xuéxiào wàibian.",
+      "meaningVi": "Giáo viên ở bên ngoài trường.",
+      "contextVi": "Ranh giới trường xác định; không suy ở đường nào.",
+      "speechNoteVi": "PDF/CEDICT wàibian; 汉典 header wài biān. Giữ Pinyin ứng viên của PDF; ngoài ranh giới khác vùng xa.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 213,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E07",
+      "tokens": [
+        280,
+        263,
+        111,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "这边有两本书。",
+      "pinyinOrthographyCandidate": "Zhèbiān yǒu liǎng běn shū.",
+      "pinyinTeaching": "Zhèbiān yǒu liǎng běn shū.",
+      "meaningVi": "Bên này có hai quyển sách.",
+      "contextVi": "Phiếu mô tả số sách được nêu ở vùng gần.",
+      "speechNoteVi": "yǒu liǎng běn có ba thanh gốc 3; biến điệu tùy nhóm nhịp, không đổi cả chuỗi máy móc. biān thanh 1 theo PDF.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 280,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E08",
+      "tokens": [
+        282,
+        263,
+        173,
+        60,
+        248,
+        "。"
+      ],
+      "hanzi": "这里有三个学生。",
+      "pinyinOrthographyCandidate": "Zhèlǐ yǒu sān gè xuéshēng.",
+      "pinyinTeaching": "Zhèlǐ yǒu sān gè xuéshēng.",
+      "meaningVi": "Ở đây có ba học sinh.",
+      "contextVi": "Giới thiệu ba học sinh ở vùng gần; câu không nhằm xác nhận đây là ba học sinh đã được nhắc.",
+      "speechNoteVi": "zhèlǐ nguồn PDF, 个 có thể nhẹ ge; giữ xuéshēng theo PDF.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 282,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E09",
+      "tokens": [
+        221,
+        272,
+        283,
+        "。"
+      ],
+      "hanzi": "我在这儿。",
+      "pinyinOrthographyCandidate": "Wǒ zài zhèr.",
+      "pinyinTeaching": "Wǒ zài zhèr.",
+      "meaningVi": "Tôi ở đây.",
+      "contextVi": "Vai hư cấu chỉ vùng gần theo cùng mốc.",
+      "speechNoteVi": "zhèr một âm tiết.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 283,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E10",
+      "tokens": [
+        32,
+        254,
+        10,
+        190
+      ],
+      "hanzi": "第一本书",
+      "pinyinOrthographyCandidate": "Dì-yī běn shū",
+      "pinyinTeaching": "Dì-yī běn shū",
+      "meaningVi": "Quyển sách thứ nhất.",
+      "contextVi": "Cụm danh từ, hai sách có thứ tự đã quy ước; không phải câu.",
+      "speechNoteVi": "GB/T 6.1.5.4 có dấu nối dì-yī; 一 số thứ tự giữ yī.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 32,
+      "targetRole": "token",
+      "lineKind": "phrase"
+    },
+    {
+      "id": "E11",
+      "tokens": [
+        232,
+        2,
+        33,
+        "。"
+      ],
+      "hanzi": "现在八点。",
+      "pinyinOrthographyCandidate": "Xiànzài bā diǎn.",
+      "pinyinTeaching": "Xiànzài bā diǎn.",
+      "meaningVi": "Bây giờ là tám giờ.",
+      "contextVi": "Đồng hồ giả định 8:00, chưa cho sáng/tối.",
+      "speechNoteVi": "xiànzài 4+4; diǎn thanh 3.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 33,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E12",
+      "tokens": [
+        232,
+        2,
+        33,
+        184,
+        55,
+        "。"
+      ],
+      "hanzi": "现在八点十分。",
+      "pinyinOrthographyCandidate": "Xiànzài bā diǎn shí fēn.",
+      "pinyinTeaching": "Xiànzài bā diǎn shí fēn.",
+      "meaningVi": "Bây giờ là tám giờ mười phút.",
+      "contextVi": "Mốc đồng hồ giả định 8:10.",
+      "speechNoteVi": "分 fēn thanh 1, không đọc fèn.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 55,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E13",
+      "tokens": [
+        221,
+        94,
+        249,
+        173,
+        184,
+        56,
+        "。"
+      ],
+      "hanzi": "我今天学习三十分钟。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān xuéxí sānshí fēnzhōng.",
+      "pinyinTeaching": "Wǒ jīntiān xuéxí sānshí fēnzhōng.",
+      "meaningVi": "Hôm nay tôi học 30 phút.",
+      "contextVi": "Phiếu kế hoạch học một buổi, môn học không nêu trong câu. Thời lượng dự định, không suy đã hoàn thành.",
+      "speechNoteVi": "sānshí nối, fēnzhōng 1+1; 学习 + thời lượng, không thêm tân ngữ vào mẫu đơn giản.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 56,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E14",
+      "tokens": [
+        146,
+        263,
+        186,
+        115,
+        "？"
+      ],
+      "hanzi": "你有时间吗？",
+      "pinyinOrthographyCandidate": "Nǐ yǒu shíjiān ma?",
+      "pinyinTeaching": "Nǐ yǒu shíjiān ma?",
+      "meaningVi": "Bạn có thời gian không?",
+      "contextVi": "Hỏi khả năng thu xếp thời gian trong tình huống giả định.",
+      "speechNoteVi": "shíjiān 2+1; ma nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 186,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E15",
+      "tokens": [
+        221,
+        94,
+        249,
+        111,
+        60,
+        236,
+        "。"
+      ],
+      "hanzi": "我今天学习两个小时。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān xuéxí liǎng gè xiǎoshí.",
+      "pinyinTeaching": "Wǒ jīntiān xuéxí liǎng gè xiǎoshí.",
+      "meaningVi": "Hôm nay tôi học hai giờ.",
+      "contextVi": "Phiếu kế hoạch học một buổi, khoảng hai giờ, không phải mốc. Câu không nêu môn học.",
+      "speechNoteVi": "liǎng gè xiǎoshí, 个 có thể nhẹ; dùng 学习 + thời lượng để tránh dạy trật tự tân ngữ tổng quát.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 236,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "E16",
+      "tokens": [
+        232,
+        221,
+        272,
+        250,
+        "。"
+      ],
+      "hanzi": "现在我在学校。",
+      "pinyinOrthographyCandidate": "Xiànzài wǒ zài xuéxiào.",
+      "pinyinTeaching": "Xiànzài wǒ zài xuéxiào.",
+      "meaningVi": "Bây giờ tôi ở trường.",
+      "contextVi": "Vị trí hiện tại của vai hư cấu, chưa biết đang làm gì.",
+      "speechNoteVi": "现在 là từ thời gian; 在 sau 我 chỉ vị trí. Không suy thể tiến hành.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "targetOfficialNumber": 232,
+      "targetRole": "token",
+      "lineKind": "utterance"
+    }
+  ],
+  "additionalLines": [
+    {
+      "id": "D01",
+      "tokens": [
+        190,
+        272,
+        283,
+        "。"
+      ],
+      "hanzi": "书在这儿。",
+      "pinyinOrthographyCandidate": "Shū zài zhèr.",
+      "pinyinTeaching": "Shū zài zhèr.",
+      "meaningVi": "Sách ở đây.",
+      "contextVi": "Sách ở vùng gần.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D02",
+      "tokens": [
+        107,
+        272,
+        282,
+        "。"
+      ],
+      "hanzi": "老师在这里。",
+      "pinyinOrthographyCandidate": "Lǎoshī zài zhèlǐ.",
+      "pinyinTeaching": "Lǎoshī zài zhèlǐ.",
+      "meaningVi": "Giáo viên ở đây.",
+      "contextVi": "Giáo viên ở vùng gần.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D03",
+      "tokens": [
+        295,
+        175,
+        263,
+        111,
+        10,
+        190,
+        "。"
+      ],
+      "hanzi": "桌子上有两本书。",
+      "pinyinOrthographyCandidate": "Zhuōzi shàng yǒu liǎng běn shū.",
+      "pinyinTeaching": "Zhuōzi shàng yǒu liǎng běn shū.",
+      "meaningVi": "Trên bàn có hai quyển sách.",
+      "contextVi": "Người nghe chưa biết trên bàn có những gì; người nói giới thiệu hai quyển sách. Câu không nhất thiết kiểm kê toàn bộ vật trên bàn.",
+      "speechNoteVi": "zi nhẹ, shàng có thể nhẹ; yǒu liǎng běn ba thanh 3 theo nhóm nhịp.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D04",
+      "tokens": [
+        250,
+        213,
+        263,
+        173,
+        60,
+        170,
+        "。"
+      ],
+      "hanzi": "学校外边有三个人。",
+      "pinyinOrthographyCandidate": "Xuéxiào wàibian yǒu sān gè rén.",
+      "pinyinTeaching": "Xuéxiào wàibian yǒu sān gè rén.",
+      "meaningVi": "Bên ngoài trường có ba người.",
+      "contextVi": "Số người nêu trong phiếu, không tự xác định họ là ai.",
+      "speechNoteVi": "wàibian bian nhẹ theo PDF, 个 có thể nhẹ. Không tự suy danh tính ba người.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D05",
+      "tokens": [
+        232,
+        85,
+        33,
+        "？"
+      ],
+      "hanzi": "现在几点？",
+      "pinyinOrthographyCandidate": "Xiànzài jǐ diǎn?",
+      "pinyinTeaching": "Xiànzài jǐ diǎn?",
+      "meaningVi": "Bây giờ mấy giờ?",
+      "contextVi": "Hỏi đồng hồ giả định, không lấy thời gian thật.",
+      "speechNoteVi": "jǐ diǎn thường đọc jí diǎn trong nhịp liền, giữ thanh gốc.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D06",
+      "tokens": [
+        232,
+        111,
+        33,
+        7,
+        "。"
+      ],
+      "hanzi": "现在两点半。",
+      "pinyinOrthographyCandidate": "Xiànzài liǎng diǎn bàn.",
+      "pinyinTeaching": "Xiànzài liǎng diǎn bàn.",
+      "meaningVi": "Bây giờ là hai giờ rưỡi.",
+      "contextVi": "Đồng hồ giả định 2:30.",
+      "speechNoteVi": "liǎng diǎn biến điệu theo nhịp; 半 sau 点 chỉ 30 phút.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D07",
+      "tokens": [
+        232,
+        95,
+        33,
+        112,
+        223,
+        55,
+        "。"
+      ],
+      "hanzi": "现在九点零五分。",
+      "pinyinOrthographyCandidate": "Xiànzài jiǔ diǎn líng wǔ fēn.",
+      "pinyinTeaching": "Xiànzài jiǔ diǎn líng wǔ fēn.",
+      "meaningVi": "Bây giờ là chín giờ năm phút.",
+      "contextVi": "Đồng hồ giả định 9:05, dạng đọc đầy đủ có 零.",
+      "speechNoteVi": "jiǔ diǎn hai thanh 3, biến điệu theo nhịp; không coi cách lược 零 luôn sai.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D08",
+      "tokens": [
+        232,
+        160,
+        33,
+        "。"
+      ],
+      "hanzi": "现在七点。",
+      "pinyinOrthographyCandidate": "Xiànzài qī diǎn.",
+      "pinyinTeaching": "Xiànzài qī diǎn.",
+      "meaningVi": "Bây giờ là bảy giờ.",
+      "contextVi": "Đồng hồ giả định 7:00.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D09",
+      "tokens": [
+        146,
+        94,
+        249,
+        85,
+        60,
+        236,
+        "？"
+      ],
+      "hanzi": "你今天学习几个小时？",
+      "pinyinOrthographyCandidate": "Nǐ jīntiān xuéxí jǐ gè xiǎoshí?",
+      "pinyinTeaching": "Nǐ jīntiān xuéxí jǐ gè xiǎoshí?",
+      "meaningVi": "Hôm nay bạn học trong bao nhiêu giờ?",
+      "contextVi": "Hỏi thời lượng dự định của một buổi học; không nêu môn, không hỏi giờ bắt đầu.",
+      "speechNoteVi": "几 + 个 + 小时 hỏi thời lượng, không phải 几点; giữ thanh gốc.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D10",
+      "tokens": [
+        221,
+        94,
+        249,
+        254,
+        60,
+        236,
+        "。"
+      ],
+      "hanzi": "我今天学习一个小时。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān xuéxí yī gè xiǎoshí.",
+      "pinyinTeaching": "Wǒ jīntiān xuéxí yí gè xiǎoshí.",
+      "meaningVi": "Hôm nay tôi học một giờ.",
+      "contextVi": "Phiếu kế hoạch học 60 phút, không nêu môn hoặc hoàn thành.",
+      "speechNoteVi": "一 trước 个 (gốc thanh 4) thường yí; 个 có thể nhẹ. Chính tả yī, lớp chú âm yí.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D11",
+      "tokens": [
+        32,
+        49,
+        10,
+        190
+      ],
+      "hanzi": "第二本书",
+      "pinyinOrthographyCandidate": "Dì-èr běn shū",
+      "pinyinTeaching": "Dì-èr běn shū",
+      "meaningVi": "Quyển sách thứ hai.",
+      "contextVi": "Cụm danh từ theo thứ tự xác định; không dùng 第两.",
+      "speechNoteVi": "Dấu nối dì-èr; 二 giữ èr.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "lineKind": "phrase"
+    },
+    {
+      "id": "D12",
+      "tokens": [
+        221,
+        263,
+        186,
+        "。"
+      ],
+      "hanzi": "我有时间。",
+      "pinyinOrthographyCandidate": "Wǒ yǒu shíjiān.",
+      "pinyinTeaching": "Wǒ yǒu shíjiān.",
+      "meaningVi": "Tôi có thời gian.",
+      "contextVi": "Có thể thu xếp thời gian trong tình huống đã nêu.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D13",
+      "tokens": [
+        221,
+        94,
+        122,
+        186,
+        "。"
+      ],
+      "hanzi": "我今天没有时间。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān méiyǒu shíjiān.",
+      "pinyinTeaching": "Wǒ jīntiān méiyǒu shíjiān.",
+      "meaningVi": "Hôm nay tôi không có thời gian.",
+      "contextVi": "Không thể thu xếp hôm nay, không suy ngày mai.",
+      "speechNoteVi": "Giữ thanh gốc trong chữ; chưa có audio.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D14",
+      "tokens": [
+        222,
+        130,
+        2,
+        33,
+        7,
+        88,
+        "。"
+      ],
+      "hanzi": "我们明天八点半见。",
+      "pinyinOrthographyCandidate": "Wǒmen míngtiān bā diǎn bàn jiàn.",
+      "pinyinTeaching": "Wǒmen míngtiān bā diǎn bàn jiàn.",
+      "meaningVi": "Ngày mai chúng ta gặp lúc tám giờ rưỡi.",
+      "contextVi": "Giờ hẹn trên mặt đồng hồ 12 giờ, chưa cho sáng/tối.",
+      "speechNoteVi": "men nhẹ; bàn sau 点.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D15",
+      "tokens": [
+        222,
+        130,
+        85,
+        33,
+        88,
+        "？"
+      ],
+      "hanzi": "我们明天几点见？",
+      "pinyinOrthographyCandidate": "Wǒmen míngtiān jǐ diǎn jiàn?",
+      "pinyinTeaching": "Wǒmen míngtiān jǐ diǎn jiàn?",
+      "meaningVi": "Ngày mai chúng ta gặp lúc mấy giờ?",
+      "contextVi": "Hỏi mốc hẹn, không phải thời lượng.",
+      "speechNoteVi": "jǐ diǎn có thể biến điệu khi cùng nhịp; men nhẹ. Không suy sáng/tối.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D16",
+      "tokens": [
+        222,
+        130,
+        95,
+        33,
+        112,
+        223,
+        55,
+        88,
+        "。"
+      ],
+      "hanzi": "我们明天九点零五分见。",
+      "pinyinOrthographyCandidate": "Wǒmen míngtiān jiǔ diǎn líng wǔ fēn jiàn.",
+      "pinyinTeaching": "Wǒmen míngtiān jiǔ diǎn líng wǔ fēn jiàn.",
+      "meaningVi": "Ngày mai chúng ta gặp lúc chín giờ năm phút.",
+      "contextVi": "Giờ hẹn trên mặt đồng hồ 12 giờ, chưa cho sáng/tối.",
+      "speechNoteVi": "jiǔ diǎn thanh 3+3 theo nhịp; 零 giữ trước 5 phút trong dạng đầy đủ.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    },
+    {
+      "id": "D17",
+      "tokens": [
+        7,
+        60,
+        236
+      ],
+      "hanzi": "半个小时",
+      "pinyinOrthographyCandidate": "Bàn gè xiǎoshí",
+      "pinyinTeaching": "Bàn gè xiǎoshí",
+      "meaningVi": "Nửa giờ.",
+      "contextVi": "Cụm thời lượng 30 phút, không phải 0:30 trên đồng hồ.",
+      "speechNoteVi": "bàn thanh 4; 个 có thể nhẹ.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "lineKind": "phrase"
+    },
+    {
+      "id": "D18",
+      "tokens": [
+        190,
+        272,
+        295,
+        175,
+        "。"
+      ],
+      "hanzi": "书在桌子上。",
+      "pinyinOrthographyCandidate": "Shū zài zhuōzi shàng.",
+      "pinyinTeaching": "Shū zài zhuōzi shàng.",
+      "meaningVi": "Sách ở trên bàn.",
+      "contextVi": "Quyển sách đã được chỉ rõ, người hỏi muốn biết vị trí.",
+      "speechNoteVi": "zi nhẹ, shàng có thể nhẹ trong cụm.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "D19",
+      "tokens": [
+        232,
+        184,
+        49,
+        33,
+        "。"
+      ],
+      "hanzi": "现在十二点。",
+      "pinyinOrthographyCandidate": "Xiànzài shí'èr diǎn.",
+      "pinyinTeaching": "Xiànzài shí'èr diǎn.",
+      "meaningVi": "Bây giờ là mười hai giờ.",
+      "contextVi": "Mặt đồng hồ 12:00, không cho biết trưa hay đêm.",
+      "speechNoteVi": "shí'èr có dấu cách âm trước èr; diǎn thanh 3.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "D20",
+      "tokens": [
+        232,
+        184,
+        254,
+        33,
+        223,
+        184,
+        95,
+        55,
+        "。"
+      ],
+      "hanzi": "现在十一点五十九分。",
+      "pinyinOrthographyCandidate": "Xiànzài shíyī diǎn wǔshíjiǔ fēn.",
+      "pinyinTeaching": "Xiànzài shíyī diǎn wǔshíjiǔ fēn.",
+      "meaningVi": "Bây giờ là mười một giờ năm mươi chín phút.",
+      "contextVi": "Mặt đồng hồ 11:59, không cho biết sáng/tối.",
+      "speechNoteVi": "shíyī, wǔshíjiǔ nối; chính tả giữ yī, không chấm âm biến thể.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "lineKind": "utterance"
+    },
+    {
+      "id": "D21",
+      "tokens": [
+        32,
+        173,
+        10,
+        190
+      ],
+      "hanzi": "第三本书",
+      "pinyinOrthographyCandidate": "Dì-sān běn shū",
+      "pinyinTeaching": "Dì-sān běn shū",
+      "meaningVi": "Quyển sách thứ ba.",
+      "contextVi": "Ba quyển có thứ tự đã thống nhất.",
+      "speechNoteVi": "Dấu nối dì-sān theo GB/T.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "lineKind": "phrase"
+    },
+    {
+      "id": "D22",
+      "tokens": [
+        184,
+        56
+      ],
+      "hanzi": "十分钟",
+      "pinyinOrthographyCandidate": "Shí fēnzhōng",
+      "pinyinTeaching": "Shí fēnzhōng",
+      "meaningVi": "Mười phút.",
+      "contextVi": "Khoảng thời gian 10 phút, không phải mốc giờ.",
+      "speechNoteVi": "Tách số và đơn vị, fēnzhōng nối.",
+      "orthographyStatus": "author-rule-aligned-candidate",
+      "lineKind": "phrase"
+    }
+  ],
+  "readingLines": [
+    {
+      "id": "R01",
+      "tokens": [
+        221,
+        94,
+        249,
+        49,
+        184,
+        56,
+        "。"
+      ],
+      "hanzi": "我今天学习二十分钟。",
+      "pinyinOrthographyCandidate": "Wǒ jīntiān xuéxí èrshí fēnzhōng.",
+      "pinyinTeaching": "Wǒ jīntiān xuéxí èrshí fēnzhōng.",
+      "meaningVi": "Hôm nay tôi học 20 phút.",
+      "contextVi": "Kế hoạch học một buổi của vai A; không nêu môn hoặc hoàn thành.",
+      "speechNoteVi": "èrshí nối; fēnzhōng 1+1; giữ thanh gốc.",
+      "orthographyStatus": "author-rule-aligned-candidate"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "targetOfficialNumber": 133,
+      "stemVi": "Chọn từ hỏi ở đâu có chữ 里.",
+      "options": [
+        "那里",
+        "这里",
+        "哪里"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "哪里 là từ hỏi địa điểm; 这里/那里 là chỉ định. 哪儿 cũng có thể hỏi địa điểm.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q02",
+      "targetOfficialNumber": 134,
+      "stemVi": "Chọn từ hỏi nơi chốn có âm 儿化 nǎr.",
+      "options": [
+        "哪儿",
+        "那儿",
+        "这儿"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "哪儿 nǎr hỏi nơi; 那儿 nàr và 这儿 zhèr là chỉ định. Đây là nhận diện chữ/âm ghi sẵn, không phải kiểm âm nghe.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q03",
+      "targetOfficialNumber": 137,
+      "stemVi": "Chọn từ chỉ bên kia có chữ 边.",
+      "options": [
+        "这边",
+        "那边",
+        "外边"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "那边 là phía kia theo mốc; 外边 là ngoài phạm vi, không nhất thiết xa.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q04",
+      "targetOfficialNumber": 139,
+      "stemVi": "Chọn từ chỉ chỗ kia có chữ 里.",
+      "options": [
+        "哪里",
+        "这里",
+        "那里"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "那里 chỉ nơi kia theo mốc; 哪里 hỏi.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q05",
+      "targetOfficialNumber": 140,
+      "stemVi": "Chọn từ chỉ chỗ kia có âm nàr.",
+      "options": [
+        "那儿",
+        "哪儿",
+        "这儿"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "那儿 thanh 4, 哪儿 thanh 3 hỏi địa điểm.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q06",
+      "targetOfficialNumber": 213,
+      "stemVi": "Chọn từ hai chữ chỉ bên ngoài phạm vi đã nêu.",
+      "options": [
+        "这边",
+        "外边",
+        "那边"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "外边 là ngoài ranh giới; 这边/那边 nêu phía tương đối theo mốc. Không mặc định nơi xa là bên ngoài.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q07",
+      "targetOfficialNumber": 280,
+      "stemVi": "Chọn từ chỉ bên này có chữ 边.",
+      "options": [
+        "外边",
+        "那边",
+        "这边"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "这边 chỉ vùng này theo mốc.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q08",
+      "targetOfficialNumber": 282,
+      "stemVi": "Chọn từ chỉ chỗ này có chữ 里.",
+      "options": [
+        "这里",
+        "哪里",
+        "那里"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "这里 chỉ nơi này; 哪儿/哪里 là hỏi.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q09",
+      "targetOfficialNumber": 283,
+      "stemVi": "Chọn từ chỉ chỗ này có âm zhèr.",
+      "options": [
+        "哪儿",
+        "这儿",
+        "那儿"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "这儿 chỉ ở đây, một âm tiết 儿化.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q10",
+      "targetOfficialNumber": 32,
+      "stemVi": "Chọn tiền tố tạo số thứ tự: ___一本书 (quyển thứ nhất).",
+      "options": [
+        "半",
+        "本",
+        "第"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "第 + số tạo số thứ tự, 第一, 第二.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q11",
+      "targetOfficialNumber": 33,
+      "stemVi": "Chọn lượng từ chỉ mốc giờ: 八___ (8 giờ trên đồng hồ).",
+      "options": [
+        "点",
+        "分",
+        "本"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "八点 là mốc 8 giờ trong tình huống. 点 có nghĩa khác ngoài bài; 八分 có thể đúng trong ngữ cảnh đơn vị phút/điểm khác.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q12",
+      "targetOfficialNumber": 55,
+      "stemVi": "Chọn đơn vị phút trong 八点十___ (8 giờ 10 phút), một chữ.",
+      "options": [
+        "点",
+        "分",
+        "第"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "分 trong mẫu là phút. Không đọc fèn.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q13",
+      "targetOfficialNumber": 56,
+      "stemVi": "Chọn từ hai âm tiết biểu thị đơn vị phút của thời lượng.",
+      "options": [
+        "小时",
+        "时间",
+        "分钟"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "分钟 là phút, 小时 là giờ; 时间 là thời gian nói chung.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q14",
+      "targetOfficialNumber": 186,
+      "stemVi": "Chọn danh từ thời gian trong 你有___吗？ với ý hỏi có thời gian thu xếp không.",
+      "options": [
+        "时间",
+        "点",
+        "现在"
+      ],
+      "correctIndex": 0,
+      "feedbackVi": "有时间 hỏi có thời gian; không xác định số phút.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q15",
+      "targetOfficialNumber": 236,
+      "stemVi": "Chọn đơn vị giờ của khoảng thời gian trong 两个___ (2 giờ thời lượng).",
+      "options": [
+        "分钟",
+        "小时",
+        "时间"
+      ],
+      "correctIndex": 1,
+      "feedbackVi": "小时 là đơn vị giờ thời lượng; 两个小时 = 120 phút. 两点 là mốc 2 giờ, không phải hai giờ thời lượng.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "Q16",
+      "targetOfficialNumber": 232,
+      "stemVi": "Chọn danh từ chỉ hiện tại/bây giờ.",
+      "options": [
+        "明天",
+        "昨天",
+        "现在"
+      ],
+      "correctIndex": 2,
+      "feedbackVi": "现在 là hiện tại, không phải ngày mai/hôm qua.",
+      "mode": "written-recognition",
+      "scorePolicy": "none"
+    }
+  ],
+  "lessons": [
+    {
+      "planId": "P09",
+      "titleVi": "Hỏi và xác định vị trí",
+      "wordNos": [
+        133,
+        134,
+        137,
+        139,
+        140,
+        213,
+        280,
+        282,
+        283
+      ],
+      "exampleIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "recognitionRows": [],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-03",
+          "R1-387-07",
+          "R1-387-26",
+          "R1-387-27"
+        ],
+        "noteVi": "Hậu tố —边, cụm phương vị, hai mẫu tồn hiện 是/有; hỏi 哪里/哪儿 tiếp xúc trước checkpoint đặc chỉ. Giữ mốc chung."
+      },
+      "grammarCheckIds": [
+        "GC01",
+        "GC02",
+        "GC03",
+        "GC04"
+      ],
+      "readingCardIds": [
+        "P09-R-A",
+        "P09-R-B"
+      ],
+      "additionalPracticeLineIds": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D18"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "E01",
+          "D01",
+          "E02",
+          "E04"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Hỏi vị trí sách/giáo viên theo hai vùng chung; đáp nơi chốn, không lộ vị trí trước lượt.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "locationFocusIds": [
+        "P09-F1",
+        "P09-F2",
+        "P09-F3"
+      ],
+      "writingPractice": {
+        "reviewSharedWritingRows": [
+          {
+            "sharedWritingNo": 95,
+            "hanzi": "这"
+          },
+          {
+            "sharedWritingNo": 52,
+            "hanzi": "那"
+          },
+          {
+            "sharedWritingNo": 7,
+            "hanzi": "边"
+          },
+          {
+            "sharedWritingNo": 93,
+            "hanzi": "在"
+          },
+          {
+            "sharedWritingNo": 67,
+            "hanzi": "书"
+          },
+          {
+            "sharedWritingNo": 90,
+            "hanzi": "有"
+          },
+          {
+            "sharedWritingNo": 66,
+            "hanzi": "是"
+          }
+        ],
+        "recognitionOnlyReview": [
+          "里",
+          "外"
+        ],
+        "newSharedWritingNos": [],
+        "policyVi": "Ôn viết 7 chữ đã tiếp xúc thuộc danh mục chung; 里/外 ôn nhận đọc, không tính luyện viết bắt buộc."
+      }
+    },
+    {
+      "planId": "P10",
+      "titleVi": "Giờ, phút, thứ tự",
+      "wordNos": [
+        32,
+        33,
+        55,
+        56,
+        186,
+        236,
+        232
+      ],
+      "exampleIds": [
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "questionIds": [
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16"
+      ],
+      "recognitionRows": [
+        {
+          "recognitionNo": 34,
+          "hanzi": "第",
+          "pinyinContext": "dì",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "竹 ở trên, phần dưới nhận diện trong 第; không yêu cầu luyện viết mới."
+        },
+        {
+          "recognitionNo": 35,
+          "hanzi": "点",
+          "pinyinContext": "diǎn",
+          "sharedWritingNo": 14,
+          "strokeCategories": "212514444",
+          "noteVi": "占 trên, 灬 dưới; 9 nét."
+        },
+        {
+          "recognitionNo": 48,
+          "hanzi": "分",
+          "pinyinContext": "fēn",
+          "sharedWritingNo": 19,
+          "strokeCategories": "3453",
+          "noteVi": "八 trên, 刀 dưới; 4 nét."
+        },
+        {
+          "recognitionNo": 81,
+          "hanzi": "间",
+          "pinyinContext": "jiān (时间)",
+          "sharedWritingNo": 35,
+          "strokeCategories": "4252511",
+          "noteVi": "门 bao 日; 7 nét."
+        },
+        {
+          "recognitionNo": 156,
+          "hanzi": "时",
+          "pinyinContext": "shí",
+          "sharedWritingNo": 65,
+          "strokeCategories": "2511124",
+          "noteVi": "日 bên trái, 寸 bên phải; 7 nét."
+        },
+        {
+          "recognitionNo": 196,
+          "hanzi": "现",
+          "pinyinContext": "xiàn",
+          "sharedWritingNo": 83,
+          "strokeCategories": "11212535",
+          "noteVi": "王 bên trái, 见 bên phải; 8 nét."
+        },
+        {
+          "recognitionNo": 237,
+          "hanzi": "钟",
+          "pinyinContext": "zhōng (分钟)",
+          "sharedWritingNo": null,
+          "strokeCategories": null,
+          "noteVi": "钅 bên trái, 中 bên phải; nhận đọc trong 分钟."
+        }
+      ],
+      "grammar": {
+        "checkpointIds": [
+          "R1-386-01",
+          "R1-388-10",
+          "R1-388-12"
+        ],
+        "noteVi": "第—/小— (ôn tiếp xúc trước), số thứ tự, giờ. 点/分 là thời lượng từ theo PDF386, checkpoint toàn nhóm giữ plan; mẫu thời lượng sau động từ là tiếp xúc trước, không gán đã đóng bổ ngữ động lượng."
+      },
+      "grammarCheckIds": [
+        "GC05",
+        "GC06",
+        "GC07"
+      ],
+      "readingCardIds": [
+        "P10-R-A",
+        "P10-R-B"
+      ],
+      "additionalPracticeLineIds": [
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D19",
+        "D20",
+        "D21",
+        "D22"
+      ],
+      "listening": {
+        "audio": null,
+        "lineIds": [
+          "D05",
+          "E12",
+          "D15",
+          "D14",
+          "D09",
+          "D10"
+        ],
+        "mode": "script-only",
+        "noScore": true
+      },
+      "openPractice": {
+        "promptVi": "Hỏi mốc hẹn hoặc số giờ học dự định, phân biệt mốc/thời lượng; không thu lịch riêng tư.",
+        "scorePolicy": "none",
+        "actualLearnerEvidence": null
+      },
+      "clockPracticeIds": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9"
+      ],
+      "durationPracticeIds": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6"
+      ],
+      "ordinalPracticeIds": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "timeContrastIds": [
+        "P10-M1",
+        "P10-M2",
+        "P10-M3",
+        "P10-M4",
+        "P10-M5",
+        "P10-M6",
+        "P10-M7"
+      ]
+    }
+  ],
+  "grammarChecks": [
+    {
+      "id": "GC01",
+      "checkpointId": "R1-386-03",
+      "lineId": "E06",
+      "promptVi": "Trong 外边, 边 góp phần biểu thị gì?",
+      "expectedVi": "Phía/bên ngoài; —边 là hậu tố. Âm trong 外边 là bian nhẹ theo PDF; không suy mọi —边 đều nhẹ.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC02",
+      "checkpointId": "R1-387-07",
+      "lineId": "D03",
+      "promptVi": "Trong 桌子上, mốc là gì và phương vị là gì?",
+      "expectedVi": "桌子 là mốc, 上 chỉ phía trên; cả cụm chỉ nơi chốn.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC03",
+      "checkpointId": "R1-387-26",
+      "lineId": "E03",
+      "promptVi": "那边是我们的学校 xác định điều gì?",
+      "expectedVi": "Nơi chốn 那边 + 是 + 我们的学校 xác định cái ở khu vực đã chỉ. Đây là mẫu 存现句1 (1) theo PDF; không gán mọi 是 đều là tồn hiện.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC04",
+      "checkpointId": "R1-387-27",
+      "lineId": "D03",
+      "promptVi": "Câu này giới thiệu gì có ở trên bàn?",
+      "expectedVi": "桌子上 + 有 + 两本书 giới thiệu hai quyển sách ở mốc bàn; 存现句1 (2) theo PDF. Không cấm 在 đứng đầu mọi câu tồn hiện; phân biệt trọng tâm giao tiếp.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC05",
+      "checkpointId": "R1-386-01",
+      "lineId": "E10",
+      "promptVi": "第 đứng ở đâu, làm gì?",
+      "expectedVi": "第 đứng trước số, tạo thứ tự; 小— đã tiếp xúc trong P03/P04, chưa có mẫu gọi tên mới ở đây.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC06",
+      "checkpointId": "R1-388-10",
+      "lineId": "D11",
+      "promptVi": "第二本书 khác 两本书 ở điểm nào?",
+      "expectedVi": "第二本书 chỉ quyển thứ hai theo thứ tự; 两本书 chỉ số lượng hai quyển.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "GC07",
+      "checkpointId": "R1-388-12",
+      "lineId": "E12",
+      "promptVi": "八点十分 là mốc giờ hay khoảng thời gian?",
+      "expectedVi": "八点十分 là mốc 8:10, 十分钟 là khoảng 10 phút; chưa cho sáng/tối, không quy mốc ra số phút thời lượng.",
+      "mode": "guided-written-grammar",
+      "status": "draft",
+      "scorePolicy": "none"
+    }
+  ],
+  "sharedScenes": [
+    {
+      "id": "P09-S01",
+      "status": "author-design-not-administered",
+      "kind": "symbolic-common-anchor",
+      "sharedVi": "Hai vùng A (gần), B (xa) theo mốc M chung, vai hỏi biết mốc và hai vùng, nhưng không biết vị trí sách S hoặc giáo viên G. Vai đáp giữ vị trí riêng, không đổi mốc khi đổi vai. Không đặt S/G lên sơ đồ công khai.",
+      "zones": [
+        {
+          "id": "A",
+          "position": "near"
+        },
+        {
+          "id": "B",
+          "position": "far"
+        }
+      ],
+      "objects": [
+        "S",
+        "G"
+      ]
+    }
+  ],
+  "transferCards": [
+    {
+      "id": "P09-X1",
+      "planId": "P09",
+      "sceneId": "P09-S01",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E01",
+          "E02"
+        ]
+      },
+      "responderPrivate": {
+        "book": "near",
+        "teacher": "near"
+      },
+      "fact": {
+        "book": "near",
+        "teacher": "near"
+      },
+      "modelLineIds": [
+        "D01",
+        "D02"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P09-X2",
+      "planId": "P09",
+      "sceneId": "P09-S01",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E01",
+          "E02"
+        ]
+      },
+      "responderPrivate": {
+        "book": "near",
+        "teacher": "far"
+      },
+      "fact": {
+        "book": "near",
+        "teacher": "far"
+      },
+      "modelLineIds": [
+        "D01",
+        "E04"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P09-X3",
+      "planId": "P09",
+      "sceneId": "P09-S01",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E01",
+          "E02"
+        ]
+      },
+      "responderPrivate": {
+        "book": "far",
+        "teacher": "near"
+      },
+      "fact": {
+        "book": "far",
+        "teacher": "near"
+      },
+      "modelLineIds": [
+        "E05",
+        "D02"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P09-X4",
+      "planId": "P09",
+      "sceneId": "P09-S01",
+      "askerPrivate": {
+        "questionLineIds": [
+          "E01",
+          "E02"
+        ]
+      },
+      "responderPrivate": {
+        "book": "far",
+        "teacher": "far"
+      },
+      "fact": {
+        "book": "far",
+        "teacher": "far"
+      },
+      "modelLineIds": [
+        "E05",
+        "E04"
+      ],
+      "openResponse": true
+    },
+    {
+      "id": "P10-X1",
+      "planId": "P10",
+      "askerPrivate": {
+        "kind": "clock",
+        "questionLineIds": [
+          "D15"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clock",
+        "value": "8:30"
+      },
+      "fact": {
+        "kind": "clock",
+        "value": "8:30"
+      },
+      "modelLineIds": [
+        "D14"
+      ],
+      "openResponse": true,
+      "noteVi": "Giờ hẹn trên mặt đồng hồ 12 giờ, chưa nêu sáng/tối."
+    },
+    {
+      "id": "P10-X2",
+      "planId": "P10",
+      "askerPrivate": {
+        "kind": "clock",
+        "questionLineIds": [
+          "D15"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "clock",
+        "value": "9:05"
+      },
+      "fact": {
+        "kind": "clock",
+        "value": "9:05"
+      },
+      "modelLineIds": [
+        "D16"
+      ],
+      "openResponse": true,
+      "noteVi": "Giờ hẹn trên mặt đồng hồ 12 giờ, chưa nêu sáng/tối."
+    },
+    {
+      "id": "P10-X3",
+      "planId": "P10",
+      "askerPrivate": {
+        "kind": "duration",
+        "questionLineIds": [
+          "D09"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "duration",
+        "value": 60
+      },
+      "fact": {
+        "kind": "duration",
+        "value": 60
+      },
+      "modelLineIds": [
+        "D10"
+      ],
+      "openResponse": true,
+      "noteVi": "Giá trị phút trong dữ kiện; câu mẫu dùng giờ thời lượng."
+    },
+    {
+      "id": "P10-X4",
+      "planId": "P10",
+      "askerPrivate": {
+        "kind": "duration",
+        "questionLineIds": [
+          "D09"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "duration",
+        "value": 120
+      },
+      "fact": {
+        "kind": "duration",
+        "value": 120
+      },
+      "modelLineIds": [
+        "E15"
+      ],
+      "openResponse": true,
+      "noteVi": "Giá trị phút trong dữ kiện; câu mẫu dùng giờ thời lượng."
+    },
+    {
+      "id": "P10-X5",
+      "planId": "P10",
+      "askerPrivate": {
+        "kind": "current-clock",
+        "questionLineIds": [
+          "D05"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "current-clock",
+        "value": "12:00"
+      },
+      "fact": {
+        "kind": "current-clock",
+        "value": "12:00"
+      },
+      "modelLineIds": [
+        "D19"
+      ],
+      "openResponse": true,
+      "noteVi": "Đồng hồ giả định, không thu giờ thật; không có sáng/tối."
+    },
+    {
+      "id": "P10-X6",
+      "planId": "P10",
+      "askerPrivate": {
+        "kind": "current-clock",
+        "questionLineIds": [
+          "D05"
+        ]
+      },
+      "responderPrivate": {
+        "kind": "current-clock",
+        "value": "11:59"
+      },
+      "fact": {
+        "kind": "current-clock",
+        "value": "11:59"
+      },
+      "modelLineIds": [
+        "D20"
+      ],
+      "openResponse": true,
+      "noteVi": "Đồng hồ giả định, không thu giờ thật; không có sáng/tối."
+    }
+  ],
+  "transferPolicy": {
+    "status": "author-design-not-administered",
+    "hideModelsUntilAttempt": true,
+    "audio": null,
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "instructionsVi": "Chỉ hiện mốc/đối tượng và câu hỏi cho vai hỏi; fact/model để riêng. Chấp nhận 哪里/哪儿 và 这里/这儿, 那里/那儿 tương đương trong cảnh, 这边/那边 nếu phù hợp vùng. Hỏi lại nếu chưa rõ; ghi nghĩa thực nghe được/suy ra/chưa rõ, không exact-match. Giờ hẹn 12h chưa có sáng/tối; không giả định giờ thật. Nếu đã xem mẫu ghi guided. P10-X5/X6 hỏi giờ trên mặt đồng hồ giả định, không phải giờ thật hoặc giờ hẹn. Mẫu hỏi thời lượng không nêu môn học; không suy môn học từ dữ kiện."
+  },
+  "readingCards": [
+    {
+      "id": "P09-R-A",
+      "planId": "P09",
+      "speaker": "A",
+      "lineIds": [
+        "E07",
+        "E04"
+      ],
+      "facts": {
+        "bookCountStated": 2,
+        "teacherPosition": "far"
+      },
+      "contextVi": "Hai vùng A/B theo mốc chung, người nói mô tả đồ vật và giáo viên."
+    },
+    {
+      "id": "P09-R-B",
+      "planId": "P09",
+      "speaker": "B",
+      "lineIds": [
+        "E03",
+        "D04"
+      ],
+      "facts": {
+        "schoolPosition": "far",
+        "outsidePeopleStated": 3
+      },
+      "contextVi": "Vai B mô tả trường học và một nhóm người."
+    },
+    {
+      "id": "P10-R-A",
+      "planId": "P10",
+      "speaker": "A",
+      "lineIds": [
+        "D14",
+        "R01"
+      ],
+      "facts": {
+        "meetingClock": "8:30",
+        "plannedDurationMinutes": 20
+      },
+      "contextVi": "Phiếu hẹn và kế hoạch học của vai A."
+    },
+    {
+      "id": "P10-R-B",
+      "planId": "P10",
+      "speaker": "B",
+      "lineIds": [
+        "D07",
+        "E15"
+      ],
+      "facts": {
+        "currentClock": "9:05",
+        "plannedDurationMinutes": 120
+      },
+      "contextVi": "Đồng hồ giả định và kế hoạch học của vai B."
+    }
+  ],
+  "readingChecks": [
+    {
+      "id": "RC01",
+      "cardId": "P09-R-A",
+      "field": "bookCountStated",
+      "promptVi": "Bên này có bao nhiêu quyển sách được nêu?",
+      "expected": 2,
+      "sourceLineIds": [
+        "E07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC02",
+      "cardId": "P09-R-A",
+      "field": "teacherPosition",
+      "promptVi": "Giáo viên ở gần hay xa theo mốc chung?",
+      "expected": "far",
+      "sourceLineIds": [
+        "E04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC03",
+      "cardId": "P09-R-A",
+      "field": "bookOwner",
+      "promptVi": "Có biết sách thuộc về ai không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E07",
+        "E04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC04",
+      "cardId": "P09-R-B",
+      "field": "schoolPosition",
+      "promptVi": "Trường ở vùng gần hay xa theo mốc?",
+      "expected": "far",
+      "sourceLineIds": [
+        "E03"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC05",
+      "cardId": "P09-R-B",
+      "field": "outsidePeopleStated",
+      "promptVi": "Có bao nhiêu người được nêu ở bên ngoài trường?",
+      "expected": 3,
+      "sourceLineIds": [
+        "D04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC06",
+      "cardId": "P09-R-B",
+      "field": "outsidePeopleRoles",
+      "promptVi": "Có biết những người này là giáo viên hay học sinh không?",
+      "expected": null,
+      "sourceLineIds": [
+        "E03",
+        "D04"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC07",
+      "cardId": "P10-R-A",
+      "field": "meetingClock",
+      "promptVi": "Giờ hẹn ngày mai là mấy giờ trên mặt đồng hồ?",
+      "expected": "8:30",
+      "sourceLineIds": [
+        "D14"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC08",
+      "cardId": "P10-R-A",
+      "field": "plannedDurationMinutes",
+      "promptVi": "Hôm nay A dự định học bao nhiêu phút?",
+      "expected": 20,
+      "sourceLineIds": [
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC09",
+      "cardId": "P10-R-A",
+      "field": "meetingPeriod",
+      "promptVi": "Có biết giờ hẹn là sáng hay tối không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D14",
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC10",
+      "cardId": "P10-R-B",
+      "field": "currentClock",
+      "promptVi": "Đồng hồ giả định đang chỉ mấy giờ?",
+      "expected": "9:05",
+      "sourceLineIds": [
+        "D07"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC11",
+      "cardId": "P10-R-B",
+      "field": "plannedDurationMinutes",
+      "promptVi": "B dự định học bao nhiêu giờ (đổi ra phút)?",
+      "expected": 120,
+      "sourceLineIds": [
+        "E15"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC12",
+      "cardId": "P10-R-B",
+      "field": "studyCompletion",
+      "promptVi": "Có biết B đã học xong chưa?",
+      "expected": null,
+      "sourceLineIds": [
+        "D07",
+        "E15"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC13",
+      "cardId": "P10-R-A",
+      "field": "studySubject",
+      "promptVi": "Phiếu có cho biết A học môn gì không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D14",
+        "R01"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "RC14",
+      "cardId": "P10-R-B",
+      "field": "studySubject",
+      "promptVi": "Phiếu có cho biết B học môn gì không?",
+      "expected": null,
+      "sourceLineIds": [
+        "D07",
+        "E15"
+      ],
+      "mode": "reading-open-fact",
+      "scorePolicy": "none"
+    }
+  ],
+  "readingPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "speaker",
+      "contextVi",
+      "hanzi"
+    ],
+    "hideBeforeAnswer": [
+      "facts",
+      "expected",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching",
+      "meaningVi",
+      "sourceLineIds",
+      "lineContextVi",
+      "speechNoteVi"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Chỉ contextVi cấp phiếu, không lộ gợi ý về đáp án. null = chưa cho dữ kiện, không phải 0/false. Sau đổi câu thời lượng, phiếu vẫn hỏi thời lượng kế hoạch, không suy môn học hoặc hoàn thành. Không hiện lineContextVi."
+  },
+  "clockPractice": [
+    {
+      "id": "C1",
+      "lineId": "E11",
+      "clock": "8:00",
+      "period": null,
+      "mode": "guided-clock-reading",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C2",
+      "lineId": "E12",
+      "clock": "8:10",
+      "period": null,
+      "mode": "guided-clock-reading",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C3",
+      "lineId": "D06",
+      "clock": "2:30",
+      "period": null,
+      "mode": "guided-clock-reading",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C4",
+      "lineId": "D07",
+      "clock": "9:05",
+      "period": null,
+      "mode": "guided-clock-reading",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C5",
+      "lineId": "D08",
+      "clock": "7:00",
+      "period": null,
+      "mode": "guided-clock-reading",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C6",
+      "lineId": "D14",
+      "clock": "8:30",
+      "period": null,
+      "mode": "guided-clock-reading",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C7",
+      "lineId": "D16",
+      "clock": "9:05",
+      "period": null,
+      "mode": "guided-clock-reading",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C8",
+      "lineId": "D19",
+      "clock": "12:00",
+      "period": null,
+      "mode": "guided-clock-reading",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "C9",
+      "lineId": "D20",
+      "clock": "11:59",
+      "period": null,
+      "mode": "guided-clock-reading",
+      "scorePolicy": "none"
+    }
+  ],
+  "durationPractice": [
+    {
+      "id": "T1",
+      "lineId": "E13",
+      "minutes": 30,
+      "mode": "guided-duration",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T2",
+      "lineId": "E15",
+      "minutes": 120,
+      "mode": "guided-duration",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T3",
+      "lineId": "D10",
+      "minutes": 60,
+      "mode": "guided-duration",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T4",
+      "lineId": "D17",
+      "minutes": 30,
+      "mode": "guided-duration",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T5",
+      "lineId": "R01",
+      "minutes": 20,
+      "mode": "guided-duration",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "T6",
+      "lineId": "D22",
+      "minutes": 10,
+      "mode": "guided-duration",
+      "scorePolicy": "none"
+    }
+  ],
+  "ordinalPractice": [
+    {
+      "id": "O1",
+      "lineId": "E10",
+      "ordinal": 1,
+      "mode": "guided-ordinal",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "O2",
+      "lineId": "D11",
+      "ordinal": 2,
+      "mode": "guided-ordinal",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "O3",
+      "lineId": "D21",
+      "ordinal": 3,
+      "mode": "guided-ordinal",
+      "scorePolicy": "none"
+    }
+  ],
+  "timePracticePolicy": {
+    "status": "author-design-not-administered",
+    "clockScope": "12-hour-face-no-am-pm",
+    "durationUnit": "minutes",
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "点 là mốc, 小时/分钟 là thời lượng. 2:30 không phải 2,5 giờ thời lượng. Dạng đầy đủ có 零 trước phút 01–09 trong bài; không cấm dạng rút gọn. 两点 mẫu ưu tiên, không tuyên bố 二点 luôn sai. 第一 giữ yī; 第 + số có dấu nối Pinyin. Chưa dạy 刻/差, ngày/buổi ngày theo plan. Thời lượng hoạt động trong phiếu là dự định, không suy hoàn thành. Đọc số 12:00 không biết trưa/đêm, 11:59 không biết sáng/tối. Đối chiếu 8:10 với 十分钟, 2:30 với 半个小时, 两个小时 và 第二本书. Bài chỉ dùng thời lượng sau 学习 không tân ngữ; không tự gán 時量補語 là điểm đã đóng theo PDF387."
+  },
+  "review": {
+    "independent": "pending",
+    "rights": "pending",
+    "audio": "pending",
+    "device": "pending",
+    "owner": "pending",
+    "hanViet": "not-verified-not-required",
+    "actualLearnerEvidence": null
+  },
+  "locationFocusPractice": [
+    {
+      "id": "P09-F1",
+      "lineId": "D18",
+      "publicIntentVi": "Đã biết quyển sách nào, muốn nói quyển sách ở trên bàn.",
+      "expectedFunction": "locate-referent",
+      "focus": "在",
+      "mode": "guided-context-form",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P09-F2",
+      "lineId": "D03",
+      "publicIntentVi": "Người nghe chưa biết trên bàn có những gì; giới thiệu hai quyển sách.",
+      "expectedFunction": "introduce-existence",
+      "focus": "有",
+      "mode": "guided-context-form",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P09-F3",
+      "lineId": "E03",
+      "publicIntentVi": "Chỉ khu phía kia, cho người nghe biết đó là trường của nhóm mình.",
+      "expectedFunction": "identify-place",
+      "focus": "是",
+      "mode": "guided-context-form",
+      "scorePolicy": "none"
+    }
+  ],
+  "locationFocusPolicy": {
+    "status": "author-design-not-administered",
+    "showBeforeAnswer": [
+      "publicIntentVi"
+    ],
+    "hideBeforeAnswer": [
+      "lineId",
+      "focus",
+      "expectedFunction",
+      "modelHanzi",
+      "meaningVi",
+      "pinyinOrthographyCandidate",
+      "pinyinTeaching"
+    ],
+    "scorePolicy": "none",
+    "actualLearnerEvidence": null,
+    "noteVi": "Mỗi cảnh có mẫu đích theo chức năng, không tuyên bố chỉ mẫu đó mới đúng trong mọi ngữ cảnh. Nếu câu khác đúng nghĩa chấp nhận hoặc hỏi lại; không chấm exact match."
+  },
+  "timeContrastPractice": [
+    {
+      "id": "P10-M1",
+      "lineId": "E12",
+      "kind": "clock",
+      "value": "8:10",
+      "mode": "guided-mixed-meaning",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P10-M2",
+      "lineId": "D22",
+      "kind": "duration",
+      "value": 10,
+      "mode": "guided-mixed-meaning",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P10-M3",
+      "lineId": "D06",
+      "kind": "clock",
+      "value": "2:30",
+      "mode": "guided-mixed-meaning",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P10-M4",
+      "lineId": "D17",
+      "kind": "duration",
+      "value": 30,
+      "mode": "guided-mixed-meaning",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P10-M5",
+      "lineId": "E15",
+      "kind": "duration",
+      "value": 120,
+      "mode": "guided-mixed-meaning",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P10-M6",
+      "lineId": "D11",
+      "kind": "ordinal",
+      "value": 2,
+      "mode": "guided-mixed-meaning",
+      "scorePolicy": "none"
+    },
+    {
+      "id": "P10-M7",
+      "lineId": "D21",
+      "kind": "ordinal",
+      "value": 3,
+      "mode": "guided-mixed-meaning",
+      "scorePolicy": "none"
+    }
+  ],
+  "editorialRevision": {
+    "revision": 2,
+    "previousCommit": "1321f74d30717096ba675d434bf082407f5018ae7955c7d78c4d8226e8dcc616",
+    "previousGitBlob": "88af96a3512104dfe3c8e21099067e8e8485771772d8957543876f0393c86eda",
+    "reviewMode": "same-author-ai-source-recheck-not-independent",
+    "sourceRecheck": {
+      "syllabusSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+      "abilitySha256": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+      "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+      "wordRows": 16,
+      "recognitionRows": 7,
+      "sharedWritingRows": 5,
+      "strokeCategoryRows": 5,
+      "method": "actual local hash and coordinate text for 16 rows, CEDICT exact lines, grammar PDF386-388 text, PDF387 render viewed, selected dictionary and orthography HTML",
+      "sources": [
+        "https://pinyin.info/rules/GBT16159-2012.html",
+        "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5645BD8DB9D8D73053AD3A2397E15E74",
+        "https://zdic.net/hans/哪里",
+        "https://zdic.net/hans/那里",
+        "https://zdic.net/hans/外边",
+        "https://m.fx361.com/news/2010/1027/17440459.html",
+        "https://m.fx361.com/news/2023/0612/23229840.html",
+        "https://flumi.io/grammar/zh/shiliang-buyu-yu-dongzuo-chixu-shijian",
+        "https://tiengtrungpanda.vn/ngu-phap/bo-ngu-thoi-luong/",
+        "https://zdic.net/hans/点",
+        "https://zdic.net/hans/分",
+        "https://zdic.net/hans/间",
+        "https://zdic.net/hans/时",
+        "https://zdic.net/hans/现"
+      ],
+      "unavailableThisTurn": [
+        "https://zdic.net/hans/那边"
+      ],
+      "limits": [
+        "Only selected public dictionary pages reopened; no public PDF used as visual evidence."
+      ]
+    },
+    "wordAudit": [
+      {
+        "officialNumber": 133,
+        "decision": "clarified",
+        "noteVi": "nǎlǐ hỏi nơi; GB/T ví dụ nối; thanh 3+3 theo nhịp."
+      },
+      {
+        "officialNumber": 134,
+        "decision": "retain-draft",
+        "noteVi": "nǎr 儿化, CEDICT r5 hậu tố không phải âm tiết thứ hai."
+      },
+      {
+        "officialNumber": 137,
+        "decision": "clarified",
+        "noteVi": "nàbiān theo PDF, CEDICT bian nhẹ; giữ cả hai nguồn."
+      },
+      {
+        "officialNumber": 139,
+        "decision": "clarified",
+        "noteVi": "nàlǐ theo PDF/汉典, CEDICT li nhẹ; không chấm biến thể."
+      },
+      {
+        "officialNumber": 140,
+        "decision": "retain-draft",
+        "noteVi": "nàr phân biệt nǎr; giữ nghĩa chỉ nơi."
+      },
+      {
+        "officialNumber": 213,
+        "decision": "clarified",
+        "noteVi": "wàibian PDF/CEDICT, 汉典 biān; ngoài phạm vi không đồng nghĩa xa."
+      },
+      {
+        "officialNumber": 280,
+        "decision": "retain-draft",
+        "noteVi": "zhèbiān nối theo GB/T; biān không tự nhẹ."
+      },
+      {
+        "officialNumber": 282,
+        "decision": "retain-draft",
+        "noteVi": "zhèlǐ theo PDF/CEDICT; chỉ nơi trong ngữ cảnh."
+      },
+      {
+        "officialNumber": 283,
+        "decision": "retain-draft",
+        "noteVi": "zhèr một âm tiết; không dạy 儿 như danh từ ở đây."
+      },
+      {
+        "officialNumber": 32,
+        "decision": "retain-draft",
+        "noteVi": "dì tiền tố; GB/T dấu nối sau 第, yī giữ nguyên trong 第一."
+      },
+      {
+        "officialNumber": 33,
+        "decision": "clarified",
+        "noteVi": "点1 đúng locator, mốc giờ; cấp phụ danh từ 3."
+      },
+      {
+        "officialNumber": 55,
+        "decision": "retain-draft",
+        "noteVi": "分 fēn phút; không dạy fèn/động từ/danh từ cấp phụ."
+      },
+      {
+        "officialNumber": 56,
+        "decision": "retain-draft",
+        "noteVi": "分钟 là đơn vị phút, không suy hoàn thành hoạt động."
+      },
+      {
+        "officialNumber": 186,
+        "decision": "retain-draft",
+        "noteVi": "有时间 nghĩa thu xếp được, không cho số phút."
+      },
+      {
+        "officialNumber": 236,
+        "decision": "clarified",
+        "noteVi": "小时 danh từ theo PDF, phân biệt mốc giờ và thời lượng, 个 không tuyệt đối."
+      },
+      {
+        "officialNumber": 232,
+        "decision": "clarified",
+        "noteVi": "现在 danh từ thời gian, không tự suy đang thực hiện hoạt động."
+      }
+    ],
+    "lineAudit": [
+      {
+        "id": "E01",
+        "decision": "clarified",
+        "noteVi": "nǎlǐ là từ nối theo GB/T 6.1.4.1, nǎ/lǐ thanh gốc 3+3; khi đọc liền nǎ thường biến điệu, giữ chữ gốc."
+      },
+      {
+        "id": "E02",
+        "decision": "clarified",
+        "noteVi": "nǎr là một âm tiết có 儿化; r5 của CEDICT ghi hậu tố, không đọc riêng ér hoặc r nhẹ."
+      },
+      {
+        "id": "E03",
+        "decision": "clarified",
+        "noteVi": "PDF nàbiān, CEDICT nàbian; giữ lớp nguồn, không chấm biến thể."
+      },
+      {
+        "id": "E04",
+        "decision": "clarified",
+        "noteVi": "PDF/汉典 nàlǐ, CEDICT nàli. Không coi khác biệt nguồn là lỗi phát âm của người học."
+      },
+      {
+        "id": "E05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "E06",
+        "decision": "clarified",
+        "noteVi": "PDF/CEDICT wàibian; 汉典 header wài biān. Giữ Pinyin ứng viên của PDF; ngoài ranh giới khác vùng xa."
+      },
+      {
+        "id": "E07",
+        "decision": "clarified",
+        "noteVi": "yǒu liǎng běn có ba thanh gốc 3; biến điệu tùy nhóm nhịp, không đổi cả chuỗi máy móc. biān thanh 1 theo PDF."
+      },
+      {
+        "id": "E08",
+        "decision": "clarified",
+        "noteVi": "zhèlǐ nguồn PDF, 个 có thể nhẹ ge; giữ xuéshēng theo PDF."
+      },
+      {
+        "id": "E09",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "E10",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "E11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "E12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "E13",
+        "decision": "simplified-syntax",
+        "noteVi": "sānshí nối, fēnzhōng 1+1; 学习 + thời lượng, không thêm tân ngữ vào mẫu đơn giản."
+      },
+      {
+        "id": "E14",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "E15",
+        "decision": "simplified-syntax",
+        "noteVi": "liǎng gè xiǎoshí, 个 có thể nhẹ; dùng 学习 + thời lượng để tránh dạy trật tự tân ngữ tổng quát."
+      },
+      {
+        "id": "E16",
+        "decision": "clarified",
+        "noteVi": "现在 là từ thời gian; 在 sau 我 chỉ vị trí. Không suy thể tiến hành."
+      },
+      {
+        "id": "D01",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D02",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D03",
+        "decision": "clarified",
+        "noteVi": "zi nhẹ, shàng có thể nhẹ; yǒu liǎng běn ba thanh 3 theo nhóm nhịp."
+      },
+      {
+        "id": "D04",
+        "decision": "clarified",
+        "noteVi": "wàibian bian nhẹ theo PDF, 个 có thể nhẹ. Không tự suy danh tính ba người."
+      },
+      {
+        "id": "D05",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D06",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D07",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D08",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D09",
+        "decision": "simplified-syntax",
+        "noteVi": "几 + 个 + 小时 hỏi thời lượng, không phải 几点; giữ thanh gốc."
+      },
+      {
+        "id": "D10",
+        "decision": "simplified-syntax",
+        "noteVi": "一 trước 个 (gốc thanh 4) thường yí; 个 có thể nhẹ. Chính tả yī, lớp chú âm yí."
+      },
+      {
+        "id": "D11",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D12",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D13",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D14",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "D15",
+        "decision": "clarified",
+        "noteVi": "jǐ diǎn có thể biến điệu khi cùng nhịp; men nhẹ. Không suy sáng/tối."
+      },
+      {
+        "id": "D16",
+        "decision": "clarified",
+        "noteVi": "jiǔ diǎn thanh 3+3 theo nhịp; 零 giữ trước 5 phút trong dạng đầy đủ."
+      },
+      {
+        "id": "D17",
+        "decision": "retain-draft",
+        "noteVi": "Giữ mẫu trong phạm vi ngữ cảnh; chưa kiểm audio."
+      },
+      {
+        "id": "R01",
+        "decision": "simplified-syntax",
+        "noteVi": "èrshí nối; fēnzhōng 1+1; giữ thanh gốc."
+      }
+    ],
+    "questionAudit": [
+      {
+        "id": "Q01",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q02",
+        "decision": "clarified",
+        "intendedAnswerIndex": 0,
+        "noteVi": "哪儿 nǎr hỏi nơi; 那儿 nàr và 这儿 zhèr là chỉ định. Đây là nhận diện chữ/âm ghi sẵn, không phải kiểm âm nghe."
+      },
+      {
+        "id": "Q03",
+        "decision": "clarified",
+        "intendedAnswerIndex": 1,
+        "noteVi": "那边 là phía kia theo mốc; 外边 là ngoài phạm vi, không nhất thiết xa."
+      },
+      {
+        "id": "Q04",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q05",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q06",
+        "decision": "clarified",
+        "intendedAnswerIndex": 1,
+        "noteVi": "外边 là ngoài ranh giới; 这边/那边 nêu phía tương đối theo mốc. Không mặc định nơi xa là bên ngoài."
+      },
+      {
+        "id": "Q07",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q08",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q09",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q10",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q11",
+        "decision": "clarified",
+        "intendedAnswerIndex": 0,
+        "noteVi": "八点 là mốc 8 giờ trong tình huống. 点 có nghĩa khác ngoài bài; 八分 có thể đúng trong ngữ cảnh đơn vị phút/điểm khác."
+      },
+      {
+        "id": "Q12",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 1,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q13",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q14",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 0,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      },
+      {
+        "id": "Q15",
+        "decision": "clarified",
+        "intendedAnswerIndex": 1,
+        "noteVi": "小时 là đơn vị giờ thời lượng; 两个小时 = 120 phút. 两点 là mốc 2 giờ, không phải hai giờ thời lượng."
+      },
+      {
+        "id": "Q16",
+        "decision": "retain-draft",
+        "intendedAnswerIndex": 2,
+        "noteVi": "Khóa phù hợp yêu cầu ba lựa chọn; không phải phản biện độc lập."
+      }
+    ],
+    "lineReplacements": [
+      {
+        "id": "E13",
+        "beforeHanzi": "我今天学习汉语三十分钟。",
+        "afterHanzi": "我今天学习三十分钟。",
+        "reasonVi": "Bỏ tân ngữ 汉语 để dùng mẫu 学习 + thời lượng ở cấp đầu; giữ mục tiêu/dữ kiện, không tuyên bố mọi câu cũ luôn sai."
+      },
+      {
+        "id": "E15",
+        "beforeHanzi": "我今天学习汉语两个小时。",
+        "afterHanzi": "我今天学习两个小时。",
+        "reasonVi": "Bỏ tân ngữ 汉语 để dùng mẫu 学习 + thời lượng ở cấp đầu; giữ mục tiêu/dữ kiện, không tuyên bố mọi câu cũ luôn sai."
+      },
+      {
+        "id": "D09",
+        "beforeHanzi": "你今天学习汉语几个小时？",
+        "afterHanzi": "你今天学习几个小时？",
+        "reasonVi": "Bỏ tân ngữ 汉语 để dùng mẫu 学习 + thời lượng ở cấp đầu; giữ mục tiêu/dữ kiện, không tuyên bố mọi câu cũ luôn sai."
+      },
+      {
+        "id": "D10",
+        "beforeHanzi": "我今天学习汉语一个小时。",
+        "afterHanzi": "我今天学习一个小时。",
+        "reasonVi": "Bỏ tân ngữ 汉语 để dùng mẫu 学习 + thời lượng ở cấp đầu; giữ mục tiêu/dữ kiện, không tuyên bố mọi câu cũ luôn sai."
+      },
+      {
+        "id": "R01",
+        "beforeHanzi": "我今天学习汉语二十分钟。",
+        "afterHanzi": "我今天学习二十分钟。",
+        "reasonVi": "Bỏ tân ngữ 汉语 để dùng mẫu 学习 + thời lượng ở cấp đầu; giữ mục tiêu/dữ kiện, không tuyên bố mọi câu cũ luôn sai."
+      }
+    ],
+    "limits": [
+      "No new independent response, audio, learner, rights, owner, device or IME acceptance",
+      "Pinyin candidates, not complete speech transcription",
+      "Duration simplified for beginner; not claiming old constructions always ungrammatical",
+      "No actual app renderer/role practice observed"
+    ]
+  }
+}

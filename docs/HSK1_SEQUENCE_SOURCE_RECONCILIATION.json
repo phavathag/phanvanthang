@@ -1,0 +1,954 @@
+{
+  "format": "pvt-hsk1-sequence-source-reconciliation-v1",
+  "status": "author-source-audit-proposals-not-applied",
+  "approved": false,
+  "scorePolicy": "none",
+  "date": "2026-12-08",
+  "baselineCommit": "bab24610ef7890a4265a03b5c254744568fb9db74c82e0c7a0c7d6ce430b8b38",
+  "inventoryPin": {
+    "path": "docs/HSK1_SEQUENCE_INVENTORY_AUDIT.json",
+    "gitBlob": "ec348ce1d5558e64c732749ad1240012448ff04b6210ad70625371987c752ed8"
+  },
+  "pins": [
+    {
+      "path": "docs/HSK1_CURRICULUM_SEQUENCE.json",
+      "gitBlob": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e"
+    },
+    {
+      "path": "content/foundation.json",
+      "gitBlob": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_01.md",
+      "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258"
+    },
+    {
+      "path": "docs/HSK1_DRAFT_BATCH_02.md",
+      "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd"
+    },
+    {
+      "path": "docs/HSK1_GRAMMAR_REVERSE.json",
+      "gitBlob": "6a6a377a3b06f8b6e6c1fdd7b36af1d7bfc240c11f509615ce9a066cad7339bd"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE.json",
+      "gitBlob": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6"
+    },
+    {
+      "path": "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT16.json",
+      "gitBlob": "1eeefdc3148031b6f77711431de69b4d7cfe0435c75ad8689dfb0a3ddc49bf7f"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "gitBlob": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.json",
+      "gitBlob": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P09_P10.json",
+      "gitBlob": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "gitBlob": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "gitBlob": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "gitBlob": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "gitBlob": "9a75993853c37d4b6c6ccd99858aeb5d88dfe9b42b82de62adad86899e14af20"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P19_P20.json",
+      "gitBlob": "88efabf5347ac55ad1643dc456a74163c9b5975145dd09f52c499a074fc51e90"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P21_P22.json",
+      "gitBlob": "0421a633b9625e166014cb2512bbfc51bb0335bd50a2f0d1e42d05a040ce6ad4"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P23_P24.json",
+      "gitBlob": "d15fca7aaf9ca7965ab0d4bf1649ef872d999e3843adc6f7545c7389b3e24dec"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P25_P26.json",
+      "gitBlob": "75f22d233c8fa9a6917f00f2a76d9623c072b44a7489cf138f47fd6f1bde158a"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P27_P28.json",
+      "gitBlob": "2ab7b8b293747f7e51516136cc3f0aa3cbc8773ad06604efbad265652376d7b1"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P29_P30.json",
+      "gitBlob": "687e9c65b99e82b0c751351b12c4b4d774964a7cd46b4fdddb426e7ea53f14a3"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P31.json",
+      "gitBlob": "7f527b297c994de3cbe21388b8ed67be05747ea747684cc9522b59f9577e52ed"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.md",
+      "gitBlob": "3b48c5cf0c3361522bd4d7d5b9ffb290a4b7b9fd3e8817efcfad0a93eef575df"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.md",
+      "gitBlob": "8ca436ce880edec41f19fe47f6de52d8cb651c0ad3fca306273261e49f72ead1"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.md",
+      "gitBlob": "d2d3ccf52cade85d35a7055ae57ce349b91d02b6deaeabbb9931ce675e6f055f"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.md",
+      "gitBlob": "ab53318ac98656ca456da0ef8acac58d7bd1da5545c0974a2f530c8a15162f99"
+    }
+  ],
+  "sourceHashes": [
+    "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c"
+  ],
+  "dictionary": {
+    "snapshot": "2026-11-30T21:46:55Z",
+    "physicalLines": 125528,
+    "entries": 125498,
+    "sourceSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "license": "CC BY-SA 4.0; rights distribution gate unchanged",
+    "method": "Current local private bytes SHA-256; actual 16 pinned Git JSON bodies re-read, 241 sorted officialNo|simplified|physicalLine|readingRaw rows fingerprinted by NFC code-point FNV-1a-64. Local source lines at each exact locator parsed and reconstructed in same order; both match 92538c19db348564. No source definitions or bulk source rows committed. FNV transfer check is not cryptographic proof. 24 entry physical locators compared separately to official simplified surface; raw reading metadata not present in most legacy MD rows so no claim of 24 stored readingRaw equality.",
+    "pExact": {
+      "count": 241,
+      "unique": 241,
+      "expectedFingerprint": "92538c19db348564",
+      "actualFingerprint": "92538c19db348564",
+      "sourceProjectionSha256": "f74230b939a3d65f7d41d474cc1c8cc294a22040e993ded6bcaa896da9c724f5",
+      "mismatchDetected": 0
+    },
+    "entryChecks": [
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-01-shi",
+        "officialNumber": 188,
+        "referenceId": 188,
+        "line": 53521,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-01-bu",
+        "officialNumber": 13,
+        "referenceId": 13,
+        "line": 2130,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-01-ma",
+        "officialNumber": 115,
+        "referenceId": 115,
+        "line": 23039,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-01-shenme",
+        "officialNumber": 182,
+        "referenceId": 182,
+        "line": 6044,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-01-laoshi",
+        "officialNumber": 107,
+        "referenceId": 107,
+        "line": 88864,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-01-xuesheng",
+        "officialNumber": 248,
+        "referenceId": 248,
+        "line": 31837,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-02-xuexiao",
+        "officialNumber": 250,
+        "referenceId": 250,
+        "line": 31820,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-02-xuexi",
+        "officialNumber": 249,
+        "referenceId": 249,
+        "line": 31850,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-02-hanyu",
+        "officialNumber": 69,
+        "referenceId": 69,
+        "line": 68148,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-02-shu",
+        "officialNumber": 190,
+        "referenceId": 190,
+        "line": 54575,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-02-zhe",
+        "officialNumber": 279,
+        "referenceId": 279,
+        "line": 107959,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_01.md",
+        "gitBlob": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+        "id": "hsk1-draft-02-na",
+        "officialNumber": 136,
+        "referenceId": 136,
+        "line": 109854,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-03-you",
+        "officialNumber": 263,
+        "referenceId": 263,
+        "line": 55013,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-03-meiyou",
+        "officialNumber": 122,
+        "referenceId": 122,
+        "line": 63387,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-03-ji",
+        "officialNumber": 85,
+        "referenceId": 85,
+        "line": 38273,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-03-ge",
+        "officialNumber": 60,
+        "referenceId": 60,
+        "line": 8581,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-03-liang",
+        "officialNumber": 111,
+        "referenceId": 111,
+        "line": 11503,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-03-ren",
+        "officialNumber": 170,
+        "referenceId": 170,
+        "line": 5667,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-04-jintian",
+        "officialNumber": 94,
+        "referenceId": 94,
+        "line": 6126,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-04-mingtian",
+        "officialNumber": 130,
+        "referenceId": 129,
+        "line": 53100,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-04-zuotian",
+        "officialNumber": 297,
+        "referenceId": 297,
+        "line": 53495,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-04-xingqi",
+        "officialNumber": 243,
+        "referenceId": 243,
+        "line": 53325,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-04-yue",
+        "officialNumber": 269,
+        "referenceId": 269,
+        "line": 54911,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      },
+      {
+        "path": "docs/HSK1_DRAFT_BATCH_02.md",
+        "gitBlob": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+        "id": "hsk1-draft-04-hao",
+        "officialNumber": 76,
+        "referenceId": 76,
+        "line": 97170,
+        "simplifiedSurfaceMatched": true,
+        "readingRawComparedToDraft": false
+      }
+    ],
+    "extraLocators": [
+      {
+        "line": 30128,
+        "kind": "support"
+      },
+      {
+        "line": 103209,
+        "kind": "support"
+      },
+      {
+        "line": 56068,
+        "kind": "support-surname"
+      },
+      {
+        "line": 73162,
+        "kind": "support-surname"
+      },
+      {
+        "line": 4607,
+        "kind": "support"
+      },
+      {
+        "line": 398,
+        "kind": "support"
+      },
+      {
+        "line": 56374,
+        "kind": "grammar-support"
+      },
+      {
+        "line": 14600,
+        "kind": "composed"
+      },
+      {
+        "line": 40239,
+        "kind": "composed"
+      },
+      {
+        "line": 3334,
+        "kind": "composed-nationality"
+      }
+    ],
+    "extraLocatorsOpened": 10,
+    "entryNotes": [
+      "248 学生: PDF xuéshēng vs CEDICT xue2 sheng5 at 31837, already declared. Do not normalize to one reading by source majority.",
+      "130 明天: reference 129 distinct from official 130; CEDICT 53100 correct.",
+      "Entry raw readings observed from file; 35 Foundation official words not claimed full locator verification; three selected flags checked."
+    ]
+  },
+  "metadataProposals": [
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 26,
+      "pdfPage": 80,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 124,
+      "pdfPage": 83,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 148,
+      "pdfPage": 83,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 150,
+      "pdfPage": 83,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 201,
+      "pdfPage": 85,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 202,
+      "pdfPage": 85,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 203,
+      "pdfPage": 85,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 205,
+      "pdfPage": 85,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 222,
+      "pdfPage": 85,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 66,
+      "pdfPage": 81,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 142,
+      "pdfPage": 83,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 152,
+      "pdfPage": 83,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 155,
+      "pdfPage": 83,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 231,
+      "pdfPage": 85,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 199,
+      "pdfPage": 84,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 181,
+      "pdfPage": 84,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "officialNumber": 289,
+      "pdfPage": 87,
+      "field": "levelLabel",
+      "previous": null,
+      "proposed": "1",
+      "sourceCheck": "current rendered PDF row visually verified",
+      "applied": false
+    }
+  ],
+  "pinyinProposals": [
+    {
+      "path": "content/foundation.json",
+      "gitBlob": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529",
+      "officialNumber": 14,
+      "id": "f01-bukeqi",
+      "pdfPage": 80,
+      "sourcePinyin": "bú kèqi",
+      "previous": "bù kèqi",
+      "cedict": {
+        "line": 2438,
+        "readingRaw": "bu4 ke4 qi5"
+      },
+      "orthographyCandidate": "bù kèqi",
+      "teachingCandidate": "bú kèqi",
+      "classification": "tone-policy",
+      "noteVi": "Giữ thanh gốc cho chính tả; hướng dẫn biến điệu trong lời nói. PDF ghi biến điệu, GB/T 6.5.2 cho phép khi dạy; CC-CEDICT giữ thanh gốc. Từ điển MOE có qì và nghĩa không nhường/không khách sáo; không dùng nguồn đó phủ định âm nhẹ hay lời đáp cảm ơn trong bài.",
+      "urls": [
+        "https://pinyin.info/rules/GBT16159-2012.html",
+        "https://dict.revised.moe.edu.tw/dictView.jsp?ID=20776&la=0&powerMode=0"
+      ],
+      "applied": false
+    },
+    {
+      "path": "content/foundation.json",
+      "gitBlob": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529",
+      "officialNumber": 120,
+      "id": "f01-meiguanxi",
+      "pdfPage": 82,
+      "sourcePinyin": "méi guānxi",
+      "previous": "méiguānxi",
+      "cedict": {
+        "line": 63438,
+        "readingRaw": "mei2 guan1 xi5"
+      },
+      "orthographyCandidate": "méi guānxi",
+      "teachingCandidate": "méi guānxi",
+      "classification": "word-boundary",
+      "noteVi": "PDF và mục giải thích 汉典 viết tách méi; tiêu đề có xì nhưng giải thích nghĩa không sao dùng xi nhẹ. Ứng viên tách; không mở nghĩa không liên quan; không chấm khoảng trắng.",
+      "urls": [
+        "https://www.zdic.net/hans/没关系",
+        "https://pinyin.info/rules/GBT16159-2012.html"
+      ],
+      "applied": false
+    },
+    {
+      "path": "content/foundation.json",
+      "gitBlob": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529",
+      "officialNumber": 153,
+      "id": "f06-nver",
+      "pdfPage": 83,
+      "sourcePinyin": "nǚ’ér",
+      "previous": "nǚ'ér",
+      "cedict": {
+        "line": 29938,
+        "readingRaw": "nu:3 er2"
+      },
+      "orthographyCandidate": "nǚ’ér",
+      "teachingCandidate": "nǚ’ér",
+      "classification": "apostrophe-typography",
+      "noteVi": "ASCII U+0027 và curly U+2019 đều thực hiện ranh giới âm tiết ở đây; GB/T 6.1.9.1 có ví dụ nǚ’ér. Giữ cả hai trong nhận diện khi thiết kế normalization, không tự sửa runtime hoặc tạo câu chấm phát âm.",
+      "urls": [
+        "https://www.zdic.net/hans/女儿",
+        "https://pinyin.info/rules/GBT16159-2012.html"
+      ],
+      "applied": false
+    }
+  ],
+  "associationProposals": [
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+      "id": "T01",
+      "session": "P01",
+      "classification": "existing-json-singular-role-ref",
+      "evidence": "transferCards P01-X2/P01-X4 askerPrivate.questionLineId; I1 checked plural only",
+      "hanzi": "你们是老师吗？",
+      "tokenIds": [
+        148,
+        188,
+        107,
+        115,
+        "？"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "gitBlob": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+      "id": "D06",
+      "session": "P04",
+      "classification": "existing-json-grammar-ref",
+      "evidence": "GC01 R1-386-23 lineId, P04 checkpoint; MD §3",
+      "hanzi": "我今天和同学学习汉语。",
+      "tokenIds": [
+        221,
+        94,
+        78,
+        211,
+        249,
+        69,
+        "。"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "gitBlob": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+      "id": "D12",
+      "session": "P04",
+      "classification": "editorial-context-mapping",
+      "evidence": "R2 §8.1 says response to D09 in P04; negative size statement",
+      "hanzi": "书不大。",
+      "tokenIds": [
+        190,
+        13,
+        25,
+        "。"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "gitBlob": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+      "id": "D13",
+      "session": "P04",
+      "classification": "editorial-context-mapping",
+      "evidence": "R2 §8.1 太…了 formula, P04 degree/exclamation; declared support 108 only",
+      "hanzi": "太好了！",
+      "tokenIds": [
+        206,
+        71,
+        108,
+        "！"
+      ],
+      "declaredFutureSupport": [
+        {
+          "officialNumber": 108,
+          "kind": "formula-pre-exposure",
+          "plannedAfter": "P19"
+        }
+      ],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.json",
+      "gitBlob": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+      "id": "D09",
+      "session": "P06",
+      "classification": "explicit-md-section",
+      "evidence": "MD §3 explicitly opens prior P02 nationality question after 哪 in P06",
+      "hanzi": "你是哪国人？",
+      "tokenIds": [
+        146,
+        188,
+        131,
+        66,
+        170,
+        "？"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.json",
+      "gitBlob": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730",
+      "id": "D10",
+      "session": "P06",
+      "classification": "explicit-md-section",
+      "evidence": "MD §3 explicitly paired answer to D09, P02 review",
+      "hanzi": "我是中国人。",
+      "tokenIds": [
+        221,
+        188,
+        289,
+        170,
+        "。"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+      "id": "D05",
+      "session": "P07",
+      "classification": "explicit-md-section",
+      "evidence": "MD §2 age question, new 多 in P07",
+      "hanzi": "你多大？",
+      "tokenIds": [
+        146,
+        46,
+        25,
+        "？"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+      "id": "D06",
+      "session": "P07",
+      "classification": "explicit-md-section",
+      "evidence": "MD §2 answer to D05",
+      "hanzi": "我八岁。",
+      "tokenIds": [
+        221,
+        2,
+        199,
+        "。"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+      "id": "D07",
+      "session": "P07",
+      "classification": "explicit-md-section",
+      "evidence": "MD §2 少一本书 quantity shortfall",
+      "hanzi": "我少一本书。",
+      "tokenIds": [
+        221,
+        180,
+        254,
+        10,
+        190,
+        "。"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+      "id": "D11",
+      "session": "P08",
+      "classification": "explicit-md-section",
+      "evidence": "MD §3 在 locative PP before 学习",
+      "hanzi": "我在学校学习汉语。",
+      "tokenIds": [
+        221,
+        272,
+        250,
+        249,
+        69,
+        "。"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+      "id": "D12",
+      "session": "P08",
+      "classification": "explicit-md-section",
+      "evidence": "MD §3 negative position 上",
+      "hanzi": "书不在桌子上。",
+      "tokenIds": [
+        190,
+        13,
+        272,
+        295,
+        175,
+        "。"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4",
+      "id": "D13",
+      "session": "P08",
+      "classification": "explicit-md-section",
+      "evidence": "MD §3 negative position 里",
+      "hanzi": "老师不在学校里。",
+      "tokenIds": [
+        107,
+        13,
+        272,
+        250,
+        110,
+        "。"
+      ],
+      "declaredFutureSupport": [],
+      "applied": false
+    }
+  ],
+  "summary": {
+    "pExactLocators": 241,
+    "entrySurfaceLocators": 24,
+    "supportLocatorsOpened": 7,
+    "composedLocatorsOpened": 3,
+    "foundationSelected": 3,
+    "metadataVerified": 17,
+    "associations": 12,
+    "existingJsonAssociations": 2,
+    "explicitMarkdownAssociations": 8,
+    "editorialContextAssociations": 2,
+    "undeclaredFutureTokensInMappedLines": 0,
+    "declaredFutureSupportInMappedLines": 1,
+    "changesAppliedToSource": 0
+  },
+  "limits": [
+    "Keep I1 immutable; no source catalog or draft blob edited, because downstream priorDraftPins/learner IDs must stay stable. These are traceable proposals only; not import schema or runtime behavior.",
+    "No independent semantic/audio/rights/learner/IME/device/owner approval. All three private source file SHA-256 rechecked; 20 selected PDF vocabulary rows rendered and viewed. 汉典 不客气 direct lookup inaccessible; MOE and local CEDICT/GB/T support limited classification, not dialect or universal pronunciation certification.",
+    "I1 12 unassigned lines classified here, not a guarantee every line's full scope independently validated. 8 earlier declared uses plus one in new mapping, not new ordinary target. No overlay change."
+  ],
+  "authorQa": {
+    "status": "actual-ephemeral-v8-proposal-structure-and-scope-checks",
+    "negativeControlsRejected": 10,
+    "negativeControls": [
+      "approval",
+      "fingerprint",
+      "entry locator",
+      "metadata label",
+      "metadata applied",
+      "source Pinyin",
+      "association shift",
+      "missing association",
+      "undeclared early",
+      "import"
+    ],
+    "limits": "Not CI checker or independent semantic validation. Source facts from separately executed local byte checks."
+  }
+}

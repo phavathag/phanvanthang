@@ -1,0 +1,499 @@
+{
+  "format": "pvt-hsk2-transfer-review-v1",
+  "status": "editorial-candidates-not-imported",
+  "scorePolicy": "none",
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "hsk1ReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "hsk2ReferenceSha256": "36a774da43e4e7204938be1ba7a64803733517cfcc9df195adeacffaa8a2d622",
+    "vocabSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "gitPins": [
+      "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe",
+      "63af8abbaabc2f620c618146326e868cf82da3b021e8da5b4b8d1aef0f14d1bd",
+      "945278a5f54e674c472a8950ce131d49344b1171172d78e3232e6efd9dfa7abf",
+      "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c",
+      "1bc6ba038a35ccf697cce4959a0aec4266d761d09bb5b864c467ec4ef610cd85",
+      "8e53fc1f696efb3f095287a2fd64bf691601e73c70f5c70e1f220d2d7e455066"
+    ]
+  },
+  "items": [
+    {
+      "id": "R2-389-01",
+      "sourceRef": "HSK1-G05",
+      "page": 389,
+      "target": "面 — hậu tố phương vị",
+      "action": "split-rewrite",
+      "evidence": "HSK1 PDF386 liệt kê 边 và phương vị cơ bản; PDF389 bổ sung 面. G05 gộp cả hai hậu tố, ví dụ nguồn dùng 前面.",
+      "plan": "Giữ phạm vi 边 và sáu phương vị đơn đã nêu ở HSK1; tái biên soạn nhóm 上面/下面/前面/后面, không tuyên bố mọi phương vị đều ghép tự do.",
+      "boundary": "Không chuyển nguyên G05; kiểm tra cách đọc từng từ ghép thay vì áp dụng thanh nhẹ chung cho 面.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-389-01-T1",
+        "hanzi": "商店在学校后面。",
+        "pinyinReference": "Shāngdiàn zài xuéxiào hòumiàn.",
+        "vi": "Cửa hàng ở phía sau trường học.",
+        "referenceIds": [
+          174,
+          271,
+          250,
+          356
+        ],
+        "note": "后面 là một từ tham chiếu; ví dụ không phải bằng chứng dạy độc lập mọi cách ghép 面."
+      }
+    },
+    {
+      "id": "R2-389-02",
+      "sourceRef": "HSK1-G05",
+      "page": 389,
+      "target": "左 / 右 — danh từ phương vị",
+      "action": "split-rewrite",
+      "evidence": "PDF389 liệt kê 左、右; G05 đưa hai hướng này vào công thức hậu tố chung cấp 1.",
+      "plan": "Giữ phương vị cấp 1 riêng; dạy nhận biết trái/phải với danh từ phương vị và các từ ghép phù hợp; nối nội dung hướng đi với G36.",
+      "boundary": "Không coi 往 và mọi từ ghép phương hướng là kiến thức bắt buộc HSK1.",
+      "relatedHsk2": [
+        "HSK2-G36"
+      ],
+      "example": {
+        "id": "R2-389-02-T1",
+        "hanzi": "往左走。",
+        "pinyinReference": "Wǎng zuǒ zǒu.",
+        "vi": "Đi về bên trái.",
+        "referenceIds": [
+          450,
+          499,
+          495
+        ],
+        "note": "Ví dụ hướng đi với 往; vẫn phải bổ sung đối chiếu 右 trong bài đầy đủ."
+      }
+    },
+    {
+      "id": "R2-389-22",
+      "sourceRef": "HSK1-G23",
+      "page": 389,
+      "target": "最 — phó từ mức độ",
+      "action": "split-rewrite",
+      "evidence": "PDF386 nêu 非常/很/太/真 và 有（一）点儿; PDF389 nêu 最. G23 gộp 最 trong cùng nhóm cấp 1.",
+      "plan": "Giữ các chức năng cấp 1 đã xác nhận; viết bài riêng về mức cao nhất trong phạm vi so sánh hiểu được.",
+      "boundary": "Không khẳng định 最 luôn đứng trước mọi loại động từ; giới hạn vào vị từ phù hợp.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-389-22-T1",
+        "hanzi": "他最喜欢喝茶。",
+        "pinyinReference": "Tā zuì xǐhuan hē chá.",
+        "vi": "Anh ấy thích uống trà nhất.",
+        "referenceIds": [
+          200,
+          498,
+          225,
+          77,
+          17
+        ],
+        "note": "喜欢 là động từ tâm lý trong mẫu cụ thể."
+      }
+    },
+    {
+      "id": "R2-389-23",
+      "sourceRef": "HSK1-G27",
+      "page": 389,
+      "target": "一起 — phó từ phạm vi",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF389 liệt kê 一起; G27 là mục riêng gắn HSK1_Core.",
+      "plan": "Tái biên soạn ở HSK2, dạy cùng thực hiện hành động; sử dụng chủ ngữ số nhiều trước khi bổ sung mẫu 跟.",
+      "boundary": "Không lấy mọi thành phần của công thức nguồn làm phạm vi HSK1; tách Pinyin tham chiếu khỏi âm gốc.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-389-23-T1",
+        "hanzi": "我们一起去学校。",
+        "pinyinReference": "Wǒmen yìqǐ qù xuéxiào.",
+        "vi": "Chúng ta cùng đi đến trường.",
+        "referenceIds": [
+          222,
+          473,
+          167,
+          250
+        ],
+        "note": "Nguồn từ vựng ghi yìqǐ, CC-CEDICT ghi yi1 qi3; âm gốc yīqǐ, cách đọc biến điệu thông thường yìqǐ."
+      }
+    },
+    {
+      "id": "R2-389-27",
+      "sourceRef": "HSK1-G62",
+      "page": 389,
+      "target": "快 / 快要 — phó từ thời gian",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF389 liệt kê 快、快要; PDF390 nêu mẫu sắp xảy ra. G62 gộp chúng với 要……了.",
+      "plan": "Dạy chức năng chỉ sắp xảy ra của 快/快要, liên kết R2-390-09 cùng một cụm biên tập; giữ 要 với chức năng năng nguyện cấp 1.",
+      "boundary": "Không chuyển nguyên quy tắc nguồn về mốc thời gian; không chấm tuyệt đối chỉ theo từ 快要 có/không có thời điểm.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-389-27-T1",
+        "hanzi": "快要下课了。",
+        "pinyinReference": "Kuàiyào xiàkè le.",
+        "vi": "Sắp tan học rồi.",
+        "referenceIds": [
+          386,
+          229,
+          108
+        ],
+        "note": "Ngữ cảnh sự kiện sắp xảy ra, không đặt mốc thời gian cụ thể."
+      }
+    },
+    {
+      "id": "R2-389-28",
+      "sourceRef": "HSK1-G61",
+      "page": 389,
+      "target": "正 — phó từ thời gian",
+      "action": "split-rewrite",
+      "evidence": "PDF386/388 có 在、正在 và thể tiếp diễn; PDF389 bổ sung 正. G61 gộp 正 trong công thức nhưng ví dụ nguồn dùng 在.",
+      "plan": "Giữ 在/正在 và thể tiếp diễn cấp 1; viết ví dụ riêng cho 正 trước hành động đang diễn ra.",
+      "boundary": "Không chuyển cả bài tiếp diễn lên cấp 2; không dùng quy tắc phủ định tuyệt đối từ nguồn.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-389-28-T1",
+        "hanzi": "爸爸正看书呢。",
+        "pinyinReference": "Bàba zhèng kàn shū ne.",
+        "vi": "Bố đang đọc sách.",
+        "referenceIds": [
+          3,
+          491,
+          99,
+          190,
+          144
+        ],
+        "note": "Ví dụ chỉ dùng 正 theo chức năng thời gian, không phải nghĩa đúng/chính của từ."
+      }
+    },
+    {
+      "id": "R2-389-30",
+      "sourceRef": "HSK1-G57",
+      "page": 389,
+      "target": "别 — phó từ phủ định",
+      "action": "split-rewrite",
+      "evidence": "PDF386 có 不、没（有）、不要; PDF389 bổ sung 别; PDF387 có câu cầu khiến chung. G57 gộp 请/别/不要.",
+      "plan": "Giữ 请/不要 và câu cầu khiến chung ở phạm vi cấp 1; dạy 别 chỉ lời ngăn cản, liên kết R2-390-23.",
+      "boundary": "Không tuyên bố mọi câu phủ định mệnh lệnh bắt buộc chỉ có 别 hoặc 不要; không chuyển toàn bộ G57.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-389-30-T1",
+        "hanzi": "别开门。",
+        "pinyinReference": "Bié kāi mén.",
+        "vi": "Đừng mở cửa.",
+        "referenceIds": [
+          311,
+          97,
+          400
+        ],
+        "note": "Ngữ cảnh lời ngăn cản; không dùng 别 với nghĩa khác."
+      }
+    },
+    {
+      "id": "R2-389-39",
+      "sourceRef": "HSK1-G29",
+      "page": 389,
+      "target": "给 — giới từ dẫn đối tượng",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF389 xếp 给 vào giới từ dẫn đối tượng; PDF387 có câu hai tân ngữ 1 nhưng không đồng nhất với giới từ. G29 dạy 给 trước động từ.",
+      "plan": "Dạy mẫu làm việc gì cho ai; giữ từ 给 cấp 1 theo nghĩa từ vựng, tách giới từ cấp 2 và cấu trúc V+给 ở R2-391-02.",
+      "boundary": "Bỏ nhận định mọi 给 sau động từ đều sai; chưa chấm biến thể khác khi chưa kiểm ngữ cảnh.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-389-39-T1",
+        "hanzi": "我给妈妈买水果。",
+        "pinyinReference": "Wǒ gěi māma mǎi shuǐguǒ.",
+        "vi": "Tôi mua trái cây cho mẹ.",
+        "referenceIds": [
+          221,
+          61,
+          114,
+          116,
+          193
+        ],
+        "note": "给 có ID từ vựng 61 cấp 1, nhưng chức năng giới từ được đề cương Project nêu ở cấp 2."
+      }
+    },
+    {
+      "id": "R2-389-41",
+      "sourceRef": "HSK1-G30",
+      "page": 389,
+      "target": "跟¹ — giới từ dẫn đối tượng",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF389 xếp 跟¹ ở giới từ dẫn đối tượng, 跟² ở liên từ. G30 dạy đồng hành.",
+      "plan": "Dạy cách dùng giới từ đồng hành qua vị trí sau năng nguyện; đối chiếu 跟 nối danh ngữ ở R2-389-43.",
+      "boundary": "Không đồng nhất hai chức năng, không tự xác định hết nghĩa chỉ số 1; G63 so sánh ngang bằng không được chuyển tự động.",
+      "relatedHsk2": [
+        "HSK2-G19",
+        "HSK2-G63"
+      ],
+      "example": {
+        "id": "R2-389-41-T1",
+        "hanzi": "我想跟你去医院。",
+        "pinyinReference": "Wǒ xiǎng gēn nǐ qù yīyuàn.",
+        "vi": "Tôi muốn cùng bạn đến bệnh viện.",
+        "referenceIds": [
+          221,
+          233,
+          345,
+          146,
+          167,
+          257
+        ],
+        "note": "Ngữ cảnh đồng hành; phạm vi đầy đủ của chỉ số 1 vẫn cần phản biện."
+      }
+    },
+    {
+      "id": "R2-389-44",
+      "sourceRef": "HSK1-G35",
+      "page": 389,
+      "target": "但 / 但是 — liên từ chuyển ý",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF389 liệt kê cả 但 và 但是; PDF391 có câu phức 虽然……但是……; G35 chỉ dạy 但是.",
+      "plan": "Bổ sung 但 như liên từ nối vế; liên kết G68 khi rà cấu trúc tương phản, không yêu cầu luôn dùng 虽然.",
+      "boundary": "Không gán cấp 1 cho toàn bộ chức năng; tách 可是 của nguồn G68 theo phạm vi riêng.",
+      "relatedHsk2": [
+        "HSK2-G68"
+      ],
+      "example": {
+        "id": "R2-389-44-T1",
+        "hanzi": "我想买书，但没有钱。",
+        "pinyinReference": "Wǒ xiǎng mǎi shū, dàn méiyǒu qián.",
+        "vi": "Tôi muốn mua sách, nhưng không có tiền.",
+        "referenceIds": [
+          221,
+          233,
+          116,
+          190,
+          330,
+          122,
+          164
+        ],
+        "note": "Ví dụ dùng 但; bài hoàn chỉnh cần kiểm chứng thêm 但是."
+      }
+    },
+    {
+      "id": "R2-389-47",
+      "sourceRef": "HSK1-G33",
+      "page": 389,
+      "target": "还是² — liên từ nối lựa chọn",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF389 liệt kê 还是² ở liên từ; G33 đối chiếu với 或者, từ tham chiếu 686 cấp 3.",
+      "plan": "Dạy 还是 nối phương án ở câu hỏi, chia sẻ cụm biên tập với R2-390-22 và R2-391-03.",
+      "boundary": "Không dạy 或者 như từ bắt buộc HSK2; giới hạn quy tắc vào câu hỏi lựa chọn trực tiếp, không khẳng định mọi 还是 đều là câu hỏi.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-389-47-T1",
+        "hanzi": "你喝水还是喝茶？",
+        "pinyinReference": "Nǐ hē shuǐ háishi hē chá?",
+        "vi": "Bạn uống nước hay uống trà?",
+        "referenceIds": [
+          146,
+          77,
+          192,
+          352,
+          77,
+          17
+        ],
+        "note": "Chức năng lựa chọn; không dùng 或者 trong ví dụ mới."
+      }
+    },
+    {
+      "id": "R2-389-48",
+      "sourceRef": "HSK1-G34",
+      "page": 389,
+      "target": "因为² / 所以 — liên từ",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF389 liệt kê 因为²、所以 ở liên từ; G34 dạy mẫu cặp từ. PDF389 phân biệt 因为¹ giới từ.",
+      "plan": "Dạy nối vế nguyên nhân/kết quả và minh họa có thể chỉ dùng 因为; liên kết R2-391-05, phân biệt với R2-389-42.",
+      "boundary": "Không ép dùng đồng thời cả hai; chưa biến cách phân loại từ điển thành chỉ số đề cương.",
+      "relatedHsk2": [
+        "HSK2-G08"
+      ],
+      "example": {
+        "id": "R2-389-48-T1",
+        "hanzi": "因为今天下雨，我不去学校。",
+        "pinyinReference": "Yīnwèi jīntiān xià yǔ, wǒ bù qù xuéxiào.",
+        "vi": "Vì hôm nay trời mưa, tôi không đi đến trường.",
+        "referenceIds": [
+          476,
+          94,
+          227,
+          221,
+          13,
+          167,
+          250
+        ],
+        "note": "Pinyin xià yǔ giữ theo token tham chiếu; không dùng 所以 trong ví dụ này."
+      }
+    },
+    {
+      "id": "R2-389-54",
+      "sourceRef": "HSK1-G39",
+      "page": 389,
+      "target": "吧² — trợ từ ngữ khí",
+      "action": "hold-indexed-sense",
+      "evidence": "PDF386 có 吧¹ và PDF389 có 吧²; G39 gộp đề nghị và phỏng đoán. Các từ điển nêu nhiều chức năng, chưa có khóa giải thích chỉ số chính thức.",
+      "plan": "Giữ hai chức năng làm ứng viên đối chiếu; tìm căn cứ nguồn về phân chia chỉ số trước khi viết mục dạy riêng.",
+      "boundary": "Không gán tỷ lệ chắc chắn 70–80% cho 吧; không tự xác định 吧¹/吧², không tạo ví dụ gắn chỉ số chưa kiểm chứng.",
+      "relatedHsk2": [],
+      "example": null
+    },
+    {
+      "id": "R2-390-01",
+      "sourceRef": "HSK1-G36",
+      "page": 390,
+      "target": "Cụm chữ 的",
+      "action": "split-rewrite",
+      "evidence": "PDF386 nêu 的¹ trợ từ kết cấu; PDF390 nêu 的字短语. G36 gộp kết cấu và tỉnh lược.",
+      "plan": "Giữ định ngữ + 的 + danh từ; dạy nhận diện cụm X的 trong ngữ cảnh danh từ đã rõ; phân biệt trợ từ ngữ khí ở R2-389-55.",
+      "boundary": "Không nói mọi chữ 的 luôn đọc de ngoài chức năng trợ từ; không lẫn với 是……的.",
+      "relatedHsk2": [
+        "HSK2-G11",
+        "HSK2-G64"
+      ],
+      "example": {
+        "id": "R2-390-01-T1",
+        "hanzi": "我要小的。",
+        "pinyinReference": "Wǒ yào xiǎo de.",
+        "vi": "Tôi muốn cái nhỏ.",
+        "referenceIds": [
+          221,
+          252,
+          234,
+          30
+        ],
+        "note": "Ngữ cảnh: đang chọn giữa hai món đồ kích cỡ khác nhau."
+      }
+    },
+    {
+      "id": "R2-390-09",
+      "sourceRef": "HSK1-G62",
+      "page": 390,
+      "target": "要 / 快要 / 就要……了",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF390 ghi 要/快要/就要……了; G62 có 要/快/快要 nhưng chưa dạy riêng 就要.",
+      "plan": "Mở rộng mẫu cố định với 就要, liên kết R2-389-27; làm rõ 了 cuối câu, giữ chức năng 要 cấp 1 riêng.",
+      "boundary": "Nguồn tham khảo G62 chỉ cho phép 要 với mốc cụ thể; nguồn bổ trợ dạy 就要 và có nghiên cứu phản ví dụ 快要. Không coi quy tắc tuyệt đối là khóa chấm.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-390-09-T1",
+        "hanzi": "就要上课了。",
+        "pinyinReference": "Jiù yào shàngkè le.",
+        "vi": "Sắp vào học rồi.",
+        "referenceIds": [
+          376,
+          252,
+          177,
+          108
+        ],
+        "note": "就要 được biểu diễn bằng hai token 就 và 要; đây là mẫu ngữ pháp, không phải ID từ mới."
+      }
+    },
+    {
+      "id": "R2-390-22",
+      "sourceRef": "HSK1-G33",
+      "page": 390,
+      "target": "Câu hỏi lựa chọn 还是",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF390 nêu câu hỏi lựa chọn với 还是. G33 có mẫu câu nhưng gộp 或者.",
+      "plan": "Dạy câu hỏi trực tiếp với hai phương án; liên kết từ loại R2-389-47 và câu phức R2-391-03.",
+      "boundary": "Không yêu cầu dịch từng chữ, không dùng 或者 làm từ bắt buộc; không nhân ba bài vì ba nhãn phạm vi.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-390-22-T1",
+        "hanzi": "你今天去还是明天去？",
+        "pinyinReference": "Nǐ jīntiān qù háishi míngtiān qù?",
+        "vi": "Bạn đi hôm nay hay ngày mai?",
+        "referenceIds": [
+          146,
+          94,
+          167,
+          352,
+          129,
+          167
+        ],
+        "note": "Hai phương án về thời gian, chủ ngữ được dùng chung."
+      }
+    },
+    {
+      "id": "R2-390-23",
+      "sourceRef": "HSK1-G57",
+      "page": 390,
+      "target": "Câu cầu khiến 别",
+      "action": "split-rewrite",
+      "evidence": "PDF390 nêu câu cầu khiến dùng 别; PDF387 có câu cầu khiến chung, G57 gộp nhiều dạng.",
+      "plan": "Liên kết mục phó từ R2-389-30; dạy ngăn hành động đang xảy ra với 了 khi phù hợp ngữ cảnh.",
+      "boundary": "Không áp dụng 了 bắt buộc cho mọi câu 别, giữ nguyên nội dung 请/不要 cấp 1.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-390-23-T1",
+        "hanzi": "别玩手机了。",
+        "pinyinReference": "Bié wán shǒujī le.",
+        "vi": "Đừng nghịch điện thoại nữa.",
+        "referenceIds": [
+          311,
+          214,
+          189,
+          108
+        ],
+        "note": "Ngữ cảnh người nghe đang sử dụng điện thoại."
+      }
+    },
+    {
+      "id": "R2-391-03",
+      "sourceRef": "HSK1-G33",
+      "page": 391,
+      "target": "Câu phức lựa chọn（是）……，还是……",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF391 nêu câu phức lựa chọn có 是 tùy chọn; G33 dùng hai cụm động từ với chủ ngữ chung.",
+      "plan": "Bổ sung hai vế có chủ ngữ khác nhau; liên kết R2-389-47/390-22, không suy cả ba nhãn là ba bài độc lập.",
+      "boundary": "Không chuyển mẫu 或者 ngoài cấp; không bắt buộc có 是 đầu câu.",
+      "relatedHsk2": [],
+      "example": {
+        "id": "R2-391-03-T1",
+        "hanzi": "是你来，还是我去？",
+        "pinyinReference": "Shì nǐ lái, háishi wǒ qù?",
+        "vi": "Là bạn đến hay tôi đi?",
+        "referenceIds": [
+          188,
+          146,
+          106,
+          352,
+          221,
+          167
+        ],
+        "note": "Hai vế có chủ ngữ khác nhau, 是 ở đầu câu theo mẫu ứng viên."
+      }
+    },
+    {
+      "id": "R2-391-05",
+      "sourceRef": "HSK1-G34",
+      "page": 391,
+      "target": "Câu phức nhân quả 因为……所以……",
+      "action": "rewrite-hsk2",
+      "evidence": "PDF391 nêu cặp 因为……所以……; G34 có một ví dụ cặp từ và nhấn mạnh dùng đồng thời.",
+      "plan": "Dạy mô hình hai vế nguyên nhân/kết quả, liên kết R2-389-48; minh họa cặp từ trong ngữ cảnh rõ.",
+      "boundary": "Không khẳng định cả hai bắt buộc trong mọi câu; không lặp thành hai bài chấm riêng theo hai nhãn.",
+      "relatedHsk2": [
+        "HSK2-G08"
+      ],
+      "example": {
+        "id": "R2-391-05-T1",
+        "hanzi": "因为他生病了，所以今天没有来。",
+        "pinyinReference": "Yīnwèi tā shēngbìng le, suǒyǐ jīntiān méiyǒu lái.",
+        "vi": "Vì anh ấy bị ốm nên hôm nay không đến.",
+        "referenceIds": [
+          476,
+          200,
+          183,
+          108,
+          439,
+          94,
+          122,
+          106
+        ],
+        "note": "Chủ ngữ vế kết quả được hiểu từ vế nguyên nhân; ghi Pinyin theo token tham chiếu."
+      }
+    }
+  ]
+}

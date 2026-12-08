@@ -1,0 +1,612 @@
+{
+  "format": "pvt-hsk1-supplement-editorial-review-v1",
+  "status": "draft-not-approved",
+  "reviewMode": "same-conversation-ai-editorial",
+  "baselineSha": "c972afd82b67afbab36d5f354a781c1a08a78f149a83efa9c46bf47e061a8f27",
+  "ordinalPolicy": "reference-id-only",
+  "pins": {
+    "docs/HSK1_GRAMMAR_PREDICATE_SUPPLEMENT.json": "ac7ec19b35faa60e5d12f76de672150b170aae305b78c49138f34696f8445b18",
+    "docs/HSK1_GRAMMAR_INTERROGATIVE_SUPPLEMENT.json": "04c0b5069f06a2ea1cb6026b20378f9a6d396d8872ff037351f9e4c992fa7723",
+    "docs/HSK1_GRAMMAR_PRONOUN_SUPPLEMENT.json": "adb2d407308f772a46f20fc7a535737ea5119d74d16ecb34861b0eba2cdcc71f",
+    "docs/HSK1_GRAMMAR_CLASSIFIER_SUPPLEMENT.json": "4730f28d7580f7dfd1ebe152885b26150b3d1937194c9badc061f453c65ce8b8",
+    "docs/HSK1_GRAMMAR_SENSE_INDEX_AUDIT.json": "6c117684b156a511a1e2e0706bc83a8718cab2225c4fe256bf115a79f3600134"
+  },
+  "source": {
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466",
+    "level": 1,
+    "wordCount": 300,
+    "pinyinPolicy": "source-reading-preserved",
+    "numberedSenseDefinitions": "pending"
+  },
+  "assessmentPolicy": {
+    "purpose": "formative-text-recognition-only",
+    "beforeAnswer": [
+      "hanzi",
+      "contextVi",
+      "promptVi",
+      "options"
+    ],
+    "afterAnswer": [
+      "meaningVi",
+      "explanationVi",
+      "pinyin"
+    ],
+    "audio": "pending",
+    "score": "not-hsk-exam"
+  },
+  "rows": [
+    {
+      "group": "PREDICATE",
+      "exampleId": "hsk1-grammar-predicate-supplement-01",
+      "questionId": "hsk1-grammar-predicate-supplement-01-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "怎么样",
+      "noteVi": "怎么样 trực tiếp hỏi đánh giá về toàn bộ trường; 你们 nằm trong định ngữ, 学校 là trung tâm chủ ngữ. Không cần 是.",
+      "patches": []
+    },
+    {
+      "group": "PREDICATE",
+      "exampleId": "hsk1-grammar-predicate-supplement-02",
+      "questionId": "hsk1-grammar-predicate-supplement-02-q",
+      "status": "pending",
+      "decision": "revise-draft",
+      "answerIndex": 0,
+      "answerLabel": "九",
+      "noteVi": "Chỉ trong lời đáp đã xác lập đơn vị tuổi, 九 là phần vị ngữ theo cách phân tích đang dạy. Không coi số trần là mẫu sản sinh tự do; làm rõ ngữ cảnh người thân trả lời.",
+      "patches": [
+        {
+          "field": "contextVi",
+          "before": "Một phụ huynh đang trả lời câu hỏi về tuổi của hai người con; đơn vị tuổi đã được nêu rõ trước đó.",
+          "after": "Một người hỏi tuổi của hai chị em trong gia đình; người trả lời nói về chị gái và em trai của mình. Câu hỏi trước đã xác lập đơn vị tuổi; đây là lời đáp rút gọn."
+        }
+      ]
+    },
+    {
+      "group": "PREDICATE",
+      "exampleId": "hsk1-grammar-predicate-supplement-03",
+      "questionId": "hsk1-grammar-predicate-supplement-03-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 2,
+      "answerLabel": "来",
+      "noteVi": "来 là vị ngữ động từ, hướng tới điểm gặp do người tổ chức xác lập; nghĩa sẽ đến dựa vào ngữ cảnh. Không thay bằng nghĩa nhận làm việc.",
+      "patches": []
+    },
+    {
+      "group": "PREDICATE",
+      "exampleId": "hsk1-grammar-predicate-supplement-04",
+      "questionId": "hsk1-grammar-predicate-supplement-04-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "热",
+      "noteVi": "热 là vị ngữ của vế đối chiếu; 今天 là mốc thời gian. Không ép mọi cách phân tích chủ đề thời gian thành một nhãn duy nhất hoặc coi 很 bắt buộc.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-01",
+      "questionId": "hsk1-grammar-interrogative-supplement-01-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "Tuổi của em gái",
+      "noteVi": "多大 hỏi tuổi trong bối cảnh gia đình; kích thước là cách hiểu có thể có ở bối cảnh khác, không dùng nó làm đáp án mặc định.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-02",
+      "questionId": "hsk1-grammar-interrogative-supplement-02-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Giá của món quần áo kia",
+      "noteVi": "多少钱 hỏi giá của chiếc áo đang chỉ; dịch áo phù hợp ngữ cảnh mặc dù 衣服 có phạm vi rộng hơn.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-03",
+      "questionId": "hsk1-grammar-interrogative-supplement-03-q",
+      "status": "pending",
+      "decision": "revise-draft",
+      "answerIndex": 2,
+      "answerLabel": "Số giáo viên",
+      "noteVi": "多少老师 hỏi số giáo viên. Phương án giờ học và học phí không cùng loại thông tin; thay bằng các số lượng trong trường.",
+      "patches": [
+        {
+          "field": "question.options",
+          "before": [
+            {
+              "kind": "time",
+              "labelVi": "Số giờ học"
+            },
+            {
+              "kind": "price",
+              "labelVi": "Học phí"
+            },
+            {
+              "kind": "quantity",
+              "labelVi": "Số giáo viên"
+            }
+          ],
+          "after": [
+            {
+              "kind": "student-count",
+              "labelVi": "Số học sinh"
+            },
+            {
+              "kind": "class-count",
+              "labelVi": "Số lớp học"
+            },
+            {
+              "kind": "quantity",
+              "labelVi": "Số giáo viên"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-04",
+      "questionId": "hsk1-grammar-interrogative-supplement-04-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 2,
+      "answerLabel": "Số quả táo muốn mua",
+      "noteVi": "几个苹果 hỏi số quả, không hỏi loại hoặc giá; giữ jǐ gè theo nguồn và chấp nhận biến thể nhẹ khi kiểm audio riêng.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-05",
+      "questionId": "hsk1-grammar-interrogative-supplement-05-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "Quyển sách được chọn",
+      "noteVi": "哪本书 chọn một quyển sách; số lượng, giá là thông tin khác. Giữ đối lập 哪/那 và không tổng quát hóa cấu trúc lượng từ.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-06",
+      "questionId": "hsk1-grammar-interrogative-supplement-06-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Nơi anh trai làm việc",
+      "noteVi": "在哪儿上班 xác định nơi làm việc, không giờ bắt đầu hoặc tên người; giữ nǎr, không tách 儿 thành âm tiết riêng.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-07",
+      "questionId": "hsk1-grammar-interrogative-supplement-07-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "Nơi người bạn cư trú",
+      "noteVi": "住在哪里 hỏi nơi ở; nǎlǐ khớp nguồn và CC-CEDICT. Vị trí cụm nơi chốn khác với 在哪儿上班.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-08",
+      "questionId": "hsk1-grammar-interrogative-supplement-08-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 2,
+      "answerLabel": "Món muốn ăn",
+      "noteVi": "什么 là tân ngữ của 吃, yêu cầu món ăn; không suy từ chức năng nghi vấn này ra mọi nghĩa của 什么.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-09",
+      "questionId": "hsk1-grammar-interrogative-supplement-09-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Người nào là giáo viên",
+      "noteVi": "谁 đứng ở chủ ngữ, hỏi người; giữ shéi/shuí trong token, dùng shéi trong câu. Hai cách đọc của cùng một chữ 谁 không tạo thành hai mục từ độc lập trong bài này.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-10",
+      "questionId": "hsk1-grammar-interrogative-supplement-10-q",
+      "status": "pending",
+      "decision": "revise-draft",
+      "answerIndex": 0,
+      "answerLabel": "Cách di chuyển đến trường",
+      "noteVi": "Ngữ cảnh đi học xác định hỏi phương tiện/cách thức. Sửa phương án lý do nghỉ học thành lý do đi học để đối chiếu đúng hai nghĩa 怎么.",
+      "patches": [
+        {
+          "field": "question.options",
+          "before": [
+            {
+              "kind": "manner",
+              "labelVi": "Cách di chuyển đến trường"
+            },
+            {
+              "kind": "reason",
+              "labelVi": "Lý do nghỉ học"
+            },
+            {
+              "kind": "place",
+              "labelVi": "Tên trường"
+            }
+          ],
+          "after": [
+            {
+              "kind": "manner",
+              "labelVi": "Cách di chuyển đến trường"
+            },
+            {
+              "kind": "reason",
+              "labelVi": "Lý do người nghe đi đến trường"
+            },
+            {
+              "kind": "place",
+              "labelVi": "Tên trường"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-11",
+      "questionId": "hsk1-grammar-interrogative-supplement-11-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 2,
+      "answerLabel": "Lý do người nghe không uống trà",
+      "noteVi": "不喝茶 và ngữ cảnh từ chối chỉ nguyên nhân; đáp án cách pha trà không đúng đối tượng. Không biến mọi 怎么不 thành quy tắc duy nhất.",
+      "patches": []
+    },
+    {
+      "group": "INTERROGATIVE",
+      "exampleId": "hsk1-grammar-interrogative-supplement-12",
+      "questionId": "hsk1-grammar-interrogative-supplement-12-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "Nhận xét về quyển sách",
+      "noteVi": "怎么样 hỏi đánh giá quyển sách trong bối cảnh đã đọc; không mặc định hỏi giá hoặc số trang.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-01",
+      "questionId": "hsk1-grammar-pronoun-supplement-01-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "Người giáo viên đang nói",
+      "noteVi": "我 quy chiếu giáo viên đang tự giới thiệu; không phải người nghe hoặc giáo viên thứ ba.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-02",
+      "questionId": "hsk1-grammar-pronoun-supplement-02-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Người bạn đang nghe",
+      "noteVi": "你 quy chiếu một người nghe; câu với 吗 là câu hỏi có/không. Không quy mọi 你 là bất lịch sự.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-03",
+      "questionId": "hsk1-grammar-pronoun-supplement-03-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 2,
+      "answerLabel": "Để xưng hô lịch sự với khách",
+      "noteVi": "您 xưng hô lịch sự với khách; không chỉ nhiều người. Quy tắc 您们 giới hạn ở mẫu chuẩn cơ bản, không phủ nhận biến thể hiếm.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-04",
+      "questionId": "hsk1-grammar-pronoun-supplement-04-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "Người được nhắc đến, làm tân ngữ",
+      "noteVi": "他 là tân ngữ của 认识. Câu viết và ngữ cảnh xác định người được nhắc; âm tā đơn độc không xác định được chữ.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-05",
+      "questionId": "hsk1-grammar-pronoun-supplement-05-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Chị gái của người nói",
+      "noteVi": "她 chỉ chị gái trong lời giới thiệu. Không dùng âm tā để ép chọn chữ 她 thay vì 他 hoặc 它.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-06",
+      "questionId": "hsk1-grammar-pronoun-supplement-06-q",
+      "status": "pending",
+      "decision": "revise-draft",
+      "answerIndex": 2,
+      "answerLabel": "Người nói và những người trong gia đình đi cùng",
+      "noteVi": "我们 bao gồm người nói và gia đình đi cùng, loại người nghe theo ngữ cảnh. Bỏ từ báo hiệu nhiễu nhất thiết để lựa chọn tự nhiên hơn.",
+      "patches": [
+        {
+          "field": "question.options",
+          "before": [
+            "Chỉ người bạn đang nghe",
+            "Người nói và người bạn đang nghe, nhất thiết phải có cả hai",
+            "Người nói và những người trong gia đình đi cùng"
+          ],
+          "after": [
+            "Chỉ người bạn đang nghe",
+            "Người nói và người bạn đang nghe",
+            "Người nói và những người trong gia đình đi cùng"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-07",
+      "questionId": "hsk1-grammar-pronoun-supplement-07-q",
+      "status": "pending",
+      "decision": "revise-draft",
+      "answerIndex": 0,
+      "answerLabel": "Nhóm đang được nói chuyện trực tiếp với",
+      "noteVi": "你们 chỉ nhóm người nghe trực tiếp; 都 bao quát nhóm trong câu này. Sửa diễn đạt tiếng Việt ở phương án đúng cho rõ.",
+      "patches": [
+        {
+          "field": "question.options",
+          "before": [
+            "Nhóm đang được nói chuyện trực tiếp với",
+            "Nhóm có người nói nhưng không có người nghe",
+            "Một người đang nghe"
+          ],
+          "after": [
+            "Nhóm người đang nghe người nói",
+            "Nhóm có người nói nhưng không có người nghe",
+            "Một người đang nghe"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-08",
+      "questionId": "hsk1-grammar-pronoun-supplement-08-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "Nhóm học sinh khác được nhắc tới",
+      "noteVi": "他们 chỉ nhóm học sinh khác gồm cả nam và nữ; không giới hạn toàn nam, không kiểm chữ bằng âm tāmen.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-09",
+      "questionId": "hsk1-grammar-pronoun-supplement-09-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 2,
+      "answerLabel": "Chiếc điện thoại người nói đang cầm",
+      "noteVi": "这 đứng độc lập trước 是, chỉ chiếc điện thoại đang cầm; không cần lượng từ trong cấu trúc này.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-10",
+      "questionId": "hsk1-grammar-pronoun-supplement-10-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Người bố đang ở phía kia",
+      "noteVi": "那 xác định bố ở phía kia; không phải 哪 hỏi lựa chọn. Khoảng cách chỉ là căn cứ của ngữ cảnh cụ thể.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-11",
+      "questionId": "hsk1-grammar-pronoun-supplement-11-q",
+      "status": "pending",
+      "decision": "revise-draft",
+      "answerIndex": 1,
+      "answerLabel": "Khu vực quanh người nói",
+      "noteVi": "这儿 chỉ khu vực gần người nói. Giữ yī jiā trong bản ghi; bổ sung biến điệu yì jiā cho học phát âm, không thay token.",
+      "patches": [
+        {
+          "field": "explanationVi",
+          "before": "这儿 chỉ nơi chốn đang được nói tới, làm thành phần nơi chốn trước 有; zhèr có âm cuốn lưỡi. Trong mẫu này có thể dùng 这里, nhưng không khẳng định mọi cách dùng thay thế hoàn toàn.",
+          "after": "这儿 chỉ nơi chốn đang được nói tới, làm thành phần nơi chốn trước 有; zhèr có âm cuốn lưỡi. Trong mẫu này có thể dùng 这里, nhưng không khẳng định mọi cách dùng thay thế hoàn toàn. Giữ yī jiā theo thanh gốc trong bản ghi; khi nói, 一 trước jiā thanh một thường đọc yì."
+        }
+      ]
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-12",
+      "questionId": "hsk1-grammar-pronoun-supplement-12-q",
+      "status": "pending",
+      "decision": "revise-draft",
+      "answerIndex": 2,
+      "answerLabel": "Nơi người bạn sống đã được chỉ ra",
+      "noteVi": "那儿 chỉ nơi cư trú sau 住在. Làm rõ việc lược 的 trong 我朋友 là khả năng theo quan hệ/ngữ cảnh, không phải quy tắc mọi danh từ.",
+      "patches": [
+        {
+          "field": "explanationVi",
+          "before": "那儿 là nơi cư trú trong cụm 住在那儿. Dạng này minh họa vị trí sau động từ; nàr có âm cuốn lưỡi. 我朋友 là cách nói thân thuộc, có thể nói 我的朋友.",
+          "after": "那儿 là nơi cư trú trong cụm 住在那儿, minh họa cụm nơi chốn sau động từ; nàr có âm cuốn lưỡi. Trong khẩu ngữ, với quan hệ cá nhân như bạn bè, 的 có thể được lược trong 我朋友; 我的朋友 cũng dùng được. Không khái quát cho mọi danh từ."
+        }
+      ]
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-13",
+      "questionId": "hsk1-grammar-pronoun-supplement-13-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Phòng đọc nơi người nói đang đứng",
+      "noteVi": "这里 chỉ phòng đọc; 多 trong 很多 chỉ lượng, không hỏi mức độ. Không nhập nghĩa nghi vấn vào mẫu này.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-14",
+      "questionId": "hsk1-grammar-pronoun-supplement-14-q",
+      "status": "pending",
+      "decision": "revise-draft",
+      "answerIndex": 1,
+      "answerLabel": "Nơi bố làm việc",
+      "noteVi": "那里 chỉ nơi làm việc. Dữ liệu tham chiếu ghi nàlǐ, CC-CEDICT na4 li5; cần nói đúng nguồn và giữ biến thể chờ audio.",
+      "patches": [
+        {
+          "field": "explanationVi",
+          "before": "那里 chỉ nơi làm việc đã xác định trong cụm 在那里 trước 工作. Nguồn HSK ghi nàlǐ; CC-CEDICT ghi na4 li5, giữ dạng nguồn trong bản nháp, không chấm biến thể trước khi duyệt audio.",
+          "after": "那里 chỉ nơi làm việc đã xác định trong cụm 在那里 trước 工作. Danh sách từ vựng tham chiếu của dự án ghi nàlǐ; CC-CEDICT ghi na4 li5. Giữ dạng nguồn trong bản nháp, không coi đây là xác nhận cách đọc chính thức của đề cương và không chấm biến thể trước khi duyệt audio."
+        }
+      ]
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-15",
+      "questionId": "hsk1-grammar-pronoun-supplement-15-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 2,
+      "answerLabel": "Nhóm táo đang được chỉ ở gần",
+      "noteVi": "这些苹果 chỉ tập hợp táo gần người nói; 些 không cho số chính xác, không thêm 个 vào mẫu.",
+      "patches": []
+    },
+    {
+      "group": "PRONOUN",
+      "exampleId": "hsk1-grammar-pronoun-supplement-16",
+      "questionId": "hsk1-grammar-pronoun-supplement-16-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Nhóm quần áo ở phía kia đã được chỉ",
+      "noteVi": "那些衣服 chỉ nhóm đã xác định; khác 哪些. Câu này không hỏi người nghe lựa chọn một nhóm chưa xác định.",
+      "patches": []
+    },
+    {
+      "group": "CLASSIFIER",
+      "exampleId": "hsk1-grammar-classifier-supplement-01",
+      "questionId": "hsk1-grammar-classifier-supplement-01-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "Số quyển sách",
+      "noteVi": "本 đếm sách trong 三本书; đáp án số người và số tiền không phù hợp danh từ trung tâm.",
+      "patches": []
+    },
+    {
+      "group": "CLASSIFIER",
+      "exampleId": "hsk1-grammar-classifier-supplement-02",
+      "questionId": "hsk1-grammar-classifier-supplement-02-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Từng quả táo",
+      "noteVi": "个 đếm từng quả táo nguyên; không đếm miếng táo. 了 chỉ hành động đã xảy ra trong ngữ cảnh, không phải quy tắc thì.",
+      "patches": []
+    },
+    {
+      "group": "CLASSIFIER",
+      "exampleId": "hsk1-grammar-classifier-supplement-03",
+      "questionId": "hsk1-grammar-classifier-supplement-03-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 2,
+      "answerLabel": "Năm thành viên gia đình",
+      "noteVi": "口 đếm thành viên gia đình trong 五口人; 家 là danh từ. Không khẳng định 口 là lượng từ duy nhất để nói số người.",
+      "patches": []
+    },
+    {
+      "group": "CLASSIFIER",
+      "exampleId": "hsk1-grammar-classifier-supplement-04",
+      "questionId": "hsk1-grammar-classifier-supplement-04-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 0,
+      "answerLabel": "Một miếng bánh mì",
+      "noteVi": "块 đếm miếng bánh mì đã chia, khác giá tiền; CC-CEDICT ghi 面包 có thể đi với 块. Giữ yī kuài, giải thích yí kuài riêng.",
+      "patches": []
+    },
+    {
+      "group": "CLASSIFIER",
+      "exampleId": "hsk1-grammar-classifier-supplement-05",
+      "questionId": "hsk1-grammar-classifier-supplement-05-q",
+      "status": "pending",
+      "decision": "revise-draft",
+      "answerIndex": 2,
+      "answerLabel": "Giá sáu tệ",
+      "noteVi": "六块钱 là giá sáu tệ; tiền và miếng là hai chức năng. Chỉnh câu dịch tiếng Việt tự nhiên hơn, không đổi Hanzi.",
+      "patches": [
+        {
+          "field": "meaningVi",
+          "before": "Cái bánh mì này giá sáu tệ.",
+          "after": "Chiếc bánh mì này giá sáu tệ."
+        }
+      ]
+    },
+    {
+      "group": "CLASSIFIER",
+      "exampleId": "hsk1-grammar-classifier-supplement-06",
+      "questionId": "hsk1-grammar-classifier-supplement-06-q",
+      "status": "pending",
+      "decision": "retain-draft",
+      "answerIndex": 1,
+      "answerLabel": "Giá mười tệ",
+      "noteVi": "十元 biểu đạt giá, không phải mười quyển sách hay mười giờ. 元 dùng cả nói và viết; 本 ở cụm 那本书 đếm sách.",
+      "patches": []
+    }
+  ],
+  "pendingGates": [
+    {
+      "id": "independent-content-review",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "syllabus-provenance",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "rights",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "device-qa",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "owner",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "approval": "NOT IMPORTED / NOT APPROVED"
+}

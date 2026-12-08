@@ -1,0 +1,460 @@
+{
+  "format": "pvt-hsk2-direct-review-v1",
+  "status": "editorial-candidates-not-imported",
+  "scorePolicy": "none",
+  "source": {
+    "revision": "project-pdf-d8b66465",
+    "pdfSha256": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "hsk1ReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "hsk2ReferenceSha256": "36a774da43e4e7204938be1ba7a64803733517cfcc9df195adeacffaa8a2d622",
+    "vocabSha256": "87af84023a5c1373646483a1e799bc9f35f477049654d86b64a44bb9012bb6d1",
+    "cedictSha256": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c",
+    "gitPins": [
+      "d893433038a33d73bbc91aa00240a5e6e0b37756e990b37548019f46d47becbe",
+      "63af8abbaabc2f620c618146326e868cf82da3b021e8da5b4b8d1aef0f14d1bd",
+      "945278a5f54e674c472a8950ce131d49344b1171172d78e3232e6efd9dfa7abf",
+      "7c80ce3970206a00797de577a79cd277ed51d6c0dba4d0b9076adf1b2b0eab3c",
+      "1bc6ba038a35ccf697cce4959a0aec4266d761d09bb5b864c467ec4ef610cd85",
+      "8e53fc1f696efb3f095287a2fd64bf691601e73c70f5c70e1f220d2d7e455066",
+      "3001d68d5800841d7b64dfea646117173481c9460d64b74ad32cb4e0c0140578",
+      "7f734afc8304ecd10bb308f477f150c2508a753144636976b10fe2082441151a",
+      "9c0a801fe2aca2e1e07d161915dff16904b844065f4fc99c6e8bfbcd46147aa3"
+    ]
+  },
+  "items": [
+    {
+      "id": "R2-389-03",
+      "page": 389,
+      "refs": [
+        "HSK2-G03"
+      ],
+      "target": "AA/A一A/A了A",
+      "action": "candidate",
+      "evidence": "G03 gọi A了A là quá khứ trong công thức; PDF389 ghi dạng lặp, không đặt tên thì. G03 có 然后 (ref813 level3), 首 (ref1681 level4) trong ví dụ.",
+      "plan": "Dạy lượng hành động nhỏ/thời gian ngắn/thử làm hoặc lời đề nghị nhẹ; phân biệt dạng có 了 với ngữ cảnh sự kiện đã xảy ra.",
+      "boundary": "Không biến A了A thành thì quá khứ tiếng Trung; không suy mọi động từ có thể lặp. Tách Pinyin token từ cách đọc nhẹ của âm tiết lặp và 一.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-03-D1",
+          "hanzi": "看看这本书吧。",
+          "pinyinReference": "kàn kàn zhè běn shū ba",
+          "vi": "Hãy xem qua quyển sách này nhé.",
+          "referenceIds": [
+            99,
+            99,
+            279,
+            10,
+            190,
+            4
+          ],
+          "note": "AA; kàn kàn là chuỗi token; cách đọc nhẹ thường là kànkan."
+        },
+        {
+          "id": "R2-389-03-D2",
+          "hanzi": "你听一听。",
+          "pinyinReference": "nǐ tīng yī tīng",
+          "vi": "Bạn nghe thử đi.",
+          "referenceIds": [
+            146,
+            209,
+            254,
+            209
+          ],
+          "note": "A一A; 一 có thể đọc nhẹ trong dạng lặp; giữ âm nguồn yī trong pinyinReference."
+        },
+        {
+          "id": "R2-389-03-D3",
+          "hanzi": "我想了想，还是想去。",
+          "pinyinReference": "wǒ xiǎng le xiǎng háishi xiǎng qù",
+          "vi": "Tôi suy nghĩ một lát rồi vẫn muốn đi.",
+          "referenceIds": [
+            221,
+            233,
+            108,
+            233,
+            352,
+            233,
+            167
+          ],
+          "note": "A了A chỉ hành động suy nghĩ ngắn đã diễn ra trong ngữ cảnh; không phải nhãn thì."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-04",
+      "page": 389,
+      "refs": [
+        "HSK2-G04"
+      ],
+      "target": "ABAB",
+      "action": "candidate",
+      "evidence": "G04 gán thanh nhẹ cho âm tiết B ở cả hai lượt; ref246 休息 xiūxi có sẵn thanh nhẹ, ref369 介绍 jièshào giữ thanh 4. PDF389 ghi ABAB.",
+      "plan": "Giới thiệu lặp động từ hai âm tiết phù hợp, phân biệt với tính từ AABB và từ ly hợp; giữ nguyên cách đọc cơ sở, xác minh cách đọc cụ thể.",
+      "boundary": "Không mặc định thanh nhẹ cho B của mọi từ. Không tự chuyển ABAB thành AABB hoặc giả định mọi từ hai âm tiết đều lặp được.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-04-D1",
+          "hanzi": "我们休息休息吧。",
+          "pinyinReference": "wǒmen xiūxi xiūxi ba",
+          "vi": "Chúng ta nghỉ một chút nhé.",
+          "referenceIds": [
+            222,
+            246,
+            246,
+            4
+          ],
+          "note": "xiūxi là dạng trong nguồn; lặp lại cả từ. Không khái quát thành quy tắc thanh nhẹ chung."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-05",
+      "page": 389,
+      "refs": [
+        "HSK2-G16"
+      ],
+      "target": "可能",
+      "action": "candidate",
+      "evidence": "G16 gắn dự đoán với 50–70%; PDF389 xếp 可能 trong 能愿动词, không ghi tỷ lệ; ví dụ có 会议 ref684 level3.",
+      "plan": "Dạy dự đoán chưa chắc chắn và phạm vi phủ định: 可能不V khác 不可能V. Phân biệt khả năng/dự đoán với xin phép.",
+      "boundary": "Bỏ xác suất số học không có căn cứ, không đồng nhất với 可以 hoặc mọi nghĩa của 能.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-05-D1",
+          "hanzi": "他明天可能不来。",
+          "pinyinReference": "tā míngtiān kěnéng bù lái",
+          "vi": "Ngày mai có thể anh ấy không đến.",
+          "referenceIds": [
+            200,
+            129,
+            382,
+            13,
+            106
+          ],
+          "note": "可能 có phạm vi trên phủ định 不来; không khẳng định xác suất cụ thể."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-07",
+      "page": 389,
+      "refs": [
+        "HSK2-G08"
+      ],
+      "target": "为什么",
+      "action": "candidate",
+      "evidence": "G08 nêu hỏi nguyên nhân/mục đích, cấm đặt cuối câu; PDF389 nêu đại từ nghi vấn.",
+      "plan": "Dạy mẫu câu hỏi trung tính trước vị ngữ, liên kết 因为 với phần đáp nhưng không ép mọi lời đáp dùng 因为.",
+      "boundary": "Không coi 怎么 luôn mang sắc thái trách móc; không chấm sai mọi câu hỏi rút gọn/tiếng vọng có 为什么 cuối câu. Nguồn từ vựng viết wèi shénme, chuẩn chính tả cần rà riêng.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-07-D1",
+          "hanzi": "你为什么不吃饭？",
+          "pinyinReference": "nǐ wèi shénme bù chī fàn",
+          "vi": "Tại sao bạn không ăn cơm?",
+          "referenceIds": [
+            146,
+            454,
+            13,
+            21,
+            50
+          ],
+          "note": "Hỏi lý do của việc không ăn; không cần suy đoán thái độ người nói."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-11",
+      "page": 389,
+      "refs": [
+        "HSK2-G07"
+      ],
+      "target": "每",
+      "action": "candidate",
+      "evidence": "G07 công thức có 都 và phần lỗi coi thiếu 都 là sai; một ví dụ nguồn đã không có 都. PDF389 xếp 每 trong 指示代词; trang MandarinAi detail211 gắn HSK3.",
+      "plan": "Dạy phân phối và chu kỳ lặp; minh họa 每星期 với vị ngữ số lần, không có 都. Giữ mỗi người/mỗi vật với lượng từ phù hợp.",
+      "boundary": "Không yêu cầu 都 ở mọi ngữ cảnh hoặc lượng từ riêng trước mọi danh từ thời gian; không nhập 参加 ref546 level3. Giữ phạm vi theo PDF Project.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-11-D1",
+          "hanzi": "我每星期游泳两次。",
+          "pinyinReference": "wǒ měi xīngqī yóuyǒng liǎng cì",
+          "vi": "Tôi bơi hai lần mỗi tuần.",
+          "referenceIds": [
+            221,
+            399,
+            243,
+            478,
+            111,
+            323
+          ],
+          "note": "每星期 là trạng ngữ chu kỳ; câu này không cần 都."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-12",
+      "page": 389,
+      "refs": [
+        "HSK2-G05"
+      ],
+      "target": "AA",
+      "action": "candidate",
+      "evidence": "G05 gộp AA/AABB và quy tắc cấm mọi phó từ mức độ; ví dụ có 可爱 ref733 level3. PDF389 ghi AA.",
+      "plan": "Minh họa sắc thái miêu tả AA的 với tính từ một âm tiết, phân biệt chức năng định ngữ/vị ngữ/trạng ngữ.",
+      "boundary": "Không coi mọi tính từ đều lặp được, không khẳng định toàn bộ biến thể thanh điệu giống nhau; giới hạn quy tắc phối hợp phó từ ở mẫu cụ thể.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-12-D1",
+          "hanzi": "她的眼睛大大的。",
+          "pinyinReference": "tā de yǎnjing dà dà de",
+          "vi": "Đôi mắt cô ấy to.",
+          "referenceIds": [
+            202,
+            30,
+            467,
+            25,
+            25,
+            30
+          ],
+          "note": "AA trong vị ngữ miêu tả, âm nguồn dà dà; cần kiểm cách đọc theo ngữ cảnh."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-13",
+      "page": 389,
+      "refs": [
+        "HSK2-G05"
+      ],
+      "target": "AABB",
+      "action": "hold-derived-form-review",
+      "evidence": "G05 nêu 高高兴兴 và 干干净净; ref57 高兴 level1, 干净 ref636 level3; PDF389 ghi AABB.",
+      "plan": "Giữ dạng ứng viên 高高兴兴 được tạo từ 高兴; tách kiểm định biến đổi hình thái, cách đọc, chính tả và ngữ cảnh trước khi thêm câu hoàn chỉnh.",
+      "boundary": "Không ghép hai ID 高兴 để tạo AABB (kết quả sẽ là 高兴高兴). Không cấp ID mới hay giả định mọi tính từ AB tạo được AABB. Dạng này chưa có token Pinyin bề mặt đã xác minh.",
+      "derivedForm": {
+        "baseReferenceId": 57,
+        "baseHanzi": "高兴",
+        "basePinyin": "gāoxìng",
+        "pattern": "AABB",
+        "surfaceHanzi": "高高兴兴",
+        "surfaceReadingStatus": "NOT_VERIFIED"
+      },
+      "examples": []
+    },
+    {
+      "id": "R2-389-36",
+      "page": 389,
+      "refs": [
+        "HSK2-G38"
+      ],
+      "target": "从¹",
+      "action": "candidate",
+      "evidence": "PDF389 nêu 引出时间、处所 cho 从¹; G38 gộp điểm bắt đầu nơi chốn/thời gian. MandarinAi detail41 xếp 从¹ HSK1.",
+      "plan": "Minh họa mốc thời gian trong 从…到…; ghi riêng phạm vi theo bản Project và chức năng đường đi ở R2-389-38.",
+      "boundary": "Không lấy phân cấp của trang học làm quyết định phiên bản; không coi ví dụ này giải thích đầy đủ mọi nghĩa của chỉ số 1. Chưa chấm theo chỉ số.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-36-D1",
+          "hanzi": "我从八点到十点学习。",
+          "pinyinReference": "wǒ cóng bā diǎn dào shí diǎn xuéxí",
+          "vi": "Tôi học từ tám giờ đến mười giờ.",
+          "referenceIds": [
+            221,
+            324,
+            2,
+            33,
+            29,
+            184,
+            33,
+            249
+          ],
+          "note": "从 nêu mốc bắt đầu thời gian; 点 ref33 dùng cho giờ."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-37",
+      "page": 389,
+      "refs": [
+        "HSK2-G36"
+      ],
+      "target": "往",
+      "action": "candidate",
+      "evidence": "G36 dùng 然后 ref813 level3, 拐 ref4086 level6 và hướng 东西南北 (từng mục từ level3); PDF389 nêu 引出方向、路径.",
+      "plan": "Dạy 往 + hướng trước động từ bằng trái/phải hoặc hướng đã xác minh; liên kết R2-389-02.",
+      "boundary": "Không yêu cầu toàn bộ danh sách hướng trong G36 ở HSK2, không cấm mọi cấu trúc bổ ngữ có 往; không biến biến điệu thành chữ đọc từ điển.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-37-D1",
+          "hanzi": "请往右看。",
+          "pinyinReference": "qǐng wǎng yòu kàn",
+          "vi": "Xin hãy nhìn sang bên phải.",
+          "referenceIds": [
+            165,
+            450,
+            481,
+            99
+          ],
+          "note": "往右 dẫn hướng nhìn, không chỉ hướng di chuyển thân người."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-38",
+      "page": 389,
+      "refs": [
+        "HSK2-G38"
+      ],
+      "target": "从²",
+      "action": "candidate",
+      "evidence": "PDF389 phân 从² ở 引出方向、路径; G38 gộp với mốc thời gian/nơi chốn và không nêu rõ hai chỉ số.",
+      "plan": "Minh họa đường đi qua lối này, dùng ngữ cảnh chỉ lối; so sánh với mốc thời gian của 从¹.",
+      "boundary": "Vẫn là diễn giải ứng viên của nhãn đường đi; không xác định toàn bộ phạm vi chỉ số 2 từ từ điển. Không chấm phân biệt chỉ số khi chưa có căn cứ độc lập.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-38-D1",
+          "hanzi": "你从这儿出去吧。",
+          "pinyinReference": "nǐ cóng zhèr chūqù ba",
+          "vi": "Bạn hãy đi ra theo lối này nhé.",
+          "referenceIds": [
+            146,
+            324,
+            283,
+            320,
+            4
+          ],
+          "note": "Ngữ cảnh người nói chỉ một lối ra; 这儿 có thể hiểu là điểm xuất phát nếu thiếu ngữ cảnh."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-49",
+      "page": 389,
+      "refs": [
+        "HSK2-G13",
+        "HSK2-G52"
+      ],
+      "target": "得",
+      "action": "candidate",
+      "evidence": "PDF389 ghi trợ từ kết cấu 得; G13/G52 tập trung V得+Adj và phủ định bổ ngữ; ref332 de, ref583 dé/ref587 děi level3.",
+      "plan": "Tách chức năng trợ từ kết cấu và bổ ngữ trạng thái R2-390-18; minh họa đánh giá cách nói.",
+      "boundary": "Không đánh đồng 得 với động từ đạt được hoặc năng nguyện phải; không khẳng định mọi 得 đều đọc de; không đưa dạng bổ ngữ khả năng vào mục này.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-49-D1",
+          "hanzi": "你说得真好！",
+          "pinyinReference": "nǐ shuō de zhēn hǎo",
+          "vi": "Bạn nói hay thật!",
+          "referenceIds": [
+            146,
+            196,
+            332,
+            285,
+            71
+          ],
+          "note": "得 de nối động từ và phần đánh giá."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-50",
+      "page": 389,
+      "refs": [
+        "HSK2-G12"
+      ],
+      "target": "地",
+      "action": "candidate",
+      "evidence": "G12 có 认真 ref817 level3 và khẳng định sau 地 luôn là động từ; PDF389 nêu trợ từ kết cấu.",
+      "plan": "Dạy 地 nối trạng ngữ cách thức với vị từ; minh họa tính từ lặp; phân biệt 地 de và 地 dì.",
+      "boundary": "Không coi mọi trạng ngữ bắt buộc có 地, không nói mọi 地 là trợ từ; tránh quy tắc tuyệt đối về từ loại ngay sau 地.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-50-D1",
+          "hanzi": "他慢慢地走。",
+          "pinyinReference": "tā màn màn de zǒu",
+          "vi": "Anh ấy đi chậm rãi.",
+          "referenceIds": [
+            200,
+            397,
+            397,
+            333,
+            495
+          ],
+          "note": "地 de nối 慢慢 và 走; đọc/cách viết Pinyin từ lặp cần xác minh riêng."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-51",
+      "page": 389,
+      "refs": [
+        "HSK2-G43"
+      ],
+      "target": "过",
+      "action": "candidate",
+      "evidence": "G43 có ví dụ địa danh không có mục từ chính xác trong tham chiếu và 烤鸭; PDF389 nêu trợ từ động thái, PDF391 nêu thể trải nghiệm. Ref351 guo trợ từ khác ref347 guò động từ.",
+      "plan": "Dạy trải nghiệm trước thời điểm tham chiếu và hỏi đã từng; liên kết R2-391-09 thay vì tính hai bài độc lập.",
+      "boundary": "Không suy mọi trạng thái/hệ quả phải chấm dứt hiện tại; phân biệt cách dùng trải nghiệm với hành động cụ thể, giữ 过 trong phủ định trải nghiệm điển hình.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-51-D1",
+          "hanzi": "你喝过中国茶吗？",
+          "pinyinReference": "nǐ hē guo Zhōngguó chá ma",
+          "vi": "Bạn từng uống trà Trung Quốc chưa?",
+          "referenceIds": [
+            146,
+            77,
+            351,
+            289,
+            17,
+            115
+          ],
+          "note": "过 guo ở sau 喝; không dùng ID động từ guò."
+        }
+      ]
+    },
+    {
+      "id": "R2-389-52",
+      "page": 389,
+      "refs": [
+        "HSK2-G45"
+      ],
+      "target": "着",
+      "action": "candidate",
+      "evidence": "G45 chủ yếu nêu trạng thái tĩnh và đối lập 正在, ví dụ có 裙子 ref812 level3; PDF389 nêu trợ từ động thái, PDF391 phân trạng thái/hành động duy trì.",
+      "plan": "Dạy 着 zhe với trạng thái đang duy trì; liên kết hai mục R2-391-07/08 đã có ví dụ hành động và trạng thái.",
+      "boundary": "Không khẳng định 着 luôn tĩnh hay loại trừ 正; không gộp V1着V2 ngoài phạm vi. Ref490 zhe khác ref1924 zháo level4.",
+      "derivedForm": null,
+      "examples": [
+        {
+          "id": "R2-389-52-D1",
+          "hanzi": "她穿着白色的衣服。",
+          "pinyinReference": "tā chuān zhe báisè de yīfu",
+          "vi": "Cô ấy đang mặc quần áo màu trắng.",
+          "referenceIds": [
+            202,
+            23,
+            490,
+            303,
+            30,
+            255
+          ],
+          "note": "Trạng thái mặc, không chỉ động tác mặc vào."
+        }
+      ]
+    }
+  ]
+}

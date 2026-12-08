@@ -1,0 +1,1006 @@
+{
+  "status": "author-evidence-audit-not-applied-not-imported",
+  "approved": false,
+  "scorePolicy": "none",
+  "baselineCommit": "74d94b4c0b4f3a94de0c11df148f8abf4829a1f98bfe70181b9df09a54b70cbd",
+  "sourceHashes": {
+    "新版HSK考试大纲1219.pdf": "d8b6646599bc9a0c9616a4cb06d4b37461f8792f70a3171016d00fcd8eda09ad",
+    "HSK3.0考试能力描述.pdf": "2f9ecd7d0b9c08248be3ed624d267bd94e131d61c44d9cbdcec01739505b6427",
+    "cedict_1_0_ts_utf-8_mdbg.txt": "0bebc525e59022a5992b0c99c70585c75b71620ac0e3c2875fd188a21937872c"
+  },
+  "classifications": {
+    "T01.1": "D",
+    "T01.2": "D",
+    "T01.3": "H",
+    "T01.4": "D",
+    "T02.1": "D",
+    "T02.2": "D",
+    "T02.3": "D",
+    "T02.4": "D",
+    "T05.1": "D",
+    "T06.1": "D",
+    "T06.2": "D",
+    "T06.3": "D",
+    "T06.4": "D",
+    "T12.1": "D",
+    "T12.2": "D",
+    "T12.3": "H",
+    "T12.4": "D",
+    "T13.1": "D",
+    "T13.2": "D",
+    "T13.3": "D",
+    "T13.4": "D"
+  },
+  "sourcePins": {
+    "docs/HSK1_SEQUENCE_INVENTORY_AUDIT.json": "ec348ce1d5558e64c732749ad1240012448ff04b6210ad70625371987c752ed8",
+    "docs/HSK1_CURRICULUM_SEQUENCE.json": "1790e37f69be72049874d88ddf9c1ae64a7ef84d6acc3082785a2aa44bc01a4e",
+    "docs/HSK1_COMMUNICATIVE_COVERAGE.json": "2f34d676689ddfe92685170fde843ba23d6a625900010182e3919b5bafc412e6",
+    "docs/HSK1_SEQUENCE_P01_P02.json": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288",
+    "docs/HSK1_SEQUENCE_P03_P04.json": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a",
+    "docs/HSK1_SEQUENCE_P09_P10.json": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1",
+    "docs/HSK1_SEQUENCE_P11_P12.json": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c",
+    "docs/HSK1_SEQUENCE_P13_P14.json": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f",
+    "docs/HSK1_SEQUENCE_P15_P16.json": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844",
+    "docs/HSK1_SEQUENCE_P17_P18.json": "9a75993853c37d4b6c6ccd99858aeb5d88dfe9b42b82de62adad86899e14af20",
+    "docs/HSK1_ENTRY_COMMUNICATIVE_TASK_MAP.md": "a8600ce20bee1a8ea7bb51fbe2561ea97864655568696915c235f855fe61ed40",
+    "content/foundation.json": "d73c52f43da26d5cf320cf1a330d7c2ad2f83770e34fddc428d3e878f7922529",
+    "docs/HSK1_TASK_BRIDGE_02.json": "0884de7676d641caef3a4c529312bed9c8283570c46906a714899d56bf825253",
+    "docs/HSK1_TASK_BRIDGE_02_REVISION4.json": "ff7736292cd771904360eb19b5e16e7409b37b153bfe319ac8c0e75db085ef6a",
+    "docs/HSK1_TASK_BRIDGE_05.json": "49e141b487cbc11feb6d903bce27f778e44c05fa05f91989179e2e3509e986ef",
+    "docs/HSK1_TASK_BRIDGE_06.json": "548dd7b8e364ab84e5e2d721e5db77b12b9759fdcc1d0f714ca3320f75e9d569",
+    "docs/HSK1_TASK_BRIDGE_10.json": "f6e738bda3aab3c37d1c2095b0012c48c1df408922ba2b6a6aa91fd3bb24b19e",
+    "docs/HSK1_TASK_BRIDGE_11.json": "2c60f4a8055943855033f467d91d46e0e0a92774feedd1277dc0e4f5070afcf3",
+    "docs/HSK1_TASK_BRIDGE_14.json": "3fb4c332eeda9f48a1baa395cb97653319ac10cb8bc7c36c20f4ac4c5c352243",
+    "docs/HSK1_READING_PILOT_01.json": "65a680f41b99ff9dd4243e65b1092cc55abb129a06b0d12ecd51ffb0fe620173",
+    "docs/HSK1_GRAMMAR_PRODUCTION.json": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194",
+    "docs/HSK1_DRAFT_BATCH_01.md": "20413cda93c57aab7f439143b676c18bf56eedae5371224d400a0d94cfe27258",
+    "docs/HSK1_DRAFT_BATCH_02.md": "2bfa79217c70ffc7451d8c58afbe59166671bbafd34f5e183df9555be1f1febd",
+    "docs/HSK1_COMMUNICATIVE_RESIDUAL_AUDIT.md": "73ba308e8e6fdbaf7ad099fdad8b760b6c103f4af0dbf3c2775344c63d30a33c",
+    "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT08_11.json": "f079e2a2c5028c5560d12a63d242350eeddddb0df3f614c0d5c425b568880abd",
+    "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT12.json": "d9a9fedeeca143390fab91b65790d7075208a8a0a07b7dd213e26607324140b2",
+    "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT13.json": "8ec2477734ccaa6526ad0d9c01c593af07bfc58322ee8cb5fedf4b4fb0bdb205",
+    "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT14.json": "24e52ce2d90a55ae6a0189666513a56fd68764b31e770f246326c00d64d2a843",
+    "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT15.json": "2e72075ba00630cb16f26814dd7cbc982052120feed47da237844c2c56f749ce",
+    "docs/HSK1_COMMUNICATIVE_COVERAGE_DELTA_CT16.json": "1eeefdc3148031b6f77711431de69b4d7cfe0435c75ad8689dfb0a3ddc49bf7f"
+  },
+  "referenceGroups": [
+    {
+      "objectiveId": "T01.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "kind": "script:P02",
+      "ids": [
+        "D01",
+        "E15",
+        "D02",
+        "E17"
+      ]
+    },
+    {
+      "objectiveId": "T01.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "kind": "script:P03",
+      "ids": [
+        "D01",
+        "E08"
+      ]
+    },
+    {
+      "objectiveId": "T01.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "kind": "role",
+      "ids": [
+        "P02-X1",
+        "P02-X2",
+        "P02-X3",
+        "P02-X4"
+      ]
+    },
+    {
+      "objectiveId": "T01.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "kind": "role",
+      "ids": [
+        "P03-X1",
+        "P03-X2",
+        "P03-X3",
+        "P03-X4"
+      ]
+    },
+    {
+      "objectiveId": "T01.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "kind": "role",
+      "ids": [
+        "P15-X3",
+        "P15-X4"
+      ]
+    },
+    {
+      "objectiveId": "T01.3",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "kind": "line",
+      "ids": [
+        "E15",
+        "E17",
+        "T05"
+      ]
+    },
+    {
+      "objectiveId": "T01.3",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "kind": "line",
+      "ids": [
+        "E08"
+      ]
+    },
+    {
+      "objectiveId": "T01.4",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "kind": "read:P03-R-A",
+      "ids": [
+        "RC01",
+        "RC02",
+        "RC05"
+      ]
+    },
+    {
+      "objectiveId": "T01.4",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "kind": "read:P03-R-B",
+      "ids": [
+        "RC03",
+        "RC04"
+      ]
+    },
+    {
+      "objectiveId": "T01.4",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "kind": "read:P11-R-B",
+      "ids": [
+        "RC04",
+        "RC05",
+        "RC06"
+      ]
+    },
+    {
+      "objectiveId": "T02.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "kind": "script:P11",
+      "ids": [
+        "D01",
+        "D17",
+        "D03",
+        "E07"
+      ]
+    },
+    {
+      "objectiveId": "T02.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "kind": "script:P12",
+      "ids": [
+        "D11",
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "objectiveId": "T02.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P09_P10.json",
+      "kind": "role",
+      "ids": [
+        "P10-X1",
+        "P10-X2"
+      ]
+    },
+    {
+      "objectiveId": "T02.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "kind": "role",
+      "ids": [
+        "P11-X1",
+        "P11-X2",
+        "P11-X3",
+        "P11-X4",
+        "P12-X1",
+        "P12-X2",
+        "P12-X3",
+        "P12-X4"
+      ]
+    },
+    {
+      "objectiveId": "T02.4",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "kind": "read:P11-R-C",
+      "ids": [
+        "RC13",
+        "RC14",
+        "RC15"
+      ]
+    },
+    {
+      "objectiveId": "T05.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "kind": "script:P16",
+      "ids": [
+        "E13",
+        "D13",
+        "D14"
+      ]
+    },
+    {
+      "objectiveId": "T05.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "kind": "script:P17",
+      "ids": [
+        "D05",
+        "E02",
+        "D06"
+      ]
+    },
+    {
+      "objectiveId": "T06.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "kind": "read:P18-R-D",
+      "ids": [
+        "RC25"
+      ]
+    },
+    {
+      "objectiveId": "T06.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "kind": "role",
+      "ids": [
+        "P16-X4",
+        "P16-X5",
+        "P16-X6",
+        "P16-X8"
+      ]
+    },
+    {
+      "objectiveId": "T06.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "kind": "role",
+      "ids": [
+        "P17-X5",
+        "P17-X6",
+        "P18-X3",
+        "P18-X4",
+        "P18-X7",
+        "P18-X8"
+      ]
+    },
+    {
+      "objectiveId": "T06.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "kind": "line",
+      "ids": [
+        "E11",
+        "D23",
+        "D24",
+        "D25",
+        "D26"
+      ]
+    },
+    {
+      "objectiveId": "T06.3",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "kind": "role",
+      "ids": [
+        "P17-X1",
+        "P17-X2",
+        "P17-X3",
+        "P17-X4",
+        "P17-X5",
+        "P17-X6",
+        "P17-X9",
+        "P17-X10",
+        "P17-X11",
+        "P17-X12"
+      ]
+    },
+    {
+      "objectiveId": "T06.3",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "kind": "script:P17",
+      "ids": [
+        "E01",
+        "D09",
+        "D10"
+      ]
+    },
+    {
+      "objectiveId": "T06.4",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "kind": "read:P17-R-D",
+      "ids": [
+        "RC16",
+        "RC17",
+        "RC18"
+      ]
+    },
+    {
+      "objectiveId": "T12.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "kind": "script:P13",
+      "ids": [
+        "D02",
+        "E05",
+        "D03",
+        "E06",
+        "D22"
+      ]
+    },
+    {
+      "objectiveId": "T12.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "kind": "script:P14",
+      "ids": [
+        "D11",
+        "E15",
+        "D16",
+        "E16"
+      ]
+    },
+    {
+      "objectiveId": "T12.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "kind": "script:P15",
+      "ids": [
+        "D06",
+        "D07",
+        "D08"
+      ]
+    },
+    {
+      "objectiveId": "T12.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "kind": "role",
+      "ids": [
+        "P13-X2",
+        "P13-X3",
+        "P13-X6",
+        "P14-X1"
+      ]
+    },
+    {
+      "objectiveId": "T12.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "kind": "role",
+      "ids": [
+        "P15-X1",
+        "P15-X2"
+      ]
+    },
+    {
+      "objectiveId": "T12.3",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "kind": "line",
+      "ids": [
+        "E05",
+        "E06",
+        "E15",
+        "E16"
+      ]
+    },
+    {
+      "objectiveId": "T12.3",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "kind": "line",
+      "ids": [
+        "D07",
+        "D08"
+      ]
+    },
+    {
+      "objectiveId": "T12.4",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "kind": "read:P13-R-C",
+      "ids": [
+        "RC13",
+        "RC14",
+        "RC15",
+        "RC16",
+        "RC17"
+      ]
+    },
+    {
+      "objectiveId": "T13.1",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "kind": "script:P16",
+      "ids": [
+        "E13",
+        "D13",
+        "D14"
+      ]
+    },
+    {
+      "objectiveId": "T13.2",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "kind": "role",
+      "ids": [
+        "P16-X3",
+        "P16-X7"
+      ]
+    },
+    {
+      "objectiveId": "T13.4",
+      "layer": "sequence",
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "kind": "read:P13-R-C",
+      "ids": [
+        "RC13",
+        "RC14",
+        "RC15",
+        "RC16",
+        "RC17"
+      ]
+    },
+    {
+      "objectiveId": "T01.3",
+      "layer": "bridge-foundation-pilot",
+      "path": "content/foundation.json",
+      "kind": "practiceSentences:foundation-02",
+      "ids": [
+        "self-intro"
+      ]
+    },
+    {
+      "objectiveId": "T01.4",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_READING_PILOT_01.json",
+      "kind": "pilot",
+      "ids": [
+        "pvt-hsk1-reading-pilot01-r2-26"
+      ]
+    },
+    {
+      "objectiveId": "T02.1",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_11.json",
+      "kind": "cards",
+      "ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "objectiveId": "T02.3",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_11.json",
+      "kind": "cards",
+      "ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "objectiveId": "T02.4",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_11.json",
+      "kind": "notices",
+      "ids": [
+        "N1",
+        "N8"
+      ]
+    },
+    {
+      "objectiveId": "T02.4",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_READING_PILOT_01.json",
+      "kind": "pilot",
+      "ids": [
+        "pvt-hsk1-reading-pilot01-r4-40"
+      ]
+    },
+    {
+      "objectiveId": "T05.1",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_02.json",
+      "kind": "activities",
+      "ids": [
+        "CT04"
+      ]
+    },
+    {
+      "objectiveId": "T05.1",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_10.json",
+      "kind": "cards",
+      "ids": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "objectiveId": "T06.1",
+      "layer": "bridge-foundation-pilot",
+      "path": "content/foundation.json",
+      "kind": "questions:foundation-01",
+      "ids": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ]
+    },
+    {
+      "objectiveId": "T06.1",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_06.json",
+      "kind": "messages",
+      "ids": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "objectiveId": "T06.2",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_06.json",
+      "kind": "messages",
+      "ids": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "objectiveId": "T06.2",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+      "kind": "tasks",
+      "ids": [
+        "hsk1-grammar-production-05"
+      ]
+    },
+    {
+      "objectiveId": "T06.4",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_06.json",
+      "kind": "messages",
+      "ids": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "objectiveId": "T06.4",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_06.json",
+      "kind": "cards",
+      "ids": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "objectiveId": "T12.1",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_02.json",
+      "kind": "activities",
+      "ids": [
+        "CT03B"
+      ]
+    },
+    {
+      "objectiveId": "T12.2",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_02.json",
+      "kind": "activities",
+      "ids": [
+        "CT03B"
+      ]
+    },
+    {
+      "objectiveId": "T12.2",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_02_REVISION4.json",
+      "kind": "activities",
+      "ids": [
+        "CT03B"
+      ]
+    },
+    {
+      "objectiveId": "T12.3",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_14.json",
+      "kind": "cards",
+      "ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "objectiveId": "T12.4",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_02.json",
+      "kind": "activities",
+      "ids": [
+        "CT03B"
+      ]
+    },
+    {
+      "objectiveId": "T12.4",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_02_REVISION4.json",
+      "kind": "activities",
+      "ids": [
+        "CT03B"
+      ]
+    },
+    {
+      "objectiveId": "T13.1",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_05.json",
+      "kind": "questions",
+      "ids": [
+        "CT07-Q1",
+        "CT07-Q2"
+      ]
+    },
+    {
+      "objectiveId": "T13.1",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_14.json",
+      "kind": "cards",
+      "ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "objectiveId": "T13.2",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_05.json",
+      "kind": "questions",
+      "ids": [
+        "CT07-Q1",
+        "CT07-Q2"
+      ]
+    },
+    {
+      "objectiveId": "T13.3",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_14.json",
+      "kind": "cards",
+      "ids": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "objectiveId": "T13.3",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_05.json",
+      "kind": "variants",
+      "ids": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "objectiveId": "T13.4",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_TASK_BRIDGE_05.json",
+      "kind": "object",
+      "ids": [
+        "sharedSchedule"
+      ]
+    },
+    {
+      "objectiveId": "T13.4",
+      "layer": "bridge-foundation-pilot",
+      "path": "docs/HSK1_READING_PILOT_01.json",
+      "kind": "pilot",
+      "ids": [
+        "pvt-hsk1-reading-pilot01-r4-40"
+      ]
+    }
+  ],
+  "checks": {
+    "sequenceGroups": 35,
+    "sequenceLinks": 127,
+    "otherGroups": 27,
+    "otherLinks": 48,
+    "negativeControlsRejected": 10,
+    "overlayRecords": 26,
+    "overlayLevelChanges": 18,
+    "overlayCounts": {
+      "P": 59,
+      "S": 0,
+      "G": 0
+    },
+    "explicitTags": 38,
+    "missingTags": 21,
+    "scope": "link integrity and overlay replay; not semantic/learner assessment",
+    "pinsRechecked": 30,
+    "batchPinsRechecked": 16,
+    "correctedPreflightPin": {
+      "path": "docs/HSK1_GRAMMAR_PRODUCTION.json",
+      "previousTranscription": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e3509e986ef",
+      "exactGitBlob": "c3a9efd5355a99e021e7a621e876e6f138f91a2ebe16fc841cc22e2e4d2e2194",
+      "anchorRechecked": "hsk1-grammar-production-05"
+    }
+  },
+  "gate": {
+    "exactHead": "74d94b4c0b4f3a94de0c11df148f8abf4829a1f98bfe70181b9df09a54b70cbd",
+    "push948": {
+      "runId": 48081200126,
+      "attempt1": "cancelled-before-application-browser-regression-during-webkit-dependency-install",
+      "attempt2": "completed-success",
+      "testJob": 147547821878,
+      "browserJob": 147547817537,
+      "testSteps": 286,
+      "browserSteps": 67
+    },
+    "pr949": {
+      "runId": 48081212982,
+      "attempt1": "completed-success",
+      "testJob": 147529458002,
+      "browserJob": 147529457537,
+      "testSteps": 286,
+      "browserSteps": 67
+    },
+    "issue3": "closed-completed-test-mitigation-not-historical-root-cause",
+    "commitAuthorizedByGate": true,
+    "ownCI": "pending-at-commit"
+  },
+  "format": "pvt-hsk1-integrated-task-evidence-i4-v1",
+  "date": "2026-12-08",
+  "applied": false,
+  "actualLearnerEvidence": null,
+  "runtime": "dev.20.97",
+  "batchPins": [
+    {
+      "path": "docs/HSK1_SEQUENCE_P01_P02.json",
+      "gitBlob": "5535f659ce77f45dcbc269d2a8527dd4947f8c9c4c2609064ce33293e65ce288"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P03_P04.json",
+      "gitBlob": "5a1c505d068e869dbb6dbfb2b8cb8fa98ad1a7c4a87a37606624beca60470d2a"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P05_P06.json",
+      "gitBlob": "864fa0966fa02c0451384b40603de58dc1153248b7eb27a5e9aa1a9ff97dd730"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P07_P08.json",
+      "gitBlob": "76f253b73c624c3a152022d434616f65ccf9660190b0fb30934efedd53efc2a4"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P09_P10.json",
+      "gitBlob": "a2a981f6480a3535a06f61deb1c2f62d156e9820e98feb32a592792b6eabe8e1"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P11_P12.json",
+      "gitBlob": "a56ec36121b1d7c8a0ef509dc7dd9990d39dfed50cabcbeb5c89c386dace6d6c"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P13_P14.json",
+      "gitBlob": "5dc278f7f6ce3df8cd82701a2712e5c893b229d410ccec0a944ffde7f03dd01f"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P15_P16.json",
+      "gitBlob": "ad6650dc51e675beb57e1b88ca07dc11e5a1144dd5c41b34c77b976af950a844"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P17_P18.json",
+      "gitBlob": "9a75993853c37d4b6c6ccd99858aeb5d88dfe9b42b82de62adad86899e14af20"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P19_P20.json",
+      "gitBlob": "88efabf5347ac55ad1643dc456a74163c9b5975145dd09f52c499a074fc51e90"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P21_P22.json",
+      "gitBlob": "0421a633b9625e166014cb2512bbfc51bb0335bd50a2f0d1e42d05a040ce6ad4"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P23_P24.json",
+      "gitBlob": "d15fca7aaf9ca7965ab0d4bf1649ef872d999e3843adc6f7545c7389b3e24dec"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P25_P26.json",
+      "gitBlob": "75f22d233c8fa9a6917f00f2a76d9623c072b44a7489cf138f47fd6f1bde158a"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P27_P28.json",
+      "gitBlob": "2ab7b8b293747f7e51516136cc3f0aa3cbc8773ad06604efbad265652376d7b1"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P29_P30.json",
+      "gitBlob": "687e9c65b99e82b0c751351b12c4b4d774964a7cd46b4fdddb426e7ea53f14a3"
+    },
+    {
+      "path": "docs/HSK1_SEQUENCE_P31.json",
+      "gitBlob": "7f527b297c994de3cbe21388b8ed67be05747ea747684cc9522b59f9577e52ed"
+    }
+  ],
+  "schedule": [
+    {
+      "group": 1,
+      "objectiveIds": [
+        "T01.1",
+        "T01.2",
+        "T01.3",
+        "T01.4"
+      ],
+      "initialAfter": "P03",
+      "integratedAfter": "P30",
+      "priorityIds": []
+    },
+    {
+      "group": 2,
+      "objectiveIds": [
+        "T02.1",
+        "T02.2",
+        "T02.3",
+        "T02.4"
+      ],
+      "initialAfter": "P12",
+      "integratedAfter": "P30",
+      "priorityIds": []
+    },
+    {
+      "group": 5,
+      "objectiveIds": [
+        "T05.1"
+      ],
+      "initialAfter": "P09",
+      "integratedAfter": "P30",
+      "priorityIds": []
+    },
+    {
+      "group": 6,
+      "objectiveIds": [
+        "T06.1",
+        "T06.2",
+        "T06.3",
+        "T06.4"
+      ],
+      "initialAfter": "P16",
+      "integratedAfter": "P19",
+      "priorityIds": [
+        "T06.2",
+        "T06.3"
+      ]
+    },
+    {
+      "group": 12,
+      "objectiveIds": [
+        "T12.1",
+        "T12.2",
+        "T12.3",
+        "T12.4"
+      ],
+      "initialAfter": "P13",
+      "integratedAfter": "P23",
+      "priorityIds": []
+    },
+    {
+      "group": 13,
+      "objectiveIds": [
+        "T13.1",
+        "T13.2",
+        "T13.3",
+        "T13.4"
+      ],
+      "initialAfter": "P13",
+      "integratedAfter": "P30",
+      "priorityIds": [
+        "T13.1",
+        "T13.2"
+      ]
+    }
+  ],
+  "bridgeReuse": [
+    {
+      "activityIds": [
+        "CT03B",
+        "CT04"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_02.json",
+      "gitBlob": "0884de7676d641caef3a4c529312bed9c8283570c46906a714899d56bf825253",
+      "declaredVocabularyRows": 13,
+      "earliestLexicalAfter": "P23",
+      "scheduledAfter": "P23",
+      "revisionOverlayPath": "docs/HSK1_TASK_BRIDGE_02_REVISION4.json",
+      "noteVi": "Bảng từ chung; mốc bảo thủ cho hai hoạt động, chưa xác định riêng theo từng token."
+    },
+    {
+      "activityIds": [
+        "CT07"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_05.json",
+      "gitBlob": "49e141b487cbc11feb6d903bce27f778e44c05fa05f91989179e2e3509e986ef",
+      "declaredVocabularyRows": 20,
+      "earliestLexicalAfter": "P30",
+      "scheduledAfter": "P30"
+    },
+    {
+      "activityIds": [
+        "CT08"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_06.json",
+      "gitBlob": "548dd7b8e364ab84e5e2d721e5db77b12b9759fdcc1d0f714ca3320f75e9d569",
+      "declaredVocabularyRows": 16,
+      "earliestLexicalAfter": "P18",
+      "scheduledAfter": "P18"
+    },
+    {
+      "activityIds": [
+        "CT12"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_10.json",
+      "gitBlob": "f6e738bda3aab3c37d1c2095b0012c48c1df408922ba2b6a6aa91fd3bb24b19e",
+      "declaredVocabularyRows": 17,
+      "earliestLexicalAfter": "P30",
+      "scheduledAfter": "P30"
+    },
+    {
+      "activityIds": [
+        "CT13"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_11.json",
+      "gitBlob": "2c60f4a8055943855033f467d91d46e0e0a92774feedd1277dc0e4f5070afcf3",
+      "declaredVocabularyRows": 25,
+      "earliestLexicalAfter": "P30",
+      "scheduledAfter": "P30"
+    },
+    {
+      "activityIds": [
+        "CT16"
+      ],
+      "path": "docs/HSK1_TASK_BRIDGE_14.json",
+      "gitBlob": "3fb4c332eeda9f48a1baa395cb97653319ac10cb8bc7c36c20f4ac4c5c352243",
+      "declaredVocabularyRows": 21,
+      "earliestLexicalAfter": "P30",
+      "scheduledAfter": "P30"
+    }
+  ],
+  "limits": [
+    "D/H is author classification of bounded activity/support, not P/S/G or competency.",
+    "H means no integrated multi-field transfer turn found in reviewed anchors; official examples do not mandate all fields in one turn.",
+    "No independent semantic review, audio, learner performance, rights, owner, physical device or IME approval.",
+    "No CT17, tag application, overlay edits, import, scoring, migration, merge or deploy."
+  ]
+}

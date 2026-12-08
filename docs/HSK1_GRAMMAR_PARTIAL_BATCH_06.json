@@ -1,0 +1,1030 @@
+{
+  "format": "pvt-hsk1-grammar-partial-batch-v1",
+  "batch": "06",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "source": {
+    "pdfPage": 388,
+    "grammarReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466"
+  },
+  "units": [
+    {
+      "id": "hsk1-grammar-partial-26",
+      "title": "Câu ghép song song với 也",
+      "focus": "并列复句：……，也……",
+      "reverseId": "R1-388-02",
+      "targets": [
+        "……，也……"
+      ],
+      "goal": "Nhận diện 也 nối ý tương đồng ở vế sau, với hai chủ ngữ hoặc hai đối tượng được nói đến.",
+      "pattern": "S1 + vị ngữ 1，S2 + 也 + vị ngữ 2.",
+      "explanation": "也 là phó từ đứng trước vị ngữ trong vế sau ở các mẫu này. Hai vế nêu thông tin tương đồng: sở thích, khả năng hoặc đặc điểm. 也 không tự nó khẳng định sự đồng thời, quan hệ nguyên nhân hay thứ tự thời gian. Các ví dụ đều là câu khẳng định; cấu trúc 也 còn có thể xuất hiện trong vế phủ định.",
+      "pitfall": "Không dùng 也 như liên từ 和 nối trực tiếp hai danh từ. Không đòi hai vế phải dùng mọi từ giống nhau trong tất cả ngữ cảnh. Không coi 也 và 还 là hai từ luôn thay thế được cho nhau.",
+      "remaining": "Cần luyện thêm vế phủ định và các tình huống chủ ngữ giống nhau; chưa bao quát toàn bộ quan hệ song song.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-26-ex-1",
+          "hanzi": "爸爸喜欢喝茶，妈妈也喜欢喝茶。",
+          "pinyinStandard": "Bàba xǐhuan hē chá, māma yě xǐhuan hē chá.",
+          "contextVi": "Nói về sở thích của bố và mẹ.",
+          "meaningVi": "Bố thích uống trà, mẹ cũng thích uống trà.",
+          "analysisVi": "也 trước 喜欢 ở vế sau cho biết mẹ có cùng sở thích với bố.",
+          "role": "parallel-ye",
+          "tokens": [
+            {
+              "referenceId": 3,
+              "hanzi": "爸爸",
+              "pinyin": "bàba"
+            },
+            {
+              "referenceId": 225,
+              "hanzi": "喜欢",
+              "pinyin": "xǐhuan"
+            },
+            {
+              "referenceId": 77,
+              "hanzi": "喝",
+              "pinyin": "hē"
+            },
+            {
+              "referenceId": 17,
+              "hanzi": "茶",
+              "pinyin": "chá"
+            },
+            {
+              "referenceId": 114,
+              "hanzi": "妈妈",
+              "pinyin": "māma"
+            },
+            {
+              "referenceId": 253,
+              "hanzi": "也",
+              "pinyin": "yě"
+            },
+            {
+              "referenceId": 225,
+              "hanzi": "喜欢",
+              "pinyin": "xǐhuan"
+            },
+            {
+              "referenceId": 77,
+              "hanzi": "喝",
+              "pinyin": "hē"
+            },
+            {
+              "referenceId": 17,
+              "hanzi": "茶",
+              "pinyin": "chá"
+            }
+          ],
+          "split": 4,
+          "markers": [
+            {
+              "index": 5,
+              "hanzi": "也"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-26-ex-2",
+          "hanzi": "弟弟会写汉字，妹妹也会写汉字。",
+          "pinyinStandard": "Dìdi huì xiě Hànzì, mèimei yě huì xiě Hànzì.",
+          "contextVi": "Giới thiệu khả năng viết của hai em.",
+          "meaningVi": "Em trai biết viết chữ Hán, em gái cũng biết viết chữ Hán.",
+          "analysisVi": "也 đứng trước 会 ở vế sau, không đứng trước chủ ngữ 妹妹.",
+          "role": "parallel-ye",
+          "tokens": [
+            {
+              "referenceId": 32,
+              "hanzi": "弟弟",
+              "pinyin": "dìdi"
+            },
+            {
+              "referenceId": 82,
+              "hanzi": "会",
+              "pinyin": "huì"
+            },
+            {
+              "referenceId": 240,
+              "hanzi": "写",
+              "pinyin": "xiě"
+            },
+            {
+              "referenceId": 70,
+              "hanzi": "汉字",
+              "pinyin": "Hànzì"
+            },
+            {
+              "referenceId": 123,
+              "hanzi": "妹妹",
+              "pinyin": "mèimei"
+            },
+            {
+              "referenceId": 253,
+              "hanzi": "也",
+              "pinyin": "yě"
+            },
+            {
+              "referenceId": 82,
+              "hanzi": "会",
+              "pinyin": "huì"
+            },
+            {
+              "referenceId": 240,
+              "hanzi": "写",
+              "pinyin": "xiě"
+            },
+            {
+              "referenceId": 70,
+              "hanzi": "汉字",
+              "pinyin": "Hànzì"
+            }
+          ],
+          "split": 4,
+          "markers": [
+            {
+              "index": 5,
+              "hanzi": "也"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-26-ex-3",
+          "hanzi": "这本书很贵，那本书也很贵。",
+          "pinyinStandard": "Zhè běn shū hěn guì, nà běn shū yě hěn guì.",
+          "contextVi": "So sánh giá hai quyển sách.",
+          "meaningVi": "Quyển sách này đắt, quyển sách kia cũng đắt.",
+          "analysisVi": "也 đứng trước 很贵, cho biết cả hai quyển sách đều đắt; không hàm ý chúng có cùng giá.",
+          "role": "parallel-ye",
+          "tokens": [
+            {
+              "referenceId": 279,
+              "hanzi": "这",
+              "pinyin": "zhè"
+            },
+            {
+              "referenceId": 10,
+              "hanzi": "本",
+              "pinyin": "běn"
+            },
+            {
+              "referenceId": 190,
+              "hanzi": "书",
+              "pinyin": "shū"
+            },
+            {
+              "referenceId": 79,
+              "hanzi": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "referenceId": 65,
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "referenceId": 136,
+              "hanzi": "那",
+              "pinyin": "nà"
+            },
+            {
+              "referenceId": 10,
+              "hanzi": "本",
+              "pinyin": "běn"
+            },
+            {
+              "referenceId": 190,
+              "hanzi": "书",
+              "pinyin": "shū"
+            },
+            {
+              "referenceId": 253,
+              "hanzi": "也",
+              "pinyin": "yě"
+            },
+            {
+              "referenceId": 79,
+              "hanzi": "很",
+              "pinyin": "hěn"
+            },
+            {
+              "referenceId": 65,
+              "hanzi": "贵",
+              "pinyin": "guì"
+            }
+          ],
+          "split": 5,
+          "markers": [
+            {
+              "index": 8,
+              "hanzi": "也"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-26-q-1",
+          "exampleId": "hsk1-grammar-partial-26-ex-1",
+          "promptVi": "Hai vế có quan hệ gì?",
+          "optionsVi": [
+            "Nguyên nhân và kết quả",
+            "Cùng sở thích",
+            "Hai lựa chọn loại trừ nhau"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "也 đánh dấu điểm tương đồng, không yêu cầu chọn một trong hai."
+        },
+        {
+          "id": "hsk1-grammar-partial-26-q-2",
+          "exampleId": "hsk1-grammar-partial-26-ex-2",
+          "promptVi": "Trong vế sau, 也 đứng trước thành phần nào?",
+          "optionsVi": [
+            "会",
+            "妹妹",
+            "汉字"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "也 bổ nghĩa cho vị ngữ 会写汉字."
+        },
+        {
+          "id": "hsk1-grammar-partial-26-q-3",
+          "exampleId": "hsk1-grammar-partial-26-ex-3",
+          "promptVi": "也很贵 cho biết gì về quyển sách thứ hai?",
+          "optionsVi": [
+            "Quyển sách kia rẻ hơn",
+            "Hai quyển chắc chắn có cùng giá",
+            "Quyển sách kia cũng đắt"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "也很贵 nêu cùng đặc điểm đắt; không khẳng định giá hai quyển bằng nhau."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-27",
+      "title": "Câu ghép song song với 还",
+      "focus": "并列复句：……，还……",
+      "reverseId": "R1-388-03",
+      "targets": [
+        "……，还……"
+      ],
+      "goal": "Dùng 还 ở vế sau để bổ sung một thông tin cùng chủ thể trong ngữ cảnh liệt kê.",
+      "pattern": "S + vị ngữ 1，(S) + 还 + vị ngữ 2; trong mẫu này lược chủ ngữ lặp.",
+      "explanation": "还 đọc hái, trong ba mẫu này nêu thêm một thông tin về cùng chủ thể: dự định, khả năng hoặc quan hệ gia đình. Chủ ngữ ở vế sau được lược khi đã rõ. Không bắt buộc hai hành động xảy ra theo thứ tự hoặc đồng thời. Đây là cách dùng bổ sung, không phải mọi nghĩa của 还.",
+      "pitfall": "Phân biệt hái với huán nghĩa trả lại, và nghĩa bổ sung với nghĩa vẫn còn. Không thay 还 bằng 和 để nối hai vị ngữ một cách máy móc; không dạy 还 chỉ có thể dùng cùng một chủ ngữ trong mọi ngữ cảnh.",
+      "remaining": "Cần luyện thêm chủ ngữ hiển ngôn ở vế sau và các ngữ cảnh phân biệt 也 với 还; chưa gán chỉ số nghĩa.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-27-ex-1",
+          "hanzi": "我想买手机，还想买电脑。",
+          "pinyinStandard": "Wǒ xiǎng mǎi shǒujī, hái xiǎng mǎi diànnǎo.",
+          "contextVi": "Liệt kê những món muốn mua.",
+          "meaningVi": "Tôi muốn mua điện thoại, còn muốn mua máy tính nữa.",
+          "analysisVi": "还 bổ sung dự định mua máy tính; chủ ngữ 我 được hiểu tiếp ở vế sau.",
+          "role": "parallel-hai",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 233,
+              "hanzi": "想",
+              "pinyin": "xiǎng"
+            },
+            {
+              "referenceId": 116,
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "referenceId": 189,
+              "hanzi": "手机",
+              "pinyin": "shǒujī"
+            },
+            {
+              "referenceId": 67,
+              "hanzi": "还",
+              "pinyin": "hái"
+            },
+            {
+              "referenceId": 233,
+              "hanzi": "想",
+              "pinyin": "xiǎng"
+            },
+            {
+              "referenceId": 116,
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "referenceId": 36,
+              "hanzi": "电脑",
+              "pinyin": "diànnǎo"
+            }
+          ],
+          "split": 4,
+          "markers": [
+            {
+              "index": 4,
+              "hanzi": "还"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-27-ex-2",
+          "hanzi": "姐姐会唱歌，还会写汉字。",
+          "pinyinStandard": "Jiějie huì chàng gē, hái huì xiě Hànzì.",
+          "contextVi": "Nói về hai khả năng của chị gái.",
+          "meaningVi": "Chị gái biết hát, còn biết viết chữ Hán nữa.",
+          "analysisVi": "还 đứng trước 会, thêm một khả năng của 姐姐.",
+          "role": "parallel-hai",
+          "tokens": [
+            {
+              "referenceId": 92,
+              "hanzi": "姐姐",
+              "pinyin": "jiějie"
+            },
+            {
+              "referenceId": 82,
+              "hanzi": "会",
+              "pinyin": "huì"
+            },
+            {
+              "referenceId": 18,
+              "hanzi": "唱",
+              "pinyin": "chàng"
+            },
+            {
+              "referenceId": 58,
+              "hanzi": "歌",
+              "pinyin": "gē"
+            },
+            {
+              "referenceId": 67,
+              "hanzi": "还",
+              "pinyin": "hái"
+            },
+            {
+              "referenceId": 82,
+              "hanzi": "会",
+              "pinyin": "huì"
+            },
+            {
+              "referenceId": 240,
+              "hanzi": "写",
+              "pinyin": "xiě"
+            },
+            {
+              "referenceId": 70,
+              "hanzi": "汉字",
+              "pinyin": "Hànzì"
+            }
+          ],
+          "split": 4,
+          "markers": [
+            {
+              "index": 4,
+              "hanzi": "还"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-27-ex-3",
+          "hanzi": "他有一个姐姐，还有一个哥哥。",
+          "pinyinStandard": "Tā yǒu yī gè jiějie, hái yǒu yī gè gēge.",
+          "contextVi": "Giới thiệu anh chị em của một người.",
+          "meaningVi": "Anh ấy có một chị gái, còn có một anh trai nữa.",
+          "analysisVi": "还 bổ sung thông tin có anh trai; 有 là động từ chỉ sở hữu/quan hệ trong câu.",
+          "role": "parallel-hai",
+          "tokens": [
+            {
+              "referenceId": 200,
+              "hanzi": "他",
+              "pinyin": "tā"
+            },
+            {
+              "referenceId": 263,
+              "hanzi": "有",
+              "pinyin": "yǒu"
+            },
+            {
+              "referenceId": 254,
+              "hanzi": "一",
+              "pinyin": "yī"
+            },
+            {
+              "referenceId": 60,
+              "hanzi": "个",
+              "pinyin": "gè"
+            },
+            {
+              "referenceId": 92,
+              "hanzi": "姐姐",
+              "pinyin": "jiějie"
+            },
+            {
+              "referenceId": 67,
+              "hanzi": "还",
+              "pinyin": "hái"
+            },
+            {
+              "referenceId": 263,
+              "hanzi": "有",
+              "pinyin": "yǒu"
+            },
+            {
+              "referenceId": 254,
+              "hanzi": "一",
+              "pinyin": "yī"
+            },
+            {
+              "referenceId": 60,
+              "hanzi": "个",
+              "pinyin": "gè"
+            },
+            {
+              "referenceId": 59,
+              "hanzi": "哥哥",
+              "pinyin": "gēge"
+            }
+          ],
+          "split": 5,
+          "markers": [
+            {
+              "index": 5,
+              "hanzi": "还"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-27-q-1",
+          "exampleId": "hsk1-grammar-partial-27-ex-1",
+          "promptVi": "Câu 我想买手机，还想买电脑 bổ sung dự định nào ở vế sau?",
+          "optionsVi": [
+            "Đã mua thêm máy tính",
+            "Muốn trả lại máy tính",
+            "Muốn mua máy tính"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "还 bổ sung dự định mua máy tính bên cạnh dự định mua điện thoại; 想 không khẳng định đã thực hiện."
+        },
+        {
+          "id": "hsk1-grammar-partial-27-q-2",
+          "exampleId": "hsk1-grammar-partial-27-ex-2",
+          "promptVi": "Vế sau bổ sung khả năng nào của chị gái?",
+          "optionsVi": [
+            "Biết đọc chữ Hán",
+            "Biết viết chữ Hán",
+            "Đang viết chữ Hán"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "会写汉字 nêu khả năng viết; không chỉ khả năng đọc và không khẳng định chị đang viết."
+        },
+        {
+          "id": "hsk1-grammar-partial-27-q-3",
+          "exampleId": "hsk1-grammar-partial-27-ex-3",
+          "promptVi": "还 ở đây biểu thị điều gì?",
+          "optionsVi": [
+            "Có thêm một thông tin về gia đình",
+            "Trả lại một vật",
+            "Hành động đang tiếp diễn"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "还 là hái bổ sung ý; không phải huán."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-28",
+      "title": "Tiếp diễn với 在 hoặc 正在",
+      "focus": "进行态（1）",
+      "reverseId": "R1-388-06",
+      "targets": [
+        "……在/正在+动词"
+      ],
+      "goal": "Nhận diện 在/正在 trước động từ trong lời kể một hành động đang diễn ra, không có 呢.",
+      "pattern": "S + 在/正在 + V (+ O)。",
+      "explanation": "在 hoặc 正在 đặt trước hành động để biểu đạt hành động đang diễn ra tại thời điểm quy chiếu. Trong lô này, ngữ cảnh là hiện tại. 正在 có thể nhấn vào việc đang thực hiện. Không coi cấu trúc là biến đổi hình thái của động từ hay một dấu hiệu chỉ thời hiện tại.",
+      "pitfall": "Phân biệt 在 trước động từ hành động với 在 đứng trước cụm chỉ địa điểm hoặc dùng làm động từ chỉ vị trí. Không thêm 正 độc lập vào mẫu đề cương này. Không áp dụng tiếp diễn một cách máy móc cho mọi động từ.",
+      "remaining": "Chưa luyện phủ định, câu hỏi và thời điểm quy chiếu quá khứ/tương lai; giữ mẫu khẳng định cơ bản.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-28-ex-1",
+          "hanzi": "妹妹在喝水。",
+          "pinyinStandard": "Mèimei zài hē shuǐ.",
+          "contextVi": "Nhìn thấy em gái đang uống nước.",
+          "meaningVi": "Em gái đang uống nước.",
+          "analysisVi": "在 đứng trước 喝, biểu thị việc uống đang diễn ra.",
+          "role": "progressive-zai",
+          "tokens": [
+            {
+              "referenceId": 123,
+              "hanzi": "妹妹",
+              "pinyin": "mèimei"
+            },
+            {
+              "referenceId": 271,
+              "hanzi": "在",
+              "pinyin": "zài"
+            },
+            {
+              "referenceId": 77,
+              "hanzi": "喝",
+              "pinyin": "hē"
+            },
+            {
+              "referenceId": 192,
+              "hanzi": "水",
+              "pinyin": "shuǐ"
+            }
+          ],
+          "split": null,
+          "markers": [
+            {
+              "index": 1,
+              "hanzi": "在"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-28-ex-2",
+          "hanzi": "我们正在学习汉语。",
+          "pinyinStandard": "Wǒmen zhèngzài xuéxí Hànyǔ.",
+          "contextVi": "Trả lời về hoạt động hiện tại của nhóm.",
+          "meaningVi": "Chúng tôi đang học tiếng Trung.",
+          "analysisVi": "正在 đứng trước 学习汉语, cho biết việc học đang diễn ra.",
+          "role": "progressive-zhengzai",
+          "tokens": [
+            {
+              "referenceId": 222,
+              "hanzi": "我们",
+              "pinyin": "wǒmen"
+            },
+            {
+              "referenceId": 286,
+              "hanzi": "正在",
+              "pinyin": "zhèngzài"
+            },
+            {
+              "referenceId": 249,
+              "hanzi": "学习",
+              "pinyin": "xuéxí"
+            },
+            {
+              "referenceId": 69,
+              "hanzi": "汉语",
+              "pinyin": "Hànyǔ"
+            }
+          ],
+          "split": null,
+          "markers": [
+            {
+              "index": 1,
+              "hanzi": "正在"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-28-ex-3",
+          "hanzi": "哥哥正在打电话。",
+          "pinyinStandard": "Gēge zhèngzài dǎ diànhuà.",
+          "contextVi": "Thấy anh trai đang nói qua điện thoại.",
+          "meaningVi": "Anh trai đang gọi điện thoại.",
+          "analysisVi": "正在 đặt trước hành động 打电话. Cả mục từ 打电话 được giữ một token dữ liệu theo nguồn; cách viết Pinyin và tách từ trong văn bản cần kiểm riêng, không coi token là một âm tiết.",
+          "role": "progressive-zhengzai",
+          "tokens": [
+            {
+              "referenceId": 59,
+              "hanzi": "哥哥",
+              "pinyin": "gēge"
+            },
+            {
+              "referenceId": 286,
+              "hanzi": "正在",
+              "pinyin": "zhèngzài"
+            },
+            {
+              "referenceId": 24,
+              "hanzi": "打电话",
+              "pinyin": "dǎ diànhuà"
+            }
+          ],
+          "split": null,
+          "markers": [
+            {
+              "index": 1,
+              "hanzi": "正在"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-28-q-1",
+          "exampleId": "hsk1-grammar-partial-28-ex-1",
+          "promptVi": "在 trong câu này có chức năng nào?",
+          "optionsVi": [
+            "Nêu địa điểm",
+            "Biểu thị đang thực hiện hành động",
+            "Nối hai danh từ"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Sau 在 là 喝水 (hành động), không phải cụm địa điểm."
+        },
+        {
+          "id": "hsk1-grammar-partial-28-q-2",
+          "exampleId": "hsk1-grammar-partial-28-ex-2",
+          "promptVi": "Thành phần nào trực tiếp biểu thị tiếp diễn?",
+          "optionsVi": [
+            "我们",
+            "汉语",
+            "正在"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "正在 là phó từ đứng trước động từ 学习."
+        },
+        {
+          "id": "hsk1-grammar-partial-28-q-3",
+          "exampleId": "hsk1-grammar-partial-28-ex-3",
+          "promptVi": "哥哥正在打电话 cho biết điều gì tại thời điểm đang nói?",
+          "optionsVi": [
+            "Đang gọi điện thoại",
+            "Anh trai đã gọi điện xong",
+            "Anh trai sắp gọi điện"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "正在 cho biết cuộc gọi đang diễn ra, không khẳng định đã hoàn thành hoặc chỉ sắp diễn ra."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-29",
+      "title": "Tiếp diễn với 在/正在…呢",
+      "focus": "进行态（2）",
+      "reverseId": "R1-388-07",
+      "targets": [
+        "……在/正在+动词……+呢"
+      ],
+      "goal": "Nhận diện kết hợp phó từ trước động từ và trợ từ cuối câu, dùng trong lời kể đang diễn ra.",
+      "pattern": "S + 在/正在 + V (+ O) + 呢。",
+      "explanation": "在/正在 trực tiếp biểu thị tiếp diễn trong các mẫu này; 呢 cuối câu cho thấy tình huống đang được nhắc tới vẫn diễn ra và góp sắc thái hội thoại. Không nhất thiết phải dịch 呢 thành một từ riêng trong tiếng Việt. Đây là lời kể, không phải câu hỏi chỉ vì có 呢.",
+      "pitfall": "Không tự thêm dấu hỏi chỉ vì có 呢, hoặc đưa 呢 lên trước động từ. Không suy rằng mọi câu có 呢 đều là câu tiếp diễn. Chỉ luyện cấu trúc được ghi ở đề cương, không thêm 正.",
+      "remaining": "Cần thêm mẫu hội thoại nhiều lượt, ngữ điệu và audio; phân biệt 呢 hỏi tiếp với 呢 trong lời kể.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-29-ex-1",
+          "hanzi": "她在看电影呢。",
+          "pinyinStandard": "Tā zài kàn diànyǐng ne.",
+          "contextVi": "Nói cho người hỏi biết cô ấy đang xem phim.",
+          "meaningVi": "Cô ấy đang xem phim.",
+          "analysisVi": "在 trực tiếp chỉ tiếp diễn; 呢 ở cuối lời kể nhấn tình huống hiện thời.",
+          "role": "progressive-zai-ne",
+          "tokens": [
+            {
+              "referenceId": 202,
+              "hanzi": "她",
+              "pinyin": "tā"
+            },
+            {
+              "referenceId": 271,
+              "hanzi": "在",
+              "pinyin": "zài"
+            },
+            {
+              "referenceId": 99,
+              "hanzi": "看",
+              "pinyin": "kàn"
+            },
+            {
+              "referenceId": 38,
+              "hanzi": "电影",
+              "pinyin": "diànyǐng"
+            },
+            {
+              "referenceId": 144,
+              "hanzi": "呢",
+              "pinyin": "ne"
+            }
+          ],
+          "split": null,
+          "markers": [
+            {
+              "index": 1,
+              "hanzi": "在"
+            },
+            {
+              "index": 4,
+              "hanzi": "呢"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-29-ex-2",
+          "hanzi": "弟弟正在吃包子呢。",
+          "pinyinStandard": "Dìdi zhèngzài chī bāozi ne.",
+          "contextVi": "Báo cho người khác biết em trai đang ăn.",
+          "meaningVi": "Em trai đang ăn bánh bao.",
+          "analysisVi": "正在 trực tiếp biểu thị việc ăn đang diễn ra; 呢 đứng cuối.",
+          "role": "progressive-zhengzai-ne",
+          "tokens": [
+            {
+              "referenceId": 32,
+              "hanzi": "弟弟",
+              "pinyin": "dìdi"
+            },
+            {
+              "referenceId": 286,
+              "hanzi": "正在",
+              "pinyin": "zhèngzài"
+            },
+            {
+              "referenceId": 21,
+              "hanzi": "吃",
+              "pinyin": "chī"
+            },
+            {
+              "referenceId": 8,
+              "hanzi": "包子",
+              "pinyin": "bāozi"
+            },
+            {
+              "referenceId": 144,
+              "hanzi": "呢",
+              "pinyin": "ne"
+            }
+          ],
+          "split": null,
+          "markers": [
+            {
+              "index": 1,
+              "hanzi": "正在"
+            },
+            {
+              "index": 4,
+              "hanzi": "呢"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-29-ex-3",
+          "hanzi": "我正在写汉字呢。",
+          "pinyinStandard": "Wǒ zhèngzài xiě Hànzì ne.",
+          "contextVi": "Trả lời người đang hỏi bạn làm gì.",
+          "meaningVi": "Tôi đang viết chữ Hán.",
+          "analysisVi": "正在 đứng trước 写汉字, 呢 đứng cuối câu. 写汉字 là phần hành động, không phải toàn bộ vị ngữ trong mọi cách phân tích.",
+          "role": "progressive-zhengzai-ne",
+          "tokens": [
+            {
+              "referenceId": 221,
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "referenceId": 286,
+              "hanzi": "正在",
+              "pinyin": "zhèngzài"
+            },
+            {
+              "referenceId": 240,
+              "hanzi": "写",
+              "pinyin": "xiě"
+            },
+            {
+              "referenceId": 70,
+              "hanzi": "汉字",
+              "pinyin": "Hànzì"
+            },
+            {
+              "referenceId": 144,
+              "hanzi": "呢",
+              "pinyin": "ne"
+            }
+          ],
+          "split": null,
+          "markers": [
+            {
+              "index": 1,
+              "hanzi": "正在"
+            },
+            {
+              "index": 4,
+              "hanzi": "呢"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-29-q-1",
+          "exampleId": "hsk1-grammar-partial-29-ex-1",
+          "promptVi": "在 và 呢 xuất hiện ở đâu?",
+          "optionsVi": [
+            "在 trước động từ, 呢 cuối câu",
+            "Cả hai trước động từ",
+            "Cả hai sau tân ngữ"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Cấu trúc 在看电影呢 có 在 trước 看 và 呢 sau 电影."
+        },
+        {
+          "id": "hsk1-grammar-partial-29-q-2",
+          "exampleId": "hsk1-grammar-partial-29-ex-2",
+          "promptVi": "Khi nói 弟弟正在吃包子呢 để trả lời về hoạt động hiện tại, 呢 có vai trò gì?",
+          "optionsVi": [
+            "Đặt câu hỏi về món ăn",
+            "Đánh dấu việc ăn đã kết thúc",
+            "Nhấn tình huống đang diễn ra"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "正在 biểu thị tiếp diễn; 呢 góp sắc thái của lời kể về tình huống đang diễn ra."
+        },
+        {
+          "id": "hsk1-grammar-partial-29-q-3",
+          "exampleId": "hsk1-grammar-partial-29-ex-3",
+          "promptVi": "Câu trên là lời kể về điều gì?",
+          "optionsVi": [
+            "Tôi không viết chữ Hán",
+            "Tôi đang viết chữ Hán",
+            "Tôi đã viết xong chữ Hán"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Động từ 写 có 正在 trước và 呢 cuối câu, nêu hành động hiện thời."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-30",
+      "title": "Tiếp diễn chỉ dùng 呢 cuối câu",
+      "focus": "进行态（3）",
+      "reverseId": "R1-388-08",
+      "targets": [
+        "……呢"
+      ],
+      "goal": "Nhận diện lời kể hành động đang diễn ra chỉ có 呢 cuối câu trong ngữ cảnh rõ ràng.",
+      "pattern": "S + V (+ O) + 呢。 (ngữ cảnh đang hỏi/miêu tả hoạt động)",
+      "explanation": "Trong lời đáp về hoạt động hiện thời, mẫu S + V (+ O) + 呢 có thể diễn đạt hành động đang xảy ra dù không có 在/正在. Chính hành động và ngữ cảnh giúp xác định cách hiểu này. 呢 còn có những chức năng khác; không phải dấu hiệu tiếp diễn bắt buộc hay duy nhất.",
+      "pitfall": "Không biến mọi câu có 呢 thành câu tiếp diễn; cụm danh từ + 呢 trong câu hỏi có thể hỏi tiếp hoặc hỏi vị trí. Không suy mọi câu có động từ + 呢 đều chỉ thời hiện tại nếu thiếu ngữ cảnh.",
+      "remaining": "Cần luyện đối chiếu với câu hỏi 呢 và các ngữ cảnh khác, xác minh ngữ điệu bằng audio thật.",
+      "status": "draft",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-30-ex-1",
+          "hanzi": "妈妈看电视呢。",
+          "pinyinStandard": "Māma kàn diànshì ne.",
+          "contextVi": "Trả lời câu hỏi mẹ đang làm gì lúc này.",
+          "meaningVi": "Mẹ đang xem tivi.",
+          "analysisVi": "看电视 là hành động; 呢 cuối câu, cùng ngữ cảnh trả lời, cho phép hiểu tiếp diễn.",
+          "role": "progressive-ne-only",
+          "tokens": [
+            {
+              "referenceId": 114,
+              "hanzi": "妈妈",
+              "pinyin": "māma"
+            },
+            {
+              "referenceId": 99,
+              "hanzi": "看",
+              "pinyin": "kàn"
+            },
+            {
+              "referenceId": 37,
+              "hanzi": "电视",
+              "pinyin": "diànshì"
+            },
+            {
+              "referenceId": 144,
+              "hanzi": "呢",
+              "pinyin": "ne"
+            }
+          ],
+          "split": null,
+          "markers": [
+            {
+              "index": 3,
+              "hanzi": "呢"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-30-ex-2",
+          "hanzi": "爸爸打电话呢。",
+          "pinyinStandard": "Bàba dǎ diànhuà ne.",
+          "contextVi": "Trả lời câu hỏi bố đang làm gì ngay lúc nói, trong tình huống đang gọi điện.",
+          "meaningVi": "Bố đang gọi điện thoại.",
+          "analysisVi": "Không có 在/正在; 呢 cuối lời kể và ngữ cảnh cho biết việc gọi điện đang diễn ra.",
+          "role": "progressive-ne-only",
+          "tokens": [
+            {
+              "referenceId": 3,
+              "hanzi": "爸爸",
+              "pinyin": "bàba"
+            },
+            {
+              "referenceId": 24,
+              "hanzi": "打电话",
+              "pinyin": "dǎ diànhuà"
+            },
+            {
+              "referenceId": 144,
+              "hanzi": "呢",
+              "pinyin": "ne"
+            }
+          ],
+          "split": null,
+          "markers": [
+            {
+              "index": 2,
+              "hanzi": "呢"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-30-ex-3",
+          "hanzi": "他们唱歌呢。",
+          "pinyinStandard": "Tāmen chàng gē ne.",
+          "contextVi": "Nghe thấy họ đang hát và nói cho bạn biết.",
+          "meaningVi": "Họ đang hát.",
+          "analysisVi": "唱歌 nêu hoạt động; 呢 kết hợp với ngữ cảnh hiện tại, không phải từ để hỏi.",
+          "role": "progressive-ne-only",
+          "tokens": [
+            {
+              "referenceId": 203,
+              "hanzi": "他们",
+              "pinyin": "tāmen"
+            },
+            {
+              "referenceId": 18,
+              "hanzi": "唱",
+              "pinyin": "chàng"
+            },
+            {
+              "referenceId": 58,
+              "hanzi": "歌",
+              "pinyin": "gē"
+            },
+            {
+              "referenceId": 144,
+              "hanzi": "呢",
+              "pinyin": "ne"
+            }
+          ],
+          "split": null,
+          "markers": [
+            {
+              "index": 3,
+              "hanzi": "呢"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-30-q-1",
+          "exampleId": "hsk1-grammar-partial-30-ex-1",
+          "promptVi": "Trong ngữ cảnh này, câu diễn đạt điều gì?",
+          "optionsVi": [
+            "Mẹ muốn mua tivi",
+            "Hỏi tivi ở đâu",
+            "Mẹ đang xem tivi"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "Câu kể về hoạt động hiện thời của mẹ, không phải câu hỏi vị trí."
+        },
+        {
+          "id": "hsk1-grammar-partial-30-q-2",
+          "exampleId": "hsk1-grammar-partial-30-ex-2",
+          "promptVi": "Trong 爸爸打电话呢, từ nào là trợ từ ngữ khí đứng cuối lời kể?",
+          "optionsVi": [
+            "呢",
+            "爸爸",
+            "打电话"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "呢 là trợ từ cuối câu; 打电话 là hành động, không phải trợ từ."
+        },
+        {
+          "id": "hsk1-grammar-partial-30-q-3",
+          "exampleId": "hsk1-grammar-partial-30-ex-3",
+          "promptVi": "Với ngữ cảnh nghe thấy họ hát ngay lúc nói, vì sao 他们唱歌呢 được hiểu là tiếp diễn?",
+          "optionsVi": [
+            "Vì 呢 đánh dấu hành động đã xong",
+            "Vì lời kể hành động có 呢 và ngữ cảnh đang xảy ra",
+            "Vì mọi câu có 呢 đều biểu thị tiếp diễn"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Nghĩa tiếp diễn được xác định từ cả câu và ngữ cảnh; 呢 không luôn đồng nghĩa với đang."
+        }
+      ]
+    }
+  ]
+}

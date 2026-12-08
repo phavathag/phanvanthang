@@ -1,0 +1,16 @@
+PHAN VĂN THẮNG — HSK 1 | CT03B & CT04
+Revision 4 — bổ sung quy trình thực hành 2026-12-08
+Đã nhận phản biện văn bản AI; chưa nhập, chưa phê duyệt, không chấm điểm.
+
+1. CHUẨN BỊ
+Người tổ chức giữ bộ ZIP và chọn một thẻ A–H. Người hỏi chỉ nhận phiếu hỏi của hoạt động; người đáp chỉ nhận một thẻ cùng hoạt động. Không cho người hỏi xem mã thẻ, bảng tổ hợp, dữ kiện riêng hoặc câu mẫu. Hai vai cùng biết quy ước tình huống. Không gửi toàn bộ ZIP cho người hỏi.
+CT04: mở hoặc in SO-DO-QUY-CHIEU-CT04.html, đặt giữa hai vai. Cùng thống nhất hai ô 这儿 / 那儿. Sơ đồ chung không ghi tên nơi hoặc kích thước trước và trong lượt hỏi; các dữ kiện chỉ nằm trên thẻ người đáp. Nếu chưa thống nhất điểm quy chiếu, dừng để làm rõ.
+
+2. THỰC HÀNH
+Hỏi theo thứ tự Q1 → Q2 → Q3 → Q4, không tráo câu. CT03B: Q1 và Q2 hỏi đủ buổi và giờ; chỉ hỏi Q3 sau khi đã thử trả lời Q2. Q3 xác nhận, Q4 luyện mẫu với môn học đã biết. Nếu Q2 chưa trả lời được, cho phép thử lại hoặc mở gợi ý phù hợp, không dùng Q3 làm đường tắt rồi tính là truy hồi độc lập. CT04: Q1, Q3, Q4 truy hồi; Q2 xác nhận vị trí đối bổ. Người hỏi ghi dữ kiện nghe được trên phiếu riêng, không nhìn thẻ hoặc điền thông tin lên sơ đồ chung trong lượt hỏi.
+Nếu cần gợi ý, chỉ mở gợi ý đúng vai và ghi nhận việc dùng gợi ý. Sau khi kết thúc lượt thử mới mở câu mẫu đúng thẻ. So sánh dữ kiện và cách diễn đạt; không bắt buộc giống nguyên văn, không tính điểm hoặc cấp độ HSK. Có thể đổi vai, chọn thẻ khác, nhưng không công khai toàn bộ tổ hợp cho người đang truy hồi.
+
+3. PHẠM VI VÀ QUAN SÁT
+CT03B có 8/16 cặp giờ; khi biết giờ một ngày còn 2 khả năng cho ngày kia, không độc lập hoàn toàn. Khi biết giờ thứ Hai và có/không có tiết sáng thứ Ba, chỉ còn 1 khả năng của giờ thứ Ba. Thứ tự cố định là biện pháp tổ chức, không xóa quan hệ toán học này. CT04 đủ 8 tổ hợp vị trí trường/kích thước hai nơi; biết vị trí một nơi xác định vị trí kia, nhưng không xác định kích thước nơi kia.
+Phiếu QUAN-SAT-LUOT-THU.txt là mẫu trống, không phải bằng chứng thử nghiệm. Chỉ ghi nhận sự kiện thực sự quan sát; không ghi tên, tài khoản, dữ liệu cá nhân hoặc âm thanh. Nếu học một mình, chỉ ghi là tự luyện, không gọi là kiểm định nghe/hỏi đáp hai vai.
+52 phiếu nội dung R4 giữ nguyên từng byte; dòng trạng thái cũ trong phiếu là dấu mốc tại lúc xuất. Bổ sung này không phải sửa thẻ/câu hỏi/câu mẫu hoặc phê duyệt bản R4. Chưa có nghiệm thu triển khai, phát âm, thiết bị, quyền sử dụng học liệu hay hiệu quả sư phạm thực nghiệm.

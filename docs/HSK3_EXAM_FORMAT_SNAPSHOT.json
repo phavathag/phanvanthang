@@ -1,0 +1,204 @@
+{
+  "format": "pvt-hsk3-exam-format-snapshot-v1",
+  "observedOn": "2026-12-04",
+  "status": "DRAFT / NOT APPROVED",
+  "sourceScope": "indexed-official-website-tables-not-sample-verified",
+  "syllabusPublication": "2025-11",
+  "syllabusImplementation": "2026-07",
+  "announcedLaunch": "2026-12-13",
+  "announcementUrl": "https://admin.chinesetest.cn/gonewcontent.do?id=51336724",
+  "levels": [
+    {
+      "level": "1",
+      "main": {
+        "listening": 20,
+        "reading": 20
+      },
+      "minutes": 35,
+      "maximum": 200,
+      "oral": null,
+      "reference": {
+        "listening": 15,
+        "reading": 15,
+        "speaking": 5
+      },
+      "referenceMinutes": 40,
+      "sourceUrl": "https://www.chinesetest.cn/HSK/1",
+      "oralSourceUrl": null,
+      "referenceExams": 3,
+      "referenceMaximum": 100,
+      "minutesApproximate": false,
+      "oralMinutesIncludePreparation": null,
+      "referenceSource": "hsk3_hsk1_mock_exams.json"
+    },
+    {
+      "level": "2",
+      "main": {
+        "listening": 25,
+        "reading": 25,
+        "writing": 10
+      },
+      "minutes": 55,
+      "maximum": 300,
+      "oral": null,
+      "reference": {
+        "listening": 15,
+        "reading": 15,
+        "writing": 5,
+        "speaking": 5
+      },
+      "referenceMinutes": 50,
+      "sourceUrl": "https://www.chinesetest.cn/HSK/2",
+      "oralSourceUrl": null,
+      "referenceExams": 3,
+      "referenceMaximum": 100,
+      "minutesApproximate": false,
+      "oralMinutesIncludePreparation": null,
+      "referenceSource": "hsk3_hsk2_mock_exams.json"
+    },
+    {
+      "level": "3",
+      "main": {
+        "listening": 30,
+        "reading": 30,
+        "writing": 10
+      },
+      "minutes": 78,
+      "maximum": 300,
+      "oral": {
+        "questions": 15,
+        "minutes": 15,
+        "maximum": 100
+      },
+      "reference": {
+        "listening": 15,
+        "reading": 15,
+        "writing": 6,
+        "speaking": 5
+      },
+      "referenceMinutes": 60,
+      "sourceUrl": "https://www.chinesetest.cn/HSK/3",
+      "oralSourceUrl": "https://www.chinesetest.cn/HSKK/1",
+      "referenceExams": 3,
+      "referenceMaximum": 100,
+      "minutesApproximate": false,
+      "oralMinutesIncludePreparation": true,
+      "referenceSource": "hsk3_hsk3_mock_exams.json"
+    },
+    {
+      "level": "4",
+      "main": {
+        "listening": 32,
+        "reading": 32,
+        "writing": 6
+      },
+      "minutes": 80,
+      "maximum": 300,
+      "oral": {
+        "questions": 5,
+        "minutes": 20,
+        "maximum": 100
+      },
+      "reference": {
+        "listening": 15,
+        "reading": 15,
+        "writing": 7,
+        "speaking": 5
+      },
+      "referenceMinutes": 70,
+      "sourceUrl": "https://www.chinesetest.cn/HSK/4",
+      "oralSourceUrl": "https://www.chinesetest.cn/HSKK/2",
+      "referenceExams": 3,
+      "referenceMaximum": 100,
+      "minutesApproximate": false,
+      "oralMinutesIncludePreparation": true,
+      "referenceSource": "hsk3_hsk4_mock_exams.json"
+    },
+    {
+      "level": "5",
+      "main": {
+        "listening": 35,
+        "reading": 35,
+        "writing": 2
+      },
+      "minutes": 105,
+      "maximum": 300,
+      "oral": {
+        "questions": 5,
+        "minutes": 23,
+        "maximum": 100
+      },
+      "reference": {
+        "listening": 15,
+        "reading": 15,
+        "writing": 7,
+        "speaking": 5
+      },
+      "referenceMinutes": 80,
+      "sourceUrl": "https://www.chinesetest.cn/HSK/5",
+      "oralSourceUrl": "https://www.chinesetest.cn/HSKK/3",
+      "referenceExams": 3,
+      "referenceMaximum": 100,
+      "minutesApproximate": false,
+      "oralMinutesIncludePreparation": true,
+      "referenceSource": "hsk3_hsk5_mock_exams.json"
+    },
+    {
+      "level": "6",
+      "main": {
+        "listening": 40,
+        "reading": 40,
+        "writing": 2
+      },
+      "minutes": 120,
+      "maximum": 300,
+      "oral": {
+        "questions": 5,
+        "minutes": 23,
+        "maximum": 100
+      },
+      "reference": {
+        "listening": 15,
+        "reading": 15,
+        "writing": 6,
+        "speaking": 5
+      },
+      "referenceMinutes": 90,
+      "sourceUrl": "https://www.chinesetest.cn/HSK/6",
+      "oralSourceUrl": "https://www.chinesetest.cn/HSKK/4",
+      "referenceExams": 3,
+      "referenceMaximum": 100,
+      "minutesApproximate": false,
+      "oralMinutesIncludePreparation": true,
+      "referenceSource": "hsk3_hsk6_mock_exams.json"
+    },
+    {
+      "level": "7-9",
+      "main": {
+        "listening": 40,
+        "reading": 40,
+        "writing": 2,
+        "translation": 4,
+        "speaking": 5
+      },
+      "minutes": 200,
+      "maximum": null,
+      "oral": null,
+      "reference": {
+        "listening": 10,
+        "reading": 9,
+        "writing": 3,
+        "translation": 3,
+        "speaking": 5
+      },
+      "referenceMinutes": 120,
+      "sourceUrl": "https://www.chinesetest.cn/HSK/7-9",
+      "oralSourceUrl": null,
+      "referenceExams": 3,
+      "referenceMaximum": 100,
+      "minutesApproximate": true,
+      "oralMinutesIncludePreparation": null,
+      "referenceSource": "hsk3_hsk7_9_mock_exams.json"
+    }
+  ]
+}

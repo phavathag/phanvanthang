@@ -1,0 +1,797 @@
+{
+  "format": "pvt-hsk1-grammar-partial-batch-v1",
+  "batch": "01",
+  "status": "draft-not-approved",
+  "ordinalPolicy": "reference-id-only",
+  "source": {
+    "pdfPage": 386,
+    "grammarReferenceSha256": "909a72c19944b6d3bffa1b756d550eddace32e6d0a768b2c8a834afefc5e90b5",
+    "referenceProjectionSha256": "7a12a734d029131938501395acda8748d7b08ea58d91d378447aefe83acf7466"
+  },
+  "units": [
+    {
+      "id": "hsk1-grammar-partial-01",
+      "reverseId": "R1-386-03",
+      "status": "draft",
+      "title": "Hậu tố phương vị 边",
+      "focus": "—边",
+      "targets": [
+        "这边",
+        "那边",
+        "外边"
+      ],
+      "goal": "Nhận diện các từ chỉ nơi chốn kết hợp với 边 trong phạm vi HSK1.",
+      "pattern": "这/那/外 + 边 (các từ đã học); 在 + nơi chốn; nơi chốn + 有 + sự vật.",
+      "explanation": "这边 và 那边 chỉ phía này/phía kia; 外边 chỉ bên ngoài. Trong các ví dụ, chúng dùng làm mốc nơi chốn. 边 còn có nghĩa danh từ riêng; bài này không mở rộng mọi tổ hợp phương vị.",
+      "pitfall": "Không mặc định mọi từ có 边 đều đọc thanh nhẹ. Nguồn dự án ghi zhèbiān, nàbiān, wàibian; CC-CEDICT ghi zhèbiān, nàbian, wàibian. Giữ Pinyin từ vựng theo nguồn dự án, chưa kiểm giọng nói; không chấm thanh điệu. Không nhập 面/左/右/旁 theo G05 vào phần này.",
+      "remaining": "Chưa rà toàn bộ kết hợp 边 hoặc danh từ phương vị R1-386-04; chỉ bổ sung 3 từ địa điểm.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-01-ex-1",
+          "hanzi": "这边有商店，那边有医院。",
+          "pinyinStandard": "Zhèbiān yǒu shāngdiàn, nàbiān yǒu yīyuàn.",
+          "meaningVi": "Phía bên này có cửa hàng, phía bên kia có bệnh viện.",
+          "analysisVi": "Hai mốc nơi chốn khác nhau, mỗi vế giới thiệu một địa điểm.",
+          "tokens": [
+            {
+              "hanzi": "这边",
+              "referenceId": 280,
+              "pinyin": "zhèbiān"
+            },
+            {
+              "hanzi": "有",
+              "referenceId": 263,
+              "pinyin": "yǒu"
+            },
+            {
+              "hanzi": "商店",
+              "referenceId": 174,
+              "pinyin": "shāngdiàn"
+            },
+            {
+              "hanzi": "那边",
+              "referenceId": 137,
+              "pinyin": "nàbiān"
+            },
+            {
+              "hanzi": "有",
+              "referenceId": 263,
+              "pinyin": "yǒu"
+            },
+            {
+              "hanzi": "医院",
+              "referenceId": 257,
+              "pinyin": "yīyuàn"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-01-ex-2",
+          "hanzi": "猫在外边。",
+          "pinyinStandard": "Māo zài wàibian.",
+          "meaningVi": "Con mèo ở bên ngoài.",
+          "analysisVi": "外边 là nơi chốn đứng sau 在.",
+          "tokens": [
+            {
+              "hanzi": "猫",
+              "referenceId": 119,
+              "pinyin": "māo"
+            },
+            {
+              "hanzi": "在",
+              "referenceId": 271,
+              "pinyin": "zài"
+            },
+            {
+              "hanzi": "外边",
+              "referenceId": 213,
+              "pinyin": "wàibian"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-01-q-1",
+          "exampleId": "hsk1-grammar-partial-01-ex-1",
+          "promptVi": "Bệnh viện ở phía nào theo lời người nói?",
+          "optionsVi": [
+            "Phía bên kia",
+            "Phía bên này",
+            "Không nói đến bệnh viện"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "那边有医院 cho biết bệnh viện ở phía bên kia."
+        },
+        {
+          "id": "hsk1-grammar-partial-01-q-2",
+          "exampleId": "hsk1-grammar-partial-01-ex-2",
+          "promptVi": "外边 trong câu chỉ nơi chốn nào?",
+          "optionsVi": [
+            "Bên trong",
+            "Bên ngoài",
+            "Trên bàn"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "外边 chỉ bên ngoài; trong câu là nơi con mèo đang ở."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-02",
+      "reverseId": "R1-386-07",
+      "status": "draft",
+      "title": "Đại từ nghi vấn 哪些",
+      "focus": "哪些",
+      "targets": [
+        "哪些"
+      ],
+      "goal": "Hỏi lựa chọn một số người hoặc vật trong tập hợp.",
+      "pattern": "Chủ ngữ + động từ + 哪些 + danh từ？",
+      "explanation": "哪些 hỏi những người/vật nào trong một nhóm. Trong mẫu này đứng trước danh từ, không thêm lượng từ 个 sau 哪些. Người trả lời có thể chỉ ra một hoặc nhiều mục phù hợp; câu hỏi không tự xác định số lượng chính xác.",
+      "pitfall": "Phân biệt với 哪 + lượng từ + danh từ và 多少 hỏi số lượng. Không chấm câu trả lời tự do theo một danh sách cố định; tránh quy tắc tuyệt đối rằng 几 luôn dưới 10 hoặc mọi câu hỏi ở cuối đều sai.",
+      "remaining": "Chỉ bổ sung 哪些; các mục 多/几/多少/哪/哪儿/哪里/什么/谁/怎么/怎么样 và chức năng khác vẫn cần rà riêng.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-02-ex-1",
+          "hanzi": "你喜欢哪些水果？",
+          "pinyinStandard": "Nǐ xǐhuan nǎxiē shuǐguǒ?",
+          "meaningVi": "Bạn thích những loại trái cây nào?",
+          "analysisVi": "哪些水果 hỏi lựa chọn loại trái cây.",
+          "tokens": [
+            {
+              "hanzi": "你",
+              "referenceId": 146,
+              "pinyin": "nǐ"
+            },
+            {
+              "hanzi": "喜欢",
+              "referenceId": 225,
+              "pinyin": "xǐhuan"
+            },
+            {
+              "hanzi": "哪些",
+              "referenceId": 135,
+              "pinyin": "nǎxiē"
+            },
+            {
+              "hanzi": "水果",
+              "referenceId": 193,
+              "pinyin": "shuǐguǒ"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-02-ex-2",
+          "hanzi": "你想买哪些书？",
+          "pinyinStandard": "Nǐ xiǎng mǎi nǎxiē shū?",
+          "meaningVi": "Bạn muốn mua những quyển sách nào?",
+          "analysisVi": "哪些书 là đối tượng được hỏi trong kế hoạch mua.",
+          "tokens": [
+            {
+              "hanzi": "你",
+              "referenceId": 146,
+              "pinyin": "nǐ"
+            },
+            {
+              "hanzi": "想",
+              "referenceId": 233,
+              "pinyin": "xiǎng"
+            },
+            {
+              "hanzi": "买",
+              "referenceId": 116,
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "哪些",
+              "referenceId": 135,
+              "pinyin": "nǎxiē"
+            },
+            {
+              "hanzi": "书",
+              "referenceId": 190,
+              "pinyin": "shū"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-02-q-1",
+          "exampleId": "hsk1-grammar-partial-02-ex-1",
+          "promptVi": "Người nói muốn biết điều gì?",
+          "optionsVi": [
+            "Số lượng trái cây",
+            "Giá trái cây",
+            "Những loại trái cây người nghe thích"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "哪些 hỏi các loại/mục nào, không trực tiếp hỏi số lượng."
+        },
+        {
+          "id": "hsk1-grammar-partial-02-q-2",
+          "exampleId": "hsk1-grammar-partial-02-ex-2",
+          "promptVi": "Người nói hỏi về đối tượng nào?",
+          "optionsVi": [
+            "Những quyển sách muốn mua",
+            "Nơi mua sách",
+            "Thời gian mua sách"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "哪些书 là những quyển sách nào."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-03",
+      "reverseId": "R1-386-08",
+      "status": "draft",
+      "title": "Đại từ nhân xưng bổ sung",
+      "focus": "人称代词",
+      "targets": [
+        "她们",
+        "它",
+        "它们",
+        "大家"
+      ],
+      "goal": "Phân biệt đại từ số ít/số nhiều theo đối tượng được nhắc tới và dùng 大家 để chỉ mọi người trong nhóm.",
+      "pattern": "她们/它/它们/大家 + vị ngữ; đối tượng 它/它们 cần rõ từ tình huống hoặc lời nói trước.",
+      "explanation": "她们 chỉ nhóm nữ trong ngữ cảnh; 它 chỉ một động vật hoặc sự vật; 它们 chỉ nhiều động vật hoặc sự vật; 大家 ở đây chỉ mọi người trong nhóm. 他/她/它 và các dạng số nhiều đồng âm trong tiếng Phổ thông nhưng khác chữ và phạm vi tham chiếu. Không bắt buộc phải nhắc lại danh từ trước đại từ nếu tình huống đã làm rõ đối tượng.",
+      "pitfall": "Không yêu cầu người học xác định giới tính hay người/vật chỉ dựa vào âm tā/tāmen. Dùng ngữ cảnh khi đọc và nghe; không coi hậu tố 们 chỉ xuất hiện ở đại từ người, vì có 它们. Không suy rằng mọi cách dùng 们 đều giống nhau.",
+      "remaining": "Bổ sung bốn mục còn thiếu so với bài G06; chưa thay thế toàn bộ hệ đại từ nhân xưng hoặc rà mọi cách dùng 您/们.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-03-ex-1",
+          "hanzi": "她们是老师。",
+          "pinyinStandard": "Tāmen shì lǎoshī.",
+          "meaningVi": "Họ là giáo viên (nhóm nữ).",
+          "analysisVi": "Chữ 她们 chỉ nhóm nữ trong bài đọc.",
+          "tokens": [
+            {
+              "hanzi": "她们",
+              "referenceId": 205,
+              "pinyin": "tāmen"
+            },
+            {
+              "hanzi": "是",
+              "referenceId": 188,
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "老师",
+              "referenceId": 107,
+              "pinyin": "lǎoshī"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-03-ex-2",
+          "hanzi": "这是我的猫。它很小。",
+          "pinyinStandard": "Zhè shì wǒ de māo. Tā hěn xiǎo.",
+          "meaningVi": "Đây là mèo của tôi. Nó rất nhỏ.",
+          "analysisVi": "它 ở câu sau thay cho 猫 được nhắc trước.",
+          "tokens": [
+            {
+              "hanzi": "这",
+              "referenceId": 279,
+              "pinyin": "zhè"
+            },
+            {
+              "hanzi": "是",
+              "referenceId": 188,
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "的",
+              "referenceId": 30,
+              "pinyin": "de"
+            },
+            {
+              "hanzi": "猫",
+              "referenceId": 119,
+              "pinyin": "māo"
+            },
+            {
+              "hanzi": "它",
+              "referenceId": 201,
+              "pinyin": "tā"
+            },
+            {
+              "hanzi": "很",
+              "referenceId": 79,
+              "pinyin": "hěn"
+            },
+            {
+              "hanzi": "小",
+              "referenceId": 234,
+              "pinyin": "xiǎo"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-03-ex-3",
+          "hanzi": "我有两只狗。它们很小。",
+          "pinyinStandard": "Wǒ yǒu liǎng zhī gǒu. Tāmen hěn xiǎo.",
+          "meaningVi": "Tôi có hai con chó. Chúng rất nhỏ.",
+          "analysisVi": "它们 thay cho hai con chó đã nêu.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "有",
+              "referenceId": 263,
+              "pinyin": "yǒu"
+            },
+            {
+              "hanzi": "两",
+              "referenceId": 111,
+              "pinyin": "liǎng"
+            },
+            {
+              "hanzi": "只",
+              "referenceId": 287,
+              "pinyin": "zhī"
+            },
+            {
+              "hanzi": "狗",
+              "referenceId": 64,
+              "pinyin": "gǒu"
+            },
+            {
+              "hanzi": "它们",
+              "referenceId": 204,
+              "pinyin": "tāmen"
+            },
+            {
+              "hanzi": "很",
+              "referenceId": 79,
+              "pinyin": "hěn"
+            },
+            {
+              "hanzi": "小",
+              "referenceId": 234,
+              "pinyin": "xiǎo"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-03-ex-4",
+          "hanzi": "大家都喝茶。",
+          "pinyinStandard": "Dàjiā dōu hē chá.",
+          "meaningVi": "Mọi người đều uống trà.",
+          "analysisVi": "大家 chỉ mọi người thuộc nhóm đang nói đến.",
+          "tokens": [
+            {
+              "hanzi": "大家",
+              "referenceId": 26,
+              "pinyin": "dàjiā"
+            },
+            {
+              "hanzi": "都",
+              "referenceId": 41,
+              "pinyin": "dōu"
+            },
+            {
+              "hanzi": "喝",
+              "referenceId": 77,
+              "pinyin": "hē"
+            },
+            {
+              "hanzi": "茶",
+              "referenceId": 17,
+              "pinyin": "chá"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-03-q-1",
+          "exampleId": "hsk1-grammar-partial-03-ex-1",
+          "promptVi": "Đại từ viết ở đầu câu chỉ nhóm nào trong ngữ cảnh này?",
+          "optionsVi": [
+            "Một người nữ",
+            "Một nhóm nữ",
+            "Một nhóm đồ vật"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "她们 chỉ nhiều người nữ; âm tāmen cần ngữ cảnh hoặc chữ để phân biệt."
+        },
+        {
+          "id": "hsk1-grammar-partial-03-q-2",
+          "exampleId": "hsk1-grammar-partial-03-ex-2",
+          "promptVi": "Trong hai câu, 它 chỉ đối tượng nào?",
+          "optionsVi": [
+            "Người kể",
+            "Người nghe",
+            "Con mèo"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "Đối tượng được nhắc ngay trước là 猫."
+        },
+        {
+          "id": "hsk1-grammar-partial-03-q-3",
+          "exampleId": "hsk1-grammar-partial-03-ex-3",
+          "promptVi": "它们 đang chỉ ai hoặc vật gì?",
+          "optionsVi": [
+            "Hai con chó",
+            "Hai học sinh",
+            "Một con chó"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "两只狗 cho biết hai con chó; 它们 chỉ chúng."
+        },
+        {
+          "id": "hsk1-grammar-partial-03-q-4",
+          "exampleId": "hsk1-grammar-partial-03-ex-4",
+          "promptVi": "Câu này nói về ai?",
+          "optionsVi": [
+            "Chỉ người kể",
+            "Mọi người trong nhóm",
+            "Chỉ một người nữ"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "大家 chỉ mọi người trong nhóm, 都 biểu thị toàn bộ phạm vi đó."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-04",
+      "reverseId": "R1-386-09",
+      "status": "draft",
+      "title": "Đại từ chỉ thị và chỉ một phần",
+      "focus": "指示代词",
+      "targets": [
+        "这个",
+        "那个",
+        "有的",
+        "有些"
+      ],
+      "goal": "Phân biệt chỉ một đối tượng gần/xa và chỉ một số thành viên trong nhóm.",
+      "pattern": "这个/那个 + danh từ; 有的/有些 + danh từ + vị ngữ.",
+      "explanation": "这个/那个 dùng để chỉ đối tượng cụ thể theo ngữ cảnh gần/xa hoặc đã xác định. 有的 và 有些 trong các mẫu này chỉ một phần trong một tập hợp; lặp 有的 có thể giới thiệu các nhóm hoặc thuộc tính khác nhau, không tự khẳng định nhóm loại trừ nhau hoặc bao phủ hết tập hợp. 有些 cũng có cách dùng chỉ mức độ ở ngữ cảnh khác, không phải mục tiêu của bài.",
+      "pitfall": "Không nói 有的 và 有些 luôn thay được nhau ở mọi cấu trúc. Không thêm 个 sau 这个/那个 trong mẫu danh từ thông thường. Không suy rằng 这/那 lúc nào cũng đo khoảng cách vật lý.",
+      "remaining": "Chỉ bổ sung bốn mục và đối chiếu nhóm; 这/那/这儿/那儿/这里/那里/这些/那些 vẫn cần rà riêng.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-04-ex-1",
+          "hanzi": "有的学生喝茶，有的学生喝水。",
+          "pinyinStandard": "Yǒude xuéshēng hē chá, yǒude xuéshēng hē shuǐ.",
+          "meaningVi": "Có học sinh uống trà, có học sinh uống nước.",
+          "analysisVi": "Hai cụm 有的学生 mô tả các phần trong nhóm học sinh.",
+          "tokens": [
+            {
+              "hanzi": "有的",
+              "referenceId": 264,
+              "pinyin": "yǒude"
+            },
+            {
+              "hanzi": "学生",
+              "referenceId": 248,
+              "pinyin": "xuéshēng"
+            },
+            {
+              "hanzi": "喝",
+              "referenceId": 77,
+              "pinyin": "hē"
+            },
+            {
+              "hanzi": "茶",
+              "referenceId": 17,
+              "pinyin": "chá"
+            },
+            {
+              "hanzi": "有的",
+              "referenceId": 264,
+              "pinyin": "yǒude"
+            },
+            {
+              "hanzi": "学生",
+              "referenceId": 248,
+              "pinyin": "xuéshēng"
+            },
+            {
+              "hanzi": "喝",
+              "referenceId": 77,
+              "pinyin": "hē"
+            },
+            {
+              "hanzi": "水",
+              "referenceId": 192,
+              "pinyin": "shuǐ"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-04-ex-2",
+          "hanzi": "有些学生今天上课。",
+          "pinyinStandard": "Yǒuxiē xuéshēng jīntiān shàngkè.",
+          "meaningVi": "Một số học sinh hôm nay đi học.",
+          "analysisVi": "有些学生 là một số học sinh trong nhóm.",
+          "tokens": [
+            {
+              "hanzi": "有些",
+              "referenceId": 266,
+              "pinyin": "yǒuxiē"
+            },
+            {
+              "hanzi": "学生",
+              "referenceId": 248,
+              "pinyin": "xuéshēng"
+            },
+            {
+              "hanzi": "今天",
+              "referenceId": 94,
+              "pinyin": "jīntiān"
+            },
+            {
+              "hanzi": "上课",
+              "referenceId": 177,
+              "pinyin": "shàngkè"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-04-ex-3",
+          "hanzi": "这个杯子很小，那个杯子很大。",
+          "pinyinStandard": "Zhège bēizi hěn xiǎo, nàge bēizi hěn dà.",
+          "meaningVi": "Cái cốc này rất nhỏ, cái cốc kia rất lớn.",
+          "analysisVi": "这个 và 那个 xác định hai cái cốc đang được chỉ.",
+          "tokens": [
+            {
+              "hanzi": "这个",
+              "referenceId": 281,
+              "pinyin": "zhège"
+            },
+            {
+              "hanzi": "杯子",
+              "referenceId": 9,
+              "pinyin": "bēizi"
+            },
+            {
+              "hanzi": "很",
+              "referenceId": 79,
+              "pinyin": "hěn"
+            },
+            {
+              "hanzi": "小",
+              "referenceId": 234,
+              "pinyin": "xiǎo"
+            },
+            {
+              "hanzi": "那个",
+              "referenceId": 138,
+              "pinyin": "nàge"
+            },
+            {
+              "hanzi": "杯子",
+              "referenceId": 9,
+              "pinyin": "bēizi"
+            },
+            {
+              "hanzi": "很",
+              "referenceId": 79,
+              "pinyin": "hěn"
+            },
+            {
+              "hanzi": "大",
+              "referenceId": 25,
+              "pinyin": "dà"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-04-q-1",
+          "exampleId": "hsk1-grammar-partial-04-ex-1",
+          "promptVi": "Câu trực tiếp nêu điều gì về đồ uống của các học sinh?",
+          "optionsVi": [
+            "Tất cả uống trà",
+            "Tất cả uống nước",
+            "Có người uống trà, có người uống nước"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "Hai vế nêu có học sinh uống trà và có học sinh uống nước; không suy mọi người uống cùng một thứ, hai nhóm không giao nhau hoặc tất cả đã được kể đến."
+        },
+        {
+          "id": "hsk1-grammar-partial-04-q-2",
+          "exampleId": "hsk1-grammar-partial-04-ex-2",
+          "promptVi": "Cụm 有些学生 trực tiếp chỉ phạm vi nào, không suy thêm về các học sinh còn lại?",
+          "optionsVi": [
+            "Một số học sinh",
+            "Tất cả học sinh",
+            "Không có học sinh nào"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "有些 trước 学生 chỉ một phần của nhóm. Câu không cho biết chính xác số người hoặc hoạt động của những người còn lại."
+        },
+        {
+          "id": "hsk1-grammar-partial-04-q-3",
+          "exampleId": "hsk1-grammar-partial-04-ex-3",
+          "promptVi": "Cái cốc nào được miêu tả là lớn?",
+          "optionsVi": [
+            "Cái cốc này",
+            "Cái cốc kia",
+            "Cả hai cái cốc"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "那个杯子 rất lớn; 这个杯子 rất nhỏ."
+        }
+      ]
+    },
+    {
+      "id": "hsk1-grammar-partial-05",
+      "reverseId": "R1-386-11",
+      "status": "draft",
+      "title": "Danh lượng từ chuyên dụng 家、件、只",
+      "focus": "专用名量词",
+      "targets": [
+        "家",
+        "件",
+        "只"
+      ],
+      "goal": "Chọn lượng từ phù hợp với cửa hàng/doanh nghiệp, quần áo hoặc động vật trong mẫu cơ bản.",
+      "pattern": "Số từ + lượng từ + danh từ.",
+      "explanation": "家 đếm cơ sở kinh doanh trong mẫu 一家书店; 件 dùng cho quần áo và một số vật/sự việc; 只 (zhī) dùng cho nhiều loại động vật trong phạm vi mẫu con mèo/con chó. Chọn lượng từ theo danh từ và ngữ cảnh, không chỉ theo bản dịch tiếng Việt.",
+      "pitfall": "Phân biệt 家 lượng từ với 家 danh từ chỉ nhà/gia đình; 只 đọc zhī khi dùng như lượng từ trong bài, không lẫn nghĩa chỉ (zhǐ). Không khẳng định một lượng từ dùng cho mọi vật hoặc phải có lượng từ rời ở mọi biểu thức số. Pinyin mục từ 一 là yī; trong 一家/一只, cách đọc nối thông thường là yì jiā/yì zhī. Chưa nghe audio thật, không chấm biến điệu.",
+      "remaining": "Bổ sung 3/8 lượng từ chuyên dụng trong nhóm này; 本/个/口/块/元 cần rà chức năng riêng, không dạy 岁/天/年 là danh lượng từ trong mục này.",
+      "examples": [
+        {
+          "id": "hsk1-grammar-partial-05-ex-1",
+          "hanzi": "那边有一家书店。",
+          "pinyinStandard": "Nàbiān yǒu yī jiā shūdiàn.",
+          "meaningVi": "Phía bên kia có một hiệu sách.",
+          "analysisVi": "家 đếm cơ sở kinh doanh trong 一家书店.",
+          "tokens": [
+            {
+              "hanzi": "那边",
+              "referenceId": 137,
+              "pinyin": "nàbiān"
+            },
+            {
+              "hanzi": "有",
+              "referenceId": 263,
+              "pinyin": "yǒu"
+            },
+            {
+              "hanzi": "一",
+              "referenceId": 254,
+              "pinyin": "yī"
+            },
+            {
+              "hanzi": "家",
+              "referenceId": 86,
+              "pinyin": "jiā"
+            },
+            {
+              "hanzi": "书店",
+              "referenceId": 191,
+              "pinyin": "shūdiàn"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-05-ex-2",
+          "hanzi": "她买了两件衣服。",
+          "pinyinStandard": "Tā mǎi le liǎng jiàn yīfu.",
+          "meaningVi": "Cô ấy đã mua hai món quần áo.",
+          "analysisVi": "件 là lượng từ đứng giữa 两 và 衣服.",
+          "tokens": [
+            {
+              "hanzi": "她",
+              "referenceId": 202,
+              "pinyin": "tā"
+            },
+            {
+              "hanzi": "买",
+              "referenceId": 116,
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "了",
+              "referenceId": 108,
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "两",
+              "referenceId": 111,
+              "pinyin": "liǎng"
+            },
+            {
+              "hanzi": "件",
+              "referenceId": 89,
+              "pinyin": "jiàn"
+            },
+            {
+              "hanzi": "衣服",
+              "referenceId": 255,
+              "pinyin": "yīfu"
+            }
+          ]
+        },
+        {
+          "id": "hsk1-grammar-partial-05-ex-3",
+          "hanzi": "我有一只猫。",
+          "pinyinStandard": "Wǒ yǒu yī zhī māo.",
+          "meaningVi": "Tôi có một con mèo.",
+          "analysisVi": "只 (zhī) là lượng từ của 猫 trong câu này.",
+          "tokens": [
+            {
+              "hanzi": "我",
+              "referenceId": 221,
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "有",
+              "referenceId": 263,
+              "pinyin": "yǒu"
+            },
+            {
+              "hanzi": "一",
+              "referenceId": 254,
+              "pinyin": "yī"
+            },
+            {
+              "hanzi": "只",
+              "referenceId": 287,
+              "pinyin": "zhī"
+            },
+            {
+              "hanzi": "猫",
+              "referenceId": 119,
+              "pinyin": "māo"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "id": "hsk1-grammar-partial-05-q-1",
+          "exampleId": "hsk1-grammar-partial-05-ex-1",
+          "promptVi": "家 trong 一家书店 dùng để đếm gì?",
+          "optionsVi": [
+            "Sách",
+            "Quần áo",
+            "Cơ sở kinh doanh"
+          ],
+          "correctIndex": 2,
+          "explanationVi": "一家书店 là một hiệu sách, 家 là lượng từ."
+        },
+        {
+          "id": "hsk1-grammar-partial-05-q-2",
+          "exampleId": "hsk1-grammar-partial-05-ex-2",
+          "promptVi": "Trong 两件衣服, lượng từ dùng với 衣服 là gì?",
+          "optionsVi": [
+            "件",
+            "只",
+            "家"
+          ],
+          "correctIndex": 0,
+          "explanationVi": "件 đứng giữa 两 và 衣服 để đếm hai món quần áo; trong mẫu đã học, 只 dùng cho động vật và 家 dùng cho cơ sở kinh doanh."
+        },
+        {
+          "id": "hsk1-grammar-partial-05-q-3",
+          "exampleId": "hsk1-grammar-partial-05-ex-3",
+          "promptVi": "只 trong câu này có chức năng gì?",
+          "optionsVi": [
+            "Phó từ nghĩa chỉ có",
+            "Lượng từ đếm con mèo",
+            "Danh từ chỉ con vật"
+          ],
+          "correctIndex": 1,
+          "explanationVi": "一只猫 gồm số từ, lượng từ và danh từ."
+        }
+      ]
+    }
+  ]
+}
