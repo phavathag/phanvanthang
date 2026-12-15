@@ -1,4 +1,4 @@
-/* pvt-release:ui-67 */
+/* pvt-release:ui-68 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -322,6 +322,7 @@ function applyBackupWorkspace(p,s){
   const node=$('settingsSaveStatus');node.textContent='Cài đặt đã được phục hồi trên thiết bị.';node.classList.toggle('error',false);
 }
 let backupBusy=false;
+let transferController=null;
 let restoringBackup=false,workspaceTimer=null;
 let autoBackupInitialized=false,autoBackupBaseline=null,autoBackupTimer=null,autoBackupError=false,autoBackupRunning=false;
 function flushWorkspaceSave(){
@@ -481,6 +482,7 @@ function restoreLocalBackup(){
 }
 function setBackupBusy(busy){
   backupBusy=busy;
+  transferController?.setBusy(busy);
   $('exportBackup').disabled=busy;$('importBackup').disabled=busy;$('undoBackup').disabled=busy;
   for(const id of ['settingsClose','print','source','speed'])$(id).disabled=busy;
   $('practiceOrderMode').disabled=busy||session?.kind==='group';
@@ -1494,6 +1496,7 @@ function setSettingsOpen(open){
     settingsScreen.showModal();settings.setAttribute('aria-expanded','true');
     $('settingsClose').focus({preventScroll:true});
   }else{
+    transferController?.stopCamera();
     if(settingsScreen.open)settingsScreen.close();
     settings.setAttribute('aria-expanded','false');
   }
@@ -1607,6 +1610,14 @@ try{readStoredFavoriteSnapshot(localStorage.getItem(PREF_KEY))}catch(_){}
 if(startupWorkspace)applyBackupWorkspace(startupWorkspace.preferences,startupWorkspace.state);
 else{activeRestoreId=null;render()}
 updateRecoveryButton();updateLocalBackupStatus();initializeAutoBackup();
+try{
+  transferController=window.PinyinTransfer.mount({
+    capture:captureBackup,parse:raw=>parseBackup(raw,byS),
+    restore:confirmAndRestoreBackup,setBusy:setBackupBusy
+  });
+}catch(_){
+  $('transferSection').hidden=true;
+}
 const initialSettingsScreen=readSettingsScreen();
 $('backupFiles').open=initialSettingsScreen.filesOpen;
 if(initialSettingsScreen.open)setSettingsOpen(true);

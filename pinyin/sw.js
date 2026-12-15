@@ -1,13 +1,13 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const RELEASE='ui-67',SHELL_PREFIX='pvt-pinyin-shell-';
+const RELEASE='ui-68',SHELL_PREFIX='pvt-pinyin-shell-';
 const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
-const CORE=['index.html',...['style.css','data.js','app.js'].map(path=>path+'?v='+RELEASE)];
+const CORE=['index.html',...['style.css','data.js','transfer.js','app.js'].map(path=>path+'?v='+RELEASE)];
 const VERSIONED=new Set(CORE.map(asset));
-const SHELL_FILES=new Set(['style.css','data.js','app.js']);
+const SHELL_FILES=new Set(['style.css','data.js','transfer.js','app.js']);
 
 async function matchesRelease(response,page=false,release=RELEASE){
   if(!response||response.status!==200||response.type==='opaque')return false;

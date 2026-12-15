@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - chuyển dữ liệu QR và mã sao lưu không cần máy chủ (2026-12-15)
+- UI-68: thêm Chuyển dữ liệu giữa thiết bị trong Cài đặt. Mã PVT1 chứa bản chụp v5 đầy đủ (không gồm lịch sử sao lưu, mã nguồn hoặc audio), nén gzip bằng API trình duyệt khi hỗ trợ; chế độ tương thích không nén. QR được tạo và quét cục bộ bằng thư viện MIT/Apache-2.0 đi kèm (QR-LICENSES.txt), không dùng CDN hay máy chủ lưu trữ. Chia QR thành các phần tối đa 650 ký tự, nhận không cần đúng thứ tự, loại phần trùng, không trộn bản chụp khác nhau, kiểm tra CRC và giới hạn giải nén 64 KB. Camera chỉ mở khi người dùng yêu cầu, dừng khi rời Cài đặt/ẩn trang; dùng mã sao chép nếu không có camera. Xác nhận trước khi thay thế dữ liệu; giữ bản dự phòng và lịch sử cục bộ. Không phải đồng bộ liên tục, mã không mã hóa; chỉ chia sẻ giữa thiết bị tin cậy. Service worker lưu thư viện QR để hoạt động ngoại tuyến sau lần tải đầy đủ.
+
 ## Pinyin - sao lưu tự động và lịch sử phục hồi (2026-12-15)
 - UI-67: bật sao lưu tự động cục bộ mặc định, lưu sau 1,2 giây không có thay đổi hoặc khi rời trang; giữ tối đa 10 mốc v5 khác nhau (không trùng nội dung), kiểm tra CRC/kích thước từng mốc, chọn phục hồi chính xác không gộp. F5 không tự tạo mốc mặc định đè lịch sử có sẵn; lỗi lưu giữ lịch sử trước đó, mốc hỏng bị loại khỏi lựa chọn. Giữ mốc thủ công cũ riêng, Hoàn tác và Nhập/Xuất JSON trong mục tùy chọn. Dữ liệu tự động chỉ nằm trên trình duyệt; chưa bật đồng bộ cloud. Đề xuất đồng bộ qua đăng nhập và backend riêng, phiên bản hóa snapshot, kiểm tra xung đột, quyền truy cập theo người dùng và lưu offline. Không đưa khóa bí mật vào GitHub Pages.
 

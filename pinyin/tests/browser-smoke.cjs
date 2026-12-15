@@ -141,7 +141,7 @@ async function main(){
     for(const s of selectedStyles)assert.deepEqual(s,['rgb(245, 230, 198)','rgb(101, 73, 30)','rgb(179, 147, 88)'],'selected Pinyin keeps UI-51 gold');
     const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     for(const s of playerStyles)assert.deepEqual(s,listenStyle,'player function buttons match Listen');
-    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===21&&document.querySelector('#undoBackup').hidden&&document.querySelector('#restoreLocalBackup').disabled&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
+    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===28&&document.querySelector('#undoBackup').hidden&&document.querySelector('#restoreLocalBackup').disabled&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
     const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
     assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
@@ -258,6 +258,30 @@ async function main(){
     await evaluate(()=>{document.querySelector('#backupFiles').open=true;document.querySelector('#exportBackup').click()});
     const exportedName=await until(async()=>{const names=await fs.readdir(exportDir);return names.find(n=>/^pinyin-backup-.*Z\.json$/.test(n))},'timestamped JSON file downloaded');
     const exported=JSON.parse(await fs.readFile(path.join(exportDir,exportedName),'utf8'));
+    await evaluate(()=>{document.querySelector('#transferSend').open=true;document.querySelector('#transferGenerate').click()});
+    await until(()=>evaluate(()=>document.querySelector('#transferOutput').value.startsWith('PVT1.')&&!document.querySelector('#transferGenerate').disabled),'generate local QR and backup code');
+    const transferCheck=await evaluate(async()=>{
+      const lib=window.PinyinTransfer,code=document.querySelector('#transferOutput').value,raw=await lib.decode(code),frames=lib.frames(code),r=lib.receiver();
+      const canvas=document.querySelector('#transferQR'),pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+      const actual=window.jsQR(pixels.data,canvas.width,canvas.height,{inversionAttempts:'dontInvert'});
+      const rawCode=await lib.encode(raw,true);
+      const manyCode=await lib.encode(raw+' '.repeat(3000),true),many=lib.frames(manyCode),manyReceiver=lib.receiver();
+      let assembled=null;
+      for(const f of [...many].reverse()){manyReceiver.add(f);assembled=manyReceiver.add(f).code}
+      let rejected=false,mixed=false;try{await lib.decode('invalid')}catch(_){rejected=true}
+      try{r.add(many[0]);r.add(frames[0])}catch(_){mixed=true}
+      return {doc:JSON.parse(raw),image:actual?.data===frames[0],raw:await lib.decode(rawCode)===raw,parts:many.length,assembled:assembled===manyCode,rejected,mixed};
+    });
+    assert.deepEqual(transferCheck.doc.preferences,backupV4.preferences,'transfer code includes entire current preferences');
+    assert.deepEqual(transferCheck.doc.state,backupV4.state,'transfer code includes full workspace');
+    assert(transferCheck.image&&transferCheck.raw&&transferCheck.parts>1&&transferCheck.assembled&&transferCheck.rejected&&transferCheck.mixed,'QR image decode, raw encoding, multipart assembly, mixed and invalid rejection');
+    await evaluate(()=>{document.querySelector('#transferReceive').open=true;const input=document.querySelector('#transferInput');input.value='PVT1.R.invalid';input.dispatchEvent(new Event('input'));document.querySelector('#transferImport').click()});
+    await until(()=>evaluate(()=>document.querySelector('#transferStatus').classList.contains('error')&&!document.querySelector('#transferImport').disabled),'invalid code rejected without changing data');
+    assert(await evaluate(()=>document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'),'invalid transfer preserves favorites');
+    await uploadBackup({...backupV4,preferences:{...backupV4.preferences,favorites:[]}});
+    await evaluate(()=>{const input=document.querySelector('#transferInput');input.value=document.querySelector('#transferOutput').value;input.dispatchEvent(new Event('input'));window.confirm=()=>true;document.querySelector('#transferImport').click()});
+    await until(()=>evaluate(()=>document.querySelector('#transferStatus').textContent.includes('Đã phục hồi chính xác')&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'),'transfer restores exact data without file');
+
     assert.equal(exported.kind,'pvt-pinyin-backup');
     assert.equal(exported.version,5);
     assert(/^[0-9a-f]{8}$/.test(exported.checksum)&&Number.isFinite(Date.parse(exported.createdAt)),'v5 integrity and timestamp fields');
@@ -316,6 +340,9 @@ async function main(){
     await evaluate(()=>{const source=document.querySelector('#source');source.value='offline';source.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#toneGrid button[data-tone="3"]').click()});
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'cached machine audio plays without server',40000);
     assert.deepEqual(errors,[],'uncaught browser exceptions');
+    await evaluate(()=>{document.querySelector('#settingsToggle').click();document.querySelector('#transferSend').open=true;document.querySelector('#transferGenerate').click()});
+    await until(()=>evaluate(()=>document.querySelector('#transferOutput').value.startsWith('PVT1.')&&!document.querySelector('#transferGenerate').disabled),'offline QR creation without any external service');
+    await evaluate(()=>document.querySelector('#settingsClose').click());
     console.log('Chromium smoke: startup, search, real human and machine media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering, navigation, backup import/export, cached range, concurrent downloads and offline replay passed');
   }finally{
     socket?.close();

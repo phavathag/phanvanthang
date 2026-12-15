@@ -21,13 +21,15 @@ function runRegression(app,dataCode,html,sw){
   new Function(app);new Function(sw);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
-  check(functionTags.length===21,'21 opt-in function buttons including automatic restore');
+  check(functionTags.length===28,'28 opt-in function buttons including device transfer');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
-  for(const id of ['settingsToggle','settingsClose','print','restoreAutoBackup','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
+  for(const id of ['settingsToggle','settingsClose','print','restoreAutoBackup','transferGenerate','transferCopy','transferPrev','transferNext','transferCamera','transferReset','transferImport','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
   check(functionTags.filter(tag=>tag.includes('data-answer=')).length===4,'four quiz answer buttons styled');
   check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   check(/<dialog id="settingsPanel" class="settings-screen" aria-labelledby="settingsTitle">/.test(html)&&/<h2 id="settingsTitle">Cài đặt<\/h2>/.test(html),'dedicated settings-only dialog');
   check(html.indexOf('<dialog id="settingsPanel"')>html.indexOf('</main>'),'settings screen outside learning layout');
+  check(html.includes('src="transfer.js?v=ui-68"')&&sw.includes("'transfer.js'"),'local QR bundle is included in versioned offline shell');
+  check(html.includes('id="transferVideo"')&&html.includes('playsinline muted hidden'),'camera preview starts hidden, no permission on startup');
   const missing=new Set(D.missingHuman),pairKey=([s,t])=>s.replace(/ü/g,'v')+t;
   for(const s of order){
     check(logic.queryToneForResult('',s)===1,'default tone 1');
