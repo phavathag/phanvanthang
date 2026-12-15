@@ -1,4 +1,4 @@
-/* pvt-release:ui-102 */
+/* pvt-release:ui-103 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -209,16 +209,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .nav-text { display: none; }
   h1 { grid-column: 2; font-size: clamp(.875rem,.69rem + 1vw,1.25rem); }
 }
-@media screen and (min-width:560px) and (max-width:760px) and (max-height:500px) and (orientation:landscape),
-       screen and (min-width:560px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse) {
-  body { min-height: 380px; }
-  .header-inner { min-height: 48px; padding-top: max(2px,env(safe-area-inset-top)); padding-bottom: 2px; }
-  main { display: grid; grid-template-columns: minmax(286px,.85fr) minmax(0,1.15fr); grid-template-rows: minmax(0,1fr) auto; gap: 5px 10px; }
-  .practice { grid-column: 1; grid-row: 1/-1; align-self: start; margin: 0; }
-  .tones button { --tone-label-max:clamp(.9375rem,.82rem + .36vw,1.125rem); --tone-min-height:56px; --tone-stack-gap:1px; }
-  .chart-card { grid-column: 2; grid-row: 1; min-height: 180px; }
-  .footer { grid-column: 2; grid-row: 2; margin: 0; }
-}
 
 /* Settings is an opaque, independent full-screen dialog. */
 .settings-toggle { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:6px 10px; font-size:var(--type-sm); white-space:nowrap; }
@@ -313,15 +303,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
        screen and (max-width:1000px) and (max-height:720px) and (orientation:portrait) and (pointer:coarse) {
   body { min-height:100vh; min-height:100dvh; }
   .chart-card { min-height:180px; }
-  .chart-wrap { overscroll-behavior:auto; }
-}
-@media screen and (min-width:560px) and (max-width:760px) and (max-height:500px) and (orientation:landscape),
-       screen and (min-width:560px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse) {
-  .practice { min-height:0; align-self:stretch; overflow-y:auto; overscroll-behavior:auto; padding:2px 3px 4px; }
-  body:not(.has-selection) main { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; }
-  body:not(.has-selection) .practice { grid-column:1; grid-row:1; overflow:visible; }
-  body:not(.has-selection) .chart-card { grid-column:1; grid-row:2; }
-  body:not(.has-selection) .footer { grid-column:1; grid-row:3; }
   .chart-wrap { overscroll-behavior:auto; }
 }
 
@@ -676,12 +657,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .actions button { gap:3px; }
   .chart-toolbar { padding-inline:6px; }
 }
-@media screen and (min-width:560px) and (max-width:760px) and (max-height:500px) and (orientation:landscape),
-       screen and (min-width:560px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse) {
-  main { grid-template-columns:minmax(306px,.92fr) minmax(0,1.08fr); }
-  .practice { margin:0; }
-  body:not(.has-selection) main { grid-template-columns:minmax(0,1fr); }
-}
 @media screen and (forced-colors:active) {
   :is(.search,select.control,.transfer-code):is(:focus,[data-field-focused]) { outline:2px solid Highlight; }
 }
@@ -730,9 +705,11 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-shell .chart-toolbar .workspace-list-control #groupJump {
     position:absolute; inset:-1px; width:calc(100% + 2px); height:calc(100% + 2px);
     min-width:0; max-width:none; min-height:44px; max-height:none;
-    margin:0; padding:0; border:0; border-radius:inherit; box-shadow:none;
+    /* The invisible native control must remain rectangular for hit testing.
+       The visible label retains its rounded corners. */
+    margin:0; padding:0; border:0; border-radius:0; box-shadow:none;
     background:transparent; color:var(--ink); font-size:16px; line-height:normal;
-    appearance:auto; -webkit-appearance:auto; opacity:0; z-index:1; cursor:pointer;
+    appearance:auto; -webkit-appearance:auto; opacity:0; z-index:1; cursor:pointer; pointer-events:auto;
   }
   .workspace-list-control #groupJump option { color:var(--ink); background:var(--paper); }
   .workspace-list-control #groupJump:disabled { cursor:default; }
@@ -798,12 +775,29 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .header-inner > .settings-toggle { width:44px; min-height:44px; padding:0; }
   .header-inner > .settings-toggle span { display:none; }
 }
-@media screen and (min-width:560px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape) {
+/* Size the navigation to the chart, not the entire device: split landscape
+   may have only half of the viewport available. */
+@media screen {
+  @container (max-width:360px) {
+    .content-tabs { grid-template-columns:minmax(0,.72fr) minmax(0,1.45fr) minmax(0,1.03fr); gap:2px; padding:2px; }
+    .workspace-tab { font-size:.8125rem; padding:4px 2px; }
+    .workspace-list-control .list-tab-label { gap:1px; }
+    .workspace-shell .chart-toolbar .quiz-open { padding-inline:6px; }
+  }
+}
+/* Keep a vertically scrollable single column on narrow landscape screens.
+   Split only when both panes have enough usable width. */
+@media screen and (min-width:640px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape) {
+  body { min-height:340px; }
+  .header-inner { min-height:48px; padding-top:max(2px,env(safe-area-inset-top)); padding-bottom:2px; }
+  .workspace-shell { padding:8px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); }
+  .workspace-top .tones button { --tone-label-max:clamp(.9375rem,.82rem + .36vw,1.125rem); --tone-min-height:56px; --tone-stack-gap:1px; }
   body.has-selection .workspace-shell { display:grid; grid-template-columns:minmax(290px,.92fr) minmax(0,1.08fr); grid-template-rows:minmax(0,1fr) auto; gap:6px 9px; }
-  body.has-selection .workspace-top { grid-column:1; grid-row:1/-1; min-height:0; overflow-y:auto; align-self:stretch; align-content:start; padding:2px 3px 4px; }
+  body.has-selection .workspace-top { grid-column:1; grid-row:1/-1; min-height:0; overflow-y:auto; overscroll-behavior:auto; align-self:stretch; align-content:start; padding:2px 3px 4px; }
   body.has-selection .workspace-shell .chart-card { grid-column:2; grid-row:1; min-height:180px; }
   body.has-selection .workspace-shell .footer { grid-column:2;grid-row:2; }
   body:not(.has-selection) .workspace-shell { display:flex; flex-direction:column; }
+  .workspace-shell .chart-wrap { overscroll-behavior:auto; }
 }
 @media screen and (hover:hover) and (pointer:fine) {
   .workspace-tab:not([aria-pressed="true"]):not([data-active="true"]):hover { background:#f1f3f4; color:var(--learning-ink); }

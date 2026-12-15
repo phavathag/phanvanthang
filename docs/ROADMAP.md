@@ -89,3 +89,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-101: gộp Danh sách/lọc thanh mẫu trong một tab native, nghiệm thu responsive và chọn nhóm từ mọi chế độ.
 
 - UI-102: sửa vùng chạm picker 320px, giữ option native, render một lần và dọn CSS cũ; xác nhận CI và kiểm thử iOS thực tế.
+
+- UI-103: sửa góc vùng chạm, responsive theo chiều rộng chart, gộp landscape và mở rộng smoke lên 15 viewport; xác nhận CI và iOS thực tế.

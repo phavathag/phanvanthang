@@ -234,17 +234,39 @@ async function main(){
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await until(()=>evaluate(()=>!matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)').matches),'desktop viewport entered');
     assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#groupJump').value==='m'&&[...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial).join()==='m'),'explicit group selection survives desktop resize');
-    const integratedFilter=async label=>{
-      const layout=await evaluate(()=>{
+    const integratedFilter=async (label,stress=false)=>{
+      const results=await evaluate(stress=>{
         const rect=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
-        const tab=document.querySelector('#workspaceListTab'),picker=document.querySelector('#groupJump'),r=rect(tab),p=rect(picker),q=rect(document.querySelector('#quizOpen'));
-        const fills=picker.parentElement===tab&&['left','right','top','bottom'].every(k=>Math.abs(r[k]-p[k])<=1)&&p.height>=43.99&&r.height>=43.99;
-        const noOverlap=q.left>=r.right-1&&q.left>=p.right-1;
-        const points=[[r.left+2,r.top+2],[r.right-2,r.bottom-2],[(r.left+r.right)/2,(r.top+r.bottom)/2]].filter(([x,y])=>x>=0&&y>=0&&x<innerWidth&&y<innerHeight);
-        const hit=points.every(([x,y])=>document.elementFromPoint(x,y)===picker);
-        return {ok:fills&&noOverlap&&hit,fills,noOverlap,hit,tab:r,picker:p,quiz:q,viewport:[innerWidth,innerHeight],points:points.length};
-      });
-      assert(layout.ok,label+': '+JSON.stringify(layout));
+        const tab=document.querySelector('#workspaceListTab'),picker=document.querySelector('#groupJump'),caption=document.querySelector('#workspaceListGroup'),favorite=document.querySelector('#workspaceFavoriteTab');
+        const original={text:caption.textContent,hidden:caption.hidden,active:tab.dataset.active,favorite:favorite.textContent,x:scrollX,y:scrollY};
+        const check=(name)=>{
+          // On short stacked landscape, scroll the real control into the viewport.
+          let r=rect(tab);
+          if(r.top<0||r.bottom>innerHeight)tab.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+          r=rect(tab);const p=rect(picker),q=rect(document.querySelector('#quizOpen'));
+          const fills=picker.parentElement===tab&&['left','right','top','bottom'].every(k=>Math.abs(r[k]-p[k])<=1)&&p.height>=43.99&&r.height>=43.99;
+          const noOverlap=q.left>=r.right-1&&q.left>=p.right-1;
+          const points=[[r.left+2,r.top+2],[r.right-2,r.top+2],[r.left+2,r.bottom-2],[r.right-2,r.bottom-2],[(r.left+r.right)/2,(r.top+r.bottom)/2]];
+          const hitTargets=points.map(([x,y])=>{
+            const el=document.elementFromPoint(x,y);
+            return {x,y,target:el?.id||el?.tagName||null,ok:el===picker};
+          });
+          const fit=[...document.querySelectorAll('.workspace-tab')].every(b=>b.scrollWidth<=b.clientWidth+2&&b.getBoundingClientRect().height>=43.99);
+          const hit=hitTargets.every(t=>t.ok);
+          return {name,ok:fills&&noOverlap&&hit&&fit,fills,noOverlap,fit,hit,tab:r,picker:p,quiz:q,viewport:[innerWidth,innerHeight],hitTargets};
+        };
+        try{
+          const result=[check('actual')];
+          if(stress){
+            favorite.textContent='Âm khó (1644)';tab.dataset.active='true';
+            for(const text of ['', 'zh (21)', 'm (0)', '∅ (12)']){
+              caption.textContent=text;caption.hidden=!text;result.push(check(text||'all groups'));
+            }
+          }
+          return result;
+        }finally{caption.textContent=original.text;caption.hidden=original.hidden;tab.dataset.active=original.active;favorite.textContent=original.favorite;window.scrollTo(original.x,original.y)}
+      },stress);
+      assert(results.every(r=>r.ok),label+': '+JSON.stringify(results.filter(r=>!r.ok)));
     };
     await integratedFilter('desktop native picker fills the single list tab');
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
@@ -464,8 +486,10 @@ async function main(){
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const desktopIcons=checkIcons(await iconSizes(),'desktop');
     assert(desktopIcons.size>mobileIcons.size&&desktopIcons.star>mobileIcons.star,'speaker and star grow on wide screens');
-    // Test selected player on varied viewports. The matrix may scroll inside its own container, never the page.
-    for(const [width,height] of screenSizes){
+    // Test selected player on varied viewports, including small landscape and intermediate widths.
+    // The matrix scrolls horizontally only inside its own container; short pages may scroll vertically.
+    const pinyinSizes=[...screenSizes,[375,667],[568,320],[640,360],[1024,600],[1366,768]];
+    for(const [width,height] of pinyinSizes){
       await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=844});
       const layout=await evaluate(()=>{
         const main=document.querySelector('main'),player=document.querySelector('#player');
@@ -502,7 +526,13 @@ async function main(){
         return {needed,room,height:el.getBoundingClientRect().height,fit:needed<=room+2};
       });
       assert(selectFit.fit&&selectFit.height>=43.99,'play scope labels fit '+width+'x'+height+': '+JSON.stringify(selectFit));
-      await integratedFilter('combined list picker fills tab '+width+'x'+height);
+      await integratedFilter('combined list picker fills tab '+width+'x'+height,true);
+      assert(await evaluate(()=>{
+        const main=document.querySelector('.workspace-shell'),split=innerWidth>=640&&innerWidth<=1000&&innerHeight<=500&&innerWidth>innerHeight;
+        const mode=getComputedStyle(main).display;
+        if(innerWidth<640&&innerHeight<=500&&innerWidth>innerHeight)return mode==='flex';
+        return !split||mode==='grid'&&document.querySelector('.chart-card').getBoundingClientRect().width>=280;
+      }),'landscape uses two panes only when wide enough '+width+'x'+height);
       assert(await evaluate(()=>{
         const chart=document.querySelector('.chart-card').getBoundingClientRect(),wrap=document.querySelector('#scroller').getBoundingClientRect();
         const toolbar=document.querySelector('.chart-toolbar'),tr=toolbar.getBoundingClientRect();
