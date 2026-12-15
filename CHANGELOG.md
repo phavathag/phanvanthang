@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - sửa lỗi kế thừa thanh điệu (2026-12-15)
+- UI-25: sửa lỗi âm tiết mới kế thừa thanh điệu cũ. Chạm ô Bảng/Danh sách, Enter hoặc mũi tên trước/sau đều dùng thanh 1 mặc định; tìm kiếm có dấu/số thanh ghi đè. Thanh nhẹ 0/5 không tự phát thanh khác. Nghe lại giữ thanh hiện tại, Nghe toàn bộ phát bốn thanh; nhãn trợ năng nêu số thanh.
+- Đồng bộ shell ui-25; 10699 assertion đạt với mô phỏng DOM/phát âm, chưa nghiệm thu trình duyệt thật.
+
 ## Pinyin - khắc phục tìm kiếm và trạng thái mobile (2026-12-15)
 - UI-24: khi chạm kết quả tìm kiếm có dấu/số thanh, phát đúng thanh đã nhập; không tự thay thanh nhẹ bằng thanh khác. Enter phát kết quả duy nhất khi không có âm tiết khớp chính xác. Giữ vị trí âm đang luyện khi đổi kiểu xem hoặc xóa tìm kiếm; cập nhật lựa chọn ngay lúc bấm để hạn chế trạng thái cũ khi chạm nhanh. Bắt đầu lần phát đầu trong thao tác người dùng trước điểm chờ bất đồng bộ (khi có thể), xử lý nhập liệu IME và màn hình thấp. Worker kiểm tra phiên bản HTML trước khi kích hoạt cache shell.
 - Đồng bộ shell ui-24, giữ cache audio. Kiểm tra 4127 assertion JS; chưa nghiệm thu giao diện tích hợp và phát âm thực tế.

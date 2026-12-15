@@ -18,11 +18,17 @@ function parseQuery(input){
   return {key,tone:requestedTone};
 }
 const norm=s=>parseQuery(s).key;
-// Apply a typed tone when a matching result is tapped; never silently substitute a neutral tone.
-function queryToneForResult(input,syllable,fallback){
+// A bare syllable starts at tone 1. Only explicit search notation overrides it.
+function queryToneForResult(input,syllable){
   const q=parseQuery(input);
-  if(!q.key||!norm(syllable).includes(q.key)||q.tone===null)return fallback;
+  if(!q.key||!norm(syllable).includes(q.key)||q.tone===null)return 1;
   return q.tone===0||q.tone===5?null:q.tone;
+}
+function playSyllable(syllable){
+  const nextTone=queryToneForResult($('query').value,syllable);
+  if(nextTone===null){neutralNotice();return false;}
+  play([[syllable,nextTone]]);
+  return true;
 }
 // Build the full matrix once; search changes classes, not table markup.
 const normalized = new Map(data.map(r=>[r[2],norm(r[2])]));
@@ -138,9 +144,7 @@ function stepSyllable(direction){
   const {previous,next}=navigationState(practiceOrder,selected);
   const target=direction<0?previous:next;
   if(!target)return;
-  // play() selects the first item synchronously, so rapid taps advance from the new selection.
-  play([[target,tone]]);
-  revealSyllable(target);
+  if(playSyllable(target))revealSyllable(target);
 }
 
 function updateView(){
@@ -212,7 +216,7 @@ function updateDetail(){
   if(renderedSyllable!==selected){
     toneGrid.innerHTML=tones.map(t=>{
       const s=mark(selected,t);
-      return '<button type="button" data-tone="'+t+'" aria-label="Nghe '+s+'"><strong>'+s+'</strong></button>';
+      return '<button type="button" data-tone="'+t+'" aria-label="Nghe '+s+' (thanh '+t+')"><strong>'+s+'</strong></button>';
     }).join('');
     renderedSyllable=selected;
   }
@@ -480,10 +484,7 @@ function neutralNotice(){
 $('scroller').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');
   if(!b||b.disabled)return;
-  const nextTone=queryToneForResult($('query').value,b.dataset.s,tone);
-  if(nextTone===null){neutralNotice();return;}
-  if(compactScreen.matches&&document.activeElement===$('query'))$('query').blur();
-  play([[b.dataset.s,nextTone]]);
+  if(playSyllable(b.dataset.s)&&compactScreen.matches&&document.activeElement===$('query'))$('query').blur();
 });
 toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');
@@ -509,8 +510,8 @@ $('query').onkeydown=e=>{
   const r=byS.get(key);
   if(requested===0||requested===5){neutralNotice();return;}
   if(view==='list')jumpListMatch(true);else jumpToMatch(true);
-  if(r)play([[r[2],requested??tone]]);
-  else if(key&&foundRows.length===1)play([[foundRows[0][2],requested??tone]]);
+  if(r)playSyllable(r[2]);
+  else if(key&&foundRows.length===1)playSyllable(foundRows[0][2]);
 };
 $('print').onclick=()=>window.print();
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
