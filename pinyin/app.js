@@ -125,13 +125,13 @@ const icons={
   repeat:'<path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 function updatePlaybackButtons(){
-  for(const [id,kind,defaultIcon,label] of [['allTones','all','play','Cả 4 thanh'],['repeat','single','repeat','Nghe lại']]){
+  for(const [id,kind,defaultIcon,label] of [['allTones','all','play','Nghe toàn bộ'],['repeat','single','repeat','Nghe lại']]){
     const b=$(id),state=session&&session.kind===kind?session.state:'idle';
     const icon=state==='playing'?'pause':state==='paused'?'play':defaultIcon;
     const text=state==='playing'?'Tạm dừng':state==='paused'?'Tiếp tục':label;
     b.dataset.state=state;
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg><span>'+text+'</span>';
-    b.setAttribute('aria-label',state==='idle'?(kind==='all'?'Nghe cả 4 thanh':'Nghe lại âm tiết'):text+' phát âm');
+    b.setAttribute('aria-label',state==='idle'?(kind==='all'?'Nghe toàn bộ 4 thanh':'Nghe lại âm tiết'):text+' phát âm');
   }
 }
 function live(s){return session===s}
