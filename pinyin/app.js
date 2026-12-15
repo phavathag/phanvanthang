@@ -1,4 +1,4 @@
-/* pvt-release:ui-122 */
+/* pvt-release:ui-123 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1173,16 +1173,25 @@ function loadScript(path,ready){
   if(!audioLoads.has(path)){
     const task=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      let timer;
-      const finish=error=>{clearTimeout(timer);script.onload=script.onerror=null;script.remove();error?reject(error):resolve()};
-      script.src=path;
-      script.onload=()=>finish(ready()?null:new Error('Missing '+path));
-      script.onerror=()=>finish(new Error('Cannot load '+path));
-      timer=setTimeout(()=>finish(new Error('Timed out '+path)),12000);
-      document.head.appendChild(script);
+      let timer=null,settled=false;
+      const finish=error=>{
+        if(settled)return;settled=true;
+        if(timer!==null)clearTimeout(timer);
+        script.onload=script.onerror=null;
+        try{script.remove()}catch(_){}
+        if(error)reject(error);else resolve();
+      };
+      try{
+        script.src=path;
+        script.onload=()=>{try{finish(ready()?null:new Error('Missing '+path))}catch(error){finish(error)}};
+        script.onerror=()=>finish(new Error('Cannot load '+path));
+        timer=setTimeout(()=>finish(new Error('Timed out '+path)),12000);
+        document.head.appendChild(script);
+      }catch(error){finish(error)}
     });
     audioLoads.set(path,task);
-    task.then(()=>audioLoads.delete(path),()=>audioLoads.delete(path));
+    const clear=()=>{if(audioLoads.get(path)===task)audioLoads.delete(path)};
+    task.then(clear,clear);
   }
   return audioLoads.get(path);
 }
@@ -1240,7 +1249,7 @@ function decode(group,groups){
 }
 
 async function offlineClip(syllable,t,s){
-  const c=getCtx(),{index,groups}=await getMachine();
+  const {index,groups}=await getMachine();
   if(!live(s))return false;
   const clip=index[syllable+t];if(!clip)return false;
   const [g,start,len]=clip;
@@ -1249,6 +1258,8 @@ async function offlineClip(syllable,t,s){
   if(!await waitPlaying(s))return false;
   const offset=start+0.025,duration=Math.min(len,buffer.duration-offset);
   if(!Number.isFinite(duration)||duration<=0)return false;
+  // A context can close while the audio index or group is loading.
+  const c=getCtx();
   return new Promise(resolve=>{
     let remaining=duration,position=offset,node=null,started=0,rate=1,settled=false,attempt=0,watchdog=null;
     const clearWatchdog=()=>{if(watchdog!==null){clearTimeout(watchdog);watchdog=null}};
@@ -1295,7 +1306,10 @@ async function offlineClip(syllable,t,s){
     const control={
       pause(){attempt++;clearWatchdog();if(node){advance();dispose()}},
       resume:begin,
-      setRate(next){if(node&&Number.isFinite(next)&&next>0){advance();rate=next;node.playbackRate.value=next;watchPlayback()}},
+      setRate(next){
+        if(!node||!Number.isFinite(next)||next<=0)return;
+        try{advance();node.playbackRate.value=next;rate=next;watchPlayback()}catch(_){done(false)}
+      },
       cancel(){done(false)}
     };
     s.clip=control;
@@ -1309,8 +1323,11 @@ async function one(syllable,t,s){
   if(selected!==syllable||tone!==t){
     const changed=selected!==syllable;
     selected=syllable;tone=t;updateDetail();
+    // Persisting the selection can discover a restored workspace and cancel us.
+    if(!live(s))return false;
     if(s.kind==='group'&&(changed||favoritesOnly)||s.kind==='all'&&favoritesOnly)revealSyllable(syllable);
   }
+  if(!live(s))return false;
   const display=mark(syllable,t),key=syllable.replace(/ü/g,'v')+t;
   const human=$('source').value==='human',onlyHuman=humanOnly.has(syllable);let ok=false;
   if((human||onlyHuman)&&!missingHuman.has(key)){

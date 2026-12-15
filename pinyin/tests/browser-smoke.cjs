@@ -413,6 +413,15 @@ async function main(){
     await evaluate(()=>{const source=document.querySelector('#source');source.value='offline';source.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#toneGrid button[data-tone="3"]').click()});
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'&&document.querySelector('#status').hidden&&document.querySelector('#status').getBoundingClientRect().height===0),'real machine clip ended',40000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='human';source.dispatchEvent(new Event('change',{bubbles:true}))});
+    const blockedScript=await evaluate(async()=>{
+      const path='audio/ui-123-test-missing.js',original=document.head.appendChild;
+      try{
+        document.head.appendChild=function(node){if(node.src.endsWith(path))throw Error('Test script append blocked');return original.call(this,node)};
+        let rejected=false;try{await loadScript(path,()=>false)}catch(_){rejected=true}
+        return {rejected,cleared:!audioLoads.has(path),detached:!document.querySelector('script[src$="ui-123-test-missing.js"]')};
+      }finally{document.head.appendChild=original}
+    });
+    assert.deepEqual(blockedScript,{rejected:true,cleared:true,detached:true},'blocked audio script releases its in-flight entry and DOM node');
     const retainedTones=await evaluate(()=>{
       const grid=document.querySelector('#toneGrid'),buttons=[...grid.querySelectorAll('button')],old=selected,oldTone=tone,query=document.querySelector('#query'),oldQuery=query.value;
       // Keep the focus on a real tone control while switching to another visible syllable.

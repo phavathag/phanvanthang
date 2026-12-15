@@ -370,22 +370,31 @@ function runRegression(app,dataCode,html,sw,transfer){
     ${take('function humanClip(','// Load machine index')}
     return {start(){return humanClip('sample.mp3',session)},audio:()=>audio,session,timers,fail(v){fail=v}};
   `)();
+  const scriptRig=new Function(`
+    let serial=0,appendFails=false,removeFails=false,ready=false,readyFails=false,appends=0,removes=0,last=null;
+    const timers=new Map(),audioLoads=new Map();
+    function setTimeout(fn){timers.set(++serial,fn);return serial}
+    function clearTimeout(id){timers.delete(id)}
+    const document={createElement(){last={remove(){removes++;if(removeFails)throw Error('remove failed')}};return last},head:{appendChild(){appends++;if(appendFails)throw Error('append blocked')}}};
+    ${take('function loadScript(','async function getMachine(')}
+    return {start(){return loadScript('audio/test.js',()=>{if(readyFails)throw Error('ready failed');return ready})},timers,audioLoads,node:()=>last,counts:()=>({appends,removes}),mode(v){appendFails=!!v.append;removeFails=!!v.remove;ready=!!v.ready;readyFails=!!v.read},expire(){for(const f of [...timers.values()])f()}};
+  `)();
   const fallbackRig=new Function(`
-    let selected='ma',tone=1,favoritesOnly=false,session={state:'playing',kind:'group'},machine=0,human=0,only=false;
+    let selected='ma',tone=1,favoritesOnly=false,session={state:'playing',kind:'group'},machine=0,human=0,only=false,restore=false,reveals=0;
     const humanOnly={has:()=>only},missingHuman=new Set(),$=()=>({value:'human'}),messages=[];
     function live(s){return session===s}async function waitPlaying(s){return live(s)}
-    function mark(s,t){return s+t}function updateDetail(){}function revealSyllable(){}
+    function mark(s,t){return s+t}function updateDetail(){if(restore)session=null}function revealSyllable(){reveals++}
     function status(s,err=false){messages.push([s,err])}
     async function humanClip(){human++;throw Error('unexpected media failure')}
     async function offlineClip(){machine++;return true}
     ${take('async function one(','// Validate a long queue')}
-    return {run(){return one('ma',1,session)},counts:()=>({human,machine}),only(v){only=v},messages};
+    return {run(){return one('ma',1,session)},counts:()=>({human,machine,reveals}),only(v){only=v},restore(){restore=true;return one('ni',2,session)},messages};
   `)();
   const offlineRig=new Function(`
-    let session={state:'playing',clip:null},serial=0,pending=[],nodes=0,stopped=0,lastNode=null,metadata=[0,0,1],bufferDuration=2,speed='1';
+    let session={state:'playing',clip:null},serial=0,pending=[],nodes=0,stopped=0,lastNode=null,metadata=[0,0,1],bufferDuration=2,speed='1',rateFails=false;
     const timers=new Map(),deadlines=new Map();
     const $=()=>({value:speed});
-    const c={state:'suspended',currentTime:0,destination:{},resume(){return new Promise(resolve=>pending.push(resolve))},createBufferSource(){nodes++;lastNode={playbackRate:{},connect(){},disconnect(){},start(){},stop(){stopped++}};return lastNode}};
+    const c={state:'suspended',currentTime:0,destination:{},resume(){return new Promise(resolve=>pending.push(resolve))},createBufferSource(){nodes++;lastNode={playbackRate:{set value(v){if(rateFails)throw Error('rate blocked');this.rate=v}},connect(){},disconnect(){},start(){},stop(){stopped++}};return lastNode}};
     function getCtx(){return c}
     async function getMachine(){return {index:{ma1:metadata},groups:['m']}}
     async function decode(){return {duration:bufferDuration}}
@@ -395,7 +404,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     function setTimeout(fn,ms){timers.set(++serial,fn);deadlines.set(serial,ms);return serial}
     function clearTimeout(id){timers.delete(id);deadlines.delete(id)}
     ${take('async function offlineClip(','const sleep=')}
-    return {start(){session.state='playing';return offlineClip('ma',1,session)},session,timers,pending,deadlines,state:()=>({nodes,stopped}),pause(){session.state='paused';session.clip.pause()},resume(){session.state='playing';session.clip.resume()},expire(){for(const f of [...timers.values()])f()},resolve(){c.state='running';pending.shift()?.()},advance(v){c.currentTime=v},rate(v){speed=String(v);session.clip.setRate(v)},end(){lastNode.onended()},invalid(v,d=2){metadata=v;bufferDuration=d}};
+    return {start(){session.state='playing';return offlineClip('ma',1,session)},session,timers,pending,deadlines,state:()=>({nodes,stopped}),pause(){session.state='paused';session.clip.pause()},resume(){session.state='playing';session.clip.resume()},expire(){for(const f of [...timers.values()])f()},resolve(){c.state='running';pending.shift()?.()},advance(v){c.currentTime=v},rate(v){speed=String(v);session.clip.setRate(v)},end(){lastNode.onended()},invalid(v,d=2){metadata=v;bufferDuration=d},failRate(v){rateFails=v}};
   `)();
   const queueRig=new Function(`
     let selected='ma',tone=1,session=null,favoritesOnly=false,outcomes=[],calls=[],messages=[],progress=[],activeRestoreId=null;
@@ -932,6 +941,20 @@ function runRegression(app,dataCode,html,sw,transfer){
     for(let i=0;i<8;i++)await Promise.resolve();
     cacheRig.pending.at(-1).resolve({length:1024,numberOfChannels:1});
     check(await retry&&cacheRig.cached.has(0),'decode retries after timeout');
+    scriptRig.mode({append:true});
+    check(await scriptRig.start().catch(()=>false)===false&&!scriptRig.timers.size&&!scriptRig.audioLoads.size,'blocked script append rejects and clears watchdog and in-flight entry');
+    scriptRig.mode({});const load=scriptRig.start(),sameLoad=scriptRig.start();
+    check(load===sameLoad&&scriptRig.timers.size===1,'concurrent machine loads share the same promise');
+    const lateError=scriptRig.node().onerror;
+    scriptRig.mode({ready:true,remove:true});scriptRig.node().onload();await load;
+    const removed=scriptRig.counts().removes;lateError();
+    check(!scriptRig.timers.size&&!scriptRig.audioLoads.size&&scriptRig.counts().removes===removed,'script cleanup failure and late events cannot strand or repeat completion');
+    scriptRig.mode({});const readFailed=scriptRig.start().catch(()=>false);scriptRig.mode({read:true});scriptRig.node().onload();
+    check(await readFailed===false&&!scriptRig.timers.size&&!scriptRig.audioLoads.size,'throwing readiness check rejects and allows retry');
+    scriptRig.mode({});const expired=scriptRig.start().catch(()=>false);const oldEvent=scriptRig.node().onload;scriptRig.expire();
+    check(await expired===false&&!scriptRig.audioLoads.size,'timed out script clears in-flight entry');
+    const fresh=scriptRig.start();scriptRig.mode({ready:true});oldEvent();check(scriptRig.audioLoads.size===1&&scriptRig.timers.size===1,'late callback cannot clear a newer load');scriptRig.node().onload();await fresh;
+    check(!scriptRig.audioLoads.size&&!scriptRig.timers.size,'retry succeeds and releases watchdog');
     const mediaTask=humanRig.start();
     humanRig.audio().onplaying();
     check(humanRig.session.audible===true,'human event starts speaker');
@@ -947,6 +970,8 @@ function runRegression(app,dataCode,html,sw,transfer){
     check(await fallbackRig.run()&&fallbackRig.counts().human===1&&fallbackRig.counts().machine===1,'unexpected human media rejection falls back to machine');
     fallbackRig.only(true);
     check(!await fallbackRig.run()&&fallbackRig.counts().machine===1&&fallbackRig.messages.at(-1)[1],'human-only syllable reports failure without inventing machine audio');
+    const fallbackCounts=fallbackRig.counts(),fallbackMessages=fallbackRig.messages.length;
+    check(!await fallbackRig.restore()&&JSON.stringify(fallbackRig.counts())===JSON.stringify(fallbackCounts)&&fallbackRig.messages.length===fallbackMessages,'restore during selection cancels old audio before revealing or reporting');
     const machineTask=offlineRig.start();
     for(let i=0;i<8;i++)await Promise.resolve();
     check(offlineRig.timers.size===1&&offlineRig.pending.length===1,'machine resume has timeout');
@@ -975,6 +1000,11 @@ function runRegression(app,dataCode,html,sw,transfer){
     for(let i=0;i<8;i++)await Promise.resolve();
     offlineRig.end();
     check(await completed===true&&offlineRig.timers.size===0&&!offlineRig.session.audible,'normal onended clears watchdog and succeeds');
+    const rateFailure=offlineRig.start();
+    for(let i=0;i<8;i++)await Promise.resolve();
+    offlineRig.failRate(true);offlineRig.rate(.65);
+    check(await rateFailure===false&&!offlineRig.timers.size&&offlineRig.session.clip===null&&!offlineRig.session.audible,'machine rate setter failure settles clip and releases resources');
+    offlineRig.failRate(false);
     offlineRig.invalid([0,NaN,1]);
     check(await offlineRig.start()===false,'invalid machine start rejected');
     offlineRig.invalid([0,0,-1]);
