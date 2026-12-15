@@ -512,6 +512,18 @@ async function main(){
         }finally{tiles.forEach((b,i)=>{b.querySelector('strong').textContent=old[i][0];b.style.setProperty('--tone-label-units',old[i][1])});player.dataset.playback=savedPlayback}
       });
       assert(Object.values(layout).every(Boolean),'Pinyin responsive '+width+'x'+height+': '+JSON.stringify(layout));
+      const bars=await evaluate(()=>{
+        const header=document.querySelector('.topbar'),main=document.querySelector('.workspace-shell'),footer=document.querySelector('.footer'),chart=document.querySelector('.chart-card'),link=footer.querySelector('a');
+        const rect=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
+        const h=rect(header),m=rect(main),f=rect(footer),c=rect(chart),a=rect(link),doc=document.documentElement;
+        const structure=header.parentElement===document.body&&main.parentElement===document.body&&footer.parentElement===document.body&&main.nextElementSibling===footer;
+        const fullWidth=[h,f].every(r=>Math.abs(r.left)<=1&&Math.abs(r.right-innerWidth)<=1);
+        const separated=h.bottom<=m.top+1&&c.bottom<=f.top+1&&m.bottom<=f.top+1;
+        const bottom=Math.abs(f.bottom+scrollY-doc.scrollHeight)<=2&&f.bottom+scrollY>=innerHeight-2;
+        const visible=a.height>=43.99&&a.left>=f.left&&a.right<=f.right&&a.top>=f.top&&a.bottom<=f.bottom+1;
+        return {ok:structure&&fullWidth&&separated&&bottom&&visible,structure,fullWidth,separated,bottom,visible,header:h,main:m,footer:f,chart:c,link:a,viewport:[innerWidth,innerHeight],documentHeight:doc.scrollHeight,scrollY};
+      });
+      assert(bars.ok,'full-width header/footer frame the workspace without overlap '+width+'x'+height+': '+JSON.stringify(bars));
       assert(await compactCurrent(),'compact syllable and star remain balanced '+width+'x'+height);
       assert(await evaluate(()=>{
         const elements=[...document.querySelectorAll('.function-button svg,.search-icon,.favorite-toggle svg')].filter(el=>el.getClientRects().length);
