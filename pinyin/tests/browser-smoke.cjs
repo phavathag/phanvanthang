@@ -184,9 +184,10 @@ async function main(){
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
     await evaluate(()=>document.querySelector('#mobileMatches button[data-s="ma"]').click());
     await until(()=>evaluate(()=>!document.querySelector('#player').hidden&&document.querySelector('#large').textContent==='mǎ'),'first tap selects exact tone');
-    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng người thật')&&document.querySelector('#player').dataset.playback==='idle'),'human clip ended',20000);
+    assert(await evaluate(()=>document.querySelector('#status').hidden),'normal playback does not add a text row');
+    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng người thật')&&document.querySelector('#player').dataset.playback==='idle'&&document.querySelector('#status').hidden&&document.querySelector('#status').getBoundingClientRect().height===0),'human clip ended',20000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='offline';source.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#toneGrid button[data-tone="3"]').click()});
-    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'real machine clip ended',40000);
+    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'&&document.querySelector('#status').hidden&&document.querySelector('#status').getBoundingClientRect().height===0),'real machine clip ended',40000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='human';source.dispatchEvent(new Event('change',{bubbles:true}))});
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
     assert.deepEqual(selectedStyles[0],['rgb(225, 236, 243)','rgb(43, 76, 100)','rgb(83, 124, 152)'],'list selection uses sky blue');
@@ -516,9 +517,9 @@ async function main(){
     await until(()=>evaluate(()=>location.search==='?offline-smoke=1'&&document.querySelectorAll('#chart button[data-s]').length===411&&document.querySelector('#player').hidden),'offline navigation restores app shell',30000);
     assert(blockedRequests>0,'network really unavailable');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ma3';q.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#chart button[data-s="ma"]').click()});
-    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng người thật')&&document.querySelector('#player').dataset.playback==='idle'),'cached human audio plays without server',20000);
+    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng người thật')&&document.querySelector('#player').dataset.playback==='idle'&&document.querySelector('#status').hidden&&document.querySelector('#status').getBoundingClientRect().height===0),'cached human audio plays without server',20000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='offline';source.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#toneGrid button[data-tone="3"]').click()});
-    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'cached machine audio plays without server',40000);
+    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'&&document.querySelector('#status').hidden&&document.querySelector('#status').getBoundingClientRect().height===0),'cached machine audio plays without server',40000);
     assert.deepEqual(errors,[],'uncaught browser exceptions');
     await evaluate(()=>{document.querySelector('#settingsToggle').click();document.querySelector('#transferSend').open=true;document.querySelector('#transferGenerate').click()});
     await until(()=>evaluate(()=>document.querySelector('#transferOutput').value.startsWith('PVT1.')&&!document.querySelector('#transferGenerate').disabled),'offline QR creation without any external service');

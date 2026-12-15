@@ -1,4 +1,4 @@
-/* pvt-release:ui-87 */
+/* pvt-release:ui-88 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -71,7 +71,7 @@ body:not(.has-selection) .controls { margin-bottom:0; }
   font-size:var(--type-sm); font-weight: 700; line-height: 1.25; white-space: normal;
 }
 .actions button svg { flex: 0 0 18px; width: 18px; height: 18px; }
-.status { min-height: 19px; margin: 7px 3px 0; font-size:var(--type-xs); line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+.status { margin: 7px 3px 0; font-size:var(--type-xs); line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
 .status.error { color: #a13340; }
 .chart-card { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px #392b2908; }
 .chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
@@ -182,7 +182,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .tones button { --tone-icon-size:19px; --tone-label-max:clamp(1rem,.90rem + .65vw,1.375rem); }
   .actions { gap:6px; }
   .actions button { min-height: 44px; font-size:var(--type-sm); padding: 6px 4px; }
-  .status { min-height:2.8em; font-size:var(--type-xs); margin:5px 1px 0; }
+  .status { font-size:var(--type-xs); margin:5px 1px 0; }
   .chart-card { min-height: 180px; }
   .chart-toolbar { padding: 3px 8px; gap: 6px; }
   table { min-width: 1390px; }

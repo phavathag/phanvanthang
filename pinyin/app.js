@@ -1,4 +1,4 @@
-/* pvt-release:ui-87 */
+/* pvt-release:ui-88 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -889,12 +889,14 @@ function updateDetail(){
   updateFavoriteControls();
   scheduleWorkspaceSave();
 }
-function status(s,err=false){
+// Keep routine playback feedback in the existing player controls, not a visible text row.
+function status(s,err=false,quiet=false){
   if(session?.kind==='quiz'){quizAudioMessage(s,err);return}
   const prefix=session?.kind==='group'?'Luyện '+session.position+'/'+session.total+' · ':'';
-  $('status').hidden=false;
-  $('status').textContent=prefix+s;
-  $('status').classList.toggle('error',err);
+  const node=$('status');
+  node.hidden=quiet&&!err;
+  node.textContent=prefix+s;
+  node.classList.toggle('error',err);
 }
 
 const icons={
@@ -928,7 +930,7 @@ function setAudible(s,audible){
   if(!live(s)||s.audible===audible)return;
   s.audible=audible;
   updatePlaybackButtons();
-  if(audible&&s.clipLabel)status(s.clipLabel);
+  if(audible&&s.clipLabel)status(s.clipLabel,false,true);
 }
 function wake(s){for(const f of s.waiters.splice(0))f()}
 async function waitPlaying(s){
@@ -943,11 +945,11 @@ function cancel(){
 }
 function pause(){
   const s=session;if(!s||s.state!=='playing')return;
-  s.state='paused';s.clip?.pause();updatePlaybackButtons();status('Đã tạm dừng.');
+  s.state='paused';s.clip?.pause();updatePlaybackButtons();status('Đã tạm dừng.',false,true);
 }
 function resume(){
   const s=session;if(!s||s.state!=='paused')return;
-  s.state='playing';updatePlaybackButtons();status('Đang phát tiếp: '+mark(selected,tone)+' …');
+  s.state='playing';updatePlaybackButtons();status('Đang phát tiếp: '+mark(selected,tone)+' …',false,true);
   s.clip?.resume();wake(s);
 }
 function getCtx(activate=false){
@@ -994,7 +996,7 @@ function humanClip(url,s){
     a.onended=()=>done(true);
     a.onerror=()=>done(false);
     a.onplaying=()=>{if(!settled&&s.state==='playing'&&!a.paused)setAudible(s,true)};
-    a.onwaiting=()=>{if(!settled&&s.state==='playing'&&live(s)){setAudible(s,false);status('Đang chờ âm thanh…')}};
+    a.onwaiting=()=>{if(!settled&&s.state==='playing'&&live(s)){setAudible(s,false);status('Đang chờ âm thanh…',false,true)}};
     a.playbackRate=Number($('speed').value);a.preservesPitch=true;a.src=url;
     start();
   });
@@ -1150,20 +1152,20 @@ async function one(syllable,t,s){
   if((human||onlyHuman)&&!missingHuman.has(key)){
     const prefix=!human&&onlyHuman?'Chưa có giọng máy · ':'';
     s.clipLabel=prefix+'Đang phát giọng người thật: '+display;
-    status(prefix+'Đang chuẩn bị giọng người thật: '+display+' …');
+    status(prefix+'Đang chuẩn bị giọng người thật: '+display+' …',false,true);
     ok=await humanClip('human-audio/cmn-'+key+'.mp3',s);
     if(!await waitPlaying(s))return false;
-    if(ok)status((!human&&onlyHuman?'Chưa có giọng máy · ':'')+'Đã phát giọng người thật: '+display+' · Audio-CMN');
+    if(ok)status((!human&&onlyHuman?'Chưa có giọng máy · ':'')+'Đã phát giọng người thật: '+display+' · Audio-CMN',false,true);
   }
   if(!await waitPlaying(s))return false;
   if(!ok&&onlyHuman){status('Chưa phát được bản thu của '+display+'. Âm này hiện chỉ có giọng người thật.',true);return false}
   if(!ok){
     const prefix=human?(missingHuman.has(key)?'Chưa có bản thu người thật · ':'Không phát được bản thu người thật · '):'';
     s.clipLabel=prefix+'Đang phát giọng máy: '+display;
-    status(prefix+'Đang chuẩn bị giọng máy: '+display);
+    status(prefix+'Đang chuẩn bị giọng máy: '+display,false,true);
     try{ok=await offlineClip(syllable,t,s)}catch(_){ok=false}
     if(!await waitPlaying(s))return false;
-    if(ok)status('Đã phát giọng máy: '+display+' · không phải giọng bản ngữ');
+    if(ok)status('Đã phát giọng máy: '+display+' · không phải giọng bản ngữ',false,true);
     else status('Không phát được âm thanh. Kiểm tra kết nối tới website hoặc thử Chrome/Edge.',true);
   }
   return ok;
@@ -1191,7 +1193,7 @@ async function play(seq,kind='single'){
   const s={kind,state:'playing',audible:false,clip:null,clipLabel:'',waiters:[],position:1,completed:0,failed:0,total:seq.length,sequence:seq};
   session=s;updatePlaybackButtons();
   if(kind==='group'||favoritesOnly)revealSyllable(selected);
-  status('Đang chuẩn bị: '+mark(selected,tone)+' …');
+  status('Đang chuẩn bị: '+mark(selected,tone)+' …',false,true);
   // Start the first clip in the original tap, before any asynchronous wait, where possible.
   try{getCtx(true)}catch(_){}
   try{
@@ -1225,7 +1227,7 @@ async function play(seq,kind='single'){
     }
     if(live(s)&&kind!=='single'){
       if(s.failed)status('Kết thúc lượt luyện: đã nghe '+s.completed+'/'+s.total+', không phát được '+s.failed+' lượt.',true);
-      else if(kind==='group')status('Hoàn thành lượt luyện liên tục.');
+      else if(kind==='group')status('Hoàn thành lượt luyện liên tục.',false,true);
     }
   }catch(_){
     if(live(s))status('Không phát được âm thanh.',true);

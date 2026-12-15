@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-88 - ẩn dòng thông báo phát âm
+- Bỏ dòng thông báo hiển thị khi chuẩn bị, phát, tạm dừng và hoàn thành âm thanh thường lệ, không để khoảng trống bên dưới. Giữ lỗi, cảnh báo, kiểm tra, loa và tiến độ. Thêm kiểm thử xác nhận dòng thông báo ẩn sau phát audio online/offline. UI-87 Actions 49564699489 đạt.
+
 ## UI-87 - tối ưu bố cục sau khi bỏ mũi tên
 - Đặt ngôi sao cùng hàng với âm tiết, căn giữa cụm, bỏ hàng và wrapper riêng; vùng bấm 44 px và hiệu ứng sao không đổi. Tăng không gian thanh điệu trên desktop/tablet, giảm chiều cao player mobile, cân bằng nút Nghe và phạm vi. Giữ màu, loa, dữ liệu và A4. Bổ sung kiểm tra hình học 10 viewport. UI-86 Actions 49563958034 đạt.
 
