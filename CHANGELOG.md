@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - sửa lỗi tồn đọng và tối ưu luồng lưu/chuyển dữ liệu (2026-12-15)
+- UI-70: sửa lỗi focus/pageshow gọi hàm sao lưu đã xóa; sửa kiểm thử CSS phân biệt nút bật/tắt. Dùng chung một vùng thông báo chuyển thiết bị và hàm xác thực snapshot; giảm cấp phát CRC-32, dùng lại lịch sử đã kiểm tra, bỏ metadata mốc không còn dùng, tách debounce ghi workspace 250 ms khỏi sao lưu 1,2 s (flush cả hai khi rời trang). Ngăn thay thế khi tab khác ghi trong lúc xác nhận, dừng lượt phát cũ sau lần phục hồi từ tab khác. Không cho nhập mã còn thiếu QR, xóa mã gửi cũ khi tạo thất bại hoặc đóng Cài đặt, dừng camera khi rời trang. Không khôi phục nút sao lưu/JSON; giữ dữ liệu cũ, 10 mốc tự động, QR/mã, giao diện và cache audio.
+
 ## Pinyin - tinh gọn Cài đặt, giữ sao lưu nền (2026-12-15)
 - UI-69: bỏ toàn bộ khu vực Sao lưu/Phục hồi, mốc riêng, Hoàn tác và Nhập/Xuất JSON khỏi Cài đặt; xóa mã giao diện và trình xử lý tệp không dùng. Sao lưu tự động vẫn chạy ngầm, giữ tối đa 10 mốc v5, không xóa dữ liệu hoặc bản sao lưu cũ. Bản dự phòng trước khi nhận dữ liệu tiếp tục được giữ nội bộ. Chuyển dữ liệu qua QR/mã vẫn đầy đủ, kiểm tra và xác nhận trước khi thay thế. Không có giao diện chọn lại mốc cục bộ trong phiên bản này.
 

@@ -28,9 +28,11 @@ function runRegression(app,dataCode,html,sw){
   check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   check(/<dialog id="settingsPanel" class="settings-screen" aria-labelledby="settingsTitle">/.test(html)&&/<h2 id="settingsTitle">Cài đặt<\/h2>/.test(html),'dedicated settings-only dialog');
   check(html.indexOf('<dialog id="settingsPanel"')>html.indexOf('</main>'),'settings screen outside learning layout');
-  check(html.includes('src="transfer.js?v=ui-69"')&&sw.includes("'transfer.js'"),'local QR bundle is included in versioned offline shell');
+  check(html.includes('src="transfer.js?v=ui-70"')&&sw.includes("'transfer.js'"),'local QR bundle is included in versioned offline shell');
   check(html.includes('id="transferVideo"')&&html.includes('playsinline muted hidden'),'camera preview starts hidden, no permission on startup');
   check(!['settingsBackupTitle','autoBackupSelect','restoreAutoBackup','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','backupFile','undoBackup'].some(id=>html.includes('id="'+id+'"')),'backup and file controls removed from settings');
+  check(!/updateLocalBackupStatus|updateAutoBackupStatus|updateRecoveryButton|restoreAutoBackup|exportBackup|importBackup/.test(app),'no stale removed backup functions remain');
+  check(!html.includes('id="backupStatus"')&&html.includes('id="transferStatus"'),'one transfer status region');
   const missing=new Set(D.missingHuman),pairKey=([s,t])=>s.replace(/ü/g,'v')+t;
   for(const s of order){
     check(logic.queryToneForResult('',s)===1,'default tone 1');
@@ -69,7 +71,7 @@ function runRegression(app,dataCode,html,sw){
   }
   const transport=new Function(`
     const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:id==='playScope'?'all':'ordered'});return nodes.get(id)};
-    let session=null,quiz=null,selected='ma',tone=3,favoritesOnly=false,preferredPlayScope='all';
+    let session=null,quiz=null,selected='ma',tone=3,favoritesOnly=false,preferredPlayScope='all',activeRestoreId=null;
     const practiceOrder=['ma'],byS=new Map(),favorites=new Set(),events=[];
     function parseQuery(){return {tone:null}}
     function allowedTones(){return [1,2,3,4]}
@@ -80,7 +82,7 @@ function runRegression(app,dataCode,html,sw){
     function cancel(){session=null;$('playScope').value=preferredPlayScope}
     function status(){}function neutralNotice(){}
     let external=null;
-    function syncStoredFavorites(){return external!==null}
+    function syncStoredFavorites(){if(external==='restore'){activeRestoreId='restored';session=null;return true}return external!==null}
     function refreshFavoriteDisplay(){const action=external;external=null;if(action==='cancel')session=null;else if(action==='tone')tone=2;else if(action==='selection')selected='ni'}
     ${playbackCode}
     return {togglePlayback,selectTone,changePlaybackScope,events,state:()=>session?.state,preferred:()=>preferredPlayScope,clear(){session=null},mode(v){$('playScope').value=v},external(v){favoritesOnly=true;external=v},saved(){favoritesOnly=true}};
@@ -193,7 +195,7 @@ function runRegression(app,dataCode,html,sw){
     ${take('function status(','const icons=')}
     ${take('function isPlayableSequence(','// Quiz is')}
     let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list';
-    let restoringBackup=false;function scheduleWorkspaceSave(){}
+    let restoringBackup=false,activeRestoreId=null;function scheduleWorkspaceSave(){}
     const allInitialGroups=new Map(data.map(r=>[r[0],true]));
     const events=[],nodes=new Map();
     function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},setAttribute(k,v){this.attrs[k]=v}}}
@@ -322,7 +324,8 @@ function runRegression(app,dataCode,html,sw){
     return {start(){session.state='playing';return offlineClip('ma',1,session)},session,timers,pending,deadlines,state:()=>({nodes,stopped}),pause(){session.state='paused';session.clip.pause()},resume(){session.state='playing';session.clip.resume()},expire(){for(const f of [...timers.values()])f()},resolve(){c.state='running';pending.shift()?.()},advance(v){c.currentTime=v},rate(v){speed=String(v);session.clip.setRate(v)},end(){lastNode.onended()},invalid(v,d=2){metadata=v;bufferDuration=d}};
   `)();
   const queueRig=new Function(`
-    let selected='ma',tone=1,session=null,favoritesOnly=false,outcomes=[],calls=[],messages=[],progress=[];
+    let selected='ma',tone=1,session=null,favoritesOnly=false,outcomes=[],calls=[],messages=[],progress=[],activeRestoreId=null;
+    function syncStoredFavorites(){return false}function refreshFavoriteDisplay(){}
     const practiceOrder=['ma','ni','ba','pa','ta'];
     const $=()=>({value:''});
     function allowedTones(){return [1,2,3,4]}
@@ -376,7 +379,7 @@ function runRegression(app,dataCode,html,sw){
   }
   const importRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3','ma:4']),pendingFavorites=new Map([['ma:4',true]]),nodes=new Map(),events=[];
-    let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,accepted=true,persist=true,resolveRead,storedFavoriteRaw,storedFavoriteSnapshot,storedRecord=null,activeRestoreId=null,session=null;
+    let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,accepted=true,persist=true,storedFavoriteRaw,storedFavoriteSnapshot,storedRecord=null,activeRestoreId=null,session=null;
     const pendingStudySettings=new Set();
     function setTimeout(){return 1}function clearTimeout(){}
     const compactScreen={matches:false};
@@ -389,7 +392,8 @@ function runRegression(app,dataCode,html,sw){
     function syncStoredFavorites(){return false}
     function refreshFavoriteDisplay(){}
     function render(){events.push('render')}
-    const window={confirm(message){events.push(message);return accepted}};
+    let onConfirm=null;
+    const window={confirm(message){events.push(message);if(onConfirm){const fn=onConfirm;onConfirm=null;fn()}return accepted}};
     ${helper}
     ${parser}
     ${take('function sanitizePreferences(','function readPreferences(')}
@@ -401,7 +405,7 @@ function runRegression(app,dataCode,html,sw){
         return confirmAndRestoreBackup(doc);
       }finally{setBackupBusy(false)}
     }
-    return {restoreText,setBackupBusy,initializeAutoBackup,autoBackupNow,readAutoBackups,autoRaw:()=>slots.get(AUTO_BACKUP_KEY),autoCorrupt(v){slots.set(AUTO_BACKUP_KEY,v)},restartAuto(){autoBackupInitialized=false;autoBackupBaseline=null;initializeAutoBackup()},slot:()=>slots.get('pvt-pinyin-manual-backup-v5'),seedManual(v){slots.set('pvt-pinyin-manual-backup-v5',v)},block(v){inaccessible=v},$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy})};
+    return {restoreText,setBackupBusy,changeDuringConfirm(){onConfirm=()=>{raw=JSON.stringify({...JSON.parse(raw),speed:'1'})}},captureBackup,initializeAutoBackup,autoBackupNow,readAutoBackups,autoRaw:()=>slots.get(AUTO_BACKUP_KEY),autoCorrupt(v){slots.set(AUTO_BACKUP_KEY,v)},restartAuto(){autoBackupInitialized=false;autoBackupBaseline=null;initializeAutoBackup()},slot:()=>slots.get('pvt-pinyin-manual-backup-v5'),seedManual(v){slots.set('pvt-pinyin-manual-backup-v5',v)},block(v){inaccessible=v},$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy})};
   `)(byS);
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
@@ -416,7 +420,7 @@ function runRegression(app,dataCode,html,sw){
     function cancel(){session=null}function updatePlaybackButtons(){}
     function snapshotWorkspace(){return {selected:null,tone:1,view:'matrix',normalView:'matrix',manualView:true,initialFilter:'',query:'',playScope:'all',practiceOrder:'ordered',scrollTop:0,scrollLeft:0}};
     function readStoredWorkspace(r){return r?.workspace?{preferences:r,state:r.workspace}:null}
-    function applyBackupWorkspace(p){favorites.clear();for(const k of p.favorites)favorites.add(k)}function updateRecoveryButton(){}
+    function applyBackupWorkspace(p){favorites.clear();for(const k of p.favorites)favorites.add(k)}
     function refreshFavoriteDisplay(){refreshes++}
     const queueMicrotask=fn=>fn();
     ${helper}
@@ -631,12 +635,14 @@ function runRegression(app,dataCode,html,sw){
     check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&!importRig.$('settingsClose').disabled&&importRig.events.length===1,'cancelled transfer makes no changes');
     importRig.accept(true);importRig.quiz({});
     importRig.restoreText(backupText);
-    check(importRig.events.length===1&&importRig.$('backupStatus').textContent.includes('đóng bài kiểm tra'),'active quiz prevents restoration');
+    check(importRig.events.length===1&&importRig.$('transferStatus').textContent.includes('đóng bài kiểm tra'),'active quiz prevents restoration');
     importRig.quiz(null);importRig.persist(false);
     importRig.restoreText(backupText);
     check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&JSON.stringify(importRig.stored())===originalStored&&importRig.pendingFavorites.has('ma:4'),'quota failure leaves all state and pending edits unchanged');
-    check(importRig.$('backupStatus').classList.error&&importRig.$('backupStatus').textContent.includes('Chưa phục hồi'),'quota failure clearly reported');
+    check(importRig.$('transferStatus').classList.error&&importRig.$('transferStatus').textContent.includes('Chưa phục hồi'),'quota failure clearly reported');
     importRig.persist(true);
+    importRig.changeDuringConfirm();importRig.restoreText(backupText);
+    check([...importRig.favorites].join()===originalKeys&&importRig.$('transferStatus').textContent.includes('xác nhận lại'),'concurrent write during confirmation cancels transfer');
     importRig.restoreText(backupText);
     check(importRig.favorites.size===2&&!importRig.favorites.has('ma:4')&&importRig.favorites.has('ni:2')&&!importRig.pendingFavorites.size,'replacement deletes extra pairs and clears pending edits');
     check(JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).preferences)===JSON.stringify(partial.preferences)&&JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).state)===JSON.stringify(workspace),'stored full workspace and preferences exactly match backup');
@@ -646,7 +652,7 @@ function runRegression(app,dataCode,html,sw){
     const recoveryBefore=JSON.stringify(importRig.stored().recovery);
     check(backupLogic.readRecovery(importRig.stored(),byS).preferences.favorites.join()==='ma:3,ma:4','safety snapshot captured before overwrite');
     importRig.restoreText(backupText);
-    check(importRig.favorites.size===2&&!importRig.$('backupStatus').classList.error&&!importRig.state().busy&&JSON.stringify(importRig.stored().recovery)===recoveryBefore,'repeat import keeps useful recovery snapshot');
+    check(importRig.favorites.size===2&&!importRig.$('transferStatus').classList.error&&!importRig.state().busy&&JSON.stringify(importRig.stored().recovery)===recoveryBefore,'repeat import keeps useful recovery snapshot');
     importRig.restoreText(recoveryBefore);
     check([...importRig.favorites].join()==='ma:3,ma:4'&&importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().selected==='ma','internal recovery snapshot remains usable');
     importRig.restoreText(backupText);
@@ -657,11 +663,13 @@ function runRegression(app,dataCode,html,sw){
     check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().lastStudied==='ma'&&importRig.favorites.size===2,'v2 data remains internally compatible');
     importRig.restoreText(backupText);
     importRig.seedManual('existing manual snapshot');
+    check(backupLogic.parseBackup(importRig.captureBackup(),byS).preferences.favorites.join()==='ma:3,ni:2','shared validated capture returns exact raw snapshot');
     const manualBefore=importRig.slot();
     importRig.initializeAutoBackup();
     const firstAuto=importRig.readAutoBackups();
     check(firstAuto.entries.length===1&&firstAuto.entries[0].doc.preferences.favorites.length===2,'first automatic snapshot without a click');
     const initialAutoRaw=importRig.autoRaw();
+    check(firstAuto===importRig.readAutoBackups(),'successful automatic backup reuses validated cached history');
     check(importRig.autoBackupNow()&&importRig.autoRaw()===initialAutoRaw,'unchanged state does not create a duplicate snapshot');
     importRig.$('speed').value='1';
     check(importRig.autoBackupNow()&&importRig.readAutoBackups().entries.length===2,'changed settings create a second automatic snapshot');

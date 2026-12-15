@@ -98,8 +98,14 @@ async function main(){
     assert.equal(styles.page,'rgb(248, 247, 243)','old page background');
     assert.equal(styles.header,'rgb(227, 233, 245)','old table header');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
-    const settingsStyles=await evaluate(()=>['#settingsClose','#print','#transferGenerate','#transferCopy','#transferImport'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
-    for(const s of settingsStyles)assert.deepEqual(s,listenStyle,'settings actions match Listen');
+    const settingsStyles=await evaluate(()=>['#settingsClose','#print','#transferGenerate','#transferCopy','#transferImport'].map(s=>{const el=document.querySelector(s),c=getComputedStyle(el);return {id:s,disabled:el.disabled,style:[c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow],opacity:c.opacity}}));
+    for(const s of settingsStyles){
+      assert.deepEqual(s.style.slice(0,5),listenStyle.slice(0,5),'settings action skin '+s.id);
+      assert.equal(s.style[5],s.disabled?'none':listenStyle[5],'settings shadow matches enabled state '+s.id);
+      if(s.disabled)assert.equal(s.opacity,'0.55','disabled action opacity '+s.id);
+    }
+    await evaluate(()=>{window.dispatchEvent(new Event('focus'));window.dispatchEvent(new PageTransitionEvent('pageshow'))});
+    assert.deepEqual(errors,[],'focus and pageshow have no stale backup function calls');
     assert(await evaluate(()=>{
       const d=document.querySelector('#settingsPanel'),r=d.getBoundingClientRect();
       return d.matches(':modal')&&r.x===0&&r.y===0&&Math.abs(r.width-innerWidth)<2&&Math.abs(r.height-innerHeight)<2
@@ -212,7 +218,7 @@ async function main(){
         document.querySelector('#transferImport').click();
       },doc,accept);
       await until(()=>evaluate(()=>!document.querySelector('#transferGenerate').disabled),'transfer settled');
-      return evaluate(()=>({message:document.querySelector('#backupStatus').textContent,count:document.querySelector('#viewSelect').options[2].textContent,hidden:document.querySelector('#player').hidden}));
+      return evaluate(()=>({message:document.querySelector('#transferStatus').textContent,count:document.querySelector('#viewSelect').options[2].textContent,hidden:document.querySelector('#player').hidden}));
     };
     const backupV4={kind:'pvt-pinyin-backup',version:4,preferences:{source:'offline',speed:'0.65',syllable:'ni',favorites:['ma:3','ni:2']},
       state:{selected:'ni',tone:2,view:'list',normalView:'list',manualView:true,initialFilter:'n',query:'ni',playScope:'single',practiceOrder:'shuffle',scrollTop:0,scrollLeft:0}};
@@ -311,7 +317,9 @@ async function main(){
     await evaluate(()=>{document.querySelector('#settingsToggle').click();document.querySelector('#transferSend').open=true;document.querySelector('#transferGenerate').click()});
     await until(()=>evaluate(()=>document.querySelector('#transferOutput').value.startsWith('PVT1.')&&!document.querySelector('#transferGenerate').disabled),'offline QR creation without any external service');
     await evaluate(()=>document.querySelector('#settingsClose').click());
-    console.log('Chromium smoke: startup, search, real human and machine media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering, navigation, backup import/export, cached range, concurrent downloads and offline replay passed');
+    await until(()=>evaluate(()=>!document.querySelector('#transferOutput').value&&document.querySelector('#transferSendResult').hidden),'closing settings clears transient transfer code');
+    assert.deepEqual(errors,[],'no uncaught exceptions after offline transfer');
+    console.log('Chromium smoke: startup, search, audio, favorites, F5, filters, navigation, automatic backups, QR/code transfer, cached range, concurrent downloads and offline replay passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();

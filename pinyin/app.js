@@ -1,4 +1,4 @@
-/* pvt-release:ui-69 */
+/* pvt-release:ui-70 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -144,10 +144,10 @@ function backupChecksum(payload){
   const text=JSON.stringify(payload);let crc=0xffffffff;
   for(let i=0;i<text.length;i++){
     const code=text.charCodeAt(i);
-    for(const byte of [code&255,code>>>8]){
-      crc^=byte;
-      for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
-    }
+    crc^=code&255;
+    for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    crc^=code>>>8;
+    for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
   }
   return ((crc^0xffffffff)>>>0).toString(16).padStart(8,'0');
 }
@@ -233,13 +233,13 @@ function readAutoBackups(){
           const signature=autoBackupSignature(doc);
           if(seen.has(signature)){damaged=true;continue}
           seen.add(signature);
-          entries.push({id:item.createdAt+'-'+item.checksum,item,doc,signature});
+          entries.push({item,doc,signature});
         }catch(_){damaged=true}
       }
     }catch(_){damaged=true}
   }
   const status=damaged?'invalid':entries.length?'ready':'missing';
-  autoHistoryRaw=raw;autoHistoryCache={raw,status,entries};return autoHistoryCache;
+  autoHistoryRaw=raw;autoHistoryCache={status,entries};return autoHistoryCache;
 }
 function backupSummary(doc,existing){
   const keys=doc.preferences.favorites,incoming=new Set(keys),added=keys.filter(k=>!existing.has(k)).length;
@@ -307,7 +307,9 @@ let autoBackupInitialized=false,autoBackupBaseline=null,autoBackupTimer=null,aut
 function flushWorkspaceSave(){
   if(workspaceTimer!==null){clearTimeout(workspaceTimer);workspaceTimer=null}
   if(activeRestoreId&&!restoringBackup&&!backupBusy&&!quiz)savePreferences();
-  flushAutoBackup();
+}
+function flushStudyData(){
+  flushWorkspaceSave();flushAutoBackup();
 }
 function scheduleWorkspaceSave(){
   scheduleAutoBackup();
@@ -328,11 +330,11 @@ function autoBackupNow(initial=false){
     if(history.status==='ready'&&(signature===autoBackupBaseline||signature===history.entries[0]?.signature)){
       autoBackupBaseline=signature;return true;
     }
-    const doc=buildBackupDocument(preferences,state,byS),raw=JSON.stringify(doc);
-    if(backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('size');
-    parseBackup(raw,byS);
-    const list=[doc,...history.entries.filter(e=>e.signature!==signature).map(e=>e.item)].slice(0,AUTO_BACKUP_LIMIT);
-    localStorage.setItem(AUTO_BACKUP_KEY,JSON.stringify(list));
+    const {doc,parsed}=validatedSnapshot(preferences,state);
+    const entries=[{item:doc,doc:parsed,signature},...history.entries.filter(e=>e.signature!==signature)].slice(0,AUTO_BACKUP_LIMIT);
+    const raw=JSON.stringify(entries.map(e=>e.item));
+    localStorage.setItem(AUTO_BACKUP_KEY,raw);
+    autoHistoryRaw=raw;autoHistoryCache={status:'ready',entries};
     autoBackupBaseline=signature;return true;
   }catch(_){return false}
   finally{autoBackupRunning=false}
@@ -352,9 +354,9 @@ function initializeAutoBackup(){
 function restoreSnapshot(doc){
   const p=doc.version===3?{...currentPreferences(),favorites:doc.preferences.favorites}:doc.preferences;
   const state=doc.state||(doc.version===3?{...snapshotWorkspace(),selected:null,tone:1}:legacyWorkspace());
-  const current=buildBackupDocument(currentPreferences(),snapshotWorkspace(),byS);
+  let current;
   // Verify the safety snapshot before replacing anything.
-  try{const raw=JSON.stringify(current);if(backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('size');parseBackup(raw,byS)}catch(_){
+  try{current=validatedSnapshot(currentPreferences(),snapshotWorkspace()).doc}catch(_){
     backupNotice('Không tạo được bản dự phòng an toàn. Chưa phục hồi.',true);return false
   }
   const identical=JSON.stringify(current.preferences)===JSON.stringify(p)&&JSON.stringify(current.state)===JSON.stringify(state);
@@ -363,20 +365,31 @@ function restoreSnapshot(doc){
   if(!persistBackupPreferences(p,state,recovery)){
     backupNotice('Không thể lưu dữ liệu trên thiết bị. Chưa phục hồi; dữ liệu hiện tại được giữ nguyên.',true);return false
   }
-  applyBackupWorkspace(p,state);scheduleAutoBackup();return true;
+  applyBackupWorkspace(p,state);return true;
+}
+function validatedSnapshot(preferences,state){
+  const doc=buildBackupDocument(preferences,state,byS),raw=JSON.stringify(doc);
+  if(raw.length>BACKUP_MAX_BYTES||backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('Bản sao lưu quá lớn (tối đa 64 KB). Hãy rút ngắn nội dung tìm kiếm.');
+  const parsed=parseBackup(raw,byS);
+  return {doc,raw,parsed};
 }
 function captureBackup(){
   if(syncStoredFavorites())refreshFavoriteDisplay();
-  const now=new Date(),doc=buildBackupDocument(currentPreferences(),snapshotWorkspace(),byS,now);
-  const raw=JSON.stringify(doc);
-  if(backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('Bản sao lưu quá lớn (tối đa 64 KB). Hãy rút ngắn nội dung tìm kiếm.');
-  parseBackup(raw,byS);
-  return {doc,raw,now};
+  return validatedSnapshot(currentPreferences(),snapshotWorkspace()).raw;
 }
 function confirmAndRestoreBackup(doc){
   if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi phục hồi.',true);return false}
   if(syncStoredFavorites())refreshFavoriteDisplay();
+  let rawBefore;
+  try{rawBefore=localStorage.getItem(PREF_KEY)}catch(_){backupNotice('Không truy cập được bộ nhớ thiết bị. Chưa phục hồi.',true);return false}
   if(!window.confirm(backupConfirmation(doc,favorites))){backupNotice('Đã hủy phục hồi. Dữ liệu hiện tại không bị thay đổi.');return false}
+  // Another tab may have written while the confirmation was open.
+  try{
+    if(localStorage.getItem(PREF_KEY)!==rawBefore){
+      if(syncStoredFavorites())refreshFavoriteDisplay();
+      backupNotice('Dữ liệu đã thay đổi ở tab khác. Hãy xác nhận lại.',true);return false;
+    }
+  }catch(_){backupNotice('Không truy cập được bộ nhớ thiết bị. Chưa phục hồi.',true);return false}
   if(!restoreSnapshot(doc))return false;
   backupNotice('Đã phục hồi đúng bản sao lưu: '+favorites.size+' âm khó. Không gộp với dữ liệu cũ.'+
     (doc.version<4?' Tệp cũ chỉ phục hồi các trường có sẵn.':'')+' Có bản dự phòng trên thiết bị.');
@@ -390,8 +403,8 @@ function setBackupBusy(busy){
   if(!busy)scheduleAutoBackup();
 }
 function backupNotice(message,error=false){
-  const node=$('backupStatus');
-  node.textContent=message;node.classList.toggle('error',error);node.hidden=false;
+  const node=$('transferStatus');
+  node.textContent=message;node.classList.toggle('error',error);
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
 const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
@@ -1158,11 +1171,14 @@ function isPlayableSequence(seq,order,allowed){
   return true;
 }
 async function play(seq,kind='single'){
-  if(favoritesOnly&&syncStoredFavorites())refreshFavoriteDisplay();
+  const generation=activeRestoreId;
+  if(syncStoredFavorites())refreshFavoriteDisplay();
+  if(generation!==activeRestoreId)return;
   if(!isPlayableSequence(seq,practiceOrder,allowedTones))return;
   cancel();
   const [first,firstTone]=seq[0];
   selected=first;tone=firstTone;updateDetail();
+  if(generation!==activeRestoreId)return;
   const s={kind,state:'playing',audible:false,clip:null,clipLabel:'',waiters:[],position:1,completed:0,failed:0,total:seq.length,sequence:seq};
   session=s;updatePlaybackButtons();
   if(kind==='group'||favoritesOnly)revealSyllable(selected);
@@ -1176,8 +1192,8 @@ async function play(seq,kind='single'){
       if(s.state==='paused'&&!await waitPlaying(s))return;
       s.position=i+1;
       const [syllable,t]=seq[i];
-      // Read storage just before each saved clip, including after a pause.
-      if(favoritesOnly&&syncStoredFavorites())refreshFavoriteDisplay();
+      // Reconcile storage before each clip, including after a pause.
+      if(syncStoredFavorites())refreshFavoriteDisplay();
       if(!live(s))return;
       if(favoritesOnly&&!allowedTones(syllable).includes(t)){
         status('Âm khó đã thay đổi. Hãy bắt đầu lại lượt ôn.',true);
@@ -1321,10 +1337,9 @@ function changePlaybackScope(mode){
   if(session){cancel();status('Đã đổi phạm vi. Bấm Nghe để bắt đầu.')}
 }
 function refreshPlaybackScope(){
-  if(!favoritesOnly||!syncStoredFavorites())return true;
-  const before=session,syllable=selected,previousTone=tone;
-  refreshFavoriteDisplay();
-  return (!before||session===before)&&selected===syllable&&tone===previousTone&&practiceOrder.includes(selected);
+  const generation=activeRestoreId,before=session,syllable=selected,previousTone=tone;
+  if(syncStoredFavorites())refreshFavoriteDisplay();
+  return generation===activeRestoreId&&(!before||session===before)&&selected===syllable&&tone===previousTone&&practiceOrder.includes(selected);
 }
 function togglePlayback(){
   if(quiz||!practiceOrder.includes(selected)||!refreshPlaybackScope())return;
@@ -1448,17 +1463,16 @@ $('query').onkeydown=e=>{
 };
 $('print').onclick=()=>{setSettingsOpen(false);window.print()};
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden)flushWorkspaceSave()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden)flushStudyData()});
 for(const event of ['click','input','change','compositionend'])document.addEventListener(event,scheduleWorkspaceSave);
 $('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
-window.addEventListener('pagehide',flushWorkspaceSave);
+window.addEventListener('pagehide',flushStudyData);
 window.addEventListener('storage',e=>{
   if(e.key===PREF_KEY&&syncStoredFavorites())refreshFavoriteDisplay();
 });
 function refreshStoredPractice(){
   if(syncStoredFavorites())refreshFavoriteDisplay();
   if(pendingFavorites.size||pendingStudySettings.size)savePreferences();
-  updateLocalBackupStatus();updateAutoBackupStatus();
 }
 window.addEventListener('pageshow',refreshStoredPractice);
 window.addEventListener('focus',refreshStoredPractice);

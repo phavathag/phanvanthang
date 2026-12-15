@@ -1,4 +1,4 @@
-/* pvt-release:ui-69 */
+/* pvt-release:ui-70 */
 /* Vendored QR Code Generator 2.0.4 (MIT), jsQR 1.4.0 (Apache-2.0). See QR-LICENSES.txt. */
 //---------------------------------------------------------------------
 //
@@ -12515,7 +12515,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     const $=id=>document.getElementById(id),rec=receiver();
     const output=$('transferOutput'),input=$('transferInput'),video=$('transferVideo'),canvas=$('transferQR');
     const capture=document.createElement('canvas'),ctx=capture.getContext('2d',{willReadFrequently:true});
-    let sending=[],index=0,stream=null,requesting=false,cameraEpoch=0,timer=null,busy=false;
+    let sending=[],index=0,stream=null,requesting=false,cameraEpoch=0,timer=null,busy=false,partial=false;
     function notice(text,error=false){
       const el=$('transferStatus');el.textContent=text;el.classList.toggle('error',error);
     }
@@ -12523,12 +12523,12 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       $('transferGenerate').disabled=busy;
       $('transferCompatible').disabled=busy;
       $('transferCopy').disabled=busy||!output.value;
-      $('transferPrev').disabled=busy||index===0;
+      $('transferPrev').disabled=busy||!sending.length||index===0;
       $('transferNext').disabled=busy||index>=sending.length-1;
-      $('transferImport').disabled=busy||!input.value.trim();
+      $('transferImport').disabled=busy||partial||Boolean(stream)||requesting||!input.value.trim();
       $('transferReset').disabled=busy;
       $('transferCamera').disabled=busy;
-      input.disabled=busy;
+      input.disabled=busy||Boolean(stream)||requesting;
       $('transferCamera').textContent=stream||requesting?'Dừng camera':'Quét QR bằng camera';
     }
     function showFrame(){
@@ -12548,10 +12548,19 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     function receiveFrame(text){
       const progress=rec.add(text);
       if(progress.code){
-        input.value=progress.code;rec.reset();stopCamera();
+        partial=false;input.value=progress.code;rec.reset();stopCamera();
         notice('Đã nhận đủ '+progress.total+' QR. Bấm Kiểm tra và phục hồi để xác nhận.');
-      }else notice('Đã nhận '+progress.received+'/'+progress.total+' QR. Tiếp tục quét các mã còn thiếu.');
+      }else{
+        partial=true;input.value='';
+        notice('Đã nhận '+progress.received+'/'+progress.total+' QR. Tiếp tục quét các mã còn thiếu.');
+      }
       controls();return progress;
+    }
+    function clearSend(){
+      sending=[];index=0;output.value='';canvas.width=canvas.height=0;showFrame();
+    }
+    function clearReceive(){
+      stopCamera();rec.reset();partial=false;input.value='';controls();
     }
     function scan(epoch){
       if(epoch!==cameraEpoch||!stream)return;
@@ -12575,6 +12584,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       if(!navigator.mediaDevices?.getUserMedia||typeof root.jsQR!=='function'){
         notice('Trình duyệt không hỗ trợ quét camera. Hãy sao chép mã sao lưu.',true);return
       }
+      if(!partial)input.value='';
       const epoch=++cameraEpoch;requesting=true;controls();
       try{
         const received=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
@@ -12588,12 +12598,12 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     }
     $('transferGenerate').onclick=async()=>{
       if(busy)return;
-      api.setBusy(true);
+      api.setBusy(true);clearSend();
       try{
-        const {raw}=api.capture(),code=await encode(raw,$('transferCompatible').checked);
+        const code=await encode(api.capture(),$('transferCompatible').checked);
         sending=frames(code);index=0;output.value=code;showFrame();
         notice('Đã tạo '+sending.length+' mã QR và mã sao lưu. Chỉ chia sẻ cho thiết bị của bạn.');
-      }catch(e){notice(e?.message||'Không tạo được mã chuyển dữ liệu.',true)}
+      }catch(e){clearSend();notice(e?.message||'Không tạo được mã chuyển dữ liệu.',true)}
       finally{api.setBusy(false)}
     };
     $('transferCopy').onclick=async()=>{
@@ -12604,20 +12614,19 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     $('transferPrev').onclick=()=>{if(!busy&&index>0){index--;showFrame()}};
     $('transferNext').onclick=()=>{if(!busy&&index<sending.length-1){index++;showFrame()}};
     $('transferCamera').onclick=camera;
-    $('transferReset').onclick=()=>{if(!busy){stopCamera();rec.reset();input.value='';notice('Đã xóa mã nhận.');controls()}};
-    input.addEventListener('input',controls);
+    $('transferReset').onclick=()=>{if(!busy){clearReceive();notice('Đã xóa mã nhận.')}};
+    input.addEventListener('input',()=>{rec.reset();partial=false;controls()});
     $('transferImport').onclick=async()=>{
-      if(busy||!input.value.trim())return;
+      if(busy||partial||stream||requesting||!input.value.trim())return;
       api.setBusy(true);
       try{
         const raw=await decode(input.value),doc=api.parse(raw);
         if(doc.version!==5||!doc.state)invalid();
-        if(api.restore(doc)){input.value='';rec.reset();notice('Đã phục hồi chính xác dữ liệu từ thiết bị khác.')}
-        else notice('Chưa phục hồi. Xem thông báo bên dưới.');
+        if(api.restore(doc)){input.value='';rec.reset();partial=false;notice('Đã phục hồi chính xác dữ liệu từ thiết bị khác.')}
       }catch(e){notice(e?.message||'Mã sao lưu không hợp lệ.',true)}
       finally{api.setBusy(false)}
     };
-    $('settingsPanel').addEventListener('close',stopCamera);
+    $('settingsPanel').addEventListener('close',()=>{clearReceive();clearSend();notice('')});
     $('transferReceive').addEventListener('toggle',()=>{if(!$('transferReceive').open)stopCamera()});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
     window.addEventListener('pagehide',stopCamera);
