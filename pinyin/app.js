@@ -1,4 +1,4 @@
-/* pvt-release:ui-116 */
+/* pvt-release:ui-117 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -72,6 +72,11 @@ function currentStudySettings(){return sanitizeStudySettings({practiceOrder:$('p
 // still reconciles correctly; pending local edits are overlaid each time.
 let storedFavoriteRaw,storedFavoriteSnapshot=null,storedRecord=null,activeRestoreId=null;
 const pendingStudySettings=new Set();
+function showSettingsSaveStatus(message,error=false){
+  const node=$('settingsSaveStatus');
+  if(node.textContent!==message)node.textContent=message;
+  node.classList.toggle('error',error);node.classList.toggle('success',!error);
+}
 function syncStudySettings(record){
   if(!record)return;
   const p=record.studySettings||record.workspace;
@@ -89,8 +94,8 @@ function syncStudySettings(record){
   if(session&&session.kind!=='quiz'&&(sourceChanged||orderChanged&&session.kind==='group'||scopeChanged))cancel();
   else if(speedChanged&&session?.kind!=='quiz')session?.clip?.setRate(Number(speed.value));
   updatePlaybackButtons();
-  const node=$('settingsSaveStatus');
-  node.textContent='Đã đồng bộ cài đặt từ tab khác.';node.classList.toggle('error',false);node.classList.toggle('success',true);
+  // Incoming unrelated fields do not prove that local pending edits were saved.
+  if(!pendingStudySettings.size)showSettingsSaveStatus('Đã đồng bộ cài đặt từ tab khác.');
 }
 function readStoredFavoriteSnapshot(raw){
   if(raw===storedFavoriteRaw)return storedFavoriteSnapshot;
@@ -138,9 +143,14 @@ function savePreferences(){
     const value=JSON.stringify(record);
     if(value!==raw)localStorage.setItem(PREF_KEY,value);
     storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);storedRecord=record;
+    const savedSettings=pendingStudySettings.size>0;
     pendingFavorites.clear();pendingStudySettings.clear();
+    if(savedSettings)showSettingsSaveStatus('Đã lưu cài đặt trên thiết bị.');
     return true;
-  }catch(_){return false}
+  }catch(_){
+    if(pendingStudySettings.size)showSettingsSaveStatus('Chưa lưu được cài đặt trên thiết bị. Hãy kiểm tra bộ nhớ trình duyệt.',true);
+    return false;
+  }
 }
 const BACKUP_KIND='pvt-pinyin-backup',BACKUP_MAX_BYTES=64*1024,AUTO_BACKUP_KEY='pvt-pinyin-auto-backups-v1',AUTO_BACKUP_LIMIT=10;
 function backupStateFields(s){
@@ -307,7 +317,7 @@ function applyBackupWorkspace(p,s){
   try{render(true)}finally{restoringBackup=false}
   const scroller=$('scroller');scroller.scrollTop=s.scrollTop;scroller.scrollLeft=s.scrollLeft;
   clearStudyNotice();
-  const node=$('settingsSaveStatus');node.textContent='Cài đặt đã được phục hồi trên thiết bị.';node.classList.toggle('error',false);node.classList.toggle('success',true);
+  showSettingsSaveStatus('Cài đặt đã được phục hồi trên thiết bị.');
 }
 let backupBusy=false;
 let transferController=null;
@@ -410,7 +420,11 @@ function setBackupBusy(busy){
   transferController?.setBusy(busy);
   for(const id of ['settingsClose','print','source','speed'])$(id).disabled=busy;
   $('practiceOrderMode').disabled=busy||session?.kind==='group';
-  if(!busy)scheduleWorkspaceSave();
+  if(!busy){
+    // Storage events are deferred while a transfer owns the workspace.
+    if(syncStoredFavorites())refreshFavoriteDisplay();
+    scheduleWorkspaceSave();
+  }
 }
 function backupNotice(message,error=false,success=false){
   const node=$('transferStatus');
@@ -1524,12 +1538,11 @@ function setSettingsOpen(open){
   rememberSettingsScreen(open);
 }
 function settingsSaveNotice(field){
+  const generation=activeRestoreId;
   pendingStudySettings.add(field);
-  const saved=savePreferences(),node=$('settingsSaveStatus');
-  node.textContent=saved?'Đã lưu cài đặt trên thiết bị.':'Chưa lưu được cài đặt trên thiết bị. Hãy kiểm tra bộ nhớ trình duyệt.';
-  node.classList.toggle('error',!saved);
-  node.classList.toggle('success',saved);
-  return saved;
+  const saved=savePreferences();
+  // A full restore has precedence over an edit from the previous generation.
+  return saved&&generation===activeRestoreId;
 }
 settings.onclick=()=>setSettingsOpen(true);
 $('settingsClose').onclick=()=>setSettingsOpen(false);
@@ -1560,7 +1573,13 @@ toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');
   if(b&&!b.disabled&&selectTone(Number(b.dataset.tone)))animateLearningFeedback(b,'tone');
 });
-$('playScope').onchange=()=>{changePlaybackScope($('playScope').value);pendingStudySettings.add('playScope');if(!savePreferences())status('Chưa lưu được phạm vi phát trên thiết bị.',true)};
+$('playScope').onchange=()=>{
+  const generation=activeRestoreId;
+  changePlaybackScope($('playScope').value);pendingStudySettings.add('playScope');
+  const saved=savePreferences();
+  if(generation!==activeRestoreId)status('Dữ liệu vừa được phục hồi từ tab khác. Hãy chọn lại phạm vi phát.',false,false,'warning');
+  else if(!saved)status('Chưa lưu được phạm vi phát trên thiết bị.',true);
+};
 $('playControl').onclick=togglePlayback;
 $('quizOpen').onclick=()=>{stopLearningFeedback();startToneQuiz()};
 $('quizListen').onclick=playQuizQuestion;
@@ -1667,9 +1686,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.k
 for(const event of ['click','input','change','compositionend'])document.addEventListener(event,scheduleWorkspaceSave);
 $('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
 window.addEventListener('pagehide',()=>{stopAllFeedback();flushStudyData()});
-window.addEventListener('storage',e=>{
-  if(e.key===PREF_KEY&&syncStoredFavorites())refreshFavoriteDisplay();
-});
+function onStoredPracticeChange(e){
+  if(e.key!==PREF_KEY||backupBusy||restoringBackup)return;
+  if(syncStoredFavorites())refreshFavoriteDisplay();
+}
+window.addEventListener('storage',onStoredPracticeChange);
 function refreshStoredPractice(){
   if(backupBusy||restoringBackup)return;
   if(syncStoredFavorites())refreshFavoriteDisplay();

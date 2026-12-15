@@ -453,6 +453,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     function clearStudyNotice(){$('status').hidden=true;$('status').textContent=''}
     function syncStoredFavorites(){return false}
     function refreshFavoriteDisplay(){}
+    ${take('function showSettingsSaveStatus(','function syncStudySettings(')}
     function render(){events.push('render')}
     let onConfirm=null;
     const window={confirm(message){events.push(message);if(onConfirm){const fn=onConfirm;onConfirm=null;fn()}return accepted}};
@@ -475,20 +476,21 @@ function runRegression(app,dataCode,html,sw,transfer){
     const JSON={stringify:globalThis.JSON.stringify,parse(v){parses++;return globalThis.JSON.parse(v)}};
     const localStorage={getItem(){reads++;return raw},setItem(k,v){if(fail)throw Error('quota');raw=v}};
     let quiz=null,session=null,preferredPlayScope='all';
-    const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'',classList:{toggle(){}}});return nodes.get(id)};
+    const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'',classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
     $('source').value='human';$('speed').value='1';$('practiceOrderMode').value='ordered';
     function currentPreferences(){return {source:$('source').value,speed:$('speed').value,favorites:[...favorites]}}
     function currentStudySettings(){return {practiceOrder:$('practiceOrderMode').value,playScope:preferredPlayScope}}
     function cancel(){session=null}function updatePlaybackButtons(){}
     function snapshotWorkspace(){return {selected:null,tone:1,view:'matrix',normalView:'matrix',manualView:true,initialFilter:'',query:'',playScope:'all',practiceOrder:'ordered',scrollTop:0,scrollLeft:0}};
     function readStoredWorkspace(r){return r?.workspace?{preferences:r,state:r.workspace}:null}
-    function applyBackupWorkspace(p){favorites.clear();for(const k of p.favorites)favorites.add(k)}
+    function applyBackupWorkspace(p){favorites.clear();for(const k of p.favorites)favorites.add(k);showSettingsSaveStatus('Cài đặt đã được phục hồi trên thiết bị.')}
     function refreshFavoriteDisplay(){refreshes++}
     const queueMicrotask=fn=>fn();
     ${helper}
     ${take('function sanitizePreferences(','function readPreferences(')}
     ${take('let storedFavoriteRaw,','const BACKUP_KIND=')}
-    return {syncStoredFavorites,savePreferences,favorites,pendingFavorites,
+    ${take('function settingsSaveNotice(','settings.onclick=')}
+    return {syncStoredFavorites,savePreferences,settingsSaveNotice,notice:()=>$('settingsSaveStatus'),favorites,pendingFavorites,
       external(keys){raw=JSON.stringify({favorites:keys})},raw(v){raw=v},counts:()=>({reads,parses}),
       add(key){favorites.add(key);pendingFavorites.set(key,true)},
       remove(key){favorites.delete(key);pendingFavorites.set(key,false)},
@@ -504,9 +506,13 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(storageRig.savePreferences()&&storageRig.record().source==='human'&&storageRig.record().speed==='0.8'&&storageRig.record().studySettings.playScope==='group'&&!storageRig.pendingStudySettings.size,'explicit field edit preserves unrelated remote settings');
   storageRig.field('source','offline');storageRig.fail(true);
   check(!storageRig.savePreferences()&&storageRig.pendingStudySettings.has('source'),'failed settings write retains local edit');
+  check(storageRig.notice().classList.error&&!storageRig.notice().classList.success&&storageRig.notice().textContent.includes('Chưa lưu'),'failed settings write shows persistent error');
   storageRig.raw(JSON.stringify({favorites:['ma:3'],source:'human',speed:'0.65',studySettings:{practiceOrder:'ordered',playScope:'all'}}));
+  storageRig.syncStoredFavorites();
+  check(storageRig.notice().classList.error&&!storageRig.notice().classList.success&&storageRig.fields().speed==='0.65','remote settings merge does not hide unsaved local error');
   storageRig.fail(false);
   check(storageRig.savePreferences()&&storageRig.record().source==='offline'&&storageRig.record().speed==='0.65','retry preserves local field and latest remote fields');
+  check(storageRig.notice().classList.success&&!storageRig.notice().classList.error&&storageRig.notice().textContent.includes('Đã lưu'),'successful retry resolves stale settings error');
   storageRig.external(['ma:3','ni:2']);
   check(storageRig.syncStoredFavorites()&&storageRig.favorites.has('ni:2'),'A to B external write');
   storageRig.external(['ma:3']);
@@ -534,6 +540,8 @@ function runRegression(app,dataCode,html,sw,transfer){
   storageRig.add('ma:4');
   storageRig.raw(JSON.stringify({favorites:['ni:1'],restoreId:'new-restore',workspace:{view:'matrix'},recovery:{}}));
   check(storageRig.syncStoredFavorites()&&storageRig.pendingFavorites.size===0&&[...storageRig.favorites].join()==='ni:1','new restore generation discards old pending edits');
+  storageRig.raw(JSON.stringify({favorites:['ni:2'],restoreId:'another-restore',workspace:{view:'list'}}));
+  check(!storageRig.settingsSaveNotice('speed')&&storageRig.notice().textContent.includes('phục hồi')&&!storageRig.pendingStudySettings.size,'stale settings edit cannot claim success over remote restore');
   const flushRig=new Function(`
     const pendingFavorites=new Map(),pendingStudySettings=new Set();
     let workspaceTimer=null,activeRestoreId=null,restoringBackup=false,backupBusy=false,quiz=null,writes=0,serial=0;
@@ -562,12 +570,13 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(flushRig.writes()===4,'restored workspace still persists');
   const refreshRig=new Function(`
     let backupBusy=false,restoringBackup=false,syncs=0,writes=0,refreshes=0;
-    const pendingFavorites=new Map([['ma:1',true]]),pendingStudySettings=new Set();
+    const PREF_KEY='v2',pendingFavorites=new Map([['ma:1',true]]),pendingStudySettings=new Set();
     function syncStoredFavorites(){syncs++;return true}
     function refreshFavoriteDisplay(){refreshes++}
     function savePreferences(){writes++;pendingFavorites.clear()}
+    ${take('function onStoredPracticeChange(','window.addEventListener(\'storage\',onStoredPracticeChange)')}
     ${take('function refreshStoredPractice()','window.addEventListener(\'pageshow\',refreshStoredPractice)')}
-    return {refreshStoredPractice,mode(b,r){backupBusy=b;restoringBackup=r},counts:()=>[syncs,writes,refreshes]};
+    return {refreshStoredPractice,storage:key=>onStoredPracticeChange({key}),mode(b,r){backupBusy=b;restoringBackup=r},counts:()=>[syncs,writes,refreshes]};
   `)();
   refreshRig.mode(true,false);refreshRig.refreshStoredPractice();
   check(refreshRig.counts().join()==='0,0,0','focus does not read or write during a backup transaction');
@@ -575,6 +584,11 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(refreshRig.counts().join()==='0,0,0','focus does not interrupt workspace restore');
   refreshRig.mode(false,false);refreshRig.refreshStoredPractice();
   check(refreshRig.counts().join()==='1,1,1','ordinary focus reconciles and retries pending edits');
+  refreshRig.mode(true,false);refreshRig.storage('v2');
+  refreshRig.mode(false,true);refreshRig.storage('v2');
+  refreshRig.mode(false,false);refreshRig.storage('other');
+  check(refreshRig.counts().join()==='1,1,1','unrelated or busy storage events cannot interrupt a transfer');
+  refreshRig.storage('v2');check(refreshRig.counts().join()==='2,1,2','ordinary storage event reconciles without forcing a write');
   const queueAllowed=new Function(take('function remainingQueueAllowed(','function render(force=false)')+'return remainingQueueAllowed;')();
   let queueLookups=0;
   check(queueAllowed({kind:'group',sequence:fullQueue,completed:0,failed:0},new Set(order),()=>{queueLookups++;return [1,2,3,4]})&&queueLookups===411,'full saved queue checks available tones once per syllable');

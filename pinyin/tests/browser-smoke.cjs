@@ -236,6 +236,22 @@ async function main(){
     });
     assert(Object.values(surfaceMotion).every(Boolean),'settings and transfer reveal without moving the modal: '+JSON.stringify(surfaceMotion));
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    const saveRetry=await evaluate(()=>{
+      const speed=document.querySelector('#speed'),source=document.querySelector('#source'),notice=document.querySelector('#settingsSaveStatus'),original=Storage.prototype.setItem;
+      try{
+        const base=JSON.parse(localStorage.getItem(PREF_KEY)||'null')||currentPreferences();
+        Storage.prototype.setItem=function(k,v){if(k===PREF_KEY)throw new DOMException('Test quota','QuotaExceededError');return original.call(this,k,v)};
+        speed.value='0.8';speed.dispatchEvent(new Event('change',{bubbles:true}));
+        const failed=notice.classList.contains('error')&&!notice.classList.contains('success')&&pendingStudySettings.has('speed');
+        original.call(localStorage,PREF_KEY,JSON.stringify({...base,source:'offline',speed:'1'}));
+        onStoredPracticeChange({key:PREF_KEY});
+        const merged=source.value==='offline'&&speed.value==='0.8'&&notice.classList.contains('error')&&!notice.classList.contains('success');
+        Storage.prototype.setItem=original;refreshStoredPractice();
+        const retried=notice.classList.contains('success')&&!notice.classList.contains('error')&&JSON.parse(localStorage.getItem(PREF_KEY)).speed==='0.8'&&!pendingStudySettings.size;
+        return {failed,merged,retried};
+      }finally{Storage.prototype.setItem=original}
+    });
+    assert.deepEqual(saveRetry,{failed:true,merged:true,retried:true},'settings error remains through remote merge and clears only after successful retry');
     await evaluate(()=>{for(const [id,val] of [['source','offline'],['speed','0.65'],['practiceOrderMode','shuffle']]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#transferSend').open=true});
     await until(()=>evaluate(()=>{const list=JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1'));return list.length>=2&&list[0].preferences.speed==='0.65'&&list[0].state.practiceOrder==='shuffle'}),'automatic settings backup without pressing save');
     await send('Page.reload');
