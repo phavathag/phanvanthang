@@ -378,6 +378,18 @@ async function main(){
       assert(Object.values(layout).every(Boolean),'Pinyin responsive '+width+'x'+height+': '+JSON.stringify(layout));
       assert(await compactCurrent(),'compact syllable and star remain balanced '+width+'x'+height);
       assert(await evaluate(()=>{
+        const chart=document.querySelector('.chart-card').getBoundingClientRect(),wrap=document.querySelector('#scroller').getBoundingClientRect();
+        const toolbar=document.querySelector('.chart-toolbar'),tr=toolbar.getBoundingClientRect();
+        const visible=[...toolbar.children].filter(el=>!el.hidden).map(el=>el.getBoundingClientRect());
+        const within=visible.every(r=>r.left>=tr.left-1&&r.right<=tr.right+1&&r.top>=tr.top-1&&r.bottom<=tr.bottom+1&&r.height>=44);
+        const separated=visible.every((r,i)=>visible.slice(i+1).every(s=>r.right<=s.left+1||s.right<=r.left+1||r.bottom<=s.top+1||s.bottom<=r.top+1));
+        const wide=innerWidth>=1001||innerWidth>=761&&innerHeight>=501;
+        const view=document.querySelector('#viewSelect').getBoundingClientRect();
+        const quiz=document.querySelector('#quizOpen').getBoundingClientRect();
+        return within&&separated&&wrap.height>0&&wrap.top>=tr.bottom-1&&wrap.bottom<=chart.bottom+1&&
+          (!wide||view.width<=12*parseFloat(getComputedStyle(document.documentElement).fontSize)+1&&quiz.right>=tr.right-16);
+      }),'toolbar stays compact and chart uses remaining space '+width+'x'+height);
+      assert(await evaluate(()=>{
         const s=document.querySelector('#playScope').getBoundingClientRect(),b=document.querySelector('#playControl').getBoundingClientRect();
         return Math.abs(s.top-b.top)<1&&Math.abs(s.bottom-b.bottom)<1&&s.right<=b.left&&s.height>=44&&b.height>=44;
       }),'playback controls aligned '+width+'x'+height);

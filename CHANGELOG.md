@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-89 - Bố trí lại giao diện luyện Pinyin
+- tối ưu bố cục sau khi bỏ điều hướng trước/sau và thông báo phát âm thường lệ. Giảm khoảng đệm trên màn hình rộng; dành chiều ngang cho bốn thanh, gom âm tiết/ngôi sao ở cột trái và thanh điệu/phạm vi nghe ở cột phải trên màn hình trung bình đủ cao. Thanh công cụ màn hình rộng gom bộ lọc bên trái và Kiểm tra bên phải. Màn hình dọc thấp để bảng tự giãn theo phần chiều cao còn lại (tối thiểu 180px). Giữ nguyên màu thanh mẫu/vận mẫu, hiệu ứng, âm thanh, dữ liệu, sao lưu/QR, bản in và giao diện trang học. Bổ sung kiểm tra hình học toolbar/bảng trên 10 viewport trong CI; chưa chạy Chromium/thiết bị thật ở lần chỉnh này.
+
 ## UI-88 - ẩn dòng thông báo phát âm
 - Bỏ dòng thông báo hiển thị khi chuẩn bị, phát, tạm dừng và hoàn thành âm thanh thường lệ, không để khoảng trống bên dưới. Giữ lỗi, cảnh báo, kiểm tra, loa và tiến độ. Thêm kiểm thử xác nhận dòng thông báo ẩn sau phát audio online/offline. UI-87 Actions 49564699489 đạt.
 

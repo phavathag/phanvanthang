@@ -61,3 +61,5 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-64: sao lưu/phục hồi trực tiếp, giữ bản chụp cục bộ riêng và nhập/xuất JSON tùy chọn.
 
 - UI-65: lưu cài đặt trước cả lần phục hồi đầu tiên, màn hình Cài đặt riêng và kiểm thử F5.
+
+- UI-89: tối ưu diện tích luyện Pinyin sau khi bỏ các thành phần không cần thiết; kiểm tra toolbar, trình phát và bảng trên 10 viewport trong CI; còn nghiệm thu trình duyệt/thiết bị thực tế.
