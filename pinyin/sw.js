@@ -1,7 +1,7 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const RELEASE='ui-130',SHELL_PREFIX='pvt-pinyin-shell-';
+const RELEASE='ui-131',SHELL_PREFIX='pvt-pinyin-shell-';
 const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
@@ -71,8 +71,7 @@ async function save(cache,key,response){if(cache&&response.status===200&&respons
 function isFile(response){return response&&response.status===200&&response.type!=='opaque'&&!(response.headers.get('Content-Type')||'').includes('text/html')}
 
 async function shell(request,url,relative,page){
-  const cache=await open(SHELL_CACHE),key=page?asset('index.html'):url.href;
-  const saved=await match(cache,key);
+  const key=page?asset('index.html'):url.href;
   if(!page&&!VERSIONED.has(key)){
     const version=url.searchParams.get('v');
     if(version&&/^ui-\d+$/.test(version)){
@@ -86,19 +85,20 @@ async function shell(request,url,relative,page){
       }
       // GitHub Pages ignores query strings when serving files. An old tab must
       // not receive new executable code merely because its old cache was evicted.
-      const response=await fetch(request);
-      if(!response.ok)return response;
-      return await matchesRelease(response,false,version)?response:
-        new Response('Pinyin shell version mismatch; reload the page',{status:503});
+      return downloadShell(request,{release:version});
     }else if(!url.search){
       const legacy=await match(await open(AUDIO_CACHE),asset(relative));
       if(legacy)return legacy;
     }
     return fetch(request);
   }
+  const cache=await open(SHELL_CACHE),saved=await match(cache,key);
   if(saved&&request.cache!=='reload'&&request.cache!=='no-cache')return saved;
-  // A validated installed shell needs no network on ordinary navigation.
-  // Explicit revalidation may try the network, but cannot strand a cached page.
+  return downloadShell(request,{page,cache,key,saved});
+}
+async function downloadShell(request,{page=false,release=RELEASE,cache=null,key=null,saved=null}={}){
+  // One deadline covers current-shell recovery and older-tab fallback.
+  // Older releases are verified but never written into the current shell.
   const controller=new AbortController();
   let timer;
   const deadline=new Promise((_,reject)=>{
@@ -113,15 +113,15 @@ async function shell(request,url,relative,page){
       const response=await fetch(request,options);
       if(controller.signal.aborted)throw Error('Pinyin shell download expired');
       if(!response.ok)return saved||response;
-      const valid=await matchesRelease(response,page);
+      const valid=await matchesRelease(response,page,release);
       if(controller.signal.aborted)throw Error('Pinyin shell download expired');
       if(!valid){
         // During a rolling deploy, retain the installed release; never mix versions.
-        return saved||new Response('Pinyin shell version mismatch',{status:503});
+        return saved||new Response(release===RELEASE?'Pinyin shell version mismatch':'Pinyin shell version mismatch; reload the page',{status:503});
       }
       // Keep the deadline active during the cache write as well. A timed-out
       // response must not begin a new write; any already-started write is same-release.
-      await save(cache,key,response);
+      if(cache)await save(cache,key,response);
       if(controller.signal.aborted)throw Error('Pinyin shell download expired');
       return response;
     })();
