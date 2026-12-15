@@ -123,7 +123,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(251, 234, 217)","rgb(112, 86, 56)","rgb(156, 133, 102)","1px","11px"],"exam":["rgb(238, 231, 250)","rgb(87, 71, 107)","rgb(139, 123, 157)","1px","11px"],"transfer":["rgb(225, 241, 234)","rgb(53, 93, 89)","rgb(107, 147, 139)","1px","11px"],"nav":["rgb(238, 241, 236)","rgb(98, 87, 82)","rgb(157, 145, 134)","1px","11px"],"listen":["rgb(38, 102, 83)","rgb(255, 255, 255)","rgb(38, 102, 83)","1px","11px"]};
+    const palettes={"settings":["rgb(241, 243, 244)","rgb(60, 64, 67)","rgb(128, 134, 139)","1px","11px"],"exam":["rgb(230, 244, 234)","rgb(19, 115, 51)","rgb(129, 201, 149)","1px","11px"],"transfer":["rgb(230, 244, 234)","rgb(19, 115, 51)","rgb(129, 201, 149)","1px","11px"],"nav":["rgb(241, 243, 244)","rgb(95, 99, 104)","rgb(128, 134, 139)","1px","11px"],"listen":["rgb(25, 103, 210)","rgb(255, 255, 255)","rgb(25, 103, 210)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false)=>{
       assert.deepEqual(style.slice(0,5),palettes[role],label+' palette');
       assert.equal(style[5]==='none',disabled,label+' shadow state');
@@ -132,8 +132,8 @@ async function main(){
     checkRole(styles.settings,'settings','settings');
     checkRole(styles.quiz,'exam','quiz entry');
     assert.equal(new Set([styles.listen[0],styles.settings[0],styles.quiz[0]]).size,3,'function roles have distinct colors');
-    assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(38, 59, 53)','rgb(137, 150, 138)','1px'],'ordinary syllable retains distinct neutral surface');
-    assert.deepEqual(styles.select.slice(0,3),['rgb(231, 241, 246)','rgb(43, 76, 100)','rgb(139, 169, 186)'],'view select blue pastel role');
+    assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(32, 33, 36)','rgb(128, 134, 139)','1px'],'ordinary syllable retains distinct neutral surface');
+    assert.deepEqual(styles.select.slice(0,3),['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(138, 180, 248)'],'view select blue pastel role');
     assert.equal(styles.search[0],'rgb(255, 255, 255)','idle search remains white');
     const fieldFeedback=await evaluate(async()=>{
       const el=document.querySelector('#query'),icon=document.querySelector('.search-icon'),select=document.querySelector('#viewSelect');
@@ -141,7 +141,7 @@ async function main(){
       el.focus({preventScroll:true});
       await new Promise(resolve=>setTimeout(resolve,220));
       const focused=getComputedStyle(el),after=el.getBoundingClientRect();
-      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(38, 102, 83)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(245, 251, 246)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
+      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(25, 103, 210)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(244, 248, 255)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
@@ -149,15 +149,15 @@ async function main(){
       const c=getComputedStyle(document.getElementById(id));return [id,[c.backgroundColor,c.color,c.borderTopColor]];
     })));
     assert.deepEqual(selectRoles,{
-      viewSelect:['rgb(231, 241, 246)','rgb(43, 76, 100)','rgb(139, 169, 186)'],
-      groupJump:['rgb(232, 241, 223)','rgb(54, 90, 69)','rgb(154, 175, 141)'],
-      playScope:['rgb(220, 239, 229)','rgb(54, 90, 69)','rgb(143, 167, 128)'],
-      source:['rgb(251, 234, 217)','rgb(112, 86, 56)','rgb(181, 163, 140)'],
-      speed:['rgb(251, 234, 217)','rgb(112, 86, 56)','rgb(181, 163, 140)'],
-      practiceOrderMode:['rgb(251, 234, 217)','rgb(112, 86, 56)','rgb(181, 163, 140)']
+      viewSelect:['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(138, 180, 248)'],
+      groupJump:['rgb(230, 244, 234)','rgb(19, 115, 51)','rgb(129, 201, 149)'],
+      playScope:['rgb(206, 234, 214)','rgb(19, 115, 51)','rgb(129, 201, 149)'],
+      source:['rgb(241, 243, 244)','rgb(60, 64, 67)','rgb(154, 160, 166)'],
+      speed:['rgb(241, 243, 244)','rgb(60, 64, 67)','rgb(154, 160, 166)'],
+      practiceOrderMode:['rgb(241, 243, 244)','rgb(60, 64, 67)','rgb(154, 160, 166)']
     },'select roles use the intended pastel fill, ink and edge');
-    assert.equal(styles.page,'rgb(247, 245, 240)','warm ivory workspace background');
-    assert.equal(styles.header,'rgb(213, 238, 244)','sky-blue initial header');
+    assert.equal(styles.page,'rgb(248, 249, 250)','neutral workspace background');
+    assert.equal(styles.header,'rgb(232, 240, 254)','blue initial header');
     const paletteContrast=await evaluate(()=>{
       const linear=n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4};
       const lum=color=>color.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).reduce((v,n,i)=>v+linear(n)*[.2126,.7152,.0722][i],0);
@@ -168,6 +168,15 @@ async function main(){
       });
     });
     assert(paletteContrast.every(c=>c.ratio>=4.5),'function and learning palette text contrast: '+JSON.stringify(paletteContrast));
+    const semanticColors=await evaluate(()=>{
+      const root=getComputedStyle(document.documentElement);
+      const correct=document.createElement('button'),wrong=document.createElement('button'),host=document.createElement('div');
+      host.className='quiz-answers';correct.className='function-button quiz-correct';wrong.className='function-button quiz-wrong';
+      host.hidden=true;host.append(correct,wrong);document.body.append(host);
+      try{return {accent:root.getPropertyValue('--accent').trim(),star:root.getPropertyValue('--star').trim(),correct:getComputedStyle(correct).color,wrong:getComputedStyle(wrong).color,quiz:getComputedStyle(document.querySelector('#quizOpen')).color};}
+      finally{host.remove()}
+    });
+    assert.deepEqual(semanticColors,{accent:'#1967d2',star:'#1967d2',correct:'rgb(19, 115, 51)',wrong:'rgb(179, 38, 30)',quiz:'rgb(19, 115, 51)'},'blue actions and saved state, green success, red error');
     // Exercise the delegated click feedback without opening dialogs or playing audio.
     const testFunctionPulse=async()=>evaluate(()=>{
       const a=document.querySelector('#settingsToggle'),b=document.querySelector('#quizOpen'),disabled=document.querySelector('#playControl');
@@ -239,8 +248,8 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'&&document.querySelector('#status').hidden&&document.querySelector('#status').getBoundingClientRect().height===0),'real machine clip ended',40000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='human';source.dispatchEvent(new Event('change',{bubbles:true}))});
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
-    assert.deepEqual(selectedStyles[0],['rgb(225, 236, 243)','rgb(43, 76, 100)','rgb(83, 124, 152)'],'list selection uses sky blue');
-    assert.deepEqual(selectedStyles[1],['rgb(225, 236, 243)','rgb(43, 76, 100)','rgb(83, 124, 152)'],'tone selection uses sky blue');
+    assert.deepEqual(selectedStyles[0],['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(25, 103, 210)'],'list selection uses sky blue');
+    assert.deepEqual(selectedStyles[1],['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(25, 103, 210)'],'tone selection uses sky blue');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     playerStyles.forEach(s=>checkRole(s,'listen','player control'));
@@ -291,7 +300,7 @@ async function main(){
     assert.equal((await evaluate(starSurface))[5],'none','unmarked star is outline only');
     const reduced=await evaluate(()=>{const b=document.querySelector('#favoriteToggle');b.click();return {pressed:b.getAttribute('aria-pressed'),animations:b.querySelector('svg').getAnimations().length}});
     assert.deepEqual(reduced,{pressed:'true',animations:0},'reduced motion marks without animation');
-    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(166, 106, 45)'],'marked star is amber with no frame');
+    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(25, 103, 210)'],'marked star is blue with no frame');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     const pop=await evaluate(()=>{
       const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
@@ -303,7 +312,7 @@ async function main(){
       return {first,second:next.length===1&&next[0]!==a,pressed:b.getAttribute('aria-pressed')};
     });
     assert.deepEqual(pop,{first:true,second:true,pressed:'true'},'each click animates; rapid repeat cancels previous bounce');
-    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(166, 106, 45)'],'animation does not introduce a background or border');
+    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(25, 103, 210)'],'animation does not introduce a background or border');
     const changedTone=await evaluate(()=>{
       const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
       b.click();b.click(); // Preserve the saved tone but start a fresh animation.
@@ -356,7 +365,7 @@ async function main(){
     assert.deepEqual(await evaluate(()=>{
       const c=getComputedStyle(document.querySelector('#mobileMatches button[data-key="ma:3"]'));
       return [c.backgroundColor,c.color,c.borderTopColor];
-    }),['rgb(225, 236, 243)','rgb(43, 76, 100)','rgb(83, 124, 152)'],'saved review selection matches blue tone palette');
+    }),['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(25, 103, 210)'],'saved review selection matches blue tone palette');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     assert(await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-key="ma:3"]');b.click();
@@ -377,14 +386,14 @@ async function main(){
     const whiteMatrix=await evaluate(()=>{
       const white=el=>getComputedStyle(el).backgroundColor==='rgb(255, 255, 255)';
       const allWhite=[...document.querySelectorAll('#chart td,#chart .syllable')].every(white);
-      const initialColors=[...document.querySelectorAll('#chart thead th')].every(el=>getComputedStyle(el).backgroundColor==='rgb(213, 238, 244)');
-      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>getComputedStyle(el).backgroundColor==='rgb(237, 243, 228)');
+      const initialColors=[...document.querySelectorAll('#chart thead th')].every(el=>getComputedStyle(el).backgroundColor==='rgb(232, 240, 254)');
+      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>getComputedStyle(el).backgroundColor==='rgb(230, 244, 234)');
       const cell=document.querySelector('#chart td[data-cell="ma"]'),original=cell.className,button=cell.querySelector('.syllable');
       try{
         const states=['hit','dim','search-target','selected'].map(state=>{
           cell.className=state;return white(cell)&&white(button);
         });
-        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(83, 124, 152)'),selectedInk=selected.color==='rgb(43, 76, 100)',reducedMotion=selected.transitionDuration==='0s';
+        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(25, 103, 210)'),selectedInk=selected.color==='rgb(23, 78, 166)',reducedMotion=selected.transitionDuration==='0s';
         return {allWhite,initialColors,finalColors,states,selectedEdge,selectedInk,reducedMotion};
       }finally{cell.className=original}
     });

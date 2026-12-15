@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-97 - Giao diện ba màu tối giản
+- UI-97 · Three-color study: theo yêu cầu chỉ dùng ba họ màu nhấn lấy cảm hứng từ Google: xanh dương (#1967D2) cho hành động chính, lựa chọn và sao; xanh lá (#137333) cho luyện tập/kiểm tra đúng; đỏ (#B3261E) cho lỗi/sai. Nền trắng và xám trung tính, giảm các sắc nền thẻ; bỏ vàng/nâu/tím/kem trong giao diện màn hình, đồng bộ icon select SVG và theme-color. Giữ cấu trúc, trạng thái sao không khung, hiệu ứng, dữ liệu, audio, schema sao lưu/QR, trang học chính và bản in A4 nguyên màu cũ. UI-96 Actions 49575433089 và Pages 49575429626 thành công. Cập nhật kiểm thử palette, độ tương phản và màu đúng/sai; UI-97 CI chưa xác nhận lúc commit.
+
 ## UI-96 - Warm Jade Study và ổn định hộp thoại
 - UI-96 · Warm Jade Study: phối lại màu riêng Pinyin, nền kem #F7F5F0, chữ xanh than #263B35, Nghe xanh ngọc #266653, Cài đặt kem đào #FBEAD9, Kiểm tra tím lavender #EEE7FA, chuyển thiết bị mint #E1F1EA; phạm vi nghe mint, nhóm sage, tab đang chọn xanh lam. Thẻ desktop có sắc nền rất nhẹ theo chức năng, mobile giữ thẻ gộp; giữ màu đầu bảng, hàng, ô đang chọn, sao vàng, phản hồi đúng/sai và CSS in. UI-95 Actions 49574523469: 10.233 kiểm tra logic/cache đạt, 10 viewport vượt bước hình học, lỗi tiếp theo ở chuyển từ quiz sang settings desktop; Pages 49574521411 thành công. UI-96 xử lý kết thúc quiz đồng bộ khi đóng, bảo vệ sự kiện close đến muộn, settings không bị chặn bởi state quiz cũ; kích thước dialog bám viewport, kiểm thử chuyển trong cùng tác vụ và chẩn đoán hình học/độ tương phản chữ. Không đổi dữ liệu, audio, schema QR/sao lưu, trang học chính. CI UI-96 chưa xác nhận lúc commit.
 
