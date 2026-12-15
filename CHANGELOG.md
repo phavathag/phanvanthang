@@ -1,5 +1,11 @@
 # Changelog
 
+## Pinyin - rà soát nội dung và tối ưu mã (2026-12-15)
+- Bổ sung pou, kei từ bộ bản thu có sẵn; bảng 411 âm tiết, 1.640 mẫu người thật trong 1.644 tổ hợp, 1.636 mẫu máy. Ghi rõ ngoại lệ nguồn âm và phạm vi luyện âm.
+- Enter nhận đúng dấu thanh hoặc số thanh, không ngầm phát thanh khác khi nhập 0/5. Cập nhật tốc độ ngay trong lúc phát.
+- Giảm dựng lại nút thanh điệu, cache DOM/ô và giữ focus; giới hạn thời gian tải script âm thanh.
+- Dọn cache giao diện cũ mà giữ nguyên audio, không lưu HTML khác phiên bản vào shell cũ.
+
 ## Pinyin - bố cục in A4 (2026-12-15)
 - In toàn bộ 409 âm tiết trên một trang A4 ngang, lề 8 mm, cỡ chữ 9 pt; giữ hàng/cột thẳng và tránh tách hàng.
 - Bỏ hiệu ứng chọn, tìm kiếm, nút điều khiển trong bản in; hỗ trợ cả chế độ bảng và danh sách.

@@ -1,10 +1,10 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const SHELL_CACHE='pvt-pinyin-shell-ui-18';
+const SHELL_CACHE='pvt-pinyin-shell-ui-19';
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
-const CORE=['index.html','style.css?v=ui-18','data.js?v=ui-18','app.js?v=ui-18'];
+const CORE=['index.html','style.css?v=ui-19','data.js?v=ui-19','app.js?v=ui-19'];
 const VERSIONED=new Set(CORE.map(asset));
 const LEGACY=new Set(['style.css','data.js','app.js','offline.js','sw.js']);
 
@@ -13,7 +13,12 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   await cache.addAll(CORE.map(path=>new Request(asset(path),{cache:'reload'})));
   await self.skipWaiting();
 })()));
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  // Remove old app-shell versions only; keep the audio cache and unrelated caches.
+  const names=await caches.keys();
+  await Promise.all(names.filter(n=>n.startsWith('pvt-pinyin-shell-')&&n!==SHELL_CACHE).map(n=>caches.delete(n)));
+  await self.clients.claim();
+})()));
 
 async function open(name){try{return await caches.open(name)}catch(_){return null}}
 async function match(cache,key){try{return cache&&await cache.match(key)}catch(_){return null}}
@@ -24,11 +29,14 @@ async function shell(request,url,relative,page){
   const cache=await open(SHELL_CACHE),key=page?asset('index.html'):url.href;
   const saved=await match(cache,key);
   if(!page&&VERSIONED.has(key)&&saved&&request.cache!=='reload')return saved;
-  const legacy=!page&&!VERSIONED.has(key)?await match(await open(AUDIO_CACHE),asset(relative)):null;
+  const legacy=!page&&!url.search&&!VERSIONED.has(key)?await match(await open(AUDIO_CACHE),asset(relative)):null;
   try{
-    const response=await fetch(request);
+    const response=await fetch(request,page?{cache:'no-cache'}:undefined);
     if(!response.ok)return saved||legacy||response;
-    if(page||isFile(response))await save(cache,key,response);
+    if(page){
+      // Never replace an offline shell with HTML that refers to a different version.
+      if((await response.clone().text()).includes('app.js?v=ui-19'))await save(cache,key,response);
+    }else if(VERSIONED.has(key)&&isFile(response))await save(cache,key,response);
     return response;
   }catch(error){if(saved||legacy)return saved||legacy;throw error}
 }

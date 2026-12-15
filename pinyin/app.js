@@ -1,11 +1,23 @@
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
-const $=id=>document.getElementById(id),initials=['∅','b','p','m','f','d','t','n','l','g','k','h','j','q','x','z','c','s','zh','ch','sh','r'],finals=['-i','a','ai','an','ang','ao','e','ei','en','eng','er','i','ia','ian','iang','iao','ie','in','ing','io','iong','iou','o','ong','ou','u','ua','uai','uan','uang','uei','uen','ueng','uo','ü','üan','üe','ün'];
+const elements=new Map();
+const $=id=>{if(!elements.has(id))elements.set(id,document.getElementById(id));return elements.get(id)};
+const initials=['∅','b','p','m','f','d','t','n','l','g','k','h','j','q','x','z','c','s','zh','ch','sh','r'],finals=['-i','a','ai','an','ang','ao','e','ei','en','eng','er','i','ia','ian','iang','iao','ie','in','ing','io','iong','iou','o','ong','ou','u','ua','uai','uan','uang','uei','uen','ueng','uo','ü','üan','üe','ün'];
 const accents={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
 const byS=new Map(data.map(r=>[r[2],r]));let selected='ma',tone=1,ctx=null,cached=new Map(),session=null;
+const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman||['yo1','yo2','yo3','yo4']),humanOnly=new Set(D.humanOnly||[]);
+const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
 function mark(s,t){let p=s.indexOf('a');if(p<0)p=s.indexOf('e');if(p<0)p=s.indexOf('ou');if(p<0){for(let i=s.length-1;i>=0;i--)if(accents[s[i]]){p=i;break}}return p<0?s:s.slice(0,p)+accents[s[p]][t-1]+s.slice(p+1)}
-function norm(s){return s.toLowerCase().replace(/u:/g,'ü').replace(/v/g,'ü').normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g,'').normalize('NFC').replace(/[1-5]/g,'').trim()}
+function parseQuery(input){
+  const raw=input.toLowerCase().trim().replace(/u:/g,'ü').replace(/v/g,'ü').normalize('NFD');
+  const number=raw.match(/[0-5]$/);
+  const accent=Array.from(raw).find(c=>toneMarks.includes(c));
+  const requestedTone=number?Number(number[0]):accent?toneMarks.indexOf(accent)+1:null;
+  const key=raw.replace(/[\u0300\u0301\u0304\u030c]/g,'').replace(/[0-5]$/,'').normalize('NFC').replace(/^([jqxy])ü/,'$1u');
+  return {key,tone:requestedTone};
+}
+const norm=s=>parseQuery(s).key;
 // Build the full matrix once; search changes classes, not table markup.
 const normalized = new Map(data.map(r=>[r[2],norm(r[2])]));
 const lookup = new Map(data.map(r=>[r[0]+'|'+r[1],r[2]]));
@@ -24,6 +36,10 @@ function buildChart(){
   return Array.from($('chart').querySelectorAll('[data-cell]'),cell=>({cell,button:cell.querySelector('button'),key:normalized.get(cell.dataset.cell)}));
 }
 const cells=buildChart();
+const cellByKey=new Map(cells.map(c=>[c.key,c]));
+const viewButtons=[...document.querySelectorAll('[data-view]')];
+const toneGrid=$('toneGrid');
+let previousSelection=null,renderedSyllable=null;
 const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
 let view = compactScreen.matches ? 'list' : 'matrix', manualView = false;
 let lastQuery = null, foundRows = data;
@@ -31,7 +47,7 @@ let lastQuery = null, foundRows = data;
 let searchTarget=null;
 function findSearchTarget(q){
   if(!q)return null;
-  return cells.find(c=>c.key===q)||cells.find(c=>c.key.startsWith(q))||cells.find(c=>c.key.includes(q))||null;
+  return cellByKey.get(q)||cells.find(c=>c.key.startsWith(q))||cells.find(c=>c.key.includes(q))||null;
 }
 function jumpToMatch(focus=false){
   const target=view==='matrix'?findSearchTarget(lastQuery):null;
@@ -58,7 +74,7 @@ function jumpToMatch(focus=false){
 }
 
 function updateView(){
-  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   $('chartHint').textContent=view==='matrix'?'Cuộn ngang, dọc':'Chạm để nghe';
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
@@ -107,14 +123,27 @@ function render(){
 function updateDetail(){
   const r=byS.get(selected);
   $('large').textContent=mark(selected,tone);
-  $('decomp').textContent=r[0]+' + '+r[1];
-  $('toneGrid').innerHTML=[1,2,3,4].map(t=>{
-    const s=mark(selected,t);
-    return '<button type="button" class="'+(t===tone?'active':'')+'" data-tone="'+t+'" aria-pressed="'+(t===tone)+'" aria-label="Nghe '+s+'"><strong>'+s+'</strong></button>';
-  }).join('');
-  document.querySelectorAll('[data-cell]').forEach(c=>{
-    c.classList.toggle('selected',c.dataset.cell===selected);
-    if(c.hasAttribute('aria-pressed'))c.setAttribute('aria-pressed',String(c.dataset.cell===selected));
+  $('decomp').textContent=(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]);
+  // Rebuild tone buttons only when the syllable changes, retaining keyboard focus on tone changes.
+  if(renderedSyllable!==selected){
+    toneGrid.innerHTML=tones.map(t=>{
+      const s=mark(selected,t);
+      return '<button type="button" data-tone="'+t+'" aria-label="Nghe '+s+'"><strong>'+s+'</strong></button>';
+    }).join('');
+    renderedSyllable=selected;
+  }
+  toneGrid.querySelectorAll('[data-tone]').forEach(b=>{
+    const active=Number(b.dataset.tone)===tone;
+    b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+  });
+  if(previousSelection!==selected){
+    if(previousSelection){const old=cellByKey.get(previousSelection);old?.cell.classList.toggle('selected',false);old?.button.setAttribute('aria-pressed','false')}
+    const current=cellByKey.get(selected);
+    current?.cell.classList.toggle('selected',true);current?.button.setAttribute('aria-pressed','true');
+    previousSelection=selected;
+  }
+  $('mobileMatches').querySelectorAll('[data-cell]').forEach(c=>{
+    const active=c.dataset.cell===selected;c.classList.toggle('selected',active);c.setAttribute('aria-pressed',String(active));
   });
 }
 function status(s,err=false){$('status').textContent=s;$('status').classList.toggle('error',err)}
@@ -127,6 +156,7 @@ const icons={
 function updatePlaybackButtons(){
   for(const [id,kind,defaultIcon,label] of [['allTones','all','play','Nghe toàn bộ'],['repeat','single','repeat','Nghe lại']]){
     const b=$(id),state=session&&session.kind===kind?session.state:'idle';
+    if(b.dataset.state===state)continue;
     const icon=state==='playing'?'pause':state==='paused'?'play':defaultIcon;
     const text=state==='playing'?'Tạm dừng':state==='paused'?'Tiếp tục':label;
     b.dataset.state=state;
@@ -185,6 +215,7 @@ function humanClip(url,s){
     const control={
       pause(){attempt++;clear();a.pause()},
       resume:start,
+      setRate(rate){a.playbackRate=rate},
       cancel(){done(false)}
     };
     s.clip=control;
@@ -201,9 +232,12 @@ function loadScript(path,ready){
   if(!audioLoads.has(path)){
     const task=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
+      let timer;
+      const finish=error=>{clearTimeout(timer);script.onload=script.onerror=null;script.remove();error?reject(error):resolve()};
       script.src=path;
-      script.onload=()=>{script.remove();ready()?resolve():reject(new Error('Missing '+path))};
-      script.onerror=()=>{script.remove();reject(new Error('Cannot load '+path))};
+      script.onload=()=>finish(ready()?null:new Error('Missing '+path));
+      script.onerror=()=>finish(new Error('Cannot load '+path));
+      timer=setTimeout(()=>finish(new Error('Timed out '+path)),12000);
       document.head.appendChild(script);
     });
     audioLoads.set(path,task);
@@ -238,7 +272,8 @@ function decode(group,groups){
 async function offlineClip(syllable,t,s){
   const c=getCtx(),{index,groups}=await getMachine();
   if(!live(s))return false;
-  const [g,start,len]=index[syllable+t],buffer=await decode(g,groups);
+  const clip=index[syllable+t];if(!clip)return false;
+  const [g,start,len]=clip,buffer=await decode(g,groups);
   if(!await waitPlaying(s))return false;
   return new Promise(resolve=>{
     const offset=start+0.025, duration=Math.min(len,buffer.duration-offset);
@@ -267,15 +302,14 @@ async function offlineClip(syllable,t,s){
         started=c.currentTime;n.start(0,position,remaining);
       }catch(_){if(id===attempt)done(false)}
     };
+    const advance=()=>{
+      const elapsed=Math.min(remaining,Math.max(0,(c.currentTime-started)*rate));
+      position+=elapsed;remaining-=elapsed;started=c.currentTime;
+    };
     const control={
-      pause(){
-        attempt++;
-        if(node){
-          const elapsed=Math.min(remaining,Math.max(0,(c.currentTime-started)*rate));
-          position+=elapsed;remaining-=elapsed;dispose();
-        }
-      },
+      pause(){attempt++;if(node){advance();dispose()}},
       resume:begin,
+      setRate(next){if(node){advance();rate=next;node.playbackRate.value=next}},
       cancel(){done(false)}
     };
     s.clip=control;
@@ -283,19 +317,19 @@ async function offlineClip(syllable,t,s){
   });
 }
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const missingHuman=new Set(['yo1','yo2','yo3','yo4']);
 async function one(syllable,t,s){
   if(!await waitPlaying(s))return false;
   if(selected!==syllable||tone!==t){selected=syllable;tone=t;updateDetail()}
   const display=mark(syllable,t),key=syllable.replace(/ü/g,'v')+t;
-  const human=$('source').value==='human';let ok=false;
-  if(human&&!missingHuman.has(key)){
-    status('Đang phát giọng người thật: '+display+' …');
+  const human=$('source').value==='human',onlyHuman=humanOnly.has(syllable);let ok=false;
+  if((human||onlyHuman)&&!missingHuman.has(key)){
+    status((!human&&onlyHuman?'Chưa có giọng máy · ':'')+'Đang phát giọng người thật: '+display+' …');
     ok=await humanClip('human-audio/cmn-'+key+'.mp3',s);
     if(!await waitPlaying(s))return false;
-    if(ok)status('Đã phát giọng người thật: '+display+' · Audio-CMN');
+    if(ok)status((!human&&onlyHuman?'Chưa có giọng máy · ':'')+'Đã phát giọng người thật: '+display+' · Audio-CMN');
   }
   if(!await waitPlaying(s))return false;
+  if(!ok&&onlyHuman){status('Chưa phát được bản thu của '+display+'. Âm này hiện chỉ có giọng người thật.',true);return false}
   if(!ok){
     status((human?(missingHuman.has(key)?'Chưa có bản thu người thật · ':'Không phát được bản thu người thật · '):'')+'Đang phát giọng máy: '+display);
     try{ok=await offlineClip(syllable,t,s)}catch(_){ok=false}
@@ -330,26 +364,42 @@ function toggle(kind){
     return;
   }
   const s=selected;
-  play(kind==='all'?[1,2,3,4].map(t=>[s,t]):[[s,tone]],kind);
+  play(kind==='all'?tones.map(t=>[s,t]):[[s,tone]],kind);
 }
 
 $('source').value='human';
-$('scroller').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&!b.disabled)play([[b.dataset.s,tone]])});$('toneGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(b)play([[selected,Number(b.dataset.tone)]])});$('allTones').onclick=()=>toggle('all');$('repeat').onclick=()=>toggle('single');$('source').onchange=()=>{cancel();status('Đã đổi nguồn âm thanh.')};$('query').oninput=render;
+$('scroller').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-s]');
+  if(b&&!b.disabled)play([[b.dataset.s,tone]]);
+});
+toneGrid.addEventListener('click',e=>{
+  const b=e.target.closest('[data-tone]');
+  if(b)play([[selected,Number(b.dataset.tone)]]);
+});
+$('allTones').onclick=()=>toggle('all');
+$('repeat').onclick=()=>toggle('single');
+$('source').onchange=()=>{cancel();status('Đã đổi giọng đọc.')};
+$('speed').onchange=()=>session?.clip?.setRate(Number($('speed').value));
+$('query').oninput=render;
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view,true));
+viewButtons.forEach(b=>b.onclick=()=>setView(b.dataset.view,true));
 const onScreenChange=()=>{if(!manualView)setView(compactScreen.matches?'list':'matrix')};
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
 $('query').onkeydown=e=>{
   if(e.key!=='Enter'||e.isComposing)return;
-  e.preventDefault();
-  render();
+  e.preventDefault();render();
+  const {key,tone:requested}=parseQuery(e.target.value);
+  const r=byS.get(key);
+  if(requested===0||requested===5){
+    cancel();status('Bảng luyện bốn thanh chính; thanh nhẹ chưa có mẫu đầy đủ.');return;
+  }
   jumpToMatch(true);
-  const q=norm(e.target.value),t=Number(e.target.value.match(/[1-4]$/)?.[0]||tone);
-  const r=data.find(x=>normalized.get(x[2])===q);
-  // Retain the existing shortcut: an exact match plays the requested tone.
-  if(r)play([[r[2],t]]);
-};$('print').onclick=()=>window.print();document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.state==='playing')pause()});render();updateDetail();updatePlaybackButtons();
+  if(r)play([[r[2],requested??tone]]);
+};
+$('print').onclick=()=>window.print();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.state==='playing')pause()});
+render();updateDetail();updatePlaybackButtons();
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
