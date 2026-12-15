@@ -87,3 +87,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-100: bộ lọc theo trạng thái và chiều rộng chart; kiểm tra phiên bản cache chính xác và hồi quy trình duyệt.
 
 - UI-101: gộp Danh sách/lọc thanh mẫu trong một tab native, nghiệm thu responsive và chọn nhóm từ mọi chế độ.
+
+- UI-102: sửa vùng chạm picker 320px, giữ option native, render một lần và dọn CSS cũ; xác nhận CI và kiểm thử iOS thực tế.

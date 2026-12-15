@@ -234,14 +234,22 @@ async function main(){
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await until(()=>evaluate(()=>!matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)').matches),'desktop viewport entered');
     assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#groupJump').value==='m'&&[...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial).join()==='m'),'explicit group selection survives desktop resize');
-    const integratedFilter=()=>evaluate(()=>{
-      const tab=document.querySelector('#workspaceListTab'),picker=document.querySelector('#groupJump'),r=tab.getBoundingClientRect(),p=picker.getBoundingClientRect(),q=document.querySelector('#quizOpen').getBoundingClientRect();
-      return picker.parentElement===tab&&Math.abs(r.left-p.left)<2&&Math.abs(r.right-p.right)<2&&Math.abs(r.top-p.top)<2&&Math.abs(r.bottom-p.bottom)<2&&p.height>=44&&q.left>=r.right-1;
-    });
-    assert(await integratedFilter(),'desktop native picker fills the single list tab');
+    const integratedFilter=async label=>{
+      const layout=await evaluate(()=>{
+        const rect=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
+        const tab=document.querySelector('#workspaceListTab'),picker=document.querySelector('#groupJump'),r=rect(tab),p=rect(picker),q=rect(document.querySelector('#quizOpen'));
+        const fills=picker.parentElement===tab&&['left','right','top','bottom'].every(k=>Math.abs(r[k]-p[k])<=1)&&p.height>=43.99&&r.height>=43.99;
+        const noOverlap=q.left>=r.right-1&&q.left>=p.right-1;
+        const points=[[r.left+2,r.top+2],[r.right-2,r.bottom-2],[(r.left+r.right)/2,(r.top+r.bottom)/2]].filter(([x,y])=>x>=0&&y>=0&&x<innerWidth&&y<innerHeight);
+        const hit=points.every(([x,y])=>document.elementFromPoint(x,y)===picker);
+        return {ok:fills&&noOverlap&&hit,fills,noOverlap,hit,tab:r,picker:p,quiz:q,viewport:[innerWidth,innerHeight],points:points.length};
+      });
+      assert(layout.ok,label+': '+JSON.stringify(layout));
+    };
+    await integratedFilter('desktop native picker fills the single list tab');
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await until(()=>evaluate(()=>innerWidth===390),'portrait viewport restored');
-    assert(await integratedFilter(),'mobile native picker remains inside list tab without a separate row');
+    await integratedFilter('mobile native picker remains inside list tab without a separate row');
     assert(await evaluate(()=>document.querySelector('#groupJump').value==='m'),'mobile retains group selection');
     const mItems=await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-s]')].map(b=>b.dataset.s));
     assert(mItems.length>0&&mItems.every(s=>s.startsWith('m')),'only m syllables visible');
@@ -380,7 +388,7 @@ async function main(){
     await evaluate(()=>document.querySelector('#workspaceFavoriteTab').click());
     assert(await evaluate(()=>document.querySelector('#workspaceFavoriteTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#workspaceFavoriteTab').textContent===document.querySelector('#viewSelect').options[2].textContent),'favorite tab synchronizes mode and saved count');
     assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-key]')].map(b=>b.dataset.key)),['ma:3']);
-    assert(await evaluate(()=>{const f=document.querySelector('#groupJump');return !f.hidden&&!f.disabled&&f.value==='__list_inactive__'&&f.options[0].disabled&&document.querySelector('#workspaceListGroup').hidden}),'saved mode keeps the integrated picker available to enter a normal list');
+    assert(await evaluate(()=>{const f=document.querySelector('#groupJump');return !f.hidden&&!f.disabled&&f.value==='__list_inactive__'&&f.selectedOptions[0].disabled&&!f.selectedOptions[0].hidden&&document.querySelector('#workspaceListGroup').hidden}),'saved mode keeps the integrated picker available to enter a normal list');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='zzzzz';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'empty results hide player');
     await send('Page.reload');
@@ -405,12 +413,15 @@ async function main(){
     await filterGroup('');
     assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#viewSelect').value==='list'&&document.querySelector('#workspaceFavoriteTab').textContent==='Âm khó (0)'),'list tab synchronizes mode after clearing last favorite');
     await filterGroup('n');
+    await evaluate(()=>{window.__listOption=document.querySelector('#groupJump option[value="n"]')});
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>document.querySelector('#workspaceMatrixTab').click());
+    assert(await evaluate(()=>document.querySelector('#groupJump option[value="n"]')===window.__listOption),'switching views preserves native option nodes');
     assert(await evaluate(()=>document.querySelector('#viewSelect').value==='matrix'&&document.querySelector('#workspaceMatrixTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#workspaceListTab').dataset.active==='false'),'matrix tab selects existing view');
     await until(()=>evaluate(()=>!document.querySelector('#chart').hidden&&document.querySelectorAll('#chart button[data-s]').length===411),'desktop matrix');
     assert.deepEqual(await filterGroup('zh'),['zh'],'one picker choice enters filtered list directly from matrix');
-    assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#groupJump').value==='zh'),'combined tab synchronizes list state');
+    assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#groupJump').value==='zh'&&document.querySelector('#groupJump option[value="n"]')===window.__listOption),'combined tab synchronizes list state without rebuilding native options');
+    await evaluate(()=>{delete window.__listOption});
     await evaluate(()=>document.querySelector('#workspaceMatrixTab').click());
     const matrixBefore=await evaluate(()=>{const c=getComputedStyle(document.querySelector('#chart button[data-s="ma"]'));return [c.backgroundColor,c.borderTopWidth]});
     assert.deepEqual(matrixBefore,['rgb(255, 255, 255)','0px'],'matrix cells are white without double borders');
@@ -491,7 +502,7 @@ async function main(){
         return {needed,room,height:el.getBoundingClientRect().height,fit:needed<=room+2};
       });
       assert(selectFit.fit&&selectFit.height>=43.99,'play scope labels fit '+width+'x'+height+': '+JSON.stringify(selectFit));
-      assert(await integratedFilter(),'combined list picker fills tab '+width+'x'+height);
+      await integratedFilter('combined list picker fills tab '+width+'x'+height);
       assert(await evaluate(()=>{
         const chart=document.querySelector('.chart-card').getBoundingClientRect(),wrap=document.querySelector('#scroller').getBoundingClientRect();
         const toolbar=document.querySelector('.chart-toolbar'),tr=toolbar.getBoundingClientRect();

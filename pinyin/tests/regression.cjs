@@ -185,7 +185,7 @@ function runRegression(app,dataCode,html,sw){
     ${take('function chooseVisibleSelection(','function status(')}
     ${take('function status(','const icons=')}
     ${take('function isPlayableSequence(','// Quiz is')}
-    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list',manualView=false;
+    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list',normalView='list',manualView=false,viewUpdates=0;
     let restoringBackup=false,activeRestoreId=null;function scheduleWorkspaceSave(){}
     const allInitialGroups=new Map(data.map(r=>[r[0],true]));
     const events=[],nodes=new Map();
@@ -199,7 +199,7 @@ function runRegression(app,dataCode,html,sw){
     const cells=data.map(r=>({key:norm(r[2]),cell:Object.assign(make(),{dataset:{cell:r[2]}}),button:make()}));
     const cellByKey=new Map(cells.map(c=>[c.key,c]));
     function findSearchTarget(q){if(!q)return null;return cells.find(c=>c.key===q&&!c.button.disabled)||cells.find(c=>c.key.includes(q)&&!c.button.disabled)||null}
-    function updateView(){practiceOrder=foundRows.map(r=>r[2])}
+    function updateView(){viewUpdates++;practiceOrder=foundRows.map(r=>r[2])}
     function syncListSelection(){}
     function updatePracticeControls(){}function updatePlaybackButtons(){}
     function savePreferences(){events.push('saved:'+lastStudied);return true}
@@ -212,7 +212,7 @@ function runRegression(app,dataCode,html,sw){
     function one(s,t){events.push('heard:'+s+t);return Promise.resolve(true)}
     function sleep(){return Promise.resolve()}function neutralNotice(){events.push('neutral')}
     render();
-    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;initialFilter='';render(true)},filter:changeInitialFilter,order:()=>practiceOrder.slice(),initial:()=>initialFilter,manual:()=>manualView,click(s){return playSyllable(s)},play,events,
+    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;initialFilter='';render(true)},filter:changeInitialFilter,order:()=>practiceOrder.slice(),initial:()=>initialFilter,manual:()=>manualView,mode:()=>favoritesOnly?'favorites':view,viewUpdates:()=>viewUpdates,matrix(){favoritesOnly=false;view='matrix';initialFilter='';render(true)},click(s){return playSyllable(s)},play,events,
       session:()=>session,addSaved(k){favorites.add(k);refreshFavoriteDisplay()},removeSaved(k){favorites.delete(k);refreshFavoriteDisplay()}};
   `)(rows,byS);
   const initial=startupRig.state();
@@ -230,6 +230,15 @@ function runRegression(app,dataCode,html,sw){
   check(startupRig.state().count===0&&startupRig.initial()==='m','search intersects current group, no hidden reset');
   startupRig.query('');check(startupRig.order().every(s=>byS.get(s)[0]==='m'),'clear search preserves selected initial');
   startupRig.filter('');check(startupRig.state().count===411&&startupRig.state().hidden,'all initials restore 411 without selecting');
+  startupRig.matrix();startupRig.query('ni');
+  const beforeMatrixGroup=startupRig.viewUpdates();
+  startupRig.filter('n');
+  check(startupRig.mode()==='list'&&startupRig.initial()==='n'&&startupRig.viewUpdates()===beforeMatrixGroup+1&&startupRig.order().every(s=>byS.get(s)[0]==='n'&&s.includes('ni'))&&startupRig.state().selected===null,'matrix enters chosen list group with one render and retains query');
+  startupRig.saved(true);
+  const beforeSavedGroup=startupRig.viewUpdates();
+  startupRig.filter('m');
+  check(startupRig.mode()==='list'&&startupRig.initial()==='m'&&startupRig.viewUpdates()===beforeSavedGroup+1&&startupRig.state().count===0&&startupRig.state().selected===null,'favorites enters empty filtered list with one render and no implicit selection');
+  startupRig.query('');startupRig.filter('');
   startupRig.query('ma3');check(startupRig.state().hidden&&startupRig.state().selected===null,'search before selection stays hidden');
   startupRig.saved(true);check(startupRig.state().hidden&&startupRig.state().count===1,'saved filter before selection stays hidden');
   startupRig.saved(false);
@@ -266,10 +275,10 @@ function runRegression(app,dataCode,html,sw){
   const jump={hidden:false,disabled:false,value:'m',dataset:{},children:[],get options(){return this.children},replaceChildren(...children){this.children=children}};
   const groups=new Map([['m',['ma']],['n',['ni']]]);
   jumpHelper(jump,'list',true,['m','n'],groups,'m');
-  check(!jump.hidden&&!jump.disabled&&jump.children.length===4&&jump.value==='__list_inactive__'&&jump.children[0].disabled&&jump.dataset.filtered==='false','saved mode exposes combined list picker with disabled placeholder');
-  jumpHelper(jump,'list',false,['m','n'],groups,'m');
-  check(!jump.hidden&&!jump.disabled&&jump.value==='m'&&jump.dataset.filtered==='true'&&jump.children.map(o=>o.value).join(',')===',m,n','normal list preserves selected group and all choices');
+  check(!jump.hidden&&!jump.disabled&&jump.children.length===4&&jump.value==='__list_inactive__'&&jump.children.at(-1).disabled&&!jump.children.at(-1).hidden&&jump.dataset.filtered==='false','saved mode exposes combined list picker with disabled placeholder');
   const options=jump.children;
+  jumpHelper(jump,'list',false,['m','n'],groups,'m');
+  check(!jump.hidden&&!jump.disabled&&jump.value==='m'&&jump.dataset.filtered==='true'&&jump.children===options&&jump.children.map(o=>o.value).join(',')===',m,n,__list_inactive__'&&jump.children.at(-1).hidden,'normal list preserves native options and hides inactive placeholder');
   jumpHelper(jump,'list',false,['m','n'],groups,'n');
   check(jump.children===options&&jump.value==='n','change group without replacing options');
   jumpHelper(jump,'list',false,['m','n'],groups,'m',new Map([['n',['ni']]]));
@@ -278,7 +287,7 @@ function runRegression(app,dataCode,html,sw){
   check(jump.children===options&&jump.children[1].text==='m (1)','clear search restores full group counts without replacing options');
   check(!jump.hidden&&jump.value===''&&jump.dataset.filtered==='false'&&jump.children[0].text==='Tất cả thanh mẫu','all choice always available');
   jumpHelper(jump,'matrix',false,['m','n'],groups,'n');
-  check(!jump.hidden&&!jump.disabled&&jump.children.length===4&&jump.value==='__list_inactive__'&&jump.children[0].disabled,'matrix exposes combined list picker');
+  check(!jump.hidden&&!jump.disabled&&jump.children.length===4&&jump.value==='__list_inactive__'&&jump.children===options&&jump.children.at(-1).disabled&&!jump.children.at(-1).hidden,'matrix reuses native picker options');
   jumpHelper(jump,'list',true,[],groups);
   check(!jump.hidden&&jump.disabled&&jump.children.length===2,'empty chart safely disables combined list picker');
   // Actual media adapters and playback loop with deterministic timers, no real speakers.

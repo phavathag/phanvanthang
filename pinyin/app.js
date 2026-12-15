@@ -1,4 +1,4 @@
-/* pvt-release:ui-101 */
+/* pvt-release:ui-102 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -678,9 +678,10 @@ function updateGroupJump(jump,view,saved,available,groups,current='',matchingGro
   const active=view==='list'&&!saved;
   jump.hidden=false;
   jump.disabled=available.length===0;
-  // In another mode, a disabled placeholder lets "Tất cả" or a group enter List directly.
+  // Keep the same native options across view changes; the last disabled entry is
+  // only selected while another view is active.
   const inactive='__list_inactive__';
-  const choices=active?['',...available]:[inactive,'',...available];
+  const choices=['',...available,inactive];
   const label=i=>i===inactive?'Danh sách':i?(i==='∅'?'Không thanh mẫu':i)+' ('+(matchingGroups.get(i)?.length||0)+')':'Tất cả thanh mẫu';
   const oldChoices=Array.from(jump.options,o=>o.value);
   if(oldChoices.length!==choices.length||choices.some((i,n)=>i!==oldChoices[n])){
@@ -688,11 +689,13 @@ function updateGroupJump(jump,view,saved,available,groups,current='',matchingGro
   }else{
     for(const option of jump.options){const text=label(option.value);if(option.text!==text)option.text=text}
   }
-  const value=active?(available.includes(current)?current:''):inactive;
+  const value=active&&available.includes(current)?current:active?'':inactive;
+  const placeholder=jump.options[jump.options.length-1];
+  if(placeholder.hidden!==active)placeholder.hidden=active;
   if(jump.value!==value)jump.value=value;
-  const filtered=String(active&&Boolean(value));
-  if(jump.dataset.filtered!==filtered)jump.dataset.filtered=filtered;
-  return active&&value?(value==='∅'?'∅':value)+' ('+(matchingGroups.get(value)?.length||0)+')':'';
+  const filtered=active&&Boolean(value);
+  if(jump.dataset.filtered!==String(filtered))jump.dataset.filtered=String(filtered);
+  return filtered?value+' ('+(matchingGroups.get(value)?.length||0)+')':'';
 }
 function updateListContent(list,available,groupItems){
   const key=view==='list'?JSON.stringify([favoritesOnly,practiceKeys]):null;
@@ -735,8 +738,9 @@ function updateView(){
   list.hidden=view!=='list'||foundRows.length===0;
   $('empty').hidden=foundRows.length!==0;
   $('empty').textContent=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):initialFilter?'Không tìm thấy âm tiết trong nhóm đã chọn. Đổi thanh mẫu hoặc xóa tìm kiếm.':'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
-  const matchingGroups=lastQuery
-    ?groupRows(filterPracticeRows(data,lastQuery,false,favorites,requested)):allInitialGroups;
+  // The already grouped results are sufficient when no scope narrows them.
+  const matchingGroups=!lastQuery?allInitialGroups:!favoritesOnly&&!initialFilter?groups:
+    groupRows(filterPracticeRows(data,lastQuery,false,favorites,requested));
   const groupCaption=updateGroupJump($('groupJump'),view,favoritesOnly,allInitialChoices,allInitialGroups,initialFilter,matchingGroups);
   const caption=$('workspaceListGroup');
   if(caption.textContent!==groupCaption)caption.textContent=groupCaption;
@@ -784,16 +788,16 @@ function setView(next,explicit=false){
 }
 function changeInitialFilter(next){
   if(next&&!allInitialGroups.has(next))return;
-  // The combined picker can enter List from Matrix or Favorites.
-  if(view!=='list'||favoritesOnly)setView('list',true);
-  // An explicit group choice is an explicit choice of list mode. Do not drop it on rotation.
+  const modeChanged=view!=='list'||favoritesOnly;
+  const scopeChanged=favoritesOnly||next!==initialFilter;
   manualView=true;
-  if(next===initialFilter)return;
-  if(session&&session.kind!=='quiz')cancel();
-  initialFilter=next;
-  // Filtering is not a tap on a syllable: never select or play a different one implicitly.
+  if(!modeChanged&&!scopeChanged)return;
+  // Commit the destination view and scope before rendering. Do not briefly render
+  // every syllable or select a different saved item while entering a group.
+  if(scopeChanged&&session&&session.kind!=='quiz')cancel();
+  favoritesOnly=false;view='list';normalView='list';initialFilter=next;
   if(next&&selected!==null&&byS.get(selected)?.[0]!==next){selected=null;tone=1}
-  $('status').hidden=true;$('status').textContent='';
+  if(scopeChanged){$('status').hidden=true;$('status').textContent=''}
   render(true);
 }
 
@@ -1525,7 +1529,7 @@ function animateFunctionFeedback(button){
   animation.onfinish=()=>{if(functionFeedback===animation)functionFeedback=null};
 }
 // Mirror focus for native select pickers without changing values or stored learning state.
-const visualFieldSelector='.search,select.control,.group-jump,.transfer-code';
+const visualFieldSelector='.search,select.control,.transfer-code';
 document.addEventListener('focusin',e=>{if(e.target.matches?.(visualFieldSelector))e.target.setAttribute('data-field-focused','')});
 document.addEventListener('focusout',e=>{if(e.target.matches?.(visualFieldSelector))e.target.removeAttribute('data-field-focused')});
 document.addEventListener('click',e=>animateFunctionFeedback(e.target.closest?.('button.function-button')));

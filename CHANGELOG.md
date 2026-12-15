@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-102 - Ổn định và tối ưu nút Danh sách gộp
+- UI-102: ổn định nút Danh sách/lọc gộp, không thêm bộ lọc riêng. UI-101 Pages 49580877595 thành công, 10.236 kiểm tra logic/cache đạt; Chromium 49580880321 dừng ở vùng picker 320×568. Tách select native trong tab khỏi CSS field/chevron cũ, phủ chính xác cả viền 1px bằng inset, giữ 44px và font 16px, chỉnh icon nhỏ gọn, focus trên tab; xóa quy tắc toolbar nhiều cột và hàng lọc cũ. Giữ các option native khi chuyển Bảng/Danh sách/Âm khó, chỉ đổi placeholder và text count; tái sử dụng nhóm kết quả khi không bị thu hẹp. Chuyển nhóm trực tiếp từ chế độ khác bằng một lượt render, giữ truy vấn, hủy audio khi đổi phạm vi, không chọn âm ngoài nhóm. Bổ sung hồi quy số lần render, bảo toàn option, đo vùng bấm và hit-test tại 10 viewport, chẩn đoán tọa độ nếu lỗi. Giữ hệ bốn màu, ID, dữ liệu/audio/schema QR/sao lưu, bản in và trang học chính. CI UI-102 chưa xác nhận lúc commit.
+
 ## UI-101 - Gộp Danh sách và lọc thanh mẫu
 - UI-101: gộp Danh sách và bộ lọc vào đúng một ô tab, bỏ hàng select riêng trên mọi kích thước. Dùng select native trong toàn vùng tab (không menu tự dựng); nhãn Danh sách và mũi tên luôn hiện, khi lọc hiển thị nhóm/số kết quả gọn bên dưới trong cùng tab. Chọn Tất cả hoặc thanh mẫu từ Bảng/Âm khó đi thẳng vào Danh sách tương ứng; giữ truy vấn, không tự phát âm, nhóm rỗng, khóa chế độ khi resize, màu xanh dương tab đang dùng. Giữ ID groupJump/workspaceListTab, chỉ thêm workspaceListGroup; không đổi bảng màu, dữ liệu, audio, schema sao lưu/QR, bản in và trang chủ. UI-100 regression 49579223609 và Pages 49579221452 thành công. Bổ sung hồi quy native picker luôn truy cập được, nhóm trực tiếp từ Bảng, caption, hình học tab trên 10 viewport. CI UI-101 chưa xác nhận lúc commit.
 

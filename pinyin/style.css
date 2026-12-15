@@ -1,4 +1,4 @@
-/* pvt-release:ui-101 */
+/* pvt-release:ui-102 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -248,7 +248,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 .actions .play-scope { width:100%; min-width:0; min-height:46px; font-size:var(--type-ui); padding:6px 5px; }
 .view-select { font-size:var(--type-ui); }
-.group-jump { min-width:0; max-width:100%; min-height:44px; padding:6px 9px; border:1px solid #80868b; border-radius:9px; background:var(--paper); color:var(--ink); font-size:var(--type-ui); }
 .mobile-syllable.search-target:not(.selected) { outline:2px solid var(--learning-edge); outline-offset:-3px; background:var(--learning-hover); }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
   .settings-toggle { padding:6px 8px; }
@@ -326,16 +325,10 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .chart-wrap { overscroll-behavior:auto; }
 }
 
-/* Keep continuous practice controls alongside the chart navigation. */
-.chart-toolbar { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:6px; }
-.chart-toolbar .quiz-open { grid-column:-2/-1; }
-.chart-toolbar .view-select,.chart-toolbar .group-jump { width:100%; min-width:0; }
+/* Chart navigation uses one row; the list picker is contained within its tab. */
+.chart-toolbar .view-select { width:100%; min-width:0; }
 .chart-toolbar .quiz-open { justify-self:end; padding:6px 10px; min-height:44px; font-size:var(--type-sm); white-space:nowrap; }
 .release-note { grid-column:1/-1; color:var(--muted); font-size:var(--type-xs); text-align:right; }
-@media screen and (max-width:350px) {
-  .chart-toolbar { grid-template-columns:minmax(0,1fr) auto; }
-  .chart-toolbar .group-jump { grid-column:1/-1; grid-row:2; }
-}
 
 /* Saved difficult syllables; SVG is embedded in the HTML. */
 /* Keep the 44px hit area, but draw only the star. */
@@ -436,8 +429,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .header-inner,main,.settings-content { min-width:0; }
   .header-inner h1 { min-width:0; overflow-wrap:anywhere; }
   .controls,.player,.current,.current-text,.tones,.actions,.chart-toolbar,.settings-card,.settings-fields,.transfer-content,.quiz-dialog { min-width:0; }
-  .label select,.view-select,.group-jump,.play-scope,.search,.transfer-code { max-width:100%; }
-  .search,.label select,.view-select,.group-jump,.actions .play-scope { font-size:var(--type-ui); }
+  .label select,.view-select,.play-scope,.search,.transfer-code { max-width:100%; }
+  .search,.label select,.view-select,.actions .play-scope { font-size:var(--type-ui); }
   .mobile-syllable { font-size:var(--type-tile); }
   .settings-header h2,.quiz-heading h2 { overflow-wrap:anywhere; }
   .settings-back span { white-space:normal; }
@@ -461,7 +454,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .status,.settings-hint,.settings-save-status,.backup-info { font-size:var(--type-sm); line-height:1.5; }
   .label { font-size:var(--type-sm); }
   .settings-card,.chart-card,.player { border-color:#dadce0; }
-  .search,.view-select,.group-jump,.label select,.actions .play-scope { font-size:max(1rem,var(--type-ui)); }
+  .search,.view-select,.label select,.actions .play-scope { font-size:max(1rem,var(--type-ui)); }
   .group-title { line-height:1.4; }
   .settings-card h3 { color:var(--accent-dark); }
   #transferSection h3 { color:#137333; }
@@ -495,11 +488,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .current-text { display:block; }
   .current-text small { margin-top:3px; }
 }
-/* Keep related filters together on wide screens; reserve the right edge for the test. */
-@media screen and (min-width:761px) and (min-height:501px), screen and (min-width:1001px) {
-  .chart-toolbar { grid-template-columns:minmax(0,12rem) minmax(0,18rem) minmax(0,1fr) auto; gap:8px; }
-  .chart-toolbar .quiz-open { grid-column:-2/-1; }
-}
 
 /* UI-95: role-colored selects, fluid controls and stable field feedback.
    Scope to screen to preserve the dedicated print layout. */
@@ -521,20 +509,20 @@ button:active:not(:disabled) { filter: brightness(.93); }
     --field-fill:#fef7e0; --field-ink:#7a4f00; --field-border:#946200; --field-hover:#7a4f00;
     --field-focus:#946200; --field-ring:#fbbc0440; --field-active:#fce8b2; --select-chevron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%237a4f00%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
   }
-  :is(.search,select.control,.group-jump,.transfer-code) {
+  :is(.search,select.control,.transfer-code) {
     border:1px solid var(--field-border); border-radius:10px; background-color:var(--field-fill);
     color:var(--field-ink); font-size:var(--type-ui); caret-color:var(--accent);
     transition:border-color 160ms ease,background-color 160ms ease,box-shadow 160ms ease;
     box-shadow:inset 0 1px 2px #20212408;
   }
-  :is(.search,select.control,.group-jump,.transfer-code):focus:not(:disabled) {
+  :is(.search,select.control,.transfer-code):focus:not(:disabled) {
     border-color:var(--field-focus); background-color:var(--field-active);
     box-shadow:0 0 0 3px var(--field-ring),inset 0 1px 2px #20212408;
     outline:2px solid transparent; outline-offset:1px;
   }
-  :is(.search,select.control,.group-jump,.transfer-code):disabled { opacity:.65; cursor:default; }
-  :is(select.control,.group-jump) option { background-color:var(--paper); color:var(--ink); }
-  :is(select.control,.group-jump) {
+  :is(.search,select.control,.transfer-code):disabled { opacity:.65; cursor:default; }
+  select.control option { background-color:var(--paper); color:var(--ink); }
+  select.control {
     appearance:none; -webkit-appearance:none;
     min-height:44px; line-height:1.3; padding:7px 27px 7px 9px; font-weight:600;
     background-image:var(--select-chevron); background-repeat:no-repeat;
@@ -564,7 +552,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .settings-fields { grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
   .chart-toolbar select,.actions select { scroll-margin-block:6px; }
   @media (hover:hover) and (pointer:fine) {
-    :is(.search,select.control,.group-jump,.transfer-code):hover:not(:focus):not(:disabled) {
+    :is(.search,select.control,.transfer-code):hover:not(:focus):not(:disabled) {
       border-color:var(--field-hover); box-shadow:inset 0 1px 2px #20212408,0 1px 3px #2021240b;
     }
     .search-wrap:hover .search-icon { color:var(--field-focus); }
@@ -579,11 +567,11 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .chart-toolbar .quiz-open { padding-inline:9px; }
 }
 @media screen and (prefers-reduced-motion:reduce) {
-  :is(.search,select.control,.group-jump,.transfer-code),.search-icon { transition:none; }
+  :is(.search,select.control,.transfer-code),.search-icon { transition:none; }
 }
 @media screen and (forced-colors:active) {
-  :is(.search,select.control,.group-jump,.transfer-code):focus { outline:2px solid Highlight; }
-  :is(select.control,.group-jump) { appearance:auto; -webkit-appearance:auto; background-image:none; padding-inline-end:8px; }
+  :is(.search,select.control,.transfer-code):focus { outline:2px solid Highlight; }
+  select.control { appearance:auto; -webkit-appearance:auto; background-image:none; padding-inline-end:8px; }
   .tones .tone-playback-icon { background:ButtonText; forced-color-adjust:none; }
 }
 
@@ -647,7 +635,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .transfer-content { gap:12px; }
   .quiz-dialog { border-radius:19px;border-color:var(--line);box-shadow:0 16px 45px #20212429; }
   .quiz-dialog::backdrop { background:#20212466; }
-  :is(.search,select.control,.group-jump,.transfer-code):is(:focus,[data-field-focused]):not(:disabled) {
+  :is(.search,select.control,.transfer-code):is(:focus,[data-field-focused]):not(:disabled) {
     border-color:var(--field-focus);background-color:var(--field-active);
     box-shadow:0 0 0 3px var(--field-ring),inset 0 1px 2px #20212408;outline:2px solid transparent;outline-offset:1px;
   }
@@ -695,7 +683,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   body:not(.has-selection) main { grid-template-columns:minmax(0,1fr); }
 }
 @media screen and (forced-colors:active) {
-  :is(.search,select.control,.group-jump,.transfer-code):is(:focus,[data-field-focused]) { outline:2px solid Highlight; }
+  :is(.search,select.control,.transfer-code):is(:focus,[data-field-focused]) { outline:2px solid Highlight; }
 }
 
 /* UI-93: independent Pinyin learning workspace; do not affect the home app. */
@@ -733,13 +721,21 @@ button:active:not(:disabled) { filter: brightness(.93); }
   /* One native picker covers the entire List tab; its compact caption is presentation only. */
   .workspace-list-control { position:relative; display:grid; align-content:center; justify-items:center; gap:1px; text-align:center; cursor:pointer; }
   .workspace-list-control .list-tab-label { display:flex; align-items:center; justify-content:center; min-width:0; max-width:100%; gap:2px; }
-  .workspace-list-control .list-tab-label > span { min-width:0; overflow-wrap:normal; }
-  .workspace-list-control .list-tab-label svg { flex:none; width:14px; height:14px; }
+  .workspace-list-control .list-tab-label > span { min-width:0; overflow-wrap:anywhere; }
+  .workspace-list-control .list-tab-label svg { flex:none; width:12px; height:12px; }
   .workspace-list-control .list-tab-group { display:block; max-width:100%; font-size:.75rem; line-height:1.15; font-weight:700; overflow-wrap:anywhere; }
+  .workspace-list-control .list-tab-label,.workspace-list-control .list-tab-group { pointer-events:none; }
+  /* Absolute percentages resolve against the padding box: include both 1px tab borders.
+     Isolate this native hit surface from the old field/chevron styles. */
   .workspace-shell .chart-toolbar .workspace-list-control #groupJump {
-    position:absolute; inset:0; width:100%; height:100%; min-width:0; min-height:44px;
-    margin:0; padding:0; opacity:0; cursor:pointer;
+    position:absolute; inset:-1px; width:calc(100% + 2px); height:calc(100% + 2px);
+    min-width:0; max-width:none; min-height:44px; max-height:none;
+    margin:0; padding:0; border:0; border-radius:inherit; box-shadow:none;
+    background:transparent; color:var(--ink); font-size:16px; line-height:normal;
+    appearance:auto; -webkit-appearance:auto; opacity:0; z-index:1; cursor:pointer;
   }
+  .workspace-list-control #groupJump option { color:var(--ink); background:var(--paper); }
+  .workspace-list-control #groupJump:disabled { cursor:default; }
   .workspace-list-control:focus-within { outline:2px solid var(--learning-edge-active); outline-offset:1px; }
   .workspace-list-control[data-active="true"]:has(#groupJump[data-filtered="true"]) { border-color:var(--learning-edge); }
   .content-canvas:has(#groupJump[data-filtered="true"]) .group-title { color:var(--learning-ink); }
