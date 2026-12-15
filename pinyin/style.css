@@ -1,4 +1,4 @@
-/* pvt-release:ui-120 */
+/* pvt-release:ui-121 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -116,7 +116,12 @@ button:active:not(:disabled) { filter: brightness(.93); }
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {
     transition:background-color 170ms ease-out,color 140ms ease-out,box-shadow 170ms ease-out,border-color 140ms ease-out;
   }
-    #chart .syllable:focus-visible,.mobile-syllable:focus-visible { outline:2px solid var(--learning-edge-active); outline-offset:-3px; }
+  /* Keep focus outlines inside clipped scroll containers. Sticky headers must
+     not cover the next keyboard target when the browser scrolls it into view. */
+  .chart-wrap:focus-visible { outline-offset:-3px; }
+  #chart .syllable { scroll-margin-block-start:50px; scroll-margin-inline-start:94px; scroll-margin-block-end:4px; scroll-margin-inline-end:4px; }
+  .mobile-syllable { scroll-margin-block-start:3rem; scroll-margin-block-end:4px; }
+  #chart .syllable:focus-visible,.mobile-syllable:focus-visible { outline:2px solid var(--learning-edge-active); outline-offset:-3px; }
   .tones button[data-tone] {
     transition:background-color 170ms ease-out,color 140ms ease-out,box-shadow 170ms ease-out,border-color 140ms ease-out,grid-template-rows 130ms ease-out,row-gap 130ms ease-out;
   }
@@ -183,8 +188,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .current { border:0; padding:0; gap:3px; }
   .current small { font-size:var(--type-xs); margin: 0; }
   .tones { gap: 6px; }
-  .tones button { --tone-min-height:60px; --tone-pad-y:4px; --tone-stack-gap:2px; padding-inline:2px; border-radius:9px; }
-  .tones button { --tone-label-max:clamp(1rem,.90rem + .65vw,1.375rem); }
+  .tones button { --tone-min-height:60px; --tone-pad-y:4px; --tone-stack-gap:2px; --tone-label-max:clamp(1rem,.90rem + .65vw,1.375rem); padding-inline:2px; border-radius:9px; }
   .actions { gap:6px; }
   .actions button { min-height: 44px; font-size:var(--type-sm); padding: 6px 4px; }
   .status { font-size:var(--type-xs); margin:5px 1px 0; }
@@ -212,7 +216,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .settings-screen:not([open]) { display:none; }
 .settings-screen[open] { position:fixed; inset:0; display:block; width:100vw; height:100vh; height:100dvh; min-width:0; min-height:0; max-width:none; max-height:none; margin:0; padding:0; border:0; overflow:auto; overscroll-behavior:contain; background:#f8f9fa; color:var(--ink); }
 .settings-screen::backdrop { background:#f8f9fa; }
-@media screen { body:has(.settings-screen[open]) { overflow:hidden; } }
+@media screen { body:has(.settings-screen[open],.quiz-dialog[open]) { overflow:hidden; } }
 .settings-header { position:sticky; top:0; z-index:2; padding-top:env(safe-area-inset-top,0px); background:var(--paper); border-bottom:1px solid var(--line); }
 .settings-header-inner { max-width:760px; margin:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; min-height:64px; padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px)); }
 .settings-header h2 { grid-column:2; margin:0; font-size:var(--type-subtitle); line-height:1.25; font-weight:750; text-align:center; }
@@ -236,6 +240,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .actions .play-scope { width:100%; min-width:0; min-height:46px; font-size:var(--type-ui); padding:6px 5px; }
 .view-select { font-size:var(--type-ui); }
 .mobile-syllable.search-target:not(.selected) { outline:2px solid var(--learning-edge); outline-offset:-3px; background:var(--learning-hover); }
+.mobile-syllable.search-target:focus-visible { outline:3px solid var(--learning-edge-active); outline-offset:-3px; }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
   .settings-toggle { padding:6px 8px; }
   .search { padding-left:34px; padding-right:44px; }
@@ -355,7 +360,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .backup-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 /* Native modal isolates the listening test from the main player. */
-.quiz-dialog { box-sizing:border-box; width:min(94vw,440px); max-height:88vh; max-height:88dvh; overflow:auto; border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--paper); color:var(--ink); }
+.quiz-dialog { box-sizing:border-box; width:min(94vw,440px); max-height:88vh; max-height:88dvh; overflow:auto; overscroll-behavior:contain; scroll-padding-block:12px; border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--paper); color:var(--ink); }
 .quiz-dialog::backdrop { background:#20212480; }
 .quiz-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .quiz-heading h2 { margin:0; font-size:var(--type-subtitle); }
@@ -889,6 +894,12 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .topbar,.footer { border-color:CanvasText; box-shadow:none; }
   .workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"] { border-color:Highlight; }
   .workspace-list-control:focus-within { outline:2px solid Highlight; }
+  /* Forced colors suppress shadows and author fills. Preserve a visible
+     selected state and distinguish keyboard focus without custom colors. */
+  #chart td.selected .syllable:not(:focus-visible),.mobile-syllable.selected:not(:focus-visible),.tones button[aria-pressed="true"]:not(:focus-visible) { outline:2px solid Highlight; outline-offset:-3px; }
+  #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible { outline:3px solid Highlight; outline-offset:-3px; }
+  .quiz-answers .quiz-correct { outline:2px solid Highlight; outline-offset:-3px; }
+  .quiz-answers .quiz-wrong { border:2px dashed CanvasText; }
 }
 @media print {
   .header-inner > .settings-toggle,.quiz-dialog,.settings-screen,.settings-screen::backdrop { display:none!important; }

@@ -572,6 +572,8 @@ async function main(){
     assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#groupJump').value==='zh'&&document.querySelector('#groupJump option[value="n"]')===window.__listOption),'combined tab synchronizes list state without rebuilding native options');
     await evaluate(()=>{delete window.__listOption});
     await evaluate(()=>document.querySelector('#workspaceMatrixTab').click());
+    const focusInsets=await evaluate(()=>{const matrix=getComputedStyle(document.querySelector('#chart button[data-s="ma"]'));return {top:matrix.scrollMarginTop,left:matrix.scrollMarginLeft}});
+    assert.deepEqual(focusInsets,{top:'50px',left:'94px'},'keyboard matrix navigation reserves space for sticky headers');
     const matrixBefore=await evaluate(()=>{const c=getComputedStyle(document.querySelector('#chart button[data-s="ma"]'));return [c.backgroundColor,c.borderTopWidth]});
     assert.deepEqual(matrixBefore,['rgb(255, 255, 255)','0px'],'matrix cells are white without double borders');
     const whiteMatrix=await evaluate(()=>{
@@ -589,6 +591,14 @@ async function main(){
       }finally{cell.className=original}
     });
     assert.deepEqual(whiteMatrix,{allWhite:true,initialColors:true,finalColors:true,states:[true,true,true,true],selectedEdge:true,selectedInk:true,reducedMotion:true},'white syllable cells, colored headers, blue selection and reduced motion');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'},{name:'prefers-reduced-motion',value:'reduce'}]});
+    const contrastSelection=await evaluate(()=>{
+      const cell=document.querySelector('#chart td[data-cell="ma"]'),button=cell.querySelector('button'),old=cell.className;
+      try{cell.className='selected';document.querySelector('#query').focus();const s=getComputedStyle(button);return {width:s.outlineWidth,style:s.outlineStyle,offset:s.outlineOffset}}
+      finally{cell.className=old;document.querySelector('#query').blur()}
+    });
+    assert.deepEqual(contrastSelection,{width:'2px',style:'solid',offset:'-3px'},'matrix selection retains visible inset outline in forced colors');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'none'},{name:'prefers-reduced-motion',value:'reduce'}]});
     const noPulse=await evaluate(()=>{
       const b=document.querySelector('#chart button[data-s="ma"]');
       b.click();
@@ -740,6 +750,7 @@ async function main(){
     });
     assert(Object.values(quizMotion).every(Boolean),'quiz opening and answer feedback retain semantics and modal geometry: '+JSON.stringify(quizMotion));
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    assert(await evaluate(()=>getComputedStyle(document.body).overflow==='hidden'&&getComputedStyle(document.querySelector('#quizDialog')).overscrollBehaviorY==='contain'),'quiz prevents background and chained scrolling');
     // A real listened question must move focus through the keyboard workflow.
     await evaluate(()=>{const listen=document.querySelector('#quizListen');listen.focus();listen.click()});
     await until(()=>evaluate(()=>quiz?.heard&&!quiz.busy),'quiz audio completed',20000);
