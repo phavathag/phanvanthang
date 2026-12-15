@@ -1,4 +1,4 @@
-/* pvt-release:ui-45 */
+/* pvt-release:ui-46 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -561,7 +561,10 @@ function updatePlaybackButtons(){
   $('player').dataset.playback=session?.kind==='quiz'?'idle':session?.state==='paused'?'paused':session?.audible?'playing':session?'loading':'idle';
   const progress=$('practiceProgress');
   progress.hidden=session?.kind!=='group';
-  if(!progress.hidden){progress.max=session.total;progress.value=session.completed}
+  if(!progress.hidden){
+    if(progress.max!==session.total)progress.max=session.total;
+    if(progress.value!==session.completed)progress.value=session.completed;
+  }
   updatePracticeControls();
   const active=session&&session.kind!=='quiz',state=active?session.state:'idle';
   const b=$('playControl');
@@ -616,7 +619,8 @@ function humanClip(url,s){
       a.onended=a.onerror=a.onplaying=a.onwaiting=null;
       setAudible(s,false);
       if(s.clip===control)s.clip=null;
-      if(!ok){a.pause();a.removeAttribute('src');a.load()}
+      // Release the media source on success as well as failure/cancellation.
+      a.pause();a.removeAttribute('src');a.load();
       resolve(ok);
     };
     const start=()=>{
@@ -697,7 +701,10 @@ async function offlineClip(syllable,t,s){
   if(!await waitPlaying(s))return false;
   return new Promise(resolve=>{
     const offset=start+0.025, duration=Math.min(len,buffer.duration-offset);
-    let remaining=duration,position=offset,node=null,started=0,rate=1,settled=false,attempt=0;
+    let remaining=duration,position=offset,node=null,started=0,rate=1,settled=false,attempt=0,resumeTimer=null;
+    const clearResumeTimer=()=>{
+      if(resumeTimer!==null){clearTimeout(resumeTimer);resumeTimer=null}
+    };
     const dispose=()=>{
       if(!node)return;
       const n=node;node=null;n.onended=null;
@@ -706,16 +713,20 @@ async function offlineClip(syllable,t,s){
       try{n.disconnect()}catch(_){}
     };
     const done=ok=>{
-      if(settled)return;settled=true;attempt++;dispose();
+      if(settled)return;settled=true;attempt++;clearResumeTimer();dispose();
       if(s.clip===control)s.clip=null;
       resolve(ok);
     };
     const begin=async()=>{
       if(settled||!live(s)||s.state!=='playing')return;
       const id=++attempt;
+      clearResumeTimer();
+      // Some mobile browsers leave AudioContext.resume() pending indefinitely.
+      resumeTimer=setTimeout(()=>{if(!settled&&id===attempt)done(false)},4500);
       try{
-        await c.resume();
+        if(c.state!=='running')await c.resume();
         if(settled||id!==attempt||!live(s)||s.state!=='playing')return;
+        clearResumeTimer();
         if(remaining<=0.001)return done(true);
         const n=c.createBufferSource();node=n;rate=Number($('speed').value);
         n.buffer=buffer;n.playbackRate.value=rate;n.connect(c.destination);
@@ -728,7 +739,7 @@ async function offlineClip(syllable,t,s){
       position+=elapsed;remaining-=elapsed;started=c.currentTime;
     };
     const control={
-      pause(){attempt++;if(node){advance();dispose()}},
+      pause(){attempt++;clearResumeTimer();if(node){advance();dispose()}},
       resume:begin,
       setRate(next){if(node){advance();rate=next;node.playbackRate.value=next}},
       cancel(){done(false)}
@@ -774,23 +785,38 @@ async function play(seq,kind='single'){
   cancel();
   const [first,firstTone]=seq[0];
   selected=first;tone=firstTone;updateDetail();
-  const s={kind,state:'playing',audible:false,clip:null,clipLabel:'',waiters:[],position:1,completed:0,total:seq.length,query:kind==='group'?$('query').value:''};
+  const s={kind,state:'playing',audible:false,clip:null,clipLabel:'',waiters:[],position:1,completed:0,failed:0,total:seq.length};
   session=s;updatePlaybackButtons();
   if(kind==='group'||favoritesOnly)revealSyllable(selected);
   status('Đang chuẩn bị: '+mark(selected,tone)+' …');
   // Start the first clip in the original tap, before any asynchronous wait, where possible.
   try{getCtx()}catch(_){}
   try{
+    let consecutiveFailures=0;
     for(let i=0;i<seq.length;i++){
       if(!live(s))return;
       if(s.state==='paused'&&!await waitPlaying(s))return;
       s.position=i+1;
       const [syllable,t]=seq[i];
-      if(!await one(syllable,t,s)||!live(s))return;
-      s.completed=i+1;updatePlaybackButtons();
+      const ok=await one(syllable,t,s);
+      if(!live(s))return;
+      if(ok){s.completed++;consecutiveFailures=0}
+      else{
+        if(kind==='single')return;
+        s.failed++;consecutiveFailures++;
+        if(consecutiveFailures>=3){
+          status('Đã dừng vì 3 lượt liên tiếp không phát được. Đã nghe '+s.completed+'/'+s.total+' lượt. Hãy kiểm tra kết nối hoặc đổi giọng đọc.',true);
+          return;
+        }
+      }
+      updatePlaybackButtons();
+      if(!ok)status('Bỏ qua '+mark(syllable,t)+' vì không phát được âm thanh.',true);
       if(i<seq.length-1)await sleep(320);
     }
-    if(kind==='group'&&live(s))status('Hoàn thành lượt luyện liên tục.');
+    if(live(s)&&kind!=='single'){
+      if(s.failed)status('Kết thúc lượt luyện: đã nghe '+s.completed+'/'+s.total+', không phát được '+s.failed+' lượt.',true);
+      else if(kind==='group')status('Hoàn thành lượt luyện liên tục.');
+    }
   }catch(_){
     if(live(s))status('Không phát được âm thanh.',true);
   }finally{

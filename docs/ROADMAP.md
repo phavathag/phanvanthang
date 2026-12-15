@@ -38,3 +38,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-43: bỏ bộ đếm vị trí, giữ điều hướng; cần nghiệm thu trực quan.
 - UI-44: bỏ điều hướng nhóm trong Âm khó; giữ Danh sách thường.
 - UI-45: bỏ nút Dừng, tinh gọn trình phát; giữ chuyển phạm vi sau tạm dừng.
+- UI-46: ổn định vòng đời âm thanh và xử lý lỗi hàng đợi; cần nghiệm thu trình duyệt/âm thanh thật.

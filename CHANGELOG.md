@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - tăng độ ổn định trình phát (2026-12-15)
+- UI-46: tăng độ ổn định trình phát mà không thêm nút. Giải phóng nguồn bản thu người thật sau khi phát xong hoặc hủy/lỗi. Giới hạn chờ AudioContext.resume() 4,5 giây; hủy bộ đếm khi tạm dừng/hủy và bỏ qua resume đến muộn. Luyện nhiều lượt bỏ qua mẫu không phát được, đếm riêng lượt thành công/lỗi, dừng nếu 3 lỗi liên tiếp và thông báo số lượt thực sự nghe; phát riêng giữ thông báo lỗi. Giảm ghi DOM thanh tiến độ, bỏ trường query không còn dùng. Giữ trình phát UI-45, dữ liệu, cache audio, 411 âm tiết, bản in và sao lưu v2.
+- 9945 kiểm tra logic/controller mô phỏng đạt.
+
 ## Pinyin - bỏ nút dừng và tinh gọn trình phát (2026-12-15)
 - UI-45: bỏ nút Dừng, mã HTML/CSS/JS đi kèm và cột điều khiển thừa. Giữ một nút Nghe/Tạm dừng/Tiếp tục. Khi tạm dừng có thể đổi phạm vi để kết thúc lượt cũ mà không tự phát lượt mới; giữ hủy nội bộ khi chọn âm khác, đổi bộ lọc hoặc đóng bài kiểm tra. Chỉ cập nhật nội dung lựa chọn phạm vi khi giá trị thay đổi, giảm ghi DOM dư. Giữ kho âm thanh, dữ liệu, cache audio và bản in. 9934 kiểm tra hồi quy logic/mô phỏng đạt; chưa nghiệm thu trực quan trên thiết bị thật.
 

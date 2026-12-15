@@ -200,6 +200,61 @@ function runRegression(app,dataCode,html,sw){
   check(jump.hidden&&jump.disabled&&jump.children.length===1,'single group hides jump');
   jumpHelper(jump,'list',true,[],groups);
   check(jump.hidden&&jump.disabled&&jump.children.length===1,'empty saved view hides jump');
+  // Actual media adapters and playback loop with deterministic timers, no real speakers.
+  const humanRig=new Function(`
+    let session={state:'playing',clip:null},audio=null,serial=0;
+    const timers=new Map();
+    const $=()=>({value:'1'});
+    function live(s){return session===s}
+    function setAudible(s,v){s.audible=v}
+    function status(){}
+    function setTimeout(fn){timers.set(++serial,fn);return serial}
+    function clearTimeout(id){timers.delete(id)}
+    class Audio{
+      constructor(){audio=this;this.paused=true;this.loads=0;this.removed=0}
+      play(){this.paused=false;return Promise.resolve()}
+      pause(){this.paused=true}
+      removeAttribute(){this.removed++}
+      load(){this.loads++}
+    }
+    ${take('function humanClip(','// Load machine index')}
+    return {start(){return humanClip('sample.mp3',session)},audio:()=>audio,session,timers};
+  `)();
+  const offlineRig=new Function(`
+    let session={state:'playing',clip:null},serial=0,pending=[],nodes=0,stopped=0;
+    const timers=new Map();
+    const $=()=>({value:'1'});
+    const c={state:'suspended',currentTime:0,destination:{},resume(){return new Promise(resolve=>pending.push(resolve))},createBufferSource(){nodes++;return {playbackRate:{},connect(){},disconnect(){},start(){},stop(){stopped++}}}};
+    function getCtx(){return c}
+    async function getMachine(){return {index:{ma1:[0,0,1]},groups:['m']}}
+    async function decode(){return {duration:2}}
+    function live(s){return session===s}
+    async function waitPlaying(s){return live(s)}
+    function setAudible(s,v){s.audible=v}
+    function setTimeout(fn){timers.set(++serial,fn);return serial}
+    function clearTimeout(id){timers.delete(id)}
+    ${take('async function offlineClip(','const sleep=')}
+    return {start(){return offlineClip('ma',1,session)},session,timers,pending,state:()=>({nodes,stopped}),pause(){session.state='paused';session.clip.pause()},resume(){session.state='playing';session.clip.resume()},expire(){for(const f of [...timers.values()])f()},resolve(){c.state='running';pending.shift()?.()}};
+  `)();
+  const queueRig=new Function(`
+    let selected='ma',tone=1,session=null,favoritesOnly=false,outcomes=[],calls=[],messages=[],progress=[];
+    const practiceOrder=['ma','ni','ba','pa','ta'];
+    const $=()=>({value:''});
+    function allowedTones(){return [1,2,3,4]}
+    function cancel(){session=null}
+    function updateDetail(){}
+    function updatePlaybackButtons(){if(session)progress.push([session.completed,session.failed])}
+    function revealSyllable(){}
+    function mark(s,t){return s+t}
+    function status(s,err=false){messages.push([s,err])}
+    function getCtx(){}
+    function live(s){return session===s}
+    function waitPlaying(s){return live(s)}
+    async function one(s,t){calls.push([s,t]);return outcomes.shift()}
+    async function sleep(){}
+    ${take('async function play(seq','// Quiz is')}
+    return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
+  `)();
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;
@@ -234,6 +289,34 @@ function runRegression(app,dataCode,html,sw){
     return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),finish(ok){const r=resolver;resolver=null;r(ok)}};
   `)(rows,missing);
   return (async()=>{
+    const mediaTask=humanRig.start();
+    humanRig.audio().onplaying();
+    check(humanRig.session.audible===true,'human event starts speaker');
+    humanRig.audio().onended();
+    check(await mediaTask===true&&humanRig.audio().removed===1&&humanRig.audio().loads===1&&!humanRig.session.audible&&humanRig.timers.size===0,'completed human clip releases source and timer');
+    const machineTask=offlineRig.start();
+    for(let i=0;i<8;i++)await Promise.resolve();
+    check(offlineRig.timers.size===1&&offlineRig.pending.length===1,'machine resume has timeout');
+    offlineRig.pause();
+    check(offlineRig.timers.size===0,'pause cancels resume timeout');
+    offlineRig.resume();
+    check(offlineRig.timers.size===1,'resume rearms timeout');
+    offlineRig.expire();
+    check(await machineTask===false&&offlineRig.timers.size===0&&offlineRig.session.clip===null,'stalled machine resume settles');
+    offlineRig.resolve();offlineRig.resolve();
+    await Promise.resolve();
+    check(offlineRig.state().nodes===0,'late resume never starts abandoned audio');
+    const queue=[['ma',1],['ni',2],['ba',3],['pa',4],['ta',1]];
+    await queueRig.run(queue,'group',[true,false,true,true,true]);
+    let result=queueRig.result();
+    check(result.calls.length===5&&result.progress.at(-1).join()==='4,1'&&result.messages.at(-1)[0].includes('4/5')&&result.messages.at(-1)[1],'queue skips isolated failure and reports honest total');
+    await queueRig.run(queue,'group',[true,false,false,false,true]);
+    result=queueRig.result();
+    check(result.calls.length===4&&result.messages.at(-1)[0].includes('3 lượt liên tiếp')&&result.session===null,'stop after repeated failures');
+    await queueRig.run(queue,'group',[false,false,true,false,false]);
+    check(queueRig.result().calls.length===5,'successful clip resets consecutive failure limit');
+    await queueRig.run([['ma',1]],'single',[false]);
+    check(queueRig.result().calls.length===1&&queueRig.result().session===null,'single failure ends session');
     controller.startToneQuiz();
     check(controller.current().open&&controller.answers.every(b=>b.disabled),'quiz opens with answers disabled');
     let task=controller.playQuizQuestion();
