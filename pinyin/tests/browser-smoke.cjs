@@ -697,6 +697,24 @@ async function main(){
     });
     assert(Object.values(quizMotion).every(Boolean),'quiz opening and answer feedback retain semantics and modal geometry: '+JSON.stringify(quizMotion));
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    // Exercise a failed real storage write, then retry without closing the quiz.
+    const quizRetry=await evaluate(()=>{
+      const original=Storage.prototype.setItem,b=document.querySelector('#quizSaveMissed'),notice=document.querySelector('#quizAudioStatus');
+      const key=quiz.items.map(([s,t])=>favoriteKey(s,t)).find(k=>!favorites.has(k));
+      if(!key)throw Error('Need one unsaved quiz item');
+      quiz.index=quiz.items.length;quiz.missed.add(key);renderQuiz();
+      try{
+        Storage.prototype.setItem=function(k,v){if(k===PREF_KEY)throw new DOMException('Test quota','QuotaExceededError');return original.call(this,k,v)};
+        b.click();
+        const failed=!quiz.savedMissed&&!b.hidden&&!b.disabled&&b.textContent.includes('Thử lưu lại')&&notice.classList.contains('error')&&pendingFavorites.has(key);
+        Storage.prototype.setItem=original;
+        b.click();
+        const saved=quiz.savedMissed&&b.hidden&&notice.classList.contains('success')&&JSON.parse(localStorage.getItem(PREF_KEY)).favorites.includes(key);
+        favorites.delete(key);pendingFavorites.set(key,false);savePreferences();refreshFavoriteDisplay();
+        return {failed,saved};
+      }finally{Storage.prototype.setItem=original}
+    });
+    assert.deepEqual(quizRetry,{failed:true,saved:true},'quiz storage failure offers retry and successful retry persists exact tone');
     // Closing a quiz and immediately opening settings must work in the same JS task.
     const settingsLayout=await evaluate(()=>{
       document.querySelector('#quizClose').click();

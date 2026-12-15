@@ -541,7 +541,24 @@ function runRegression(app,dataCode,html,sw){
   check(flushRig.writes()===3&&!flushRig.pendingFavorites.size,'quiz explicit edits can flush safely');
   flushRig.mode({restored:true});flushRig.scheduleWorkspaceSave();flushRig.flushWorkspaceSave();
   check(flushRig.writes()===4,'restored workspace still persists');
+  const refreshRig=new Function(`
+    let backupBusy=false,restoringBackup=false,syncs=0,writes=0,refreshes=0;
+    const pendingFavorites=new Map([['ma:1',true]]),pendingStudySettings=new Set();
+    function syncStoredFavorites(){syncs++;return true}
+    function refreshFavoriteDisplay(){refreshes++}
+    function savePreferences(){writes++;pendingFavorites.clear()}
+    ${take('function refreshStoredPractice()','window.addEventListener(\'pageshow\',refreshStoredPractice)')}
+    return {refreshStoredPractice,mode(b,r){backupBusy=b;restoringBackup=r},counts:()=>[syncs,writes,refreshes]};
+  `)();
+  refreshRig.mode(true,false);refreshRig.refreshStoredPractice();
+  check(refreshRig.counts().join()==='0,0,0','focus does not read or write during a backup transaction');
+  refreshRig.mode(false,true);refreshRig.refreshStoredPractice();
+  check(refreshRig.counts().join()==='0,0,0','focus does not interrupt workspace restore');
+  refreshRig.mode(false,false);refreshRig.refreshStoredPractice();
+  check(refreshRig.counts().join()==='1,1,1','ordinary focus reconciles and retries pending edits');
   const queueAllowed=new Function(take('function remainingQueueAllowed(','function render(force=false)')+'return remainingQueueAllowed;')();
+  let queueLookups=0;
+  check(queueAllowed({kind:'group',sequence:fullQueue,completed:0,failed:0},new Set(order),()=>{queueLookups++;return [1,2,3,4]})&&queueLookups===411,'full saved queue checks available tones once per syllable');
   const liveQueue={kind:'group',sequence:[['ma',3],['ma',4],['ni',2]],completed:1,failed:0};
   const permitted=new Set(['ma:4','ni:2','ba:1']),visible=new Set(['ma','ni','ba']);
   const allowed=s=>[1,2,3,4].filter(t=>permitted.has(s+':'+t));
@@ -680,7 +697,7 @@ function runRegression(app,dataCode,html,sw){
   const controller=new Function('rows','missingHuman',`
     const tones=[1,2,3,4],favoriteKey=(s,t)=>s+':'+t,byS=new Map(rows.map(r=>[r[2],r]));
     const practiceOrder=['ma'],favorites=new Set(['ni:2']),pendingFavorites=new Map();
-    let quiz=null,session=null,selected='ni',tone=4,open=false,resolver;
+    let quiz=null,session=null,selected='ni',tone=4,open=false,resolver,saveFails=false,saveAttempts=0;
     const nodes=new Map();
     const make=()=>({textContent:'',hidden:false,disabled:false,classList:{toggle(){}},focus(){}});
     const $=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
@@ -692,10 +709,10 @@ function runRegression(app,dataCode,html,sw){
     function cancel(){const old=session;session=null;if(old&&resolver){const r=resolver;resolver=null;r(false)}}
     function live(s){return session===s}
     function updatePlaybackButtons(){}function status(){}function syncStoredFavorites(){}
-    function savePreferences(){return true}function refreshFavoriteDisplay(){}
+    function savePreferences(){saveAttempts++;if(saveFails)return false;pendingFavorites.clear();return true}function refreshFavoriteDisplay(){}
     function humanClip(url,s){return new Promise(resolve=>{resolver=resolve})}
     ${quizCode}
-    return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),finish(ok){const r=resolver;resolver=null;r(ok)}};
+    return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),node:$,failSave(v){saveFails=v},saveAttempts:()=>saveAttempts,finish(ok){const r=resolver;resolver=null;r(ok)}};
   `)(rows,missing);
   return (async()=>{
     importRig.$('source').value='human';importRig.$('speed').value='0.8';importRig.$('query').value='ma';importRig.$('practiceOrderMode').value='ordered';
@@ -865,8 +882,12 @@ function runRegression(app,dataCode,html,sw){
       const item=controller.current().quiz.items[controller.current().quiz.index];
       controller.answerToneQuiz(item[1]);controller.nextToneQuiz();
     }
-    controller.saveMissedQuizTones();
-    check(controller.favorites.has('ni:2')&&controller.favorites.has('ma:'+expected)&&controller.pendingFavorites.has('ma:'+expected),'explicit save preserves prior favorites');
+    controller.failSave(true);controller.saveMissedQuizTones();
+    check(controller.favorites.has('ni:2')&&controller.favorites.has('ma:'+expected)&&controller.pendingFavorites.has('ma:'+expected),'failed save retains prior favorites and pending missed pair');
+    check(!controller.current().quiz.savedMissed&&!controller.node('quizSaveMissed').hidden&&!controller.node('quizSaveMissed').disabled&&controller.node('quizSaveMissed').textContent.includes('Thử lưu lại'),'failed save leaves visible retry button');
+    controller.failSave(false);controller.saveMissedQuizTones();
+    check(controller.current().quiz.savedMissed&&controller.node('quizSaveMissed').hidden&&!controller.pendingFavorites.size&&controller.favorites.has('ni:2')&&controller.favorites.has('ma:'+expected),'retry persists missed pair and hides save button only on success');
+    controller.saveMissedQuizTones();check(controller.saveAttempts()===2,'successful quiz save cannot be repeated');
     check(controller.current().selected==='ni'&&controller.current().tone===4,'quiz never changes practice selection');
     controller.endToneQuiz();controller.startToneQuiz();task=controller.playQuizQuestion();
     controller.endToneQuiz();await task;

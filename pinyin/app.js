@@ -1,4 +1,4 @@
-/* pvt-release:ui-111 */
+/* pvt-release:ui-112 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -410,7 +410,7 @@ function setBackupBusy(busy){
   transferController?.setBusy(busy);
   for(const id of ['settingsClose','print','source','speed'])$(id).disabled=busy;
   $('practiceOrderMode').disabled=busy||session?.kind==='group';
-  if(!busy)scheduleAutoBackup();
+  if(!busy)scheduleWorkspaceSave();
 }
 function backupNotice(message,error=false,success=false){
   const node=$('transferStatus');
@@ -673,6 +673,7 @@ function toggleFavorite(){
   if(desired)favorites.add(key);else favorites.delete(key);
   pendingFavorites.set(key,desired);
   const saved=savePreferences();
+  if(generation!==activeRestoreId){status('Dữ liệu vừa được phục hồi từ tab khác. Hãy chọn lại âm khó.',false,false,'warning');return}
   if(favoritesOnly)render(true);
   else updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
@@ -832,7 +833,14 @@ function chooseVisibleSelection(current,visible,preferred,preferExact=false){
 // Revalidate only the unprocessed part of a saved-only queue.
 function remainingQueueAllowed(s,visible,allowed){
   if(!s||s.kind==='quiz')return true;
-  return s.sequence.slice(s.completed+s.failed).every(([sy,t])=>visible.has(sy)&&allowed(sy).includes(t));
+  const permitted=new Map();
+  for(let i=s.completed+s.failed;i<s.sequence.length;i++){
+    const [sy,t]=s.sequence[i];
+    if(!visible.has(sy))return false;
+    if(!permitted.has(sy))permitted.set(sy,allowed(sy));
+    if(!permitted.get(sy).includes(t))return false;
+  }
+  return true;
 }
 function render(force=false){
   const value=$('query').value,{key:q,tone:requested}=parseQuery(value);
@@ -1344,8 +1352,11 @@ function renderQuiz(){
   if(done){
     $('quizScore').textContent=q.correct+' / '+q.items.length+' câu đúng';
     $('quizMissed').textContent=q.missed.size?'Cần ôn '+q.missed.size+' âm có thanh điệu đã trả lời sai.':'Bạn đã trả lời đúng tất cả.';
-    $('quizSaveMissed').hidden=!q.missed.size||q.savedMissed;
-    $('quizSaveMissed').disabled=q.savedMissed;
+    const save=$('quizSaveMissed');
+    save.hidden=!q.missed.size||q.savedMissed;
+    save.disabled=q.savedMissed||!q.missed.size;
+    const label=q.saveFailed?'Thử lưu lại âm sai':'Thêm âm sai vào Âm khó';
+    if(save.textContent!==label)save.textContent=label;
     return;
   }
   const [syllable,t]=q.items[q.index];
@@ -1408,13 +1419,15 @@ function nextToneQuiz(){
 }
 function saveMissedQuizTones(){
   const q=quiz;
-  if(!q||q.index<q.items.length||q.savedMissed)return;
+  if(!q||q.index<q.items.length||q.savedMissed||!q.missed.size)return;
   syncStoredFavorites();
   if(quiz!==q)return;
   for(const key of q.missed){favorites.add(key);pendingFavorites.set(key,true)}
   const saved=savePreferences();
-  q.savedMissed=true;refreshFavoriteDisplay();renderQuiz();
-  quizAudioMessage(saved?'Đã gộp các âm sai vào danh sách Âm khó.':'Đã thêm trong phiên này; hãy sao lưu trước khi đóng trang.',!saved,saved);
+  if(quiz!==q)return;
+  q.savedMissed=saved;q.saveFailed=!saved;
+  refreshFavoriteDisplay();renderQuiz();
+  quizAudioMessage(saved?'Đã gộp các âm sai vào danh sách Âm khó.':'Đã thêm trong phiên này nhưng chưa lưu được. Hãy thử lưu lại hoặc sao lưu trước khi đóng trang.',!saved,saved);
 }
 function endToneQuiz(){
   if(!quiz)return;
@@ -1536,7 +1549,7 @@ function closeQuizDialog(){
 }
 $('quizClose').onclick=closeQuizDialog;
 quizDialog.addEventListener('close',()=>{
-  if(!quizDialog.open){endToneQuiz();scheduleAutoBackup()}
+  if(!quizDialog.open){endToneQuiz();scheduleWorkspaceSave()}
 });
 quizDialog.addEventListener('cancel',e=>{e.preventDefault();closeQuizDialog()});
 $('favoriteToggle').onclick=()=>{
@@ -1631,6 +1644,7 @@ window.addEventListener('storage',e=>{
   if(e.key===PREF_KEY&&syncStoredFavorites())refreshFavoriteDisplay();
 });
 function refreshStoredPractice(){
+  if(backupBusy||restoringBackup)return;
   if(syncStoredFavorites())refreshFavoriteDisplay();
   if(pendingFavorites.size||pendingStudySettings.size)savePreferences();
 }
