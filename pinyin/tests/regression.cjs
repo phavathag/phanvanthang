@@ -943,7 +943,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     // Exercise the actual service worker against fake cache/network responses.
     const workerRig=new Function('source','page','data',`
       const buckets=new Map(),events=new Map(),ROOT_URL='https://test.local/pinyin/';
-      let network=new Map(),offline=false,fetches=0,activated=false,claimed=false,keysFail=false,stall=false,serial=0;
+      let network=new Map(),offline=false,fetches=0,activated=false,claimed=false,keysFail=false,deleteFail=false,stall=false,serial=0;
       const timers=new Map();
       class AbortController{constructor(){this.signal={aborted:false,onabort:null}}abort(){this.signal.aborted=true;this.signal.onabort?.()}}
       const setTimeout=(fn,ms)=>{timers.set(++serial,{fn,ms});return serial},clearTimeout=id=>timers.delete(id);
@@ -957,7 +957,7 @@ function runRegression(app,dataCode,html,sw,transfer){
       }
       class Request{constructor(url,init={}){this.url=url;this.cache=init.cache||'default'}}
       async function fetch(request,init={}){fetches++;if(offline)throw Error('offline');if(stall)return new Promise((_,reject)=>{if(init.signal)init.signal.onabort=()=>reject(Error('aborted'))});return network.get(typeof request==='string'?request:request.url)||new Response('missing',{status:404})}
-      const caches={async keys(){if(keysFail)throw Error('cache enumeration blocked');return [...buckets.keys()]},async delete(name){return buckets.delete(name)},async open(name){
+      const caches={async keys(){if(keysFail)throw Error('cache enumeration blocked');return [...buckets.keys()]},async delete(name){if(deleteFail)throw Error('cache delete blocked');return buckets.delete(name)},async open(name){
         if(!buckets.has(name))buckets.set(name,new Map());const bucket=buckets.get(name);
         return {match:async key=>bucket.get(key),put:async(key,value)=>bucket.set(key,value),addAll:async requests=>{for(const r of requests){const res=await fetch(r);if(!res.ok)throw Error('bad fetch');bucket.set(r.url,res)}}};
       }};
@@ -967,7 +967,7 @@ function runRegression(app,dataCode,html,sw,transfer){
       function good(){set('index.html',page,'text/html');for(const f of api.CORE.slice(1))set(f,f.startsWith('data.js')?data:'/* pvt-release:'+api.RELEASE+' */')}
       async function event(type){let task;events.get(type)({waitUntil(p){task=p}});try{await task;return true}catch(_){return false}}
       async function request(path,page=false,cache='default'){const req=new Request(ROOT_URL+path,{cache}),url=new URL(req.url);return api.shell(req,url,page?'index.html':path.split('?')[0],page)}
-      return {good,set,event,request,buckets,api,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},keysFail(v){keysFail=v},stall(v){stall=v},timers,expire(){for(const t of [...timers.values()])t.fn()},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
+      return {good,set,event,request,buckets,api,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},keysFail(v){keysFail=v},deleteFail(v){deleteFail=v},resetClaim(){claimed=false},stall(v){stall=v},timers,expire(){for(const t of [...timers.values()])t.fn()},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
     `)(sw,html,dataCode);
     workerRig.good();
     const ver=workerRig.api.RELEASE,stylePath='style.css?v='+ver,appPath='app.js?v='+ver,dataPath='data.js?v='+ver;
@@ -979,11 +979,20 @@ function runRegression(app,dataCode,html,sw,transfer){
     workerRig.good();
     check(await workerRig.event('install')&&workerRig.activated(),'all four release assets validate');
     const prior='ui-'+(Number(ver.slice(3))-1),older='ui-'+(Number(ver.slice(3))-2);
-    workerRig.seed('pvt-pinyin-shell-'+prior,'app.js?v='+prior,'previous app');
+    const previousApp='/* pvt-release:'+prior+' */\nprevious app';
+    workerRig.seed('pvt-pinyin-shell-'+prior,'app.js?v='+prior,previousApp);
     workerRig.seed('pvt-pinyin-shell-'+older,'app.js?v='+older,'older app');
     workerRig.seed('pvt-pinyin-offline-v1','human-audio/cmn-ma1.mp3','cached audio');
     workerRig.seed('unrelated','other','other');
-    check(await workerRig.event('activate')&&workerRig.claimed()&&workerRig.buckets.has('pvt-pinyin-shell-'+prior)&&!workerRig.buckets.has('pvt-pinyin-shell-'+older)&&workerRig.buckets.has('pvt-pinyin-offline-v1')&&workerRig.buckets.has('unrelated'),'retain preceding shell, audio and unrelated cache only');
+    const future='pvt-pinyin-shell-ui-'+(Number(ver.slice(3))+1);
+    workerRig.seed(future,'index.html','newer installation');
+    check(await workerRig.event('activate')&&workerRig.claimed()&&workerRig.buckets.has('pvt-pinyin-shell-'+prior)&&!workerRig.buckets.has('pvt-pinyin-shell-'+older)&&workerRig.buckets.has('pvt-pinyin-offline-v1')&&workerRig.buckets.has('unrelated')&&workerRig.buckets.has(future),'cleanup retains prior, audio, unrelated and newer installing shell');
+    workerRig.keysFail(true);workerRig.resetClaim();
+    check(await workerRig.event('activate')&&workerRig.claimed(),'cache enumeration failure does not block activation');
+    workerRig.keysFail(false);workerRig.deleteFail(true);workerRig.resetClaim();
+    workerRig.seed('pvt-pinyin-shell-'+older,'app.js?v='+older,'older app');
+    check(await workerRig.event('activate')&&workerRig.claimed()&&workerRig.buckets.has('pvt-pinyin-shell-'+older),'failed cache deletion does not block activation');
+    workerRig.deleteFail(false);await workerRig.event('activate');
     workerRig.set('index.html',html.replaceAll(ver,ver+'9'),'text/html');
     const navigationFetches=workerRig.fetches();
     check(await (await workerRig.request('index.html',true)).text()===html&&workerRig.fetches()===navigationFetches,'ordinary navigation uses verified installed HTML without network');
@@ -997,7 +1006,15 @@ function runRegression(app,dataCode,html,sw,transfer){
     check(workerRig.timers.size===1&&[...workerRig.timers.values()][0].ms===3000,'slow reload has three-second deadline');
     workerRig.expire();
     check(await (await slowNavigation).text()===html&&!workerRig.timers.size,'slow reload falls back to installed page');
+    const slowAsset=workerRig.request(appPath,false,'reload');
+    for(let i=0;i<12;i++)await Promise.resolve();
+    check(workerRig.timers.size===1&&[...workerRig.timers.values()][0].ms===3000,'cached script reload has a three-second deadline');
+    workerRig.expire();
+    check((await (await slowAsset).text()).startsWith('/* pvt-release:'+ver+' */')&&!workerRig.timers.size,'slow script revalidation falls back to installed version');
     workerRig.stall(false);
+    workerRig.seed('pvt-pinyin-shell-'+prior,'style.css?v='+prior,'/* pvt-release:'+ver+' */');
+    workerRig.set('style.css?v='+prior,'/* pvt-release:'+prior+' */');
+    check((await (await workerRig.request('style.css?v='+prior)).text())==='/* pvt-release:'+prior+' */','mismatched prior cache falls back to exact network version');
     workerRig.set(appPath,'old app');
     check((await (await workerRig.request(appPath,false,'reload')).text()).startsWith('/* pvt-release:'+ver+' */'),'mismatched reload retains installed JS');
     workerRig.set('app.js?v='+older,'/* pvt-release:'+ver+' */');
@@ -1009,7 +1026,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     workerRig.keysFail(false);
     workerRig.offline(true);
     check(await (await workerRig.request('index.html',true,'reload')).text()===html,'offline navigation retains verified HTML');
-    check(await (await workerRig.request('app.js?v='+prior)).text()==='previous app','already-open prior tab can load exact old asset offline');
+    check(await (await workerRig.request('app.js?v='+prior)).text()===previousApp,'already-open prior tab can load exact old asset offline');
     const beforeFetch=workerRig.fetches();
     check((await workerRig.request(dataPath)).status===200&&workerRig.fetches()===beforeFetch,'installed data uses cache without network');
     const audioRig=new Function('source',`

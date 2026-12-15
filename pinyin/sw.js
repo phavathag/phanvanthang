@@ -1,7 +1,7 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const RELEASE='ui-113',SHELL_PREFIX='pvt-pinyin-shell-';
+const RELEASE='ui-114',SHELL_PREFIX='pvt-pinyin-shell-';
 const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
@@ -28,7 +28,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
       if(!await matchesRelease(await cache.match(asset(path)),path==='index.html'))throw Error('Pinyin shell version mismatch');
     }
   }catch(error){
-    await caches.delete(SHELL_CACHE);
+    try{await caches.delete(SHELL_CACHE)}catch(_){}
     throw error;
   }
   await self.skipWaiting();
@@ -40,9 +40,12 @@ function previousShells(names){
     .filter(x=>x.version<current).sort((a,b)=>b.version-a.version).map(x=>x.name);
 }
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  const names=await caches.keys(),previous=previousShells(names)[0];
-  // Retain the most recent old shell for an already-open tab. Audio is untouched.
-  await Promise.all(names.filter(n=>n.startsWith(SHELL_PREFIX)&&n!==SHELL_CACHE&&n!==previous).map(n=>caches.delete(n)));
+  // Cleanup is best effort. A newer worker may already be installing its own
+  // shell; delete only known older versions, retaining the most recent one.
+  try{
+    const old=previousShells(await caches.keys());
+    await Promise.all(old.slice(1).map(async name=>{try{await caches.delete(name)}catch(_){}}));
+  }catch(_){}
   await self.clients.claim();
 })()));
 
@@ -63,7 +66,7 @@ async function shell(request,url,relative,page){
       try{names=await caches.keys()}catch(_){}
       if(names.includes(name)){
         const previous=await match(await open(name),key);
-        if(previous)return previous;
+        if(await matchesRelease(previous,false,version))return previous;
       }
       // GitHub Pages ignores query strings when serving files. An old tab must
       // not receive new executable code merely because its old cache was evicted.
@@ -82,11 +85,13 @@ async function shell(request,url,relative,page){
   // Explicit revalidation may try the network, but cannot strand a cached page.
   let timer,controller;
   try{
-    if(page&&saved){
+    if(saved){
       controller=new AbortController();
       timer=setTimeout(()=>controller.abort(),3000);
     }
-    const response=await fetch(request,page?{cache:'no-cache',...(controller?{signal:controller.signal}:{})}:undefined);
+    const options=page?{cache:'no-cache'}:{};
+    if(controller)options.signal=controller.signal;
+    const response=await fetch(request,options);
     if(!response.ok)return saved||response;
     if(!await matchesRelease(response,page)){
       // During a rolling deploy, stay on the complete installed release until
