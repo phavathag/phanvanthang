@@ -188,6 +188,7 @@ function runRegression(app,dataCode,html,sw){
     ${take('function status(','const icons=')}
     ${take('function isPlayableSequence(','// Quiz is')}
     let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list';
+    let restoringBackup=false;
     const allInitialGroups=new Map(data.map(r=>[r[0],true]));
     const events=[],nodes=new Map();
     function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},setAttribute(k,v){this.attrs[k]=v}}}
