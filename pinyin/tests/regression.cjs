@@ -28,7 +28,9 @@ function runRegression(app,dataCode,html,sw){
   check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   check(/<dialog id="settingsPanel" class="settings-screen" aria-labelledby="settingsTitle">/.test(html)&&/<h2 id="settingsTitle">Cài đặt<\/h2>/.test(html),'dedicated settings-only dialog');
   check(html.indexOf('<dialog id="settingsPanel"')>html.indexOf('</main>'),'settings screen outside learning layout');
-  check(html.includes('src="transfer.js?v=ui-70"')&&sw.includes("'transfer.js'"),'local QR bundle is included in versioned offline shell');
+  const shellRelease=sw.match(/const RELEASE='(ui-\d+)'/)[1];
+  check(html.includes('src="transfer.js?v='+shellRelease+'"')&&sw.includes("'transfer.js'"),'local QR bundle is included in versioned offline shell');
+  check(html.includes('rel="icon" type="image/webp" sizes="64x64" href="data:image/webp;base64,UklG'),'embedded image favicon works without extra fetch');
   check(html.includes('id="transferVideo"')&&html.includes('playsinline muted hidden'),'camera preview starts hidden, no permission on startup');
   check(!['settingsBackupTitle','autoBackupSelect','restoreAutoBackup','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','backupFile','undoBackup'].some(id=>html.includes('id="'+id+'"')),'backup and file controls removed from settings');
   check(!/updateLocalBackupStatus|updateAutoBackupStatus|updateRecoveryButton|restoreAutoBackup|exportBackup|importBackup/.test(app),'no stale removed backup functions remain');

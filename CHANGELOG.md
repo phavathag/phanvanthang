@@ -1,5 +1,8 @@
 # Changelog
 
+## Nhận diện trang học và Pinyin (2026-12-15)
+- UI-72: dùng ảnh cặp đôi do chủ dự án cung cấp làm favicon WebP 64×64 cho cả hai trang; phối màu theo ảnh (kem ấm, xanh lá, xanh trời, đào, nâu; sao hổ phách). Đổi màu, không đổi bố cục/chức năng. Giữ bản in A4 và QR tương phản đen trắng. Sửa kiểm thử QR bị khóa cứng UI-70; cập nhật kiểm tra màu và khả năng giải mã favicon.
+
 ## Pinyin - tinh gọn bản in A4 (2026-12-15)
 - UI-71: bỏ dòng tác giả trong bản in, chỉ giữ tiêu đề và bảng 411 âm tiết; lề 10 mm, tăng khoảng cách tiêu đề và cân chiều cao hàng, không in bộ điều khiển. Thêm hướng dẫn tắt header/footer trình duyệt. Kiểm thử Chromium in PDF một trang và giữ nguyên trạng thái học. Không đổi sao lưu tự động, QR/mã, dữ liệu hoặc giao diện học ngoài dấu phiên bản.
 
