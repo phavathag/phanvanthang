@@ -111,7 +111,7 @@ async function main(){
         b.click();const next=pulses(b);
         const oldCleared=pulses(a).length===0;
         const keyframes=first?.effect.getKeyframes()||[];
-        const innerOnly=!first||first.effect.getTiming().duration===210&&keyframes.every(f=>!('scale' in f)&&!('transform' in f)&&f.boxShadow.startsWith('inset'));
+        const innerOnly=!first||first.effect.getTiming().duration===210&&keyframes.every(f=>!('scale' in f)&&!('transform' in f)&&f.boxShadow.split(/,(?![^(]*\))/).slice(0,2).every(shadow=>/\binset\b/.test(shadow)));
         // Dispatch on a disabled control to verify it never starts feedback.
         disabled.dispatchEvent(new MouseEvent('click',{bubbles:true}));
         const after=[a.offsetWidth,a.offsetHeight];
