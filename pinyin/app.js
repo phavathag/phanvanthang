@@ -1,4 +1,4 @@
-/* pvt-release:ui-137 */
+/* pvt-release:ui-138 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -298,8 +298,7 @@ function snapshotWorkspace(){
     scrollTop:Math.max(0,scroller.scrollTop),scrollLeft:Math.max(0,scroller.scrollLeft)};
 }
 function legacyWorkspace(){
-  const mode=compactScreen.matches?'list':'matrix';
-  return {selected:null,tone:1,view:mode,normalView:mode,manualView:false,initialFilter:'',
+  return {selected:null,tone:1,view:'matrix',normalView:'matrix',manualView:false,initialFilter:'',
     query:'',playScope:'all',practiceOrder:'ordered',scrollTop:0,scrollLeft:0};
 }
 function persistBackupPreferences(preferences,state,recovery){
@@ -527,7 +526,8 @@ const toneGrid=$('toneGrid');
 let previousSelection=null,previousListKey=null,renderedSyllable=null,renderedListKey=null,listSearchTarget=null;
 const listButtons=new Map();
 const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
-let view = compactScreen.matches ? 'list' : 'matrix', manualView = false, normalView=view;
+// Start with the complete matrix on every device; view changes are explicit.
+let view = 'matrix', manualView = false, normalView=view;
 let initialFilter='';
 let lastQuery = null, lastInput = null, foundRows = data, practiceOrder = [];
 let practiceKeys=[],practiceItemByKey=new Map();
@@ -1803,9 +1803,6 @@ const onLearningMotionChange=e=>{if(e.matches)stopAllFeedback()};
 if(learningMotion.addEventListener)learningMotion.addEventListener('change',onLearningMotionChange);
 else if(learningMotion.addListener)learningMotion.addListener(onLearningMotionChange);
 window.addEventListener('beforeprint',stopAllFeedback);
-const onScreenChange=()=>{if(!manualView){const next=compactScreen.matches?'list':'matrix';if(favoritesOnly)normalView=next;else setView(next);scheduleWorkspaceSave()}};
-if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
-else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
 $('query').onkeydown=e=>{
   // Safari may report isComposing=false for the Enter that commits an IME candidate.
   if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;

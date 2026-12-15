@@ -20,6 +20,15 @@ function runRegression(app,dataCode,html,sw,transfer){
   const check=(ok,label)=>{if(!ok)throw Error(label);count++};
   new Function(app);new Function(sw);new Function(transfer);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
+  const initialMode=take('let view = ','let initialFilter=');
+  const modeRig=new Function('compactScreen',initialMode+'return {view,normalView,manualView};');
+  for(const matches of [true,false]){
+    const mode=modeRig({matches});
+    check(mode.view==='matrix'&&mode.normalView==='matrix'&&!mode.manualView,'all devices start in matrix mode '+matches);
+  }
+  const legacyMode=new Function('compactScreen',take('function legacyWorkspace(','function persistBackupPreferences(')+'return legacyWorkspace();');
+  check([true,false].every(matches=>{const s=legacyMode({matches});return s.view==='matrix'&&s.normalView==='matrix'&&s.selected===null&&s.query===''&&s.initialFilter===''}),'legacy restore without view defaults to complete matrix');
+  check(!app.includes('onScreenChange')&&!app.includes('compactScreen.addEventListener')&&!app.includes('compactScreen.addListener'),'screen changes never override the selected view');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
   check(functionTags.length===20,'20 opt-in function buttons without manual syllable arrows');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
@@ -299,7 +308,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     ${take('function chooseVisibleSelection(','function status(')}
     ${take('function status(','const icons=')}
     ${take('function isPlayableSequence(','// Quiz is')}
-    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list',normalView='list',manualView=false,viewUpdates=0;
+    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='matrix',normalView='matrix',manualView=false,viewUpdates=0;
     let restoringBackup=false,activeRestoreId=null;function scheduleWorkspaceSave(){}
     let noticeSerial=0;const noticeTimers=new Map();
     function setTimeout(fn){noticeTimers.set(++noticeSerial,fn);return noticeSerial}
