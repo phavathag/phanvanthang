@@ -165,6 +165,15 @@ function runRegression(app,dataCode,html,sw){
   `)();
   navRig.select('ma:3');check(navRig.$('prevSyllable').disabled&&!navRig.$('nextSyllable').disabled&&navRig.$('nextSyllable')['aria-label']==='Âm sau: ní','first saved navigation without counter');
   navRig.select('ni:2');check(!navRig.$('prevSyllable').disabled&&navRig.$('nextSyllable').disabled,'last saved navigation without counter');
+  navRig.select(null);check(navRig.$('prevSyllable').disabled&&navRig.$('nextSyllable').disabled,'no selection disables both arrows');
+  navRig.select('removed:1');check(navRig.$('prevSyllable').disabled&&navRig.$('nextSyllable').disabled,'out-of-scope selection disables both arrows');
+  const validateQueue=new Function(take('function isPlayableSequence(','async function play(seq')+'return isPlayableSequence;')();
+  const fullQueue=order.flatMap(s=>[1,2,3,4].map(t=>[s,t]));
+  let lookups=0;
+  check(validateQueue(fullQueue,order,()=>{lookups++;return [1,2,3,4]})&&lookups===411,'1644 clips validate with only 411 tone lookups');
+  check(!validateQueue([],order,()=>[1,2,3,4]),'empty queue rejected');
+  check(!validateQueue([['ma',3]],['ni'],()=>[1,2,3,4]),'out-of-scope queue rejected');
+  check(!validateQueue([['ma',3]],['ma'],()=>[1,2]),'unavailable saved tone rejected');
   // Actual render, detail, and first-click playback, using a minimal DOM and fake audio.
   const startupRig=new Function('data','byS',`
     const tones=[1,2,3,4],missingHuman=new Set(),favorites=new Set(['ma:3','ni:2']);
@@ -177,7 +186,7 @@ function runRegression(app,dataCode,html,sw){
     ${take('function changeInitialFilter(','function chooseVisibleSelection(')}
     ${take('function chooseVisibleSelection(','function status(')}
     ${take('function status(','const icons=')}
-    ${take('async function play(seq','// Quiz is')}
+    ${take('function isPlayableSequence(','// Quiz is')}
     let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list';
     const allInitialGroups=new Map(data.map(r=>[r[0],true]));
     const events=[],nodes=new Map();
@@ -322,7 +331,7 @@ function runRegression(app,dataCode,html,sw){
     function waitPlaying(s){return live(s)}
     async function one(s,t){calls.push([s,t]);return outcomes.shift()}
     async function sleep(){}
-    ${take('async function play(seq','// Quiz is')}
+    ${take('function isPlayableSequence(','// Quiz is')}
     return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
   `)();
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
@@ -439,6 +448,21 @@ function runRegression(app,dataCode,html,sw){
   check(starRig.favorites.size===0&&starRig.state().renders===1&&starRig.state().saves===1&&starRig.messages[0][0].includes('Đã bỏ đánh dấu'),'remove final saved tone without undo and preserve feedback');
   starRig.reset([],null,false,true);starRig.toggleFavorite();
   check(starRig.favorites.has('ma:3')&&starRig.pendingFavorites.get('ma:3')===true&&starRig.messages[0][1],'storage failure retains change and warning');
+  // The star's active animation belongs to one exact syllable/tone, not the shared DOM node.
+  const animationRig=new Function(`
+    const tones=[1,2,3,4],practiceOrder=['ma','ni'],favorites=new Set(),viewSelect={options:[{},{},{}]};
+    let selected='ma',tone=3,canceled=0;
+    const button={dataset:{},setAttribute(k,v){this[k]=v}};
+    const $=()=>button;
+    const favoriteKey=(s,t)=>s+':'+t,allowedTones=()=>tones,mark=(s,t)=>s+t;
+    ${take('let favoriteAnimation=null;','function toggleFavorite()')}
+    return {updateFavoriteControls,animate(){favoriteAnimation={cancel(){canceled++}}},select(s,t){selected=s;tone=t;updateFavoriteControls()},canceled:()=>canceled,button};
+  `)();
+  animationRig.updateFavoriteControls();animationRig.animate();animationRig.updateFavoriteControls();
+  check(animationRig.canceled()===0,'same selection keeps star bounce');
+  animationRig.select('ma',4);check(animationRig.canceled()===1,'tone change cancels previous star bounce');
+  animationRig.animate();animationRig.select('ni',2);check(animationRig.canceled()===2,'syllable change cancels previous star bounce');
+  animationRig.animate();animationRig.select(null,1);check(animationRig.canceled()===3&&animationRig.button.dataset.favoriteKey==='','hiding player cancels previous star bounce');
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;

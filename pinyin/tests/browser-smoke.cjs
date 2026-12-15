@@ -72,6 +72,7 @@ async function main(){
     await send('Page.navigate',{url:origin+'/'});
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411),'initial list');
     assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')&&!document.querySelector('#undoFavorite')),'startup is unselected, removed controls absent');
+    assert(await evaluate(()=>document.querySelector('#prevSyllable').disabled&&document.querySelector('#nextSyllable').disabled),'startup has no enabled navigation arrows');
     const styles=await evaluate(()=>{
       const read=s=>{const el=document.querySelector(s),c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]};
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
@@ -135,6 +136,16 @@ async function main(){
     });
     assert.deepEqual(pop,{first:true,second:true,pressed:'true'},'each click animates; rapid repeat cancels previous bounce');
     assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(179, 147, 88)'],'animation does not introduce a background or border');
+    const changedTone=await evaluate(()=>{
+      const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
+      b.click();b.click(); // Preserve the saved tone but start a fresh animation.
+      const wasBouncing=icon.getAnimations().some(a=>a.effect?.getTiming().duration===320);
+      document.querySelector('#toneGrid button[data-tone="4"]').click();
+      return {wasBouncing,stillBouncing:icon.getAnimations().some(a=>a.effect?.getTiming().duration===320)};
+    });
+    assert.deepEqual(changedTone,{wasBouncing:true,stillBouncing:false},'changing tone cancels the old star bounce');
+    await evaluate(()=>document.querySelector('#toneGrid button[data-tone="3"]').click());
+    await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'return to saved tone');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await filterGroup('m');
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='favorites';v.dispatchEvent(new Event('change',{bubbles:true}))});
@@ -164,7 +175,7 @@ async function main(){
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
     await evaluate(()=>document.querySelector('#quizClose').click());
     assert.deepEqual(errors,[],'uncaught browser exceptions');
-    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering passed');
+    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering and navigation state passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();

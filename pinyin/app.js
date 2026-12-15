@@ -1,4 +1,4 @@
-/* pvt-release:ui-55 */
+/* pvt-release:ui-56 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -177,7 +177,7 @@ const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) a
 let view = compactScreen.matches ? 'list' : 'matrix', manualView = false, normalView=view;
 let initialFilter='';
 let lastQuery = null, lastInput = null, foundRows = data, practiceOrder = [];
-let practiceItems=[],practiceKeys=[],practiceItemByKey=new Map();
+let practiceKeys=[],practiceItemByKey=new Map();
 
 let searchTarget=null;
 function findSearchTarget(q){
@@ -274,7 +274,7 @@ function playPracticeItem(item){
 }
 function navigationState(order,current){
   const index=order.indexOf(current);
-  return {index,previous:index>0?order[index-1]:null,next:index+1<order.length?order[index+1]:null};
+  return {index,previous:index>0?order[index-1]:null,next:index>=0&&index+1<order.length?order[index+1]:null};
 }
 function updateSyllableNav(){
   const {previous,next}=navigationState(practiceKeys,currentItemKey());
@@ -352,8 +352,16 @@ function matchesScope(syllable,key,only,saved,requested=null){
 function filterPracticeRows(rows,key,only,saved,requested,initial=''){
   return rows.filter(r=>(only||!initial||r[0]===initial)&&matchesScope(r[2],key,only,saved,requested));
 }
+let favoriteAnimation=null;
+function stopFavoriteAnimation(){
+  if(favoriteAnimation){favoriteAnimation.cancel();favoriteAnimation=null}
+}
 function updateFavoriteControls(){
-  const available=practiceOrder.includes(selected)&&allowedTones(selected).includes(tone),marked=available&&favorites.has(favoriteKey(selected,tone)),toggle=$('favoriteToggle');
+  const available=practiceOrder.includes(selected)&&allowedTones(selected).includes(tone),key=available?favoriteKey(selected,tone):'',marked=available&&favorites.has(key),toggle=$('favoriteToggle');
+  if(toggle.dataset.favoriteKey!==key){
+    stopFavoriteAnimation();
+    toggle.dataset.favoriteKey=key;
+  }
   toggle.disabled=!available;
   toggle.setAttribute('aria-pressed',String(marked));
   const label=available?(marked?'Bỏ đánh dấu âm khó: ':'Đánh dấu âm khó: ')+mark(selected,tone)+' (thanh '+tone+')':'Đánh dấu âm khó';
@@ -427,12 +435,10 @@ function updateView(){
   practiceOrder=available.flatMap(i=>groups.get(i));
   const requested=parseQuery($('query').value).tone;
   const groupItems=new Map(available.map(i=>[i,buildPracticeItems(groups.get(i),favoritesOnly,favorites,requested)]));
-  practiceItems=available.flatMap(i=>groupItems.get(i));
+  const practiceItems=available.flatMap(i=>groupItems.get(i));
   practiceKeys=practiceItems.map(item=>item.key);
   practiceItemByKey=new Map(practiceItems.map(item=>[item.key,item]));
-  updateSyllableNav();
-  updatePracticeControls();
-  updateFavoriteControls();
+  // Render/detail and transport own their respective controls; no duplicate updates here.
   viewSelect.value=favoritesOnly?'favorites':view;
   $('quizOpen').disabled=!practiceOrder.some(s=>tones.some(t=>!missingHuman.has(s.replace(/ü/g,'v')+t)));
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
@@ -521,9 +527,10 @@ function render(force=false){
   for(const {cell,button} of cells){
     const hit=included.has(cell.dataset.cell);
     // Saved-only filtering dims excluded cells but never highlights all saved cells.
-    cell.classList.toggle('hit',Boolean(q)&&hit);
-    cell.classList.toggle('dim',!hit);
-    button.disabled=!hit;
+    const highlight=Boolean(q)&&hit;
+    if(cell.classList.contains('hit')!==highlight)cell.classList.toggle('hit',highlight);
+    if(cell.classList.contains('dim')===hit)cell.classList.toggle('dim',!hit);
+    if(button.disabled===hit)button.disabled=!hit;
   }
   if(session&&session.kind!=='quiz'&&(!included.has(selected)||!allowedTones(selected).includes(tone)
     ||favoritesOnly&&!remainingQueueAllowed(session,included,allowedTones))){
@@ -576,7 +583,6 @@ function updateDetail(){
     if(matrixSelection){lastStudied=matrixSelection;savePreferences()}
   }
   syncListSelection();
-  updatePracticeControls();
   updateFavoriteControls();
 }
 function status(s,err=false){
@@ -592,9 +598,10 @@ const icons={
   pause:'<rect x="6" y="4" width="4.5" height="16" rx="1" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1" fill="currentColor"/>'
 };
 function updatePlaybackButtons(){
-  $('player').dataset.playback=session?.kind==='quiz'?'idle':session?.state==='paused'?'paused':session?.audible?'playing':session?'loading':'idle';
-  const progress=$('practiceProgress');
-  progress.hidden=session?.kind!=='group';
+  const player=$('player'),playback=session?.kind==='quiz'?'idle':session?.state==='paused'?'paused':session?.audible?'playing':session?'loading':'idle';
+  if(player.dataset.playback!==playback)player.dataset.playback=playback;
+  const progress=$('practiceProgress'),hideProgress=session?.kind!=='group';
+  if(progress.hidden!==hideProgress)progress.hidden=hideProgress;
   if(!progress.hidden){
     if(progress.max!==session.total)progress.max=session.total;
     if(progress.value!==session.completed)progress.value=session.completed;
@@ -602,7 +609,8 @@ function updatePlaybackButtons(){
   updatePracticeControls();
   const active=session&&session.kind!=='quiz',state=active?session.state:'idle';
   const b=$('playControl');
-  b.disabled=!active&&!practiceOrder.includes(selected);
+  const disabled=!active&&!practiceOrder.includes(selected);
+  if(b.disabled!==disabled)b.disabled=disabled;
   if(b.dataset.state!==state){
     const icon=state==='playing'?'pause':'play';
     const label=state==='playing'?'Tạm dừng':state==='paused'?'Tiếp tục':'Nghe';
@@ -843,9 +851,20 @@ async function one(syllable,t,s){
   }
   return ok;
 }
+// Validate a long queue with one membership index and one allowed-tone lookup per syllable.
+function isPlayableSequence(seq,order,allowed){
+  if(!seq.length)return false;
+  const available=new Set(order),permitted=new Map();
+  for(const [sy,t] of seq){
+    if(!available.has(sy))return false;
+    if(!permitted.has(sy))permitted.set(sy,allowed(sy));
+    if(!permitted.get(sy).includes(t))return false;
+  }
+  return true;
+}
 async function play(seq,kind='single'){
   if(favoritesOnly&&syncStoredFavorites())refreshFavoriteDisplay();
-  if(!seq.length||seq.some(([sy,t])=>!practiceOrder.includes(sy)||!allowedTones(sy).includes(t)))return;
+  if(!isPlayableSequence(seq,practiceOrder,allowedTones))return;
   cancel();
   const [first,firstTone]=seq[0];
   selected=first;tone=firstTone;updateDetail();
@@ -1073,8 +1092,10 @@ $('favoriteToggle').onclick=()=>{
   if(button.disabled||selected!==syllable||tone!==previousTone||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const icon=button.querySelector('svg');
   if(!icon?.animate)return;
-  for(const animation of icon.getAnimations?.()||[])animation.cancel();
-  icon.animate([{transform:'scale(1)'},{transform:'scale(1.38)',offset:.36},{transform:'scale(.91)',offset:.72},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+  stopFavoriteAnimation();
+  favoriteAnimation=icon.animate([{transform:'scale(1)'},{transform:'scale(1.38)',offset:.36},{transform:'scale(.91)',offset:.72},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+  const animation=favoriteAnimation;
+  animation.onfinish=()=>{if(favoriteAnimation===animation)favoriteAnimation=null};
 };
 $('source').onchange=()=>{cancel();savePreferences();status('Đã đổi giọng đọc.')};
 $('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));savePreferences()};
