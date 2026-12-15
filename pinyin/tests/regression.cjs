@@ -73,6 +73,13 @@ function runRegression(app,dataCode,html,sw,transfer){
   for(const [input,key,tone] of [['MA 3','ma',3],['ｍａ３','ma',3],['mǎ','ma',3],['  LU: 4 ','lü',4],['LV 4','lü',4],['jü 2','ju',2],['ni　3','ni',3],['０','',0],['ma 5','ma',5]]){
     check(JSON.stringify(parse(input))===JSON.stringify({key,tone}),'normalized query '+input);
   }
+  for(const [input,key,tone] of [['m\u200bǎ','ma',3],['\u2066nǐ\u2069','ni',3],['l\u00adv4','lü',4],['\ufeffnü\u20602','nü',2],['j\u200du: 4','ju',4],['m\u0304a','ma',1]])check(JSON.stringify(parse(input))===JSON.stringify({key,tone}),'copied query normalizes '+input);
+  const cachedQuery=parse('mǎ');check(parse('mǎ')===cachedQuery&&Object.isFrozen(cachedQuery),'repeated query uses a bounded immutable parse cache');
+  check(parse('ni2')!==cachedQuery&&parse('mǎ')!==cachedQuery,'parse cache keeps only the latest input');
+  const savedLookup=new Function(helper+'return savedTonesFor;')();
+  let savedReads=0;const countedSaved={has(key){savedReads++;return key==='ma:3'}};
+  check(savedLookup('ma',countedSaved,3).join()==='3'&&savedReads===1,'explicit saved tone requires only one membership lookup');
+  check(savedLookup('ma',countedSaved,5).length===0&&savedReads===1,'unsupported tone does not look up saved keys');
   const transport=new Function(`
     const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:id==='playScope'?'all':'ordered'});return nodes.get(id)};
     let session=null,quiz=null,selected='ma',tone=3,favoritesOnly=false,preferredPlayScope='all',activeRestoreId=null;
@@ -293,6 +300,8 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(startupRig.session()===running&&startupRig.state().tone===3,'equivalent marked query does not cancel');
   startupRig.query('ＭＡ ３');
   check(startupRig.session()===running&&startupRig.state().tone===3,'equivalent fullwidth query preserves playback');
+  startupRig.query('m\u200bǎ');
+  check(startupRig.session()===running&&startupRig.state().tone===3,'copied invisible formatting does not restart playback');
   startupRig.query('ma 4');
   check(startupRig.session()===null&&startupRig.state().tone===4,'different explicit tone cancels old playback');
   startupRig.query('');startupRig.click('ma');

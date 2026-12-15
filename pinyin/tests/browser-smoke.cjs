@@ -387,6 +387,12 @@ async function main(){
     assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(232, 240, 254)',ink:'rgb(23, 78, 166)',edge:'rgb(138, 180, 248)',captionHidden:true},'all groups retain active list tab without group caption');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ＭＡ ３';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
+    const pastedSearch=await evaluate(()=>{
+      const q=document.querySelector('#query'),before=document.querySelector('#mobileMatches button[data-s="ma"]');
+      q.value='\u2066m\u200bǎ\u2069';q.dispatchEvent(new Event('input',{bubbles:true}));
+      return {sameNode:before===document.querySelector('#mobileMatches button[data-s="ma"]'),tone:parseQuery(q.value).tone,hidden:document.querySelector('#player').hidden};
+    });
+    assert.deepEqual(pastedSearch,{sameNode:true,tone:3,hidden:true},'copied Pinyin matches equivalent search without rebuilding or autoplay');
     const firstStar=await evaluate(()=>{
       document.querySelector('#mobileMatches button[data-s="ma"]').click();
       const star=document.querySelector('#favoriteToggle'),notice=document.querySelector('#status');

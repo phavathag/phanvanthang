@@ -1,4 +1,4 @@
-/* pvt-release:ui-118 */
+/* pvt-release:ui-119 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -23,7 +23,8 @@ function validFavoriteKey(value,valid){
   return Boolean(match&&valid.has(match[1]));
 }
 function savedTonesFor(syllable,saved,requested=null){
-  return [1,2,3,4].filter(t=>(requested===null||requested===t)&&saved.has(favoriteKey(syllable,t)));
+  if(requested!==null)return [1,2,3,4].includes(requested)&&saved.has(favoriteKey(syllable,requested))?[requested]:[];
+  return [1,2,3,4].filter(t=>saved.has(favoriteKey(syllable,t)));
 }
 function sanitizePreferences(raw,valid,legacy=false){
   const p=raw&&typeof raw==='object'?raw:{};
@@ -449,14 +450,20 @@ function backupNotice(message,error=false,success=false){
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
 const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
+// Cache only the latest parsed query; never retain an unbounded search history.
+let parsedQueryInput=null,parsedQueryResult=null;
 function mark(s,t){let p=s.indexOf('a');if(p<0)p=s.indexOf('e');if(p<0)p=s.indexOf('ou');if(p<0){for(let i=s.length-1;i>=0;i--)if(accents[s[i]]){p=i;break}}return p<0?s:s.slice(0,p)+accents[s[p]][t-1]+s.slice(p+1)}
 function parseQuery(input){
-  const raw=input.normalize('NFKC').toLowerCase().trim().replace(/u:/g,'ü').replace(/v/g,'ü').normalize('NFD');
+  if(input===parsedQueryInput&&parsedQueryResult)return parsedQueryResult;
+  // Copied Pinyin can contain soft hyphens, zero-width and bidi formatting characters.
+  // Remove format characters without removing meaningful combining tone marks or ü.
+  const raw=input.replace(/[\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g,'').normalize('NFKC').toLowerCase().trim().replace(/u:/g,'ü').replace(/v/g,'ü').normalize('NFD');
   const number=raw.match(/[0-5]$/);
   const accent=Array.from(raw).find(c=>toneMarks.includes(c));
   const requestedTone=number?Number(number[0]):accent?toneMarks.indexOf(accent)+1:null;
   const key=raw.replace(/[\u0300\u0301\u0304\u030c]/g,'').replace(/[0-5]$/,'').trim().normalize('NFC').replace(/^([jqxy])ü/,'$1u');
-  return {key,tone:requestedTone};
+  parsedQueryInput=input;parsedQueryResult=Object.freeze({key,tone:requestedTone});
+  return parsedQueryResult;
 }
 const norm=s=>parseQuery(s).key;
 // A bare syllable starts at tone 1. Only explicit search notation overrides it.
@@ -795,7 +802,7 @@ function updateView(){
   list.hidden=view!=='list'||foundRows.length===0;
   const empty=$('empty'),noResults=foundRows.length===0;
   if(noResults){
-    const message=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):initialFilter?'Không tìm thấy âm tiết trong nhóm đã chọn. Đổi thanh mẫu hoặc xóa tìm kiếm.':'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
+    const message=favoritesOnly?(requested===0||requested===5?'Bảng hiện chỉ hỗ trợ bốn thanh chính. Hãy tìm thanh 1–4 để ôn âm khó.':favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):initialFilter?'Không tìm thấy âm tiết trong nhóm đã chọn. Đổi thanh mẫu hoặc xóa tìm kiếm.':'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
     if(empty.textContent!==message)empty.textContent=message;
   }
   if(empty.hidden===noResults)empty.hidden=!noResults;
