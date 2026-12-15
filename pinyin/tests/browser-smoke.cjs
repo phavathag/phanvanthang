@@ -225,6 +225,35 @@ async function main(){
         &&[document.elementFromPoint(4,4),document.elementFromPoint(innerWidth-4,innerHeight-4)].every(el=>d.contains(el))
         &&getComputedStyle(d.querySelector('.settings-content')).animationName==='none';
     }),'mobile settings covers learning view, native modal and reduced-motion safe');
+    // The header and scrolling content are separate, including large-text and
+    // short landscape layouts. Keyboard focus must not hide behind the header.
+    for(const [width,height,scale] of [[320,568,1],[390,844,1.25],[667,375,1],[1280,800,1]]){
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=844});
+      await until(()=>evaluate(w=>innerWidth===w,width),'settings viewport '+width);
+      const layout=await evaluate(scale=>{
+        const root=document.documentElement,d=document.querySelector('#settingsPanel'),header=d.querySelector('.settings-header'),
+          content=d.querySelector('.settings-content'),send=document.querySelector('#transferSend'),receive=document.querySelector('#transferReceive'),
+          field=document.querySelector('#transferInput'),font=root.style.fontSize,sendOpen=send.open,receiveOpen=receive.open;
+        const oldTop=content.scrollTop;
+        try{
+          root.style.fontSize=(scale*100)+'%';send.open=true;receive.open=true;
+          content.scrollTop=0;
+          const before=header.getBoundingClientRect(),cr=content.getBoundingClientRect();
+          field.focus({preventScroll:true});field.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});
+          const after=header.getBoundingClientRect(),r=field.getBoundingClientRect(),sc=getComputedStyle(content);
+          return {headerStable:Math.abs(before.top-after.top)<1&&Math.abs(before.bottom-after.bottom)<1,
+            separate:cr.top>=before.bottom-.5&&getComputedStyle(d).overflowY==='hidden'&&sc.overflowY==='auto',
+            focused:document.activeElement===field&&r.top>=after.bottom-.5&&r.top<cr.bottom,
+            scrollable:content.scrollHeight<=content.clientHeight+1||content.scrollTop>0||field.getBoundingClientRect().bottom<=cr.bottom+.5,
+            fits:content.scrollWidth<=content.clientWidth+1&&d.scrollWidth<=d.clientWidth+1,
+            targets:[...d.querySelectorAll('.transfer-group summary')].every(el=>el.getBoundingClientRect().height>=43.99),
+            font:parseFloat(getComputedStyle(field).fontSize)};
+        }finally{root.style.fontSize=font;send.open=sendOpen;receive.open=receiveOpen;content.scrollTop=oldTop;document.querySelector('#settingsClose').focus({preventScroll:true})}
+      },scale);
+      assert(layout.headerStable&&layout.separate&&layout.focused&&layout.scrollable&&layout.fits&&layout.targets&&layout.font>=16,'settings independent scrolling and touch targets '+width+'x'+height+' @ '+scale+': '+JSON.stringify(layout));
+    }
+    await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await until(()=>evaluate(()=>innerWidth===390),'restore settings portrait viewport');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     const surfaceMotion=await evaluate(()=>{
       const d=document.querySelector('#settingsPanel'),content=d.querySelector('.settings-content'),details=document.querySelector('#transferSend'),before=d.getBoundingClientRect(),wasOpen=details.open;
