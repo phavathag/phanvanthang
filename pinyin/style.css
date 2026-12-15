@@ -1,4 +1,4 @@
-/* pvt-release:ui-105 */
+/* pvt-release:ui-106 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -567,7 +567,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
     --field-border:#80868b; --field-hover:#5f6368;
     --field-focus:#1967d2; --field-ring:#1967d226; --field-active:#f4f8ff;
   }
-  .topbar { background:#ffffff; border-bottom:1px solid var(--line);box-shadow:0 2px 12px #20212406; }
   .header-inner,main { max-width:1720px; }
   .header-inner { min-height:62px; }
   .header-inner h1 { letter-spacing:-.025em;font-weight:770; }
@@ -664,6 +663,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
      The workspace can grow on extremely short screens instead of overlapping the footer. */
   body { min-height:100vh; min-height:100dvh; }
   .topbar,.footer { flex:none; width:100%; background:var(--paper); }
+  /* A restrained, inward elevation separates both bars without affecting layout. */
+  .topbar { border-bottom:1px solid var(--line); box-shadow:0 4px 12px -3px #20212426; }
   .header-inner,.footer-inner {
     width:100%; max-width:1720px; margin-inline:auto;
     padding-inline:max(clamp(12px,2vw,28px),env(safe-area-inset-left,0px)) max(clamp(12px,2vw,28px),env(safe-area-inset-right,0px));
@@ -671,7 +672,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .header-inner { padding-top:max(8px,env(safe-area-inset-top,0px)); }
   .workspace-shell { gap:12px; min-height:min-content; }
   .header-inner > .settings-toggle { grid-column:3; justify-self:end; }
-  .footer { margin:0; border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom,0px); }
+  .footer { margin:0; border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom,0px); box-shadow:0 -4px 12px -3px #20212426; }
   .footer-inner { display:flex; align-items:center; justify-content:center; min-height:36px; padding-block:5px; }
   .footer-copyright { line-height:1.4; overflow-wrap:anywhere; text-align:center; }
   .settings-license-link { display:inline-flex; align-items:center; justify-self:start; min-height:44px; max-width:100%; font-size:var(--type-sm); overflow-wrap:anywhere; }
@@ -817,6 +818,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 @media screen and (prefers-reduced-motion:reduce) { .workspace-tab { transition:none; } }
 @media screen and (forced-colors:active) {
+  .topbar,.footer { border-color:CanvasText; box-shadow:none; }
   .workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"] { border-color:Highlight; }
   .workspace-list-control:focus-within { outline:2px solid Highlight; }
 }

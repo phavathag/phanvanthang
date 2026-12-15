@@ -95,3 +95,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-104: thanh header/footer độc lập, không che khu học, sửa nhãn nghe landscape; nghiệm thu CI và iPhone.
 
 - UI-105: footer bản quyền tự cập nhật năm, nguồn trong Cài đặt, kiểm tra bố cục có thanh cuộn; nghiệm thu CI.
+
+- UI-106: phân cách Header/Footer với viền và bóng hướng vào khu học; xác nhận CI.

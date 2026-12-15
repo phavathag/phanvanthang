@@ -533,7 +533,9 @@ async function main(){
         const separated=h.bottom<=m.top+1&&c.bottom<=f.top+1&&m.bottom<=f.top+1;
         const bottom=Math.abs(f.bottom+scrollY-doc.scrollHeight)<=2&&f.bottom+scrollY>=innerHeight-2;
         const visible=f.height>=36&&a.height>0&&a.left>=f.left&&a.right<=f.right&&a.top>=f.top&&a.bottom<=f.bottom+1&&copyright.scrollWidth<=copyright.clientWidth+1;
-        return {ok:structure&&fullWidth&&noHorizontalOverflow&&separated&&bottom&&visible,structure,fullWidth,noHorizontalOverflow,separated,bottom,visible,header:h,main:m,footer:f,chart:c,copyright:a,viewport:[innerWidth,innerHeight],clientWidth:doc.clientWidth,documentHeight:doc.scrollHeight,scrollY};
+        const hc=getComputedStyle(header),fc=getComputedStyle(footer);
+        const elevation=hc.borderBottomWidth==='1px'&&fc.borderTopWidth==='1px'&&hc.borderBottomColor==='rgb(218, 220, 224)'&&fc.borderTopColor===hc.borderBottomColor&&hc.boxShadow.endsWith(' 0px 4px 12px -3px')&&fc.boxShadow.endsWith(' 0px -4px 12px -3px');
+        return {ok:structure&&fullWidth&&noHorizontalOverflow&&separated&&bottom&&visible&&elevation,structure,fullWidth,noHorizontalOverflow,separated,bottom,visible,elevation,headerShadow:hc.boxShadow,footerShadow:fc.boxShadow,header:h,main:m,footer:f,chart:c,copyright:a,viewport:[innerWidth,innerHeight],clientWidth:doc.clientWidth,documentHeight:doc.scrollHeight,scrollY};
       });
       assert(bars.ok,'full-width header/footer frame the workspace without overlap '+width+'x'+height+': '+JSON.stringify(bars));
       assert(await compactCurrent(),'compact syllable and star remain balanced '+width+'x'+height);
@@ -687,9 +689,9 @@ async function main(){
           initialColors:[...table.querySelectorAll('thead th')].every(c=>getComputedStyle(c).backgroundColor==='rgb(213, 238, 244)'),
           finalColors:[...table.querySelectorAll('tbody th')].every(c=>getComputedStyle(c).backgroundColor==='rgb(237, 243, 228)'),
           rows:table.tBodies[0].rows.length,controlsHidden:['.nav','#settingsToggle','.practice','.chart-toolbar','.syllable-list','.footer','#settingsPanel','#quizDialog'].every(hidden),
-          noNote:!document.querySelector('.print-note')};
+          noNote:!document.querySelector('.print-note'),barClean:getComputedStyle(document.querySelector('.topbar')).boxShadow==='none'&&getComputedStyle(document.querySelector('.topbar')).borderBottomWidth==='0px'};
       });
-      assert.deepEqual(layout,{visible:true,count:411,allVisible:true,whiteCells:true,initialColors:true,finalColors:true,rows:38,controlsHidden:true,noNote:true},'print exposes complete chart and hides all non-print content');
+      assert.deepEqual(layout,{visible:true,count:411,allVisible:true,whiteCells:true,initialColors:true,finalColors:true,rows:38,controlsHidden:true,noNote:true,barClean:true},'print exposes complete chart and hides all non-print content');
       const printed=await send('Page.printToPDF',{preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
       const pages=Buffer.from(printed.data,'base64').toString('latin1').match(/\/Type\s*\/Page\b/g)||[];
       assert.equal(pages.length,1,'complete chart fits on one A4 landscape PDF page');

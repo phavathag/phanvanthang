@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-106 - Tăng phân cách Header/Footer
+- UI-106: tăng phân cách Header/Footer bằng viền xám 1px và bóng đổ nhẹ đối xứng hướng vào nội dung (header 0 4px 12px -3px, footer 0 -4px 12px -3px, #20212426). Chỉ CSS màn hình; không đổi chiều cao/vị trí, vùng chạm, màu chức năng, dòng bản quyền tự cập nhật năm, nguồn giấy phép, responsive hay logic học. Bỏ bóng cũ yếu của header, giữ viền CanvasText trong forced-colors, không thêm animation/JS. Giữ nguyên bản in. UI-105 regression 49587673978 và Pages 49587671078 đều thành công. Bổ sung hồi quy viền và hướng bóng ở 15 viewport, kiểm tra header sạch khi in. UI-106 CI chưa xác nhận lúc commit.
+
 ## UI-105 - Footer bản quyền tự cập nhật năm
 - UI-105: footer chỉ hiển thị © [năm hiện tại] Phan Văn Thắng, năm lấy từ Date.getFullYear() theo thiết bị khi mở trang, quay lại trang lưu cache hoặc focus; không cần mạng/timer, fallback HTML 2026. Thu gọn thanh footer còn tối thiểu 36px, bỏ style/link tương tác cũ. Chuyển nguồn âm thanh sang Cài đặt → Thông tin và giấy phép; giữ link ATTRIBUTION, tác giả Audio-CMN và CC BY-SA 4.0, nêu rõ bản quyền website không thay thế giấy phép bên thứ ba. UI-104 Pages 49585901643 thành công, logic/cache 10.238 kiểm tra đạt; Chromium 49585904475 lỗi assertion chiều rộng 1024×600 vì thanh cuộn 15px (header/footer 1009px đúng chiều rộng khả dụng, không chồng lấp). Đo theo documentElement.clientWidth và vẫn kiểm tra không tràn ngang, không chồng, footer ở đáy; thêm kiểm tra năm giả lập 2031, quay lại pageshow, link nguồn đúng vị trí. Giữ màu, header, bộ lọc gộp, logic học, audio, QR/sao lưu, trang chủ và bản in. UI-105 CI chưa xác nhận lúc commit.
 
