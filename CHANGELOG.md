@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - tối ưu mobile (2026-12-15)
+- Tối ưu giao diện mobile: tiêu đề một hàng trên điện thoại nhỏ, vùng chạm chính từ 44 px, nút nghe cân đối, nhóm âm tiết bám đầu vùng cuộn và hiển thị số kết quả; chế độ xoay ngang chia hai cột trình phát/bảng. Giữ tông màu, dữ liệu, logic âm thanh và bản in.
+- Tăng phiên bản shell ui-21, giữ cache âm thanh. Kiểm tra bố cục mô phỏng Chromium ở 8 kích thước; chưa kiểm tra trên thiết bị thật.
+
 ## Pinyin - rút gọn chân trang (2026-12-15)
 - Rút gọn chân trang Pinyin: bỏ liên kết Lưu ý Pinyin và phần tên giấy phép trong ngoặc; giữ liên kết nguồn âm thanh và giấy phép, tài liệu ghi công và ghi chú bản in.
 

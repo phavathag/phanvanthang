@@ -9,7 +9,7 @@ Công cụ luyện phát âm tiếng Phổ thông miễn phí bằng tiếng Vi�
 - Chạm âm tiết hoặc một trong bốn thanh để nghe; **Nghe toàn bộ** phát lần lượt bốn thanh, **Nghe lại** phát thanh đang chọn. Cả hai nút hỗ trợ tạm dừng và tiếp tục.
 - Chọn giọng Người thật/Máy, tốc độ 1×/0,8×/0,65×.
 - Tìm kiếm bằng Pinyin không dấu, có dấu hoặc số thanh (ví dụ `ni`, `nǐ`, `ni3`, `lv4`). Enter chọn đúng thanh được nhập; v/u: thay cho ü.
-- Chuyển Bảng/Danh sách trên máy tính hoặc điện thoại. Dạng bảng tự cuộn tới kết quả.
+- Chuyển Bảng/Danh sách trên máy tính hoặc điện thoại. Dạng bảng tự cuộn tới kết quả; danh sách có tiêu đề nhóm cố định khi cuộn. Số kết quả hiển thị khi tìm kiếm. Khi xoay ngang điện thoại, trình phát nằm cạnh bảng để dễ thao tác.
 - **In bảng**: toàn bộ 411 âm tiết, A4 ngang, lề 8 mm, không phụ thuộc tìm kiếm hoặc kiểu xem. Nếu máy in tự đổi khổ, chọn A4 ngang, tắt đầu/chân trang trình duyệt và giữ tỉ lệ 100% hoặc vừa trang.
 
 ## Dữ liệu âm thanh

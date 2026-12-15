@@ -75,7 +75,7 @@ function jumpToMatch(focus=false){
 
 function updateView(){
   viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  $('chartHint').textContent=view==='matrix'?'Cuộn ngang, dọc':'Chạm để nghe';
+  $('chartHint').textContent=lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
   list.hidden=view!=='list'||foundRows.length===0;

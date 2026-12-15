@@ -5,3 +5,5 @@ Cập nhật 2026-12-15: phần Pinyin có 411 âm tiết, 1.644 tổ hợp luy�
 Bản in Pinyin hiển thị nội dung văn bản của đủ 411 ô âm tiết từ dữ liệu chung, không phụ thuộc trạng thái tìm kiếm. README ở gốc và phần Pinyin đã được chuẩn hóa; thông tin đối chiếu Yoyo có giới hạn xác minh được ghi rõ.
 
 Rút gọn chân trang Pinyin: bỏ liên kết Lưu ý Pinyin và phần tên giấy phép trong ngoặc; giữ liên kết nguồn âm thanh và giấy phép, tài liệu ghi công và ghi chú bản in.
+
+Tối ưu giao diện mobile: tiêu đề một hàng trên điện thoại nhỏ, vùng chạm chính từ 44 px, nút nghe cân đối, nhóm âm tiết bám đầu vùng cuộn và hiển thị số kết quả; chế độ xoay ngang chia hai cột trình phát/bảng. Giữ tông màu, dữ liệu, logic âm thanh và bản in. Đã kiểm tra bố cục mô phỏng bằng Chromium ở 8 kích thước màn hình, không có tràn ngang trang; chưa nghiệm thu bản triển khai trên iPhone/Android thật hoặc toàn bộ chức năng.
