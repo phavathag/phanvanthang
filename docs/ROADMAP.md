@@ -12,3 +12,4 @@
 Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. Không mở rộng cấp độ nếu nền tảng chưa ổn định.
 
 - Pinyin (mốc 0.3): bảng 411 âm tiết, hai giọng đọc, tìm kiếm mobile, bản in A4 ngang đủ 411 âm tiết và cache theo nhu cầu. Cần nghiệm thu trên thiết bị thật; bốn mẫu yo vẫn dùng giọng máy dự phòng; pou/kei hiện có bản thu người thật nhưng chưa có giọng máy. Chưa thẩm định từng bản thu.
+- Giao diện Pinyin: chân trang đã rút gọn, giữ liên kết ghi công âm thanh; không thay đổi phạm vi nghiệm thu.

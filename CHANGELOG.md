@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - rút gọn chân trang (2026-12-15)
+- Rút gọn chân trang Pinyin: bỏ liên kết Lưu ý Pinyin và phần tên giấy phép trong ngoặc; giữ liên kết nguồn âm thanh và giấy phép, tài liệu ghi công và ghi chú bản in.
+
 ## Pinyin - đồng bộ bản in và README (2026-12-15)
 - Bản in dùng văn bản tĩnh từ cùng bảng dữ liệu 411 âm tiết; không in các nút bị vô hiệu hóa bởi tìm kiếm. Thu gọn hàng và giữ nguyên ghi chú cuối trang.
 - Rút gọn README Pinyin, bổ sung README ở gốc, ghi rõ phạm vi đối chiếu Yoyo và giấy phép âm thanh.
