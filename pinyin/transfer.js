@@ -1,4 +1,4 @@
-/* pvt-release:ui-126 */
+/* pvt-release:ui-127 */
 /* Vendored QR Code Generator 2.0.4 (MIT), jsQR 1.4.0 (Apache-2.0). See QR-LICENSES.txt. */
 //---------------------------------------------------------------------
 //
@@ -12637,12 +12637,14 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       }catch(e){notice(e?.message||'Mã sao lưu không hợp lệ.',true)}
       finally{api.setBusy(false)}
     };
-    $('settingsPanel').addEventListener('close',()=>{clearReceive();clearSend();notice('')});
+    function resetSession(){clearReceive();clearSend();notice('')}
+    // A queued close from an earlier dialog session must not clear new input.
+    $('settingsPanel').addEventListener('close',()=>{if(!$('settingsPanel').open)resetSession()});
     $('transferReceive').addEventListener('toggle',()=>{if(!$('transferReceive').open)stopCamera()});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
     window.addEventListener('pagehide',stopCamera);
     controls();
-    return {setBusy(value){busy=value;if(value){copyEpoch++;stopCamera()}controls()},stopCamera};
+    return {setBusy(value){busy=value;if(value){copyEpoch++;stopCamera()}controls()},stopCamera,resetSession};
   }
   root.PinyinTransfer={encode,decode,frames,receiver,qrMatrix,drawQR,mount};
 })(window);

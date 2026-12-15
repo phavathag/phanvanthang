@@ -832,6 +832,23 @@ async function main(){
       return {modal,quizClosed,fills,covers,rect:{x:r.x,y:r.y,width:r.width,height:r.height},viewport:[innerWidth,innerHeight]};
     });
     assert(settingsLayout.modal&&settingsLayout.quizClosed&&settingsLayout.fills&&settingsLayout.covers,'desktop settings immediately follows closed quiz and fills viewport: '+JSON.stringify(settingsLayout));
+    const settingsReopen=await evaluate(()=>{
+      const d=document.querySelector('#settingsPanel'),input=document.querySelector('#transferInput'),output=document.querySelector('#transferOutput'),toggle=document.querySelector('#settingsToggle');
+      input.value='PVT1.R.old';output.value='PVT1.R.private';
+      setSettingsOpen(false);
+      const cleared=!input.value&&!output.value&&!d.open&&toggle.getAttribute('aria-expanded')==='false';
+      const original=d.showModal;
+      let failed;
+      try{d.showModal=()=>{throw new DOMException('Test dialog blocked','InvalidStateError')};setSettingsOpen(true);
+        failed=!d.open&&toggle.getAttribute('aria-expanded')==='false'&&document.querySelector('#status').classList.contains('error')&&readSettingsScreen().open===false;
+      }finally{d.showModal=original}
+      setSettingsOpen(true);input.value='PVT1.R.fresh';input.dispatchEvent(new Event('input'));
+      d.dispatchEvent(new Event('close'));
+      const preserved=d.open&&input.value==='PVT1.R.fresh'&&toggle.getAttribute('aria-expanded')==='true';
+      input.value='';input.dispatchEvent(new Event('input'));clearStudyNotice();
+      return {cleared,failed,preserved};
+    });
+    assert.deepEqual(settingsReopen,{cleared:true,failed:true,preserved:true},'settings clears old transfer immediately, handles modal failure and ignores a stale close after reopen');
     // Device transfer is now the only user-facing restore mechanism.
     assert(await evaluate(()=>!document.querySelector('#settingsBackupTitle,#autoBackupSelect,#backupFile,#exportBackup,#importBackup,#undoBackup')&&!!document.querySelector('#transferSection')),'no backup or JSON controls remain');
     const uploadBackup=async(doc,accept=true)=>{

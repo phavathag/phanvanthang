@@ -661,6 +661,29 @@ function runRegression(app,dataCode,html,sw,transfer){
   lifecycleRig.set(null);lifecycleRig.suspendStudyPage();
   check(lifecycleRig.result().events.join()==='stop-feedback,flush','idle page still flushes unsaved changes');
   check(app.includes("window.addEventListener('pagehide',suspendStudyPage)")&&app.includes("if(document.hidden)suspendStudyPage()"),'pagehide and hidden visibility share lifecycle handler');
+  const settingsRig=new Function(`
+    let quiz=null,session=null,backupBusy=false,fail=false,closed=0,resets=0,notice='',remembered=null;
+    const nodes=new Map(),settings={expanded:'false',setAttribute(k,v){this.expanded=v}},settingsScreen={open:false,close(){this.open=false;closed++}};
+    function show(){if(fail)throw Error('blocked');settingsScreen.open=true}
+    settingsScreen.showModal=show;
+    const $=id=>{if(!nodes.has(id))nodes.set(id,{open:false,focus(){}});return nodes.get(id)};
+    const transferController={resetSession(){resets++}};
+    function backupNotice(s){notice=s}function status(s){notice=s}
+    function endToneQuiz(){quiz=null}function cancel(){session=null}function flushAutoBackup(){}
+    function rememberSettingsScreen(v){remembered=v}
+    ${take('function setSettingsOpen(','function settingsSaveNotice(')}
+    return {setSettingsOpen,mode(v){fail=!!v.fail;settingsScreen.showModal=v.unsupported?undefined:show;backupBusy=!!v.busy},state:()=>({open:settingsScreen.open,expanded:settings.expanded,closed,resets,notice,remembered})};
+  `)();
+  settingsRig.mode({unsupported:true});settingsRig.setSettingsOpen(true);
+  check(!settingsRig.state().open&&settingsRig.state().remembered===false&&settingsRig.state().notice.includes('chưa hỗ trợ'),'unsupported settings dialog reports error without storing open state');
+  settingsRig.mode({fail:true});settingsRig.setSettingsOpen(true);
+  check(!settingsRig.state().open&&settingsRig.state().expanded==='false'&&settingsRig.state().remembered===false&&settingsRig.state().notice.includes('Không mở'),'failed settings dialog keeps accessibility and persisted state closed');
+  settingsRig.mode({});settingsRig.setSettingsOpen(true);
+  check(settingsRig.state().open&&settingsRig.state().expanded==='true'&&settingsRig.state().remembered===true,'settings can retry successfully after dialog failure');
+  settingsRig.mode({busy:true});settingsRig.setSettingsOpen(false);
+  check(settingsRig.state().open&&settingsRig.state().resets===0,'busy transfer cannot be closed or reset');
+  settingsRig.mode({});settingsRig.setSettingsOpen(false);
+  check(!settingsRig.state().open&&settingsRig.state().resets===1&&settingsRig.state().closed===1&&settingsRig.state().remembered===false,'normal close clears outgoing transfer synchronously');
   const refreshRig=new Function(`
     let backupBusy=false,restoringBackup=false,syncs=0,writes=0,refreshes=0;
     const PREF_KEY='v2',pendingFavorites=new Map([['ma:1',true]]),pendingStudySettings=new Set();
@@ -878,7 +901,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     return {$,timers,grant,deny(){permission.reject(Error('permission denied'))},end(){ended()},stops:()=>stops,
       camera(){return $('transferCamera').onclick()},copy(){return $('transferCopy').onclick()},resolveCopy(){clipboard.resolve()},
       rejectCopy(){clipboard.reject(Error('clipboard denied'))},close(){const d=$('settingsPanel');d.open=false;d.emit('close')},
-      reopen(){$('settingsPanel').open=true},busy:v=>controller.setBusy(v)};
+      reopen(){$('settingsPanel').open=true},reset:()=>controller.resetSession(),busy:v=>controller.setBusy(v)};
   `)(transportSource);
   return (async()=>{
     const input=transferRig.$('transferInput'),video=transferRig.$('transferVideo'),camera=transferRig.$('transferCamera'),notice=transferRig.$('transferStatus');
@@ -900,6 +923,14 @@ function runRegression(app,dataCode,html,sw,transfer){
     check(output.focused&&output.selected&&notice.textContent.includes('Đã chọn mã'),'current clipboard failure offers manual selection');
     copyTask=transferRig.copy();transferRig.busy(true);transferRig.busy(false);const oldNotice=notice.textContent;transferRig.resolveCopy();await copyTask;
     check(notice.textContent===oldNotice,'late clipboard result cannot overwrite transfer operation feedback');
+    input.value='PVT1.R.old';output.value='PVT1.R.private';copyTask=transferRig.copy();
+    transferRig.reset();
+    check(!input.value&&!output.value&&!notice.textContent&&video.hidden,'closing settings synchronously clears private transfer data');
+    transferRig.reopen();input.value='PVT1.R.fresh';input.emit('input');
+    transferRig.$('settingsPanel').emit('close');transferRig.resolveCopy();await copyTask;
+    check(input.value==='PVT1.R.fresh'&&!notice.textContent&&!transferRig.$('transferImport').disabled,'late close and clipboard events do not clear reopened session');
+    transferRig.close();
+    check(!input.value&&transferRig.$('transferImport').disabled,'native close while closed still clears transfer');
     importRig.$('source').value='human';importRig.$('speed').value='0.8';importRig.$('query').value='ma';importRig.$('practiceOrderMode').value='ordered';
     const originalImportState=JSON.stringify(importRig.state()),originalKeys=[...importRig.favorites].join(),originalStored=JSON.stringify(importRig.stored());
     const backupText=JSON.stringify(partial);

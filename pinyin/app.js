@@ -1,4 +1,4 @@
-/* pvt-release:ui-126 */
+/* pvt-release:ui-127 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1602,13 +1602,19 @@ function setSettingsOpen(open){
   if(open){
     // A native dialog close event can arrive one task after close(). Never block settings on stale quiz state.
     if($('quizDialog').open||settingsScreen.open)return;
+    if(typeof settingsScreen.showModal!=='function'){status('Trình duyệt chưa hỗ trợ màn hình Cài đặt.',true);rememberSettingsScreen(false);return}
     if(quiz)endToneQuiz();
     if(session)cancel();
     flushAutoBackup();
-    settingsScreen.showModal();settings.setAttribute('aria-expanded','true');
+    try{settingsScreen.showModal()}catch(_){
+      settings.setAttribute('aria-expanded','false');rememberSettingsScreen(false);
+      status('Không mở được Cài đặt. Hãy thử lại.',true);return;
+    }
+    settings.setAttribute('aria-expanded','true');
     $('settingsClose').focus({preventScroll:true});
   }else{
-    transferController?.stopCamera();
+    // Native close events are queued; clear the outgoing transfer session now.
+    transferController?.resetSession();
     if(settingsScreen.open)settingsScreen.close();
     settings.setAttribute('aria-expanded','false');
   }
