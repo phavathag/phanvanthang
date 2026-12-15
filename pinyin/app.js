@@ -1,4 +1,4 @@
-/* pvt-release:ui-115 */
+/* pvt-release:ui-116 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1013,7 +1013,10 @@ function updatePlaybackButtons(){
   if(progress.hidden!==hideProgress)progress.hidden=hideProgress;
   if(!progress.hidden){
     if(progress.max!==session.total)progress.max=session.total;
-    if(progress.value!==session.completed)progress.value=session.completed;
+    const processed=session.completed+session.failed;
+    if(progress.value!==processed)progress.value=processed;
+    const detail='Đã xử lý '+processed+'/'+session.total+' lượt; nghe được '+session.completed+', lỗi '+session.failed+'.';
+    if(progress.getAttribute('aria-valuetext')!==detail)progress.setAttribute('aria-valuetext',detail);
   }
   updatePracticeControls();
   const active=session&&session.kind!=='quiz',state=active?session.state:'idle';
@@ -1068,7 +1071,9 @@ function getCtx(activate=false){
 function humanClip(url,s){
   return new Promise(resolve=>{
     if(!live(s))return resolve(false);
-    const a=new Audio();let settled=false,timer=null,attempt=0;
+    let a;
+    try{a=new Audio()}catch(_){return resolve(false)}
+    let settled=false,timer=null,attempt=0;
     const clear=()=>{if(timer!==null){clearTimeout(timer);timer=null}};
     const done=ok=>{
       if(settled)return;settled=true;attempt++;clear();
@@ -1076,7 +1081,10 @@ function humanClip(url,s){
       setAudible(s,false);
       if(s.clip===control)s.clip=null;
       // Release the media source on success as well as failure/cancellation.
-      a.pause();a.removeAttribute('src');a.load();
+      // Media teardown must never prevent the awaiting queue from settling.
+      try{a.pause()}catch(_){}
+      try{a.removeAttribute('src')}catch(_){}
+      try{a.load()}catch(_){}
       resolve(ok);
     };
     const start=()=>{
@@ -1090,9 +1098,9 @@ function humanClip(url,s){
       }catch(_){if(n===attempt)done(false)}
     };
     const control={
-      pause(){attempt++;clear();a.pause();setAudible(s,false)},
+      pause(){attempt++;clear();try{a.pause()}catch(_){done(false)}setAudible(s,false)},
       resume:start,
-      setRate(rate){a.playbackRate=rate},
+      setRate(rate){try{a.playbackRate=rate}catch(_){done(false)}},
       cancel(){done(false)}
     };
     s.clip=control;
@@ -1100,8 +1108,10 @@ function humanClip(url,s){
     a.onerror=()=>done(false);
     a.onplaying=()=>{if(!settled&&s.state==='playing'&&!a.paused)setAudible(s,true)};
     a.onwaiting=()=>{if(!settled&&s.state==='playing'&&live(s)){setAudible(s,false);status('Đang chờ âm thanh…',false,true)}};
-    a.playbackRate=Number($('speed').value);a.preservesPitch=true;a.src=url;
-    start();
+    try{
+      a.playbackRate=Number($('speed').value);a.preservesPitch=true;a.src=url;
+      start();
+    }catch(_){done(false)}
   });
 }
 // Load machine index and groups only on demand.
@@ -1256,7 +1266,7 @@ async function one(syllable,t,s){
     const prefix=!human&&onlyHuman?'Chưa có giọng máy · ':'';
     s.clipLabel=prefix+'Đang phát giọng người thật: '+display;
     status(prefix+'Đang chuẩn bị giọng người thật: '+display+' …',false,true);
-    ok=await humanClip('human-audio/cmn-'+key+'.mp3',s);
+    try{ok=await humanClip('human-audio/cmn-'+key+'.mp3',s)}catch(_){ok=false}
     if(!await waitPlaying(s))return false;
     if(ok)status((!human&&onlyHuman?'Chưa có giọng máy · ':'')+'Đã phát giọng người thật: '+display+' · Audio-CMN',false,true);
   }

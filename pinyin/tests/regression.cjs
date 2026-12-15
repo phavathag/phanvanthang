@@ -151,7 +151,7 @@ function runRegression(app,dataCode,html,sw,transfer){
   const controls=new Function(`
     let session=null,selected='ma',preferredPlayScope='group',favoritesOnly=false,practiceOrder=['ma'],backupBusy=false;
     const tones=[1,2,3,4],missingHuman=new Set(),icons={play:'',pause:''},nodes=new Map();
-    const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',dataset:{},options:[{},{},{}],setAttribute(k,v){this[k]=v}});return nodes.get(id)};
+    const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',dataset:{},options:[{},{},{}],setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]??null}});return nodes.get(id)};
     function parseQuery(){return {key:'',tone:null}}
     ${take('function updatePracticeControls()','// A saved item')}
     ${take('function updatePlaybackButtons()','function live(s)')}
@@ -163,6 +163,10 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(controls.$('playScope').value==='single'&&controls.$('playScope').disabled,'active scope matches clip');
   controls.set({kind:'single',state:'paused'});controls.updatePlaybackButtons();
   check(controls.$('playScope').value==='single'&&!controls.$('playScope').disabled,'paused scope can be changed');
+  controls.set({kind:'group',state:'playing',total:5,completed:2,failed:1});controls.updatePlaybackButtons();
+  check(controls.$('practiceProgress').value===3&&controls.$('practiceProgress').max===5&&controls.$('practiceProgress')['aria-valuetext'].includes('nghe được 2, lỗi 1'),'group progress includes failed attempts but distinguishes successful listening');
+  controls.set({kind:'group',state:'playing',total:5,completed:3,failed:2});controls.updatePlaybackButtons();
+  check(controls.$('practiceProgress').value===5,'processed queue reaches full progress despite skipped clips');
   controls.set(null,true);controls.updatePlaybackButtons();
   check(controls.$('playScope').value==='group'&&controls.$('playScope').options[2].textContent==='Ôn âm khó','preferred scope restored');
   check(!html.includes('id="favoriteFilter"')&&!html.includes('id="chartHint"')&&html.includes('value="favorites"'),'no redundant filter or count');
@@ -332,7 +336,7 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(!jump.hidden&&jump.disabled&&jump.children.length===2,'empty chart safely disables combined list picker');
   // Actual media adapters and playback loop with deterministic timers, no real speakers.
   const humanRig=new Function(`
-    let session={state:'playing',clip:null},audio=null,serial=0;
+    let session={state:'playing',clip:null},audio=null,serial=0,fail='';
     const timers=new Map();
     const $=()=>({value:'1'});
     function live(s){return session===s}
@@ -341,14 +345,27 @@ function runRegression(app,dataCode,html,sw,transfer){
     function setTimeout(fn){timers.set(++serial,fn);return serial}
     function clearTimeout(id){timers.delete(id)}
     class Audio{
-      constructor(){audio=this;this.paused=true;this.loads=0;this.removed=0}
-      play(){this.paused=false;return Promise.resolve()}
-      pause(){this.paused=true}
+      constructor(){if(fail==='constructor')throw Error('no media');audio=this;this.paused=true;this.loads=0;this.removed=0}
+      set src(v){if(fail==='source')throw Error('bad source');this.url=v}
+      set playbackRate(v){if(fail==='rate')throw Error('bad rate');this.rate=v}
+      play(){this.paused=false;return fail==='play'?Promise.reject(Error('denied')):Promise.resolve()}
+      pause(){this.paused=true;if(fail==='cleanup')throw Error('pause failed')}
       removeAttribute(){this.removed++}
-      load(){this.loads++}
+      load(){this.loads++;if(fail==='cleanup')throw Error('load failed')}
     }
     ${take('function humanClip(','// Load machine index')}
-    return {start(){return humanClip('sample.mp3',session)},audio:()=>audio,session,timers};
+    return {start(){return humanClip('sample.mp3',session)},audio:()=>audio,session,timers,fail(v){fail=v}};
+  `)();
+  const fallbackRig=new Function(`
+    let selected='ma',tone=1,favoritesOnly=false,session={state:'playing',kind:'group'},machine=0,human=0,only=false;
+    const humanOnly={has:()=>only},missingHuman=new Set(),$=()=>({value:'human'}),messages=[];
+    function live(s){return session===s}async function waitPlaying(s){return live(s)}
+    function mark(s,t){return s+t}function updateDetail(){}function revealSyllable(){}
+    function status(s,err=false){messages.push([s,err])}
+    async function humanClip(){human++;throw Error('unexpected media failure')}
+    async function offlineClip(){machine++;return true}
+    ${take('async function one(','// Validate a long queue')}
+    return {run(){return one('ma',1,session)},counts:()=>({human,machine}),only(v){only=v},messages};
   `)();
   const offlineRig=new Function(`
     let session={state:'playing',clip:null},serial=0,pending=[],nodes=0,stopped=0,lastNode=null,metadata=[0,0,1],bufferDuration=2,speed='1';
@@ -873,6 +890,16 @@ function runRegression(app,dataCode,html,sw,transfer){
     check(humanRig.session.audible===true,'human event starts speaker');
     humanRig.audio().onended();
     check(await mediaTask===true&&humanRig.audio().removed===1&&humanRig.audio().loads===1&&!humanRig.session.audible&&humanRig.timers.size===0,'completed human clip releases source and timer');
+    for(const failure of ['constructor','source','rate','play']){
+      humanRig.fail(failure);
+      check(await humanRig.start()===false&&humanRig.session.clip===null&&!humanRig.timers.size,'human '+failure+' failure settles without leaking a clip or timer');
+    }
+    humanRig.fail('cleanup');const cleanupTask=humanRig.start();humanRig.audio().onended();
+    check(await cleanupTask===true&&humanRig.audio().removed===1&&humanRig.session.clip===null&&!humanRig.timers.size,'cleanup error does not strand successful media task');
+    humanRig.fail('');
+    check(await fallbackRig.run()&&fallbackRig.counts().human===1&&fallbackRig.counts().machine===1,'unexpected human media rejection falls back to machine');
+    fallbackRig.only(true);
+    check(!await fallbackRig.run()&&fallbackRig.counts().machine===1&&fallbackRig.messages.at(-1)[1],'human-only syllable reports failure without inventing machine audio');
     const machineTask=offlineRig.start();
     for(let i=0;i<8;i++)await Promise.resolve();
     check(offlineRig.timers.size===1&&offlineRig.pending.length===1,'machine resume has timeout');

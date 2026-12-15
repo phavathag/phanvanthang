@@ -591,6 +591,15 @@ async function main(){
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const desktopIcons=checkIcons(await iconSizes(),'desktop');
     assert(desktopIcons.size>mobileIcons.size&&desktopIcons.star>mobileIcons.star,'speaker and star grow on wide screens');
+    const processedProgress=await evaluate(()=>{
+      const old=session;
+      const progress=document.querySelector('#practiceProgress');
+      try{
+        session={kind:'group',state:'paused',total:5,completed:3,failed:2};updatePlaybackButtons();
+        return {visible:!progress.hidden,max:progress.max,value:progress.value,detail:progress.getAttribute('aria-valuetext')};
+      }finally{session=old;updatePlaybackButtons()}
+    });
+    assert.deepEqual(processedProgress,{visible:true,max:5,value:5,detail:'Đã xử lý 5/5 lượt; nghe được 3, lỗi 2.'},'group progress counts processed clips and announces failures separately');
     // Test selected player on varied viewports, including small landscape and intermediate widths.
     // The matrix scrolls horizontally only inside its own container; short pages may scroll vertically.
     const pinyinSizes=[...screenSizes,[375,667],[568,320],[640,360],[1024,600],[1366,768]];
