@@ -1272,19 +1272,21 @@ function runRegression(app,dataCode,html,sw,transfer){
         clone(){if(this.used)throw Error('body consumed');return new Response(this.bytes,{status:this.status,headers:this.headers})}
         async arrayBuffer(){if(this.used)throw Error('body consumed');this.used=true;return this.bytes.slice().buffer}
       }
-      const files=new Map(),pending=[];
-      let fetches=0,writes=0,failPut=false;
+      const files=new Map(),pending=[],timers=new Map();
+      let fetches=0,writes=0,failPut=false,serial=0,aborts=0;
+      class AbortController{constructor(){this.signal={aborted:false}}abort(){this.signal.aborted=true;aborts++}}
+      const setTimeout=(fn,ms)=>{timers.set(++serial,{fn,ms});return serial},clearTimeout=id=>timers.delete(id);
       const cache={match:async key=>files.get(key)?.clone(),put:async(key,res)=>{if(failPut)throw Error('quota');writes++;files.set(key,res.clone())}};
       const open=async()=>cache,match=async(c,k)=>c.match(k),save=async(c,k,r)=>{try{await c.put(k,r.clone())}catch(_){}};
       const isFile=r=>r&&r.status===200&&r.type!=='opaque'&&!(r.headers.get('Content-Type')||'').includes('text/html');
       const AUDIO_CACHE='audio';
-      async function fetch(req){fetches++;return new Promise((resolve,reject)=>pending.push({req,resolve,reject}))}
+      async function fetch(req,init={}){fetches++;return new Promise((resolve,reject)=>pending.push({req,signal:init.signal,resolve,reject}))}
       ${sw.slice(sw.indexOf('function byteRange('),sw.indexOf("self.addEventListener('fetch'"))}
       return {request(path,range=null,condition=null,cacheMode='default',extra={}){
         const url={href:'https://test.local/'+path,pathname:'/'+path},headers={...extra};
         if(range)headers.Range=range;if(condition)headers['If-Range']=condition;
         return audio(new Request(url.href,{headers,cache:cacheMode}),url,range);
-      },pending,files,counts:()=>({fetches,writes,inFlight:audioInFlight.size}),failPut(v){failPut=v},
+      },pending,files,timers,expire(){for(const t of [...timers.values()])t.fn()},counts:()=>({fetches,writes,inFlight:audioInFlight.size,aborts}),failPut(v){failPut=v},
         respond(status=200,mime='audio/mpeg'){pending.shift().resolve(new Response(Uint8Array.from({length:32},(_,i)=>i),{status,headers:{'Content-Type':mime,'ETag':'"v1"'}}))},
         reject(){pending.shift().reject(Error('offline'))}};
     `)();
@@ -1319,6 +1321,28 @@ function runRegression(app,dataCode,html,sw,transfer){
     const differentA=audioRig.request(headerPath,null,null,'default',{Accept:'audio/mpeg'}),differentB=audioRig.request(headerPath,null,null,'default',{Accept:'*/*'});
     await flush();check(audioRig.pending.length===2,'different request headers are not coalesced');
     audioRig.respond();audioRig.respond();await Promise.all([differentA,differentB]);
+    check(audioRig.timers.size===0,'completed and rejected audio downloads release all deadlines');
+    const slowPath='human-audio/cmn-la1.mp3';
+    const stalledA=audioRig.request(slowPath).catch(()=>null),stalledB=audioRig.request(slowPath,'bytes=0-3').catch(()=>null);
+    await flush();
+    check(audioRig.pending.length===1&&audioRig.timers.size===1&&[...audioRig.timers.values()][0].ms===12000,'shared uncached download has one bounded deadline');
+    const abandoned=audioRig.pending.shift(),abortsBefore=audioRig.counts().aborts;
+    audioRig.expire();
+    check(await stalledA===null&&await stalledB===null&&abandoned.signal.aborted&&audioRig.counts().aborts===abortsBefore+1&&!audioRig.timers.size&&!audioRig.counts().inFlight,'expired download releases all callers and in-flight entry');
+    const renewed=audioRig.request(slowPath);await flush();
+    check(audioRig.pending.length===1&&audioRig.counts().inFlight===1,'next request can retry after stalled fetch');
+    // Simulate an old transport that returns after ignoring AbortSignal.
+    const currentRequest=audioRig.pending[0];
+    audioRig.respond();const freshResponse=await renewed;
+    const freshCache=audioRig.files.get('https://test.local/'+slowPath),freshWrites=audioRig.counts().writes;
+    abandoned.resolve(freshResponse.clone());await flush();
+    check(freshResponse.status===200&&freshCache===audioRig.files.get('https://test.local/'+slowPath)&&audioRig.counts().writes===freshWrites&&!currentRequest.signal.aborted,'late expired response cannot overwrite successful retry');
+    const cachedReload=audioRig.request(clip,'bytes=0-3',null,'reload');
+    await flush();
+    const stalledReload=audioRig.pending.shift();audioRig.expire();
+    const fallback=await cachedReload;
+    check(stalledReload.signal.aborted&&fallback.status===206&&(await fallback.arrayBuffer()).byteLength===4&&!audioRig.timers.size&&!audioRig.counts().inFlight,'slow revalidation falls back to cached audio range');
+    stalledReload.reject(Error('aborted'));await flush();
     return count;
   })();
 }

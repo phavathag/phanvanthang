@@ -1,7 +1,7 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const RELEASE='ui-127',SHELL_PREFIX='pvt-pinyin-shell-';
+const RELEASE='ui-128',SHELL_PREFIX='pvt-pinyin-shell-';
 const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
@@ -144,7 +144,8 @@ function validAudioResponse(response,url){
     /^(?:application|text)\/(?:javascript|x-javascript|ecmascript)$/.test(mime);
 }
 // Share only equivalent full requests, never a partially consumed response.
-const audioInFlight=new Map();
+// A stalled network/body must not hold the shared request forever.
+const audioInFlight=new Map(),AUDIO_LOAD_TIMEOUT=12000;
 async function fetchFullAudio(request,url,cache,range){
   const headers=new Headers(request.headers);
   if(range){headers.delete('Range');headers.delete('If-Range')}
@@ -153,11 +154,23 @@ async function fetchFullAudio(request,url,cache,range){
     fullRequest.redirect,fullRequest.integrity,[...headers]]);
   let task=audioInFlight.get(key);
   if(!task){
-    task=(async()=>{
-      const response=await fetch(fullRequest);
+    const controller=new AbortController();
+    let timer;
+    const deadline=new Promise((_,reject)=>{
+      timer=setTimeout(()=>{
+        controller.abort();
+        reject(new Error('Pinyin audio download timed out'));
+      },AUDIO_LOAD_TIMEOUT);
+    });
+    const download=(async()=>{
+      const response=await fetch(fullRequest,{signal:controller.signal});
+      // A transport that ignores abort must not populate the cache with a late result.
+      if(controller.signal.aborted)throw Error('Pinyin audio download expired');
       if(validAudioResponse(response,url))await save(cache,url.href,response);
+      if(controller.signal.aborted)throw Error('Pinyin audio download expired');
       return response;
     })();
+    task=Promise.race([download,deadline]).finally(()=>clearTimeout(timer));
     audioInFlight.set(key,task);
     const clear=()=>{if(audioInFlight.get(key)===task)audioInFlight.delete(key)};
     task.then(clear,clear);
