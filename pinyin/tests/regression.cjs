@@ -231,7 +231,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     function one(s,t){events.push('heard:'+s+t);return Promise.resolve(true)}
     function sleep(){return Promise.resolve()}function neutralNotice(){events.push('neutral')}
     render();
-    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;initialFilter='';render(true)},filter:changeInitialFilter,order:()=>practiceOrder.slice(),initial:()=>initialFilter,manual:()=>manualView,mode:()=>favoritesOnly?'favorites':view,viewUpdates:()=>viewUpdates,matrix(){favoritesOnly=false;view='matrix';initialFilter='';render(true)},click(s){return playSyllable(s)},play,events,
+    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,notice:$('status').textContent,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;initialFilter='';render(true)},filter:changeInitialFilter,order:()=>practiceOrder.slice(),initial:()=>initialFilter,manual:()=>manualView,mode:()=>favoritesOnly?'favorites':view,viewUpdates:()=>viewUpdates,matrix(){favoritesOnly=false;view='matrix';initialFilter='';render(true)},click(s){return playSyllable(s)},play,events,
       session:()=>session,toneNodes:()=>toneNodes,toneBuilds:()=>toneBuilds,attributeWrites:()=>attributeWrites,redraw:()=>render(true),addSaved(k){favorites.add(k);refreshFavoriteDisplay()},removeSaved(k){favorites.delete(k);refreshFavoriteDisplay()}};
   `)(rows,byS);
   // Deterministic lifecycle tests run the actual notice function.
@@ -265,6 +265,17 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(!noticeRig.node.classList.contains('warning')&&[...noticeRig.timers.values()][0].ms===8000,'information replaces warning with eight-second timeout');
   noticeRig.expire();
   check(noticeRig.node.hidden&&!noticeRig.node.textContent&&noticeRig.timers.size===0,'expiry clears notice and timer');
+  noticeRig.status('Routine audio',false,true);
+  noticeRig.status('Completed 4/4',false,true,'success');
+  check(!noticeRig.node.hidden&&noticeRig.node.classList.contains('success')&&noticeRig.node.textContent==='Completed 4/4'&&[...noticeRig.timers.values()][0].ms===5000,'low-priority completion is visible over hidden routine diagnostics');
+  noticeRig.status('Saved',false,false,'success');
+  noticeRig.status('Completed 4/4',false,true,'success');
+  check(noticeRig.node.textContent==='Saved','completion cannot overwrite explicit save confirmation');
+  noticeRig.status('Storage error',true);noticeRig.status('Completed 4/4',false,true,'success');
+  check(noticeRig.node.classList.contains('error')&&noticeRig.node.textContent==='Storage error','completion cannot conceal active error');
+  noticeRig.status('Important warning',false,true,'warning');
+  check(!noticeRig.node.hidden&&noticeRig.node.classList.contains('warning')&&noticeRig.timers.size===0,'warnings remain visible even with low-priority flag');
+  noticeRig.clearStudyNotice();
   noticeRig.session({kind:'quiz'});noticeRig.status('Quiz saved',false,false,'success');
   check(JSON.stringify(noticeRig.history)==='[["Quiz saved",false,true]]'&&noticeRig.node.hidden,'quiz routes to its own live region');
   const initial=startupRig.state();
@@ -319,6 +330,7 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(logic.buildToneQuiz(startupRig.order(),missing).every(([s])=>byS.get(s)[0]==='n'),'quiz uses only filtered syllables');
   startupRig.filter('');startupRig.click('ma');
   startupRig.query('zzzzz');check(startupRig.state().hidden&&startupRig.state().selected===null&&!startupRig.state().selectedCells.length,'no results hides and clears player');
+  check(!startupRig.state().statusHidden&&startupRig.state().notice.includes('Đã dừng phát vì thay đổi tìm kiếm'),'empty results preserve playback cancellation notice outside hidden player');
   startupRig.query('');check(startupRig.state().hidden&&startupRig.state().count===411&&startupRig.state().lastStudied==='ma','clear after empty does not auto-select');
   startupRig.saved(true);startupRig.play([['ni',2]]);
   check(!startupRig.state().hidden&&startupRig.state().large==='ní'&&startupRig.state().activeTones.join()==='2','saved pair click reveals exact tone');
@@ -418,7 +430,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     function updatePlaybackButtons(){if(session)progress.push([session.completed,session.failed])}
     function revealSyllable(){}
     function mark(s,t){return s+t}
-    function status(s,err=false){messages.push([s,err])}
+    function status(s,err=false,quiet=false,level='info'){messages.push([s,err,quiet,level])}
     function getCtx(){}
     function live(s){return session===s}
     function waitPlaying(s){return live(s)}
@@ -1055,6 +1067,9 @@ function runRegression(app,dataCode,html,sw,transfer){
     check(result.calls.length===4&&result.messages.at(-1)[0].includes('3 lượt liên tiếp')&&result.session===null,'stop after repeated failures');
     await queueRig.run(queue,'group',[false,false,true,false,false]);
     check(queueRig.result().calls.length===5,'successful clip resets consecutive failure limit');
+    await queueRig.run(queue,'group',[true,true,true,true,true]);
+    result=queueRig.result();
+    check(result.session===null&&result.messages.at(-1)[0].includes('5/5')&&result.messages.at(-1)[2]&&result.messages.at(-1)[3]==='success','fully successful group emits low-priority visible completion with exact count');
     await queueRig.run([['ma',1]],'single',[false]);
     check(queueRig.result().calls.length===1&&queueRig.result().session===null,'single failure ends session');
     controller.restore();controller.startToneQuiz();

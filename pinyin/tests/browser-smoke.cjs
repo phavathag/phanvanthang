@@ -363,7 +363,12 @@ async function main(){
         clearStudyNotice();status('Thông tin kiểm thử');
         const info=!n.classList.contains('warning')&&studyNoticeTimer!==null;
         clearStudyNotice();status('Âm thanh thường',false,true);
-        return {green,red,preserved,warning,info,quiet:n.hidden&&n.textContent==='Âm thanh thường'&&studyNoticeTimer===null};
+        const quiet=n.hidden&&n.textContent==='Âm thanh thường'&&studyNoticeTimer===null;
+        status('Hoàn thành lượt luyện: đã nghe 4/4 lượt.',false,true,'success');
+        const completed=!n.hidden&&n.classList.contains('success')&&studyNoticeTimer!==null;
+        status('Đã đánh dấu mǎ.',false,false,'success');status('Hoàn thành lượt luyện: đã nghe 4/4 lượt.',false,true,'success');
+        const markPreserved=n.textContent==='Đã đánh dấu mǎ.';
+        return {green,red,preserved,warning,info,quiet,completed,markPreserved};
       }finally{clearStudyNotice()}
     });
     assert(Object.values(noticeLifecycle).every(Boolean),'actual notices distinguish warnings, errors, transient feedback and quiet audio: '+JSON.stringify(noticeLifecycle));

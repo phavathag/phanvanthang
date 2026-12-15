@@ -1,4 +1,4 @@
-/* pvt-release:ui-124 */
+/* pvt-release:ui-125 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -912,9 +912,10 @@ function render(force=false){
   const inputChanged=lastInput===null||q!==previous.key||requested!==previousTone;
   lastInput=value;
   if(force!==true&&!inputChanged)return;
+  let playbackStopped=false;
   if(inputChanged){
     clearStudyNotice();
-    if(session&&session.kind!=='quiz'){cancel();status('Đã dừng phát vì thay đổi tìm kiếm.')}
+    if(session&&session.kind!=='quiz'){cancel();playbackStopped=true;status('Đã dừng phát vì thay đổi tìm kiếm.')}
   }
   lastQuery=q;
   foundRows=filterPracticeRows(data,q,favoritesOnly,favorites,requested,view==='list'&&!favoritesOnly?initialFilter:'');
@@ -929,7 +930,7 @@ function render(force=false){
   }
   if(session&&session.kind!=='quiz'&&(!included.has(selected)||!allowedTones(selected).includes(tone)
     ||favoritesOnly&&!remainingQueueAllowed(session,included,allowedTones))){
-    cancel();status('Đã dừng phát vì thay đổi phạm vi ôn tập.');
+    cancel();playbackStopped=true;status('Đã dừng phát vì thay đổi phạm vi ôn tập.');
   }
   const target=findSearchTarget(q);
   const next=chooseVisibleSelection(selected,visible,target?.cell.dataset.cell,inputChanged&&target?.key===q);
@@ -942,7 +943,7 @@ function render(force=false){
     if(!available.includes(tone))tone=available[0];
   }
   updateView();updateDetail();updatePlaybackButtons();
-  if(changed&&selected===null){clearStudyNotice();}
+  if(changed&&selected===null&&!playbackStopped)clearStudyNotice();
   if((force===true||changed||wasFiltering&&!q)&&practiceOrder.includes(selected))revealSyllable(selected);
 }
 
@@ -1024,9 +1025,10 @@ function status(s,err=false,quiet=false,level='info'){
   const prefix=session?.kind==='group'?'Luyện '+session.position+'/'+session.total+' · ':'';
   const node=$('status'),warning=!err&&level==='warning',success=!err&&!warning&&level==='success';
   if(!s){clearStudyNotice();return}
-  // Routine playback must not replace an explicit confirmation or important error.
-  if(quiet&&!err&&!node.hidden&&node.textContent)return;
-  const hidden=quiet&&!err&&!warning,message=prefix+s;
+  // Low-priority confirmations yield to visible notices. Warnings and errors
+  // always surface; only routine informational audio diagnostics stay hidden.
+  if(quiet&&!err&&!warning&&!node.hidden&&node.textContent)return;
+  const hidden=quiet&&!err&&!warning&&!success,message=prefix+s;
   if(node.hidden===hidden&&node.textContent===message
     &&node.classList.contains('error')===err
     &&node.classList.contains('warning')===warning
@@ -1414,7 +1416,7 @@ async function play(seq,kind='single'){
     }
     if(live(s)&&kind!=='single'){
       if(s.failed)status('Kết thúc lượt luyện: đã nghe '+s.completed+'/'+s.total+', không phát được '+s.failed+' lượt.',true);
-      else if(kind==='group')status('Hoàn thành lượt luyện liên tục.',false,true);
+      else if(kind==='group')status('Hoàn thành lượt luyện: đã nghe '+s.completed+'/'+s.total+' lượt.',false,true,'success');
     }
   }catch(_){
     if(live(s))status('Không phát được âm thanh.',true);
