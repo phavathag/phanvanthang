@@ -6,7 +6,7 @@ Công cụ luyện phát âm tiếng Phổ thông miễn phí bằng tiếng Vi�
 
 ## Sử dụng
 
-- Chạm ô âm tiết để nghe thanh 1 mặc định (trừ khi tìm kiếm có dấu/số thanh), hoặc chạm một trong bốn thanh để nghe thanh tương ứng; **Nghe toàn bộ** phát lần lượt bốn thanh, **Nghe lại** phát thanh đang chọn. Cả hai nút hỗ trợ tạm dừng và tiếp tục.
+- Chạm ô âm tiết để nghe thanh 1 mặc định (trừ khi tìm kiếm có dấu/số thanh), hoặc chạm một trong bốn thanh để nghe thanh tương ứng; **Nghe toàn bộ** phát lần lượt bốn thanh, **Nghe lại** phát thanh đang chọn. Cả hai nút hỗ trợ tạm dừng và tiếp tục. Biểu tượng loa nhỏ trên thanh đang chọn báo phiên nghe đang phát; biểu tượng tạm dừng báo phiên nghe đang tạm dừng.
 - Dùng hai mũi tên cạnh âm đang luyện để phát âm tiết trước/sau (mặc định thanh 1, trừ khi tìm kiếm chỉ định thanh), theo thứ tự nhóm thanh mẫu và kết quả tìm kiếm. Chỉ số vị trí cho biết âm đang chọn nằm ở đâu trong danh sách; nút tự khóa ở biên.
 - Chọn giọng Người thật/Máy, tốc độ 1×/0,8×/0,65×. Trên điện thoại, mở **Tùy chọn** để đổi giọng, tốc độ hoặc in bảng; bấm **Thu gọn** để dành thêm diện tích luyện âm.
 - Tìm kiếm bằng Pinyin không dấu, có dấu hoặc số thanh (ví dụ `ni`, `nǐ`, `ni3`, `lv4`). Chạm kết quả, mũi tên trước/sau hoặc Enter phát đúng thanh đã nhập, mặc định thanh 1 nếu không chỉ định; Enter ưu tiên âm khớp chính xác, nếu không có thì phát khi chỉ còn một kết quả. Thanh nhẹ 0/5 có thông báo riêng; v/u: thay cho ü. Đổi Bảng/Danh sách hoặc xóa tìm kiếm giữ vị trí âm đang luyện nếu có thể.

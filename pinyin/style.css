@@ -216,9 +216,22 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .current .step:disabled { color:#8690a0; background:#f4f5f7; border-color:var(--line); }
 .syllable-position { display:block; color:var(--muted); font-size:11px; line-height:1.3; margin-top:4px; font-variant-numeric:tabular-nums; }
 .tones button { position:relative; }
+/* A small state icon in the corner: no additional layout or external request. */
 .player[data-playback="playing"] .tones button.active::after,
-.player[data-playback="paused"] .tones button.active::after { content:""; position:absolute; width:6px; height:6px; border-radius:50%; top:5px; right:5px; background:var(--selected-ink); }
-.player[data-playback="paused"] .tones button.active::after { background:transparent; border:1px solid var(--selected-ink); }
+.player[data-playback="paused"] .tones button.active::after {
+  --tone-state-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209h4l5-4v14l-5-4H3z%22%20fill%3D%22black%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M16%209a4%204%200%200%201%200%206M19%206a8%208%200%200%201%200%2012%22%2F%3E%3C%2Fsvg%3E");
+  content:""; position:absolute; width:13px; height:13px; top:3px; right:3px;
+  pointer-events:none; background:var(--selected-ink);
+  -webkit-mask:var(--tone-state-icon) center/contain no-repeat;
+  mask:var(--tone-state-icon) center/contain no-repeat;
+}
+.player[data-playback="paused"] .tones button.active::after {
+  --tone-state-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%224%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%224%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E");
+}
+@media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
+  .player[data-playback="playing"] .tones button.active::after,
+  .player[data-playback="paused"] .tones button.active::after { width:12px; height:12px; top:2px; right:3px; }
+}
 @media screen and (min-width:761px) and (max-width:1000px) and (pointer:fine) {
   .player { grid-template-columns:minmax(220px,.75fr) minmax(0,1fr); }
 }

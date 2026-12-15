@@ -18,3 +18,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-23: chuyển âm tiết trước/sau theo phạm vi tìm kiếm, chỉ số vị trí và trạng thái phiên nghe; đã kiểm tra logic điều hướng, cần nghiệm thu trình duyệt tích hợp.
 - UI-24: sửa xử lý thanh khi chạm kết quả, giữ vị trí luyện, ổn định chạm nhanh và cache shell; kiểm tra logic và playback mô phỏng; còn nghiệm thu trình duyệt/thiết bị thật.
 - UI-25: thống nhất thanh 1 mặc định khi chọn âm tiết, kiểm tra hồi quy các đường chọn âm; còn nghiệm thu thiết bị thật.
+- UI-26: biểu tượng loa/tạm dừng nhỏ thay dấu chấm trạng thái; cần nghiệm thu hiển thị thiết bị thật.

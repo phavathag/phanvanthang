@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - biểu tượng trạng thái phát âm (2026-12-15)
+- UI-26: thay dấu chấm trên nút thanh điệu bằng biểu tượng loa SVG nhỏ khi phiên nghe đang phát, biểu tượng tạm dừng khi tạm dừng; ẩn khi kết thúc. Dùng màu chữ của thanh đang chọn, không thay kích thước nút, không tải tài nguyên ngoài. Giữ nguyên logic phát âm, dữ liệu và bản in.
+- Đồng bộ shell ui-26; kiểm tra phạm vi thay đổi, chưa nghiệm thu trực quan.
+
 ## Pinyin - sửa lỗi kế thừa thanh điệu (2026-12-15)
 - UI-25: sửa lỗi âm tiết mới kế thừa thanh điệu cũ. Chạm ô Bảng/Danh sách, Enter hoặc mũi tên trước/sau đều dùng thanh 1 mặc định; tìm kiếm có dấu/số thanh ghi đè. Thanh nhẹ 0/5 không tự phát thanh khác. Nghe lại giữ thanh hiện tại, Nghe toàn bộ phát bốn thanh; nhãn trợ năng nêu số thanh.
 - Đồng bộ shell ui-25; 10699 assertion đạt với mô phỏng DOM/phát âm, chưa nghiệm thu trình duyệt thật.
