@@ -1,4 +1,4 @@
-/* pvt-release:ui-106 */
+/* pvt-release:ui-107 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -813,10 +813,47 @@ button:active:not(:disabled) { filter: brightness(.93); }
   body:not(.has-selection) .workspace-shell { display:flex; flex-direction:column; }
   .workspace-shell .chart-wrap { overscroll-behavior:auto; }
 }
-@media screen and (hover:hover) and (pointer:fine) {
-  .workspace-tab:not([aria-pressed="true"]):not([data-active="true"]):hover { background:#f1f3f4; color:var(--learning-ink); }
+/* UI-107: restrained feedback across the workspace. Never animate its geometry,
+   scroll position, or all of the syllable cells on a render. */
+@media screen {
+  :root { --motion-quick:140ms; --motion-enter:180ms; --motion-confirm:240ms; }
+  .nav,.clear { transition:background-color var(--motion-quick) ease-out,color var(--motion-quick) ease-out; }
+  .transfer-group { transition:border-color var(--motion-quick) ease-out; }
+  .transfer-group summary { transition:color var(--motion-quick) ease-out; }
+  .transfer-group[open] { border-color:#81c995; }
+  .transfer-group[open]>summary { color:#137333; }
+  .transfer-group summary:focus-visible { outline:2px solid var(--learning-edge); outline-offset:3px; border-radius:4px; }
+  .nav:active,.clear:active:not(:disabled) { background:var(--learning-fill); color:var(--learning-ink); }
+  .workspace-tab:active:not(:disabled),.workspace-list-control:has(#groupJump:active:not(:disabled)) {
+    filter:none; background:var(--learning-press); color:var(--learning-ink);
+    box-shadow:inset 0 0 0 1px var(--learning-edge),inset 0 2px 4px #20212418;
+  }
 }
-@media screen and (prefers-reduced-motion:reduce) { .workspace-tab { transition:none; } }
+@media screen and (hover:hover) and (pointer:fine) {
+  .workspace-tab:not([aria-pressed="true"]):not([data-active="true"]):not(:active):hover { background:#f1f3f4; color:var(--learning-ink); }
+  .nav:hover:not(:active) { background:#f1f3f4; color:var(--learning-ink); }
+  .clear:hover:not(:active):not(:disabled) { background:var(--learning-hover); color:var(--learning-ink); }
+  .transfer-group summary:hover { color:#137333; }
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  /* Fade only the opened surface. The native modal, focus and hit area are
+     immediately available; closing is synchronous, with no animation delay. */
+  @keyframes pvt-surface-enter { from { opacity:.78; } to { opacity:1; } }
+  .settings-screen[open] .settings-content,.quiz-dialog[open],
+  .transfer-group[open]>.transfer-content,#quizResult:not([hidden]) {
+    animation:pvt-surface-enter var(--motion-enter) ease-out;
+  }
+  @keyframes pvt-answer-confirm {
+    0%,100% { box-shadow:inset 0 0 0 0 transparent; }
+    40% { box-shadow:inset 0 0 0 2px currentColor; }
+  }
+  .quiz-answers .quiz-correct,.quiz-answers .quiz-wrong {
+    animation:pvt-answer-confirm var(--motion-confirm) ease-out;
+  }
+}
+@media screen and (prefers-reduced-motion:reduce) {
+  .workspace-tab,.nav,.clear,.transfer-group,.transfer-group summary { transition:none; }
+}
 @media screen and (forced-colors:active) {
   .topbar,.footer { border-color:CanvasText; box-shadow:none; }
   .workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"] { border-color:Highlight; }

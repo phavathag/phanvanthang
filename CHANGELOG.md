@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-107 - Hiệu ứng tương tác thống nhất
+- UI-107: tối ưu hiệu ứng toàn trang Pinyin theo hệ bốn màu hiện có. Nút Bảng/Danh sách/Âm khó và bộ lọc native dùng chung pulse viền trong 190ms với nút chức năng (một hiệu ứng tại một thời điểm, không scale/đổi layout); tăng nhẹ độ rõ pulse âm tiết/thanh điệu 220ms, giữ sao vàng bounce 320ms không khung. Hover/ấn cho Trang học, xóa tìm kiếm, tab; nhóm chuyển dữ liệu mở có viền xanh lá và fade 180ms, Cài đặt/quiz/kết quả fade 180ms, đáp án đúng/sai nhấn viền theo màu 240ms. Chỉ hiệu ứng bề mặt ngắn; không animate 411 ô khi render, không trì hoãn mở/đóng modal, không thêm thư viện/timer. Dùng một MediaQueryList chung, hủy pulse/sao khi bật giảm chuyển động, in, tab ẩn/pagehide; CSS reveal/quiz chỉ chạy khi cho phép chuyển động và không forced-colors. UI-106 regression 49588612804 và Pages 49588610749 thành công. Bổ sung smoke cho native filter/tab pulse, hủy nhanh, sao, reveal modal/transfer và màu quiz, bảo toàn hình học. Giữ dữ liệu/audio/schema QR/sao lưu, bản in, header/footer, màu chức năng và trang chủ. UI-107 CI chưa xác nhận lúc commit.
+
 ## UI-106 - Tăng phân cách Header/Footer
 - UI-106: tăng phân cách Header/Footer bằng viền xám 1px và bóng đổ nhẹ đối xứng hướng vào nội dung (header 0 4px 12px -3px, footer 0 -4px 12px -3px, #20212426). Chỉ CSS màn hình; không đổi chiều cao/vị trí, vùng chạm, màu chức năng, dòng bản quyền tự cập nhật năm, nguồn giấy phép, responsive hay logic học. Bỏ bóng cũ yếu của header, giữ viền CanvasText trong forced-colors, không thêm animation/JS. Giữ nguyên bản in. UI-105 regression 49587673978 và Pages 49587671078 đều thành công. Bổ sung hồi quy viền và hướng bóng ở 15 viewport, kiểm tra header sạch khi in. UI-106 CI chưa xác nhận lúc commit.
 

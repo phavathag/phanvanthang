@@ -1,4 +1,4 @@
-/* pvt-release:ui-106 */
+/* pvt-release:ui-107 */
 /* Vendored QR Code Generator 2.0.4 (MIT), jsQR 1.4.0 (Apache-2.0). See QR-LICENSES.txt. */
 //---------------------------------------------------------------------
 //

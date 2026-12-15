@@ -222,8 +222,20 @@ async function main(){
     assert(await evaluate(()=>{
       const d=document.querySelector('#settingsPanel'),r=d.getBoundingClientRect();
       return d.matches(':modal')&&r.x===0&&r.y===0&&Math.abs(r.width-innerWidth)<2&&Math.abs(r.height-innerHeight)<2
-        &&[document.elementFromPoint(4,4),document.elementFromPoint(innerWidth-4,innerHeight-4)].every(el=>d.contains(el));
-    }),'mobile settings covers learning view and uses native modal');
+        &&[document.elementFromPoint(4,4),document.elementFromPoint(innerWidth-4,innerHeight-4)].every(el=>d.contains(el))
+        &&getComputedStyle(d.querySelector('.settings-content')).animationName==='none';
+    }),'mobile settings covers learning view, native modal and reduced-motion safe');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+    const surfaceMotion=await evaluate(()=>{
+      const d=document.querySelector('#settingsPanel'),content=d.querySelector('.settings-content'),details=document.querySelector('#transferSend'),before=d.getBoundingClientRect(),wasOpen=details.open;
+      try{
+        details.open=true;const after=d.getBoundingClientRect(),expanded=getComputedStyle(details.querySelector('.transfer-content')),surface=getComputedStyle(content);
+        return {modal:d.matches(':modal'),stable:before.x===after.x&&before.y===after.y&&before.width===after.width&&before.height===after.height,
+          fade:surface.animationName==='pvt-surface-enter',expanded:expanded.animationName==='pvt-surface-enter',duration:surface.animationDuration==='0.18s'};
+      }finally{details.open=wasOpen}
+    });
+    assert(Object.values(surfaceMotion).every(Boolean),'settings and transfer reveal without moving the modal: '+JSON.stringify(surfaceMotion));
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>{for(const [id,val] of [['source','offline'],['speed','0.65'],['practiceOrderMode','shuffle']]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#transferSend').open=true});
     await until(()=>evaluate(()=>{const list=JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1'));return list.length>=2&&list[0].preferences.speed==='0.65'&&list[0].state.practiceOrder==='shuffle'}),'automatic settings backup without pressing save');
     await send('Page.reload');
@@ -235,6 +247,22 @@ async function main(){
     assert(await evaluate(()=>!document.querySelector('#settingsPanel').open&&document.querySelector('#settingsToggle').getAttribute('aria-expanded')==='false'),'back returns to learning');
     const filterGroup=value=>evaluate(v=>{const s=document.querySelector('#groupJump');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return [...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial)},value);
     assert.deepEqual(await filterGroup('m'),['m'],'selecting m shows only m');
+    assert(await evaluate(()=>!document.querySelector('#workspaceListTab').getAnimations().some(a=>a.id==='pvt-function-feedback')),'native filter respects reduced motion');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+    const navigationPulse=await evaluate(()=>{
+      const matrix=document.querySelector('#workspaceMatrixTab'),tab=document.querySelector('#workspaceListTab'),picker=document.querySelector('#groupJump');
+      const pulses=el=>el.getAnimations().filter(a=>a.id==='pvt-function-feedback');
+      const choose=value=>{picker.value=value;picker.dispatchEvent(new Event('change',{bubbles:true}))};
+      matrix.click();const first=pulses(matrix)[0];
+      choose('n');const second=pulses(tab)[0];
+      choose('m');const latest=pulses(tab);
+      return {matrix:!!first,filter:!!second,repeat:latest.length===1&&latest[0]!==second,
+        previousCleared:pulses(matrix).length===0,innerOnly:latest[0]?.effect.getKeyframes().every(f=>!('transform' in f)&&f.boxShadow.includes('inset')),
+        correct:tab.dataset.active==='true'&&picker.value==='m'&&[...document.querySelectorAll('#mobileMatches .syllable-group')].every(g=>g.dataset.initial==='m')&&document.querySelector('#player').hidden};
+    });
+    assert(Object.values(navigationPulse).every(Boolean),'view and native group selection share one replayable inset pulse: '+JSON.stringify(navigationPulse));
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    await until(()=>evaluate(()=>!document.querySelector('#workspaceListTab').getAnimations().some(a=>a.id==='pvt-function-feedback')),'changing to reduced motion cancels tab pulse');
     const activeFilter=await evaluate(()=>{
       const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
       return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,caption:document.querySelector('#workspaceListGroup').textContent};
@@ -381,6 +409,12 @@ async function main(){
     });
     assert.deepEqual(pop,{first:true,second:true,pressed:'true'},'each click animates; rapid repeat cancels previous bounce');
     assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(251, 188, 4)'],'animation does not introduce a background or border');
+    // Start a fresh star pulse and immediately switch motion preference.
+    await evaluate(()=>{const b=document.querySelector('#favoriteToggle');b.click();b.click()});
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    await until(()=>evaluate(()=>!document.querySelector('#favoriteToggle svg').getAnimations().some(a=>a.effect?.getTiming().duration===320)),'reduced motion cancels in-flight star bounce');
+    assert.equal(await evaluate(()=>document.querySelector('#favoriteToggle').getAttribute('aria-pressed')),'true','motion preference leaves saved state intact');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     const changedTone=await evaluate(()=>{
       const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
       b.click();b.click(); // Preserve the saved tone but start a fresh animation.
@@ -598,6 +632,22 @@ async function main(){
     const dialogStyles=await evaluate(()=>['#quizClose','#quizListen'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
     checkRole(dialogStyles[0],'nav','quiz close');checkRole(dialogStyles[1],'listen','quiz listen');
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
+    assert(await evaluate(()=>getComputedStyle(document.querySelector('#quizDialog')).animationName==='none'),'quiz opening respects reduced motion');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+    const quizMotion=await evaluate(()=>{
+      const dialog=document.querySelector('#quizDialog'),answers=[...document.querySelectorAll('#quizAnswers button')].slice(0,2),before=dialog.getBoundingClientRect();
+      // Inspect presentation only; do not change the quiz score or enabled state.
+      try{
+        answers[0].classList.add('quiz-correct');answers[1].classList.add('quiz-wrong');
+        const styles=answers.map(b=>getComputedStyle(b)),after=dialog.getBoundingClientRect();
+        return {modal:dialog.matches(':modal'),fade:getComputedStyle(dialog).animationName==='pvt-surface-enter',
+          stable:before.x===after.x&&before.y===after.y&&before.width===after.width&&before.height===after.height,
+          confirm:styles.every(s=>s.animationName==='pvt-answer-confirm'&&s.animationDuration==='0.24s'),
+          semantic:styles[0].color==='rgb(19, 115, 51)'&&styles[1].color==='rgb(179, 38, 30)'&&answers.every(b=>b.disabled)};
+      }finally{answers[0].classList.remove('quiz-correct');answers[1].classList.remove('quiz-wrong')}
+    });
+    assert(Object.values(quizMotion).every(Boolean),'quiz opening and answer feedback retain semantics and modal geometry: '+JSON.stringify(quizMotion));
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     // Closing a quiz and immediately opening settings must work in the same JS task.
     const settingsLayout=await evaluate(()=>{
       document.querySelector('#quizClose').click();

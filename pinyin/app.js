@@ -1,7 +1,8 @@
-/* pvt-release:ui-106 */
+/* pvt-release:ui-107 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
+const learningMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const elements=new Map();
 const $=id=>{if(!elements.has(id))elements.set(id,document.getElementById(id));return elements.get(id)};
 // Use the device's local calendar year, including when returning to a cached page.
@@ -872,7 +873,7 @@ function stopLearningFeedback(){
 function animateLearningFeedback(button,kind){
   stopLearningFeedback();
   if(!button||!button.isConnected||button.disabled||button.getAttribute('aria-pressed')!=='true'||typeof button.animate!=='function'
-    ||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    ||learningMotion.matches)return;
   const palette=getComputedStyle(button),edge=palette.getPropertyValue('--learning-edge').trim(),
     activeEdge=palette.getPropertyValue('--learning-edge-active').trim(),ink=palette.getPropertyValue('--learning-ink').trim();
   const width=kind==='tone'?1:2;
@@ -880,7 +881,7 @@ function animateLearningFeedback(button,kind){
   // Brief inner contrast flash, without a traveling ring, scaling or a layout change.
   const animation=button.animate([
     {boxShadow:shadow(edge,0,'transparent')},
-    {boxShadow:shadow(activeEdge,8,ink+'26'),offset:.25},
+    {boxShadow:shadow(activeEdge,10,ink+'32'),offset:.25},
     {boxShadow:shadow(edge,0,'transparent')}
   ],{duration:220,easing:'ease-out'});
   animation.id='pvt-learning-feedback';
@@ -1450,7 +1451,11 @@ settingsScreen.addEventListener('cancel',e=>{e.preventDefault();setSettingsOpen(
 settingsScreen.addEventListener('close',()=>{if(!settingsScreen.open){settings.setAttribute('aria-expanded','false');rememberSettingsScreen(false)}});
 $('groupJump').onchange=()=>{
   const jump=$('groupJump');
-  if(!jump.disabled){stopLearningFeedback();changeInitialFilter(jump.value)}
+  if(!jump.disabled){
+    stopLearningFeedback();
+    changeInitialFilter(jump.value);
+    if($('workspaceListTab').dataset.active==='true')animateFunctionFeedback($('workspaceListTab'));
+  }
 };
 function neutralNotice(){
   cancel();status('Bảng luyện bốn thanh chính; thanh nhẹ chưa có mẫu đầy đủ.');
@@ -1491,7 +1496,7 @@ $('favoriteToggle').onclick=()=>{
   const button=$('favoriteToggle'),syllable=selected,previousTone=tone;
   toggleFavorite();
   // Only animate the actual star that was tapped; never a newly selected review item.
-  if(button.disabled||selected!==syllable||tone!==previousTone||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(button.disabled||selected!==syllable||tone!==previousTone||learningMotion.matches)return;
   const icon=button.querySelector('svg');
   if(!icon?.animate)return;
   stopFavoriteAnimation();
@@ -1512,8 +1517,7 @@ $('workspaceViews').addEventListener('click',e=>{
   viewSelect.value=button.dataset.view;
   viewSelect.onchange();
 });
-const learningMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-// A brief inner highlight on release, without resizing or an external ripple.
+// One shared inner highlight for action buttons and the combined navigation tabs.
 // Preserve playback transforms and quiz feedback colors.
 let functionFeedback=null;
 function stopFunctionFeedback(){
@@ -1525,11 +1529,13 @@ function animateFunctionFeedback(button){
   stopFunctionFeedback();
   if(!button||button.disabled||button.closest('dialog:not([open])')||!button.getClientRects().length
     ||learningMotion.matches||typeof button.animate!=='function')return;
-  const style=getComputedStyle(button),shadow=style.boxShadow,edge=style.getPropertyValue('--button-ink').trim();
+  const style=getComputedStyle(button),shadow=style.boxShadow;
+  const edge=(button.classList.contains('workspace-tab')?style.getPropertyValue('--learning-ink'):style.getPropertyValue('--button-ink')).trim();
+  if(!/^#[0-9a-f]{6}$/i.test(edge))return;
   const inner=(blur,shade)=>'inset 0 0 '+blur+'px '+shade+(shadow==='none'?'':', '+shadow);
   const animation=button.animate([
     {boxShadow:inner(0,'transparent')},
-    {boxShadow:inner(7,edge+'24'),offset:.25},
+    {boxShadow:inner(9,edge+'32'),offset:.25},
     {boxShadow:inner(0,'transparent')}
   ],{duration:190,easing:'ease-out'});
   animation.id='pvt-function-feedback';
@@ -1540,12 +1546,20 @@ function animateFunctionFeedback(button){
 const visualFieldSelector='.search,select.control,.transfer-code';
 document.addEventListener('focusin',e=>{if(e.target.matches?.(visualFieldSelector))e.target.setAttribute('data-field-focused','')});
 document.addEventListener('focusout',e=>{if(e.target.matches?.(visualFieldSelector))e.target.removeAttribute('data-field-focused')});
-document.addEventListener('click',e=>animateFunctionFeedback(e.target.closest?.('button.function-button')));
-const onLearningMotionChange=e=>{if(e.matches){stopLearningFeedback();stopFunctionFeedback()}};
+document.addEventListener('click',e=>{
+  const target=e.target.closest?.('button.function-button')||e.target.closest?.('button.workspace-tab');
+  if(target)animateFunctionFeedback(target);
+});
+function stopAllFeedback(){
+  stopLearningFeedback();
+  stopFunctionFeedback();
+  stopFavoriteAnimation();
+}
+const onLearningMotionChange=e=>{if(e.matches)stopAllFeedback()};
 
 if(learningMotion.addEventListener)learningMotion.addEventListener('change',onLearningMotionChange);
 else if(learningMotion.addListener)learningMotion.addListener(onLearningMotionChange);
-window.addEventListener('beforeprint',()=>{stopLearningFeedback();stopFunctionFeedback()});
+window.addEventListener('beforeprint',stopAllFeedback);
 const onScreenChange=()=>{if(!manualView){const next=compactScreen.matches?'list':'matrix';if(favoritesOnly)normalView=next;else setView(next);scheduleWorkspaceSave()}};
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
@@ -1562,10 +1576,10 @@ $('query').onkeydown=e=>{
 };
 $('print').onclick=()=>{setSettingsOpen(false);window.print()};
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden){stopLearningFeedback();stopFunctionFeedback();flushStudyData()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden){stopAllFeedback();flushStudyData()}});
 for(const event of ['click','input','change','compositionend'])document.addEventListener(event,scheduleWorkspaceSave);
 $('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
-window.addEventListener('pagehide',flushStudyData);
+window.addEventListener('pagehide',()=>{stopAllFeedback();flushStudyData()});
 window.addEventListener('storage',e=>{
   if(e.key===PREF_KEY&&syncStoredFavorites())refreshFavoriteDisplay();
 });
