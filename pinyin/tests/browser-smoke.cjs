@@ -67,17 +67,40 @@ async function main(){
       return result.result.value;
     }
     await send('Runtime.enable');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await send('Page.navigate',{url:origin+'/'});
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411),'initial list');
     assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')&&!document.querySelector('#undoFavorite')),'startup is unselected, removed controls absent');
+    await evaluate(()=>document.activeElement?.blur());
+    const palette=await evaluate(()=>{
+      const selectors=['.nav','#settingsToggle','#quizOpen','#viewSelect','#groupJump','#mobileMatches .mobile-syllable'];
+      const read=s=>{const el=document.querySelector(s),c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius]};
+      return selectors.map(read);
+    });
+    const baseStyle=['rgb(247, 249, 243)','rgb(53, 74, 57)','rgb(164, 179, 155)','1px','8px'];
+    const selectedStyle=['rgb(230, 238, 220)','rgb(47, 80, 56)','rgb(115, 140, 104)','1px','8px'];
+    for(const p of palette)assert.deepEqual(p,baseStyle,'shared default button style');
+    await evaluate(()=>document.querySelector('#settingsToggle').click());
+    const settingsStyles=await evaluate(()=>['#source','#speed','#practiceOrderMode','#print','#exportBackup','#importBackup'].map(s=>{
+      const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius];
+    }));
+    for(const p of settingsStyles)assert.deepEqual(p,baseStyle,'shared settings control style');
+    await evaluate(()=>document.querySelector('#settingsToggle').click());
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ＭＡ ３';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
     await evaluate(()=>document.querySelector('#mobileMatches button[data-s="ma"]').click());
     await until(()=>evaluate(()=>!document.querySelector('#player').hidden&&document.querySelector('#large').textContent==='mǎ'),'first tap selects exact tone');
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng người thật')),'human clip ended',20000);
+    const selectedPalette=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{
+      const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius];
+    }));
+    for(const p of selectedPalette)assert.deepEqual(p,selectedStyle,'shared selected button style');
+    const playerStyles=await evaluate(()=>['#playControl','#playScope','#favoriteToggle','#toneGrid button[aria-pressed="false"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius]}));
+    for(const p of playerStyles)assert.deepEqual(p,baseStyle,'shared idle player style');
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
     assert(await evaluate(()=>document.querySelector('#favoriteToggle').getAttribute('aria-pressed')==='true'),'exact tone starred');
+    assert.deepEqual(await evaluate(()=>{const c=getComputedStyle(document.querySelector('#favoriteToggle'));return [c.backgroundColor,c.color,c.borderTopColor,c.borderRadius]}),['rgb(230, 238, 220)','rgb(47, 80, 56)','rgb(115, 140, 104)','8px'],'star shares selected style');
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='favorites';v.dispatchEvent(new Event('change',{bubbles:true}))});
     assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-key]')].map(b=>b.dataset.key)),['ma:3']);
     assert(await evaluate(()=>document.querySelector('#groupJump').hidden&&document.querySelector('#groupJump').disabled),'saved mode hides jump');
@@ -94,8 +117,19 @@ async function main(){
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='matrix';v.dispatchEvent(new Event('change',{bubbles:true}))});
     await until(()=>evaluate(()=>!document.querySelector('#chart').hidden&&document.querySelectorAll('#chart button[data-s]').length===411),'desktop matrix');
+    const matrixStyle=await evaluate(()=>{const c=getComputedStyle(document.querySelector('#chart button[data-s="ma"]'));return [c.backgroundColor,c.color,c.borderTopWidth,c.borderRadius]});
+    assert.deepEqual(matrixStyle,[baseStyle[0],baseStyle[1],'1px','8px'],'matrix uses shared style with its own grid lines');
+    await evaluate(()=>document.querySelector('#chart button[data-s="ma"]').click());
+    await until(()=>evaluate(()=>document.querySelector('#chart button[data-s="ma"]').getAttribute('aria-pressed')==='true'),'matrix selected');
+    assert.deepEqual(await evaluate(()=>{const c=getComputedStyle(document.querySelector('#chart button[data-s="ma"]'));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius]}),selectedStyle,'matrix shares selected palette');
+    await evaluate(()=>document.querySelector('#quizOpen').click());
+    assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
+    const quizColors=await evaluate(()=>{const c=getComputedStyle(document.querySelector('#quizClose'));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius]});
+    assert.deepEqual(quizColors,baseStyle,'quiz shares button style');
+    assert.deepEqual(await evaluate(()=>{const c=getComputedStyle(document.querySelector('#quizAnswers button:disabled'));return [c.backgroundColor,c.borderRadius]}),['rgb(242, 244, 240)','8px'],'disabled button keeps shared shape and muted surface');
+    await evaluate(()=>document.querySelector('#quizClose').click());
     assert.deepEqual(errors,[],'uncaught browser exceptions');
-    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, removal, desktop matrix passed');
+    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, removal, desktop matrix, shared button styles passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();

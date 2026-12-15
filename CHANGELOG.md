@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - thống nhất giao diện nút bấm (2026-12-15)
+- UI-52: đồng bộ nút bấm và hộp chọn trên trang Pinyin bằng một bộ biến CSS dùng chung: nền xanh sage rất nhạt #F7F9F3, chữ #354A39, viền 1px #A4B39B, bo góc 8px; trạng thái chọn #E6EEDC, chữ #2F5038, viền #738C68. Bỏ hiệu ứng đổ bóng/viền kép riêng của từng nút; dùng một trạng thái hover, active, focus, disabled thống nhất. Áp dụng cho bốn thanh, âm tiết bảng/danh sách, nút nghe, mũi tên, sao, tùy chọn, in, sao lưu/phục hồi, kiểm tra và hộp chọn; ô bảng giữ viền lưới để không bị viền đôi. Đáp án đúng/sai vẫn dùng màu riêng theo ý nghĩa. Giữ kích thước vùng chạm, biểu tượng, bố cục, toàn bộ logic, dữ liệu 411 âm tiết, cache audio và CSS in. Thêm kiểm tra computed style trong smoke Chromium.
+- 10021 kiểm tra logic/mô phỏng đạt; smoke UI-52 chưa xác nhận chạy.
+
 ## Pinyin - cải thiện tìm kiếm và kiểm tra đúng định dạng Git (2026-12-15)
 - UI-51: chuẩn hóa tìm kiếm Unicode NFKC, chấp nhận khoảng trắng trước số thanh, chữ/số toàn chiều rộng; khi cách viết thay đổi nhưng âm và thanh tương đương thì không dựng lại hay ngắt phát. Xóa thông báo cũ khi truy vấn thực sự đổi. Kiểm tra đồng bộ Âm khó cho cả nút Nghe và bấm từng thanh; nếu lượt cũ hoặc lựa chọn đã thay đổi, không tự phát âm khác. GitHub Actions UI-50 run 49497100795 thất bại tại checkout do client SHA-1/server SHA-256; thay checkout bằng git init --object-format theo độ dài GITHUB_SHA, fetch ref và xác minh commit chính xác trước khi test. Không đổi giao diện, dữ liệu, cache audio, sao lưu v2 và CSS in.
 - 10021 kiểm tra hồi quy mô phỏng đạt.
