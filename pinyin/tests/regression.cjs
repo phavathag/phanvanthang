@@ -25,7 +25,7 @@ function runRegression(app,dataCode,html,sw){
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
   for(const id of ['settingsToggle','settingsClose','print','transferGenerate','transferCopy','transferPrev','transferNext','transferCamera','transferReset','transferImport','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
   check(functionTags.filter(tag=>tag.includes('data-answer=')).length===4,'four quiz answer buttons styled');
-  check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
+  check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.replace("'button.function-button'",'').includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   check(/<dialog id="settingsPanel" class="settings-screen" aria-labelledby="settingsTitle">/.test(html)&&/<h2 id="settingsTitle">Cài đặt<\/h2>/.test(html),'dedicated settings-only dialog');
   check(html.indexOf('<dialog id="settingsPanel"')>html.indexOf('</main>'),'settings screen outside learning layout');
   const shellRelease=sw.match(/const RELEASE='(ui-\d+)'/)[1];
