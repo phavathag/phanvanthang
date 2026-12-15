@@ -5,19 +5,33 @@ const elements=new Map();
 const $=id=>{if(!elements.has(id))elements.set(id,document.getElementById(id));return elements.get(id)};
 const initials=['∅','b','p','m','f','d','t','n','l','g','k','h','j','q','x','z','c','s','zh','ch','sh','r'],finals=['-i','a','ai','an','ang','ao','e','ei','en','eng','er','i','ia','ian','iang','iao','ie','in','ing','io','iong','iou','o','ong','ou','u','ua','uai','uan','uang','uei','uen','ueng','uo','ü','üan','üe','ün'];
 const accents={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
-const PREF_KEY='pvt-pinyin-preferences-v1';
-function sanitizePreferences(raw,valid){
+const PREF_KEY='pvt-pinyin-preferences-v2',LEGACY_PREF_KEY='pvt-pinyin-preferences-v1';
+const favoriteKey=(syllable,t)=>syllable+':'+t;
+function validFavoriteKey(value,valid){
+  if(typeof value!=='string')return false;
+  const match=value.match(/^(.+):([1-4])$/);
+  return Boolean(match&&valid.has(match[1]));
+}
+function savedTonesFor(syllable,saved,requested=null){
+  return [1,2,3,4].filter(t=>(requested===null||requested===t)&&saved.has(favoriteKey(syllable,t)));
+}
+function sanitizePreferences(raw,valid,legacy=false){
   const p=raw&&typeof raw==='object'?raw:{};
   return {
     source:p.source==='offline'?'offline':'human',
     speed:['1','0.8','0.65'].includes(p.speed)?p.speed:'1',
     syllable:typeof p.syllable==='string'&&valid.has(p.syllable)?p.syllable:null,
-    favorites:Array.isArray(p.favorites)?[...new Set(p.favorites.filter(s=>typeof s==='string'&&valid.has(s)))]:[]
+    favorites:Array.isArray(p.favorites)?[...new Set(p.favorites.filter(s=>legacy?typeof s==='string'&&valid.has(s):validFavoriteKey(s,valid)).map(s=>legacy?favoriteKey(s,1):s))]:[]
   };
 }
 function readPreferences(valid){
-  try{return sanitizePreferences(JSON.parse(localStorage.getItem(PREF_KEY)),valid)}
-  catch(_){return sanitizePreferences(null,valid)}
+  try{
+    const current=localStorage.getItem(PREF_KEY);
+    if(current!==null)return sanitizePreferences(JSON.parse(current),valid);
+    // The old format did not store tone information. Migrate to tone 1 only,
+    // leaving the original storage key untouched for recovery.
+    return sanitizePreferences(JSON.parse(localStorage.getItem(LEGACY_PREF_KEY)),valid,true);
+  }catch(_){return sanitizePreferences(null,valid)}
 }
 const byS=new Map(data.map(r=>[r[2],r]));
 const restored=readPreferences(byS);
@@ -38,12 +52,12 @@ const BACKUP_KIND='pvt-pinyin-backup';
 function parseBackup(text,valid){
   const doc=JSON.parse(text);
   const p=doc?.preferences;
-  if(doc?.kind!==BACKUP_KIND||doc.version!==1||!p||typeof p!=='object'||Array.isArray(p)
+  if(doc?.kind!==BACKUP_KIND||![1,2].includes(doc.version)||!p||typeof p!=='object'||Array.isArray(p)
     ||!['human','offline'].includes(p.source)||!['1','0.8','0.65'].includes(p.speed)
     ||(p.syllable!==null&&(typeof p.syllable!=='string'||!valid.has(p.syllable)))
-    ||!Array.isArray(p.favorites)||p.favorites.length>valid.size
-    ||p.favorites.some(s=>typeof s!=='string'||!valid.has(s)))throw Error('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.');
-  return sanitizePreferences(p,valid);
+    ||!Array.isArray(p.favorites)||p.favorites.length>valid.size*(doc.version===1?1:4)
+    ||p.favorites.some(s=>doc.version===1?typeof s!=='string'||!valid.has(s):!validFavoriteKey(s,valid)))throw Error('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.');
+  return sanitizePreferences(p,valid,doc.version===1);
 }
 function mergeBackupFavorites(existing,incoming){
   return [...new Set([...existing,...incoming])];
@@ -51,7 +65,7 @@ function mergeBackupFavorites(existing,incoming){
 function exportBackup(){
   let url=null;
   try{
-    const doc={kind:BACKUP_KIND,version:1,preferences:currentPreferences()};
+    const doc={kind:BACKUP_KIND,version:2,preferences:currentPreferences()};
     url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));
     const a=document.createElement('a');
     a.href=url;a.download='pinyin-backup.json';document.body.appendChild(a);
@@ -66,7 +80,7 @@ async function importBackup(file){
   let p;
   try{p=parseBackup(await file.text(),byS)}
   catch(_){status('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.',true);return}
-  if(!window.confirm('Phục hồi giọng đọc, tốc độ và vị trí học? Các âm khó từ tệp sẽ được gộp với danh sách hiện tại.'))return;
+  if(!window.confirm('Phục hồi giọng đọc, tốc độ và vị trí học? Các âm khó từ tệp sẽ được gộp với danh sách hiện tại. Tệp phiên bản cũ chưa lưu thanh điệu sẽ được chuyển về thanh 1.'))return;
   cancel();
   const merged=mergeBackupFavorites(favorites,p.favorites);
   favorites.clear();for(const s of merged)favorites.add(s);
@@ -95,10 +109,17 @@ function queryToneForResult(input,syllable){
   if(!q.key||!norm(syllable).includes(q.key)||q.tone===null)return 1;
   return q.tone===0||q.tone===5?null:q.tone;
 }
+// Saved-only mode may play only the saved tones, also respecting an explicit search tone.
+function allowedTones(syllable){
+  return favoritesOnly?savedTonesFor(syllable,favorites,parseQuery($('query').value).tone):tones;
+}
 function playSyllable(syllable){
   if(!practiceOrder.includes(syllable))return false;
-  const nextTone=queryToneForResult($('query').value,syllable);
-  if(nextTone===null){neutralNotice();return false;}
+  const requested=queryToneForResult($('query').value,syllable);
+  if(requested===null){neutralNotice();return false;}
+  const available=allowedTones(syllable);
+  const nextTone=available.includes(requested)?requested:available[0];
+  if(!nextTone)return false;
   play([[syllable,nextTone]]);
   return true;
 }
@@ -224,13 +245,13 @@ function stepSyllable(direction){
 }
 
 // A query or saved-only filter defines the scope; otherwise use the selected initial.
-function buildGroupSequence(order,rowsByS,current,query,allMatches=false){
+function buildGroupSequence(order,rowsByS,current,query,saved=null){
   const {key,tone:requested}=parseQuery(query);
   if(requested===0||requested===5)return [];
   const initial=rowsByS.get(current)?.[0];
-  const scope=key||allMatches?order:order.filter(s=>rowsByS.get(s)?.[0]===initial);
+  const scope=key||saved?order:order.filter(s=>rowsByS.get(s)?.[0]===initial);
   const chosenTones=key&&requested!==null?[requested]:tones;
-  return scope.flatMap(s=>chosenTones.map(t=>[s,t]));
+  return scope.flatMap(s=>(saved?savedTonesFor(s,saved,requested):chosenTones).map(t=>[s,t]));
 }
 function updateGroupControls(){
   const running=session?.kind==='group';
@@ -250,20 +271,20 @@ function toggleGroup(){
   }
   const query=$('query').value,requested=parseQuery(query).tone;
   if(requested===0||requested===5){neutralNotice();return}
-  const seq=buildGroupSequence(practiceOrder,byS,selected,query,favoritesOnly);
+  const seq=buildGroupSequence(practiceOrder,byS,selected,query,favoritesOnly?favorites:null);
   if(!seq.length){status('Không có âm tiết để luyện.',true);return}
   play(seq,'group');
 }
 
-// Filter and favorite state use canonical syllable keys, not rendered text.
-function matchesScope(syllable,key,only,saved){
-  return (!only||saved.has(syllable))&&(!key||norm(syllable).includes(key));
+// A saved item is a syllable-tone pair, never an entire syllable.
+function matchesScope(syllable,key,only,saved,requested=null){
+  return (!only||savedTonesFor(syllable,saved,requested).length>0)&&(!key||norm(syllable).includes(key));
 }
 function updateFavoriteControls(){
-  const available=practiceOrder.includes(selected),marked=available&&favorites.has(selected),toggle=$('favoriteToggle');
+  const available=practiceOrder.includes(selected)&&allowedTones(selected).includes(tone),marked=available&&favorites.has(favoriteKey(selected,tone)),toggle=$('favoriteToggle');
   toggle.disabled=!available;
   toggle.setAttribute('aria-pressed',String(marked));
-  const label=(marked?'Bỏ đánh dấu âm khó: ':'Đánh dấu âm khó: ')+selected;
+  const label=(marked?'Bỏ đánh dấu âm khó: ':'Đánh dấu âm khó: ')+mark(selected,tone)+' (thanh '+tone+')';
   toggle.setAttribute('aria-label',label);
   toggle.title=label;
   $('favoriteFilter').setAttribute('aria-pressed',String(favoritesOnly));
@@ -273,14 +294,14 @@ function stopGroupForFilter(){
   if(session?.kind==='group')cancel();
 }
 function toggleFavorite(){
-  if(!practiceOrder.includes(selected))return;
-  const syllable=selected,wasSaved=favorites.has(syllable);
-  if(wasSaved)favorites.delete(syllable);else favorites.add(syllable);
+  if(!practiceOrder.includes(selected)||!allowedTones(selected).includes(tone))return;
+  const key=favoriteKey(selected,tone),display=mark(selected,tone),wasSaved=favorites.has(key);
+  if(wasSaved)favorites.delete(key);else favorites.add(key);
   const saved=savePreferences();
-  if(favoritesOnly){stopGroupForFilter();render(true)}
+  if(favoritesOnly){if(session)cancel();render(true)}
   updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
-  else if(!session)status(wasSaved?'Đã bỏ đánh dấu '+syllable+'.':'Đã đánh dấu '+syllable+' để ôn lại.');
+  else if(!session)status(wasSaved?'Đã bỏ đánh dấu '+display+'.':'Đã đánh dấu '+display+' để ôn lại.');
 }
 function toggleFavoriteFilter(){
   stopGroupForFilter();
@@ -297,7 +318,7 @@ function updateView(){
   updateGroupControls();
   updateFavoriteControls();
   viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  $('chartHint').textContent=lastQuery?foundRows.length+' kết quả':favoritesOnly?foundRows.length+' âm khó':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
+  $('chartHint').textContent=favoritesOnly?foundRows.reduce((n,r)=>n+allowedTones(r[2]).length,0)+' âm khó':lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
   list.hidden=view!=='list'||foundRows.length===0;
@@ -345,7 +366,7 @@ function render(force=false){
   if(inputChanged&&session){cancel();status('Đã dừng phát vì thay đổi tìm kiếm.')}
   lastInput=value;
   lastQuery=q;
-  foundRows=data.filter(r=>matchesScope(r[2],q,favoritesOnly,favorites));
+  foundRows=data.filter(r=>matchesScope(r[2],q,favoritesOnly,favorites,requested));
   const visible=foundRows.map(r=>r[2]),included=new Set(visible);
   for(const {cell,button} of cells){
     const hit=included.has(cell.dataset.cell);
@@ -354,11 +375,15 @@ function render(force=false){
     cell.classList.toggle('dim',!hit);
     button.disabled=!hit;
   }
-  if(session&&!included.has(selected)){cancel();status('Đã dừng phát vì âm tiết nằm ngoài bộ lọc.')}
+  if(session&&(!included.has(selected)||!allowedTones(selected).includes(tone)||favoritesOnly&&session.kind==='all')){cancel();status('Đã dừng phát vì thay đổi phạm vi ôn tập.')}
   const next=chooseVisibleSelection(selected,visible,findSearchTarget(q)?.cell.dataset.cell);
   const changed=next!==selected;
   if(changed){selected=next;tone=queryToneForResult(value,selected)??1}
   else if(inputChanged&&visible.length&&requested>=1&&requested<=4&&q)tone=requested;
+  if(favoritesOnly&&visible.length){
+    const available=allowedTones(selected);
+    if(!available.includes(tone))tone=available[0];
+  }
   updateView();updateDetail();updatePlaybackButtons();
   if((force===true||changed||wasFiltering&&!q)&&practiceOrder.includes(selected))revealSyllable(selected);
 }
@@ -377,9 +402,10 @@ function updateDetail(){
     }).join('');
     renderedSyllable=selected;
   }
+  const permitted=available?allowedTones(selected):[];
   toneGrid.querySelectorAll('button[data-tone]').forEach(b=>{
-    const active=available&&Number(b.dataset.tone)===tone;
-    b.disabled=!available;
+    const t=Number(b.dataset.tone),enabled=permitted.includes(t),active=enabled&&t===tone;
+    b.disabled=!enabled;
     b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
   });
   if(previousSelection!==selected){
@@ -412,15 +438,16 @@ function updatePlaybackButtons(){
   progress.hidden=session?.kind!=='group';
   if(!progress.hidden){progress.max=session.total;progress.value=session.completed}
   updateGroupControls();
-  for(const [id,kind,defaultIcon,label] of [['allTones','all','play','Nghe toàn bộ'],['repeat','single','repeat','Nghe lại']]){
+  for(const [id,kind,defaultIcon,label] of [['allTones','all','play',favoritesOnly?'Nghe âm khó':'Nghe toàn bộ'],['repeat','single','repeat','Nghe lại']]){
     const b=$(id),state=session&&session.kind===kind?session.state:'idle';
     b.disabled=!practiceOrder.includes(selected);
-    if(b.dataset.state===state)continue;
+    if(b.dataset.state===state&&b.dataset.label===label)continue;
+    b.dataset.label=label;
     const icon=state==='playing'?'pause':state==='paused'?'play':defaultIcon;
     const text=state==='playing'?'Tạm dừng':state==='paused'?'Tiếp tục':label;
     b.dataset.state=state;
     b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg><span>'+text+'</span>';
-    b.setAttribute('aria-label',state==='idle'?(kind==='all'?'Nghe toàn bộ 4 thanh':'Nghe lại âm tiết'):text+' phát âm');
+    b.setAttribute('aria-label',state==='idle'?(kind==='all'?(favoritesOnly?'Nghe các thanh đã đánh dấu':'Nghe toàn bộ 4 thanh'):'Nghe lại âm tiết'):text+' phát âm');
   }
 }
 function live(s){return session===s}
@@ -619,7 +646,7 @@ async function one(syllable,t,s){
   return ok;
 }
 async function play(seq,kind='single'){
-  if(!seq.length||seq.some(([sy,t])=>!practiceOrder.includes(sy)||!tones.includes(t)))return;
+  if(!seq.length||seq.some(([sy,t])=>!practiceOrder.includes(sy)||!allowedTones(sy).includes(t)))return;
   cancel();
   const [first,firstTone]=seq[0];
   selected=first;tone=firstTone;updateDetail();
@@ -652,7 +679,7 @@ function toggle(kind){
     return;
   }
   const s=selected;
-  play(kind==='all'?tones.map(t=>[s,t]):[[s,tone]],kind);
+  play(kind==='all'?allowedTones(s).map(t=>[s,t]):[[s,tone]],kind);
 }
 
 $('source').value=restored.source;

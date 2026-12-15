@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - sửa đánh dấu âm khó theo từng thanh (2026-12-15)
+- UI-34: sửa nguyên nhân gốc của việc mọi thanh cùng được đánh dấu: lưu Âm khó bằng khóa âm tiết + số thanh (ma:1…ma:4), không còn lưu chung âm tiết. Ngôi sao chỉ đổi màu với thanh đang luyện. Bộ lọc, nút nghe lại/nghe các thanh đã lưu và ôn âm khó chỉ phát tổ hợp đã đánh dấu; tìm kiếm có số/dấu thanh lọc đúng tổ hợp. Tùy chọn dùng khóa localStorage v2, giữ nguyên khóa v1; dữ liệu v1 không có số thanh nên chuyển từng âm cũ về thanh 1, không đánh dấu cả bốn. Sao lưu JSON v2, đọc được cả v1 (chuyển về thanh 1), gộp theo từng thanh. Giữ nguyên CSS, nguồn âm thanh, icon offline và bản in.
+- Đồng bộ shell ui-34; 16467 assertion đạt trên dữ liệu và DOM mô phỏng, chưa nghiệm thu trực quan.
+
 ## Pinyin - sửa màu đánh dấu âm khó (2026-12-15)
 - UI-33: tách màu đánh dấu Âm khó khỏi trạng thái chọn thanh. Chỉ tô vàng SVG ngôi sao, không đổi nền nút; bộ lọc Âm khó không tô sáng toàn bộ các ô đã lưu (vẫn làm mờ ô ngoài phạm vi ở dạng bảng). Màu thanh và loa chỉ áp dụng cho nút thanh điệu có aria-pressed=true; đánh dấu/bỏ đánh dấu giữ nguyên thanh đang chọn khi âm tiết vẫn nằm trong phạm vi. Khi bỏ âm cuối hoặc loại âm khỏi bộ lọc, đồng bộ lựa chọn theo phạm vi hiện tại.
 - Đồng bộ shell ui-33; 4943 assertion đạt trên DOM mô phỏng và dữ liệu thật, chưa kiểm tra trực quan.
