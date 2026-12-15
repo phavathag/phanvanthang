@@ -335,6 +335,40 @@ function runRegression(app,dataCode,html,sw){
     return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
   `)();
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
+  const backupLogic=new Function(helper+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation};')();
+  const fullPreferences={source:'offline',speed:'0.65',syllable:'lü',favorites:order.flatMap(s=>[1,2,3,4].map(t=>s+':'+t))};
+  const backupDoc=backupLogic.buildBackupDocument(fullPreferences,new Date('2026-12-15T08:30:42.123Z'));
+  check(backupDoc.version===2&&backupDoc.createdAt==='2026-12-15T08:30:42.123Z','backup v2 timestamp');
+  check(backupLogic.backupFilename(backupDoc)==='pinyin-backup-2026-12-15T08-30-42-123Z.json','portable timestamped filename');
+  check(JSON.stringify(backupLogic.parseBackup(JSON.stringify(backupDoc),byS).preferences)===JSON.stringify(fullPreferences),'all 1644 exact pairs roundtrip');
+  const v1={kind:'pvt-pinyin-backup',version:1,preferences:{source:'human',speed:'1',syllable:null,favorites:['ma','ni','ma']}};
+  const legacyBackup=backupLogic.parseBackup('\uFEFF'+JSON.stringify(v1),byS);
+  check(legacyBackup.version===1&&legacyBackup.createdAt===null&&legacyBackup.preferences.favorites.join()==='ma:1,ni:1','BOM and old v1 migration deduplicated');
+  const partial={kind:'pvt-pinyin-backup',version:2,preferences:{source:'human',speed:'0.8',syllable:'ma',favorites:['ma:3','ni:2','ma:3']}};
+  const parsedBackup=backupLogic.parseBackup(JSON.stringify(partial),byS);
+  check(parsedBackup.preferences.favorites.join()==='ma:3,ni:2','v2 duplicate pairs removed');
+  check(JSON.stringify(backupLogic.backupSummary(parsedBackup,new Set(['ma:3','ma:4'])))===JSON.stringify({total:2,added:1,overlap:1,merged:3}),'preview exact pair overlap preserves other tones');
+  check(backupLogic.backupConfirmation(legacyBackup,new Set()).includes('thanh 1'),'legacy migration explained');
+  check(!backupLogic.backupConfirmation(parsedBackup,new Set()).includes('Bản sao lưu v1'),'v2 omits legacy warning');
+  for(const broken of ['{broken','null',JSON.stringify({...partial,kind:'other'}),JSON.stringify({...partial,version:3}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['ma:5']}}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['bogus:1']}}),JSON.stringify({...partial,preferences:{...partial.preferences,speed:'0.5'}}),JSON.stringify({...partial,preferences:{...partial.preferences,syllable:'bogus'}}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:Array(1645).fill('ma:3')}})]){
+    let rejected=false;try{backupLogic.parseBackup(broken,byS)}catch(_){rejected=true}
+    check(rejected,'invalid backup rejected without repair');
+  }
+  const importRig=new Function('byS',`
+    const favorites=new Set(['ma:3','ma:4']),pendingFavorites=new Map(),nodes=new Map(),events=[];
+    let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',initialFilter='',quiz=null,accepted=true,persist=true,resolveRead;
+    const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
+    function cancel(){events.push('cancel')}
+    function syncStoredFavorites(){return false}
+    function refreshFavoriteDisplay(){}
+    function savePreferences(){events.push('save');return persist}
+    function render(){events.push('render')}
+    const window={confirm(message){events.push(message);return accepted}};
+    ${helper}
+    ${take('function sanitizePreferences(','function readPreferences(')}
+    ${take('const BACKUP_KIND=','const tones=[1,2,3,4],missingHuman')}
+    return {importBackup,$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},state:()=>({selected,lastStudied,tone,favoritesOnly,view,initialFilter,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
+  `)(byS);
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
     let raw=globalThis.JSON.stringify({favorites:['ma:3']}),fail=false,refreshes=0,reads=0,parses=0;
@@ -526,6 +560,35 @@ function runRegression(app,dataCode,html,sw){
     return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),finish(ok){const r=resolver;resolver=null;r(ok)}};
   `)(rows,missing);
   return (async()=>{
+    const originalImportState=JSON.stringify(importRig.state()),originalKeys=[...importRig.favorites].join();
+    const backupText=JSON.stringify(partial),backupFile={size:backupText.length,text:async()=>backupText};
+    await importRig.importBackup({size:0,text:async()=>{throw Error('must not read')}});
+    check(importRig.$('backupStatus').textContent.includes('trống')&&importRig.events.length===0,'empty file rejected before reading');
+    await importRig.importBackup({size:65537,text:async()=>{throw Error('must not read')}});
+    check(importRig.$('backupStatus').textContent.includes('64 KB')&&importRig.events.length===0,'oversized file rejected before reading');
+    await importRig.importBackup({size:50,text:async()=>{throw Error('read failed')}});
+    check(importRig.$('backupStatus').textContent.includes('Không đọc')&&!importRig.state().busy,'read failure unlocks controls');
+    await importRig.importBackup({size:3,text:async()=>'{x}'});
+    check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&importRig.events.length===0,'invalid file leaves learning state unchanged');
+    importRig.accept(false);
+    const held=importRig.importBackup(importRig.held());
+    check(importRig.state().busy&&importRig.$('exportBackup').disabled&&importRig.$('importBackup').disabled,'reading locks backup controls');
+    await importRig.importBackup(backupFile);
+    check(importRig.events.length===0,'duplicate import blocked while reading');
+    importRig.release(backupText);await held;
+    check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&!importRig.$('importBackup').disabled&&importRig.events.length===1,'cancelled restore makes no changes');
+    importRig.accept(true);importRig.quiz({});
+    await importRig.importBackup(backupFile);
+    check(importRig.events.length===1&&importRig.$('backupStatus').textContent.includes('đóng bài kiểm tra'),'active quiz prevents restoration');
+    importRig.quiz(null);importRig.persist(false);
+    await importRig.importBackup(backupFile);
+    check(importRig.favorites.size===3&&importRig.favorites.has('ma:4')&&importRig.pendingFavorites.get('ni:2')===true,'merge preserves local exact pairs even on quota failure');
+    check(importRig.$('backupStatus').classList.error&&importRig.$('backupStatus').textContent.includes('chưa lưu được'),'quota failure clearly reported');
+    check(importRig.state().selected===null&&importRig.state().tone===1&&importRig.state().view==='matrix'&&importRig.$('status').hidden,'restore resets selection without autoplay');
+    importRig.persist(true);
+    await importRig.importBackup(backupFile);
+    check(importRig.favorites.size===3&&importRig.$('backupStatus').textContent.includes('Thêm 0')&&importRig.$('backupStatus').textContent.includes('bỏ qua 2'),'repeat import idempotent');
+    check(!importRig.$('backupStatus').classList.error&&!importRig.state().busy,'successful restore unlocks buttons');
     const firstDecode=cacheRig.decode(0),sameDecode=cacheRig.decode(0);
     check(firstDecode===sameDecode&&cacheRig.decoding.size===1,'coalesce pending group decode');
     const otherDecodes=[1,2,3,4].map(g=>cacheRig.decode(g));

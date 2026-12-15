@@ -185,6 +185,45 @@ async function main(){
     for(const s of dialogStyles)assert.deepEqual(s,listenStyle,'quiz actions match Listen');
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
     await evaluate(()=>document.querySelector('#quizClose').click());
+    // Round-trip the file chooser handler and actual browser download.
+    await evaluate(()=>document.querySelector('#settingsToggle').click());
+    const uploadBackup=async(doc,accept=true)=>{
+      await evaluate((content,yes)=>{
+        window.__backupConfirmMessage='';
+        window.__originalConfirm??=window.confirm;
+        window.confirm=message=>{window.__backupConfirmMessage=message;return yes};
+        const input=document.querySelector('#backupFile'),dt=new DataTransfer();
+        dt.items.add(new File([content],'test-backup.json',{type:'application/json'}));
+        input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+      },typeof doc==='string'?doc:JSON.stringify(doc),accept);
+      await until(()=>evaluate(()=>!document.querySelector('#importBackup').disabled&&!document.querySelector('#backupStatus').hidden&&!document.querySelector('#backupStatus').textContent.includes('Đang kiểm tra')),'backup import settled');
+      return evaluate(()=>({message:document.querySelector('#backupStatus').textContent,preview:window.__backupConfirmMessage,count:document.querySelector('#viewSelect').options[2].textContent,hidden:document.querySelector('#player').hidden}));
+    };
+    const backupV2={kind:'pvt-pinyin-backup',version:2,preferences:{source:'human',speed:'1',syllable:'ma',favorites:['ma:3','ni:2','ma:3']}};
+    let imported=await uploadBackup(backupV2);
+    assert(imported.count==='Âm khó (2)'&&imported.hidden&&imported.preview.includes('Thêm mới: 2')&&imported.message.includes('Tổng: 2'),'v2 restore deduplicates and does not auto-select');
+    imported=await uploadBackup(backupV2);
+    assert(imported.count==='Âm khó (2)'&&imported.preview.includes('Đã có: 2')&&imported.message.includes('Thêm 0'),'repeated import does not duplicate pairs');
+    const backupV1={kind:'pvt-pinyin-backup',version:1,preferences:{source:'human',speed:'1',syllable:'ni',favorites:['ma']}};
+    imported=await uploadBackup(backupV1,false);
+    assert(imported.count==='Âm khó (2)'&&imported.message.includes('hủy')&&imported.preview.includes('thanh 1'),'cancel leaves exact pairs unchanged');
+    imported=await uploadBackup('{invalid');
+    assert(imported.count==='Âm khó (2)'&&imported.message.includes('không hợp lệ')&&!imported.preview,'invalid file never requests confirmation');
+    imported=await uploadBackup(backupV1);
+    assert(imported.count==='Âm khó (3)'&&imported.hidden,'legacy import adds tone one without removing other tones');
+    await evaluate(()=>{window.confirm=window.__originalConfirm;delete window.__originalConfirm;delete window.__backupConfirmMessage});
+    const exportDir=path.join(profile,'backup-downloads');
+    await fs.mkdir(exportDir,{recursive:true});
+    await send('Page.setDownloadBehavior',{behavior:'allow',downloadPath:exportDir});
+    await evaluate(()=>document.querySelector('#exportBackup').click());
+    const exportedName=await until(async()=>{const names=await fs.readdir(exportDir);return names.find(n=>/^pinyin-backup-.*Z\.json$/.test(n))},'timestamped JSON file downloaded');
+    const exported=JSON.parse(await fs.readFile(path.join(exportDir,exportedName),'utf8'));
+    assert.equal(exported.kind,'pvt-pinyin-backup');
+    assert.equal(exported.version,2);
+    assert(Number.isFinite(Date.parse(exported.createdAt)),'backup timestamp valid');
+    assert.deepEqual([...exported.preferences.favorites].sort(),['ma:1','ma:3','ni:2'],'actual download includes every merged exact tone');
+    assert.equal(exported.preferences.syllable,'ni','last studied position exported');
+    await evaluate(()=>document.querySelector('#settingsToggle').click());
     // Prove that both audio sources are present in Cache Storage before cutting the network.
     const cached=await evaluate(async()=>{
       const cache=await caches.open('pvt-pinyin-offline-v1');
@@ -219,7 +258,7 @@ async function main(){
     await evaluate(()=>{const source=document.querySelector('#source');source.value='offline';source.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#toneGrid button[data-tone="3"]').click()});
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'cached machine audio plays without server',40000);
     assert.deepEqual(errors,[],'uncaught browser exceptions');
-    console.log('Chromium smoke: startup, search, real human and machine media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering, navigation, cached range, concurrent downloads and offline replay passed');
+    console.log('Chromium smoke: startup, search, real human and machine media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering, navigation, backup import/export, cached range, concurrent downloads and offline replay passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();

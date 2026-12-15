@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - cải tiến sao lưu và phục hồi (2026-12-15)
+- UI-60: Sao lưu/Phục hồi giữ định dạng v2 tương thích v1/v2 cũ. Thêm createdAt tùy chọn và tên tệp theo thời điểm UTC đến mili giây. Kiểm tra tệp trống/quá lớn/lỗi đọc/JSON sai, chấp nhận BOM, không tự sửa dữ liệu sai; xem trước giọng, tốc độ, vị trí học, số âm khó duy nhất, số mới/trùng và tổng dự kiến, giải thích v1 khi cần. Gộp đúng từng thanh, giữ âm khó hiện tại, nhập lại không trùng; khóa hai nút khi đọc, không phục hồi khi quiz mở, hủy không nhập dữ liệu. Thông báo riêng dưới nút sao lưu (ẩn mặc định), không bị âm thanh ghi đè; báo rõ nếu chỉ lưu được trong phiên. Không thêm nút hoặc đổi bố cục chính; không tự phát âm sau phục hồi. Kiểm thử roundtrip 1644 cặp, lỗi tệp, quota, thao tác đồng thời; bổ sung smoke Chromium nhập và tải JSON. UI-59 Actions run 49512628816 thành công. Sao lưu không chứa audio/lịch sử quiz.
+- 10173 kiểm tra hồi quy logic/mô phỏng đạt.
+
 ## Pinyin - tải trang và audio hiệu quả hơn (2026-12-15)
 - UI-59: điều hướng thông thường dùng HTML shell đã xác minh ngay từ cache; tải lại yêu cầu revalidation vẫn kiểm tra phiên bản và hủy chờ mạng sau 3 giây nếu có shell đã lưu. Service Worker tự kiểm tra bản cập nhật theo vòng đời trình duyệt; có thể cần thêm lượt tải trang sau khi worker mới kích hoạt. Gộp các yêu cầu tải audio toàn phần tương đương đang chạy (bỏ Range/If-Range khi lấy bản đầy đủ, khóa theo URL, headers và chế độ fetch), mỗi người nhận clone độc lập; lưu cache một lần, dọn pending khi thành công/lỗi, vẫn phát nếu ghi cache thất bại. Tôn trọng yêu cầu no-store, reload/no-cache; không trộn request khác header. Kiểm thử byte-range, lỗi quota/mạng, retry, deadline và Chromium tải đồng thời cùng MP3. UI-58 Actions run 49507235257 đã thành công, gồm reload mất mạng và hai nguồn âm thanh đã cache. Không đổi giao diện, logic ứng dụng, dữ liệu và bản in ngoài dấu phiên bản; không tải trước toàn bộ kho.
 - 10143 kiểm tra hồi quy logic/mô phỏng đạt.
