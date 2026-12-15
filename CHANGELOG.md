@@ -1,5 +1,10 @@
 # Changelog
 
+## Pinyin - bố cục in A4 (2026-12-15)
+- In toàn bộ 409 âm tiết trên một trang A4 ngang, lề 8 mm, cỡ chữ 9 pt; giữ hàng/cột thẳng và tránh tách hàng.
+- Bỏ hiệu ứng chọn, tìm kiếm, nút điều khiển trong bản in; hỗ trợ cả chế độ bảng và danh sách.
+- Kiểm tra bản dựng cục bộ từ dữ liệu đầy đủ bằng Chromium: 1 trang, đủ 409 âm tiết ở viewport desktop và mobile.
+
 ## Pinyin - điều hướng kết quả tìm kiếm (2026-12-15)
 - Dạng bảng tự cuộn ngang/dọc tới âm tiết khớp chính xác, hoặc kết quả bắt đầu bằng/có chứa từ khóa đầu tiên.
 - Giữ con trỏ trong ô tìm kiếm khi gõ; Enter chuyển focus tới kết quả và giữ chức năng phát âm khớp chính xác.
