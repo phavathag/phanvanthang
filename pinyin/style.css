@@ -1,4 +1,4 @@
-/* pvt-release:ui-107 */
+/* pvt-release:ui-108 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -854,7 +854,41 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (prefers-reduced-motion:reduce) {
   .workspace-tab,.nav,.clear,.transfer-group,.transfer-group summary { transition:none; }
 }
+/* UI-108: inline notices share one visual treatment and semantic palette.
+   Keep existing live regions mounted; an empty or hidden message draws no box. */
+@media screen {
+  :is(.status,#quizFeedback,#empty) {
+    --notice-fill:#e8f0fe; --notice-ink:#174ea6; --notice-edge:#1967d2;
+  }
+  .status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback {
+    --notice-fill:#e6f4ea; --notice-ink:#137333; --notice-edge:#188038;
+  }
+  .status.warning,#empty {
+    --notice-fill:#fef7e0; --notice-ink:#7a4f00; --notice-edge:#946200;
+  }
+  .status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback {
+    --notice-fill:#fce8e6; --notice-ink:#b3261e; --notice-edge:#d93025;
+  }
+  :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) {
+    box-sizing:border-box; min-width:0; max-width:100%;
+    padding:8px 10px; border:1px solid var(--notice-edge);
+    border-inline-start-width:3px; border-radius:9px;
+    background:var(--notice-fill); color:var(--notice-ink);
+    font-size:var(--type-sm); line-height:1.5; overflow-wrap:anywhere;
+  }
+  .workspace-top > .status { margin:0; }
+  .status:empty { margin:0; padding:0; border:0; min-height:0; }
+  #quizFeedback { min-height:calc(2.8em + 18px); }
+  #empty:not([hidden]) { margin:10px; text-align:center; }
+}
+@media screen and (max-width:360px) {
+  :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) { padding:7px 8px; }
+  #empty:not([hidden]) { margin:8px; }
+}
 @media screen and (forced-colors:active) {
+  :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) {
+    background:Canvas; color:CanvasText; border-color:CanvasText;
+  }
   .topbar,.footer { border-color:CanvasText; box-shadow:none; }
   .workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"] { border-color:Highlight; }
   .workspace-list-control:focus-within { outline:2px solid Highlight; }

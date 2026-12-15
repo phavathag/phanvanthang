@@ -99,3 +99,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-106: phân cách Header/Footer với viền và bóng hướng vào khu học; xác nhận CI.
 
 - UI-107: thống nhất phản hồi chạm và hiệu ứng bề mặt, giảm chuyển động, kiểm thử hồi quy 15 viewport.
+
+- UI-108: chuẩn hóa thông báo inline bốn màu, kiểm tra trạng thái và responsive.

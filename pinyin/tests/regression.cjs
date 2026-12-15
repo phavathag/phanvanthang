@@ -642,7 +642,7 @@ function runRegression(app,dataCode,html,sw){
     importRig.quiz(null);importRig.persist(false);
     importRig.restoreText(backupText);
     check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&JSON.stringify(importRig.stored())===originalStored&&importRig.pendingFavorites.has('ma:4'),'quota failure leaves all state and pending edits unchanged');
-    check(importRig.$('transferStatus').classList.error&&importRig.$('transferStatus').textContent.includes('Chưa phục hồi'),'quota failure clearly reported');
+    check(importRig.$('transferStatus').classList.error&&!importRig.$('transferStatus').classList.success&&importRig.$('transferStatus').textContent.includes('Chưa phục hồi'),'quota failure clearly reported without success styling');
     importRig.persist(true);
     importRig.changeDuringConfirm();importRig.restoreText(backupText);
     check([...importRig.favorites].join()===originalKeys&&importRig.$('transferStatus').textContent.includes('xác nhận lại'),'concurrent write during confirmation cancels transfer');
@@ -655,7 +655,7 @@ function runRegression(app,dataCode,html,sw){
     const recoveryBefore=JSON.stringify(importRig.stored().recovery);
     check(backupLogic.readRecovery(importRig.stored(),byS).preferences.favorites.join()==='ma:3,ma:4','safety snapshot captured before overwrite');
     importRig.restoreText(backupText);
-    check(importRig.favorites.size===2&&!importRig.$('transferStatus').classList.error&&!importRig.state().busy&&JSON.stringify(importRig.stored().recovery)===recoveryBefore,'repeat import keeps useful recovery snapshot');
+    check(importRig.favorites.size===2&&!importRig.$('transferStatus').classList.error&&importRig.$('transferStatus').classList.success&&!importRig.state().busy&&JSON.stringify(importRig.stored().recovery)===recoveryBefore,'repeat import keeps useful recovery snapshot and confirms success styling');
     importRig.restoreText(recoveryBefore);
     check([...importRig.favorites].join()==='ma:3,ma:4'&&importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().selected==='ma','internal recovery snapshot remains usable');
     importRig.restoreText(backupText);

@@ -315,6 +315,27 @@ async function main(){
     assert(mItems.length>0&&mItems.every(s=>s.startsWith('m')),'only m syllables visible');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ni';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>!document.querySelector('#empty').hidden&&!document.querySelector('#groupJump').hidden&&document.querySelector('#groupJump').value==='m'),'zero search results retain group filter');
+    const noticeStyles=await evaluate(()=>{
+      const node=document.querySelector('#status'),empty=document.querySelector('#empty'),old={text:node.textContent,hidden:node.hidden,cls:node.className};
+      const read=el=>{const c=getComputedStyle(el),r=el.getBoundingClientRect();return {fill:c.backgroundColor,ink:c.color,edge:c.borderInlineStartColor,stripe:c.borderInlineStartWidth,fit:r.left>=-1&&r.right<=document.documentElement.clientWidth+1&&el.scrollWidth<=el.clientWidth+1}};
+      try{
+        const warning=read(empty);
+        node.hidden=false;node.textContent='Thông báo kiểm thử '+('âm tiết '.repeat(24))+'PVT'+('x'.repeat(150));
+        node.className='status';const info=read(node);
+        node.className='status success';const success=read(node);
+        node.className='status success error';const error=read(node);
+        node.textContent='';node.className='status';const emptyQuiet=getComputedStyle(node).paddingTop==='0px'&&getComputedStyle(node).borderTopWidth==='0px';
+        node.hidden=true;const hidden=node.getBoundingClientRect().height===0;
+        return {info,success,error,warning,emptyQuiet,hidden,live:node.getAttribute('aria-live')==='polite'};
+      }finally{node.textContent=old.text;node.hidden=old.hidden;node.className=old.cls}
+    });
+    const noticePalette={info:['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(25, 103, 210)'],success:['rgb(230, 244, 234)','rgb(19, 115, 51)','rgb(24, 128, 56)'],error:['rgb(252, 232, 230)','rgb(179, 38, 30)','rgb(217, 48, 37)'],warning:['rgb(254, 247, 224)','rgb(122, 79, 0)','rgb(148, 98, 0)']};
+    for(const [kind,colors] of Object.entries(noticePalette)){
+      const n=noticeStyles[kind];
+      assert.deepEqual([n.fill,n.ink,n.edge],colors,'notice palette '+kind);
+      assert(n.stripe==='3px'&&n.fit,'notice wraps without horizontal overflow '+kind);
+    }
+    assert(noticeStyles.emptyQuiet&&noticeStyles.hidden&&noticeStyles.live,'empty and hidden notices remain quiet; live region is preserved');
     const filterCounts=await evaluate(()=>{const f=document.querySelector('#groupJump');return {m:[...f.options].find(o=>o.value==='m').text,n:[...f.options].find(o=>o.value==='n').text,length:f.options.length}});
     assert(filterCounts.m==='m (0)'&&/^n \([1-9]\d*\)$/.test(filterCounts.n)&&filterCounts.length>20,'group labels show counts matching search, including zero');
     assert.deepEqual(await filterGroup('n'),['n'],'switching to a matching group immediately shows results');
@@ -706,10 +727,12 @@ async function main(){
     assert(transferCheck.image&&transferCheck.raw&&transferCheck.parts>1&&transferCheck.assembled&&transferCheck.rejected&&transferCheck.mixed,'QR image decode, raw encoding, multipart assembly, mixed and invalid rejection');
     await evaluate(()=>{document.querySelector('#transferReceive').open=true;const input=document.querySelector('#transferInput');input.value='PVT1.R.invalid';input.dispatchEvent(new Event('input'));document.querySelector('#transferImport').click()});
     await until(()=>evaluate(()=>document.querySelector('#transferStatus').classList.contains('error')&&!document.querySelector('#transferImport').disabled),'invalid code rejected without changing data');
+    assert(await evaluate(()=>{const n=document.querySelector('#transferStatus');return !n.classList.contains('success')&&getComputedStyle(n).color==='rgb(179, 38, 30)'}),'invalid transfer has red notice without stale success');
     assert(await evaluate(()=>document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'),'invalid transfer preserves favorites');
     await uploadBackup({...backupV4,preferences:{...backupV4.preferences,favorites:[]}});
     await evaluate(()=>{const input=document.querySelector('#transferInput');input.value=document.querySelector('#transferOutput').value;input.dispatchEvent(new Event('input'));window.confirm=()=>true;document.querySelector('#transferImport').click()});
     await until(()=>evaluate(()=>document.querySelector('#transferStatus').textContent.includes('Đã phục hồi chính xác')&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'),'transfer restores exact data without file');
+    assert(await evaluate(()=>{const n=document.querySelector('#transferStatus');return n.classList.contains('success')&&!n.classList.contains('error')&&getComputedStyle(n).color==='rgb(19, 115, 51)'}),'confirmed transfer shows green success notice');
 
     assert.equal(transferCheck.doc.kind,'pvt-pinyin-backup');
     assert.equal(transferCheck.doc.version,5);
@@ -720,6 +743,7 @@ async function main(){
       input.dispatchEvent(new Event('input'));document.querySelector('#transferImport').click();
     },transferCheck.doc);
     await until(()=>evaluate(()=>document.querySelector('#transferStatus').classList.contains('error')&&!document.querySelector('#transferGenerate').disabled),'tampered transfer rejected');
+    assert(await evaluate(()=>!document.querySelector('#transferStatus').classList.contains('success')),'new error clears prior successful transfer tone');
     assert(await evaluate(()=>document.querySelector('#speed').value==='0.65'),'corrupt transfer leaves settings unchanged');
     await send('Page.reload');
     await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='list'&&document.querySelector('#query').value==='ni'&&!document.querySelector('#player').hidden&&document.querySelector('#player').dataset.playback==='idle'),'restored workspace survives reload');

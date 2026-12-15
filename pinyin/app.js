@@ -1,4 +1,4 @@
-/* pvt-release:ui-107 */
+/* pvt-release:ui-108 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -90,7 +90,7 @@ function syncStudySettings(record){
   else if(speedChanged&&session?.kind!=='quiz')session?.clip?.setRate(Number(speed.value));
   updatePlaybackButtons();
   const node=$('settingsSaveStatus');
-  node.textContent='Đã đồng bộ cài đặt từ tab khác.';node.classList.toggle('error',false);
+  node.textContent='Đã đồng bộ cài đặt từ tab khác.';node.classList.toggle('error',false);node.classList.toggle('success',true);
 }
 function readStoredFavoriteSnapshot(raw){
   if(raw===storedFavoriteRaw)return storedFavoriteSnapshot;
@@ -307,7 +307,7 @@ function applyBackupWorkspace(p,s){
   try{render(true)}finally{restoringBackup=false}
   const scroller=$('scroller');scroller.scrollTop=s.scrollTop;scroller.scrollLeft=s.scrollLeft;
   $('status').hidden=true;$('status').textContent='';
-  const node=$('settingsSaveStatus');node.textContent='Cài đặt đã được phục hồi trên thiết bị.';node.classList.toggle('error',false);
+  const node=$('settingsSaveStatus');node.textContent='Cài đặt đã được phục hồi trên thiết bị.';node.classList.toggle('error',false);node.classList.toggle('success',true);
 }
 let backupBusy=false;
 let transferController=null;
@@ -401,7 +401,7 @@ function confirmAndRestoreBackup(doc){
   }catch(_){backupNotice('Không truy cập được bộ nhớ thiết bị. Chưa phục hồi.',true);return false}
   if(!restoreSnapshot(doc))return false;
   backupNotice('Đã phục hồi đúng bản sao lưu: '+favorites.size+' âm khó. Không gộp với dữ liệu cũ.'+
-    (doc.version<4?' Tệp cũ chỉ phục hồi các trường có sẵn.':'')+' Có bản dự phòng trên thiết bị.');
+    (doc.version<4?' Tệp cũ chỉ phục hồi các trường có sẵn.':'')+' Có bản dự phòng trên thiết bị.',false,true);
   return true;
 }
 function setBackupBusy(busy){
@@ -411,9 +411,11 @@ function setBackupBusy(busy){
   $('practiceOrderMode').disabled=busy||session?.kind==='group';
   if(!busy)scheduleAutoBackup();
 }
-function backupNotice(message,error=false){
+function backupNotice(message,error=false,success=false){
   const node=$('transferStatus');
-  node.textContent=message;node.classList.toggle('error',error);
+  node.textContent=message;
+  node.classList.toggle('error',error);
+  node.classList.toggle('success',!error&&success);
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
 const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
@@ -673,7 +675,7 @@ function toggleFavorite(){
   if(favoritesOnly)render(true);
   else updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
-  else if(!session)status(desired?'Đã đánh dấu '+display+' để ôn lại.':'Đã bỏ đánh dấu '+display+'.');
+  else if(!session)status(desired?'Đã đánh dấu '+display+' để ôn lại.':'Đã bỏ đánh dấu '+display+'.',false,false,true);
 }
 function refreshFavoriteDisplay(){
   if(favoritesOnly){
@@ -926,13 +928,14 @@ function updateDetail(){
   scheduleWorkspaceSave();
 }
 // Keep routine playback feedback in the existing player controls, not a visible text row.
-function status(s,err=false,quiet=false){
-  if(session?.kind==='quiz'){quizAudioMessage(s,err);return}
+function status(s,err=false,quiet=false,success=false){
+  if(session?.kind==='quiz'){quizAudioMessage(s,err,success);return}
   const prefix=session?.kind==='group'?'Luyện '+session.position+'/'+session.total+' · ':'';
   const node=$('status');
   node.hidden=quiet&&!err;
   node.textContent=prefix+s;
   node.classList.toggle('error',err);
+  node.classList.toggle('success',!err&&success);
 }
 
 const icons={
@@ -1285,9 +1288,11 @@ function recordQuizAnswer(q,answer){
   if(answer===t)q.correct++;else q.missed.add(favoriteKey(syllable,t));
   return true;
 }
-function quizAudioMessage(message,error=false){
-  $('quizAudioStatus').textContent=message;
-  $('quizAudioStatus').classList.toggle('error',error);
+function quizAudioMessage(message,error=false,success=false){
+  const node=$('quizAudioStatus');
+  node.textContent=message;
+  node.classList.toggle('error',error);
+  node.classList.toggle('success',!error&&success);
 }
 function renderQuiz(){
   const q=quiz;if(!q)return;
@@ -1345,7 +1350,7 @@ async function playQuizQuestion(){
   if(finished){session=null;updatePlaybackButtons()}
   if(quiz!==q||!$('quizDialog').open)return;
   q.busy=false;
-  if(ok&&finished){q.heard=true;quizAudioMessage('Đã phát xong.')}
+  if(ok&&finished){q.heard=true;quizAudioMessage('Đã phát xong.',false,true)}
   else quizAudioMessage('Chưa nghe được đầy đủ. Hãy bấm nghe lại.',true);
   renderQuiz();
 }
@@ -1368,7 +1373,7 @@ function saveMissedQuizTones(){
   for(const key of q.missed){favorites.add(key);pendingFavorites.set(key,true)}
   const saved=savePreferences();
   q.savedMissed=true;refreshFavoriteDisplay();renderQuiz();
-  quizAudioMessage(saved?'Đã gộp các âm sai vào danh sách Âm khó.':'Đã thêm trong phiên này; hãy sao lưu trước khi đóng trang.',!saved);
+  quizAudioMessage(saved?'Đã gộp các âm sai vào danh sách Âm khó.':'Đã thêm trong phiên này; hãy sao lưu trước khi đóng trang.',!saved,saved);
 }
 function endToneQuiz(){
   if(!quiz)return;
@@ -1443,6 +1448,7 @@ function settingsSaveNotice(field){
   const saved=savePreferences(),node=$('settingsSaveStatus');
   node.textContent=saved?'Đã lưu cài đặt trên thiết bị.':'Chưa lưu được cài đặt trên thiết bị. Hãy kiểm tra bộ nhớ trình duyệt.';
   node.classList.toggle('error',!saved);
+  node.classList.toggle('success',saved);
   return saved;
 }
 settings.onclick=()=>setSettingsOpen(true);

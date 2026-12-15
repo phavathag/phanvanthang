@@ -1,4 +1,4 @@
-/* pvt-release:ui-107 */
+/* pvt-release:ui-108 */
 /* Vendored QR Code Generator 2.0.4 (MIT), jsQR 1.4.0 (Apache-2.0). See QR-LICENSES.txt. */
 //---------------------------------------------------------------------
 //
@@ -12516,8 +12516,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     const output=$('transferOutput'),input=$('transferInput'),video=$('transferVideo'),canvas=$('transferQR');
     const capture=document.createElement('canvas'),ctx=capture.getContext('2d',{willReadFrequently:true});
     let sending=[],index=0,stream=null,requesting=false,cameraEpoch=0,timer=null,busy=false,partial=false;
-    function notice(text,error=false){
-      const el=$('transferStatus');el.textContent=text;el.classList.toggle('error',error);
+    function notice(text,error=false,success=false){
+      const el=$('transferStatus');el.textContent=text;
+      el.classList.toggle('error',error);
+      el.classList.toggle('success',!error&&success);
     }
     function controls(){
       $('transferGenerate').disabled=busy;
@@ -12549,7 +12551,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       const progress=rec.add(text);
       if(progress.code){
         partial=false;input.value=progress.code;rec.reset();stopCamera();
-        notice('Đã nhận đủ '+progress.total+' QR. Bấm Kiểm tra và phục hồi để xác nhận.');
+        notice('Đã nhận đủ '+progress.total+' QR. Bấm Kiểm tra và phục hồi để xác nhận.',false,true);
       }else{
         partial=true;input.value='';
         notice('Đã nhận '+progress.received+'/'+progress.total+' QR. Tiếp tục quét các mã còn thiếu.');
@@ -12602,13 +12604,13 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       try{
         const code=await encode(api.capture(),$('transferCompatible').checked);
         sending=frames(code);index=0;output.value=code;showFrame();
-        notice('Đã tạo '+sending.length+' mã QR và mã sao lưu. Chỉ chia sẻ cho thiết bị của bạn.');
+        notice('Đã tạo '+sending.length+' mã QR và mã sao lưu. Chỉ chia sẻ cho thiết bị của bạn.',false,true);
       }catch(e){clearSend();notice(e?.message||'Không tạo được mã chuyển dữ liệu.',true)}
       finally{api.setBusy(false)}
     };
     $('transferCopy').onclick=async()=>{
       if(busy||!output.value)return;
-      try{await navigator.clipboard.writeText(output.value);notice('Đã sao chép mã sao lưu.')}
+      try{await navigator.clipboard.writeText(output.value);notice('Đã sao chép mã sao lưu.',false,true)}
       catch(_){output.focus();output.select();notice('Đã chọn mã. Hãy dùng lệnh Sao chép của thiết bị.')}
     };
     $('transferPrev').onclick=()=>{if(!busy&&index>0){index--;showFrame()}};
@@ -12622,7 +12624,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       try{
         const raw=await decode(input.value),doc=api.parse(raw);
         if(doc.version!==5||!doc.state)invalid();
-        if(api.restore(doc)){input.value='';rec.reset();partial=false;notice('Đã phục hồi chính xác dữ liệu từ thiết bị khác.')}
+        if(api.restore(doc)){input.value='';rec.reset();partial=false;notice('Đã phục hồi chính xác dữ liệu từ thiết bị khác.',false,true)}
       }catch(e){notice(e?.message||'Mã sao lưu không hợp lệ.',true)}
       finally{api.setBusy(false)}
     };
