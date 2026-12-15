@@ -118,7 +118,8 @@ function playSyllable(syllable){
   const requested=queryToneForResult($('query').value,syllable);
   if(requested===null){neutralNotice();return false;}
   const available=allowedTones(syllable);
-  const nextTone=available.includes(requested)?requested:available[0];
+  const preferred=favoritesOnly&&syllable===selected&&available.includes(tone)&&parseQuery($('query').value).tone===null?tone:requested;
+  const nextTone=available.includes(preferred)?preferred:available[0];
   if(!nextTone)return false;
   play([[syllable,nextTone]]);
   return true;
@@ -145,11 +146,12 @@ const cells=buildChart();
 const cellByKey=new Map(cells.map(c=>[c.key,c]));
 const viewButtons=[...document.querySelectorAll('[data-view]')];
 const toneGrid=$('toneGrid');
-let previousSelection=null,renderedSyllable=null;
+let previousSelection=null,previousListKey=null,renderedSyllable=null;
 const listButtons=new Map();
 const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
 let view = compactScreen.matches ? 'list' : 'matrix', manualView = false;
 let lastQuery = null, lastInput = null, foundRows = data, practiceOrder = [];
+let practiceItems=[],practiceKeys=[],practiceItemByKey=new Map();
 
 let searchTarget=null;
 function findSearchTarget(q){
@@ -193,7 +195,7 @@ function jumpListMatch(focus=false){
   if(view!=='list'||!lastQuery)return;
   const target=findSearchTarget(lastQuery);
   if(!target)return;
-  const button=listButtons.get(target.cell.dataset.cell);
+  const button=findListButton(target.cell.dataset.cell);
   if(!button)return;
   button.classList.add('search-target');
   if(focus)button.focus({preventScroll:true});
@@ -210,19 +212,49 @@ function groupRows(rows){
   }
   return groups;
 }
+// A list entry has its own identity in saved-only mode, even when two tones share a syllable.
+function buildPracticeItems(order,only,saved,requested=null){
+  return order.flatMap(syllable=>only
+    ?savedTonesFor(syllable,saved,requested).map(t=>({syllable,tone:t,key:favoriteKey(syllable,t),label:mark(syllable,t)}))
+    :[{syllable,tone:null,key:syllable,label:syllable}]);
+}
+function currentItemKey(){
+  return favoritesOnly?favoriteKey(selected,tone):selected;
+}
+function findListButton(syllable){
+  if(!favoritesOnly)return listButtons.get(syllable);
+  const available=allowedTones(syllable);
+  const t=syllable===selected&&available.includes(tone)?tone:available[0];
+  return t?listButtons.get(favoriteKey(syllable,t)):null;
+}
+function syncListSelection(){
+  const key=practiceItemByKey.has(currentItemKey())?currentItemKey():null;
+  if(previousListKey===key)return;
+  const old=listButtons.get(previousListKey),current=listButtons.get(key);
+  if(old){old.classList.remove('selected');old.setAttribute('aria-pressed','false')}
+  if(current){current.classList.add('selected');current.setAttribute('aria-pressed','true')}
+  previousListKey=key;
+}
+function playPracticeItem(item){
+  if(!item)return false;
+  if(item.tone===null)return playSyllable(item.syllable);
+  if(!practiceOrder.includes(item.syllable)||!allowedTones(item.syllable).includes(item.tone))return false;
+  play([[item.syllable,item.tone]]);
+  return true;
+}
 function navigationState(order,current){
   const index=order.indexOf(current);
   return {index,previous:index>0?order[index-1]:null,next:index+1<order.length?order[index+1]:null};
 }
 function updateSyllableNav(){
-  const {index,previous,next}=navigationState(practiceOrder,selected);
+  const {index,previous,next}=navigationState(practiceKeys,currentItemKey());
   const counter=$('syllablePosition');
-  counter.textContent=(index<0?'—':index+1)+' / '+practiceOrder.length;
-  counter.setAttribute('aria-label',index<0?'Âm tiết đang chọn không nằm trong '+practiceOrder.length+' kết quả':'Âm tiết '+(index+1)+' trên '+practiceOrder.length);
-  for(const [id,target,label] of [['prevSyllable',previous,'Âm tiết trước'],['nextSyllable',next,'Âm tiết sau']]){
-    const b=$(id);
-    b.disabled=!target;
-    b.setAttribute('aria-label',target?label+': '+target:label);
+  counter.textContent=(index<0?'—':index+1)+' / '+practiceKeys.length;
+  counter.setAttribute('aria-label',index<0?'Âm đang chọn không nằm trong '+practiceKeys.length+' kết quả':'Âm '+(index+1)+' trên '+practiceKeys.length);
+  for(const [id,key,label] of [['prevSyllable',previous,'Âm trước'],['nextSyllable',next,'Âm sau']]){
+    const b=$(id),item=practiceItemByKey.get(key);
+    b.disabled=!item;
+    b.setAttribute('aria-label',item?label+': '+item.label:label);
   }
 }
 function revealSyllable(s){
@@ -230,7 +262,7 @@ function revealSyllable(s){
     const target=cellByKey.get(norm(s));
     if(target&&!$('chart').hidden)scrollMatrixTo(target);
   }else{
-    const button=listButtons.get(s);
+    const button=findListButton(s);
     if(button){
       const header=button.closest('.syllable-group').querySelector('.group-title');
       scrollListTo(button,header.getBoundingClientRect().height+6);
@@ -238,10 +270,9 @@ function revealSyllable(s){
   }
 }
 function stepSyllable(direction){
-  const {previous,next}=navigationState(practiceOrder,selected);
-  const target=direction<0?previous:next;
-  if(!target)return;
-  if(playSyllable(target))revealSyllable(target);
+  const {previous,next}=navigationState(practiceKeys,currentItemKey());
+  const item=practiceItemByKey.get(direction<0?previous:next);
+  if(playPracticeItem(item))revealSyllable(item.syllable);
 }
 
 // A query or saved-only filter defines the scope; otherwise use the selected initial.
@@ -306,6 +337,8 @@ function toggleFavorite(){
 function toggleFavoriteFilter(){
   stopGroupForFilter();
   favoritesOnly=!favoritesOnly;
+  // Open the complete saved list, rather than silently carrying over a search.
+  if(favoritesOnly)$('query').value='';
   render(true);
   if(!session)status(favoritesOnly?'Đang hiển thị các âm khó đã đánh dấu.':'Đã trở về toàn bộ âm tiết.');
 }
@@ -314,11 +347,16 @@ function updateView(){
   const groups=groupRows(foundRows);
   const available=initials.filter(i=>groups.has(i));
   practiceOrder=available.flatMap(i=>groups.get(i));
+  const requested=parseQuery($('query').value).tone;
+  const groupItems=new Map(available.map(i=>[i,buildPracticeItems(groups.get(i),favoritesOnly,favorites,requested)]));
+  practiceItems=available.flatMap(i=>groupItems.get(i));
+  practiceKeys=practiceItems.map(item=>item.key);
+  practiceItemByKey=new Map(practiceItems.map(item=>[item.key,item]));
   updateSyllableNav();
   updateGroupControls();
   updateFavoriteControls();
   viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  $('chartHint').textContent=favoritesOnly?foundRows.reduce((n,r)=>n+allowedTones(r[2]).length,0)+' âm khó':lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
+  $('chartHint').textContent=favoritesOnly?(practiceItems.length===favorites.size?practiceItems.length:practiceItems.length+' / '+favorites.size)+' âm khó':lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
   list.hidden=view!=='list'||foundRows.length===0;
@@ -327,18 +365,21 @@ function updateView(){
   const jump=$('groupJump');
   jump.hidden=true;
   listButtons.clear();
+  previousListKey=null;
   if(view==='list'){
     const titleOf=i=>i==='∅'?'Không thanh mẫu':i;
-    jump.replaceChildren(new Option('Đến nhóm thanh mẫu',''),...available.map(i=>new Option(titleOf(i)+' · '+groups.get(i).length+' âm tiết',i)));
+    jump.replaceChildren(new Option('Đến nhóm thanh mẫu',''),...available.map(i=>new Option(titleOf(i)+' · '+groupItems.get(i).length+(favoritesOnly?' âm khó':' âm tiết'),i)));
     jump.value='';
     jump.hidden=available.length<2;
     list.innerHTML=available.map(i=>{
       const title=titleOf(i);
-      return '<section class="syllable-group" data-initial="'+i+'"><h2 class="group-title" tabindex="-1">'+title+'</h2><div class="group-grid">'+groups.get(i).map(s=>
-        '<button type="button" class="mobile-syllable'+(s===selected?' selected':'')+'" data-cell="'+s+'" data-s="'+s+'" aria-pressed="'+(s===selected)+'" aria-label="Nghe '+s+'">'+s+'</button>'
-      ).join('')+'</div></section>';
+      return '<section class="syllable-group" data-initial="'+i+'"><h2 class="group-title" tabindex="-1">'+title+'</h2><div class="group-grid">'+groupItems.get(i).map(item=>{
+        const active=item.key===currentItemKey();
+        return '<button type="button" class="mobile-syllable'+(active?' selected':'')+'" data-cell="'+item.syllable+'" data-s="'+item.syllable+'" data-key="'+item.key+'"'+(item.tone===null?'':' data-saved-tone="'+item.tone+'"')+' aria-pressed="'+active+'" aria-label="Nghe '+item.label+'">'+item.label+'</button>';
+      }).join('')+'</div></section>';
     }).join('');
-    for(const b of list.querySelectorAll('button[data-s]'))listButtons.set(b.dataset.s,b);
+    for(const b of list.querySelectorAll('button[data-s]'))listButtons.set(b.dataset.key,b);
+    syncListSelection();
   }else list.innerHTML='';
   // A query in matrix view jumps to its best match instead of resetting to the origin.
   if(!jumpToMatch()){
@@ -374,6 +415,14 @@ function render(force=false){
     cell.classList.toggle('hit',Boolean(q)&&hit);
     cell.classList.toggle('dim',!hit);
     button.disabled=!hit;
+    // Keep the matrix's original print text; only the interactive label changes.
+    const syllable=cell.dataset.cell;
+    const savedLabels=favoritesOnly&&hit?savedTonesFor(syllable,favorites,requested).map(t=>mark(syllable,t)):[];
+    const label=savedLabels.length?savedLabels.join(' · '):syllable;
+    if(button.textContent!==label)button.textContent=label;
+    button.title='Nghe '+label;
+    button.setAttribute('aria-label','Nghe '+label);
+    button.toggleAttribute('data-saved-label',savedLabels.length>0);
   }
   if(session&&(!included.has(selected)||!allowedTones(selected).includes(tone)||favoritesOnly&&session.kind==='all')){cancel();status('Đã dừng phát vì thay đổi phạm vi ôn tập.')}
   const next=chooseVisibleSelection(selected,visible,findSearchTarget(q)?.cell.dataset.cell);
@@ -408,16 +457,15 @@ function updateDetail(){
     b.disabled=!enabled;
     b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
   });
-  if(previousSelection!==selected){
-    if(previousSelection){const old=cellByKey.get(previousSelection);old?.cell.classList.toggle('selected',false);old?.button.setAttribute('aria-pressed','false')}
-    const current=cellByKey.get(selected);
+  const matrixSelection=available?selected:null;
+  if(previousSelection!==matrixSelection){
+    if(previousSelection){const old=cellByKey.get(norm(previousSelection));old?.cell.classList.toggle('selected',false);old?.button.setAttribute('aria-pressed','false')}
+    const current=matrixSelection?cellByKey.get(norm(matrixSelection)):null;
     current?.cell.classList.toggle('selected',true);current?.button.setAttribute('aria-pressed','true');
-    const oldList=listButtons.get(previousSelection),currentList=listButtons.get(selected);
-    if(oldList){oldList.classList.remove('selected');oldList.setAttribute('aria-pressed','false')}
-    if(currentList){currentList.classList.add('selected');currentList.setAttribute('aria-pressed','true')}
-    previousSelection=selected;
-    savePreferences();
+    previousSelection=matrixSelection;
+    if(matrixSelection)savePreferences();
   }
+  syncListSelection();
   updateGroupControls();
   updateFavoriteControls();
 }
@@ -620,7 +668,7 @@ async function one(syllable,t,s){
   if(selected!==syllable||tone!==t){
     const changed=selected!==syllable;
     selected=syllable;tone=t;updateDetail();
-    if(changed&&s.kind==='group')revealSyllable(syllable);
+    if(s.kind==='group'&&(changed||favoritesOnly)||s.kind==='all'&&favoritesOnly)revealSyllable(syllable);
   }
   const display=mark(syllable,t),key=syllable.replace(/ü/g,'v')+t;
   const human=$('source').value==='human',onlyHuman=humanOnly.has(syllable);let ok=false;
@@ -652,7 +700,7 @@ async function play(seq,kind='single'){
   selected=first;tone=firstTone;updateDetail();
   const s={kind,state:'playing',audible:false,clip:null,clipLabel:'',waiters:[],position:1,completed:0,total:seq.length,query:kind==='group'?$('query').value:''};
   session=s;updatePlaybackButtons();
-  if(kind==='group')revealSyllable(selected);
+  if(kind==='group'||favoritesOnly)revealSyllable(selected);
   status('Đang chuẩn bị: '+mark(selected,tone)+' …');
   // Start the first clip in the original tap, before any asynchronous wait, where possible.
   try{getCtx()}catch(_){}
@@ -705,7 +753,8 @@ function neutralNotice(){
 $('scroller').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');
   if(!b||b.disabled)return;
-  if(playSyllable(b.dataset.s)&&compactScreen.matches&&document.activeElement===$('query'))$('query').blur();
+  const played=b.dataset.savedTone?playPracticeItem(practiceItemByKey.get(b.dataset.key)):playSyllable(b.dataset.s);
+  if(played&&compactScreen.matches&&document.activeElement===$('query'))$('query').blur();
 });
 toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');

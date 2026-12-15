@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - đồng bộ danh sách âm khó (2026-12-15)
+- UI-35: đồng bộ danh sách Âm khó theo từng tổ hợp âm tiết/thanh. Mỗi thanh đã lưu có một ô có dấu và khóa riêng, số thứ tự/nút trước-sau, trạng thái chọn và lượt ôn sử dụng cùng thứ tự. Bảng gom các thanh đã lưu vào ô âm tiết (bấm nghe thanh đang chọn nếu phù hợp hoặc thanh lưu đầu tiên); bản in vẫn dùng âm tiết gốc. Khi mở Âm khó, xóa truy vấn cũ để hiện toàn bộ danh sách; tìm kiếm trong bộ lọc hiển thị số phù hợp/tổng. Bỏ đánh dấu cập nhật ngay danh sách, số đếm và lựa chọn. Giữ khóa lưu v2, JSON v2 và dữ liệu đã lưu; không sửa âm thanh, bản in hoặc tài nguyên offline.
+- Đồng bộ shell ui-35; 41121 assertion đạt trên dữ liệu và mô phỏng DOM, chưa nghiệm thu thiết bị thật.
+
 ## Pinyin - sửa đánh dấu âm khó theo từng thanh (2026-12-15)
 - UI-34: sửa nguyên nhân gốc của việc mọi thanh cùng được đánh dấu: lưu Âm khó bằng khóa âm tiết + số thanh (ma:1…ma:4), không còn lưu chung âm tiết. Ngôi sao chỉ đổi màu với thanh đang luyện. Bộ lọc, nút nghe lại/nghe các thanh đã lưu và ôn âm khó chỉ phát tổ hợp đã đánh dấu; tìm kiếm có số/dấu thanh lọc đúng tổ hợp. Tùy chọn dùng khóa localStorage v2, giữ nguyên khóa v1; dữ liệu v1 không có số thanh nên chuyển từng âm cũ về thanh 1, không đánh dấu cả bốn. Sao lưu JSON v2, đọc được cả v1 (chuyển về thanh 1), gộp theo từng thanh. Giữ nguyên CSS, nguồn âm thanh, icon offline và bản in.
 - Đồng bộ shell ui-34; 16467 assertion đạt trên dữ liệu và DOM mô phỏng, chưa nghiệm thu trực quan.

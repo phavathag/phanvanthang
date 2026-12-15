@@ -27,3 +27,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-32: sao lưu/phục hồi JSON cục bộ, đồng bộ phạm vi trình phát và trạng thái loa, tiến độ luyện; cần nghiệm thu trình duyệt và thao tác tệp trên iOS/Android.
 - UI-33: tách màu ngôi sao, bộ lọc và trạng thái chọn thanh; kiểm tra hồi quy đánh dấu/lọc, cần nghiệm thu trực quan.
 - UI-34: sửa khóa Âm khó theo thanh, di chuyển dữ liệu cũ và kiểm tra hồi quy phát trong bộ lọc; cần nghiệm thu trình duyệt thật.
+- UI-35: danh sách/điều hướng/đếm Âm khó theo từng thanh, đồng bộ trạng thái và lọc; cần nghiệm thu trình duyệt/mobile.
