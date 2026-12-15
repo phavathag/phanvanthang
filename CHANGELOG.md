@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - căn loa ngang chữ thanh điệu
+- UI-81: loa/tạm dừng 19 px desktop, 18 px mobile, nằm cùng hàng bên phải chữ, căn giữa dọc với khoảng cách 4 px; bỏ định vị góc trên. Giữ sóng âm, trạng thái phát, ngôi sao 26 px, màu sắc, bố cục bảng và dữ liệu. Bổ sung kiểm tra kích thước/căn hàng. UI-80 Actions 49557658624 đã đạt.
+
 ## Pinyin - tăng kích thước biểu tượng và đồng bộ màu ôn tập
 - UI-80: loa/tạm dừng 16 px desktop, 15 px mobile; sao 26 px, giữ vùng bấm 44 px không khung. Danh sách và Âm khó dùng nền xanh lá cho ô đang chọn như thanh điệu, hover đồng bộ; bỏ màu đào cũ trong Pinyin. Giữ nền bảng trắng, màu vận mẫu/thanh mẫu, hiệu ứng và dữ liệu. Thêm kiểm tra kích thước biểu tượng và màu ôn tập. UI-79 Actions 49557062405 đã đạt.
 

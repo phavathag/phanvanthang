@@ -181,13 +181,13 @@ async function main(){
         const speaker=['playing','paused'].map(state=>{
           player.dataset.playback=state;
           const c=getComputedStyle(button,'::after');
-          return [c.width,c.height];
+          return [c.width,c.height,c.position,c.alignSelf,c.flexShrink];
         });
         const star=getComputedStyle(document.querySelector('#favoriteToggle svg'));
         return {speaker,star:[star.width,star.height]};
       }finally{player.dataset.playback=previous}
     });
-    assert.deepEqual(await iconSizes(),{speaker:[['15px','15px'],['15px','15px']],star:['26px','26px']},'mobile playback and star icons are enlarged');
+    assert.deepEqual(await iconSizes(),{speaker:[['18px','18px','static','center','0'],['18px','18px','static','center','0']],star:['26px','26px']},'mobile playback and star icons are enlarged');
     const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
     const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
     assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
@@ -290,7 +290,7 @@ async function main(){
         stable:before.width===after.width&&before.height===after.height};
     });
     assert.deepEqual(matrixPulse,{first:true,repeated:true,oldCleared:true,next:true,white:true,stable:true},'matrix pulse repeats cleanly, stays white and preserves cell size');
-    assert.deepEqual(await iconSizes(),{speaker:[['16px','16px'],['16px','16px']],star:['26px','26px']},'desktop playback and star icons are enlarged');
+    assert.deepEqual(await iconSizes(),{speaker:[['19px','19px','static','center','0'],['19px','19px','static','center','0']],star:['26px','26px']},'desktop playback and star icons are enlarged');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#quizOpen').click());
     assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
