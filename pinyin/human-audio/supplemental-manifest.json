@@ -1,0 +1,17 @@
+{
+  "files": {
+    "cmn-ju4.mp3": {
+      "source": "https://github.com/hugolpz/audio-cmn",
+      "revision": "3b48e380c5eb5d23c1d3d815d52c182a812c81c8",
+      "source_path": "64k/hsk/cmn-具.mp3",
+      "pinyin": "jù",
+      "speaker": "Yue Tan",
+      "credit": "Yue Tan, Nicolas Vion, Hugo Pierre Lopez",
+      "license": "CC-BY-SA-4.0",
+      "bytes": 8358,
+      "git_blob_sha1": "d211fa288139e2102a001c3a4834b625c9ccf27a",
+      "git_blob_sha256": "6154cbe7238e5cd93ba37857cf90942d0a031634c1b6af9f9bf357080f16e5f5",
+      "changes": "renamed only"
+    }
+  }
+}
