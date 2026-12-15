@@ -195,12 +195,15 @@ async function main(){
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     playerStyles.forEach(s=>checkRole(s,'listen','player control'));
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===20&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
-    assert(await evaluate(()=>{
+    const compactCurrent=()=>evaluate(()=>{
       const current=document.querySelector('.current'),text=document.querySelector('.current-text'),star=document.querySelector('#favoriteToggle');
       const t=text.getBoundingClientRect(),s=star.getBoundingClientRect(),c=current.getBoundingClientRect(),style=getComputedStyle(current);
-      const center=(c.left+c.right+parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))/2;
-      return !document.querySelector('#prevSyllable,#nextSyllable')&&Math.abs(center-(t.left+t.right)/2)<2&&Math.abs((s.left+s.right-t.left-t.right)/2)<2;
-    }),'selected syllable and star centered without arrows');
+      const center=c.left+parseFloat(style.borderLeftWidth)+parseFloat(style.paddingLeft)+(current.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))/2;
+      return !document.querySelector('#prevSyllable,#nextSyllable,.selection-meta')&&star.parentElement===current
+        &&Math.abs(center-(t.left+s.right)/2)<2&&Math.abs((s.top+s.bottom-t.top-t.bottom)/2)<2
+        &&s.left>=t.right-.5&&s.width===44&&s.height===44&&c.height<=Math.max(t.height,s.height)+2;
+    });
+    assert(await compactCurrent(),'centered compact syllable-and-star row without arrows');
     const iconSizes=()=>evaluate(()=>{
       const player=document.querySelector('#player'),button=document.querySelector('#toneGrid button[aria-pressed="true"]'),previous=player.dataset.playback;
       const center=(a,b)=>Math.abs(a-b)<1.1;
@@ -372,6 +375,11 @@ async function main(){
         }finally{tiles.forEach((b,i)=>{b.querySelector('strong').textContent=old[i][0];b.style.setProperty('--tone-label-units',old[i][1])});player.dataset.playback=savedPlayback}
       });
       assert(Object.values(layout).every(Boolean),'Pinyin responsive '+width+'x'+height+': '+JSON.stringify(layout));
+      assert(await compactCurrent(),'compact syllable and star remain balanced '+width+'x'+height);
+      assert(await evaluate(()=>{
+        const s=document.querySelector('#playScope').getBoundingClientRect(),b=document.querySelector('#playControl').getBoundingClientRect();
+        return Math.abs(s.top-b.top)<1&&Math.abs(s.bottom-b.bottom)<1&&s.right<=b.left&&s.height>=44&&b.height>=44;
+      }),'playback controls aligned '+width+'x'+height);
     }
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>document.querySelector('#quizOpen').click());

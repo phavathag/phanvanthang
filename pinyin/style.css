@@ -1,4 +1,4 @@
-/* pvt-release:ui-86 */
+/* pvt-release:ui-87 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -42,9 +42,9 @@ body:not(.has-selection) .controls { margin-bottom:0; }
 .label { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-weight: 650; font-size:var(--type-xs); color: var(--muted); }
 .label select { width: 100%; min-width: 0; padding: 8px; font-size:var(--type-body); font-weight: 500; }
 .print { white-space: nowrap; padding: 8px 14px; font-size:var(--type-sm); }
-.player { display: grid; grid-template-columns: minmax(200px,1fr) minmax(240px,1.6fr) minmax(280px,1.35fr); gap: 16px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; box-shadow: 0 2px 8px #392b2908; }
-.current { min-width: 0; text-align: center; padding-right: 14px; border-right: 1px solid var(--line); }
-.current strong { display: block; font-size: var(--type-large); line-height: 1.15; font-weight: 750; color: var(--ink); overflow-wrap: anywhere; }
+.player { display:grid; grid-template-columns:minmax(156px,.75fr) minmax(300px,1.65fr) minmax(245px,1.05fr); gap:clamp(10px,1.1vw,16px); align-items:center; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:clamp(10px,1.05vw,14px); box-shadow:0 2px 8px #392b2908; }
+.current { display:flex; justify-content:center; align-items:center; gap:4px; min-width:0; text-align:center; padding-right:10px; border-right:1px solid var(--line); }
+.current strong { display:block; font-size:var(--type-large); line-height:1.2; font-weight:750; color:var(--ink); overflow-wrap:anywhere; }
 .current small { display: block; color: var(--muted); font-size:var(--type-sm); margin-top: 4px; overflow-wrap: anywhere; }
 .tones { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; min-width: 0; }
 .tones button {
@@ -63,8 +63,7 @@ body:not(.has-selection) .controls { margin-bottom:0; }
 }
 .tones button[data-tone][aria-pressed="true"] { background:var(--learning-fill); color:var(--learning-ink); border-color:var(--learning-edge); box-shadow:inset 0 0 0 1px var(--learning-edge); }
 .actions {
-  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; align-items:center;
-  padding-bottom: 2px;
+  display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:6px; align-items:stretch;
 }
 .actions button {
   display: flex; align-items: center; justify-content: center; gap: 7px;
@@ -149,7 +148,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 @media screen and (max-width:1000px) {
-  .player { grid-template-columns: minmax(85px,.45fr) minmax(0,1fr); gap: 10px; }
+  .player { grid-template-columns:minmax(160px,.68fr) minmax(0,1.32fr); gap:10px; }
   .actions { grid-column: 1/-1; }
 }
 @media screen {
@@ -175,8 +174,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .label { font-size:var(--type-xs); gap: 3px; }
   .label select { font-size:var(--type-ui); padding: 6px 5px; }
   .print { font-size:var(--type-sm); padding: 6px 9px; }
-  .player { grid-template-columns: 1fr; padding: 8px; gap: 6px; border-radius: 12px; }
-  .current { display:block; border:0; padding:0; }
+  .player { grid-template-columns:minmax(0,1fr); padding:8px; gap:6px; border-radius:12px; }
+  .current { border:0; padding:0; gap:3px; }
   .current small { font-size:var(--type-xs); margin: 0; }
   .tones { gap: 6px; }
   .tones button { --tone-min-height:60px; --tone-pad-y:4px; --tone-stack-gap:2px; padding-inline:2px; border-radius:9px; }
@@ -241,7 +240,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .settings-card { gap:10px; padding:12px; }
   .settings-fields { grid-template-columns:minmax(0,1fr); gap:10px; }
 }
-.actions .play-scope { width:100%; font-size:var(--type-ui); padding:6px 3px; }
+.actions .play-scope { width:100%; min-width:0; min-height:46px; font-size:var(--type-ui); padding:6px 5px; }
 .view-select { font-size:var(--type-ui); }
 .group-jump { min-width:0; max-width:100%; min-height:44px; padding:6px 9px; border:1px solid #8a9a83; border-radius:9px; background:var(--paper); color:var(--ink); font-size:var(--type-ui); }
 .mobile-syllable.search-target:not(.selected) { outline:2px solid var(--learning-edge); outline-offset:-3px; background:var(--learning-hover); }
@@ -252,8 +251,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .chart-toolbar { row-gap:4px; }
 }
 
-/* Selected syllable occupies the full centered text area. */
-.current-text { min-width:0; width:100%; text-align:center; }
+/* Center the compact syllable-and-star group; long labels wrap without shrinking the star hit area. */
+.current-text { flex:0 1 auto; min-width:0; max-width:100%; text-align:center; }
 .local-icon { display:inline-block; width:18px; height:18px; vertical-align:middle; flex-shrink:0; }
 .nav .local-icon,.clear .local-icon { width:22px; height:22px; }
 /* An empty upper row collapses at rest; only the audible/paused tone opens it. */
@@ -290,10 +289,10 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 @media screen and (min-width:761px) and (max-width:1000px) and (pointer:fine) {
-  .player { grid-template-columns:minmax(220px,.75fr) minmax(0,1fr); }
+  .player { grid-template-columns:minmax(160px,.68fr) minmax(0,1.32fr); }
 }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
-  .current-text { display:flex; justify-content:center; align-items:baseline; flex-wrap:wrap; gap:2px 8px; }
+  .current-text { display:flex; justify-content:center; align-items:baseline; flex-wrap:wrap; gap:2px 7px; }
   .current-text strong { font-size:clamp(1.5rem,1.28rem + 1vw,2rem); }
 }
 @media screen and (max-width:350px) {
@@ -334,10 +333,9 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 
 /* Saved difficult syllables; SVG is embedded in the HTML. */
-.selection-meta { display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; }
 /* Keep the 44px hit area, but draw only the star. */
 .favorite-toggle {
-  display:grid; place-items:center; width:44px; height:44px; padding:0;
+  display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:0;
   border:0; border-radius:50%; background:transparent; box-shadow:none;
   color:var(--muted); -webkit-tap-highlight-color:transparent;
 }
@@ -357,10 +355,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .favorite-toggle svg { transition:none; }
   .favorite-toggle:hover:not(:disabled) svg,.favorite-toggle:active:not(:disabled) svg { transform:none; }
 }
-@media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
-  .selection-meta { gap:4px; }
-}
-
 /* Backup is part of settings; no external dependencies. */
 .backup-actions { grid-column:1/-1; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
 .backup-actions button { min-height:44px; padding:6px 12px; font-size:var(--type-sm); }
@@ -479,8 +473,13 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .settings-toggle { padding-inline:7px; }
   .settings-back { max-width:100%; }
 }
-@media screen and (min-width:1001px) {
-  .player { grid-template-columns:minmax(200px,.85fr) minmax(300px,1.55fr) minmax(260px,1.05fr); }
+@media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
+  .actions .play-scope { min-height:44px; }
+  .current-text small { font-size:var(--type-sm); }
+}
+@media screen and (max-width:360px) {
+  .current { gap:1px; }
+  .current-text { gap:1px 5px; }
 }
 @media print { .quiz-dialog,.settings-screen,.settings-screen::backdrop { display:none!important; } }
 .print-syllable { display: none; }

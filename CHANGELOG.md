@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-87 - tối ưu bố cục sau khi bỏ mũi tên
+- Đặt ngôi sao cùng hàng với âm tiết, căn giữa cụm, bỏ hàng và wrapper riêng; vùng bấm 44 px và hiệu ứng sao không đổi. Tăng không gian thanh điệu trên desktop/tablet, giảm chiều cao player mobile, cân bằng nút Nghe và phạm vi. Giữ màu, loa, dữ liệu và A4. Bổ sung kiểm tra hình học 10 viewport. UI-86 Actions 49563958034 đạt.
+
 ## UI-86 - bỏ nút trước/sau âm tiết
 - Gỡ hai mũi tên điều hướng âm tiết, dọn mã không dùng, căn giữa phần âm tiết/ngôi sao. Giữ nghe liên tục, nút chuyển QR và câu kiểm tra, các chức năng còn lại. Cập nhật kiểm thử 20 nút chức năng. UI-85 Actions 49563399811 thành công.
 
