@@ -97,7 +97,7 @@ async function main(){
     assert.equal(styles.select[0],'rgb(255, 255, 255)','select unchanged');
     assert.equal(styles.search[0],'rgb(255, 255, 255)','search unchanged');
     assert.equal(styles.page,'rgb(248, 245, 236)','warm cream page background');
-    assert.equal(styles.header,'rgb(213, 238, 244)','sky-blue table header');
+    assert.equal(styles.header,'rgb(255, 255, 255)','white table header');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
     const settingsStyles=await evaluate(()=>['#settingsClose','#print','#transferGenerate','#transferCopy','#transferImport'].map(s=>{const el=document.querySelector(s),c=getComputedStyle(el);return {id:s,disabled:el.disabled,style:[c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow],opacity:c.opacity}}));
     for(const s of settingsStyles){
@@ -198,7 +198,20 @@ async function main(){
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='matrix';v.dispatchEvent(new Event('change',{bubbles:true}))});
     await until(()=>evaluate(()=>!document.querySelector('#chart').hidden&&document.querySelectorAll('#chart button[data-s]').length===411),'desktop matrix');
     const matrixBefore=await evaluate(()=>{const c=getComputedStyle(document.querySelector('#chart button[data-s="ma"]'));return [c.backgroundColor,c.borderTopWidth]});
-    assert(['rgb(255, 255, 255)','rgb(248, 251, 245)'].includes(matrixBefore[0])&&matrixBefore[1]==='0px','matrix cells keep the grid');
+    assert.deepEqual(matrixBefore,['rgb(255, 255, 255)','0px'],'matrix cells are white without double borders');
+    const whiteMatrix=await evaluate(()=>{
+      const white=el=>getComputedStyle(el).backgroundColor==='rgb(255, 255, 255)';
+      const allWhite=[...document.querySelectorAll('#chart th,#chart td,#chart .syllable')].every(white);
+      const cell=document.querySelector('#chart td[data-cell="ma"]'),original=cell.className,button=cell.querySelector('.syllable');
+      try{
+        const states=['hit','dim','search-target','selected'].map(state=>{
+          cell.className=state;return white(cell)&&white(button);
+        });
+        const selectedEdge=getComputedStyle(button).boxShadow!=='none';
+        return {allWhite,states,selectedEdge};
+      }finally{cell.className=original}
+    });
+    assert.deepEqual(whiteMatrix,{allWhite:true,states:[true,true,true,true],selectedEdge:true},'all matrix backgrounds stay white with a visible selected edge');
     await evaluate(()=>document.querySelector('#quizOpen').click());
     assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
     const dialogStyles=await evaluate(()=>['#quizClose','#quizListen'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
@@ -283,10 +296,11 @@ async function main(){
         const table=document.querySelector('#chart'),cells=[...table.querySelectorAll('.print-syllable')];
         return {visible:getComputedStyle(table).display==='table',count:cells.length,
           allVisible:cells.every(c=>getComputedStyle(c).display==='block'),
+          whiteCells:[...table.querySelectorAll('th,td')].every(c=>getComputedStyle(c).backgroundColor==='rgb(255, 255, 255)'),
           rows:table.tBodies[0].rows.length,controlsHidden:['.nav','.practice','.chart-toolbar','.syllable-list','.footer','#settingsPanel','#quizDialog'].every(hidden),
           noNote:!document.querySelector('.print-note')};
       });
-      assert.deepEqual(layout,{visible:true,count:411,allVisible:true,rows:38,controlsHidden:true,noNote:true},'print exposes complete chart and hides all non-print content');
+      assert.deepEqual(layout,{visible:true,count:411,allVisible:true,whiteCells:true,rows:38,controlsHidden:true,noNote:true},'print exposes complete chart and hides all non-print content');
       const printed=await send('Page.printToPDF',{preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
       const pages=Buffer.from(printed.data,'base64').toString('latin1').match(/\/Type\s*\/Page\b/g)||[];
       assert.equal(pages.length,1,'complete chart fits on one A4 landscape PDF page');

@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - nền trắng toàn bộ bảng (2026-12-15)
+- UI-73: bỏ nền màu tiêu đề, ô trống, hàng xen kẽ, kết quả tìm kiếm và ô đang chọn trong bảng. Chỉ dùng nền trắng, giữ lưới, chữ và viền lựa chọn/tìm kiếm. Bản in nền trắng. Không đổi các màu ngoài bảng, favicon, chức năng hoặc dữ liệu. Bổ sung kiểm tra computed style các trạng thái và bản in. UI-72 Actions run 49550277612 đã thành công.
+
 ## Nhận diện trang học và Pinyin (2026-12-15)
 - UI-72: dùng ảnh cặp đôi do chủ dự án cung cấp làm favicon WebP 64×64 cho cả hai trang; phối màu theo ảnh (kem ấm, xanh lá, xanh trời, đào, nâu; sao hổ phách). Đổi màu, không đổi bố cục/chức năng. Giữ bản in A4 và QR tương phản đen trắng. Sửa kiểm thử QR bị khóa cứng UI-70; cập nhật kiểm tra màu và khả năng giải mã favicon.
 
