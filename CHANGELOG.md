@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - luyện ngẫu nhiên và đồng bộ an toàn hơn (2026-12-15)
+- UI-38: thêm nút Trộn cho luyện nghe liên tục theo nhóm, kết quả hoặc Âm khó. Xáo trộn bản sao của hàng đợi, không lặp tổ hợp trong một lượt, không đổi danh sách hiển thị; khóa nút khi đang phát/tạm dừng và giữ hàng đợi khi tiếp tục. Nhập riêng số thanh 1–4 áp dụng cho âm đang chọn/nhóm khi luyện; không thay thanh nhẹ bằng thanh khác. Đọc và gộp thay đổi từ tab khác trước mỗi lần ghi tùy chọn, giữ thao tác chưa lưu và thử ghi lại khi trở về trang; tránh thêm lại âm khó đã bị tab khác bỏ trong danh sách cũ. Giữ localStorage/JSON v2, âm thanh, icon offline và CSS in.
+- Đồng bộ shell ui-38; 7825 assertion đạt trên dữ liệu và mô phỏng, chưa nghiệm thu trình duyệt thật.
+
 ## Pinyin UI-37 (2026-12-15)
 - UI-37: giữ các thay đổi Âm khó chưa ghi được vào localStorage và gộp chúng khi đọc dữ liệu từ tab khác; xóa hàng đợi sau khi lưu thành công. Thêm Hoàn tác cho lần bỏ đánh dấu gần nhất trong phiên; sao lưu đọc danh sách mới nhất; cập nhật kiểu xem khi xoay màn hình trong chế độ Âm khó. Giữ schema v2, âm thanh và CSS in. Kiểm tra cú pháp và mô phỏng lỗi lưu; chưa kiểm tra trình duyệt thật.
 

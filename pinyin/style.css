@@ -321,6 +321,10 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 /* Matrix cells show the exact saved tones without changing the printable syllable. */
 td .syllable[data-saved-label] { white-space:normal; overflow-wrap:anywhere; font-size:14px; line-height:1.2; }
+/* Shuffle applies only to the next continuous session. */
+.group-actions .shuffle-practice { display:inline-flex; align-items:center; justify-content:center; gap:4px; }
+.shuffle-practice svg { flex:none; }
+.group-actions .shuffle-practice[aria-pressed="true"] { color:var(--accent-dark); border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
 .print-note,.print-syllable { display: none; }
 /* Print the complete chart on one A4 landscape sheet. */
 @page { size: A4 landscape; margin: 8mm; }

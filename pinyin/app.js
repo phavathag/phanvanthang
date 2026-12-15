@@ -39,7 +39,7 @@ const favorites=new Set(restored.favorites);
 let favoritesOnly=false;
 // Keep failed local changes until a later write succeeds; merge only those edits.
 const pendingFavorites=new Map();
-let undoFavoriteKey=null;
+let undoFavoriteKey=null,shufflePractice=false;
 let selected=restored.syllable||'ma',tone=1,ctx=null,cached=new Map(),session=null,lastSaved='';
 function currentPreferences(){
   return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:selected,favorites:[...favorites]},byS);
@@ -57,9 +57,10 @@ function syncStoredFavorites(){
     return true;
   }catch(_){return false}
 }
-function savePreferences(favoritesChanged=false){
+function savePreferences(){
   try{
-    if(!favoritesChanged&&syncStoredFavorites())queueMicrotask(refreshFavoriteDisplay);
+    // Pending edits take precedence, but incorporate other tabs before every write.
+    if(syncStoredFavorites())queueMicrotask(refreshFavoriteDisplay);
     const value=JSON.stringify(currentPreferences());
     if(value!==localStorage.getItem(PREF_KEY)){localStorage.setItem(PREF_KEY,value)}
     lastSaved=value;
@@ -109,7 +110,7 @@ async function importBackup(file){
   $('source').value=p.source;$('speed').value=p.speed;
   if(p.syllable)selected=p.syllable;
   tone=1;if(favoritesOnly)view=normalView;favoritesOnly=false;$('query').value='';
-  const saved=savePreferences(true);
+  const saved=savePreferences();
   render(true);updateDetail();revealSyllable(selected);
   status(saved?'Đã phục hồi tùy chọn và '+favorites.size+' âm khó.':'Đã phục hồi trong phiên này; trình duyệt không cho lưu dữ liệu. Hãy giữ tệp sao lưu.',!saved);
 }
@@ -128,7 +129,7 @@ const norm=s=>parseQuery(s).key;
 // A bare syllable starts at tone 1. Only explicit search notation overrides it.
 function queryToneForResult(input,syllable){
   const q=parseQuery(input);
-  if(!q.key||!norm(syllable).includes(q.key)||q.tone===null)return 1;
+  if(q.tone===null||(q.key&&!norm(syllable).includes(q.key)))return 1;
   return q.tone===0||q.tone===5?null:q.tone;
 }
 // Saved-only mode may play only the saved tones, also respecting an explicit search tone.
@@ -298,12 +299,21 @@ function stepSyllable(direction){
 }
 
 // A query or saved-only filter defines the scope; otherwise use the selected initial.
+// Fisher-Yates: shuffle a copy, keeping each syllable-tone pair exactly once.
+function shuffledSequence(sequence,random=Math.random){
+  const result=sequence.slice();
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
 function buildGroupSequence(order,rowsByS,current,query,saved=null){
   const {key,tone:requested}=parseQuery(query);
   if(requested===0||requested===5)return [];
   const initial=rowsByS.get(current)?.[0];
   const scope=key||saved?order:order.filter(s=>rowsByS.get(s)?.[0]===initial);
-  const chosenTones=key&&requested!==null?[requested]:tones;
+  const chosenTones=requested!==null?[requested]:tones;
   return scope.flatMap(s=>(saved?savedTonesFor(s,saved,requested):chosenTones).map(t=>[s,t]));
 }
 function updateGroupControls(){
@@ -316,6 +326,16 @@ function updateGroupControls(){
   const initial=byS.get(selected)?.[0];
   b.setAttribute('aria-label',running?label+' luyện liên tục':lastQuery?'Luyện liên tục các kết quả tìm kiếm':favoritesOnly?'Luyện liên tục các âm khó đã đánh dấu':'Luyện liên tục nhóm '+(initial==='∅'?'không thanh mẫu':initial));
   stop.hidden=!running;
+  const shuffle=$('shufflePractice');
+  shuffle.disabled=running||!practiceOrder.length;
+  shuffle.setAttribute('aria-pressed',String(shufflePractice));
+  shuffle.title=shufflePractice?'Đang bật trộn thứ tự':'Bật trộn thứ tự luyện nghe';
+}
+function toggleShuffle(){
+  if(session?.kind==='group'||!practiceOrder.length)return;
+  shufflePractice=!shufflePractice;
+  updateGroupControls();
+  if(!session)status(shufflePractice?'Đã bật trộn thứ tự cho lượt luyện tiếp theo.':'Đã trở về luyện theo thứ tự.');
 }
 function toggleGroup(){
   if(session?.kind==='group'){
@@ -326,7 +346,7 @@ function toggleGroup(){
   if(requested===0||requested===5){neutralNotice();return}
   const seq=buildGroupSequence(practiceOrder,byS,selected,query,favoritesOnly?favorites:null);
   if(!seq.length){status('Không có âm tiết để luyện.',true);return}
-  play(seq,'group');
+  play(shufflePractice?shuffledSequence(seq):seq,'group');
 }
 
 // A saved item is a syllable-tone pair, never an entire syllable.
@@ -350,10 +370,16 @@ function stopGroupForFilter(){
 function toggleFavorite(){
   if(!practiceOrder.includes(selected)||!allowedTones(selected).includes(tone))return;
   syncStoredFavorites();
+  // If another tab removed this item, do not accidentally re-add it from a stale review.
+  if(favoritesOnly&&!allowedTones(selected).includes(tone)){
+    refreshFavoriteDisplay();
+    status('Danh sách âm khó đã được cập nhật từ tab khác.');
+    return;
+  }
   const key=favoriteKey(selected,tone),display=mark(selected,tone),wasSaved=favorites.has(key);
   if(wasSaved){favorites.delete(key);undoFavoriteKey=key}else favorites.add(key);
   pendingFavorites.set(key,!wasSaved);
-  const saved=savePreferences(true);
+  const saved=savePreferences();
   if(favoritesOnly){if(session)cancel();render(true)}
   updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
@@ -364,7 +390,7 @@ function undoFavoriteRemoval(){
   syncStoredFavorites();
   const key=undoFavoriteKey;undoFavoriteKey=null;
   favorites.add(key);pendingFavorites.set(key,true);
-  const saved=savePreferences(true);
+  const saved=savePreferences();
   refreshFavoriteDisplay();
   if(!session)status(saved?'Đã khôi phục âm khó vừa bỏ.':'Đã khôi phục trong phiên này; hãy sao lưu dữ liệu.',!saved);
 }
@@ -468,7 +494,7 @@ function render(force=false){
   const next=chooseVisibleSelection(selected,visible,findSearchTarget(q)?.cell.dataset.cell);
   const changed=next!==selected;
   if(changed){selected=next;tone=queryToneForResult(value,selected)??1}
-  else if(inputChanged&&visible.length&&requested>=1&&requested<=4&&q)tone=requested;
+  else if(inputChanged&&visible.length&&requested>=1&&requested<=4)tone=requested;
   if(favoritesOnly&&visible.length){
     const available=allowedTones(selected);
     if(!available.includes(tone))tone=available[0];
@@ -805,6 +831,7 @@ $('nextSyllable').onclick=()=>stepSyllable(1);
 $('allTones').onclick=()=>toggle('all');
 $('repeat').onclick=()=>toggle('single');
 $('groupPlay').onclick=toggleGroup;
+$('shufflePractice').onclick=toggleShuffle;
 $('favoriteToggle').onclick=toggleFavorite;
 $('favoriteFilter').onclick=toggleFavoriteFilter;
 $('undoFavorite').onclick=undoFavoriteRemoval;
@@ -827,6 +854,7 @@ $('query').onkeydown=e=>{
   if(view==='list')jumpListMatch(true);else jumpToMatch(true);
   if(r)playSyllable(r[2]);
   else if(key&&foundRows.length===1)playSyllable(foundRows[0][2]);
+  else if(!key&&requested>=1&&requested<=4&&practiceOrder.includes(selected))playSyllable(selected);
 };
 $('exportBackup').onclick=exportBackup;
 $('importBackup').onclick=()=>$('backupFile').click();
@@ -840,7 +868,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.s
 window.addEventListener('storage',e=>{
   if(e.key===PREF_KEY&&syncStoredFavorites())refreshFavoriteDisplay();
 });
-window.addEventListener('pageshow',()=>{if(syncStoredFavorites())refreshFavoriteDisplay()});
+function refreshStoredPractice(){
+  if(syncStoredFavorites())refreshFavoriteDisplay();
+  if(pendingFavorites.size)savePreferences();
+}
+window.addEventListener('pageshow',refreshStoredPractice);
+window.addEventListener('focus',refreshStoredPractice);
 render();
 if(restored.syllable)revealSyllable(selected);
 
