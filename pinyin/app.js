@@ -1,4 +1,4 @@
-/* pvt-release:ui-136 */
+/* pvt-release:ui-137 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -290,7 +290,7 @@ function backupConfirmation(doc,existing){
 function snapshotWorkspace(){
   const scroller=$('scroller'),query=$('query').value,q=parseQuery(query);
   const selectedRow=byS.get(selected);
-  const visible=selectedRow&&(!q.key||parseQuery(selected).key.includes(q.key))
+  const visible=selectedRow&&(!q.key||norm(selected).includes(q.key))
     &&(!initialFilter||selectedRow[0]===initialFilter)
     &&(!favoritesOnly||(favorites.has(favoriteKey(selected,tone))&&(q.tone===null||q.tone===tone)));
   return {selected:visible?selected:null,tone:visible?tone:1,view:favoritesOnly?'favorites':view,normalView,manualView,initialFilter,
@@ -871,14 +871,14 @@ function updateView(){
 }
 function setView(next,explicit=false){
   if(!['matrix','list','favorites'].includes(next))return;
+  // Reconcile a full restore before committing any navigation, including List.
+  const generation=activeRestoreId,changedFavorites=syncStoredFavorites();
+  if(generation!==activeRestoreId){status('Dữ liệu vừa được phục hồi từ tab khác. Hãy chọn lại chế độ học.',false,false,'warning');return}
   const saved=next==='favorites',scopeChanged=saved!==favoritesOnly;
   if(explicit&&!saved)manualView=true;
-  if(!scopeChanged&&view===next)return;
-  if(saved&&favoritesOnly)return;
-  if(saved){
-    const generation=activeRestoreId;
-    syncStoredFavorites();
-    if(generation!==activeRestoreId){status('Dữ liệu vừa được phục hồi từ tab khác. Hãy chọn lại chế độ học.',false,false,'warning');return}
+  if((!scopeChanged&&view===next)||(saved&&favoritesOnly)){
+    if(changedFavorites)refreshFavoriteDisplay();
+    return;
   }
   const resetInitial=Boolean(initialFilter);
   if(scopeChanged||resetInitial)clearStudyNotice();
@@ -902,15 +902,21 @@ function setView(next,explicit=false){
     render(true);
   }else{
     updateView();
+    if(changedFavorites)refreshFavoriteDisplay();
     if(practiceOrder.includes(selected))revealSyllable(selected);
   }
 }
 function changeInitialFilter(next){
   if(next&&!allInitialGroups.has(next))return;
+  const generation=activeRestoreId,changedFavorites=syncStoredFavorites();
+  if(generation!==activeRestoreId){status('Dữ liệu vừa được phục hồi từ tab khác. Hãy chọn lại thanh mẫu.',false,false,'warning');return}
   const modeChanged=view!=='list'||favoritesOnly;
   const scopeChanged=favoritesOnly||next!==initialFilter;
   manualView=true;
-  if(!modeChanged&&!scopeChanged)return;
+  if(!modeChanged&&!scopeChanged){
+    if(changedFavorites)refreshFavoriteDisplay();
+    return;
+  }
   // Commit the destination view and scope before rendering. Do not briefly render
   // every syllable or select a different saved item while entering a group.
   if(scopeChanged&&session&&session.kind!=='quiz')cancel();
@@ -1750,8 +1756,9 @@ viewSelect.onchange=()=>{stopLearningFeedback();setView(viewSelect.value,true)};
 $('workspaceViews').addEventListener('click',e=>{
   const button=e.target.closest('button[data-view]');
   if(!button||button.hidden||button.disabled||!['matrix','list','favorites'].includes(button.dataset.view))return;
-  viewSelect.value=button.dataset.view;
-  viewSelect.onchange();
+  // The visible control requests navigation; updateView owns the backing value.
+  stopLearningFeedback();
+  setView(button.dataset.view,true);
 });
 // One shared inner highlight for action buttons and the combined navigation tabs.
 // Preserve playback transforms and quiz feedback colors.

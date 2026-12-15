@@ -84,6 +84,17 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(queryCache.queryToneForResult('mǎ','ma')===3&&queryCache.parseQuery('mǎ')===activeQuery,'tone lookup preserves active parsed query');
   check(queryCache.queryToneForResult('mǎ','ni')===1&&queryCache.parseQuery('mǎ')===activeQuery,'unrelated syllable lookup does not evict active query');
   check(order.every(s=>queryCache.norm(s)===s),'all 411 canonical syllable keys remain unchanged');
+  const snapshotRig=new Function('byS',accents+parser+`
+    let selected='ma',tone=3,view='list',normalView='list',manualView=true,initialFilter='m',favoritesOnly=true,preferredPlayScope='all';
+    const favoriteKey=(s,t)=>s+':'+t,favorites=new Set(['ma:3']),nodes={query:{value:'mǎ'},scroller:{scrollTop:12,scrollLeft:0},practiceOrderMode:{value:'ordered'}};
+    const $=id=>nodes[id];
+    ${take('function snapshotWorkspace(','function legacyWorkspace(')}
+    return {snapshotWorkspace,parseQuery,query(v){nodes.query.value=v}};
+  `)(byS);
+  const snapshotCache=snapshotRig.parseQuery('mǎ');
+  check(snapshotRig.snapshotWorkspace().selected==='ma'&&snapshotRig.parseQuery('mǎ')===snapshotCache,'backup snapshot preserves selected saved tone and active search cache');
+  snapshotRig.query('ni2');const otherSnapshotCache=snapshotRig.parseQuery('ni2');
+  check(snapshotRig.snapshotWorkspace().selected===null&&snapshotRig.parseQuery('ni2')===otherSnapshotCache,'out-of-scope backup snapshot clears selection without replacing active query cache');
   const viewItems=new Function(accents+'const tones=[1,2,3,4];'+helper+parser+take('function buildPracticeItems(','function currentItemKey(')+'return buildViewItems;')();
   const itemGroups=new Map([['m',['ma','mai']],['n',['ni']]]),itemInitials=['m','n'];
   const noList=viewItems('matrix',itemInitials,itemGroups,true,{has(){throw Error('matrix must not build list items')}},null);
@@ -150,16 +161,21 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(/id="player"[^>]* hidden>/.test(html)&&/id="status"[^>]* hidden>/.test(html),'initial HTML hides player and status');
   const viewCode=take('function setView(','function chooseVisibleSelection(');
   const viewRig=new Function(`
-    let view='matrix',normalView='matrix',favoritesOnly=false,manualView=false,session={kind:'single'},initialFilter='',activeRestoreId=null,restoreNext=false;
-    const events=[],query={value:'ma3'},$=()=>query,practiceOrder=['ma'],selected='ma';
+    let view='matrix',normalView='matrix',favoritesOnly=false,manualView=false,session={kind:'single'},initialFilter='',activeRestoreId=null,restoreNext=false,restoreSerial=0,favoritesNext=false,selected='ma',tone=3;
+    const events=[],query={value:'ma3'},$=()=>query,practiceOrder=['ma'],allInitialGroups=new Map([['m',['ma']],['n',['ni']]]),byS=new Map([['ma',['m']],['ni',['n']]]);
     function cancel(){session=null;events.push('cancel')}
-    function syncStoredFavorites(){events.push('sync');if(restoreNext){activeRestoreId='restored';view='list';normalView='list';favoritesOnly=false;initialFilter='n';query.value='ni2';session=null;restoreNext=false}}
+    function syncStoredFavorites(){
+      events.push('sync');
+      if(restoreNext){activeRestoreId='restored-'+(++restoreSerial);view='list';normalView='list';favoritesOnly=false;manualView=false;initialFilter='n';query.value='ni2';session=null;selected='ni';tone=2;restoreNext=false;return true}
+      const changed=favoritesNext;favoritesNext=false;return changed;
+    }
+    function refreshFavoriteDisplay(){events.push('refresh')}
     function render(){events.push('render')}
     function status(s){events.push(s)}function clearStudyNotice(){}
     function updateView(){events.push('view')}
     function revealSyllable(){}
     ${viewCode}
-    return {setView,events,state:()=>({view,normalView,favoritesOnly,manualView,session,query:query.value,initialFilter}),play(){session={kind:'group'}},search(q){query.value=q},filter(i){initialFilter=i},restore(){restoreNext=true}};
+    return {setView,changeInitialFilter,events,state:()=>({view,normalView,favoritesOnly,manualView,session,query:query.value,initialFilter,selected,tone}),play(){session={kind:'group'}},search(q){query.value=q},filter(i){initialFilter=i},restore(){restoreNext=true},changedFavorites(){favoritesNext=true}};
   `)();
   viewRig.setView('favorites',true);
   check(viewRig.state().favoritesOnly&&viewRig.state().view==='list'&&!viewRig.state().session&&viewRig.state().query===''&&!viewRig.state().manualView,'single selector enters saved scope and cancels');
@@ -176,6 +192,20 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(!viewRig.state().favoritesOnly&&viewRig.state().view==='list'&&viewRig.state().initialFilter===''&&viewRig.state().query==='ni2'&&!viewRig.state().session,'direct list from favorites uses all initials and retains independent search');
   viewRig.setView('matrix',true);viewRig.restore();viewRig.setView('favorites',true);
   check(!viewRig.state().favoritesOnly&&viewRig.state().view==='list'&&viewRig.state().initialFilter==='n'&&viewRig.state().query==='ni2'&&viewRig.events.at(-1).includes('phục hồi'),'entering favorites cannot overwrite a concurrently restored workspace');
+  viewRig.setView('matrix',true);viewRig.restore();viewRig.setView('list',true);
+  check(viewRig.state().view==='list'&&viewRig.state().initialFilter==='n'&&viewRig.state().query==='ni2'&&!viewRig.state().manualView&&viewRig.events.at(-1).includes('phục hồi'),'direct List navigation cannot overwrite a new restore or its automatic-view setting');
+  viewRig.restore();viewRig.setView('matrix',true);
+  check(viewRig.state().view==='list'&&viewRig.state().initialFilter==='n'&&!viewRig.state().manualView&&viewRig.events.at(-1).includes('phục hồi'),'matrix navigation also respects newly restored workspace');
+  viewRig.restore();viewRig.changeInitialFilter('m');
+  check(viewRig.state().initialFilter==='n'&&viewRig.state().query==='ni2'&&viewRig.state().selected==='ni'&&viewRig.state().tone===2&&!viewRig.state().manualView&&viewRig.events.at(-1).includes('phục hồi'),'stale group change cannot replace restored filter, selection, tone or manual view');
+  viewRig.changeInitialFilter('m');
+  check(viewRig.state().initialFilter==='m'&&viewRig.state().manualView&&viewRig.state().selected===null&&viewRig.events.at(-1)==='render','explicit retry applies requested group without selecting another syllable');
+  viewRig.setView('matrix',true);viewRig.changedFavorites();viewRig.setView('list',true);
+  check(viewRig.state().initialFilter===''&&viewRig.events.at(-1)==='refresh','normal view switch refreshes newly synced favorites without full rerender');
+  viewRig.changedFavorites();viewRig.setView('list',true);
+  check(viewRig.events.at(-1)==='refresh','same-view navigation still reconciles incoming favorites');
+  viewRig.changedFavorites();viewRig.changeInitialFilter('');
+  check(viewRig.events.at(-1)==='refresh','same-group selection still reconciles incoming favorites');
   const controls=new Function(`
     let session=null,selected='ma',preferredPlayScope='group',favoritesOnly=false,practiceOrder=['ma'],backupBusy=false;
     const tones=[1,2,3,4],missingHuman=new Set(),icons={play:'',pause:''},nodes=new Map();
