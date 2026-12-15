@@ -1,4 +1,4 @@
-/* pvt-release:ui-85 */
+/* pvt-release:ui-86 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -562,18 +562,6 @@ function playPracticeItem(item){
   play([[item.syllable,item.tone]]);
   return true;
 }
-function navigationState(order,current){
-  const index=order.indexOf(current);
-  return {index,previous:index>0?order[index-1]:null,next:index>=0&&index+1<order.length?order[index+1]:null};
-}
-function updateSyllableNav(){
-  const {previous,next}=navigationState(practiceKeys,currentItemKey());
-  for(const [id,key,label] of [['prevSyllable',previous,'Âm trước'],['nextSyllable',next,'Âm sau']]){
-    const b=$(id),item=practiceItemByKey.get(key);
-    b.disabled=!item;
-    b.setAttribute('aria-label',item?label+': '+item.label:label);
-  }
-}
 function revealSyllable(s){
   if(view==='matrix'){
     const target=cellByKey.get(norm(s));
@@ -586,12 +574,6 @@ function revealSyllable(s){
     }
   }
 }
-function stepSyllable(direction){
-  const {previous,next}=navigationState(practiceKeys,currentItemKey());
-  const item=practiceItemByKey.get(direction<0?previous:next);
-  if(playPracticeItem(item))revealSyllable(item.syllable);
-}
-
 // A query or saved-only filter defines the scope; otherwise use the selected initial.
 // Fisher-Yates: shuffle a copy, keeping each syllable-tone pair exactly once.
 function shuffledSequence(sequence,random=Math.random){
@@ -874,7 +856,6 @@ function animateLearningFeedback(button,kind){
 function updateDetail(){
   if(learningFeedback&&(learningFeedback.syllable!==selected||learningFeedback.tone!==tone))stopLearningFeedback();
   const r=byS.get(selected);
-  updateSyllableNav();
   const available=practiceOrder.includes(selected);
   $('player').hidden=!available;
   document.body.classList.toggle('has-selection',available);
@@ -1449,8 +1430,6 @@ toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');
   if(b&&!b.disabled&&selectTone(Number(b.dataset.tone)))animateLearningFeedback(b,'tone');
 });
-$('prevSyllable').onclick=()=>stepSyllable(-1);
-$('nextSyllable').onclick=()=>stepSyllable(1);
 $('playScope').onchange=()=>{changePlaybackScope($('playScope').value);pendingStudySettings.add('playScope');if(!savePreferences())status('Chưa lưu được phạm vi phát trên thiết bị.',true)};
 $('playControl').onclick=togglePlayback;
 $('quizOpen').onclick=()=>{stopLearningFeedback();startToneQuiz()};

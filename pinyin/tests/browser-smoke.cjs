@@ -99,7 +99,7 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411),'initial list');
     await until(()=>evaluate(()=>Boolean(navigator.serviceWorker.controller)),'installed service worker controls page',30000);
     assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')&&!document.querySelector('#undoFavorite')),'startup is unselected, removed controls absent');
-    assert(await evaluate(()=>document.querySelector('#prevSyllable').disabled&&document.querySelector('#nextSyllable').disabled),'startup has no enabled navigation arrows');
+    assert(await evaluate(()=>!document.querySelector('#prevSyllable,#nextSyllable,.syllable-step')),'manual previous/next arrows removed');
     const styles=await evaluate(()=>{
       const read=s=>{const el=document.querySelector(s),c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]};
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
@@ -192,9 +192,15 @@ async function main(){
     assert.deepEqual(selectedStyles[0],['rgb(225, 236, 243)','rgb(43, 76, 100)','rgb(83, 124, 152)'],'list selection uses sky blue');
     assert.deepEqual(selectedStyles[1],['rgb(225, 236, 243)','rgb(43, 76, 100)','rgb(83, 124, 152)'],'tone selection uses sky blue');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
-    const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
-    playerStyles.forEach((s,i)=>checkRole(s,i===0?'listen':'nav','player control '+i));
-    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===22&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
+    const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
+    playerStyles.forEach(s=>checkRole(s,'listen','player control'));
+    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===20&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
+    assert(await evaluate(()=>{
+      const current=document.querySelector('.current'),text=document.querySelector('.current-text'),star=document.querySelector('#favoriteToggle');
+      const t=text.getBoundingClientRect(),s=star.getBoundingClientRect(),c=current.getBoundingClientRect(),style=getComputedStyle(current);
+      const center=(c.left+c.right+parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))/2;
+      return !document.querySelector('#prevSyllable,#nextSyllable')&&Math.abs(center-(t.left+t.right)/2)<2&&Math.abs((s.left+s.right-t.left-t.right)/2)<2;
+    }),'selected syllable and star centered without arrows');
     const iconSizes=()=>evaluate(()=>{
       const player=document.querySelector('#player'),button=document.querySelector('#toneGrid button[aria-pressed="true"]'),previous=player.dataset.playback;
       const center=(a,b)=>Math.abs(a-b)<1.1;

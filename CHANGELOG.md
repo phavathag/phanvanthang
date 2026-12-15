@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-86 - bỏ nút trước/sau âm tiết
+- Gỡ hai mũi tên điều hướng âm tiết, dọn mã không dùng, căn giữa phần âm tiết/ngôi sao. Giữ nghe liên tục, nút chuyển QR và câu kiểm tra, các chức năng còn lại. Cập nhật kiểm thử 20 nút chức năng. UI-85 Actions 49563399811 thành công.
+
 ## UI-85 - căn giữa chữ khi chưa phát và tiết chế bảng màu
 - Chữ đứng chính giữa khi không có loa; ô phát/tạm dừng mở hàng loa trên chữ, căn giữa cả cụm, giữ chiều cao và chuyển tiếp 130 ms. Phối xanh dương xám, lá dịu, lavender, kem, ngọc và trung tính ít bão hòa; đồng bộ trang học. Sửa viền CSS chung ghi đè màu nút chức năng của UI-84. Bổ sung kiểm thử căn giữa ở mọi trạng thái, giữ các kiểm thử 10 viewport, A4, dữ liệu, âm thanh và QR.
 

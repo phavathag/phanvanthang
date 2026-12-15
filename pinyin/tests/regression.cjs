@@ -21,9 +21,9 @@ function runRegression(app,dataCode,html,sw){
   new Function(app);new Function(sw);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
-  check(functionTags.length===22,'22 opt-in function buttons with device transfer only');
+  check(functionTags.length===20,'20 opt-in function buttons without manual syllable arrows');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
-  for(const id of ['settingsToggle','settingsClose','print','transferGenerate','transferCopy','transferPrev','transferNext','transferCamera','transferReset','transferImport','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
+  for(const id of ['settingsToggle','settingsClose','print','transferGenerate','transferCopy','transferPrev','transferNext','transferCamera','transferReset','transferImport','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
   check(functionTags.filter(tag=>tag.includes('data-answer=')).length===4,'four quiz answer buttons styled');
   check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.replace("'button.function-button'",'').includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   check(/<dialog id="settingsPanel" class="settings-screen" aria-labelledby="settingsTitle">/.test(html)&&/<h2 id="settingsTitle">Cài đặt<\/h2>/.test(html),'dedicated settings-only dialog');
@@ -164,18 +164,7 @@ function runRegression(app,dataCode,html,sw){
   check(!html.includes('id="favoriteFilter"')&&!html.includes('id="chartHint"')&&html.includes('value="favorites"'),'no redundant filter or count');
   check(!html.includes('id="stopControl"')&&!app.includes('stopControl'),'stop button and JS removed');
   check(!html.includes('id="syllablePosition"')&&!app.includes("$('syllablePosition')"),'position counter removed');
-  const navRig=new Function(`
-    const practiceKeys=['ma:3','ni:2'],practiceItemByKey=new Map([['ma:3',{label:'mǎ'}],['ni:2',{label:'ní'}]]);
-    let key='ma:3';
-    const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{disabled:false,setAttribute(k,v){this[k]=v}});return nodes.get(id)};
-    function currentItemKey(){return key}
-    ${take('function navigationState(','function revealSyllable(')}
-    return {updateSyllableNav,$,select(k){key=k;updateSyllableNav()}};
-  `)();
-  navRig.select('ma:3');check(navRig.$('prevSyllable').disabled&&!navRig.$('nextSyllable').disabled&&navRig.$('nextSyllable')['aria-label']==='Âm sau: ní','first saved navigation without counter');
-  navRig.select('ni:2');check(!navRig.$('prevSyllable').disabled&&navRig.$('nextSyllable').disabled,'last saved navigation without counter');
-  navRig.select(null);check(navRig.$('prevSyllable').disabled&&navRig.$('nextSyllable').disabled,'no selection disables both arrows');
-  navRig.select('removed:1');check(navRig.$('prevSyllable').disabled&&navRig.$('nextSyllable').disabled,'out-of-scope selection disables both arrows');
+  check(!/id="(?:prevSyllable|nextSyllable)"/.test(html)&&!/(?:prevSyllable|nextSyllable|stepSyllable|updateSyllableNav|navigationState)/.test(app),'previous/next syllable controls and unused code removed');
   const validateQueue=new Function(take('function isPlayableSequence(','async function play(seq')+'return isPlayableSequence;')();
   const fullQueue=order.flatMap(s=>[1,2,3,4].map(t=>[s,t]));
   let lookups=0;
@@ -211,7 +200,7 @@ function runRegression(app,dataCode,html,sw){
     const cellByKey=new Map(cells.map(c=>[c.key,c]));
     function findSearchTarget(q){if(!q)return null;return cells.find(c=>c.key===q&&!c.button.disabled)||cells.find(c=>c.key.includes(q)&&!c.button.disabled)||null}
     function updateView(){practiceOrder=foundRows.map(r=>r[2])}
-    function updateSyllableNav(){}function syncListSelection(){}
+    function syncListSelection(){}
     function updatePracticeControls(){}function updatePlaybackButtons(){}
     function savePreferences(){events.push('saved:'+lastStudied);return true}
     function syncStoredFavorites(){return false}
