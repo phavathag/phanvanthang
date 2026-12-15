@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - kiểm tra nhận biết thanh điệu (2026-12-15)
+- UI-39: thêm Kiểm tra thanh điệu với tối đa 10 tổ hợp không trùng từ âm tiết đang hiển thị, thử cả bốn thanh bằng bản thu người thật có sẵn (không giới hạn thanh đã lưu, loại bốn mẫu yo chưa có). Chỉ chấm sau khi nghe thành công, không tự phát, không đổi âm đang luyện; kết quả trong phiên, có thể chủ động thêm đúng tổ hợp trả lời sai vào Âm khó. Hủy âm kiểm tra khi đóng hoặc ẩn trang. Sửa luyện chỉ theo số thanh 1–4 để dùng toàn bộ phạm vi đang hiển thị; khi bỏ số/dấu thanh trong truy vấn thường, trở về thanh 1. Thêm pinyin/tests/regression.cjs kiểm tra mã thật và controller mô phỏng, chạy bằng Node không cài thư viện. Giữ kho âm thanh, localStorage/JSON v2, icon offline và bản in.
+- Đồng bộ shell ui-39; 4544 assertion đạt trong môi trường JavaScript, chưa nghiệm thu trực quan hoặc nghe thật.
+
 ## Pinyin - luyện ngẫu nhiên và đồng bộ an toàn hơn (2026-12-15)
 - UI-38: thêm nút Trộn cho luyện nghe liên tục theo nhóm, kết quả hoặc Âm khó. Xáo trộn bản sao của hàng đợi, không lặp tổ hợp trong một lượt, không đổi danh sách hiển thị; khóa nút khi đang phát/tạm dừng và giữ hàng đợi khi tiếp tục. Nhập riêng số thanh 1–4 áp dụng cho âm đang chọn/nhóm khi luyện; không thay thanh nhẹ bằng thanh khác. Đọc và gộp thay đổi từ tab khác trước mỗi lần ghi tùy chọn, giữ thao tác chưa lưu và thử ghi lại khi trở về trang; tránh thêm lại âm khó đã bị tab khác bỏ trong danh sách cũ. Giữ localStorage/JSON v2, âm thanh, icon offline và CSS in.
 - Đồng bộ shell ui-38; 7825 assertion đạt trên dữ liệu và mô phỏng, chưa nghiệm thu trình duyệt thật.

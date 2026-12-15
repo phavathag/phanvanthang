@@ -325,6 +325,23 @@ td .syllable[data-saved-label] { white-space:normal; overflow-wrap:anywhere; fon
 .group-actions .shuffle-practice { display:inline-flex; align-items:center; justify-content:center; gap:4px; }
 .shuffle-practice svg { flex:none; }
 .group-actions .shuffle-practice[aria-pressed="true"] { color:var(--accent-dark); border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+/* Native modal isolates the listening test from the main player. */
+.quiz-dialog { box-sizing:border-box; width:min(94vw,440px); max-height:88vh; max-height:88dvh; overflow:auto; border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--paper); color:var(--ink); }
+.quiz-dialog::backdrop { background:#15233c80; }
+.quiz-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.quiz-heading h2 { margin:0; font-size:19px; }
+.quiz-dialog button { min-height:44px; padding:8px 12px; border:1px solid #b5bfd2; border-radius:9px; background:var(--pale); color:var(--accent-dark); font:inherit; font-weight:650; }
+.quiz-dialog button:disabled { opacity:.55; }
+.quiz-dialog .quiz-listen,.quiz-dialog .quiz-next,#quizSaveMissed { width:100%; }
+.quiz-listen { display:flex; justify-content:center; align-items:center; gap:8px; }
+.quiz-note,.quiz-counter { color:var(--muted); font-size:13px; line-height:1.45; }
+.quiz-counter { font-variant-numeric:tabular-nums; font-weight:650; }
+.quiz-syllable { display:block; text-align:center; font-size:clamp(26px,7vw,38px); margin:8px 0 12px; overflow-wrap:anywhere; }
+.quiz-answers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.quiz-answers .quiz-correct { background:#dcefe2; border-color:#398452; color:#235c36; opacity:1; }
+.quiz-answers .quiz-wrong { background:#fae1e2; border-color:#b35a63; color:#8d303a; opacity:1; }
+#quizFeedback { min-height:2.8em; font-size:14px; }
+@media print { .quiz-dialog { display:none!important; } }
 .print-note,.print-syllable { display: none; }
 /* Print the complete chart on one A4 landscape sheet. */
 @page { size: A4 landscape; margin: 8mm; }
