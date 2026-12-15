@@ -21,8 +21,11 @@ self.addEventListener('fetch', event => {
   if (!isPage && !isAudio && !isCore) return;
 
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    const saved = await cache.match(asset(isPage ? 'index.html' : relative));
+    let saved;
+    try {
+      const cache = await caches.open(CACHE);
+      saved = await cache.match(asset(isPage ? 'index.html' : relative));
+    } catch (_) { /* A storage error must not prevent normal online access. */ }
     // Audio bundles are immutable for this release. Prefer the verified local copy.
     if (isAudio && saved && request.cache !== 'reload') return saved;
     try {
