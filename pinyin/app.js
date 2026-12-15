@@ -1,4 +1,4 @@
-/* pvt-release:ui-109 */
+/* pvt-release:ui-110 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -675,7 +675,8 @@ function toggleFavorite(){
   if(favoritesOnly)render(true);
   else updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
-  else if(!session)status(desired?'Đã đánh dấu '+display+' để ôn lại.':'Đã bỏ đánh dấu '+display+'.',false,false,'success');
+  // Saving is an explicit user action, even during automatic pronunciation.
+  else status(desired?'Đã đánh dấu '+display+' để ôn lại.':'Đã bỏ đánh dấu '+display+'.',false,false,'success');
 }
 function refreshFavoriteDisplay(){
   if(favoritesOnly){

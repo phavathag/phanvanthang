@@ -371,7 +371,20 @@ async function main(){
     assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(232, 240, 254)',ink:'rgb(23, 78, 166)',edge:'rgb(138, 180, 248)',captionHidden:true},'all groups retain active list tab without group caption');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ＭＡ ３';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
-    await evaluate(()=>document.querySelector('#mobileMatches button[data-s="ma"]').click());
+    const firstStar=await evaluate(()=>{
+      document.querySelector('#mobileMatches button[data-s="ma"]').click();
+      const star=document.querySelector('#favoriteToggle'),notice=document.querySelector('#status');
+      const playing=Boolean(session);
+      star.click();
+      const added=star.getAttribute('aria-pressed')==='true'&&!notice.hidden&&notice.classList.contains('success')&&notice.textContent.includes('Đã đánh dấu mǎ');
+      status('Routine playback',false,true);
+      const preserved=!notice.hidden&&notice.textContent.includes('Đã đánh dấu mǎ');
+      star.click();
+      const removed=star.getAttribute('aria-pressed')==='false'&&!notice.hidden&&notice.classList.contains('success')&&notice.textContent.includes('Đã bỏ đánh dấu mǎ');
+      clearStudyNotice();
+      return {playing,added,preserved,removed};
+    });
+    assert.deepEqual(firstStar,{playing:true,added:true,preserved:true,removed:true},'first mark and unmark confirm immediately during pronunciation; quiet audio preserves notice');
     await until(()=>evaluate(()=>!document.querySelector('#player').hidden&&document.querySelector('#large').textContent==='mǎ'),'first tap selects exact tone');
     assert(await evaluate(()=>document.querySelector('#status').hidden),'normal playback does not add a text row');
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng người thật')&&document.querySelector('#player').dataset.playback==='idle'&&document.querySelector('#status').hidden&&document.querySelector('#status').getBoundingClientRect().height===0),'human clip ended',20000);

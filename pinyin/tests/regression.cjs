@@ -229,6 +229,8 @@ function runRegression(app,dataCode,html,sw){
     return {status,clearStudyNotice,node,timers,history,writes:()=>writes,session(v){session=v},expire(){for(const t of [...timers.values()])t.fn()}};
   `)();
   noticeRig.status('Saved',false,false,'success');
+  noticeRig.status('Routine audio',false,true);
+  check(noticeRig.node.textContent==='Saved'&&!noticeRig.node.hidden,'quiet playback cannot overwrite explicit success');
   check(!noticeRig.node.hidden&&noticeRig.node.classList.contains('success')&&noticeRig.timers.size===1&&[...noticeRig.timers.values()][0].ms===5000,'success notice auto-hides after five seconds');
   const stale=[...noticeRig.timers.values()][0].fn,oldWrites=noticeRig.writes();
   noticeRig.status('Saved',false,false,'success');
@@ -585,9 +587,9 @@ function runRegression(app,dataCode,html,sw){
     function savePreferences(){saves++;return !fail}
     function render(){renders++}
     function updateFavoriteControls(){updates++}
-    function status(s,err=false){messages.push([s,err])}
+    function status(s,err=false,quiet=false,level='info'){messages.push([s,err,quiet,level])}
     ${take('function toggleFavorite()','function refreshFavoriteDisplay()')}
-    return {toggleFavorite,favorites,pendingFavorites,messages,reset(keys,next,saved=false,failure=false){favorites.clear();for(const k of keys)favorites.add(k);pendingFavorites.clear();external=next;favoritesOnly=saved;fail=failure;messages.length=0;renders=saves=updates=0},restore(){externalRestore=true},state:()=>({renders,saves,updates})};
+    return {toggleFavorite,favorites,pendingFavorites,messages,reset(keys,next,saved=false,failure=false){favorites.clear();for(const k of keys)favorites.add(k);pendingFavorites.clear();external=next;favoritesOnly=saved;fail=failure;messages.length=0;renders=saves=updates=0;session=null},playback(s){session=s},restore(){externalRestore=true},state:()=>({renders,saves,updates})};
   `)();
   starRig.reset([],['ma:3','ni:2']);starRig.toggleFavorite();
   check(starRig.favorites.has('ma:3')&&starRig.favorites.has('ni:2')&&starRig.pendingFavorites.get('ma:3')===true,'stale unstarred click remains add, not remove');
@@ -601,6 +603,12 @@ function runRegression(app,dataCode,html,sw){
   check(starRig.favorites.has('ma:3')&&starRig.pendingFavorites.get('ma:3')===true&&starRig.messages[0][1],'storage failure retains change and warning');
   starRig.reset([],['ni:2']);starRig.restore();starRig.toggleFavorite();
   check([...starRig.favorites].join()==='ni:2'&&!starRig.pendingFavorites.size&&starRig.state().saves===0,'stale star click cannot overwrite a newly restored snapshot');
+  for(const kind of ['single','all','group'])for(const state of ['playing','paused']){
+    starRig.reset([],null);starRig.playback({kind,state});starRig.toggleFavorite();
+    check(starRig.favorites.has('ma:3')&&starRig.messages.length===1&&starRig.messages[0][0].includes('Đã đánh dấu')&&starRig.messages[0][3]==='success','first mark confirms during '+kind+' '+state);
+    starRig.toggleFavorite();
+    check(!starRig.favorites.has('ma:3')&&starRig.messages.length===2&&starRig.messages[1][0].includes('Đã bỏ đánh dấu')&&starRig.messages[1][3]==='success','unmark confirms during '+kind+' '+state);
+  }
   // The star's active animation belongs to one exact syllable/tone, not the shared DOM node.
   const animationRig=new Function(`
     const tones=[1,2,3,4],practiceOrder=['ma','ni'],favorites=new Set(),viewSelect={options:[{},{},{}]};
