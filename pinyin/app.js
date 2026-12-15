@@ -1,4 +1,4 @@
-/* pvt-release:ui-91 */
+/* pvt-release:ui-92 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1485,6 +1485,10 @@ function animateFunctionFeedback(button){
   functionFeedback=animation;
   animation.onfinish=()=>{if(functionFeedback===animation)functionFeedback=null};
 }
+// Mirror focus for native select pickers without changing values or stored learning state.
+const visualFieldSelector='.search,select.control,.group-jump,.transfer-code';
+document.addEventListener('focusin',e=>{if(e.target.matches?.(visualFieldSelector))e.target.setAttribute('data-field-focused','')});
+document.addEventListener('focusout',e=>{if(e.target.matches?.(visualFieldSelector))e.target.removeAttribute('data-field-focused')});
 document.addEventListener('click',e=>animateFunctionFeedback(e.target.closest?.('button.function-button')));
 const onLearningMotionChange=e=>{if(e.matches){stopLearningFeedback();stopFunctionFeedback()}};
 

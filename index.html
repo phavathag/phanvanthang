@@ -106,6 +106,88 @@ body[data-section="profile"] .eyebrow{color:var(--settings-ink)}
   select.input { appearance:auto;-webkit-appearance:auto;background-image:none;padding-inline-end:8px; }
 }
 
+
+/* UI-92 — Modern Study Workspace. Screen-only visual layer, no learning logic. */
+@media screen {
+  :root {
+    --bg:#f3f6fa; --surface:#fff; --ink:#243447; --muted:#526477; --line:#dce4ec;
+    --action:#17675f; --sage:#e3f3ed; --sky:#e2edf9; --cream:#f4ebde;
+    --review:#e7effb; --review-ink:#315d94; --exam:#eee9f7; --exam-ink:#634d89;
+    --settings:#f4ebde; --settings-ink:#705638; --shadow:0 3px 16px #24344709;
+    --section-fill:var(--sage); --section-ink:var(--action);
+  }
+  body { background:var(--bg);color:var(--ink);line-height:1.58; }
+  .header { background:#fff;border-color:var(--line);box-shadow:0 2px 12px #24344706; }
+  .header-inner { max-width:1200px;min-height:68px;padding:10px clamp(14px,3vw,32px); }
+  .brand { gap:12px; }
+  .brand img { border-radius:13px; }
+  .brand strong { letter-spacing:-.015em;font-weight:760; }
+  .version { background:#f0f4f8;color:var(--muted);border:1px solid #e4ebf2; }
+  .layout { max-width:1200px;grid-template-columns:224px minmax(0,1fr);padding:28px clamp(14px,3vw,32px) 44px;gap:clamp(18px,3vw,34px); }
+  .nav { gap:5px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:9px;box-shadow:var(--shadow); }
+  .nav a { min-height:48px;border-radius:11px;font-weight:650;line-height:1.3; }
+  .nav a[aria-current=page] { font-weight:750; }
+  .nav a:not([aria-current=page]):hover { background:#f2f6fa; }
+  h1 { font-size:clamp(1.6rem,1.16rem + 1.35vw,2.4rem);line-height:1.2;letter-spacing:-.035em;margin-bottom:14px; }
+  h2 { font-size:clamp(1.1rem,1.02rem + .45vw,1.4rem);letter-spacing:-.017em; }
+  .eyebrow { color:var(--section-ink);letter-spacing:.08em; }
+  .hero { background:linear-gradient(125deg,#e8f5f1 0%,#f4f9ff 75%);border:1px solid #d3e7e4;border-radius:22px;padding:clamp(20px,3.5vw,38px);grid-template-columns:minmax(0,1fr) clamp(95px,15vw,164px);gap:18px;box-shadow:var(--shadow); }
+  .hero h1 { margin-bottom:12px; }
+  .hero img { border-radius:18px; }
+  .hero .pill { background:#fff;color:#17675f;border:1px solid #d3e7e4; }
+  .card { border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(16px,2.1vw,24px); }
+  .stats { gap:12px; }
+  .stat { padding:16px; }
+  .stat strong { font-variant-numeric:tabular-nums; }
+  .stat small { line-height:1.35; }
+  .section-heading { align-items:center; }
+  .task { gap:13px; }
+  .task-icon,.number { background:var(--sky);border-radius:13px; }
+  .btn,.audio,.choice { border-radius:11px; }
+  .btn { padding:11px 18px;min-height:46px;font-weight:700; }
+  .btn.secondary,.btn.ghost { border-color:color-mix(in srgb,var(--section-ink) 23%,#e2e8f0); }
+  .audio { color:var(--action);background:var(--sage);border-color:#b9d8cc; }
+  .flash { border-color:var(--line);background:linear-gradient(145deg,#f9fcff,#eef7f5);border-radius:16px; }
+  body[data-section="review"] .flash { background:linear-gradient(145deg,#fff,#eef4fc); }
+  .choice { border-color:var(--line); }
+  .alert { background:#f6f3eb;border-color:#e8e0cf; }
+  .progress { height:8px;background:#e5edf0; }
+  .hero .progress { background:#fff; }
+  .input { border-radius:11px; }
+  .input:is(:focus,[data-field-focused]):not(:disabled) { border-color:var(--field-focus);background-color:var(--field-active);box-shadow:0 0 0 3px var(--field-ring),inset 0 1px 2px #24344708;outline:2px solid transparent;outline-offset:1px; }
+  button:focus-visible,a:focus-visible { outline-color:#17675f; }
+  .notice { background:#243447; }
+  footer { color:var(--muted); }
+}
+@media screen and (min-width:701px) and (max-width:850px) {
+  .layout { grid-template-columns:174px minmax(0,1fr);gap:18px; }
+}
+@media screen and (max-width:700px) {
+  .header-inner { min-height:56px;padding:8px 14px; }
+  .layout { display:block;padding:18px 14px calc(102px + env(safe-area-inset-bottom)); }
+  .nav { border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 5px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #2434470a;gap:3px; }
+  .nav a { min-height:52px;padding:5px 2px; }
+  .hero { padding:20px 16px;gap:10px;grid-template-columns:minmax(0,1fr) clamp(65px,19vw,100px);border-radius:18px; }
+  .stats { gap:8px; }
+  .stat { padding:12px 10px; }
+  .card { padding:16px; }
+}
+@media screen and (max-width:360px) {
+  .header-inner { padding-inline:10px; }
+  .layout { padding-inline:10px; }
+  .hero { padding:16px 12px;grid-template-columns:minmax(0,1fr) 60px; }
+  .stat { padding:10px 7px; }
+  .stats { gap:5px; }
+  .btn { padding-inline:12px; }
+}
+@media screen and (max-width:700px) and (orientation:landscape) and (max-height:450px) {
+  .nav a { min-height:44px; }
+  .layout { padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
+}
+@media screen and (forced-colors:active) {
+  .input:is(:focus,[data-field-focused]) { outline:2px solid Highlight; }
+}
+
 </style>
 </head>
 <body>
@@ -186,6 +268,9 @@ function render(){const r=route();document.body.dataset.section=r;nav.innerHTML=
 function speak(id){const w=lesson.words.find(x=>x.id===id);if(!w||!('speechSynthesis' in window)){notify('Thiết bị không hỗ trợ giọng đọc.');return}const voices=speechSynthesis.getVoices().filter(v=>v.localService&&/^zh[-_](CN|Hans|SG)(?:[-_]|$)/i.test(v.lang));if(!voices.length){notify('Chưa có giọng Quan thoại cục bộ. Hãy cài giọng tiếng Trung trong cài đặt thiết bị.');return}const u=new SpeechSynthesisUtterance(w.hanzi);u.voice=voices[0];u.lang=voices[0].lang;u.rate=.75;u.onerror=()=>notify('Không thể phát giọng đọc trên thiết bị.');speechSynthesis.cancel();speechSynthesis.speak(u)}
 function addSeen(w){if(!state.seen.includes(w.id))state.seen.push(w.id);if(!state.cards[w.id])state.cards[w.id]=schedule(null,false);persist()}
 main.addEventListener('click',e=>{const el=e.target.closest('[data-action]');if(!el||el.disabled)return;const a=el.dataset.action;switch(a){case 'start-learn':session={kind:'learn',step:'words',i:0};render();break;case 'prev-word':session.i--;render();break;case 'next-word':addSeen(lesson.words[session.i]);if(session.i===lesson.words.length-1)startQuiz('learn');else{session.i++;render()}break;case 'start-exam':startQuiz('exam');break;case 'answer':if(session.answer!==null)return;session.answer=Number(el.dataset.index);session.answers.push(session.answer);if(session.answer===questions[session.i].answer)session.score++;render();break;case 'next-question':if(session.answer===null)return;if(session.i===questions.length-1){state.attempts.push({time:Date.now(),score:session.score});if(session.kind==='learn'&&session.score>=5)state.completed=true;session.step='result';persist();render()}else{session.i++;session.answer=null;render()}break;case 'retry-quiz':startQuiz(session.kind);break;case 'speak':speak(el.dataset.word);break;case 'start-review':review={ids:dueWords(state).map(w=>w.id),i:0,reveal:false,free:false};render();break;case 'free-review':review={ids:[...state.seen],i:0,reveal:false,free:true};render();break;case 'reveal':review.reveal=true;render();break;case 'review-again':case 'review-good':if(!review.reveal)return;if(!review.free){const id=review.ids[review.i];state.cards[id]=schedule(state.cards[id],a==='review-good');persist()}review.i++;review.reveal=false;render();break;case 'end-review':review=null;render();break;case 'backup':{const b=new Blob([JSON.stringify({app:'phanvanthang',exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});const url=URL.createObjectURL(b);const anchor=document.createElement('a');anchor.href=url;anchor.download='pvt-backup-'+new Date().toISOString().slice(0,10)+'.json';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}case 'import':$('#import-file').click();break;case 'reset':if(confirm('Xóa toàn bộ tiến độ và cài đặt trên thiết bị này?')){state=fresh();session=null;review=null;persist();render();notify('Đã đặt lại tiến độ trong phiên.')}break;}});
+// Reflect field focus even when a native picker or embedded browser owns visual focus.
+main.addEventListener('focusin',e=>{if(e.target.matches?.('.input'))e.target.setAttribute('data-field-focused','')});
+main.addEventListener('focusout',e=>{if(e.target.matches?.('.input'))e.target.removeAttribute('data-field-focused')});
 main.addEventListener('change',async e=>{if(e.target.id==='minutes'){state.minutes=Number(e.target.value);persist()}if(e.target.id==='pinyin'){state.pinyin=e.target.checked;persist()}if(e.target.id==='import-file'){const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024)throw new Error('file too large');const data=JSON.parse(await file.text());if(data.app!=='phanvanthang'||!validateState(data.state))throw new Error('invalid data');if(confirm('Khôi phục '+data.state.seen.length+' mẫu từ đã xem? Tiến độ hiện tại sẽ bị ghi đè.')){state=data.state;session=null;review=null;await persist();render();notify('Đã nạp bản sao lưu vào phiên học.')}}catch{notify('Tệp sao lưu không hợp lệ hoặc không đọc được.')}finally{if($('#import-file'))$('#import-file').value=''}}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#main')return;session=null;review=null;render();window.scrollTo(0,0);main.focus({preventScroll:true})});
 if(!validateContent()){main.textContent='Dữ liệu bài học không hợp lệ.'}else render();

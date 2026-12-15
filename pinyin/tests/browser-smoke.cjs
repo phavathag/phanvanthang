@@ -75,6 +75,7 @@ async function main(){
     await send('Runtime.enable');
     await send('Network.enable');
     await send('Network.setCacheDisabled',{cacheDisabled:true});
+    await send('Emulation.setFocusEmulationEnabled',{enabled:true});
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     // Verify the actual home application across representative screen sizes before Pinyin startup.
     const screenSizes=[[320,568],[360,640],[390,844],[430,932],[667,375],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080]];
@@ -103,10 +104,10 @@ async function main(){
             // Wait for style/layout to settle, also on browsers that do not retain emulated motion settings across navigation.
             await new Promise(resolve=>setTimeout(resolve,220));
             const c=getComputedStyle(el),s=el.getBoundingClientRect();
-            const state={focused:document.activeElement===el,idle,background:c.backgroundColor,border:c.borderTopColor,image:c.backgroundImage,font:parseFloat(c.fontSize),width:r.width,height:r.height,afterWidth:s.width,afterHeight:s.height};
+            const state={focused:document.activeElement===el,focusMarker:el.hasAttribute('data-field-focused'),pseudo:el.matches(':focus'),documentFocus:document.hasFocus(),idle,background:c.backgroundColor,border:c.borderTopColor,image:c.backgroundImage,font:parseFloat(c.fontSize),width:r.width,height:r.height,afterWidth:s.width,afterHeight:s.height};
             el.blur();return state;
           });
-          assert(field.focused&&field.background==='rgb(238, 227, 210)'&&field.border==='rgb(138, 110, 76)'&&field.image.includes('data:image/svg+xml')&&field.font>=15.99&&Math.abs(field.width-field.afterWidth)<.5&&Math.abs(field.height-field.afterHeight)<.5&&field.height>=43.99,'home form focus stable '+width+'x'+height+': '+JSON.stringify(field));
+          assert(field.focused&&field.focusMarker&&field.background==='rgb(238, 227, 210)'&&field.border==='rgb(138, 110, 76)'&&field.image.includes('data:image/svg+xml')&&field.font>=15.99&&Math.abs(field.width-field.afterWidth)<.5&&Math.abs(field.height-field.afterHeight)<.5&&field.height>=43.99,'home form focus stable '+width+'x'+height+': '+JSON.stringify(field));
         }
       }
     }
@@ -121,7 +122,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(244, 235, 222)","rgb(112, 86, 56)","rgb(156, 133, 102)","1px","9px"],"exam":["rgb(238, 233, 243)","rgb(87, 71, 107)","rgb(139, 123, 157)","1px","9px"],"transfer":["rgb(226, 238, 235)","rgb(53, 93, 89)","rgb(107, 147, 139)","1px","9px"],"nav":["rgb(245, 243, 238)","rgb(98, 87, 82)","rgb(157, 145, 134)","1px","9px"],"listen":["rgb(228, 236, 217)","rgb(54, 90, 69)","rgb(114, 135, 101)","1px","9px"]};
+    const palettes={"settings":["rgb(244, 235, 222)","rgb(112, 86, 56)","rgb(156, 133, 102)","1px","11px"],"exam":["rgb(238, 233, 243)","rgb(87, 71, 107)","rgb(139, 123, 157)","1px","11px"],"transfer":["rgb(226, 238, 235)","rgb(53, 93, 89)","rgb(107, 147, 139)","1px","11px"],"nav":["rgb(245, 243, 238)","rgb(98, 87, 82)","rgb(157, 145, 134)","1px","11px"],"listen":["rgb(23, 103, 95)","rgb(255, 255, 255)","rgb(23, 103, 95)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false)=>{
       assert.deepEqual(style.slice(0,5),palettes[role],label+' palette');
       assert.equal(style[5]==='none',disabled,label+' shadow state');
@@ -130,7 +131,7 @@ async function main(){
     checkRole(styles.settings,'settings','settings');
     checkRole(styles.quiz,'exam','quiz entry');
     assert.equal(new Set([styles.listen[0],styles.settings[0],styles.quiz[0]]).size,3,'function roles have distinct colors');
-    assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(57, 43, 41)','rgb(137, 150, 138)','1px'],'ordinary syllable retains distinct neutral surface');
+    assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(36, 52, 71)','rgb(137, 150, 138)','1px'],'ordinary syllable retains distinct neutral surface');
     assert.deepEqual(styles.select.slice(0,3),['rgb(231, 241, 246)','rgb(43, 76, 100)','rgb(139, 169, 186)'],'view select blue pastel role');
     assert.equal(styles.search[0],'rgb(255, 255, 255)','idle search remains white');
     const fieldFeedback=await evaluate(async()=>{
@@ -139,7 +140,7 @@ async function main(){
       el.focus({preventScroll:true});
       await new Promise(resolve=>setTimeout(resolve,220));
       const focused=getComputedStyle(el),after=el.getBoundingClientRect();
-      const result={ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(71, 118, 99)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(251, 253, 251)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
+      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(23, 103, 95)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(246, 252, 250)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
@@ -154,7 +155,7 @@ async function main(){
       speed:['rgb(244, 235, 222)','rgb(112, 86, 56)','rgb(181, 163, 140)'],
       practiceOrderMode:['rgb(244, 235, 222)','rgb(112, 86, 56)','rgb(181, 163, 140)']
     },'select roles use the intended pastel fill, ink and edge');
-    assert.equal(styles.page,'rgb(248, 245, 236)','warm cream page background');
+    assert.equal(styles.page,'rgb(243, 246, 250)','cool workspace background');
     assert.equal(styles.header,'rgb(213, 238, 244)','sky-blue initial header');
     // Exercise the delegated click feedback without opening dialogs or playing audio.
     const testFunctionPulse=async()=>evaluate(()=>{
