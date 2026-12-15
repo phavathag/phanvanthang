@@ -1,4 +1,4 @@
-/* pvt-release:ui-82 */
+/* pvt-release:ui-83 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -856,39 +856,20 @@ function animateLearningFeedback(button,kind){
   stopLearningFeedback();
   if(!button||!button.isConnected||button.disabled||button.getAttribute('aria-pressed')!=='true'||typeof button.animate!=='function'
     ||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const palette=getComputedStyle(button),edge=palette.getPropertyValue('--learning-edge').trim(),activeEdge=palette.getPropertyValue('--learning-edge-active').trim(),press=palette.getPropertyValue('--learning-press').trim(),hover=palette.getPropertyValue('--learning-hover').trim();
-  const effect={syllable:selected,tone,animations:[]};
+  const palette=getComputedStyle(button),edge=palette.getPropertyValue('--learning-edge').trim(),
+    activeEdge=palette.getPropertyValue('--learning-edge-active').trim(),ink=palette.getPropertyValue('--learning-ink').trim();
+  const width=kind==='tone'?1:2;
+  const shadow=(outline,depth,shade)=>'inset 0 0 0 '+width+'px '+outline+', inset 0 -'+depth+'px 0 '+shade;
+  // A fixed inner accent fades in and out. No outward ring, scaling, or geometry changes.
+  const animation=button.animate([
+    {boxShadow:shadow(edge,0,'transparent')},
+    {boxShadow:shadow(activeEdge,3,ink+'55'),offset:.32},
+    {boxShadow:shadow(edge,0,'transparent')}
+  ],{duration:240,easing:'ease-out'});
+  animation.id='pvt-learning-feedback';
+  const effect={syllable:selected,tone,animations:[animation]};
   learningFeedback=effect;
-  const add=(target,frames,duration)=>{
-    if(!target||typeof target.animate!=='function')return;
-    const animation=target.animate(frames,{duration,easing:'ease-out'});
-    animation.id='pvt-learning-feedback';
-    effect.animations.push(animation);
-    animation.onfinish=()=>{
-      if(learningFeedback===effect&&effect.animations.every(a=>a.playState==='finished'))learningFeedback=null;
-    };
-  };
-  if(kind==='syllable'){
-    // The same inset pulse for the matrix and list; no background or geometry changes.
-    const ring=(edgeColor,width,light)=>'inset 0 0 0 2px '+edgeColor+', inset 0 0 0 '+width+'px '+light;
-    add(button,[
-      {boxShadow:ring(edge,2,press)},
-      {boxShadow:ring(activeEdge,6,press),offset:.36},
-      {boxShadow:ring(edge,9,hover),offset:.72},
-      {boxShadow:ring(edge,9,'transparent')}
-    ],340);
-  }else{
-    const ring=(edgeColor,width,color)=>'inset 0 0 0 1px '+edgeColor+', 0 0 0 '+width+'px '+color;
-    add(button,[
-      {boxShadow:ring(edge,0,edge+'59')},
-      {boxShadow:ring(activeEdge,3,edge+'59'),offset:.35},
-      {boxShadow:ring(edge,4,'transparent')}
-    ],340);
-    add(button.querySelector('strong'),[
-      {transform:'scale(.94)'},{transform:'scale(1.14)',offset:.35},
-      {transform:'scale(.98)',offset:.72},{transform:'scale(1)'}
-    ],340);
-  }
+  animation.onfinish=()=>{if(learningFeedback===effect)learningFeedback=null};
 }
 function updateDetail(){
   if(learningFeedback&&(learningFeedback.syllable!==selected||learningFeedback.tone!==tone))stopLearningFeedback();
@@ -904,7 +885,7 @@ function updateDetail(){
   if(renderedSyllable!==toneLabels){
     toneGrid.innerHTML=available?tones.map(t=>{
       const s=mark(selected,t);
-      const units=Math.max(1.5,selected.length*.62+.3).toFixed(2);
+      const units=Math.max(1.6,selected.length*.72+.35).toFixed(2);
       return '<button type="button" data-tone="'+t+'" style="--tone-label-units:'+units+'" aria-label="Nghe '+s+' (thanh '+t+')"><strong>'+s+'</strong></button>';
     }).join(''):'';
     renderedSyllable=toneLabels;
@@ -1512,13 +1493,13 @@ function animateFunctionFeedback(button){
   stopFunctionFeedback();
   if(!button||button.disabled||button.closest('dialog:not([open])')||!button.getClientRects().length
     ||learningMotion.matches||typeof button.animate!=='function')return;
-  const shadow=getComputedStyle(button).boxShadow;
-  const inner=(light,shade)=>'inset 0 1px 3px '+light+', inset 0 -1px 2px '+shade+(shadow==='none'?'':', '+shadow);
+  const style=getComputedStyle(button),shadow=style.boxShadow,edge=style.getPropertyValue('--button-ink').trim();
+  const inner=(depth,shade)=>'inset 0 -'+depth+'px 0 '+shade+(shadow==='none'?'':', '+shadow);
   const animation=button.animate([
-    {boxShadow:inner('#ffffff00','#365d4800'),offset:0},
-    {boxShadow:inner('#ffffffb3','#365d4816'),offset:.32},
-    {boxShadow:inner('#ffffff00','#365d4800')}
-  ],{duration:210,easing:'cubic-bezier(.2,.7,.3,1)'});
+    {boxShadow:inner(0,'transparent')},
+    {boxShadow:inner(2,edge+'66'),offset:.35},
+    {boxShadow:inner(0,'transparent')}
+  ],{duration:200,easing:'ease-out'});
   animation.id='pvt-function-feedback';
   functionFeedback=animation;
   animation.onfinish=()=>{if(functionFeedback===animation)functionFeedback=null};

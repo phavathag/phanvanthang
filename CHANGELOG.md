@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-83 - phối màu theo vai trò, hiệu ứng và font responsive
+- Cả trang học và Pinyin: font hệ thống chung, thang chữ rem/clamp theo màn hình, tối ưu vùng hẹp và bố cục. Xanh dương cho học/ôn, xanh lá cho nghe/học mới, tím nhạt cho kiểm tra, kem ấm cho cài đặt/in, xanh ngọc cho chuyển dữ liệu, trung tính cho điều hướng. Hiệu ứng mới nhấn/viền chân mờ 200–240 ms, không nảy hay vòng sáng ngoài, hỗ trợ giảm chuyển động. Giữ bảng trắng, màu tiêu đề, biểu tượng, dữ liệu và A4. Kiểm thử thêm 7 viewport và 6 route trang học; UI-82 Actions 49559506264 thành công.
+
 ## Pinyin - cân loa và đồng nhất ô học
 - UI-82: dành chỗ loa 19/18 px bên phải chữ, căn giữa cả cụm, giữ vị trí chữ qua idle/playing/paused; tự điều chỉnh chữ dài theo độ rộng ô. Ô học xanh dương pastel, nút chức năng vẫn xanh lá. Bảng nền trắng, Danh sách/Âm khó có nền xanh dương khi chọn; chung hover, nhấn, focus và pulse viền 340 ms. Đọc màu animation trực tiếp từ CSS, giữ ngôi sao, màu đầu bảng và dữ liệu. Thêm browser smoke cho vị trí ổn định và pulse list/review. UI-81 Actions 49558224869 đã đạt.
 

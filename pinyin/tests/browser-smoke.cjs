@@ -32,8 +32,9 @@ async function main(){
       const url=new URL(req.url,'http://127.0.0.1');
       downloads.set(url.pathname,(downloads.get(url.pathname)||0)+1);
       if(url.pathname==='/human-audio/cmn-ni3.mp3')await delay(180);
-      const file=path.resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
-      if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return}
+      const homePreview=url.pathname==='/site-preview/index.html';
+      const file=homePreview?path.resolve(root,'../index.html'):path.resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
+      if(!homePreview&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return}
       const body=await fs.readFile(file);
       res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Content-Length':body.length});
       res.end(body);
@@ -75,6 +76,24 @@ async function main(){
     await send('Network.enable');
     await send('Network.setCacheDisabled',{cacheDisabled:true});
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    // Verify the actual home application across representative screen sizes before Pinyin startup.
+    const screenSizes=[[320,568],[390,844],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080]];
+    await send('Page.navigate',{url:origin+'/site-preview/index.html#/home'});
+    await until(()=>evaluate(()=>document.body.dataset.section==='home'&&document.querySelectorAll('#nav a').length===5),'home app ready');
+    for(const [width,height] of screenSizes){
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=844});
+      for(const route of ['home','path','lesson','review','exam','profile']){
+        await evaluate(r=>{location.hash='/'+r},route);
+        await until(()=>evaluate(r=>document.body.dataset.section===r,route),'home route '+route);
+        const layout=await evaluate(()=>{
+          const main=document.querySelector('#main'),nav=document.querySelector('#nav'),r=main.getBoundingClientRect();
+          return {noOverflow:document.documentElement.scrollWidth<=innerWidth+1,mainFits:r.left>=-1&&r.right<=innerWidth+1,
+            navFits:[...nav.querySelectorAll('a')].every(a=>a.scrollWidth<=a.clientWidth+1),
+            font:parseFloat(getComputedStyle(document.documentElement).fontSize)};
+        });
+        assert(layout.noOverflow&&layout.mainFits&&layout.navFits&&layout.font>=16,'home responsive '+width+'x'+height+' '+route+': '+JSON.stringify(layout));
+      }
+    }
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await send('Page.navigate',{url:origin+'/'});
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411),'initial list');
@@ -86,13 +105,15 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    // Listen is disabled before selection: use the enabled settings button as reference.
-    const listenStyle=styles.settings;
-    assert.equal(styles.listen[5],'none','idle hidden Listen is disabled before selection');
-    assert.deepEqual(listenStyle.slice(0,5),['rgb(225, 235, 216)','rgb(54, 93, 72)','rgb(120, 145, 111)','1px','9px'],'leaf-green Listen skin');
-    assert.notEqual(listenStyle[5],'none','original subtle shadow');
-    assert.deepEqual(styles.settings,listenStyle,'settings matches Listen');
-    assert.deepEqual(styles.quiz,listenStyle,'quiz entry matches Listen');
+    const palettes={"settings":["rgb(246, 232, 212)","rgb(114, 80, 41)","rgb(180, 154, 114)","1px","9px"],"exam":["rgb(234, 229, 243)","rgb(85, 68, 111)","rgb(163, 152, 183)","1px","9px"],"transfer":["rgb(224, 238, 235)","rgb(49, 92, 89)","rgb(127, 170, 160)","1px","9px"],"nav":["rgb(240, 238, 232)","rgb(102, 86, 81)","rgb(176, 164, 155)","1px","9px"],"listen":["rgb(225, 235, 216)","rgb(54, 93, 72)","rgb(120, 145, 111)","1px","9px"]};
+    const checkRole=(style,role,label,disabled=false)=>{
+      assert.deepEqual(style.slice(0,5),palettes[role],label+' palette');
+      assert.equal(style[5]==='none',disabled,label+' shadow state');
+    };
+    checkRole(styles.listen,'listen','idle hidden Listen',true);
+    checkRole(styles.settings,'settings','settings');
+    checkRole(styles.quiz,'exam','quiz entry');
+    assert.equal(new Set([styles.listen[0],styles.settings[0],styles.quiz[0]]).size,3,'function roles have distinct colors');
     assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(57, 43, 41)','rgb(145, 163, 139)','1px'],'ordinary syllable retains distinct neutral surface');
     assert.equal(styles.select[0],'rgb(255, 255, 255)','select unchanged');
     assert.equal(styles.search[0],'rgb(255, 255, 255)','search unchanged');
@@ -111,7 +132,7 @@ async function main(){
         b.click();const next=pulses(b);
         const oldCleared=pulses(a).length===0;
         const keyframes=first?.effect.getKeyframes()||[];
-        const innerOnly=!first||first.effect.getTiming().duration===210&&keyframes.every(f=>!('scale' in f)&&!('transform' in f)&&f.boxShadow.split(/,(?![^(]*\))/).slice(0,2).every(shadow=>/\binset\b/.test(shadow)));
+        const innerOnly=!first||first.effect.getTiming().duration===200&&keyframes.every(f=>!('scale' in f)&&!('transform' in f)&&/\binset\b/.test(f.boxShadow.split(/,(?![^(]*\))/)[0]));
         // Dispatch on a disabled control to verify it never starts feedback.
         disabled.dispatchEvent(new MouseEvent('click',{bubbles:true}));
         const after=[a.offsetWidth,a.offsetHeight];
@@ -126,8 +147,7 @@ async function main(){
     await evaluate(()=>document.querySelector('#settingsToggle').click());
     const settingsStyles=await evaluate(()=>['#settingsClose','#print','#transferGenerate','#transferCopy','#transferImport'].map(s=>{const el=document.querySelector(s),c=getComputedStyle(el);return {id:s,disabled:el.disabled,style:[c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow],opacity:c.opacity}}));
     for(const s of settingsStyles){
-      assert.deepEqual(s.style.slice(0,5),listenStyle.slice(0,5),'settings action skin '+s.id);
-      assert.equal(s.style[5],s.disabled?'none':listenStyle[5],'settings shadow matches enabled state '+s.id);
+      checkRole(s.style,s.id==='#settingsClose'?'nav':s.id==='#print'?'settings':'transfer',s.id,s.disabled);
       if(s.disabled)assert.equal(s.opacity,'0.55','disabled action opacity '+s.id);
     }
     await evaluate(()=>{window.dispatchEvent(new Event('focus'));window.dispatchEvent(new PageTransitionEvent('pageshow'))});
@@ -171,9 +191,9 @@ async function main(){
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
     assert.deepEqual(selectedStyles[0],['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(98, 140, 173)'],'list selection uses sky blue');
     assert.deepEqual(selectedStyles[1],['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(98, 140, 173)'],'tone selection uses sky blue');
-    assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"] strong')).transitionDuration==='0s'),'tone label respects reduced motion');
+    assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
-    for(const s of playerStyles)assert.deepEqual(s,listenStyle,'player function buttons match Listen');
+    playerStyles.forEach((s,i)=>checkRole(s,i===0?'listen':'nav','player control '+i));
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===22&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const iconSizes=()=>evaluate(()=>{
       const player=document.querySelector('#player'),button=document.querySelector('#toneGrid button[aria-pressed="true"]'),previous=player.dataset.playback;
@@ -219,17 +239,17 @@ async function main(){
     });
     assert.deepEqual(changedTone,{wasBouncing:true,stillBouncing:false},'changing tone cancels the old star bounce');
     const tonePulse=await evaluate(()=>{
-      const b=document.querySelector('#toneGrid button[data-tone="4"]'),label=b.querySelector('strong');
+      const b=document.querySelector('#toneGrid button[data-tone="4"]');
       const pulses=el=>el.getAnimations().filter(a=>a.id==='pvt-learning-feedback');
-      const first=pulses(label)[0];
-      b.click();
-      const repeat=pulses(label),second=repeat[0];
+      const first=pulses(b)[0];
+      b.click();const repeat=pulses(b),second=repeat[0];
       const next=document.querySelector('#toneGrid button[data-tone="3"]');
       next.click();
-      return {first:!!first,repeat:repeat.length===1&&second!==first,oldCleared:pulses(label).length===0,
-        nextLabel:pulses(next.querySelector('strong')).length===1,nextRing:pulses(next).length===1};
+      return {first:!!first,repeat:repeat.length===1&&second!==first,oldCleared:pulses(b).length===0,
+        nextRing:pulses(next).length===1,noBounce:pulses(next.querySelector('strong')).length===0,
+        duration:pulses(next)[0]?.effect.getTiming().duration};
     });
-    assert.deepEqual(tonePulse,{first:true,repeat:true,oldCleared:true,nextLabel:true,nextRing:true},'tone click replays bounce and ring; changing tone cancels previous animation');
+    assert.deepEqual(tonePulse,{first:true,repeat:true,oldCleared:true,nextRing:true,noBounce:true,duration:240},'tone uses the same calm inner accent and no bounce');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'return to saved tone');
     const listPulse=await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-s="ma"]');
@@ -239,10 +259,10 @@ async function main(){
       b.click();const next=pulse(b);
       const frames=next[0]?.effect.getKeyframes()||[];
       return {first:!!first,repeated:next.length===1&&next[0]!==first,
-        duration:next[0]?.effect.getTiming().duration,inner:frames.length===4&&frames.every(f=>/\binset\b/.test(f.boxShadow)),
+        duration:next[0]?.effect.getTiming().duration,inner:frames.length===3&&frames.every(f=>/\binset\b/.test(f.boxShadow)),
         stable:b.offsetWidth===before[0]&&b.offsetHeight===before[1]};
     });
-    assert.deepEqual(listPulse,{first:true,repeated:true,duration:340,inner:true,stable:true},'list uses the same replayable inset pulse as matrix');
+    assert.deepEqual(listPulse,{first:true,repeated:true,duration:240,inner:true,stable:true},'list uses the same replayable inset pulse as matrix');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'list pulse playback ended');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await filterGroup('m');
@@ -264,7 +284,7 @@ async function main(){
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     assert(await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-key="ma:3"]');b.click();
-      return b.getAnimations().some(a=>a.id==='pvt-learning-feedback'&&a.effect.getTiming().duration===340);
+      return b.getAnimations().some(a=>a.id==='pvt-learning-feedback'&&a.effect.getTiming().duration===240);
     }),'saved review also uses shared inset pulse');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
@@ -314,10 +334,24 @@ async function main(){
     assert.deepEqual(matrixPulse,{first:true,repeated:true,oldCleared:true,next:true,white:true,stable:true},'matrix pulse repeats cleanly, stays white and preserves cell size');
     assert.deepEqual(await iconSizes(),{speaker:[['19px','19px','static','center','0','hidden'],['19px','19px','static','center','0','visible'],['19px','19px','static','center','0','visible']],stable:true,star:['26px','26px']},'desktop playback and star icons are enlarged');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    // Test selected player on varied viewports. The matrix may scroll inside its own container, never the page.
+    for(const [width,height] of screenSizes){
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=844});
+      const layout=await evaluate(()=>{
+        const main=document.querySelector('main'),player=document.querySelector('#player');
+        const fits=el=>{const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1};
+        const tiles=[...document.querySelectorAll('#toneGrid button')];
+        return {page:document.documentElement.scrollWidth<=innerWidth+1,main:fits(main),player:fits(player),
+          tiles:tiles.length===4&&tiles.every(b=>fits(b)&&b.scrollWidth<=b.clientWidth+2&&b.offsetHeight>=44),
+          search:fits(document.querySelector('#query'))};
+      });
+      assert(Object.values(layout).every(Boolean),'Pinyin responsive '+width+'x'+height+': '+JSON.stringify(layout));
+    }
+    await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>document.querySelector('#quizOpen').click());
     assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
     const dialogStyles=await evaluate(()=>['#quizClose','#quizListen'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
-    for(const s of dialogStyles)assert.deepEqual(s,listenStyle,'quiz actions match Listen');
+    checkRole(dialogStyles[0],'nav','quiz close');checkRole(dialogStyles[1],'listen','quiz listen');
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
     await evaluate(()=>document.querySelector('#quizClose').click());
     // Device transfer is now the only user-facing restore mechanism.
