@@ -51,6 +51,11 @@ function runRegression(app,dataCode,html,sw){
   check(logic.buildPlaybackSequence('single',[],byS,'ma',1,'',null).length===0,'no results');
   const a=logic.buildPlaybackSequence('group',order,byS,'ma',1,'3',null,true);
   check(a.length===411&&a.every(x=>x[1]===3)&&new Set(a.map(pairKey)).size===411,'shuffled tone scope');
+  // Search accepts common input-method variants, without changing tone meaning.
+  const parse=new Function(accents+parser+'return parseQuery;')();
+  for(const [input,key,tone] of [['MA 3','ma',3],['ｍａ３','ma',3],['mǎ','ma',3],['  LU: 4 ','lü',4],['LV 4','lü',4],['jü 2','ju',2],['ni　3','ni',3],['０','',0],['ma 5','ma',5]]){
+    check(JSON.stringify(parse(input))===JSON.stringify({key,tone}),'normalized query '+input);
+  }
   const transport=new Function(`
     const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:id==='playScope'?'all':'ordered'});return nodes.get(id)};
     let session=null,quiz=null,selected='ma',tone=3,favoritesOnly=false,preferredPlayScope='all';
@@ -63,9 +68,11 @@ function runRegression(app,dataCode,html,sw){
     function resume(){session.state='playing'}
     function cancel(){session=null;$('playScope').value=preferredPlayScope}
     function status(){}function neutralNotice(){}
-    function syncStoredFavorites(){return false}function refreshFavoriteDisplay(){}
+    let external=null;
+    function syncStoredFavorites(){return external!==null}
+    function refreshFavoriteDisplay(){const action=external;external=null;if(action==='cancel')session=null;else if(action==='tone')tone=2;else if(action==='selection')selected='ni'}
     ${playbackCode}
-    return {togglePlayback,selectTone,changePlaybackScope,events,state:()=>session?.state,preferred:()=>preferredPlayScope,clear(){session=null},mode(v){$('playScope').value=v}};
+    return {togglePlayback,selectTone,changePlaybackScope,events,state:()=>session?.state,preferred:()=>preferredPlayScope,clear(){session=null},mode(v){$('playScope').value=v},external(v){favoritesOnly=true;external=v},saved(){favoritesOnly=true}};
   `)();
   transport.togglePlayback();check(transport.events[0][0]==='all','unified all playback');
   transport.togglePlayback();check(transport.state()==='paused','unified pause');
@@ -81,6 +88,15 @@ function runRegression(app,dataCode,html,sw){
   transport.togglePlayback();check(transport.events.at(-1)[0]==='group','new scope starts explicitly');
   transport.togglePlayback();transport.changePlaybackScope('bad');
   check(transport.state()==='paused'&&transport.preferred()==='group','invalid scope preserves queue');
+  transport.selectTone(3);transport.selectTone(3);
+  check(transport.state()==='paused','paused single clip before cross-tab change');
+  const played=transport.events.length;
+  transport.external('cancel');transport.selectTone(3);
+  check(!transport.state()&&transport.events.length===played,'stale same-tone tap cannot resume or replay removed clip');
+  transport.external('tone');transport.togglePlayback();
+  check(!transport.state()&&transport.events.length===played,'sync changing selected tone prevents unintended play');
+  transport.external('unchanged');transport.togglePlayback();
+  check(transport.state()==='playing','unrelated saved update allows playback');
   const choose=new Function(take('function chooseVisibleSelection(','function render(force=false)')+'return chooseVisibleSelection;')();
   check(choose('mai',['ma','mai'],'ma',true)==='ma','exact search wins');
   check(choose('mai',['ma','mai'],'ma',false)==='mai','partial/refresh preserves selection');
@@ -187,6 +203,13 @@ function runRegression(app,dataCode,html,sw){
   startupRig.saved(false);
   startupRig.click('ma');check(startupRig.state().selected==='ma'&&startupRig.state().tone===3&&!startupRig.state().hidden&&startupRig.state().large==='mǎ','first click reveals exact marked tone');
   check(startupRig.state().activeTones.join()==='3'&&startupRig.state().marked==='true'&&startupRig.state().lastStudied==='ma'&&startupRig.events.includes('heard:ma3'),'first click exact star, sound and persisted position');
+  const running=startupRig.session();
+  startupRig.query('mǎ');
+  check(startupRig.session()===running&&startupRig.state().tone===3,'equivalent marked query does not cancel');
+  startupRig.query('ＭＡ ３');
+  check(startupRig.session()===running&&startupRig.state().tone===3,'equivalent fullwidth query preserves playback');
+  startupRig.query('ma 4');
+  check(startupRig.session()===null&&startupRig.state().tone===4,'different explicit tone cancels old playback');
   startupRig.query('zzzzz');check(startupRig.state().hidden&&startupRig.state().selected===null&&!startupRig.state().selectedCells.length,'no results hides and clears player');
   startupRig.query('');check(startupRig.state().hidden&&startupRig.state().count===411&&startupRig.state().lastStudied==='ma','clear after empty does not auto-select');
   startupRig.saved(true);startupRig.play([['ni',2]]);

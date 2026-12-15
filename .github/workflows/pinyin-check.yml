@@ -16,18 +16,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-          persist-credentials: false
-      - name: Verify checked-out commit
+      - name: Checkout triggering revision (SHA-1 or SHA-256)
         shell: bash
         run: |
-          actual="$(git rev-parse HEAD)"
+          case "${#GITHUB_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "::error::Unsupported Git object format"; exit 1 ;;
+          esac
+          git init --object-format="$format"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          actual="$(git rev-parse FETCH_HEAD)"
           if [ "$actual" != "$GITHUB_SHA" ]; then
-            echo "::error::Checked-out ref differs from the triggering commit; refusing to report tests for a different revision."
+            echo "::error::Ref differs from triggering commit; refusing to test a different revision."
             exit 1
           fi
+          git checkout --detach FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

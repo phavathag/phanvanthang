@@ -43,3 +43,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-48: kiểm tra đồng nhất shell, giữ bản trước và tái sử dụng danh sách; cần nghiệm thu trình duyệt thực tế.
 - UI-49: giới hạn bộ nhớ đệm PCM, xử lý giải mã/Range, thêm CI logic và smoke trình duyệt; xác nhận kết quả Actions khi có.
 - UI-50: bỏ Hoàn tác, sửa ý định ngôi sao khi dữ liệu thay đổi giữa tab; chỉnh checkout CI và giữ kiểm tra commit chính xác.
+- UI-51: tìm kiếm tương đương, bảo vệ tiếp tục phát Âm khó và sửa checkout SHA-256; xác nhận Actions trước nghiệm thu.

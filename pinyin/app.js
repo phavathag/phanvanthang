@@ -1,4 +1,4 @@
-/* pvt-release:ui-50 */
+/* pvt-release:ui-51 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -120,11 +120,11 @@ const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.h
 const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
 function mark(s,t){let p=s.indexOf('a');if(p<0)p=s.indexOf('e');if(p<0)p=s.indexOf('ou');if(p<0){for(let i=s.length-1;i>=0;i--)if(accents[s[i]]){p=i;break}}return p<0?s:s.slice(0,p)+accents[s[p]][t-1]+s.slice(p+1)}
 function parseQuery(input){
-  const raw=input.toLowerCase().trim().replace(/u:/g,'ü').replace(/v/g,'ü').normalize('NFD');
+  const raw=input.normalize('NFKC').toLowerCase().trim().replace(/u:/g,'ü').replace(/v/g,'ü').normalize('NFD');
   const number=raw.match(/[0-5]$/);
   const accent=Array.from(raw).find(c=>toneMarks.includes(c));
   const requestedTone=number?Number(number[0]):accent?toneMarks.indexOf(accent)+1:null;
-  const key=raw.replace(/[\u0300\u0301\u0304\u030c]/g,'').replace(/[0-5]$/,'').normalize('NFC').replace(/^([jqxy])ü/,'$1u');
+  const key=raw.replace(/[\u0300\u0301\u0304\u030c]/g,'').replace(/[0-5]$/,'').trim().normalize('NFC').replace(/^([jqxy])ü/,'$1u');
   return {key,tone:requestedTone};
 }
 const norm=s=>parseQuery(s).key;
@@ -485,10 +485,15 @@ function remainingQueueAllowed(s,visible,allowed){
 function render(force=false){
   const value=$('query').value,{key:q,tone:requested}=parseQuery(value);
   $('clearQuery').hidden=value.length===0;
-  const inputChanged=value!==lastInput,wasFiltering=Boolean(lastQuery),previousTone=parseQuery(lastInput||'').tone;
-  if(force!==true&&!inputChanged)return;
-  if(inputChanged&&session&&session.kind!=='quiz'){cancel();status('Đã dừng phát vì thay đổi tìm kiếm.')}
+  const previous=parseQuery(lastInput||''),previousTone=previous.tone,wasFiltering=Boolean(lastQuery);
+  // Equivalent spelling/spacing (ma3, mǎ, MA 3) must not interrupt playback.
+  const inputChanged=lastInput===null||q!==previous.key||requested!==previousTone;
   lastInput=value;
+  if(force!==true&&!inputChanged)return;
+  if(inputChanged){
+    $('status').hidden=true;$('status').textContent='';
+    if(session&&session.kind!=='quiz'){cancel();status('Đã dừng phát vì thay đổi tìm kiếm.')}
+  }
   lastQuery=q;
   foundRows=data.filter(r=>matchesScope(r[2],q,favoritesOnly,favorites,requested));
   const visible=foundRows.map(r=>r[2]),included=new Set(visible);
@@ -978,15 +983,14 @@ function changePlaybackScope(mode){
   // Changing scope after pausing abandons the previous queue without starting another.
   if(session){cancel();status('Đã đổi phạm vi. Bấm Nghe để bắt đầu.')}
 }
+function refreshPlaybackScope(){
+  if(!favoritesOnly||!syncStoredFavorites())return true;
+  const before=session,syllable=selected,previousTone=tone;
+  refreshFavoriteDisplay();
+  return (!before||session===before)&&selected===syllable&&tone===previousTone&&practiceOrder.includes(selected);
+}
 function togglePlayback(){
-  if(quiz||!practiceOrder.includes(selected))return;
-  // A paused queue may have become stale in another tab.
-  if(favoritesOnly&&syncStoredFavorites()){
-    const before=session;
-    refreshFavoriteDisplay();
-    if(before&&!session)return;
-    if(!practiceOrder.includes(selected))return;
-  }
+  if(quiz||!practiceOrder.includes(selected)||!refreshPlaybackScope())return;
   if(session){
     if(session.state==='playing')pause();else resume();
     return;
@@ -998,7 +1002,7 @@ function togglePlayback(){
   if(seq.length)play(seq,mode);else status('Không có âm tiết phù hợp để nghe.',true);
 }
 function selectTone(t){
-  if(quiz||!allowedTones(selected).includes(t)||!practiceOrder.includes(selected))return;
+  if(quiz||!practiceOrder.includes(selected)||!refreshPlaybackScope()||!allowedTones(selected).includes(t))return;
   if(session?.kind==='single'&&tone===t){
     if(session.state==='playing')pause();else resume();
   }else play([[selected,t]]);

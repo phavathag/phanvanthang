@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - cải thiện tìm kiếm và kiểm tra đúng định dạng Git (2026-12-15)
+- UI-51: chuẩn hóa tìm kiếm Unicode NFKC, chấp nhận khoảng trắng trước số thanh, chữ/số toàn chiều rộng; khi cách viết thay đổi nhưng âm và thanh tương đương thì không dựng lại hay ngắt phát. Xóa thông báo cũ khi truy vấn thực sự đổi. Kiểm tra đồng bộ Âm khó cho cả nút Nghe và bấm từng thanh; nếu lượt cũ hoặc lựa chọn đã thay đổi, không tự phát âm khác. GitHub Actions UI-50 run 49497100795 thất bại tại checkout do client SHA-1/server SHA-256; thay checkout bằng git init --object-format theo độ dài GITHUB_SHA, fetch ref và xác minh commit chính xác trước khi test. Không đổi giao diện, dữ liệu, cache audio, sao lưu v2 và CSS in.
+- 10021 kiểm tra hồi quy mô phỏng đạt.
+
 ## Pinyin - bỏ Hoàn tác và sửa đồng bộ đánh dấu (2026-12-15)
 - UI-50: bỏ nút Hoàn tác, trạng thái và hàm phục hồi riêng, gộp dòng thông báo thành một phần tử. Ngôi sao ghi nhận ý định thêm/bỏ theo trạng thái người dùng đang thấy trước khi đồng bộ tab khác, không đảo ngược thao tác nếu tab khác đã thực hiện cùng thay đổi; giữ cảnh báo lưu thất bại. Bỏ âm khó cuối cùng cập nhật danh sách và ẩn trình phát; đánh dấu lại từ Bảng/Danh sách thường. Thêm kiểm thử hồi quy thao tác ngôi sao và smoke Chromium cho bỏ âm cuối. UI-49 Actions run 49496325711 thất bại ở checkout vì remote không tìm thấy commit, chưa chạy test; UI-50 checkout ref của sự kiện, kiểm tra HEAD đúng GITHUB_SHA trước khi chạy để không báo đạt nhầm phiên bản. Giữ dữ liệu, cache âm thanh, 411 âm tiết, sao lưu v2, bản in, không thêm nút.
 - 10005 kiểm tra hồi quy logic/mô phỏng đạt.
