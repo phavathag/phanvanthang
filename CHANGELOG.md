@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - đánh dấu và ôn âm khó (2026-12-15)
+- UI-31: thêm ngôi sao đánh dấu âm khó, bộ lọc Âm khó và Ôn âm khó liên tục; kết hợp tìm kiếm và thanh điệu, lưu danh sách cục bộ (tương thích tùy chọn UI-30). Sửa chọn kết quả ưu tiên/Enter để bỏ qua âm tiết bị lọc; cập nhật trạng thái rỗng, dừng phiên luyện khi đổi bộ lọc hoặc thay đổi danh sách đang ôn. SVG nội bộ, không gửi dữ liệu ra ngoài. Không sửa kho âm thanh, dữ liệu hoặc CSS in.
+- Đồng bộ shell ui-31; 7416 assertion đạt trên dữ liệu và mô phỏng, chưa nghiệm thu trực quan.
+
 ## Pinyin - luyện nghe liên tục và ghi nhớ tùy chọn (2026-12-15)
 - UI-30: thêm Luyện nhóm/Luyện kết quả, phát tuần tự bốn thanh trong nhóm đang chọn hoặc kết quả tìm kiếm, chỉ phát thanh được chỉ định nếu có dấu/số; hiển thị tiến độ từng lượt phát, tạm dừng/tiếp tục/dừng, tự cuộn khi đổi âm tiết. Hủy lượt khi đổi tìm kiếm hoặc chọn âm khác. Lưu giọng đọc, tốc độ và âm tiết gần nhất trong localStorage, kiểm tra giá trị khi khôi phục; không tự phát khi tải lại, thanh mặc định là 1; không gửi dữ liệu ra ngoài.
 - Đồng bộ shell ui-30; 4543 assertion trên dữ liệu và mô phỏng, chưa nghiệm thu trình duyệt thật.

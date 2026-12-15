@@ -289,6 +289,23 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .group-actions { margin-left:auto; }
   .group-actions button { padding:6px 8px; }
 }
+
+/* Saved difficult syllables; SVG is embedded in the HTML. */
+.selection-meta { display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; }
+.selection-meta .syllable-position { margin:0; }
+.favorite-toggle { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid transparent; border-radius:8px; color:var(--muted); background:transparent; }
+.favorite-toggle[aria-pressed="true"],.group-actions .favorite-filter[aria-pressed="true"] { color:var(--selected-ink); background:var(--selected); border-color:var(--selected-border); }
+.favorite-toggle[aria-pressed="true"] svg,.favorite-filter[aria-pressed="true"] svg { fill:currentColor; }
+.favorite-filter { display:inline-flex; align-items:center; justify-content:center; gap:4px; }
+.favorite-filter svg { width:16px; height:16px; flex:none; }
+.group-actions { flex-wrap:wrap; }
+@media (hover:hover) {
+  .favorite-toggle:not([aria-pressed="true"]):hover { background:var(--pale); }
+}
+@media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
+  .selection-meta { gap:4px; }
+  .group-actions { justify-content:flex-end; }
+}
 .print-note,.print-syllable { display: none; }
 /* Print the complete chart on one A4 landscape sheet. */
 @page { size: A4 landscape; margin: 8mm; }

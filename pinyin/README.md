@@ -13,6 +13,7 @@ Công cụ luyện phát âm tiếng Phổ thông miễn phí bằng tiếng Vi�
 - Chuyển Bảng/Danh sách trên máy tính hoặc điện thoại. Cả hai dạng tự cuộn tới kết quả ưu tiên; danh sách có tiêu đề nhóm cố định và mục **Đến nhóm thanh mẫu** để nhảy nhanh, chỉ gồm các nhóm có kết quả. Số kết quả hiển thị khi tìm kiếm. Khi xoay ngang điện thoại, trình phát nằm cạnh bảng để dễ thao tác.
 - **Luyện nhóm** nghe liên tục bốn thanh của từng âm tiết thuộc nhóm đang chọn. Khi có tìm kiếm, nút đổi thành **Luyện kết quả** và chỉ luyện các kết quả; nếu nhập dấu/số thanh thì chỉ nghe thanh đó. Có tạm dừng, tiếp tục, dừng và tiến độ lượt phát. Đổi tìm kiếm hoặc chọn âm khác sẽ dừng lượt hiện tại.
 - Giọng đọc, tốc độ và âm tiết gần nhất được lưu trên thiết bị nếu trình duyệt cho phép. Khi mở lại không tự phát, mặc định thanh 1; không lưu lên máy chủ.
+- Bấm ngôi sao cạnh vị trí âm tiết để đánh dấu âm khó; bấm lại để bỏ. Chọn **Âm khó** để lọc những âm đã lưu (có thể kết hợp tìm kiếm); nút **Ôn âm khó** luyện liên tục các âm đã đánh dấu. Danh sách lưu trên thiết bị, không đồng bộ máy chủ; xóa dữ liệu trình duyệt có thể làm mất danh sách. Tắt bộ lọc để trở về bảng đầy đủ.
 - **In bảng**: toàn bộ 411 âm tiết, A4 ngang, lề 8 mm, không phụ thuộc tìm kiếm hoặc kiểu xem. Nếu máy in tự đổi khổ, chọn A4 ngang, tắt đầu/chân trang trình duyệt và giữ tỉ lệ 100% hoặc vừa trang.
 
 ## Dữ liệu âm thanh
