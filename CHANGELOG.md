@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - loa động (2026-12-15)
+- UI-27: biểu tượng loa nhỏ có hiệu ứng sóng âm lần lượt xuất hiện rồi thu lại (chu kỳ 900 ms) trong trạng thái phát, không di chuyển thân loa hoặc thay đổi kích thước nút. Tạm dừng giữ biểu tượng tĩnh, kết thúc ẩn; hỗ trợ prefers-reduced-motion. Đây là hiệu ứng trạng thái, không đo biên độ âm thanh.
+- Đồng bộ shell ui-27; kiểm tra mã nguồn, chưa nghiệm thu trực quan.
+
 ## Pinyin - biểu tượng trạng thái phát âm (2026-12-15)
 - UI-26: thay dấu chấm trên nút thanh điệu bằng biểu tượng loa SVG nhỏ khi phiên nghe đang phát, biểu tượng tạm dừng khi tạm dừng; ẩn khi kết thúc. Dùng màu chữ của thanh đang chọn, không thay kích thước nút, không tải tài nguyên ngoài. Giữ nguyên logic phát âm, dữ liệu và bản in.
 - Đồng bộ shell ui-26; kiểm tra phạm vi thay đổi, chưa nghiệm thu trực quan.

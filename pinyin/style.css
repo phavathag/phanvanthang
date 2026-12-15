@@ -232,6 +232,22 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .player[data-playback="playing"] .tones button.active::after,
   .player[data-playback="paused"] .tones button.active::after { width:12px; height:12px; top:2px; right:3px; }
 }
+/* Reveal the two sound waves in stages; the speaker body never moves. */
+.player[data-playback="playing"] .tones button.active::after {
+  animation:tone-speaker-waves 900ms step-end infinite;
+}
+@keyframes tone-speaker-waves {
+  0%   { clip-path:inset(0 40% 0 0); }
+  25%  { clip-path:inset(0 21% 0 0); }
+  50%  { clip-path:inset(0); }
+  80%  { clip-path:inset(0 21% 0 0); }
+  100% { clip-path:inset(0 40% 0 0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .player[data-playback="playing"] .tones button.active::after {
+    animation:none; clip-path:none;
+  }
+}
 @media screen and (min-width:761px) and (max-width:1000px) and (pointer:fine) {
   .player { grid-template-columns:minmax(220px,.75fr) minmax(0,1fr); }
 }
