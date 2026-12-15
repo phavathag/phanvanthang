@@ -50,3 +50,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-55: tăng hiệu ứng sao và lọc danh sách theo thanh mẫu, giữ đầy đủ nhóm để đổi lọc; nghiệm thu trình duyệt.
 - UI-56: giảm cập nhật điều khiển dư, tối ưu kiểm tra hàng đợi, sửa điều hướng và animation sao; kiểm tra Chromium.
 - UI-57: giảm phân tích/lượt đọc storage, giới hạn chờ giọng máy và thêm kiểm tra browser cả hai nguồn âm.
+- UI-58: bảo vệ phiên bản shell, xử lý If-Range và kiểm thử ngắt mạng thực tế trên Chromium.

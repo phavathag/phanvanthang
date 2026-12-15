@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - củng cố cache ngoại tuyến (2026-12-15)
+- UI-58: bảo vệ tab cũ khi cache shell bị dọn: chỉ nhận tệp CSS/JS từ mạng nếu marker đúng phiên bản yêu cầu, trả 503 nếu sai thay vì trộn bản; fallback mạng đã kiểm tra vẫn hoạt động nếu không liệt kê được cache. Các tệp cũ không có marker và không còn cache cần tải lại trang. Xử lý If-Range theo ETag mạnh hoặc ngày Last-Modified khớp, trả bản đầy đủ khi không khớp. Giữ cache audio cũ và toàn bộ logic ứng dụng, giao diện, dữ liệu, bản in ngoài dấu phiên bản. Bổ sung kiểm thử logic fallback phiên bản/If-Range và Chromium: đợi worker kiểm soát, kiểm tra Cache Storage, kiểm tra byte-range, ngắt máy chủ, tải lại trang và phát hai nguồn đã cache. UI-57 Actions run 49505852994 đã thành công. Không tuyên bố âm chưa tải sẽ phát offline.
+- 10126 kiểm tra hồi quy logic/mô phỏng đạt.
+
 ## Pinyin - tối ưu đồng bộ lưu và chống treo giọng máy (2026-12-15)
 - UI-57: tối ưu đồng bộ Âm khó bằng cache bản chụp JSON đã phân tích, vẫn so sánh với trạng thái thực và gộp thao tác chưa lưu; lưu dùng một lần đọc storage, không phân tích lại nếu không đổi, không xóa dữ liệu khi storage lỗi. Giữ giới hạn không giao dịch nguyên tử giữa tab. AudioContext chỉ chủ động resume từ lượt nhấn phát, không resume thừa khi lấy context/giải mã; cho phép tạo lại context đã đóng. Giọng máy có watchdog lúc resume (4,5s) và khi đã phát (thời lượng còn lại theo tốc độ + 5s), tính lại khi đổi tốc độ, hủy khi pause/cancel/kết thúc; từ chối metadata sai hoặc nằm ngoài buffer. Nếu không nhận onended, báo lỗi thay vì treo/đếm thành công. Thêm kiểm thử storage, timer, lỗi metadata, context và kiểm thử Chromium phát cả bản thu người thật lẫn giọng máy. UI-56 Actions run 49505060170 đã thành công. Không đổi HTML/CSS/dữ liệu/cache audio ngoài dấu phiên bản.
 - 10120 kiểm tra hồi quy logic/mô phỏng đạt.

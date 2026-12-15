@@ -1,7 +1,7 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const RELEASE='ui-57',SHELL_PREFIX='pvt-pinyin-shell-';
+const RELEASE='ui-58',SHELL_PREFIX='pvt-pinyin-shell-';
 const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
@@ -9,12 +9,12 @@ const CORE=['index.html',...['style.css','data.js','app.js'].map(path=>path+'?v=
 const VERSIONED=new Set(CORE.map(asset));
 const SHELL_FILES=new Set(['style.css','data.js','app.js']);
 
-async function matchesRelease(response,page=false){
+async function matchesRelease(response,page=false,release=RELEASE){
   if(!response||response.status!==200||response.type==='opaque')return false;
-  const type=response.headers.get('Content-Type')||'';
+  const type=(response.headers.get('Content-Type')||'').toLowerCase();
   if(page&&!type.includes('text/html')||!page&&type.includes('text/html'))return false;
   const content=await response.clone().text();
-  return page?CORE.slice(1).every(path=>content.includes(path)):content.startsWith('/* pvt-release:'+RELEASE+' */');
+  return page?CORE.slice(1).every(path=>content.includes(path.replace(RELEASE,release))):content.startsWith('/* pvt-release:'+release+' */');
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   try{
@@ -56,10 +56,18 @@ async function shell(request,url,relative,page){
     if(version&&/^ui-\d+$/.test(version)){
       const name=SHELL_PREFIX+version;
       // Never manufacture an empty version cache or return a different version.
-      if((await caches.keys()).includes(name)){
+      let names=[];
+      try{names=await caches.keys()}catch(_){}
+      if(names.includes(name)){
         const previous=await match(await open(name),key);
         if(previous)return previous;
       }
+      // GitHub Pages ignores query strings when serving files. An old tab must
+      // not receive new executable code merely because its old cache was evicted.
+      const response=await fetch(request);
+      if(!response.ok)return response;
+      return await matchesRelease(response,false,version)?response:
+        new Response('Pinyin shell version mismatch; reload the page',{status:503});
     }else if(!url.search){
       const legacy=await match(await open(AUDIO_CACHE),asset(relative));
       if(legacy)return legacy;
@@ -101,6 +109,15 @@ async function rangeResponse(response,range){
   headers.set('Content-Length',String(end-start+1));
   return new Response(bytes.slice(start,end+1),{status:206,headers});
 }
+// A conditional range only applies to the exact strong validator.
+function ifRangeMatches(response,condition){
+  if(!condition)return true;
+  const value=condition.trim();
+  if(value.startsWith('W/'))return false;
+  if(value.startsWith('"'))return response.headers.get('ETag')===value;
+  const time=Date.parse(value),modified=Date.parse(response.headers.get('Last-Modified')||'');
+  return Number.isFinite(time)&&time===modified;
+}
 function validAudioResponse(response,url){
   if(!isFile(response)||response.headers.get('Content-Range'))return false;
   const mime=(response.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase();
@@ -120,7 +137,7 @@ async function audio(request,url,range){
       else if(!full)return range?fetch(request):response;
     }catch(error){if(!full)throw error}
   }
-  return range?rangeResponse(full,range):full;
+  return range&&ifRangeMatches(full,request.headers.get('If-Range'))?rangeResponse(full,range):full;
 }
 self.addEventListener('fetch',event=>{
   const request=event.request,url=new URL(request.url);

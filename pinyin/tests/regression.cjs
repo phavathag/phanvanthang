@@ -428,6 +428,11 @@ function runRegression(app,dataCode,html,sw){
     check(JSON.stringify(ranges(range,size))===JSON.stringify(expected),'byte range '+range);
   }
   const validAudio=new Function("function isFile(r){return r&&r.status===200&&r.type!=='opaque'&&!(r.headers.get('Content-Type')||'').includes('text/html')}"+sw.slice(sw.indexOf('function validAudioResponse('),sw.indexOf('async function audio('))+'return validAudioResponse;')();
+  const ifRange=new Function(sw.slice(sw.indexOf('function ifRangeMatches('),sw.indexOf('function validAudioResponse('))+'return ifRangeMatches;')();
+  const validator={headers:{get:k=>({'ETag':'"abc"','Last-Modified':'Tue, 15 Dec 2026 00:00:00 GMT'})[k]||null}};
+  check(ifRange(validator,null)&&ifRange(validator,'"abc"'),'range without condition or matching strong ETag');
+  check(!ifRange(validator,'W/"abc"')&&!ifRange(validator,'"def"'),'weak or mismatched ETag requires full response');
+  check(ifRange(validator,'Tue, 15 Dec 2026 00:00:00 GMT')&&!ifRange(validator,'Tue, 15 Dec 2026 00:00:01 GMT')&&!ifRange(validator,'invalid'),'If-Range date must match cached representation exactly');
   const response=(mime,status=200,range=null)=>({status,type:'basic',headers:{get:k=>k==='Content-Type'?mime:k==='Content-Range'?range:null}});
   check(validAudio(response('audio/mpeg'),{pathname:'/ma1.mp3'}),'accept complete MP3');
   check(validAudio(response('application/javascript; charset=utf-8'),{pathname:'/audio/m.js'}),'accept JS audio group');
@@ -627,7 +632,7 @@ function runRegression(app,dataCode,html,sw){
     // Exercise the actual service worker against fake cache/network responses.
     const workerRig=new Function('source','page','data',`
       const buckets=new Map(),events=new Map(),ROOT_URL='https://test.local/pinyin/';
-      let network=new Map(),offline=false,fetches=0,activated=false,claimed=false;
+      let network=new Map(),offline=false,fetches=0,activated=false,claimed=false,keysFail=false;
       class URL{
         constructor(path,base){this.href=path.startsWith('https://')?path:(typeof base==='string'?base:base.href)+path;this.origin='https://test.local';this.pathname=this.href.slice(this.origin.length).split('?')[0];this.search=this.href.includes('?')?'?'+this.href.split('?')[1]:'';this.searchParams={get:k=>k==='v'&&this.search.startsWith('?v=')?this.search.slice(3):null}}
       }
@@ -638,7 +643,7 @@ function runRegression(app,dataCode,html,sw){
       }
       class Request{constructor(url,init={}){this.url=url;this.cache=init.cache||'default'}}
       async function fetch(request){fetches++;if(offline)throw Error('offline');return network.get(typeof request==='string'?request:request.url)||new Response('missing',{status:404})}
-      const caches={async keys(){return [...buckets.keys()]},async delete(name){return buckets.delete(name)},async open(name){
+      const caches={async keys(){if(keysFail)throw Error('cache enumeration blocked');return [...buckets.keys()]},async delete(name){return buckets.delete(name)},async open(name){
         if(!buckets.has(name))buckets.set(name,new Map());const bucket=buckets.get(name);
         return {match:async key=>bucket.get(key),put:async(key,value)=>bucket.set(key,value),addAll:async requests=>{for(const r of requests){const res=await fetch(r);if(!res.ok)throw Error('bad fetch');bucket.set(r.url,res)}}};
       }};
@@ -648,7 +653,7 @@ function runRegression(app,dataCode,html,sw){
       function good(){set('index.html',page,'text/html');for(const f of api.CORE.slice(1))set(f,f.startsWith('data.js')?data:'/* pvt-release:'+api.RELEASE+' */')}
       async function event(type){let task;events.get(type)({waitUntil(p){task=p}});try{await task;return true}catch(_){return false}}
       async function request(path,page=false,cache='default'){const req=new Request(ROOT_URL+path,{cache}),url=new URL(req.url);return api.shell(req,url,page?'index.html':path.split('?')[0],page)}
-      return {good,set,event,request,buckets,api,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
+      return {good,set,event,request,buckets,api,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},keysFail(v){keysFail=v},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
     `)(sw,html,dataCode);
     workerRig.good();
     const ver=workerRig.api.RELEASE,stylePath='style.css?v='+ver,appPath='app.js?v='+ver,dataPath='data.js?v='+ver;
@@ -669,6 +674,13 @@ function runRegression(app,dataCode,html,sw){
     check(await (await workerRig.request('index.html',true)).text()===html,'mixed deployment uses installed HTML');
     workerRig.set(appPath,'old app');
     check((await (await workerRig.request(appPath,false,'reload')).text()).startsWith('/* pvt-release:'+ver+' */'),'mismatched reload retains installed JS');
+    workerRig.set('app.js?v='+older,'/* pvt-release:'+ver+' */');
+    check((await workerRig.request('app.js?v='+older)).status===503,'evicted old tab refuses newer JS at its old URL');
+    workerRig.set('app.js?v='+older,'/* pvt-release:'+older+' */');
+    check((await workerRig.request('app.js?v='+older)).status===200,'network fallback accepts exact requested old release');
+    workerRig.keysFail(true);
+    check((await workerRig.request('app.js?v='+older)).status===200,'blocked cache enumeration still allows validated exact release');
+    workerRig.keysFail(false);
     workerRig.offline(true);
     check(await (await workerRig.request('index.html',true)).text()===html,'offline navigation retains verified HTML');
     check(await (await workerRig.request('app.js?v='+prior)).text()==='previous app','already-open prior tab can load exact old asset offline');

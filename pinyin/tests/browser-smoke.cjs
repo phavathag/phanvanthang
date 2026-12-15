@@ -24,7 +24,9 @@ async function main(){
   assert(chrome,'Chrome/Chromium not installed');
   const profile=await fs.mkdtemp(path.join(os.tmpdir(),'pinyin-browser-'));
   const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.mp3':'audio/mpeg'};
+  let disconnected=false,blockedRequests=0;
   const server=createServer(async(req,res)=>{
+    if(disconnected){blockedRequests++;res.destroy();return}
     try{
       const url=new URL(req.url,'http://127.0.0.1');
       const file=path.resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
@@ -67,10 +69,13 @@ async function main(){
       return result.result.value;
     }
     await send('Runtime.enable');
+    await send('Network.enable');
+    await send('Network.setCacheDisabled',{cacheDisabled:true});
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await send('Page.navigate',{url:origin+'/'});
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411),'initial list');
+    await until(()=>evaluate(()=>Boolean(navigator.serviceWorker.controller)),'installed service worker controls page',30000);
     assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')&&!document.querySelector('#undoFavorite')),'startup is unselected, removed controls absent');
     assert(await evaluate(()=>document.querySelector('#prevSyllable').disabled&&document.querySelector('#nextSyllable').disabled),'startup has no enabled navigation arrows');
     const styles=await evaluate(()=>{
@@ -177,8 +182,29 @@ async function main(){
     for(const s of dialogStyles)assert.deepEqual(s,listenStyle,'quiz actions match Listen');
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
     await evaluate(()=>document.querySelector('#quizClose').click());
+    // Prove that both audio sources are present in Cache Storage before cutting the network.
+    const cached=await evaluate(async()=>{
+      const cache=await caches.open('pvt-pinyin-offline-v1');
+      const has=async p=>Boolean(await cache.match(new URL(p,location.href).href));
+      const files=(await cache.keys()).map(r=>new URL(r.url).pathname);
+      return {human:await has('human-audio/cmn-ma3.mp3'),index:await has('audio/index.js'),group:files.some(p=>/\/audio\/(?!index\.js$)[a-z]+\.js$/.test(p))};
+    });
+    assert.deepEqual(cached,{human:true,index:true,group:true},'both real audio sources cached');
+    const range=await evaluate(async()=>{
+      const r=await fetch('human-audio/cmn-ma3.mp3',{headers:{Range:'bytes=0-15'}});
+      return {status:r.status,range:r.headers.get('Content-Range'),length:(await r.arrayBuffer()).byteLength};
+    });
+    assert(range.status===206&&/^bytes 0-15\//.test(range.range)&&range.length===16,'cached MP3 serves a correct 16-byte range');
+    disconnected=true;
+    await send('Page.navigate',{url:origin+'/?offline-smoke=1'});
+    await until(()=>evaluate(()=>location.search==='?offline-smoke=1'&&document.querySelectorAll('#chart button[data-s]').length===411&&document.querySelector('#player').hidden),'offline navigation restores app shell',30000);
+    assert(blockedRequests>0,'network really unavailable');
+    await evaluate(()=>{const q=document.querySelector('#query');q.value='ma3';q.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#chart button[data-s="ma"]').click()});
+    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng người thật')&&document.querySelector('#player').dataset.playback==='idle'),'cached human audio plays without server',20000);
+    await evaluate(()=>{const source=document.querySelector('#source');source.value='offline';source.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#toneGrid button[data-tone="3"]').click()});
+    await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'cached machine audio plays without server',40000);
     assert.deepEqual(errors,[],'uncaught browser exceptions');
-    console.log('Chromium smoke: startup, search, real human and machine media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering and navigation state passed');
+    console.log('Chromium smoke: startup, search, real human and machine media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering, navigation, cached range and offline replay passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();
