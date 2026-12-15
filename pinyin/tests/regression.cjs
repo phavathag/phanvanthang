@@ -1182,8 +1182,9 @@ function runRegression(app,dataCode,html,sw,transfer){
         clone(){return this}
         async text(){return this.body}
       }
-      class Request{constructor(url,init={}){this.url=url;this.cache=init.cache||'default'}}
-      async function fetch(request,init={}){fetches++;if(offline)throw Error('offline');if(stall)return new Promise((_,reject)=>{if(init.signal)init.signal.onabort=()=>reject(Error('aborted'))});return network.get(typeof request==='string'?request:request.url)||new Response('missing',{status:404})}
+      class Request{constructor(url,init={}){this.url=url;this.cache=init.cache||'default';this.signal=init.signal}}
+      const stalledRequests=[];
+      async function fetch(request,init={}){fetches++;if(offline)throw Error('offline');if(stall){const signal=init.signal||request.signal;stalledRequests.push(signal);return new Promise((_,reject)=>{if(signal&&stall!=='ignore')signal.onabort=()=>reject(Error('aborted'))})}return network.get(typeof request==='string'?request:request.url)||new Response('missing',{status:404})}
       const caches={async keys(){if(keysFail)throw Error('cache enumeration blocked');return [...buckets.keys()]},async delete(name){if(deleteFail)throw Error('cache delete blocked');return buckets.delete(name)},async open(name){
         if(!buckets.has(name))buckets.set(name,new Map());const bucket=buckets.get(name);
         return {match:async key=>bucket.get(key),put:async(key,value)=>bucket.set(key,value),addAll:async requests=>{for(const r of requests){const res=await fetch(r);if(!res.ok)throw Error('bad fetch');bucket.set(r.url,res)}}};
@@ -1194,17 +1195,27 @@ function runRegression(app,dataCode,html,sw,transfer){
       function good(){set('index.html',page,'text/html');for(const f of api.CORE.slice(1))set(f,f.startsWith('data.js')?data:'/* pvt-release:'+api.RELEASE+' */')}
       async function event(type){let task;events.get(type)({waitUntil(p){task=p}});try{await task;return true}catch(_){return false}}
       async function request(path,page=false,cache='default'){const req=new Request(ROOT_URL+path,{cache}),url=new URL(req.url);return api.shell(req,url,page?'index.html':path.split('?')[0],page)}
-      return {good,set,event,request,buckets,api,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},keysFail(v){keysFail=v},deleteFail(v){deleteFail=v},resetClaim(){claimed=false},stall(v){stall=v},timers,expire(){for(const t of [...timers.values()])t.fn()},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
+      return {good,set,event,request,buckets,api,stalledRequests,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},keysFail(v){keysFail=v},deleteFail(v){deleteFail=v},resetClaim(){claimed=false},stall(v){stall=v},timers,expire(){for(const t of [...timers.values()])t.fn()},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
     `)(sw,html,dataCode);
     workerRig.good();
     const ver=workerRig.api.RELEASE,stylePath='style.css?v='+ver,appPath='app.js?v='+ver,dataPath='data.js?v='+ver;
     workerRig.set(dataPath,'old data');
     check(!await workerRig.event('install')&&!workerRig.activated()&&!workerRig.buckets.has(workerRig.api.SHELL_CACHE),'install rejects mismatched data and removes incomplete cache');
     workerRig.good();
+    workerRig.seed('pvt-pinyin-shell-ui-'+(Number(ver.slice(3))-1),'index.html','previous release');
+    workerRig.seed('pvt-pinyin-offline-v1','human-audio/cmn-ma1.mp3','cached audio');
+    workerRig.stall('ignore');
+    const slowInstall=workerRig.event('install');
+    for(let i=0;i<12;i++)await Promise.resolve();
+    check(workerRig.timers.size===1&&[...workerRig.timers.values()][0].ms===30000&&workerRig.stalledRequests.length===1,'shell installation has a bounded 30-second deadline');
+    workerRig.expire();
+    check(!await slowInstall&&!workerRig.activated()&&!workerRig.timers.size&&workerRig.stalledRequests[0].aborted,'stalled installation fails even when transport ignores abort');
+    check(!workerRig.buckets.has(workerRig.api.SHELL_CACHE)&&workerRig.buckets.has('pvt-pinyin-offline-v1')&&workerRig.buckets.has('pvt-pinyin-shell-ui-'+(Number(ver.slice(3))-1)),'failed installation clears only candidate shell and preserves active cache and audio');
+    workerRig.stall(false);
     workerRig.set(stylePath,'/* pvt-release:'+ver+' */',{});
     // Restore valid response headers before the successful install.
     workerRig.good();
-    check(await workerRig.event('install')&&workerRig.activated(),'all four release assets validate');
+    check(await workerRig.event('install')&&workerRig.activated()&&!workerRig.timers.size,'retry installs all four validated release assets and releases deadline');
     const prior='ui-'+(Number(ver.slice(3))-1),older='ui-'+(Number(ver.slice(3))-2);
     const previousApp='/* pvt-release:'+prior+' */\nprevious app';
     workerRig.seed('pvt-pinyin-shell-'+prior,'app.js?v='+prior,previousApp);
@@ -1239,6 +1250,8 @@ function runRegression(app,dataCode,html,sw,transfer){
     workerRig.expire();
     check((await (await slowAsset).text()).startsWith('/* pvt-release:'+ver+' */')&&!workerRig.timers.size,'slow script revalidation falls back to installed version');
     workerRig.stall(false);
+    const beforeNoCache=workerRig.fetches();
+    check((await workerRig.request(appPath,false,'no-cache')).status===200&&workerRig.fetches()===beforeNoCache+1&&!workerRig.timers.size,'explicit no-cache also revalidates versioned assets');
     workerRig.seed('pvt-pinyin-shell-'+prior,'style.css?v='+prior,'/* pvt-release:'+ver+' */');
     workerRig.set('style.css?v='+prior,'/* pvt-release:'+prior+' */');
     check((await (await workerRig.request('style.css?v='+prior)).text())==='/* pvt-release:'+prior+' */','mismatched prior cache falls back to exact network version');

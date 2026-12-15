@@ -1,7 +1,7 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const RELEASE='ui-128',SHELL_PREFIX='pvt-pinyin-shell-';
+const RELEASE='ui-129',SHELL_PREFIX='pvt-pinyin-shell-';
 const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
@@ -19,18 +19,33 @@ async function matchesRelease(response,page=false,release=RELEASE){
   const references=new Set(Array.from(content.matchAll(/\b(?:href|src)\s*=\s*(["'])([^"']+)\1/gi),m=>m[2]));
   return CORE.slice(1).every(path=>references.has(path.replace(RELEASE,release)));
 }
+const SHELL_INSTALL_TIMEOUT=30000;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const controller=new AbortController();
+  let timer;
+  const deadline=new Promise((_,reject)=>{
+    timer=setTimeout(()=>{
+      controller.abort();
+      reject(Error('Pinyin shell installation timed out'));
+    },SHELL_INSTALL_TIMEOUT);
+  });
   try{
-    const cache=await caches.open(SHELL_CACHE);
-    await cache.addAll(CORE.map(path=>new Request(asset(path),{cache:'reload'})));
-    // Activate only after every member of the new shell has been validated.
-    for(const path of CORE){
-      if(!await matchesRelease(await cache.match(asset(path)),path==='index.html'))throw Error('Pinyin shell version mismatch');
-    }
+    const install=(async()=>{
+      const cache=await caches.open(SHELL_CACHE);
+      if(controller.signal.aborted)throw Error('Pinyin shell installation expired');
+      await cache.addAll(CORE.map(path=>new Request(asset(path),{cache:'reload',signal:controller.signal})));
+      // Activate only after every member of the new shell has been validated.
+      for(const path of CORE){
+        if(controller.signal.aborted||!await matchesRelease(await cache.match(asset(path)),path==='index.html'))throw Error('Pinyin shell version mismatch');
+      }
+    })();
+    await Promise.race([install,deadline]);
   }catch(error){
+    controller.abort();
+    // Delete only this failed installation, not the active release or audio.
     try{await caches.delete(SHELL_CACHE)}catch(_){}
     throw error;
-  }
+  }finally{clearTimeout(timer)}
   await self.skipWaiting();
 })()));
 function previousShells(names){
@@ -80,7 +95,7 @@ async function shell(request,url,relative,page){
     }
     return fetch(request);
   }
-  if(saved&&request.cache!=='reload'&&(!page||request.cache!=='no-cache'))return saved;
+  if(saved&&request.cache!=='reload'&&request.cache!=='no-cache')return saved;
   // A validated installed shell needs no network on ordinary navigation.
   // Explicit revalidation may try the network, but cannot strand a cached page.
   let timer,controller;
