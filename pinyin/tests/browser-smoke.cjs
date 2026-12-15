@@ -656,6 +656,23 @@ async function main(){
       }finally{session=old;updatePlaybackButtons()}
     });
     assert.deepEqual(processedProgress,{visible:true,max:5,value:5,detail:'Đã xử lý 5/5 lượt; nghe được 3, lỗi 2.'},'group progress counts processed clips and announces failures separately');
+    const pageLifecycle=await evaluate(()=>{
+      const prior=session;let pauses=0,cancels=0;
+      try{
+        session={kind:'group',state:'playing',audible:true,completed:2,failed:0,total:4,position:3,waiters:[],clip:{pause(){pauses++},cancel(){cancels++}}};
+        const group=session;
+        window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+        const paused=group===session&&session.state==='paused'&&session.completed===2&&document.querySelector('#player').dataset.playback==='paused';
+        window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+        const once=pauses===1;
+        window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+        const noAutoplay=session===group&&session.state==='paused';
+        session={kind:'quiz',state:'playing',waiters:[],clip:{cancel(){cancels++}}};
+        window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+        return {paused,once,noAutoplay,quizCanceled:session===null&&cancels===1};
+      }finally{session=prior;updatePlaybackButtons();clearStudyNotice()}
+    });
+    assert.deepEqual(pageLifecycle,{paused:true,once:true,noAutoplay:true,quizCanceled:true},'pagehide pauses practice and cancels quiz; pageshow does not autoplay');
     // Test selected player on varied viewports, including small landscape and intermediate widths.
     // The matrix scrolls horizontally only inside its own container; short pages may scroll vertically.
     const pinyinSizes=[...screenSizes,[375,667],[568,320],[640,360],[1024,600],[1366,768]];

@@ -1,4 +1,4 @@
-/* pvt-release:ui-125 */
+/* pvt-release:ui-126 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -694,7 +694,7 @@ function updateFavoriteControls(){
     stopFavoriteAnimation();
     toggle.dataset.favoriteKey=key;
   }
-  if(toggle.disabled===available)toggle.disabled=!available;
+  if(toggle.disabled!==!available)toggle.disabled=!available;
   const pressed=String(marked);
   if(toggle.getAttribute('aria-pressed')!==pressed)toggle.setAttribute('aria-pressed',pressed);
   const label=available?(marked?'Bỏ đánh dấu âm khó: ':'Đánh dấu âm khó: ')+mark(selected,tone)+' (thanh '+tone+')':'Đánh dấu âm khó';
@@ -1759,10 +1759,18 @@ $('query').onkeydown=e=>{
 };
 $('print').onclick=()=>{setSettingsOpen(false);window.print()};
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden){stopAllFeedback();flushStudyData()}});
+// Some browsers send pagehide without an earlier visibilitychange (including
+// history navigation). Apply the same media and persistence policy on both.
+function suspendStudyPage(){
+  if(session?.kind==='quiz')cancel();
+  else if(session?.state==='playing')pause();
+  stopAllFeedback();
+  flushStudyData();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendStudyPage()});
 for(const event of ['click','input','change','compositionend'])document.addEventListener(event,scheduleWorkspaceSave);
 $('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
-window.addEventListener('pagehide',()=>{stopAllFeedback();flushStudyData()});
+window.addEventListener('pagehide',suspendStudyPage);
 function onStoredPracticeChange(e){
   if(e.key!==PREF_KEY||backupBusy||restoringBackup)return;
   if(syncStoredFavorites())refreshFavoriteDisplay();

@@ -640,6 +640,27 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(flushRig.writes()===3&&!flushRig.pendingFavorites.size,'quiz explicit edits can flush safely');
   flushRig.mode({restored:true});flushRig.scheduleWorkspaceSave();flushRig.flushWorkspaceSave();
   check(flushRig.writes()===4,'restored workspace still persists');
+  const lifecycleRig=new Function(`
+    let session=null,events=[];
+    function cancel(){session=null;events.push('cancel')}
+    function pause(){session.state='paused';events.push('pause')}
+    function stopAllFeedback(){events.push('stop-feedback')}
+    function flushStudyData(){events.push('flush')}
+    ${take('function suspendStudyPage()','document.addEventListener(\'visibilitychange\',()=>{if(document.hidden)suspendStudyPage()})')}
+    return {suspendStudyPage,set(s){session=s;events=[]},result:()=>({session,events:events.slice()})};
+  `)();
+  lifecycleRig.set({kind:'group',state:'playing',completed:3});
+  lifecycleRig.suspendStudyPage();
+  check(lifecycleRig.result().session.state==='paused'&&lifecycleRig.result().session.completed===3&&lifecycleRig.result().events.join()==='pause,stop-feedback,flush','page suspension pauses group without discarding progress, then persists');
+  lifecycleRig.suspendStudyPage();
+  check(lifecycleRig.result().events.filter(x=>x==='pause').length===1,'duplicate hide events do not pause twice');
+  lifecycleRig.set({kind:'single',state:'playing'});lifecycleRig.suspendStudyPage();
+  check(lifecycleRig.result().session.state==='paused','single audio pauses before history navigation');
+  lifecycleRig.set({kind:'quiz',state:'playing'});lifecycleRig.suspendStudyPage();
+  check(lifecycleRig.result().session===null&&lifecycleRig.result().events.join()==='cancel,stop-feedback,flush','suspending quiz cancels incomplete listening before persistence');
+  lifecycleRig.set(null);lifecycleRig.suspendStudyPage();
+  check(lifecycleRig.result().events.join()==='stop-feedback,flush','idle page still flushes unsaved changes');
+  check(app.includes("window.addEventListener('pagehide',suspendStudyPage)")&&app.includes("if(document.hidden)suspendStudyPage()"),'pagehide and hidden visibility share lifecycle handler');
   const refreshRig=new Function(`
     let backupBusy=false,restoringBackup=false,syncs=0,writes=0,refreshes=0;
     const PREF_KEY='v2',pendingFavorites=new Map([['ma:1',true]]),pendingStudySettings=new Set();
