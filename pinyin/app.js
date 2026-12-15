@@ -1,4 +1,4 @@
-/* pvt-release:ui-83 */
+/* pvt-release:ui-84 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -859,13 +859,13 @@ function animateLearningFeedback(button,kind){
   const palette=getComputedStyle(button),edge=palette.getPropertyValue('--learning-edge').trim(),
     activeEdge=palette.getPropertyValue('--learning-edge-active').trim(),ink=palette.getPropertyValue('--learning-ink').trim();
   const width=kind==='tone'?1:2;
-  const shadow=(outline,depth,shade)=>'inset 0 0 0 '+width+'px '+outline+', inset 0 -'+depth+'px 0 '+shade;
-  // A fixed inner accent fades in and out. No outward ring, scaling, or geometry changes.
+  const shadow=(outline,blur,shade)=>'inset 0 0 0 '+width+'px '+outline+', inset 0 0 '+blur+'px '+shade;
+  // Brief inner contrast flash, without a traveling ring, scaling or a layout change.
   const animation=button.animate([
     {boxShadow:shadow(edge,0,'transparent')},
-    {boxShadow:shadow(activeEdge,3,ink+'55'),offset:.32},
+    {boxShadow:shadow(activeEdge,8,ink+'26'),offset:.25},
     {boxShadow:shadow(edge,0,'transparent')}
-  ],{duration:240,easing:'ease-out'});
+  ],{duration:220,easing:'ease-out'});
   animation.id='pvt-learning-feedback';
   const effect={syllable:selected,tone,animations:[animation]};
   learningFeedback=effect;
@@ -885,8 +885,8 @@ function updateDetail(){
   if(renderedSyllable!==toneLabels){
     toneGrid.innerHTML=available?tones.map(t=>{
       const s=mark(selected,t);
-      const units=Math.max(1.6,selected.length*.72+.35).toFixed(2);
-      return '<button type="button" data-tone="'+t+'" style="--tone-label-units:'+units+'" aria-label="Nghe '+s+' (thanh '+t+')"><strong>'+s+'</strong></button>';
+      const units=Math.max(1.6,selected.length*.70+.4).toFixed(2);
+      return '<button type="button" data-tone="'+t+'" style="--tone-label-units:'+units+'" aria-label="Nghe '+s+' (thanh '+t+')"><span class="tone-playback-icon" aria-hidden="true"></span><strong>'+s+'</strong></button>';
     }).join(''):'';
     renderedSyllable=toneLabels;
   }
@@ -1494,12 +1494,12 @@ function animateFunctionFeedback(button){
   if(!button||button.disabled||button.closest('dialog:not([open])')||!button.getClientRects().length
     ||learningMotion.matches||typeof button.animate!=='function')return;
   const style=getComputedStyle(button),shadow=style.boxShadow,edge=style.getPropertyValue('--button-ink').trim();
-  const inner=(depth,shade)=>'inset 0 -'+depth+'px 0 '+shade+(shadow==='none'?'':', '+shadow);
+  const inner=(blur,shade)=>'inset 0 0 '+blur+'px '+shade+(shadow==='none'?'':', '+shadow);
   const animation=button.animate([
     {boxShadow:inner(0,'transparent')},
-    {boxShadow:inner(2,edge+'66'),offset:.35},
+    {boxShadow:inner(7,edge+'24'),offset:.25},
     {boxShadow:inner(0,'transparent')}
-  ],{duration:200,easing:'ease-out'});
+  ],{duration:190,easing:'ease-out'});
   animation.id='pvt-function-feedback';
   functionFeedback=animation;
   animation.onfinish=()=>{if(functionFeedback===animation)functionFeedback=null};

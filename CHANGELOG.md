@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-84 - loa trên chữ và tinh chỉnh responsive
+- Loa/tạm dừng nằm hàng riêng phía trên chữ, 20/19 px, tất cả thanh điệu căn cùng hàng, không xô chữ khi thay đổi phát. Tinh chỉnh viền màu, độ tương phản, chữ phụ và line-height, nhấn phản sáng bên trong 190/220 ms; trang học đồng bộ nút nghe xanh lá. Kiểm thử 10 viewport, nhãn Pinyin dài, tọa độ loa/chữ, 6 route; giữ màu đầu bảng, nền trắng, chức năng, dữ liệu và A4. UI-83 Actions 49561351306 đã đạt.
+
 ## UI-83 - phối màu theo vai trò, hiệu ứng và font responsive
 - Cả trang học và Pinyin: font hệ thống chung, thang chữ rem/clamp theo màn hình, tối ưu vùng hẹp và bố cục. Xanh dương cho học/ôn, xanh lá cho nghe/học mới, tím nhạt cho kiểm tra, kem ấm cho cài đặt/in, xanh ngọc cho chuyển dữ liệu, trung tính cho điều hướng. Hiệu ứng mới nhấn/viền chân mờ 200–240 ms, không nảy hay vòng sáng ngoài, hỗ trợ giảm chuyển động. Giữ bảng trắng, màu tiêu đề, biểu tượng, dữ liệu và A4. Kiểm thử thêm 7 viewport và 6 route trang học; UI-82 Actions 49559506264 thành công.
 

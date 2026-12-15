@@ -77,7 +77,7 @@ async function main(){
     await send('Network.setCacheDisabled',{cacheDisabled:true});
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     // Verify the actual home application across representative screen sizes before Pinyin startup.
-    const screenSizes=[[320,568],[390,844],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080]];
+    const screenSizes=[[320,568],[360,640],[390,844],[430,932],[667,375],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080]];
     await send('Page.navigate',{url:origin+'/site-preview/index.html#/home'});
     await until(()=>evaluate(()=>document.body.dataset.section==='home'&&document.querySelectorAll('#nav a').length===5),'home app ready');
     for(const [width,height] of screenSizes){
@@ -105,7 +105,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(246, 232, 212)","rgb(114, 80, 41)","rgb(180, 154, 114)","1px","9px"],"exam":["rgb(234, 229, 243)","rgb(85, 68, 111)","rgb(163, 152, 183)","1px","9px"],"transfer":["rgb(224, 238, 235)","rgb(49, 92, 89)","rgb(127, 170, 160)","1px","9px"],"nav":["rgb(240, 238, 232)","rgb(102, 86, 81)","rgb(176, 164, 155)","1px","9px"],"listen":["rgb(225, 235, 216)","rgb(54, 93, 72)","rgb(120, 145, 111)","1px","9px"]};
+    const palettes={"settings":["rgb(246, 232, 212)","rgb(114, 80, 41)","rgb(154, 126, 85)","1px","9px"],"exam":["rgb(234, 229, 243)","rgb(85, 68, 111)","rgb(139, 123, 157)","1px","9px"],"transfer":["rgb(224, 238, 235)","rgb(49, 92, 89)","rgb(107, 147, 139)","1px","9px"],"nav":["rgb(240, 238, 232)","rgb(102, 86, 81)","rgb(150, 137, 129)","1px","9px"],"listen":["rgb(225, 235, 216)","rgb(54, 93, 72)","rgb(114, 135, 101)","1px","9px"]};
     const checkRole=(style,role,label,disabled=false)=>{
       assert.deepEqual(style.slice(0,5),palettes[role],label+' palette');
       assert.equal(style[5]==='none',disabled,label+' shadow state');
@@ -114,7 +114,7 @@ async function main(){
     checkRole(styles.settings,'settings','settings');
     checkRole(styles.quiz,'exam','quiz entry');
     assert.equal(new Set([styles.listen[0],styles.settings[0],styles.quiz[0]]).size,3,'function roles have distinct colors');
-    assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(57, 43, 41)','rgb(145, 163, 139)','1px'],'ordinary syllable retains distinct neutral surface');
+    assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(57, 43, 41)','rgb(137, 150, 138)','1px'],'ordinary syllable retains distinct neutral surface');
     assert.equal(styles.select[0],'rgb(255, 255, 255)','select unchanged');
     assert.equal(styles.search[0],'rgb(255, 255, 255)','search unchanged');
     assert.equal(styles.page,'rgb(248, 245, 236)','warm cream page background');
@@ -132,7 +132,7 @@ async function main(){
         b.click();const next=pulses(b);
         const oldCleared=pulses(a).length===0;
         const keyframes=first?.effect.getKeyframes()||[];
-        const innerOnly=!first||first.effect.getTiming().duration===200&&keyframes.every(f=>!('scale' in f)&&!('transform' in f)&&/\binset\b/.test(f.boxShadow.split(/,(?![^(]*\))/)[0]));
+        const innerOnly=!first||first.effect.getTiming().duration===190&&keyframes.every(f=>!('scale' in f)&&!('transform' in f)&&/\binset\b/.test(f.boxShadow.split(/,(?![^(]*\))/)[0]));
         // Dispatch on a disabled control to verify it never starts feedback.
         disabled.dispatchEvent(new MouseEvent('click',{bubbles:true}));
         const after=[a.offsetWidth,a.offsetHeight];
@@ -189,8 +189,8 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'real machine clip ended',40000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='human';source.dispatchEvent(new Event('change',{bubbles:true}))});
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
-    assert.deepEqual(selectedStyles[0],['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(98, 140, 173)'],'list selection uses sky blue');
-    assert.deepEqual(selectedStyles[1],['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(98, 140, 173)'],'tone selection uses sky blue');
+    assert.deepEqual(selectedStyles[0],['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(80, 121, 155)'],'list selection uses sky blue');
+    assert.deepEqual(selectedStyles[1],['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(80, 121, 155)'],'tone selection uses sky blue');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     playerStyles.forEach((s,i)=>checkRole(s,i===0?'listen':'nav','player control '+i));
@@ -198,19 +198,22 @@ async function main(){
     const iconSizes=()=>evaluate(()=>{
       const player=document.querySelector('#player'),button=document.querySelector('#toneGrid button[aria-pressed="true"]'),previous=player.dataset.playback;
       try{
-        const label=button.querySelector('strong'),rects=[];
+        const label=button.querySelector('strong'),icon=button.querySelector('.tone-playback-icon'),rects=[];
         const speaker=['idle','playing','paused'].map(state=>{
           player.dataset.playback=state;
-          const c=getComputedStyle(button,'::after'),r=label.getBoundingClientRect();
+          const c=getComputedStyle(icon),r=label.getBoundingClientRect(),i=icon.getBoundingClientRect();
           rects.push([r.x,r.y,r.width,r.height]);
-          return [c.width,c.height,c.position,c.alignSelf,c.flexShrink,c.visibility];
+          const aligned=Math.abs((i.left+i.right)/2-(r.left+r.right)/2)<1&&i.bottom<=r.top+.5;
+          return [c.width,c.height,c.position,c.gridRowStart,c.visibility,aligned];
         });
         const star=getComputedStyle(document.querySelector('#favoriteToggle svg'));
         const stable=rects.every(r=>r.every((v,i)=>Math.abs(v-rects[0][i])<.1));
-        return {speaker,stable,star:[star.width,star.height]};
+        const labels=[...document.querySelectorAll('#toneGrid strong')].map(x=>x.getBoundingClientRect().top);
+        return {speaker,stable,alignedRows:labels.every(y=>Math.abs(y-labels[0])<1),star:[star.width,star.height]};
       }finally{player.dataset.playback=previous}
     });
-    assert.deepEqual(await iconSizes(),{speaker:[['18px','18px','static','center','0','hidden'],['18px','18px','static','center','0','visible'],['18px','18px','static','center','0','visible']],stable:true,star:['26px','26px']},'mobile playback and star icons are enlarged');
+    const expectedIcon=size=>({speaker:[...['hidden','visible','visible'].map(v=>[size,size,'static','1',v,true])],stable:true,alignedRows:true,star:['26px','26px']});
+    assert.deepEqual(await iconSizes(),expectedIcon('19px'),'mobile speaker above text and stable aligned rows');
     const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
     const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
     assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
@@ -249,7 +252,7 @@ async function main(){
         nextRing:pulses(next).length===1,noBounce:pulses(next.querySelector('strong')).length===0,
         duration:pulses(next)[0]?.effect.getTiming().duration};
     });
-    assert.deepEqual(tonePulse,{first:true,repeat:true,oldCleared:true,nextRing:true,noBounce:true,duration:240},'tone uses the same calm inner accent and no bounce');
+    assert.deepEqual(tonePulse,{first:true,repeat:true,oldCleared:true,nextRing:true,noBounce:true,duration:220},'tone uses the same calm inner accent and no bounce');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'return to saved tone');
     const listPulse=await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-s="ma"]');
@@ -262,7 +265,7 @@ async function main(){
         duration:next[0]?.effect.getTiming().duration,inner:frames.length===3&&frames.every(f=>/\binset\b/.test(f.boxShadow)),
         stable:b.offsetWidth===before[0]&&b.offsetHeight===before[1]};
     });
-    assert.deepEqual(listPulse,{first:true,repeated:true,duration:240,inner:true,stable:true},'list uses the same replayable inset pulse as matrix');
+    assert.deepEqual(listPulse,{first:true,repeated:true,duration:220,inner:true,stable:true},'list uses the same replayable inset pulse as matrix');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'list pulse playback ended');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await filterGroup('m');
@@ -280,11 +283,11 @@ async function main(){
     assert.deepEqual(await evaluate(()=>{
       const c=getComputedStyle(document.querySelector('#mobileMatches button[data-key="ma:3"]'));
       return [c.backgroundColor,c.color,c.borderTopColor];
-    }),['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(98, 140, 173)'],'saved review selection matches blue tone palette');
+    }),['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(80, 121, 155)'],'saved review selection matches blue tone palette');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     assert(await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-key="ma:3"]');b.click();
-      return b.getAnimations().some(a=>a.id==='pvt-learning-feedback'&&a.effect.getTiming().duration===240);
+      return b.getAnimations().some(a=>a.id==='pvt-learning-feedback'&&a.effect.getTiming().duration===220);
     }),'saved review also uses shared inset pulse');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
@@ -306,7 +309,7 @@ async function main(){
         const states=['hit','dim','search-target','selected'].map(state=>{
           cell.className=state;return white(cell)&&white(button);
         });
-        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(98, 140, 173)'),selectedInk=selected.color==='rgb(39, 77, 109)',reducedMotion=selected.transitionDuration==='0s';
+        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(80, 121, 155)'),selectedInk=selected.color==='rgb(39, 77, 109)',reducedMotion=selected.transitionDuration==='0s';
         return {allWhite,initialColors,finalColors,states,selectedEdge,selectedInk,reducedMotion};
       }finally{cell.className=original}
     });
@@ -332,7 +335,7 @@ async function main(){
         stable:before.width===after.width&&before.height===after.height};
     });
     assert.deepEqual(matrixPulse,{first:true,repeated:true,oldCleared:true,next:true,white:true,stable:true},'matrix pulse repeats cleanly, stays white and preserves cell size');
-    assert.deepEqual(await iconSizes(),{speaker:[['19px','19px','static','center','0','hidden'],['19px','19px','static','center','0','visible'],['19px','19px','static','center','0','visible']],stable:true,star:['26px','26px']},'desktop playback and star icons are enlarged');
+    assert.deepEqual(await iconSizes(),expectedIcon('20px'),'desktop speaker above text and stable aligned rows');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     // Test selected player on varied viewports. The matrix may scroll inside its own container, never the page.
     for(const [width,height] of screenSizes){
@@ -340,10 +343,20 @@ async function main(){
       const layout=await evaluate(()=>{
         const main=document.querySelector('main'),player=document.querySelector('#player');
         const fits=el=>{const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1};
-        const tiles=[...document.querySelectorAll('#toneGrid button')];
-        return {page:document.documentElement.scrollWidth<=innerWidth+1,main:fits(main),player:fits(player),
-          tiles:tiles.length===4&&tiles.every(b=>fits(b)&&b.scrollWidth<=b.clientWidth+2&&b.offsetHeight>=44),
-          search:fits(document.querySelector('#query'))};
+        const tiles=[...document.querySelectorAll('#toneGrid button')],old=tiles.map(b=>[b.querySelector('strong').textContent,b.style.getPropertyValue('--tone-label-units')]);
+        const savedPlayback=player.dataset.playback;
+        try{
+          // Stress all four six-letter labels without changing the app's actual selection or audio.
+          tiles.forEach((b,i)=>{b.querySelector('strong').textContent=['zhuāng','zhuáng','zhuǎng','zhuàng'][i];b.style.setProperty('--tone-label-units','4.60')});
+          player.dataset.playback='playing';
+          const aligned=tiles.every(b=>{
+            const l=b.querySelector('strong').getBoundingClientRect(),i=b.querySelector('.tone-playback-icon').getBoundingClientRect(),r=b.getBoundingClientRect();
+            return i.bottom<=l.top+.5&&Math.abs((i.left+i.right-l.left-l.right)/2)<1&&l.left>=r.left-1&&l.right<=r.right+1;
+          });
+          return {page:document.documentElement.scrollWidth<=innerWidth+1,main:fits(main),player:fits(player),
+            tiles:tiles.length===4&&tiles.every(b=>fits(b)&&b.scrollWidth<=b.clientWidth+2&&b.offsetHeight>=44),
+            aligned,search:fits(document.querySelector('#query'))};
+        }finally{tiles.forEach((b,i)=>{b.querySelector('strong').textContent=old[i][0];b.style.setProperty('--tone-label-units',old[i][1])});player.dataset.playback=savedPlayback}
       });
       assert(Object.values(layout).every(Boolean),'Pinyin responsive '+width+'x'+height+': '+JSON.stringify(layout));
     }
