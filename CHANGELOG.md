@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - khắc phục tìm kiếm và trạng thái mobile (2026-12-15)
+- UI-24: khi chạm kết quả tìm kiếm có dấu/số thanh, phát đúng thanh đã nhập; không tự thay thanh nhẹ bằng thanh khác. Enter phát kết quả duy nhất khi không có âm tiết khớp chính xác. Giữ vị trí âm đang luyện khi đổi kiểu xem hoặc xóa tìm kiếm; cập nhật lựa chọn ngay lúc bấm để hạn chế trạng thái cũ khi chạm nhanh. Bắt đầu lần phát đầu trong thao tác người dùng trước điểm chờ bất đồng bộ (khi có thể), xử lý nhập liệu IME và màn hình thấp. Worker kiểm tra phiên bản HTML trước khi kích hoạt cache shell.
+- Đồng bộ shell ui-24, giữ cache audio. Kiểm tra 4127 assertion JS; chưa nghiệm thu giao diện tích hợp và phát âm thực tế.
+
 ## Pinyin - điều hướng luyện âm (2026-12-15)
 - UI-23: thêm nút chuyển âm tiết trước/sau cạnh âm đang luyện và chỉ số vị trí; đi theo nhóm thanh mẫu và phạm vi tìm kiếm, không vòng lặp ở đầu/cuối. Khi chuyển, giữ thanh điệu, phát âm mới và cuộn bảng tới ô tương ứng. Bổ sung dấu trạng thái phiên nghe trên thanh đang chọn và dành hai dòng cho thông báo mobile.
 - Đồng bộ shell ui-23, giữ cache âm thanh. Kiểm tra cú pháp và logic trên dữ liệu thật; chưa nghiệm thu trình duyệt tích hợp.

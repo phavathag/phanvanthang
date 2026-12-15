@@ -16,3 +16,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - Giao diện Pinyin: tối ưu màn hình dọc và ngang, tăng diện tích bảng, kiểm tra bố cục mô phỏng 8 kích thước; tiếp tục nghiệm thu thiết bị thật, âm thanh và bản in.
 - UI-22: tùy chọn mobile thu gọn, nhảy nhóm và cuộn tới kết quả trong danh sách. Tiếp tục kiểm tra tích hợp và thiết bị thật.
 - UI-23: chuyển âm tiết trước/sau theo phạm vi tìm kiếm, chỉ số vị trí và trạng thái phiên nghe; đã kiểm tra logic điều hướng, cần nghiệm thu trình duyệt tích hợp.
+- UI-24: sửa xử lý thanh khi chạm kết quả, giữ vị trí luyện, ổn định chạm nhanh và cache shell; kiểm tra logic và playback mô phỏng; còn nghiệm thu trình duyệt/thiết bị thật.

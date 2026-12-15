@@ -18,6 +18,12 @@ function parseQuery(input){
   return {key,tone:requestedTone};
 }
 const norm=s=>parseQuery(s).key;
+// Apply a typed tone when a matching result is tapped; never silently substitute a neutral tone.
+function queryToneForResult(input,syllable,fallback){
+  const q=parseQuery(input);
+  if(!q.key||!norm(syllable).includes(q.key)||q.tone===null)return fallback;
+  return q.tone===0||q.tone===5?null:q.tone;
+}
 // Build the full matrix once; search changes classes, not table markup.
 const normalized = new Map(data.map(r=>[r[2],norm(r[2])]));
 const lookup = new Map(data.map(r=>[r[0]+'|'+r[1],r[2]]));
@@ -28,7 +34,7 @@ function buildChart(){
     out+='<tr'+(['a','i','o','u','ü'].includes(f)?' class="section-start"':'')+'><th scope="row">'+(f==='-i'?'i<small>đặc biệt</small>':f)+'</th>';
     for(const i of cs){
       const s=lookup.get(i+'|'+f);
-      out+=s?'<td data-cell="'+s+'"><button type="button" class="syllable" data-s="'+s+'" aria-label="Nghe '+s+'" title="Nghe '+s+'">'+s+'</button><span class="print-syllable">'+s+'</span></td>':'<td class="blank"></td>';
+      out+=s?'<td data-cell="'+s+'"><button type="button" class="syllable" data-s="'+s+'" aria-pressed="false" aria-label="Nghe '+s+'" title="Nghe '+s+'">'+s+'</button><span class="print-syllable">'+s+'</span></td>':'<td class="blank"></td>';
     }
     out+='</tr>';
   }
@@ -132,12 +138,9 @@ function stepSyllable(direction){
   const {previous,next}=navigationState(practiceOrder,selected);
   const target=direction<0?previous:next;
   if(!target)return;
-  // Update selection immediately so rapid repeated taps cannot repeat a stale target.
-  cancel();
-  selected=target;
-  updateDetail();
-  revealSyllable(target);
+  // play() selects the first item synchronously, so rapid taps advance from the new selection.
   play([[target,tone]]);
+  revealSyllable(target);
 }
 
 function updateView(){
@@ -181,11 +184,13 @@ function setView(next,explicit=false){
   if(view===next)return;
   view=next;
   updateView();
+  if(practiceOrder.includes(selected))revealSyllable(selected);
 }
 function render(){
   const value=$('query').value,q=norm(value);
   $('clearQuery').hidden=value.length===0;
   if(q===lastQuery)return;
+  const wasFiltering=Boolean(lastQuery);
   lastQuery=q;
   foundRows=data.filter(r=>!q||normalized.get(r[2]).includes(q));
   for(const {cell,button,key} of cells){
@@ -195,6 +200,7 @@ function render(){
     button.disabled=!hit;
   }
   updateView();
+  if(wasFiltering&&!q&&practiceOrder.includes(selected))revealSyllable(selected);
 }
 
 function updateDetail(){
@@ -397,7 +403,8 @@ async function offlineClip(syllable,t,s){
 }
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function one(syllable,t,s){
-  if(!await waitPlaying(s))return false;
+  if(!live(s))return false;
+  if(s.state==='paused'&&!await waitPlaying(s))return false;
   if(selected!==syllable||tone!==t){selected=syllable;tone=t;updateDetail()}
   const display=mark(syllable,t),key=syllable.replace(/ü/g,'v')+t;
   const human=$('source').value==='human',onlyHuman=humanOnly.has(syllable);let ok=false;
@@ -419,14 +426,19 @@ async function one(syllable,t,s){
   return ok;
 }
 async function play(seq,kind='single'){
+  if(!seq.length)return;
   cancel();
+  const [first,firstTone]=seq[0];
+  selected=first;tone=firstTone;updateDetail();
   const s={kind,state:'playing',clip:null,waiters:[]};
   session=s;updatePlaybackButtons();
-  // Unlock Web Audio synchronously during the tap, including human-to-machine fallback.
+  status('Đang chuẩn bị: '+mark(selected,tone)+' …');
+  // Start the first clip in the original tap, before any asynchronous wait, where possible.
   try{getCtx()}catch(_){}
   try{
     for(let i=0;i<seq.length;i++){
-      if(!await waitPlaying(s))return;
+      if(!live(s))return;
+      if(s.state==='paused'&&!await waitPlaying(s))return;
       const [syllable,t]=seq[i];
       if(!await one(syllable,t,s)||!live(s))return;
       if(i<seq.length-1)await sleep(320);
@@ -462,9 +474,16 @@ $('groupJump').onchange=()=>{
   group.querySelector('.group-title')?.focus({preventScroll:true});
   scrollListTo(group);
 };
+function neutralNotice(){
+  cancel();status('Bảng luyện bốn thanh chính; thanh nhẹ chưa có mẫu đầy đủ.');
+}
 $('scroller').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');
-  if(b&&!b.disabled)play([[b.dataset.s,tone]]);
+  if(!b||b.disabled)return;
+  const nextTone=queryToneForResult($('query').value,b.dataset.s,tone);
+  if(nextTone===null){neutralNotice();return;}
+  if(compactScreen.matches&&document.activeElement===$('query'))$('query').blur();
+  play([[b.dataset.s,nextTone]]);
 });
 toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');
@@ -476,7 +495,8 @@ $('allTones').onclick=()=>toggle('all');
 $('repeat').onclick=()=>toggle('single');
 $('source').onchange=()=>{cancel();status('Đã đổi giọng đọc.')};
 $('speed').onchange=()=>session?.clip?.setRate(Number($('speed').value));
-$('query').oninput=render;
+$('query').oninput=e=>{if(!e.isComposing)render()};
+$('query').addEventListener('compositionend',render);
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
 viewButtons.forEach(b=>b.onclick=()=>setView(b.dataset.view,true));
 const onScreenChange=()=>{if(!manualView)setView(compactScreen.matches?'list':'matrix')};
@@ -487,11 +507,10 @@ $('query').onkeydown=e=>{
   e.preventDefault();render();
   const {key,tone:requested}=parseQuery(e.target.value);
   const r=byS.get(key);
-  if(requested===0||requested===5){
-    cancel();status('Bảng luyện bốn thanh chính; thanh nhẹ chưa có mẫu đầy đủ.');return;
-  }
+  if(requested===0||requested===5){neutralNotice();return;}
   if(view==='list')jumpListMatch(true);else jumpToMatch(true);
   if(r)play([[r[2],requested??tone]]);
+  else if(key&&foundRows.length===1)play([[foundRows[0][2],requested??tone]]);
 };
 $('print').onclick=()=>window.print();
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
