@@ -1,10 +1,10 @@
-/* pvt-release:ui-81 */
+/* pvt-release:ui-82 */
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #392b29; background: #f8f5ec; color-scheme: light;
   --ink: #392b29; --muted: #665651; --accent: #365d48;
-  --learning-fill: #e1ebd8; --learning-hover: #eef5e9; --learning-press: #cfe1c6;
-  --learning-ink: #2c5039; --learning-edge: #688662; --learning-edge-active: #466b43;
+  --learning-fill: #dcebf6; --learning-hover: #f0f6fc; --learning-press: #c8dff0;
+  --learning-ink: #274d6d; --learning-edge: #628cad; --learning-edge-active: #3e6e96;
   --accent-dark: #365d48; --pale: #e8f1e3; --line: #dcded0;
   --sky: #d5eef4; --leaf: #e1ebd8; --star: #a66a2d;
   --paper: #ffffff; --header: #d5eef4; --row-header: #edf3e4; --header-ink: #2f5760;
@@ -42,8 +42,12 @@ body:not(.has-selection) .controls { margin-bottom:0; }
 .current strong { display: block; font-size: clamp(30px,3vw,42px); line-height: 1.15; font-weight: 750; color: var(--ink); overflow-wrap: anywhere; }
 .current small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; overflow-wrap: anywhere; }
 .tones { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; min-width: 0; }
-.tones button { display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 64px; padding: 8px 3px; border: 1px solid #8a9a83; border-radius: 8px; background: #fff; color: var(--ink); }
-.tones button strong { font-size: clamp(19px,2vw,27px); font-weight: 700; line-height: 1.25; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.tones button { --tone-icon-size:19px; --tone-label-max:clamp(19px,2vw,27px); display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 64px; padding: 8px 3px; border: 1px solid #8a9a83; border-radius: 8px; background: #fff; color: var(--ink); }
+.tones button strong { font-size: var(--tone-label-max); font-weight: 700; line-height: 1.25; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+@supports (width:1cqi) {
+  .tones button { container-type:inline-size; }
+  .tones button strong { white-space:nowrap; font-size:min(var(--tone-label-max),max(10px,calc((100cqi - var(--tone-icon-size) - 4px)/var(--tone-label-units,4)))); }
+}
 .tones button[data-tone][aria-pressed="true"] { background: var(--learning-fill); color: var(--learning-ink); border-color: var(--learning-edge); box-shadow: inset 0 0 0 1px var(--learning-edge); }
 .actions {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; align-items:center;
@@ -69,10 +73,10 @@ tbody th { position: sticky; left: 0; z-index: 2; color: var(--ink); background:
 tbody th small { display: block; font-size: 10px; }
 tr.section-start th,tr.section-start td { border-top: 2px solid #afbfaa; }
 td .syllable { display: block; border: 0; background: #fff; color: var(--ink); width: 100%; min-height: 41px; font-size: 16px; font-weight: 650; padding: 6px 2px; line-height: 1.25; }
-td.hit .syllable { color: var(--accent-dark); }
+td.hit .syllable { color: var(--learning-ink); }
 td.dim .syllable { color: #746660; font-weight: 400; }
-td.search-target .syllable { outline: 2px solid var(--accent); outline-offset: -3px; }
-td.search-target .syllable:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: -3px; }
+td.search-target .syllable { outline: 2px solid var(--learning-edge); outline-offset: -3px; }
+td.search-target .syllable:focus-visible { outline: 3px solid var(--learning-edge-active); outline-offset: -3px; }
 /* Keep syllable cells white; indicate selection with ink and an inset edge. */
 td.selected .syllable { color: var(--learning-ink); box-shadow: inset 0 0 0 2px var(--learning-edge); font-weight: 750; }
 .syllable-list { padding: 14px 16px 18px; }
@@ -81,52 +85,53 @@ td.selected .syllable { color: var(--learning-ink); box-shadow: inset 0 0 0 2px 
 .group-title::after { content: ""; height: 1px; flex: 1; background: var(--line); }
 .group-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(78px,1fr)); gap: 7px; }
 .mobile-syllable { border: 1px solid #91a38b; border-radius: 7px; background: white; color: var(--ink); min-height: 48px; min-width: 0; padding: 6px 3px; font-size: 18px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
-.mobile-syllable.selected { color: var(--learning-ink); background: var(--learning-fill); border-color: var(--learning-edge); box-shadow: inset 0 0 0 1px var(--learning-edge); }
+.mobile-syllable.selected { color: var(--learning-ink); background: var(--learning-fill); border-color: var(--learning-edge); box-shadow: inset 0 0 0 2px var(--learning-edge); font-weight:750; }
 #empty { padding: 32px 15px; font-size: 14px; text-align: center; color: var(--muted); }
 .footer { margin-top: 12px; font-size: 11px; text-align: center; }
 .footer a { color: var(--muted); overflow-wrap: anywhere; }
 @media (hover:hover) {
   .nav:hover { color: var(--accent); }
   .clear:hover { background: var(--pale); }
-  .mobile-syllable:not(.selected):hover:not(:disabled) { background: var(--learning-hover); color: var(--learning-ink); border-color: var(--learning-edge); }
-  .mobile-syllable.selected:hover:not(:disabled) { background: var(--learning-press); border-color: var(--learning-edge-active); box-shadow: inset 0 0 0 1px var(--learning-edge-active); }
 }
 button:active:not(:disabled) { filter: brightness(.93); }
-/* Matrix and tone feedback shares the green palette without shifting the grid.
-   Only the tone label scales on press; every matrix surface stays white. */
+/* All learning tiles share blue interaction feedback; matrix surfaces stay white. */
 @media screen {
-  #chart .syllable,.tones button[data-tone] {
-    transition: color 140ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  #chart .syllable,.mobile-syllable,.tones button[data-tone] {
+    transition: background-color 160ms ease, color 140ms ease, box-shadow 160ms ease, border-color 160ms ease;
   }
-  .tones button[data-tone] { transition: background-color 160ms ease, color 140ms ease, box-shadow 160ms ease, border-color 160ms ease; }
   .tones button[data-tone] strong { transition: transform 130ms ease; transform-origin:center; }
-  #chart .syllable:focus-visible { outline:2px solid var(--learning-edge-active); outline-offset:-3px; }
+  #chart .syllable:focus-visible,.mobile-syllable:focus-visible { outline:2px solid var(--learning-edge-active); outline-offset:-3px; }
   .tones button[data-tone]:focus-visible { outline-color:var(--learning-edge-active); }
   @media (hover:hover) {
-    #chart td:not(.selected):not(.dim) .syllable:hover:not(:disabled) {
+    #chart td:not(.selected):not(.dim) .syllable:hover:not(:disabled):not(:active),
+    .mobile-syllable:not(.selected):hover:not(:disabled):not(:active) {
       color:var(--learning-ink); box-shadow:inset 0 0 0 1px var(--learning-edge), inset 0 0 0 4px var(--learning-hover);
     }
-    #chart td.selected .syllable:hover:not(:disabled) {
+    #chart td.selected .syllable:hover:not(:disabled):not(:active),
+    .mobile-syllable.selected:hover:not(:disabled):not(:active) {
       color:var(--learning-ink); box-shadow:inset 0 0 0 2px var(--learning-edge-active), inset 0 0 0 5px var(--learning-hover);
     }
-    .tones button[data-tone][aria-pressed="false"]:hover:not(:disabled) {
+    .mobile-syllable:not(.selected):hover:not(:disabled):not(:active) { background:var(--learning-hover); border-color:var(--learning-edge); }
+    .mobile-syllable.selected:hover:not(:disabled):not(:active) { background:var(--learning-press); border-color:var(--learning-edge-active); }
+    .tones button[data-tone][aria-pressed="false"]:hover:not(:disabled):not(:active) {
       background:var(--learning-hover); color:var(--learning-ink); border-color:var(--learning-edge);
-      box-shadow:inset 0 0 0 1px var(--learning-edge), 0 2px 5px #365d481a;
+      box-shadow:inset 0 0 0 1px var(--learning-edge), 0 2px 5px #274d6d1a;
     }
-    .tones button[data-tone][aria-pressed="true"]:hover:not(:disabled) {
-      background:var(--learning-press); border-color:var(--learning-edge-active); box-shadow:inset 0 0 0 1px var(--learning-edge-active), 0 2px 5px #365d4822;
+    .tones button[data-tone][aria-pressed="true"]:hover:not(:disabled):not(:active) {
+      background:var(--learning-press); border-color:var(--learning-edge-active); box-shadow:inset 0 0 0 1px var(--learning-edge-active), 0 2px 5px #274d6d22;
     }
   }
-  #chart td .syllable:active:not(:disabled) {
+  #chart td .syllable:active:not(:disabled),.mobile-syllable:active:not(:disabled) {
     filter:none; color:var(--learning-ink); box-shadow:inset 0 0 0 2px var(--learning-edge-active), inset 0 0 0 4px var(--learning-press);
   }
+  .mobile-syllable:active:not(:disabled) { background:var(--learning-press); border-color:var(--learning-edge-active); }
   .tones button[data-tone]:active:not(:disabled) {
     filter:none; background:var(--learning-press); color:var(--learning-ink); border-color:var(--learning-edge-active);
     box-shadow:inset 0 0 0 1px var(--learning-edge-active);
   }
   .tones button[data-tone]:active:not(:disabled) strong { transform:scale(.91); }
   @media (prefers-reduced-motion:reduce) {
-    #chart .syllable,.tones button[data-tone],.tones button[data-tone] strong { transition:none; }
+    #chart .syllable,.mobile-syllable,.tones button[data-tone],.tones button[data-tone] strong { transition:none; }
     .tones button[data-tone]:active:not(:disabled) strong { transform:none; }
   }
 }
@@ -162,7 +167,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .current small { font-size: 12px; margin: 0; }
   .tones { gap: 6px; }
   .tones button { min-height: 48px; padding: 5px 2px; border-radius: 9px; }
-  .tones button strong { font-size: clamp(16px,4.2vw,22px); }
+  .tones button { --tone-icon-size:18px; --tone-label-max:clamp(16px,4.2vw,22px); }
   .actions { gap:6px; }
   .actions button { min-height: 44px; font-size: 13px; padding: 6px 4px; }
   .status { min-height:2.8em; font-size:12px; margin:5px 1px 0; }
@@ -192,7 +197,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .header-inner { min-height: 48px; padding-top: max(2px,env(safe-area-inset-top)); padding-bottom: 2px; }
   main { display: grid; grid-template-columns: minmax(245px,.85fr) minmax(0,1.15fr); grid-template-rows: minmax(0,1fr) auto; gap: 5px 10px; }
   .practice { grid-column: 1; grid-row: 1/-1; align-self: start; margin: 0; }
-  .tones button strong { font-size: clamp(14px,2vw,17px); }
+  .tones button { --tone-label-max:clamp(14px,2vw,17px); }
   .chart-card { grid-column: 2; grid-row: 1; min-height: 180px; }
   .footer { grid-column: 2; grid-row: 2; margin: 0; }
 }
@@ -226,7 +231,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .actions .play-scope { width:100%; font-size:16px; padding:6px 3px; }
 .view-select { font-size:16px; }
 .group-jump { min-width:0; max-width:100%; min-height:44px; padding:6px 9px; border:1px solid #8a9a83; border-radius:9px; background:var(--paper); color:var(--ink); font-size:16px; }
-.mobile-syllable.search-target:not(.selected) { outline:2px solid var(--accent); outline-offset:-3px; background:var(--pale); }
+.mobile-syllable.search-target:not(.selected) { outline:2px solid var(--learning-edge); outline-offset:-3px; background:var(--learning-hover); }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
   .settings-toggle { padding:6px 8px; }
   .search { padding-left:34px; padding-right:44px; }
@@ -242,11 +247,11 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .tones button { position:relative; }
 .local-icon { display:inline-block; width:18px; height:18px; vertical-align:middle; flex-shrink:0; }
 .nav .local-icon,.clear .local-icon { width:22px; height:22px; }
-/* Inline playback icon: centered next to the tone label, no external request. */
-.player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after,
-.player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after {
+/* Reserve the speaker slot in every selected state so the centered pair never jumps.
+   The slot is invisible when idle, and flex keeps the icon beside the label. */
+.tones button[data-tone][aria-pressed="true"]::after {
   --tone-state-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209h4l5-4v14l-5-4H3z%22%20fill%3D%22black%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M16%209a4%204%200%200%201%200%206M19%206a8%208%200%200%201%200%2012%22%2F%3E%3C%2Fsvg%3E");
-  content:""; position:static; flex:0 0 19px; width:19px; height:19px; align-self:center;
+  content:""; position:static; flex:0 0 var(--tone-icon-size); width:var(--tone-icon-size); height:var(--tone-icon-size); align-self:center; visibility:hidden;
   pointer-events:none; background:var(--learning-ink);
   -webkit-mask:var(--tone-state-icon) center/contain no-repeat;
   mask:var(--tone-state-icon) center/contain no-repeat;
@@ -254,10 +259,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after {
   --tone-state-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%224%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%224%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E");
 }
-@media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
-  .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after,
-  .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after { flex-basis:18px; width:18px; height:18px; }
-}
+.player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after,
+.player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after { visibility:visible; }
 /* Reveal the two sound waves in stages; the speaker body never moves. */
 .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after {
   animation:tone-speaker-waves 900ms step-end infinite;

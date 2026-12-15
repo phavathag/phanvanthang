@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - cân loa và đồng nhất ô học
+- UI-82: dành chỗ loa 19/18 px bên phải chữ, căn giữa cả cụm, giữ vị trí chữ qua idle/playing/paused; tự điều chỉnh chữ dài theo độ rộng ô. Ô học xanh dương pastel, nút chức năng vẫn xanh lá. Bảng nền trắng, Danh sách/Âm khó có nền xanh dương khi chọn; chung hover, nhấn, focus và pulse viền 340 ms. Đọc màu animation trực tiếp từ CSS, giữ ngôi sao, màu đầu bảng và dữ liệu. Thêm browser smoke cho vị trí ổn định và pulse list/review. UI-81 Actions 49558224869 đã đạt.
+
 ## Pinyin - căn loa ngang chữ thanh điệu
 - UI-81: loa/tạm dừng 19 px desktop, 18 px mobile, nằm cùng hàng bên phải chữ, căn giữa dọc với khoảng cách 4 px; bỏ định vị góc trên. Giữ sóng âm, trạng thái phát, ngôi sao 26 px, màu sắc, bố cục bảng và dữ liệu. Bổ sung kiểm tra kích thước/căn hàng. UI-80 Actions 49557658624 đã đạt.
 

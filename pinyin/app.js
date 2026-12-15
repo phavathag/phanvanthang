@@ -1,4 +1,4 @@
-/* pvt-release:ui-81 */
+/* pvt-release:ui-82 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -854,8 +854,9 @@ function stopLearningFeedback(){
 }
 function animateLearningFeedback(button,kind){
   stopLearningFeedback();
-  if(!button||button.disabled||button.getAttribute('aria-pressed')!=='true'||typeof button.animate!=='function'
+  if(!button||!button.isConnected||button.disabled||button.getAttribute('aria-pressed')!=='true'||typeof button.animate!=='function'
     ||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const palette=getComputedStyle(button),edge=palette.getPropertyValue('--learning-edge').trim(),activeEdge=palette.getPropertyValue('--learning-edge-active').trim(),press=palette.getPropertyValue('--learning-press').trim(),hover=palette.getPropertyValue('--learning-hover').trim();
   const effect={syllable:selected,tone,animations:[]};
   learningFeedback=effect;
   const add=(target,frames,duration)=>{
@@ -867,19 +868,21 @@ function animateLearningFeedback(button,kind){
       if(learningFeedback===effect&&effect.animations.every(a=>a.playState==='finished'))learningFeedback=null;
     };
   };
-  if(kind==='matrix'){
-    // Shadows stay inside the white cell and do not change its dimensions.
+  if(kind==='syllable'){
+    // The same inset pulse for the matrix and list; no background or geometry changes.
+    const ring=(edgeColor,width,light)=>'inset 0 0 0 2px '+edgeColor+', inset 0 0 0 '+width+'px '+light;
     add(button,[
-      {boxShadow:'inset 0 0 0 2px #688662, inset 0 0 0 2px #cfe1c6'},
-      {boxShadow:'inset 0 0 0 2px #466b43, inset 0 0 0 6px #cfe1c6',offset:.36},
-      {boxShadow:'inset 0 0 0 2px #688662, inset 0 0 0 9px #eef5e9',offset:.72},
-      {boxShadow:'inset 0 0 0 2px #688662, inset 0 0 0 9px #eef5e900'}
+      {boxShadow:ring(edge,2,press)},
+      {boxShadow:ring(activeEdge,6,press),offset:.36},
+      {boxShadow:ring(edge,9,hover),offset:.72},
+      {boxShadow:ring(edge,9,'transparent')}
     ],340);
   }else{
+    const ring=(edgeColor,width,color)=>'inset 0 0 0 1px '+edgeColor+', 0 0 0 '+width+'px '+color;
     add(button,[
-      {boxShadow:'inset 0 0 0 1px #688662, 0 0 0 0 #91aa8959'},
-      {boxShadow:'inset 0 0 0 1px #466b43, 0 0 0 3px #91aa8959',offset:.35},
-      {boxShadow:'inset 0 0 0 1px #688662, 0 0 0 4px #91aa8900'}
+      {boxShadow:ring(edge,0,edge+'59')},
+      {boxShadow:ring(activeEdge,3,edge+'59'),offset:.35},
+      {boxShadow:ring(edge,4,'transparent')}
     ],340);
     add(button.querySelector('strong'),[
       {transform:'scale(.94)'},{transform:'scale(1.14)',offset:.35},
@@ -901,7 +904,8 @@ function updateDetail(){
   if(renderedSyllable!==toneLabels){
     toneGrid.innerHTML=available?tones.map(t=>{
       const s=mark(selected,t);
-      return '<button type="button" data-tone="'+t+'" aria-label="Nghe '+s+' (thanh '+t+')"><strong>'+s+'</strong></button>';
+      const units=Math.max(1.5,selected.length*.62+.3).toFixed(2);
+      return '<button type="button" data-tone="'+t+'" style="--tone-label-units:'+units+'" aria-label="Nghe '+s+' (thanh '+t+')"><strong>'+s+'</strong></button>';
     }).join(''):'';
     renderedSyllable=toneLabels;
   }
@@ -1454,8 +1458,10 @@ $('scroller').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');
   if(!b||b.disabled)return;
   const played=b.dataset.savedTone?playPracticeItem(practiceItemByKey.get(b.dataset.key)):playSyllable(b.dataset.s);
-  if(played&&b.classList.contains('syllable')&&selected===b.dataset.s)animateLearningFeedback(b,'matrix');
-  else if(played)stopLearningFeedback();
+  if(played&&selected===b.dataset.s){
+    const target=b.classList.contains('syllable')?b:listButtons.get(b.dataset.key);
+    animateLearningFeedback(target,'syllable');
+  }else if(played)stopLearningFeedback();
   if(played&&compactScreen.matches&&document.activeElement===$('query'))$('query').blur();
 });
 toneGrid.addEventListener('click',e=>{
