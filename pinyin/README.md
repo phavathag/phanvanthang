@@ -4,23 +4,20 @@
 
 ## Sử dụng trực tiếp
 
-Mở https://phavathag.github.io/phanvanthang/pinyin/ và bấm vào âm tiết hoặc thanh điệu để nghe.
+Mở https://phavathag.github.io/phanvanthang/pinyin/ và bấm vào âm tiết hoặc thanh điệu để nghe. Không cần bấm tải âm thanh hay cài đặt.
 
-Nguồn mặc định là **Âm thanh có sẵn (GitHub)**: 24 tệp MP3 mã hóa Base64 đã được lưu trực tiếp trong thư mục `pinyin/audio/` của repository. Trình phát tự truy xuất nhóm âm thanh cần dùng từ chính website, không gọi máy chủ âm thanh bên ngoài và không yêu cầu bấm nút tải trước. Người học có thể chọn bản thu trực tuyến nếu muốn.
+- **Giọng người thật** (mặc định): 1.707 MP3 64 kbps từ Audio-CMN, lưu trực tiếp trong `pinyin/human-audio/`. Có 1.631/1.636 mẫu tương ứng trong bảng hiện tại.
+- **Giọng máy**: 24 tệp MP3 mã hóa Base64 trong `pinyin/audio/`, chứa đủ 1.636 mẫu eSpeak.
+- 5 mẫu chưa có bản thu tương ứng trong bộ giọng người thật: ju4, yo1, yo2, yo3, yo4. Trình phát dùng giọng máy cho các mẫu này hoặc khi không thể phát bản thu.
 
-Service Worker tự lưu giao diện và các nhóm âm thanh đã nghe nếu trình duyệt hỗ trợ. Lần đầu truy cập, hoặc khi nghe nhóm chưa được lưu, vẫn cần Internet để truy cập GitHub Pages. Không tải bắt buộc toàn bộ kho âm thanh xuống thiết bị. Bộ nhớ trình duyệt có thể bị xóa khi dọn dữ liệu hoặc thiếu dung lượng.
+Cả hai nguồn dùng đường dẫn tương đối trên cùng website, không gọi máy chủ âm thanh bên ngoài. Lần đầu truy cập website hoặc khi phát tệp chưa lưu trong bộ nhớ đệm vẫn cần Internet. Service Worker tự lưu giao diện và các tệp âm thanh phù hợp khi trình duyệt hỗ trợ; không bảo đảm mọi bản thu đều có sẵn khi mất mạng.
 
-## Sao lưu của quản trị viên
+## Sao lưu và sử dụng từ máy tính
 
-[Tải bản ZIP của repository](https://github.com/phavathag/phanvanthang/archive/refs/heads/main.zip). Giải nén toàn bộ thư mục, mở `pinyin/index.html` trong Chrome hoặc Edge để nghe bộ âm thanh có sẵn không cần mạng. Giữ nguyên cấu trúc thư mục.
+[Tải bản ZIP của repository](https://github.com/phavathag/phanvanthang/archive/refs/heads/main.zip). Giải nén toàn bộ thư mục, mở `pinyin/index.html` trong Chrome hoặc Edge. Giữ nguyên cấu trúc thư mục.
 
-## Cấu trúc
+## Dữ liệu và giấy phép
 
-- `index.html`: giao diện.
-- `style.css`: định dạng.
-- `data.js`: 409 âm tiết và 1.636 chỉ mục mẫu phát âm.
-- `app.js`: bảng, tìm kiếm và phát âm tự động từ nhóm cần dùng.
-- `audio/`: 24 tệp dữ liệu MP3 mã hóa Base64 được lưu trực tiếp trong GitHub.
-- `sw.js`, `offline.js`: tự lưu bộ nhớ đệm khi được hỗ trợ; không cần thao tác từ người học.
+[Audio-CMN](https://github.com/hugolpz/audio-cmn/) (2015), Chen Wang, Hugo Pierre Lopez — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Nguồn: `64k/syllabs` tại commit `3b48e380c5eb5d23c1d3d815d52c182a812c81c8`. Bản thu MP3 giữ nguyên từng byte; xem `human-audio/ATTRIBUTION.md` và `human-audio/manifest.json` để biết nguồn và mã kiểm tra. Giọng máy được tổng hợp bằng eSpeak, không phải giọng bản ngữ.
 
-Bản thu trực tuyến dùng Audio-CMN (CC BY-SA 4.0), cần Internet. Bộ âm thanh có sẵn là giọng máy eSpeak, không phải bản thu giọng người bản ngữ. Thông tin tác giả và giấy phép giữ nguyên trong trang.
+Các tệp chính: `index.html`, `style.css`, `data.js`, `app.js`, `sw.js`, `offline.js`, `audio/` và `human-audio/`.

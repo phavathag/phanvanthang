@@ -22,7 +22,7 @@
       const files = ['index.html','style.css','data.js','app.js','offline.js','sw.js'];
       await Promise.allSettled(files.map(async path => {
         const url = new URL(path, location.href).href;
-        const response = await fetch(url, {credentials:'same-origin'});
+        const response = await fetch(url, {credentials:'same-origin',cache:'reload'});
         if (response.ok && response.type !== 'opaque' &&
             (path === 'index.html' || !(response.headers.get('Content-Type') || '').includes('text/html'))) {
           await cache.put(url, response);

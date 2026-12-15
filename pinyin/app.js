@@ -13,7 +13,7 @@ function updateDetail(){const r=byS.get(selected);$('large').textContent=mark(se
 function status(s,err=false){$('status').textContent=s;$('status').classList.toggle('error',err)}
 function cancel(){run++;if(pendingCancel){const f=pendingCancel;pendingCancel=null;f()}if(activeMedia){activeMedia.pause();activeMedia.removeAttribute('src');activeMedia.load();activeMedia=null}if(activeNode){try{activeNode.stop()}catch(e){}activeNode=null}}
 function getCtx(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Trình duyệt không hỗ trợ Web Audio');ctx=new C()}if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}
-function onlineClip(url,token){return new Promise(resolve=>{if(token!==run)return resolve(false);let a=new Audio();activeMedia=a;let settled=false;const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);a.onended=a.onerror=null;if(pendingCancel===abort)pendingCancel=null;if(activeMedia===a){if(!ok){a.pause();a.removeAttribute('src');a.load()}activeMedia=null}resolve(ok)};const abort=()=>done(false);pendingCancel=abort;let timer=setTimeout(()=>done(false),4500);a.onended=()=>done(true);a.onerror=()=>done(false);a.playbackRate=Number($('speed').value);a.preservesPitch=true;a.src=url;a.play().then(()=>{clearTimeout(timer);timer=setTimeout(()=>done(false),12000)}).catch(()=>done(false))})}
+function humanClip(url,token){return new Promise(resolve=>{if(token!==run)return resolve(false);let a=new Audio();activeMedia=a;let settled=false;const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);a.onended=a.onerror=null;if(pendingCancel===abort)pendingCancel=null;if(activeMedia===a){if(!ok){a.pause();a.removeAttribute('src');a.load()}activeMedia=null}resolve(ok)};const abort=()=>done(false);pendingCancel=abort;let timer=setTimeout(()=>done(false),4500);a.onended=()=>done(true);a.onerror=()=>done(false);a.playbackRate=Number($('speed').value);a.preservesPitch=true;a.src=url;a.play().then(()=>{clearTimeout(timer);timer=setTimeout(()=>done(false),12000)}).catch(()=>done(false))})}
 const audioLoads=new Map();
 function loadAudio(group){
   if(audioData[group])return Promise.resolve();
@@ -32,8 +32,27 @@ function loadAudio(group){
 async function decode(group){if(!cached.has(group)){const c=getCtx();const p=(async()=>{await loadAudio(group);const bin=atob(audioData[group]),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return c.decodeAudioData(bytes.buffer)})();cached.set(group,p);p.catch(()=>cached.delete(group))}return cached.get(group)}
 async function offlineClip(s,t,token){const [g,start,len]=index[s+t],c=getCtx(),buffer=await decode(g);if(token!==run)return false;await c.resume();if(token!==run)return false;return new Promise(resolve=>{let n=c.createBufferSource();activeNode=n;n.buffer=buffer;n.playbackRate.value=Number($('speed').value);n.connect(c.destination);n.onended=()=>{if(activeNode===n)activeNode=null;resolve(token===run)};n.start(0,start+0.025,Math.min(len,buffer.duration-start-0.025))})}
 function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
-async function one(s,t,token){if(token!==run)return false;selected=s;tone=t;updateDetail();const display=mark(s,t),key=s.replace(/ü/g,'v')+t;let ok=false;if($('source').value==='online'&&navigator.onLine!==false){status('Đang tải bản thu: '+display+' …');const urls=['https://cdn.jsdelivr.net/gh/hugolpz/audio-cmn@master/64k/syllabs/cmn-'+key+'.mp3','https://raw.githubusercontent.com/hugolpz/audio-cmn/master/64k/syllabs/cmn-'+key+'.mp3'];for(const u of urls){if(token!==run)return false;ok=await onlineClip(u,token);if(ok)break}if(ok&&token===run)status('Đã phát bản thu trực tuyến: '+display)}if(token!==run)return false;if(!ok){status(($('source').value==='online'?'Không tải được bản thu · ':'')+'Đang phát âm thanh có sẵn: '+display);try{ok=await offlineClip(s,t,token)}catch(e){if(token===run)status('Không phát được âm thanh có sẵn. Kiểm tra kết nối tới website hoặc thử Chrome/Edge.');return false}if(ok&&token===run)status('Đã phát từ bộ âm thanh có sẵn: '+display+' · không phải giọng bản ngữ')}if(ok&&token===run){updateDetail()}return ok}
+const missingHuman=new Set(["ju4","yo1","yo2","yo3","yo4"]);
+async function one(s,t,token){
+  if(token!==run)return false;
+  selected=s;tone=t;updateDetail();
+  const display=mark(s,t),key=s.replace(/ü/g,'v')+t;
+  const human=$('source').value==='human';let ok=false;
+  if(human&&!missingHuman.has(key)){
+    status('Đang phát giọng người thật: '+display+' …');
+    ok=await humanClip('human-audio/cmn-'+key+'.mp3',token);
+    if(ok&&token===run)status('Đã phát giọng người thật: '+display+' · Audio-CMN');
+  }
+  if(token!==run)return false;
+  if(!ok){
+    status((human?(missingHuman.has(key)?'Chưa có bản thu người thật · ':'Không phát được bản thu người thật · '):'')+'Đang phát giọng máy: '+display);
+    try{ok=await offlineClip(s,t,token)}catch(e){if(token===run)status('Không phát được âm thanh. Kiểm tra kết nối tới website hoặc thử Chrome/Edge.',true);return false}
+    if(ok&&token===run)status('Đã phát giọng máy: '+display+' · không phải giọng bản ngữ');
+  }
+  if(ok&&token===run)updateDetail();
+  return ok;
+}
 async function play(seq){cancel();const token=run;try{getCtx()}catch(e){}for(let i=0;i<seq.length;i++){if(token!==run)return;const [s,t]=seq[i];const ok=await one(s,t,token);if(!ok||token!==run)return;if(i<seq.length-1)await sleep(320)}}
 
-$('source').value='offline';
+$('source').value='human';
 $('chart').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&!b.disabled)play([[b.dataset.s,Number(b.dataset.t)||tone]])});$('toneGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(b)play([[selected,Number(b.dataset.tone)]])});$('allTones').onclick=()=>{const s=selected;play([1,2,3,4].map(t=>[s,t]))};$('repeat').onclick=()=>play([[selected,tone]]);$('stop').onclick=()=>{cancel();status('Đã dừng phát.')};$('source').onchange=()=>{cancel();status('Đã đổi nguồn âm thanh.')};$('query').oninput=render;$('query').onkeydown=e=>{if(e.key==='Enter'){const q=norm(e.target.value),t=Number(e.target.value.match(/[1-4]$/)?.[0]||tone),r=data.find(x=>allow(x)&&norm(x[2])===q);if(r)play([[r[2],t]])}};document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();$('scroller').scrollTo(0,0)});$('print').onclick=()=>window.print();document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();status('Đã dừng phát.')}});render();

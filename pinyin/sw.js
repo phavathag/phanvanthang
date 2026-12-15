@@ -15,7 +15,7 @@ self.addEventListener('fetch', event => {
       !url.pathname.startsWith(ROOT.pathname) || request.headers.has('Range')) return;
   const relative = url.pathname.slice(ROOT.pathname.length);
   const isPage = relative === '' || relative === 'index.html';
-  const isAudio = /^audio\/[a-z]+\.js$/.test(relative);
+  const isAudio = /^(?:audio\/[a-z]+\.js|human-audio\/cmn-[a-z0-9_-]+\.mp3)$/.test(relative);
   if (!isPage && !isAudio && !CORE.includes(relative)) return;
   const key = asset(isPage ? 'index.html' : relative);
 
