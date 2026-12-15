@@ -92,6 +92,16 @@ async function main(){
             font:parseFloat(getComputedStyle(document.documentElement).fontSize)};
         });
         assert(layout.noOverflow&&layout.mainFits&&layout.navFits&&layout.font>=16,'home responsive '+width+'x'+height+' '+route+': '+JSON.stringify(layout));
+        assert(await evaluate(()=>{
+          const icons=[...document.querySelectorAll('.nav-icon .local-icon,.audio .local-icon')];
+          return icons.every(el=>{const r=el.getBoundingClientRect();return r.width>=17.9&&r.width<=24.1&&Math.abs(r.width-r.height)<.5})&&[...document.querySelectorAll('.nav a,.btn,.audio')].every(el=>el.getBoundingClientRect().height>=44);
+        }),'home fluid icons and hit targets '+width+'x'+height+' '+route);
+        if(route==='profile')assert(await evaluate(()=>{
+          const el=document.querySelector('#minutes'),r=el.getBoundingClientRect();
+          el.focus();const c=getComputedStyle(el),s=el.getBoundingClientRect();
+          const ok=c.borderTopColor==='rgb(71, 118, 99)'&&c.backgroundImage.includes('data:image/svg+xml')&&parseFloat(c.fontSize)>=16&&r.width===s.width&&r.height===s.height&&r.height>=44;
+          el.blur();return ok;
+        }),'home form focus stable '+width+'x'+height);
       }
     }
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
@@ -116,7 +126,16 @@ async function main(){
     assert.equal(new Set([styles.listen[0],styles.settings[0],styles.quiz[0]]).size,3,'function roles have distinct colors');
     assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(57, 43, 41)','rgb(137, 150, 138)','1px'],'ordinary syllable retains distinct neutral surface');
     assert.equal(styles.select[0],'rgb(255, 255, 255)','select unchanged');
-    assert.equal(styles.search[0],'rgb(255, 255, 255)','search unchanged');
+    assert.equal(styles.search[0],'rgb(255, 255, 255)','idle search remains white');
+    const fieldFeedback=await evaluate(()=>{
+      const el=document.querySelector('#query'),icon=document.querySelector('.search-icon'),select=document.querySelector('#viewSelect');
+      const before=el.getBoundingClientRect(),idle=getComputedStyle(el).borderTopColor;
+      el.focus();
+      const focused=getComputedStyle(el),after=el.getBoundingClientRect();
+      const result={ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(71, 118, 99)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(251, 253, 251)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
+      el.blur();return result;
+    });
+    assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
     assert.equal(styles.page,'rgb(248, 245, 236)','warm cream page background');
     assert.equal(styles.header,'rgb(213, 238, 244)','sky-blue initial header');
     // Exercise the delegated click feedback without opening dialogs or playing audio.
@@ -227,8 +246,15 @@ async function main(){
         return {speaker,stable,moves,star:[star.width,star.height]};
       }finally{player.dataset.playback=previous}
     });
-    const expectedIcon=size=>({speaker:['hidden','visible','visible'].map(v=>[size,size,v,true,true,true]),stable:true,moves:true,star:['26px','26px']});
-    assert.deepEqual(await iconSizes(),expectedIcon('19px'),'mobile idle text centered, active speaker above text');
+    const checkIcons=(value,label)=>{
+      const size=parseFloat(value.speaker[0][0]),star=parseFloat(value.star[0]);
+      assert(size>=18.9&&size<=24.1&&star>=25.9&&star<=30.1&&star>size,label+' responsive icon dimensions');
+      assert.deepEqual(value.speaker,['hidden','visible','visible'].map(v=>[value.speaker[0][0],value.speaker[0][0],v,true,true,true]),label+' speaker placement');
+      assert.deepEqual(value.star,[value.star[0],value.star[0]],label+' square star');
+      assert(value.stable&&value.moves,label+' stable tile and centered label');
+      return {size,star};
+    };
+    const mobileIcons=checkIcons(await iconSizes(),'mobile');
     const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
     const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
     assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
@@ -351,7 +377,8 @@ async function main(){
     });
     assert.deepEqual(matrixPulse,{first:true,repeated:true,oldCleared:true,next:true,white:true,stable:true},'matrix pulse repeats cleanly, stays white and preserves cell size');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-    assert.deepEqual(await iconSizes(),expectedIcon('20px'),'desktop idle text centered, active speaker above text');
+    const desktopIcons=checkIcons(await iconSizes(),'desktop');
+    assert(desktopIcons.size>mobileIcons.size&&desktopIcons.star>mobileIcons.star,'speaker and star grow on wide screens');
     // Test selected player on varied viewports. The matrix may scroll inside its own container, never the page.
     for(const [width,height] of screenSizes){
       await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=844});
@@ -377,6 +404,12 @@ async function main(){
       });
       assert(Object.values(layout).every(Boolean),'Pinyin responsive '+width+'x'+height+': '+JSON.stringify(layout));
       assert(await compactCurrent(),'compact syllable and star remain balanced '+width+'x'+height);
+      assert(await evaluate(()=>{
+        const elements=[...document.querySelectorAll('.function-button svg,.search-icon,.favorite-toggle svg')].filter(el=>el.getClientRects().length);
+        const icons=elements.every(el=>{const r=el.getBoundingClientRect();return r.width>=17.9&&r.width<=30.1&&Math.abs(r.width-r.height)<.5});
+        const controls=[...document.querySelectorAll('.search,.view-select,.group-jump,.play-scope,.settings-toggle,.actions button')].filter(el=>el.getClientRects().length);
+        return icons&&controls.every(el=>{const r=el.getBoundingClientRect(),style=getComputedStyle(el);return r.height>=44&&parseFloat(style.fontSize)>=14&&el.scrollWidth<=el.clientWidth+2});
+      }),'responsive input and button icons '+width+'x'+height);
       assert(await evaluate(()=>{
         const chart=document.querySelector('.chart-card').getBoundingClientRect(),wrap=document.querySelector('#scroller').getBoundingClientRect();
         const toolbar=document.querySelector('.chart-toolbar'),tr=toolbar.getBoundingClientRect();

@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-90 - Đồng bộ input, font và icon responsive
+- đồng bộ hệ font và icon co giãn trên trang học chính và Pinyin, giữ cỡ chữ nhập tối thiểu 16px, vùng chạm 44px; loa, sao và icon nút tăng trong giới hạn theo chiều rộng. Thêm phản hồi hover/focus không dịch chuyển, vòng focus dịu, mũi tên select SVG nhúng, trạng thái readonly/disabled, căn icon tìm kiếm/xóa và chữ nút; hỗ trợ giảm chuyển động và forced colors. Bộ lọc tự xuống hàng theo chiều rộng thực của bảng. Giữ nguyên bảng màu chức năng, thanh mẫu/vận mẫu, logic, dữ liệu, sao lưu, âm thanh và CSS in. Bổ sung kiểm thử focus, icon và vùng chạm trên 10 viewport; chưa chạy trình duyệt hoặc nghiệm thu thiết bị thật tại thời điểm commit. UI-89 Actions 49566452830 thành công.
+
 ## UI-89 - Bố trí lại giao diện luyện Pinyin
 - tối ưu bố cục sau khi bỏ điều hướng trước/sau và thông báo phát âm thường lệ. Giảm khoảng đệm trên màn hình rộng; dành chiều ngang cho bốn thanh, gom âm tiết/ngôi sao ở cột trái và thanh điệu/phạm vi nghe ở cột phải trên màn hình trung bình đủ cao. Thanh công cụ màn hình rộng gom bộ lọc bên trái và Kiểm tra bên phải. Màn hình dọc thấp để bảng tự giãn theo phần chiều cao còn lại (tối thiểu 180px). Giữ nguyên màu thanh mẫu/vận mẫu, hiệu ứng, âm thanh, dữ liệu, sao lưu/QR, bản in và giao diện trang học. Bổ sung kiểm tra hình học toolbar/bảng trên 10 viewport trong CI; chưa chạy Chromium/thiết bị thật ở lần chỉnh này.
 
