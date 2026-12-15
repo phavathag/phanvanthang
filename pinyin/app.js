@@ -1,4 +1,4 @@
-/* pvt-release:ui-131 */
+/* pvt-release:ui-132 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1131,8 +1131,16 @@ function humanClip(url,s){
     if(!live(s))return resolve(false);
     let a;
     try{a=new Audio()}catch(_){return resolve(false)}
-    let settled=false,timer=null,attempt=0;
-    const clear=()=>{if(timer!==null){clearTimeout(timer);timer=null}};
+    let settled=false,timer=null,attempt=0,deadlineVersion=0;
+    const clear=()=>{
+      deadlineVersion++;
+      if(timer!==null){clearTimeout(timer);timer=null}
+    };
+    const arm=ms=>{
+      clear();
+      const version=deadlineVersion;
+      timer=setTimeout(()=>{if(!settled&&version===deadlineVersion)done(false)},ms);
+    };
     const done=ok=>{
       if(settled)return;settled=true;attempt++;clear();
       a.onended=a.onerror=a.onplaying=a.onwaiting=null;
@@ -1147,11 +1155,11 @@ function humanClip(url,s){
     };
     const start=()=>{
       if(settled||!live(s)||s.state!=='playing')return;
-      const n=++attempt;setAudible(s,false);clear();timer=setTimeout(()=>done(false),4500);
+      const n=++attempt;setAudible(s,false);arm(4500);
       try{
         Promise.resolve(a.play()).then(()=>{
           if(settled||n!==attempt)return;
-          clear();timer=setTimeout(()=>done(false),12000);
+          arm(12000);
         }).catch(()=>{if(!settled&&n===attempt)done(false)});
       }catch(_){if(n===attempt)done(false)}
     };
@@ -1233,7 +1241,6 @@ function decode(group,groups){
   }
   // In-flight work is separate from the LRU; rapid switching cannot evict a pending decode.
   if(decoding.has(group))return decoding.get(group);
-  const c=getCtx();
   const task=(async()=>{
     await loadScript('audio/'+groups[group]+'.js',()=>Boolean(audioData[group]));
     let bytes;
@@ -1245,7 +1252,9 @@ function decode(group,groups){
       // Drop the encoded copy even if decoding fails.
       delete audioData[group];
     }
-    const buffer=await decodeWithTimeout(c,bytes.buffer);
+    // Resolve the current context only after loading; the earlier one may
+    // have closed while the group script was pending.
+    const buffer=await decodeWithTimeout(getCtx(),bytes.buffer);
     rememberDecoded(group,buffer);
     return buffer;
   })();
@@ -1268,12 +1277,15 @@ async function offlineClip(syllable,t,s){
   // A context can close while the audio index or group is loading.
   const c=getCtx();
   return new Promise(resolve=>{
-    let remaining=duration,position=offset,node=null,started=0,rate=1,settled=false,attempt=0,watchdog=null;
-    const clearWatchdog=()=>{if(watchdog!==null){clearTimeout(watchdog);watchdog=null}};
+    let remaining=duration,position=offset,node=null,started=0,rate=1,settled=false,attempt=0,watchdog=null,deadlineVersion=0;
+    const clearWatchdog=()=>{
+      deadlineVersion++;
+      if(watchdog!==null){clearTimeout(watchdog);watchdog=null}
+    };
     const armWatchdog=ms=>{
       clearWatchdog();
-      const id=attempt;
-      watchdog=setTimeout(()=>{if(!settled&&id===attempt)done(false)},ms);
+      const version=deadlineVersion;
+      watchdog=setTimeout(()=>{if(!settled&&version===deadlineVersion)done(false)},ms);
     };
     // A stalled context or missing onended must not leave a queue stuck.
     const watchPlayback=()=>armWatchdog(Math.ceil(remaining/rate*1000)+5000);
