@@ -37,6 +37,9 @@ const byS=new Map(data.map(r=>[r[2],r]));
 const restored=readPreferences(byS);
 const favorites=new Set(restored.favorites);
 let favoritesOnly=false;
+// Keep failed local changes until a later write succeeds; merge only those edits.
+const pendingFavorites=new Map();
+let undoFavoriteKey=null;
 let selected=restored.syllable||'ma',tone=1,ctx=null,cached=new Map(),session=null,lastSaved='';
 function currentPreferences(){
   return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:selected,favorites:[...favorites]},byS);
@@ -47,8 +50,9 @@ function syncStoredFavorites(){
     if(raw===null||raw===lastSaved)return false;
     const parsed=JSON.parse(raw);
     if(!parsed||!Array.isArray(parsed.favorites))return false;
-    const incoming=sanitizePreferences(parsed,byS).favorites;
-    if(incoming.length===favorites.size&&incoming.every(k=>favorites.has(k)))return false;
+    const incoming=new Set(sanitizePreferences(parsed,byS).favorites);
+    for(const [key,present] of pendingFavorites){if(present)incoming.add(key);else incoming.delete(key)}
+    if(incoming.size===favorites.size&&[...incoming].every(k=>favorites.has(k)))return false;
     favorites.clear();for(const k of incoming)favorites.add(k);
     return true;
   }catch(_){return false}
@@ -59,6 +63,7 @@ function savePreferences(favoritesChanged=false){
     const value=JSON.stringify(currentPreferences());
     if(value!==localStorage.getItem(PREF_KEY)){localStorage.setItem(PREF_KEY,value)}
     lastSaved=value;
+    pendingFavorites.clear();
     return true;
   }catch(_){return false}
 }
@@ -79,6 +84,7 @@ function mergeBackupFavorites(existing,incoming){
 function exportBackup(){
   let url=null;
   try{
+    if(syncStoredFavorites())refreshFavoriteDisplay();
     const doc={kind:BACKUP_KIND,version:2,preferences:currentPreferences()};
     url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));
     const a=document.createElement('a');
@@ -98,6 +104,7 @@ async function importBackup(file){
   cancel();
   syncStoredFavorites();
   const merged=mergeBackupFavorites(favorites,p.favorites);
+  for(const key of p.favorites)pendingFavorites.set(key,true);
   favorites.clear();for(const s of merged)favorites.add(s);
   $('source').value=p.source;$('speed').value=p.speed;
   if(p.syllable)selected=p.syllable;
@@ -335,6 +342,7 @@ function updateFavoriteControls(){
   toggle.title=label;
   $('favoriteFilter').setAttribute('aria-pressed',String(favoritesOnly));
   $('favoriteCount').textContent='Âm khó ('+favorites.size+')';
+  $('undoFavorite').hidden=!undoFavoriteKey||favorites.has(undoFavoriteKey);
 }
 function stopGroupForFilter(){
   if(session?.kind==='group')cancel();
@@ -343,12 +351,22 @@ function toggleFavorite(){
   if(!practiceOrder.includes(selected)||!allowedTones(selected).includes(tone))return;
   syncStoredFavorites();
   const key=favoriteKey(selected,tone),display=mark(selected,tone),wasSaved=favorites.has(key);
-  if(wasSaved)favorites.delete(key);else favorites.add(key);
+  if(wasSaved){favorites.delete(key);undoFavoriteKey=key}else favorites.add(key);
+  pendingFavorites.set(key,!wasSaved);
   const saved=savePreferences(true);
   if(favoritesOnly){if(session)cancel();render(true)}
   updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
   else if(!session)status(wasSaved?'Đã bỏ đánh dấu '+display+'.':'Đã đánh dấu '+display+' để ôn lại.');
+}
+function undoFavoriteRemoval(){
+  if(!undoFavoriteKey)return;
+  syncStoredFavorites();
+  const key=undoFavoriteKey;undoFavoriteKey=null;
+  favorites.add(key);pendingFavorites.set(key,true);
+  const saved=savePreferences(true);
+  refreshFavoriteDisplay();
+  if(!session)status(saved?'Đã khôi phục âm khó vừa bỏ.':'Đã khôi phục trong phiên này; hãy sao lưu dữ liệu.',!saved);
 }
 function refreshFavoriteDisplay(){
   if(favoritesOnly){if(session)cancel();render(true)}
@@ -789,6 +807,7 @@ $('repeat').onclick=()=>toggle('single');
 $('groupPlay').onclick=toggleGroup;
 $('favoriteToggle').onclick=toggleFavorite;
 $('favoriteFilter').onclick=toggleFavoriteFilter;
+$('undoFavorite').onclick=undoFavoriteRemoval;
 $('groupStop').onclick=()=>{cancel();status('Đã dừng luyện liên tục.')};
 $('source').onchange=()=>{cancel();savePreferences();status('Đã đổi giọng đọc.')};
 $('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));savePreferences()};
@@ -796,7 +815,7 @@ $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
 viewButtons.forEach(b=>b.onclick=()=>setView(b.dataset.view,true));
-const onScreenChange=()=>{if(!manualView)setView(compactScreen.matches?'list':'matrix')};
+const onScreenChange=()=>{if(!manualView){const next=compactScreen.matches?'list':'matrix';if(favoritesOnly)normalView=next;else setView(next)}};
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
 $('query').onkeydown=e=>{
