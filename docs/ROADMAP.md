@@ -46,3 +46,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-51: tìm kiếm tương đương, bảo vệ tiếp tục phát Âm khó và sửa checkout SHA-256; xác nhận Actions trước nghiệm thu.
 - UI-52: đồng bộ theme điều khiển, thêm kiểm tra computed style; kiểm tra trực quan thiết bị thật.
 - UI-53: khôi phục UI-51 và chỉ đồng bộ nút chức năng với nút Nghe; kiểm tra hồi quy trực quan.
+- UI-54: bỏ khung/nền ngôi sao, thêm hiệu ứng icon và kiểm tra riêng; giữ UI-53 còn lại.

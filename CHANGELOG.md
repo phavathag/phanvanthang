@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - ngôi sao không khung và hiệu ứng nhấn (2026-12-15)
+- UI-54: ngôi sao là ngoại lệ của bộ nút Nghe. Xóa class function-button khỏi favoriteToggle; nền trong suốt, không viền, không bóng; giữ vùng chạm 44×44px, icon 22px, vàng khi đã lưu. Hiệu ứng co khi chạm và nảy 240ms khi nhấp, chỉ trên icon, không dịch chuyển bố cục; hủy animation trước khi bấm lại, bỏ hiệu ứng nếu đổi âm/ẩn nút hoặc bật giảm chuyển động; vẫn có focus bàn phím. 16 nút chức năng còn lại giữ đúng kiểu UI-53; không đổi dữ liệu, logic đánh dấu, màu ô học, kho âm thanh và bản in. UI-53 Actions run 49501682419 đã đạt logic nhưng Chromium thất bại khi lấy nút Nghe đang disabled làm mẫu bóng; sửa bài kiểm thử dùng nút Tùy chọn đang bật làm mẫu, đối chiếu Nghe sau khi chọn âm và kiểm tra ngôi sao riêng.
+- 10037 kiểm tra hồi quy logic/mô phỏng đạt.
+
 ## Pinyin - khôi phục giao diện cũ, đồng bộ nút chức năng (2026-12-15)
 - UI-53 (Mức 1, theo xác nhận chủ dự án): khôi phục giao diện UI-51, hủy theme xanh sage UI-52. Chỉ 17 nút chức năng tĩnh có class function-button dùng chung kiểu nút Nghe cũ (#E3E9F5 nền, #344675 chữ, #B7C3D7 viền 1px, bo 9px, bóng/hiệu ứng nhấn nhẹ): Nghe, Tùy chọn, In bảng, Sao lưu, Phục hồi, trước/sau, ngôi sao, Kiểm tra và các nút trong bài kiểm tra. Giữ nguyên giao diện bảng/danh sách, bốn thanh điệu (màu vàng chọn cũ #F5E6C6), hộp chọn, ô tìm kiếm và nút xóa tìm kiếm bên trong, liên kết Trang học, nền, kích thước/vị trí điều khiển. Sao được đánh dấu vẫn có icon vàng; đáp án đúng/sai vẫn màu phản hồi riêng. Giữ nguyên toàn bộ logic, dữ liệu, cache audio và bản in. Thêm kiểm thử phạm vi class và computed style. UI-52 Actions run 49499581896 đã thành công, nhưng theme bị thay thế theo yêu cầu thiết kế.
 - 10037 kiểm tra logic/mô phỏng đạt.

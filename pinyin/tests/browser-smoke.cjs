@@ -76,7 +76,9 @@ async function main(){
       const read=s=>{const el=document.querySelector(s),c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]};
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
-    const listenStyle=styles.listen;
+    // Listen is disabled before selection: use the enabled settings button as reference.
+    const listenStyle=styles.settings;
+    assert.equal(styles.listen[5],'none','idle hidden Listen is disabled before selection');
     assert.deepEqual(listenStyle.slice(0,5),['rgb(227, 233, 245)','rgb(52, 70, 117)','rgb(183, 195, 215)','1px','9px'],'original Listen skin');
     assert.notEqual(listenStyle[5],'none','original subtle shadow');
     assert.deepEqual(styles.settings,listenStyle,'settings matches Listen');
@@ -97,13 +99,29 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng người thật')&&document.querySelector('#player').dataset.playback==='idle'),'human clip ended',20000);
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
     for(const s of selectedStyles)assert.deepEqual(s,['rgb(245, 230, 198)','rgb(101, 73, 30)','rgb(179, 147, 88)'],'selected Pinyin keeps UI-51 gold');
-    const playerStyles=await evaluate(()=>['#playControl','#favoriteToggle','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
+    const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     for(const s of playerStyles)assert.deepEqual(s,listenStyle,'player function buttons match Listen');
-    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===17&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
-    await evaluate(()=>document.querySelector('#favoriteToggle').click());
-    assert(await evaluate(()=>document.querySelector('#favoriteToggle').getAttribute('aria-pressed')==='true'),'exact tone starred');
-    assert.deepEqual(await evaluate(()=>{const c=getComputedStyle(document.querySelector('#favoriteToggle'));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}),listenStyle,'star keeps Listen surface when marked');
-    assert.equal(await evaluate(()=>getComputedStyle(document.querySelector('#favoriteToggle svg')).fill),'rgb(179, 147, 88)','filled star retains gold');
+    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===16&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
+    const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
+    const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
+    assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
+    assert.equal((await evaluate(starSurface))[5],'none','unmarked star is outline only');
+    const reduced=await evaluate(()=>{const b=document.querySelector('#favoriteToggle');b.click();return {pressed:b.getAttribute('aria-pressed'),animations:b.querySelector('svg').getAnimations().length}});
+    assert.deepEqual(reduced,{pressed:'true',animations:0},'reduced motion marks without animation');
+    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(179, 147, 88)'],'marked star is gold with no frame');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+    const pop=await evaluate(()=>{
+      const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
+      b.click();
+      const a=icon.getAnimations().find(a=>a.effect?.getTiming().duration===240);
+      const first=Boolean(a);
+      b.click();
+      const next=icon.getAnimations().filter(a=>a.effect?.getTiming().duration===240);
+      return {first,second:next.length===1&&next[0]!==a,pressed:b.getAttribute('aria-pressed')};
+    });
+    assert.deepEqual(pop,{first:true,second:true,pressed:'true'},'each click animates; rapid repeat cancels previous bounce');
+    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(179, 147, 88)'],'animation does not introduce a background or border');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='favorites';v.dispatchEvent(new Event('change',{bubbles:true}))});
     assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-key]')].map(b=>b.dataset.key)),['ma:3']);
     assert(await evaluate(()=>document.querySelector('#groupJump').hidden&&document.querySelector('#groupJump').disabled),'saved mode hides jump');
@@ -129,7 +147,7 @@ async function main(){
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
     await evaluate(()=>document.querySelector('#quizClose').click());
     assert.deepEqual(errors,[],'uncaught browser exceptions');
-    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors and selective Listen button styling passed');
+    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();

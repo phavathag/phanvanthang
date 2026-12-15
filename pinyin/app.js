@@ -1,4 +1,4 @@
-/* pvt-release:ui-53 */
+/* pvt-release:ui-54 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1050,7 +1050,16 @@ $('quizSaveMissed').onclick=saveMissedQuizTones;
 $('quizClose').onclick=()=>$('quizDialog').close();
 $('quizDialog').addEventListener('close',endToneQuiz);
 $('quizDialog').addEventListener('cancel',e=>{e.preventDefault();$('quizDialog').close()});
-$('favoriteToggle').onclick=toggleFavorite;
+$('favoriteToggle').onclick=()=>{
+  const button=$('favoriteToggle'),syllable=selected,previousTone=tone;
+  toggleFavorite();
+  // Only animate the actual star that was tapped; never a newly selected review item.
+  if(button.disabled||selected!==syllable||tone!==previousTone||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const icon=button.querySelector('svg');
+  if(!icon?.animate)return;
+  for(const animation of icon.getAnimations?.()||[])animation.cancel();
+  icon.animate([{transform:'scale(1)'},{transform:'scale(1.24)',offset:.38},{transform:'scale(.96)',offset:.74},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});
+};
 $('source').onchange=()=>{cancel();savePreferences();status('Đã đổi giọng đọc.')};
 $('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));savePreferences()};
 $('query').oninput=e=>{if(!e.isComposing)render()};

@@ -1,4 +1,4 @@
-/* pvt-release:ui-53 */
+/* pvt-release:ui-54 */
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #263247; background: #f8f7f3; color-scheme: light;
@@ -259,11 +259,27 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Saved difficult syllables; SVG is embedded in the HTML. */
 .selection-meta { display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; }
-.favorite-toggle { display:grid; place-items:center; width:44px; height:44px; padding:0; }
-/* Favorite state colors only the star, never the button or the tone grid. */
+/* Keep the 44px hit area, but draw only the star. */
+.favorite-toggle {
+  display:grid; place-items:center; width:44px; height:44px; padding:0;
+  border:0; border-radius:50%; background:transparent; box-shadow:none;
+  color:var(--muted); -webkit-tap-highlight-color:transparent;
+}
+.favorite-toggle svg {
+  width:22px; height:22px; color:inherit; fill:none; stroke:currentColor;
+  transform-origin:center; transition:transform 120ms ease;
+}
 .favorite-toggle[aria-pressed="true"] svg { color:var(--selected-border); fill:currentColor; }
 @media (hover:hover) {
-  .favorite-toggle:hover svg { stroke:var(--selected-ink); }
+  .favorite-toggle:hover:not(:disabled) svg { transform:scale(1.08); }
+}
+.favorite-toggle:active:not(:disabled) { filter:none; }
+.favorite-toggle:active:not(:disabled) svg { transform:scale(.88); }
+.favorite-toggle:disabled { opacity:.55; cursor:default; }
+.favorite-toggle:focus-visible { outline:2px solid #657a9e; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) {
+  .favorite-toggle svg { transition:none; }
+  .favorite-toggle:hover:not(:disabled) svg,.favorite-toggle:active:not(:disabled) svg { transform:none; }
 }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
   .selection-meta { gap:4px; }
