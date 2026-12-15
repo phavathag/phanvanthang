@@ -1,4 +1,4 @@
-/* pvt-release:ui-117 */
+/* pvt-release:ui-118 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -343,19 +343,34 @@ function autoBackupNow(initial=false){
   try{
     if(syncStoredFavorites())refreshFavoriteDisplay();
     const preferences=currentPreferences(),state=snapshotWorkspace(),signature=autoBackupSignature({preferences,state});
-    const history=readAutoBackups();
-    if(history.status==='unavailable')throw Error('storage');
-    // An ordinary reload must not replace useful history with the default workspace.
-    if(initial&&history.entries.length){autoBackupBaseline=signature;return true}
-    if(history.status==='ready'&&(signature===autoBackupBaseline||signature===history.entries[0]?.signature)){
+    let snapshot;
+    // Re-read on a detected concurrent write instead of replacing a stale history.
+    for(let attempt=0;attempt<3;attempt++){
+      const history=readAutoBackups(),expected=autoHistoryRaw;
+      if(history.status==='unavailable')return false;
+      // An ordinary reload must not replace useful history with the default workspace.
+      if(initial&&history.entries.length)autoBackupBaseline=signature;
+      const unchanged=history.entries.length&&(signature===autoBackupBaseline||signature===history.entries[0]?.signature);
+      if(history.status==='ready'&&unchanged){autoBackupBaseline=signature;return true}
+      let entries;
+      if(unchanged){
+        // Repair damaged history without promoting the idle/startup workspace.
+        entries=history.entries;
+      }else{
+        if(!snapshot){
+          const {doc,parsed}=validatedSnapshot(preferences,state);
+          snapshot={item:doc,doc:parsed,signature};
+        }
+        entries=[snapshot,...history.entries.filter(e=>e.signature!==signature)].slice(0,AUTO_BACKUP_LIMIT);
+      }
+      const raw=JSON.stringify(entries.map(e=>e.item));
+      if(localStorage.getItem(AUTO_BACKUP_KEY)!==expected)continue;
+      localStorage.setItem(AUTO_BACKUP_KEY,raw);
+      autoHistoryRaw=raw;autoHistoryCache={status:'ready',entries};
       autoBackupBaseline=signature;return true;
     }
-    const {doc,parsed}=validatedSnapshot(preferences,state);
-    const entries=[{item:doc,doc:parsed,signature},...history.entries.filter(e=>e.signature!==signature)].slice(0,AUTO_BACKUP_LIMIT);
-    const raw=JSON.stringify(entries.map(e=>e.item));
-    localStorage.setItem(AUTO_BACKUP_KEY,raw);
-    autoHistoryRaw=raw;autoHistoryCache={status:'ready',entries};
-    autoBackupBaseline=signature;return true;
+    // A busy second tab keeps its history; a later normal save can retry.
+    return false;
   }catch(_){return false}
   finally{autoBackupRunning=false}
 }

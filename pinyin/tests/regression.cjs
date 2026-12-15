@@ -446,8 +446,8 @@ function runRegression(app,dataCode,html,sw,transfer){
     const compactScreen={matches:false};
     const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',scrollTop:0,scrollLeft:0,classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
     let raw=JSON.stringify({source:'human',speed:'0.8',syllable:'ma',favorites:[...favorites]});
-    const slots=new Map();let inaccessible=false;
-    const localStorage={getItem(k){if(inaccessible)throw Error('blocked');return k===PREF_KEY?raw:slots.get(k)??null},setItem(k,v){events.push('write');if(!persist||inaccessible)throw Error('quota');if(k===PREF_KEY)raw=v;else slots.set(k,v)}};
+    const slots=new Map();let inaccessible=false,autoRace=null,autoReads=0;
+    const localStorage={getItem(k){if(inaccessible)throw Error('blocked');if(k===AUTO_BACKUP_KEY&&autoRace&&++autoReads===2){slots.set(k,autoRace);autoRace=null}return k===PREF_KEY?raw:slots.get(k)??null},setItem(k,v){events.push('write');if(!persist||inaccessible)throw Error('quota');if(k===PREF_KEY)raw=v;else slots.set(k,v)}};
     function currentPreferences(){return {source:$('source').value,speed:$('speed').value,syllable:lastStudied,favorites:[...favorites]}}
     function cancel(){events.push('cancel')}
     function clearStudyNotice(){$('status').hidden=true;$('status').textContent=''}
@@ -468,7 +468,7 @@ function runRegression(app,dataCode,html,sw,transfer){
         return confirmAndRestoreBackup(doc);
       }finally{setBackupBusy(false)}
     }
-    return {restoreText,setBackupBusy,changeDuringConfirm(){onConfirm=()=>{raw=JSON.stringify({...JSON.parse(raw),speed:'1'})}},captureBackup,initializeAutoBackup,autoBackupNow,readAutoBackups,autoRaw:()=>slots.get(AUTO_BACKUP_KEY),autoCorrupt(v){slots.set(AUTO_BACKUP_KEY,v)},restartAuto(){autoBackupInitialized=false;autoBackupBaseline=null;initializeAutoBackup()},slot:()=>slots.get('pvt-pinyin-manual-backup-v5'),seedManual(v){slots.set('pvt-pinyin-manual-backup-v5',v)},block(v){inaccessible=v},$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy})};
+    return {restoreText,setBackupBusy,changeDuringConfirm(){onConfirm=()=>{raw=JSON.stringify({...JSON.parse(raw),speed:'1'})}},captureBackup,initializeAutoBackup,autoBackupNow,readAutoBackups,autoRaw:()=>slots.get(AUTO_BACKUP_KEY),autoCorrupt(v){slots.set(AUTO_BACKUP_KEY,v)},raceAuto(v){autoRace=v;autoReads=0},restartAuto(){autoBackupInitialized=false;autoBackupBaseline=null;initializeAutoBackup()},slot:()=>slots.get('pvt-pinyin-manual-backup-v5'),seedManual(v){slots.set('pvt-pinyin-manual-backup-v5',v)},block(v){inaccessible=v},$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy})};
   `)(byS);
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
@@ -863,6 +863,14 @@ function runRegression(app,dataCode,html,sw,transfer){
     importRig.$('query').value='';importRig.$('scroller').scrollTop=2;
     const beforeRestart=importRig.autoRaw();importRig.restartAuto();
     check(importRig.autoRaw()===beforeRestart,'reload does not replace a useful automatic snapshot with startup state');
+    const beforeRepair=JSON.parse(beforeRestart),damagedStartup=[{...beforeRepair[0],checksum:'broken'},...beforeRepair.slice(1)];
+    importRig.autoCorrupt(JSON.stringify(damagedStartup));importRig.persist(false);importRig.restartAuto();
+    check(importRig.autoRaw()===JSON.stringify(damagedStartup),'failed startup repair preserves existing history');
+    importRig.persist(true);
+    check(importRig.autoBackupNow()&&JSON.stringify(JSON.parse(importRig.autoRaw()))===JSON.stringify(beforeRepair.slice(1)),'retry repairs history without inserting the startup workspace');
+    importRig.autoCorrupt(JSON.stringify(damagedStartup));importRig.restartAuto();
+    check(importRig.readAutoBackups().status==='ready'&&importRig.autoRaw()===JSON.stringify(beforeRepair.slice(1)),'startup repairs partial corruption and preserves original valid snapshot bytes');
+    importRig.autoCorrupt(beforeRestart);importRig.restartAuto();
     importRig.$('scroller').scrollTop=3;importRig.persist(false);
     check(!importRig.autoBackupNow()&&importRig.autoRaw()===beforeRestart,'quota error preserves previous history');
     importRig.persist(true);
@@ -874,6 +882,12 @@ function runRegression(app,dataCode,html,sw,transfer){
     check(importRig.readAutoBackups().status==='invalid'&&importRig.readAutoBackups().entries.length===9,'invalid snapshot cannot hide remaining valid history');
     importRig.$('scroller').scrollTop=20;importRig.autoBackupNow();
     check(importRig.readAutoBackups().status==='ready'&&importRig.readAutoBackups().entries.length===10,'new snapshot repairs history using only valid entries');
+    const priorRace=JSON.parse(importRig.autoRaw());
+    const incoming=backupLogic.buildBackupDocument(partial.preferences,{...workspace,scrollTop:888},byS);
+    const remoteHistory=JSON.stringify([incoming,...priorRace.slice(0,9)]);
+    importRig.$('scroller').scrollTop=21;importRig.raceAuto(remoteHistory);
+    check(importRig.autoBackupNow()&&importRig.readAutoBackups().entries.length===10,'concurrent history update is reconciled before save');
+    check(importRig.readAutoBackups().entries[0].doc.state.scrollTop===21&&importRig.readAutoBackups().entries[1].doc.state.scrollTop===888,'new local and detected remote snapshots both survive');
     const firstDecode=cacheRig.decode(0),sameDecode=cacheRig.decode(0);
     check(firstDecode===sameDecode&&cacheRig.decoding.size===1,'coalesce pending group decode');
     const otherDecodes=[1,2,3,4].map(g=>cacheRig.decode(g));
