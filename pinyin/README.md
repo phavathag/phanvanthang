@@ -53,3 +53,7 @@ Không có dependency bên ngoài hoặc backend. Khi sửa shell, cập nhật 
 Bản thu người thật: [Audio-CMN](https://github.com/hugolpz/audio-cmn/) (2015), Chen Wang, Hugo Pierre Lopez; bổ sung jù (具): Yue Tan, Nicolas Vion, Hugo Pierre Lopez. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). MP3 gốc giữ nguyên byte; chi tiết nguồn, phiên bản và mã kiểm tra tại [ATTRIBUTION.md](human-audio/ATTRIBUTION.md), [manifest.json](human-audio/manifest.json) và [supplemental-manifest.json](human-audio/supplemental-manifest.json).
 
 Yoyo Chinese chỉ dùng làm nguồn đối chiếu; không tích hợp mã nguồn, bản thu, hình ảnh hoặc video của Yoyo. Giấy phép của Audio-CMN không mặc nhiên áp dụng cho mã ứng dụng.
+
+## Ảnh và icon ngoại tuyến
+
+Favicon PNG được nhúng trực tiếp trong `index.html`, dùng cùng ảnh gốc với trang học. Icon điều hướng, tìm kiếm, danh sách, bảng, phát/tạm dừng, nghe lại và loa động là SVG nội bộ trong HTML, JS hoặc CSS. Không dùng icon font/CDN, không tải ảnh từ URL ngoài; các tài nguyên giao diện của Pinyin nằm trong shell cache sau khi cài đặt thành công.

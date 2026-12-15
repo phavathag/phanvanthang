@@ -20,3 +20,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-25: thống nhất thanh 1 mặc định khi chọn âm tiết, kiểm tra hồi quy các đường chọn âm; còn nghiệm thu thiết bị thật.
 - UI-26: biểu tượng loa/tạm dừng nhỏ thay dấu chấm trạng thái; cần nghiệm thu hiển thị thiết bị thật.
 - UI-27: hiệu ứng sóng loa khi phát, hỗ trợ giảm chuyển động; cần nghiệm thu hiển thị thực tế.
+- UI-28: tài nguyên ảnh và icon tự chứa trong mã nguồn; cần kiểm tra cache/offline thực tế trên thiết bị.

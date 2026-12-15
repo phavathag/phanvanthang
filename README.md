@@ -18,3 +18,7 @@ Dự án tự học tiếng Trung miễn phí bằng tiếng Việt, ưu tiên s
 Dự án chạy tĩnh trên GitHub Pages, không yêu cầu đăng nhập, không dùng backend hoặc API trả phí. Giấy phép âm thanh Pinyin được ghi riêng tại [ATTRIBUTION.md](pinyin/human-audio/ATTRIBUTION.md).
 
 [Báo lỗi hoặc góp ý](https://github.com/phavathag/phanvanthang/issues)
+
+## Tài nguyên hình ảnh ngoại tuyến
+
+Logo, favicon và ảnh minh họa được nhúng Base64; các icon giao diện dùng SVG trong mã nguồn, không gọi CDN hay máy chủ ảnh bên ngoài. Font dùng font sẵn có trên thiết bị. Giữ liên kết tham khảo và giấy phép. Tải hoặc sao lưu toàn bộ repo để giữ đầy đủ tài nguyên; ảnh nhúng không phụ thuộc cache trình duyệt.

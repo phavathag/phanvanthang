@@ -1,5 +1,9 @@
 # Changelog
 
+## Tài nguyên ảnh và icon ngoại tuyến (2026-12-15)
+- UI-28: rà soát ảnh/icon trên trang học và Pinyin. Giữ nguyên logo WebP và favicon PNG Base64 gốc; nhúng cùng favicon vào Pinyin. Chuyển các icon điều hướng, tác vụ, khóa, loa và kiểu xem dạng ký tự sang SVG nội bộ, không dùng CDN hoặc icon font từ xa. Bổ sung quy tắc tài nguyên ngoại tuyến trong AGENTS.md. Không sửa logic phát âm, dữ liệu, âm thanh hoặc CSS in.
+- Đồng bộ shell ui-28; kiểm tra tĩnh, chưa nghiệm thu trình duyệt offline.
+
 ## Pinyin - loa động (2026-12-15)
 - UI-27: biểu tượng loa nhỏ có hiệu ứng sóng âm lần lượt xuất hiện rồi thu lại (chu kỳ 900 ms) trong trạng thái phát, không di chuyển thân loa hoặc thay đổi kích thước nút. Tạm dừng giữ biểu tượng tĩnh, kết thúc ẩn; hỗ trợ prefers-reduced-motion. Đây là hiệu ứng trạng thái, không đo biên độ âm thanh.
 - Đồng bộ shell ui-27; kiểm tra mã nguồn, chưa nghiệm thu trực quan.
