@@ -48,7 +48,11 @@
       return;
     }
     try {
-      await navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'});
+      const existing = await navigator.serviceWorker.getRegistration(location.href);
+      if (!existing || !existing.active || navigator.onLine !== false) {
+        try { await navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'}); }
+        catch (error) { if (!existing || !existing.active) throw error; }
+      }
       await navigator.serviceWorker.ready;
       const cache = await caches.open(CACHE);
       const count = await countSaved(cache);
