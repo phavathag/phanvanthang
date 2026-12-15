@@ -1,19 +1,19 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const SHELL_CACHE='pvt-pinyin-shell-ui-28';
+const SHELL_CACHE='pvt-pinyin-shell-ui-29';
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
-const CORE=['index.html','style.css?v=ui-28','data.js?v=ui-28','app.js?v=ui-28'];
+const CORE=['index.html','style.css?v=ui-29','data.js?v=ui-29','app.js?v=ui-29'];
 const VERSIONED=new Set(CORE.map(asset));
-const LEGACY=new Set(['style.css','data.js','app.js','offline.js','sw.js']);
+const SHELL_FILES=new Set(['style.css','data.js','app.js']);
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(SHELL_CACHE);
   await cache.addAll(CORE.map(path=>new Request(asset(path),{cache:'reload'})));
   // During a Pages rollout, do not activate a shell with HTML from a different release.
   const page=await cache.match(asset('index.html'));
-  if(!page||!(await page.text()).includes('app.js?v=ui-28')){
+  if(!page||!(await page.text()).includes('app.js?v=ui-29')){
     await caches.delete(SHELL_CACHE);
     throw new Error('Pinyin shell version mismatch');
   }
@@ -41,7 +41,7 @@ async function shell(request,url,relative,page){
     if(!response.ok)return saved||legacy||response;
     if(page){
       // Never replace an offline shell with HTML that refers to a different version.
-      if((await response.clone().text()).includes('app.js?v=ui-28'))await save(cache,key,response);
+      if((await response.clone().text()).includes('app.js?v=ui-29'))await save(cache,key,response);
     }else if(VERSIONED.has(key)&&isFile(response))await save(cache,key,response);
     return response;
   }catch(error){if(saved||legacy)return saved||legacy;throw error}
@@ -49,6 +49,7 @@ async function shell(request,url,relative,page){
 async function rangeResponse(response,range){
   const m=/^bytes=(\d*)-(\d*)$/i.exec(range);
   const bytes=await response.arrayBuffer(),size=bytes.byteLength;
+  if(!m||(!m[1]&&!m[2]))return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
   const start=m[1]?Number(m[1]):Math.max(0,size-Number(m[2]));
   const end=m[1]&&m[2]?Math.min(Number(m[2]),size-1):size-1;
   if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||end<start||start>=size)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
@@ -81,5 +82,5 @@ self.addEventListener('fetch',event=>{
     const range=request.headers.get('Range');
     if(range&&(!/^human-audio\//.test(relative)||!/^bytes=(?:\d+-\d*|-\d+)$/i.test(range)))return;
     event.respondWith(audio(request,url,range));
-  }else if(page||LEGACY.has(relative))event.respondWith(shell(request,url,relative,page));
+  }else if(page||SHELL_FILES.has(relative))event.respondWith(shell(request,url,relative,page));
 });

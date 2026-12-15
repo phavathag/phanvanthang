@@ -6,7 +6,7 @@ const $=id=>{if(!elements.has(id))elements.set(id,document.getElementById(id));r
 const initials=['∅','b','p','m','f','d','t','n','l','g','k','h','j','q','x','z','c','s','zh','ch','sh','r'],finals=['-i','a','ai','an','ang','ao','e','ei','en','eng','er','i','ia','ian','iang','iao','ie','in','ing','io','iong','iou','o','ong','ou','u','ua','uai','uan','uang','uei','uen','ueng','uo','ü','üan','üe','ün'];
 const accents={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
 const byS=new Map(data.map(r=>[r[2],r]));let selected='ma',tone=1,ctx=null,cached=new Map(),session=null;
-const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman||['yo1','yo2','yo3','yo4']),humanOnly=new Set(D.humanOnly||[]);
+const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
 const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
 function mark(s,t){let p=s.indexOf('a');if(p<0)p=s.indexOf('e');if(p<0)p=s.indexOf('ou');if(p<0){for(let i=s.length-1;i>=0;i--)if(accents[s[i]]){p=i;break}}return p<0?s:s.slice(0,p)+accents[s[p]][t-1]+s.slice(p+1)}
 function parseQuery(input){
@@ -34,7 +34,8 @@ function playSyllable(syllable){
 const normalized = new Map(data.map(r=>[r[2],norm(r[2])]));
 const lookup = new Map(data.map(r=>[r[0]+'|'+r[1],r[2]]));
 function buildChart(){
-  const cs=initials.filter(i=>data.some(r=>r[0]===i)),fs=finals.filter(f=>data.some(r=>r[1]===f));
+  const usedInitials=new Set(data.map(r=>r[0])),usedFinals=new Set(data.map(r=>r[1]));
+  const cs=initials.filter(i=>usedInitials.has(i)),fs=finals.filter(f=>usedFinals.has(f));
   let out='<thead><tr><th scope="col">Vận mẫu ↓<br>Thanh mẫu →</th>'+cs.map(i=>'<th scope="col">'+i+'</th>').join('')+'</tr></thead><tbody>';
   for(const f of fs){
     out+='<tr'+(['a','i','o','u','ü'].includes(f)?' class="section-start"':'')+'><th scope="row">'+(f==='-i'?'i<small>đặc biệt</small>':f)+'</th>';
@@ -52,6 +53,7 @@ const cellByKey=new Map(cells.map(c=>[c.key,c]));
 const viewButtons=[...document.querySelectorAll('[data-view]')];
 const toneGrid=$('toneGrid');
 let previousSelection=null,renderedSyllable=null;
+const listButtons=new Map();
 const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
 let view = compactScreen.matches ? 'list' : 'matrix', manualView = false;
 let lastQuery = null, foundRows = data, practiceOrder = [];
@@ -96,7 +98,7 @@ function jumpListMatch(focus=false){
   if(view!=='list'||!lastQuery)return;
   const target=findSearchTarget(lastQuery);
   if(!target)return;
-  const button=Array.from($('mobileMatches').querySelectorAll('button[data-s]')).find(b=>b.dataset.s===target.cell.dataset.cell);
+  const button=listButtons.get(target.cell.dataset.cell);
   if(!button)return;
   button.classList.add('search-target');
   if(focus)button.focus({preventScroll:true});
@@ -104,14 +106,14 @@ function jumpListMatch(focus=false){
   scrollListTo(button,header.getBoundingClientRect().height+6);
 }
 
-// Use the same group order as the list in both display modes.
-function buildPracticeOrder(rows){
+// Group once for navigation and rendering.
+function groupRows(rows){
   const groups=new Map();
   for(const r of rows){
     if(!groups.has(r[0]))groups.set(r[0],[]);
     groups.get(r[0]).push(r[2]);
   }
-  return initials.flatMap(i=>groups.get(i)||[]);
+  return groups;
 }
 function navigationState(order,current){
   const index=order.indexOf(current);
@@ -133,7 +135,7 @@ function revealSyllable(s){
     const target=cellByKey.get(norm(s));
     if(target&&!$('chart').hidden)scrollMatrixTo(target);
   }else{
-    const button=Array.from($('mobileMatches').querySelectorAll('button[data-s]')).find(b=>b.dataset.s===s);
+    const button=listButtons.get(s);
     if(button){
       const header=button.closest('.syllable-group').querySelector('.group-title');
       scrollListTo(button,header.getBoundingClientRect().height+6);
@@ -148,7 +150,9 @@ function stepSyllable(direction){
 }
 
 function updateView(){
-  practiceOrder=buildPracticeOrder(foundRows);
+  const groups=groupRows(foundRows);
+  const available=initials.filter(i=>groups.has(i));
+  practiceOrder=available.flatMap(i=>groups.get(i));
   updateSyllableNav();
   viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   $('chartHint').textContent=lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
@@ -158,13 +162,8 @@ function updateView(){
   $('empty').hidden=foundRows.length!==0;
   const jump=$('groupJump');
   jump.hidden=true;
+  listButtons.clear();
   if(view==='list'){
-    const groups=new Map();
-    for(const r of foundRows){
-      if(!groups.has(r[0]))groups.set(r[0],[]);
-      groups.get(r[0]).push(r[2]);
-    }
-    const available=initials.filter(i=>groups.has(i));
     const titleOf=i=>i==='∅'?'Không thanh mẫu':i;
     jump.replaceChildren(new Option('Đến nhóm thanh mẫu',''),...available.map(i=>new Option(titleOf(i)+' · '+groups.get(i).length+' âm tiết',i)));
     jump.value='';
@@ -175,6 +174,7 @@ function updateView(){
         '<button type="button" class="mobile-syllable'+(s===selected?' selected':'')+'" data-cell="'+s+'" data-s="'+s+'" aria-pressed="'+(s===selected)+'" aria-label="Nghe '+s+'">'+s+'</button>'
       ).join('')+'</div></section>';
     }).join('');
+    for(const b of list.querySelectorAll('button[data-s]'))listButtons.set(b.dataset.s,b);
   }else list.innerHTML='';
   // A query in matrix view jumps to its best match instead of resetting to the origin.
   if(!jumpToMatch()){
@@ -228,11 +228,11 @@ function updateDetail(){
     if(previousSelection){const old=cellByKey.get(previousSelection);old?.cell.classList.toggle('selected',false);old?.button.setAttribute('aria-pressed','false')}
     const current=cellByKey.get(selected);
     current?.cell.classList.toggle('selected',true);current?.button.setAttribute('aria-pressed','true');
+    const oldList=listButtons.get(previousSelection),currentList=listButtons.get(selected);
+    if(oldList){oldList.classList.remove('selected');oldList.setAttribute('aria-pressed','false')}
+    if(currentList){currentList.classList.add('selected');currentList.setAttribute('aria-pressed','true')}
     previousSelection=selected;
   }
-  $('mobileMatches').querySelectorAll('[data-cell]').forEach(c=>{
-    const active=c.dataset.cell===selected;c.classList.toggle('selected',active);c.setAttribute('aria-pressed',String(active));
-  });
 }
 function status(s,err=false){$('status').textContent=s;$('status').classList.toggle('error',err)}
 
@@ -335,7 +335,6 @@ function loadScript(path,ready){
   return audioLoads.get(path);
 }
 async function getMachine(){
-  if(!window.PINYIN_MACHINE&&D.index)window.PINYIN_MACHINE={index:D.index,groups:D.groups};
   await loadScript('audio/index.js',()=>Boolean(window.PINYIN_MACHINE));
   return window.PINYIN_MACHINE;
 }
@@ -350,7 +349,9 @@ function decode(group,groups){
     await loadScript('audio/'+groups[group]+'.js',()=>Boolean(audioData[group]));
     const bin=atob(audioData[group]),bytes=new Uint8Array(bin.length);
     for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    return c.decodeAudioData(bytes.buffer);
+    const buffer=await c.decodeAudioData(bytes.buffer);
+    delete audioData[group];
+    return buffer;
   })();
   cached.set(group,task);
   if(cached.size>4)cached.delete(cached.keys().next().value);

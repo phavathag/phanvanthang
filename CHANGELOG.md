@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - tối ưu cấu trúc và tài nguyên (2026-12-15)
+- UI-29: kiểm kê kho âm thanh, chuyển 68 MP3 ngoài phạm vi (884.056 byte) ra khỏi main, giữ bản gốc và manifest đầy đủ trên archive/pinyin-full-audio-ui28. Main giữ 1.640 MP3, 24 nhóm máy và 411 âm tiết. Gộp nhóm dữ liệu điều hướng/hiển thị, dùng Map cho nút danh sách, cập nhật chỉ hai nút khi đổi lựa chọn, giải phóng Base64 nhóm máy sau giải mã, bỏ fallback D.index và route offline.js không còn tệp, dọn CSS bị ghi đè. Giữ reset thanh, loa động, icon offline và CSS in.
+- Kiểm tra tĩnh và logic; chưa nghiệm thu trình duyệt thật.
+
 ## Tài nguyên ảnh và icon ngoại tuyến (2026-12-15)
 - UI-28: rà soát ảnh/icon trên trang học và Pinyin. Giữ nguyên logo WebP và favicon PNG Base64 gốc; nhúng cùng favicon vào Pinyin. Chuyển các icon điều hướng, tác vụ, khóa, loa và kiểu xem dạng ký tự sang SVG nội bộ, không dùng CDN hoặc icon font từ xa. Bổ sung quy tắc tài nguyên ngoại tuyến trong AGENTS.md. Không sửa logic phát âm, dữ liệu, âm thanh hoặc CSS in.
 - Đồng bộ shell ui-28; kiểm tra tĩnh, chưa nghiệm thu trình duyệt offline.

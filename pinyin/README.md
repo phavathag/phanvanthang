@@ -22,7 +22,7 @@ Công cụ luyện phát âm tiếng Phổ thông miễn phí bằng tiếng Vi�
 | Bản thu người thật tương ứng | 1.640 |
 | Mẫu giọng máy tương ứng | 1.636 |
 
-Kho chứa 1.708 MP3 người thật (gồm bản thu ngoài phạm vi bảng), cùng 24 nhóm audio eSpeak. `yo` chưa có bản thu người thật được xác minh; `pou` và `kei` chưa có mẫu máy. Ứng dụng thông báo khi chuyển sang nguồn thay thế. Giọng máy là âm tổng hợp, không phải giọng bản ngữ.
+Kho chính chứa 1.640 MP3 người thật phục vụ bảng, cùng 24 nhóm audio eSpeak. 68 MP3 ngoài phạm vi được lưu nguyên tại [nhánh lưu trữ UI-28](https://github.com/phavathag/phanvanthang/tree/archive/pinyin-full-audio-ui28/pinyin/human-audio). `yo` chưa có bản thu người thật được xác minh; `pou` và `kei` chưa có mẫu máy. Ứng dụng thông báo khi chuyển sang nguồn thay thế. Giọng máy là âm tổng hợp, không phải giọng bản ngữ.
 
 Âm thanh lưu cùng website, tải theo nhu cầu và tự lưu vào cache nếu trình duyệt hỗ trợ. Cần Internet cho lần tải đầu tiên của từng tệp; không bảo đảm toàn bộ kho âm thanh dùng được offline. Có thể [tải ZIP](https://github.com/phavathag/phanvanthang/archive/refs/heads/main.zip), giải nén và mở `pinyin/index.html` bằng Chrome/Edge, giữ nguyên cấu trúc.
 
