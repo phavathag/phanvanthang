@@ -1,4 +1,4 @@
-/* pvt-release:ui-75 */
+/* pvt-release:ui-76 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -845,7 +845,50 @@ function render(force=false){
   if((force===true||changed||wasFiltering&&!q)&&practiceOrder.includes(selected))revealSyllable(selected);
 }
 
+// A short, user-initiated pulse; never animate automatic playback or change the layout.
+let learningFeedback=null;
+function stopLearningFeedback(){
+  const old=learningFeedback;
+  learningFeedback=null;
+  if(old)for(const animation of old.animations)animation.cancel();
+}
+function animateLearningFeedback(button,kind){
+  stopLearningFeedback();
+  if(!button||button.disabled||button.getAttribute('aria-pressed')!=='true'||typeof button.animate!=='function'
+    ||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const effect={syllable:selected,tone,animations:[]};
+  learningFeedback=effect;
+  const add=(target,frames,duration)=>{
+    if(!target||typeof target.animate!=='function')return;
+    const animation=target.animate(frames,{duration,easing:'ease-out'});
+    animation.id='pvt-learning-feedback';
+    effect.animations.push(animation);
+    animation.onfinish=()=>{
+      if(learningFeedback===effect&&effect.animations.every(a=>a.playState==='finished'))learningFeedback=null;
+    };
+  };
+  if(kind==='matrix'){
+    // Shadows stay inside the white cell and do not change its dimensions.
+    add(button,[
+      {boxShadow:'inset 0 0 0 2px #688662, inset 0 0 0 2px #cfe1c6'},
+      {boxShadow:'inset 0 0 0 2px #466b43, inset 0 0 0 6px #cfe1c6',offset:.36},
+      {boxShadow:'inset 0 0 0 2px #688662, inset 0 0 0 9px #eef5e9',offset:.72},
+      {boxShadow:'inset 0 0 0 2px #688662, inset 0 0 0 9px #eef5e900'}
+    ],340);
+  }else{
+    add(button,[
+      {boxShadow:'inset 0 0 0 1px #688662, 0 0 0 0 #91aa8959'},
+      {boxShadow:'inset 0 0 0 1px #466b43, 0 0 0 3px #91aa8959',offset:.35},
+      {boxShadow:'inset 0 0 0 1px #688662, 0 0 0 4px #91aa8900'}
+    ],340);
+    add(button.querySelector('strong'),[
+      {transform:'scale(.94)'},{transform:'scale(1.14)',offset:.35},
+      {transform:'scale(.98)',offset:.72},{transform:'scale(1)'}
+    ],340);
+  }
+}
 function updateDetail(){
+  if(learningFeedback&&(learningFeedback.syllable!==selected||learningFeedback.tone!==tone))stopLearningFeedback();
   const r=byS.get(selected);
   updateSyllableNav();
   const available=practiceOrder.includes(selected);
@@ -1358,6 +1401,7 @@ function selectTone(t){
   if(session?.kind==='single'&&tone===t){
     if(session.state==='playing')pause();else resume();
   }else play([[selected,t]]);
+  return true;
 }
 
 $('source').value=restored.source;
@@ -1410,17 +1454,19 @@ $('scroller').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');
   if(!b||b.disabled)return;
   const played=b.dataset.savedTone?playPracticeItem(practiceItemByKey.get(b.dataset.key)):playSyllable(b.dataset.s);
+  if(played&&b.classList.contains('syllable')&&selected===b.dataset.s)animateLearningFeedback(b,'matrix');
+  else if(played)stopLearningFeedback();
   if(played&&compactScreen.matches&&document.activeElement===$('query'))$('query').blur();
 });
 toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');
-  if(b&&!b.disabled)selectTone(Number(b.dataset.tone));
+  if(b&&!b.disabled&&selectTone(Number(b.dataset.tone)))animateLearningFeedback(b,'tone');
 });
 $('prevSyllable').onclick=()=>stepSyllable(-1);
 $('nextSyllable').onclick=()=>stepSyllable(1);
 $('playScope').onchange=()=>{changePlaybackScope($('playScope').value);pendingStudySettings.add('playScope');if(!savePreferences())status('Chưa lưu được phạm vi phát trên thiết bị.',true)};
 $('playControl').onclick=togglePlayback;
-$('quizOpen').onclick=startToneQuiz;
+$('quizOpen').onclick=()=>{stopLearningFeedback();startToneQuiz()};
 $('quizListen').onclick=playQuizQuestion;
 $('quizAnswers').addEventListener('click',e=>{const b=e.target.closest('button[data-answer]');if(b&&!b.disabled)answerToneQuiz(Number(b.dataset.answer))});
 $('quizNext').onclick=nextToneQuiz;
@@ -1446,7 +1492,12 @@ $('practiceOrderMode').onchange=()=>settingsSaveNotice('practiceOrder');
 $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
-viewSelect.onchange=()=>setView(viewSelect.value,true);
+viewSelect.onchange=()=>{stopLearningFeedback();setView(viewSelect.value,true)};
+const learningMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const onLearningMotionChange=e=>{if(e.matches)stopLearningFeedback()};
+if(learningMotion.addEventListener)learningMotion.addEventListener('change',onLearningMotionChange);
+else if(learningMotion.addListener)learningMotion.addListener(onLearningMotionChange);
+window.addEventListener('beforeprint',stopLearningFeedback);
 const onScreenChange=()=>{if(!manualView){const next=compactScreen.matches?'list':'matrix';if(favoritesOnly)normalView=next;else setView(next);scheduleWorkspaceSave()}};
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
@@ -1463,7 +1514,7 @@ $('query').onkeydown=e=>{
 };
 $('print').onclick=()=>{setSettingsOpen(false);window.print()};
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden)flushStudyData()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden){stopLearningFeedback();flushStudyData()}});
 for(const event of ['click','input','change','compositionend'])document.addEventListener(event,scheduleWorkspaceSave);
 $('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
 window.addEventListener('pagehide',flushStudyData);

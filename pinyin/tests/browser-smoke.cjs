@@ -177,7 +177,18 @@ async function main(){
       return {wasBouncing,stillBouncing:icon.getAnimations().some(a=>a.effect?.getTiming().duration===320)};
     });
     assert.deepEqual(changedTone,{wasBouncing:true,stillBouncing:false},'changing tone cancels the old star bounce');
-    await evaluate(()=>document.querySelector('#toneGrid button[data-tone="3"]').click());
+    const tonePulse=await evaluate(()=>{
+      const b=document.querySelector('#toneGrid button[data-tone="4"]'),label=b.querySelector('strong');
+      const pulses=el=>el.getAnimations().filter(a=>a.id==='pvt-learning-feedback');
+      const first=pulses(label)[0];
+      b.click();
+      const repeat=pulses(label),second=repeat[0];
+      const next=document.querySelector('#toneGrid button[data-tone="3"]');
+      next.click();
+      return {first:!!first,repeat:repeat.length===1&&second!==first,oldCleared:pulses(label).length===0,
+        nextLabel:pulses(next.querySelector('strong')).length===1,nextRing:pulses(next).length===1};
+    });
+    assert.deepEqual(tonePulse,{first:true,repeat:true,oldCleared:true,nextLabel:true,nextRing:true},'tone click replays bounce and ring; changing tone cancels previous animation');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'return to saved tone');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await filterGroup('m');
@@ -216,6 +227,28 @@ async function main(){
       }finally{cell.className=original}
     });
     assert.deepEqual(whiteMatrix,{allWhite:true,initialColors:true,finalColors:true,states:[true,true,true,true],selectedEdge:true,selectedInk:true,reducedMotion:true},'white syllable cells, colored headers, green selection and reduced motion');
+    const noPulse=await evaluate(()=>{
+      const b=document.querySelector('#chart button[data-s="ma"]');
+      b.click();
+      return b.getAnimations().every(a=>a.id!=='pvt-learning-feedback');
+    });
+    assert(noPulse,'reduced motion skips matrix pulse');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+    const matrixPulse=await evaluate(()=>{
+      const a=document.querySelector('#chart button[data-s="ma"]'),b=document.querySelector('#chart button[data-s="ni"]');
+      const pulses=el=>el.getAnimations().filter(x=>x.id==='pvt-learning-feedback');
+      const before=a.getBoundingClientRect();
+      a.click();const first=pulses(a)[0];
+      a.click();const repeated=pulses(a),second=repeated[0];
+      const after=a.getBoundingClientRect();
+      b.click();
+      return {first:!!first,repeated:repeated.length===1&&second!==first,
+        oldCleared:pulses(a).length===0,next:pulses(b).length===1,
+        white:getComputedStyle(b).backgroundColor==='rgb(255, 255, 255)',
+        stable:before.width===after.width&&before.height===after.height};
+    });
+    assert.deepEqual(matrixPulse,{first:true,repeated:true,oldCleared:true,next:true,white:true,stable:true},'matrix pulse repeats cleanly, stays white and preserves cell size');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#quizOpen').click());
     assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
     const dialogStyles=await evaluate(()=>['#quizClose','#quizListen'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
