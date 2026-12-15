@@ -1,9 +1,11 @@
-/* pvt-release:ui-74 */
+/* pvt-release:ui-75 */
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #392b29; background: #f8f5ec; color-scheme: light;
   --ink: #392b29; --muted: #665651; --accent: #365d48;
   --selected: #fad7c7; --selected-ink: #713d32; --selected-border: #b4775e;
+  --learning-fill: #e1ebd8; --learning-hover: #eef5e9; --learning-press: #cfe1c6;
+  --learning-ink: #2c5039; --learning-edge: #688662; --learning-edge-active: #466b43;
   --accent-dark: #365d48; --pale: #e8f1e3; --line: #dcded0;
   --sky: #d5eef4; --leaf: #e1ebd8; --star: #a66a2d;
   --paper: #ffffff; --header: #d5eef4; --row-header: #edf3e4; --header-ink: #2f5760;
@@ -43,7 +45,7 @@ body:not(.has-selection) .controls { margin-bottom:0; }
 .tones { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; min-width: 0; }
 .tones button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 64px; padding: 8px 3px; border: 1px solid #8a9a83; border-radius: 8px; background: #fff; color: var(--ink); }
 .tones button strong { font-size: clamp(19px,2vw,27px); font-weight: 700; line-height: 1.25; max-width: 100%; overflow-wrap: anywhere; }
-.tones button[data-tone][aria-pressed="true"] { background: var(--selected); color: var(--selected-ink); border-color: var(--selected-border); box-shadow: inset 0 0 0 1px var(--selected-border); }
+.tones button[data-tone][aria-pressed="true"] { background: var(--learning-fill); color: var(--learning-ink); border-color: var(--learning-edge); box-shadow: inset 0 0 0 1px var(--learning-edge); }
 .actions {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; align-items:center;
   padding-bottom: 2px;
@@ -73,7 +75,7 @@ td.dim .syllable { color: #746660; font-weight: 400; }
 td.search-target .syllable { outline: 2px solid var(--accent); outline-offset: -3px; }
 td.search-target .syllable:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: -3px; }
 /* Keep syllable cells white; indicate selection with ink and an inset edge. */
-td.selected .syllable { color: var(--selected-ink); box-shadow: inset 0 0 0 2px var(--selected-border); font-weight: 750; }
+td.selected .syllable { color: var(--learning-ink); box-shadow: inset 0 0 0 2px var(--learning-edge); font-weight: 750; }
 .syllable-list { padding: 14px 16px 18px; }
 .syllable-group + .syllable-group { margin-top: 20px; }
 .group-title { font-size: 16px; font-weight: 750; color: var(--header-ink); margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
@@ -87,10 +89,47 @@ td.selected .syllable { color: var(--selected-ink); box-shadow: inset 0 0 0 2px 
 @media (hover:hover) {
   .nav:hover { color: var(--accent); }
   .clear:hover { background: var(--pale); }
-  .tones button[data-tone][aria-pressed="false"]:hover,.mobile-syllable:not(.selected):hover { background: var(--pale); color: var(--accent-dark); }
-  tbody td:not(.selected):not(.dim) .syllable:hover { color: var(--accent-dark); box-shadow: inset 0 0 0 1px var(--accent); }
+  .mobile-syllable:not(.selected):hover { background: var(--pale); color: var(--accent-dark); }
 }
 button:active:not(:disabled) { filter: brightness(.93); }
+/* Matrix and tone feedback shares the green palette without shifting the grid.
+   Only the tone label scales on press; every matrix surface stays white. */
+@media screen {
+  #chart .syllable,.tones button[data-tone] {
+    transition: color 140ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  }
+  .tones button[data-tone] { transition: background-color 160ms ease, color 140ms ease, box-shadow 160ms ease, border-color 160ms ease; }
+  .tones button[data-tone] strong { transition: transform 130ms ease; transform-origin:center; }
+  #chart .syllable:focus-visible { outline:2px solid var(--learning-edge-active); outline-offset:-3px; }
+  .tones button[data-tone]:focus-visible { outline-color:var(--learning-edge-active); }
+  @media (hover:hover) {
+    #chart td:not(.selected):not(.dim) .syllable:hover:not(:disabled) {
+      color:var(--learning-ink); box-shadow:inset 0 0 0 1px var(--learning-edge), inset 0 0 0 3px var(--learning-hover);
+    }
+    #chart td.selected .syllable:hover:not(:disabled) {
+      color:var(--learning-ink); box-shadow:inset 0 0 0 2px var(--learning-edge-active), inset 0 0 0 4px var(--learning-hover);
+    }
+    .tones button[data-tone][aria-pressed="false"]:hover:not(:disabled) {
+      background:var(--learning-hover); color:var(--learning-ink); border-color:var(--learning-edge);
+      box-shadow:inset 0 0 0 1px var(--learning-edge);
+    }
+    .tones button[data-tone][aria-pressed="true"]:hover:not(:disabled) {
+      background:var(--learning-press); border-color:var(--learning-edge-active); box-shadow:inset 0 0 0 1px var(--learning-edge-active);
+    }
+  }
+  #chart td .syllable:active:not(:disabled) {
+    filter:none; color:var(--learning-ink); box-shadow:inset 0 0 0 2px var(--learning-edge-active), inset 0 0 0 4px var(--learning-press);
+  }
+  .tones button[data-tone]:active:not(:disabled) {
+    filter:none; background:var(--learning-press); color:var(--learning-ink); border-color:var(--learning-edge-active);
+    box-shadow:inset 0 0 0 1px var(--learning-edge-active);
+  }
+  .tones button[data-tone]:active:not(:disabled) strong { transform:scale(.94); }
+  @media (prefers-reduced-motion:reduce) {
+    #chart .syllable,.tones button[data-tone],.tones button[data-tone] strong { transition:none; }
+    .tones button[data-tone]:active:not(:disabled) strong { transform:none; }
+  }
+}
 @media screen and (max-width:1000px) {
   .player { grid-template-columns: minmax(85px,.45fr) minmax(0,1fr); gap: 10px; }
   .actions { grid-column: 1/-1; }
@@ -208,7 +247,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after {
   --tone-state-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209h4l5-4v14l-5-4H3z%22%20fill%3D%22black%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M16%209a4%204%200%200%201%200%206M19%206a8%208%200%200%201%200%2012%22%2F%3E%3C%2Fsvg%3E");
   content:""; position:absolute; width:13px; height:13px; top:3px; right:3px;
-  pointer-events:none; background:var(--selected-ink);
+  pointer-events:none; background:var(--learning-ink);
   -webkit-mask:var(--tone-state-icon) center/contain no-repeat;
   mask:var(--tone-state-icon) center/contain no-repeat;
 }

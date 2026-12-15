@@ -144,7 +144,9 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'real machine clip ended',40000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='human';source.dispatchEvent(new Event('change',{bubbles:true}))});
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
-    for(const s of selectedStyles)assert.deepEqual(s,['rgb(250, 215, 199)','rgb(113, 61, 50)','rgb(180, 119, 94)'],'selected Pinyin uses peach');
+    assert.deepEqual(selectedStyles[0],['rgb(250, 215, 199)','rgb(113, 61, 50)','rgb(180, 119, 94)'],'list selection unchanged');
+    assert.deepEqual(selectedStyles[1],['rgb(225, 235, 216)','rgb(44, 80, 57)','rgb(104, 134, 98)'],'tone selection uses leaf green');
+    assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"] strong')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     for(const s of playerStyles)assert.deepEqual(s,listenStyle,'player function buttons match Listen');
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===22&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
@@ -209,11 +211,11 @@ async function main(){
         const states=['hit','dim','search-target','selected'].map(state=>{
           cell.className=state;return white(cell)&&white(button);
         });
-        const selectedEdge=getComputedStyle(button).boxShadow!=='none';
-        return {allWhite,initialColors,finalColors,states,selectedEdge};
+        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(104, 134, 98)'),selectedInk=selected.color==='rgb(44, 80, 57)',reducedMotion=selected.transitionDuration==='0s';
+        return {allWhite,initialColors,finalColors,states,selectedEdge,selectedInk,reducedMotion};
       }finally{cell.className=original}
     });
-    assert.deepEqual(whiteMatrix,{allWhite:true,initialColors:true,finalColors:true,states:[true,true,true,true],selectedEdge:true},'white syllable cells, colored headers and visible selected edge');
+    assert.deepEqual(whiteMatrix,{allWhite:true,initialColors:true,finalColors:true,states:[true,true,true,true],selectedEdge:true,selectedInk:true,reducedMotion:true},'white syllable cells, colored headers, green selection and reduced motion');
     await evaluate(()=>document.querySelector('#quizOpen').click());
     assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
     const dialogStyles=await evaluate(()=>['#quizClose','#quizListen'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));

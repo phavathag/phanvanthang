@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - tinh chỉnh trạng thái âm tiết và thanh điệu
+- UI-75: nền ô bảng vẫn trắng, viền và chữ chọn xanh lá; nút thanh điệu chọn nền xanh pastel. Hover và nhấn phản hồi bằng viền, màu và chuyển tiếp 130–160 ms; chữ thanh điệu thu 94% khi nhấn, không đổi kích thước ô. Tôn trọng giảm chuyển động, giữ màu tiêu đề bảng, Danh sách/Âm khó, ngôi sao, loa, bản in và dữ liệu. UI-74 Actions 49552101148 đã đạt. Bổ sung kiểm tra màu và giảm chuyển động.
+
 ## Pinyin - giữ màu thanh mẫu và vận mẫu
 - UI-74: khôi phục hàng thanh mẫu xanh trời và cột vận mẫu xanh lá nhạt theo UI-72; các ô âm tiết, ô trống và ô đang chọn vẫn trắng theo UI-73. Đồng bộ bản in, cập nhật kiểm thử màu và phiên bản bộ nhớ đệm. Không thay đổi chức năng hoặc dữ liệu.
 

@@ -142,3 +142,5 @@ UI-72: đồng bộ nhận diện trang học và Pinyin bằng favicon ảnh c�
 UI-73: tất cả ô bảng Pinyin (tiêu đề, vận mẫu, ô trống, ô thường, tìm kiếm và đang chọn) luôn có nền trắng; giữ đường kẻ và viền/chữ đậm cho lựa chọn. Bản in nền trắng. Không đổi màu trình phát, Danh sách/Âm khó, favicon hoặc trang học. Thêm kiểm tra màu nền bảng trong Chromium.
 
 UI-74: khôi phục màu xanh trời #D5EEF4 cho hàng thanh mẫu và xanh lá nhạt #EDF3E4 cho cột vận mẫu như UI-72; ô âm tiết và ô trống luôn trắng, kể cả ô chọn. Bản in dùng cùng quy tắc. Giữ nguyên mọi phần ngoài bảng.
+
+UI-75: đổi riêng ô âm tiết trong Bảng và nút thanh điệu sang màu lá dịu. Ô bảng luôn trắng, viền xanh tăng nhẹ khi hover/nhấn; nút thanh điệu xanh pastel, đậm hơn khi hover/nhấn, chữ thu nhẹ 94% khi nhấn. Chuyển trạng thái 130–160 ms, không dịch chuyển bố cục, hover chỉ trên thiết bị hỗ trợ, giảm chuyển động theo thiết lập hệ thống. Giữ màu Danh sách/Âm khó, ngôi sao, loa, bản in, chức năng và dữ liệu. UI-74 Actions 49552101148 thành công.
