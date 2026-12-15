@@ -21,9 +21,9 @@ function runRegression(app,dataCode,html,sw){
   new Function(app);new Function(sw);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
-  check(functionTags.length===20,'20 opt-in function buttons including settings navigation');
+  check(functionTags.length===21,'21 opt-in function buttons including automatic restore');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
-  for(const id of ['settingsToggle','settingsClose','print','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
+  for(const id of ['settingsToggle','settingsClose','print','restoreAutoBackup','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
   check(functionTags.filter(tag=>tag.includes('data-answer=')).length===4,'four quiz answer buttons styled');
   check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   check(/<dialog id="settingsPanel" class="settings-screen" aria-labelledby="settingsTitle">/.test(html)&&/<h2 id="settingsTitle">Cài đặt<\/h2>/.test(html),'dedicated settings-only dialog');
@@ -376,6 +376,7 @@ function runRegression(app,dataCode,html,sw){
     const PREF_KEY='v2',favorites=new Set(['ma:3','ma:4']),pendingFavorites=new Map([['ma:4',true]]),nodes=new Map(),events=[];
     let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,accepted=true,persist=true,resolveRead,storedFavoriteRaw,storedFavoriteSnapshot,storedRecord=null,activeRestoreId=null,session=null;
     const pendingStudySettings=new Set();
+    function setTimeout(){return 1}function clearTimeout(){}
     const compactScreen={matches:false};
     const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',scrollTop:0,scrollLeft:0,classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
     let raw=JSON.stringify({source:'human',speed:'0.8',syllable:'ma',favorites:[...favorites]});
@@ -391,7 +392,7 @@ function runRegression(app,dataCode,html,sw){
     ${parser}
     ${take('function sanitizePreferences(','function readPreferences(')}
     ${take('const BACKUP_KIND=','const tones=[1,2,3,4],missingHuman')}
-    return {importBackup,undoBackup,saveLocalBackup,restoreLocalBackup,readLocalBackup,updateLocalBackupStatus,slot:()=>slots.get(LOCAL_BACKUP_KEY),corrupt(v){slots.set(LOCAL_BACKUP_KEY,v)},block(v){inaccessible=v},$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
+    return {importBackup,undoBackup,saveLocalBackup,restoreLocalBackup,readLocalBackup,updateLocalBackupStatus,initializeAutoBackup,autoBackupNow,readAutoBackups,restoreAutoBackup,autoRaw:()=>slots.get(AUTO_BACKUP_KEY),autoCorrupt(v){slots.set(AUTO_BACKUP_KEY,v)},restartAuto(){autoBackupInitialized=false;autoBackupBaseline=null;initializeAutoBackup()},slot:()=>slots.get(LOCAL_BACKUP_KEY),corrupt(v){slots.set(LOCAL_BACKUP_KEY,v)},block(v){inaccessible=v},$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
   `)(byS);
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
@@ -683,6 +684,35 @@ function runRegression(app,dataCode,html,sw){
     importRig.block(false);importRig.saveLocalBackup();
     check(importRig.readLocalBackup().status==='ready','corrupt snapshot can be replaced after confirmation');
     check(!importRig.$('settingsClose').disabled&&!importRig.$('source').disabled&&!importRig.$('speed').disabled,'all settings unlocked after restore');
+    const manualBefore=importRig.slot();
+    importRig.initializeAutoBackup();
+    const firstAuto=importRig.readAutoBackups();
+    check(firstAuto.entries.length===1&&firstAuto.entries[0].doc.preferences.favorites.length===2,'first automatic snapshot without a click');
+    const initialAutoRaw=importRig.autoRaw();
+    check(importRig.autoBackupNow()&&importRig.autoRaw()===initialAutoRaw,'unchanged state does not create a duplicate snapshot');
+    importRig.$('speed').value='1';
+    check(importRig.autoBackupNow()&&importRig.readAutoBackups().entries.length===2,'changed settings create a second automatic snapshot');
+    const oldEntry=importRig.readAutoBackups().entries[1],historyBefore=importRig.autoRaw();
+    importRig.$('autoBackupSelect').value=oldEntry.id;importRig.accept(false);
+    importRig.restoreAutoBackup();
+    check(importRig.$('speed').value==='1'&&importRig.autoRaw()===historyBefore,'cancel automatic restore preserves data and history');
+    importRig.accept(true);importRig.restoreAutoBackup();
+    check(importRig.$('speed').value===oldEntry.doc.preferences.speed&&importRig.autoRaw()===historyBefore,'selected automatic snapshot restores exact settings');
+    check(importRig.slot()===manualBefore,'automatic backup and restore do not change manual backup');
+    importRig.$('query').value='';importRig.$('scroller').scrollTop=2;
+    const beforeRestart=importRig.autoRaw();importRig.restartAuto();
+    check(importRig.autoRaw()===beforeRestart,'reload does not replace a useful automatic snapshot with startup state');
+    importRig.$('scroller').scrollTop=3;importRig.persist(false);
+    check(!importRig.autoBackupNow()&&importRig.autoRaw()===beforeRestart,'quota error preserves previous history');
+    importRig.persist(true);
+    check(importRig.autoBackupNow()&&importRig.autoRaw()!==beforeRestart,'automatic backup retries after write failure');
+    for(let i=4;i<16;i++){importRig.$('scroller').scrollTop=i;check(importRig.autoBackupNow(),'automatic history append '+i)}
+    check(importRig.readAutoBackups().entries.length===10,'automatic history is capped at 10 snapshots');
+    const validHistory=JSON.parse(importRig.autoRaw());validHistory[0].checksum='broken';
+    importRig.autoCorrupt(JSON.stringify(validHistory));
+    check(importRig.readAutoBackups().status==='invalid'&&importRig.readAutoBackups().entries.length===9,'invalid snapshot cannot hide remaining valid history');
+    importRig.$('scroller').scrollTop=20;importRig.autoBackupNow();
+    check(importRig.readAutoBackups().status==='ready'&&importRig.readAutoBackups().entries.length===10,'new snapshot repairs history using only valid entries');
     const firstDecode=cacheRig.decode(0),sameDecode=cacheRig.decode(0);
     check(firstDecode===sameDecode&&cacheRig.decoding.size===1,'coalesce pending group decode');
     const otherDecodes=[1,2,3,4].map(g=>cacheRig.decode(g));

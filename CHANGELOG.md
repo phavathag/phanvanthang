@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - sao lưu tự động và lịch sử phục hồi (2026-12-15)
+- UI-67: bật sao lưu tự động cục bộ mặc định, lưu sau 1,2 giây không có thay đổi hoặc khi rời trang; giữ tối đa 10 mốc v5 khác nhau (không trùng nội dung), kiểm tra CRC/kích thước từng mốc, chọn phục hồi chính xác không gộp. F5 không tự tạo mốc mặc định đè lịch sử có sẵn; lỗi lưu giữ lịch sử trước đó, mốc hỏng bị loại khỏi lựa chọn. Giữ mốc thủ công cũ riêng, Hoàn tác và Nhập/Xuất JSON trong mục tùy chọn. Dữ liệu tự động chỉ nằm trên trình duyệt; chưa bật đồng bộ cloud. Đề xuất đồng bộ qua đăng nhập và backend riêng, phiên bản hóa snapshot, kiểm tra xung đột, quyền truy cập theo người dùng và lưu offline. Không đưa khóa bí mật vào GitHub Pages.
+
 ## Pinyin - khắc phục lỗi đồng bộ và phục hồi (2026-12-15)
 - UI-66: đồng bộ giọng/tốc độ/thứ tự/phạm vi giữa các tab theo trường chỉnh sửa thực sự; giữ thao tác chưa lưu khi lỗi bộ nhớ, bỏ khi có lần phục hồi mới. Ngăn click sao và kết quả quiz cũ ghi đè snapshot đã phục hồi; đóng quiz cũ khi tab khác phục hồi. Giữ vị trí cuộn Âm khó khi đồng bộ không đổi lựa chọn. Khóa Quay lại/In/các điều khiển cài đặt trong lúc đọc tệp; kiểm tra kích thước bản dự phòng và cache kết quả kiểm tra JSON cục bộ theo nội dung. Giữ giao diện và schema sao lưu hiện có.
 

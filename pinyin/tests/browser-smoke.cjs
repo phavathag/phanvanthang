@@ -98,7 +98,7 @@ async function main(){
     assert.equal(styles.page,'rgb(248, 247, 243)','old page background');
     assert.equal(styles.header,'rgb(227, 233, 245)','old table header');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
-    const settingsStyles=await evaluate(()=>['#settingsClose','#print','#saveLocalBackup','#exportBackup','#importBackup'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
+    const settingsStyles=await evaluate(()=>['#settingsClose','#print','#restoreAutoBackup','#saveLocalBackup','#exportBackup','#importBackup'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
     for(const s of settingsStyles)assert.deepEqual(s,listenStyle,'settings actions match Listen');
     assert(await evaluate(()=>{
       const d=document.querySelector('#settingsPanel'),r=d.getBoundingClientRect();
@@ -107,10 +107,12 @@ async function main(){
     }),'mobile settings covers learning view and uses native modal');
     await evaluate(()=>{for(const [id,val] of [['source','offline'],['speed','0.65'],['practiceOrderMode','shuffle']]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#backupFiles').open=true});
     await until(()=>evaluate(()=>JSON.parse(sessionStorage.getItem('pvt-pinyin-settings-screen-v1')).filesOpen),'remember expanded JSON section');
+    await until(()=>evaluate(()=>{const list=JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1'));return list.length>=2&&list[0].preferences.speed==='0.65'&&list[0].state.practiceOrder==='shuffle'}),'automatic settings backup without pressing save');
     await send('Page.reload');
     await until(()=>evaluate(()=>document.querySelector('#settingsPanel').matches(':modal')&&document.querySelector('#practiceOrderMode').value==='shuffle'),'F5 preserves settings screen and order before restore');
     assert.deepEqual(await evaluate(()=>[document.querySelector('#source').value,document.querySelector('#speed').value,document.querySelector('#practiceOrderMode').value,document.querySelector('#backupFiles').open]),['offline','0.65','shuffle',true],'F5 preserves every settings choice and disclosure');
     assert(await evaluate(()=>!JSON.parse(localStorage.getItem('pvt-pinyin-preferences-v2')).restoreId),'ordinary settings need no backup import');
+    assert(await evaluate(()=>!document.querySelector('#restoreAutoBackup').disabled&&document.querySelector('#autoBackupSelect').options.length>=2),'automatic backup history survives F5');
     await evaluate(()=>{for(const [id,val] of [['source','human'],['speed','1'],['practiceOrderMode','ordered']]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#backupFiles').open=false;document.querySelector('#settingsClose').click()});
     assert(await evaluate(()=>!document.querySelector('#settingsPanel').open&&document.querySelector('#settingsToggle').getAttribute('aria-expanded')==='false'),'back returns to learning');
     const filterGroup=value=>evaluate(v=>{const s=document.querySelector('#groupJump');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return [...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial)},value);
@@ -139,7 +141,7 @@ async function main(){
     for(const s of selectedStyles)assert.deepEqual(s,['rgb(245, 230, 198)','rgb(101, 73, 30)','rgb(179, 147, 88)'],'selected Pinyin keeps UI-51 gold');
     const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     for(const s of playerStyles)assert.deepEqual(s,listenStyle,'player function buttons match Listen');
-    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===20&&document.querySelector('#undoBackup').hidden&&document.querySelector('#restoreLocalBackup').disabled&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
+    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===21&&document.querySelector('#undoBackup').hidden&&document.querySelector('#restoreLocalBackup').disabled&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
     const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
     assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
@@ -230,6 +232,7 @@ async function main(){
       state:{selected:'ni',tone:2,view:'list',normalView:'list',manualView:true,initialFilter:'n',query:'ni',playScope:'single',practiceOrder:'shuffle',scrollTop:0,scrollLeft:0}};
     imported=await uploadBackup(backupV4);
     assert(imported.count==='Âm khó (2)'&&!imported.hidden,'v4 restores selected tone and exact favorites');
+    await until(()=>evaluate(()=>JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1'))[0].preferences.favorites.length===2&&JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1'))[0].state.query==='ni'),'automatic snapshot captures imported workspace');
     const ui=await evaluate(()=>({source:document.querySelector('#source').value,speed:document.querySelector('#speed').value,
       query:document.querySelector('#query').value,view:document.querySelector('#viewSelect').value,filter:document.querySelector('#groupJump').value,
       playScope:document.querySelector('#playScope').value,order:document.querySelector('#practiceOrderMode').value,tone:document.querySelector('#toneGrid button.active')?.dataset.tone,
@@ -241,6 +244,10 @@ async function main(){
     assert(await evaluate(()=>!document.querySelector('#restoreLocalBackup').disabled&&document.querySelector('#localBackupInfo').textContent.includes('2 âm khó')),'direct restore becomes available');
     imported=await uploadBackup({...backupV4,preferences:{...backupV4.preferences,favorites:[]}});
     assert(imported.count==='Âm khó (0)','empty backup clears favorites');
+    await until(()=>evaluate(()=>JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1'))[0].preferences.favorites.length===0),'empty workspace automatically backed up');
+    await evaluate(()=>{const list=JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1')),doc=list.find(d=>d.preferences.favorites.length===2&&d.state.query==='ni');document.querySelector('#autoBackupSelect').value=doc.createdAt+'-'+doc.checksum;document.querySelector('#restoreAutoBackup').click()});
+    assert(await evaluate(()=>document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'&&document.querySelector('#query').value==='ni'),'automatic history restores exact prior state');
+    imported=await uploadBackup({...backupV4,preferences:{...backupV4.preferences,favorites:[]}});
     await evaluate(()=>document.querySelector('#restoreLocalBackup').click());
     assert(await evaluate(()=>document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'&&document.querySelector('#query').value==='ni'&&document.querySelector('#speed').value==='0.65'),'direct restore replaces exact snapshot without file picker');
     assert.equal(await evaluate(()=>localStorage.getItem('pvt-pinyin-manual-backup-v5')),manualRaw,'manual backup remains unchanged after restore');
