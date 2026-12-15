@@ -1,4 +1,4 @@
-/* pvt-release:ui-95 */
+/* pvt-release:ui-96 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1391,7 +1391,9 @@ function rememberSettingsScreen(open=settingsScreen.open){
 function setSettingsOpen(open){
   if(!open&&backupBusy){backupNotice('Đang xử lý dữ liệu chuyển thiết bị. Vui lòng hoàn tất trước khi quay lại.',true);return}
   if(open){
-    if(quiz||settingsScreen.open)return;
+    // A native dialog close event can arrive one task after close(). Never block settings on stale quiz state.
+    if($('quizDialog').open||settingsScreen.open)return;
+    if(quiz)endToneQuiz();
     if(session)cancel();
     flushAutoBackup();
     settingsScreen.showModal();settings.setAttribute('aria-expanded','true');
@@ -1442,9 +1444,17 @@ $('quizListen').onclick=playQuizQuestion;
 $('quizAnswers').addEventListener('click',e=>{const b=e.target.closest('button[data-answer]');if(b&&!b.disabled)answerToneQuiz(Number(b.dataset.answer))});
 $('quizNext').onclick=nextToneQuiz;
 $('quizSaveMissed').onclick=saveMissedQuizTones;
-$('quizClose').onclick=()=>$('quizDialog').close();
-$('quizDialog').addEventListener('close',()=>{endToneQuiz();scheduleAutoBackup()});
-$('quizDialog').addEventListener('cancel',e=>{e.preventDefault();$('quizDialog').close()});
+// Finish the quiz synchronously when the user closes it. The native close event is asynchronous.
+const quizDialog=$('quizDialog');
+function closeQuizDialog(){
+  if(quizDialog.open)quizDialog.close();
+  endToneQuiz();
+}
+$('quizClose').onclick=closeQuizDialog;
+quizDialog.addEventListener('close',()=>{
+  if(!quizDialog.open){endToneQuiz();scheduleAutoBackup()}
+});
+quizDialog.addEventListener('cancel',e=>{e.preventDefault();closeQuizDialog()});
 $('favoriteToggle').onclick=()=>{
   const button=$('favoriteToggle'),syllable=selected,previousTone=tone;
   toggleFavorite();

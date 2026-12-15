@@ -123,7 +123,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(244, 235, 222)","rgb(112, 86, 56)","rgb(156, 133, 102)","1px","11px"],"exam":["rgb(238, 233, 243)","rgb(87, 71, 107)","rgb(139, 123, 157)","1px","11px"],"transfer":["rgb(226, 238, 235)","rgb(53, 93, 89)","rgb(107, 147, 139)","1px","11px"],"nav":["rgb(245, 243, 238)","rgb(98, 87, 82)","rgb(157, 145, 134)","1px","11px"],"listen":["rgb(23, 103, 95)","rgb(255, 255, 255)","rgb(23, 103, 95)","1px","11px"]};
+    const palettes={"settings":["rgb(251, 234, 217)","rgb(112, 86, 56)","rgb(156, 133, 102)","1px","11px"],"exam":["rgb(238, 231, 250)","rgb(87, 71, 107)","rgb(139, 123, 157)","1px","11px"],"transfer":["rgb(225, 241, 234)","rgb(53, 93, 89)","rgb(107, 147, 139)","1px","11px"],"nav":["rgb(238, 241, 236)","rgb(98, 87, 82)","rgb(157, 145, 134)","1px","11px"],"listen":["rgb(38, 102, 83)","rgb(255, 255, 255)","rgb(38, 102, 83)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false)=>{
       assert.deepEqual(style.slice(0,5),palettes[role],label+' palette');
       assert.equal(style[5]==='none',disabled,label+' shadow state');
@@ -132,7 +132,7 @@ async function main(){
     checkRole(styles.settings,'settings','settings');
     checkRole(styles.quiz,'exam','quiz entry');
     assert.equal(new Set([styles.listen[0],styles.settings[0],styles.quiz[0]]).size,3,'function roles have distinct colors');
-    assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(36, 52, 71)','rgb(137, 150, 138)','1px'],'ordinary syllable retains distinct neutral surface');
+    assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(38, 59, 53)','rgb(137, 150, 138)','1px'],'ordinary syllable retains distinct neutral surface');
     assert.deepEqual(styles.select.slice(0,3),['rgb(231, 241, 246)','rgb(43, 76, 100)','rgb(139, 169, 186)'],'view select blue pastel role');
     assert.equal(styles.search[0],'rgb(255, 255, 255)','idle search remains white');
     const fieldFeedback=await evaluate(async()=>{
@@ -141,7 +141,7 @@ async function main(){
       el.focus({preventScroll:true});
       await new Promise(resolve=>setTimeout(resolve,220));
       const focused=getComputedStyle(el),after=el.getBoundingClientRect();
-      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(23, 103, 95)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(246, 252, 250)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
+      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(38, 102, 83)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(245, 251, 246)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
@@ -150,14 +150,24 @@ async function main(){
     })));
     assert.deepEqual(selectRoles,{
       viewSelect:['rgb(231, 241, 246)','rgb(43, 76, 100)','rgb(139, 169, 186)'],
-      groupJump:['rgb(237, 243, 228)','rgb(54, 90, 69)','rgb(154, 175, 141)'],
-      playScope:['rgb(228, 236, 217)','rgb(54, 90, 69)','rgb(143, 167, 128)'],
-      source:['rgb(244, 235, 222)','rgb(112, 86, 56)','rgb(181, 163, 140)'],
-      speed:['rgb(244, 235, 222)','rgb(112, 86, 56)','rgb(181, 163, 140)'],
-      practiceOrderMode:['rgb(244, 235, 222)','rgb(112, 86, 56)','rgb(181, 163, 140)']
+      groupJump:['rgb(232, 241, 223)','rgb(54, 90, 69)','rgb(154, 175, 141)'],
+      playScope:['rgb(220, 239, 229)','rgb(54, 90, 69)','rgb(143, 167, 128)'],
+      source:['rgb(251, 234, 217)','rgb(112, 86, 56)','rgb(181, 163, 140)'],
+      speed:['rgb(251, 234, 217)','rgb(112, 86, 56)','rgb(181, 163, 140)'],
+      practiceOrderMode:['rgb(251, 234, 217)','rgb(112, 86, 56)','rgb(181, 163, 140)']
     },'select roles use the intended pastel fill, ink and edge');
-    assert.equal(styles.page,'rgb(243, 246, 250)','cool workspace background');
+    assert.equal(styles.page,'rgb(247, 245, 240)','warm ivory workspace background');
     assert.equal(styles.header,'rgb(213, 238, 244)','sky-blue initial header');
+    const paletteContrast=await evaluate(()=>{
+      const linear=n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4};
+      const lum=color=>color.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).reduce((v,n,i)=>v+linear(n)*[.2126,.7152,.0722][i],0);
+      const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+      return ['#settingsToggle','#quizOpen','#playControl','#groupJump','#playScope','#workspaceListTab','#workspaceMatrixTab','.mobile-syllable'].map(selector=>{
+        const c=getComputedStyle(document.querySelector(selector)),bg=c.backgroundColor==='rgba(0, 0, 0, 0)'?getComputedStyle(document.querySelector('#workspaceViews')).backgroundColor:c.backgroundColor;
+        return {selector,ratio:contrast(c.color,bg)};
+      });
+    });
+    assert(paletteContrast.every(c=>c.ratio>=4.5),'function and learning palette text contrast: '+JSON.stringify(paletteContrast));
     // Exercise the delegated click feedback without opening dialogs or playing audio.
     const testFunctionPulse=async()=>evaluate(()=>{
       const a=document.querySelector('#settingsToggle'),b=document.querySelector('#quizOpen'),disabled=document.querySelector('#playControl');
@@ -492,10 +502,18 @@ async function main(){
     const dialogStyles=await evaluate(()=>['#quizClose','#quizListen'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
     checkRole(dialogStyles[0],'nav','quiz close');checkRole(dialogStyles[1],'listen','quiz listen');
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
-    await evaluate(()=>document.querySelector('#quizClose').click());
+    // Closing a quiz and immediately opening settings must work in the same JS task.
+    const settingsLayout=await evaluate(()=>{
+      document.querySelector('#quizClose').click();
+      document.querySelector('#settingsToggle').click();
+      const d=document.querySelector('#settingsPanel'),r=d.getBoundingClientRect();
+      const modal=d.matches(':modal'),quizClosed=!document.querySelector('#quizDialog').open,
+        fills=Math.abs(r.x)<1&&Math.abs(r.y)<1&&Math.abs(r.width-innerWidth)<1&&Math.abs(r.height-innerHeight)<1,
+        covers=[document.elementFromPoint(5,5),document.elementFromPoint(innerWidth-5,innerHeight-5)].every(el=>d.contains(el));
+      return {modal,quizClosed,fills,covers,rect:{x:r.x,y:r.y,width:r.width,height:r.height},viewport:[innerWidth,innerHeight]};
+    });
+    assert(settingsLayout.modal&&settingsLayout.quizClosed&&settingsLayout.fills&&settingsLayout.covers,'desktop settings immediately follows closed quiz and fills viewport: '+JSON.stringify(settingsLayout));
     // Device transfer is now the only user-facing restore mechanism.
-    await evaluate(()=>document.querySelector('#settingsToggle').click());
-    assert(await evaluate(()=>{const d=document.querySelector('#settingsPanel'),r=d.getBoundingClientRect();return d.matches(':modal')&&r.width===innerWidth&&r.height===innerHeight&&d.contains(document.elementFromPoint(5,5))}),'desktop settings fills viewport');
     assert(await evaluate(()=>!document.querySelector('#settingsBackupTitle,#autoBackupSelect,#backupFile,#exportBackup,#importBackup,#undoBackup')&&!!document.querySelector('#transferSection')),'no backup or JSON controls remain');
     const uploadBackup=async(doc,accept=true)=>{
       await evaluate(async(content,yes)=>{

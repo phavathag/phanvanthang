@@ -75,3 +75,5 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) và rút gọn nhãn nhóm thành dạng “Không thanh mẫu (12)”, giữ số âm tiết, cỡ chữ và vùng chạm. UI-93 Actions 49573404996: 10.233 kiểm tra logic/cache đạt, Chromium báo nhãn nhóm rộng 270px nhưng chỉ có 244px ở 320×568. Sửa nhãn thực tế và cập nhật fixture kiểm tra độ vừa; tăng phiên bản cache đồng bộ. Chưa xác nhận CI UI-94.
 
 - UI-95: căn ba vùng desktop, gọn thẻ học mobile, kiểm thử thao tác tab và hình học chi tiết; nghiệm thu CI và thiết bị thật.
+
+- UI-96: phối màu Warm Jade Study, ổn định chuyển quiz/Cài đặt, kiểm tra tương phản chữ và hình học; nghiệm thu CI và thiết bị thật.
