@@ -1,4 +1,4 @@
-/* pvt-release:ui-78 */
+/* pvt-release:ui-79 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1494,8 +1494,8 @@ $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
 viewSelect.onchange=()=>{stopLearningFeedback();setView(viewSelect.value,true)};
 const learningMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-// One short animation for the shared function buttons. Keep playback transforms,
-// quiz feedback colors and the independent learning/star animations intact.
+// A brief inner highlight on release, without resizing or an external ripple.
+// Preserve playback transforms and quiz feedback colors.
 let functionFeedback=null;
 function stopFunctionFeedback(){
   const old=functionFeedback;
@@ -1507,13 +1507,12 @@ function animateFunctionFeedback(button){
   if(!button||button.disabled||button.closest('dialog:not([open])')||!button.getClientRects().length
     ||learningMotion.matches||typeof button.animate!=='function')return;
   const shadow=getComputedStyle(button).boxShadow;
-  const ring=(size,color)=>(shadow==='none'?'':shadow+', ')+'0 0 0 '+size+'px '+color;
+  const inner=(light,shade)=>'inset 0 1px 3px '+light+', inset 0 -1px 2px '+shade+(shadow==='none'?'':', '+shadow);
   const animation=button.animate([
-    {scale:'.97',boxShadow:ring(0,'#91aa8955'),offset:0},
-    {scale:'1.035',boxShadow:ring(3,'#91aa8955'),offset:.38},
-    {scale:'.995',boxShadow:ring(4,'#91aa8922'),offset:.74},
-    {scale:'1',boxShadow:ring(5,'#91aa8900')}
-  ],{duration:280,easing:'ease-out'});
+    {boxShadow:inner('#ffffff00','#365d4800'),offset:0},
+    {boxShadow:inner('#ffffffb3','#365d4816'),offset:.32},
+    {boxShadow:inner('#ffffff00','#365d4800')}
+  ],{duration:210,easing:'cubic-bezier(.2,.7,.3,1)'});
   animation.id='pvt-function-feedback';
   functionFeedback=animation;
   animation.onfinish=()=>{if(functionFeedback===animation)functionFeedback=null};

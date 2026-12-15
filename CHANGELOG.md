@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - thiết kế lại hiệu ứng nút bấm
+- UI-79: bỏ bounce co giãn và ripple ngoài ở nút chức năng; hover nâng 0,5 px, nhấn lún 1,5 px, nhả mượt 110 ms và phản sáng bên trong 210 ms. Không thay kích thước, màu nhận diện hoặc màu kết quả quiz; giữ hiệu ứng riêng của âm tiết, thanh điệu và sao. Hover chỉ dùng với con trỏ tinh, tôn trọng giảm chuyển động. Kiểm thử replay xác nhận không có scale/transform trong animation nhả. UI-78 Actions 49556205957 đã đạt.
+
 ## Pinyin - hoàn thiện hiệu ứng hover và click
 - UI-78: tách hover/active tránh xung đột khi nhấn chuột, giữ màu phản hồi quiz, thêm vòng sáng xanh lan 5 px và mờ dần cùng bounce 280 ms; điều chỉnh kiểm thử đo kích thước bố cục không tính transform. Không đổi chức năng hoặc dữ liệu.
 

@@ -110,16 +110,18 @@ async function main(){
         a.click();const second=pulses(a);
         b.click();const next=pulses(b);
         const oldCleared=pulses(a).length===0;
+        const keyframes=first?.effect.getKeyframes()||[];
+        const innerOnly=!first||first.effect.getTiming().duration===210&&keyframes.every(f=>!('scale' in f)&&!('transform' in f)&&f.boxShadow.startsWith('inset'));
         // Dispatch on a disabled control to verify it never starts feedback.
         disabled.dispatchEvent(new MouseEvent('click',{bubbles:true}));
         const after=[a.offsetWidth,a.offsetHeight];
         return {first:!!first,repeated:second.length===1&&second[0]!==first,next:next.length===1,
-          oldCleared,disabled:pulses(disabled).length===0,stable:before[0]===after[0]&&before[1]===after[1]};
+          oldCleared,innerOnly,disabled:pulses(disabled).length===0,stable:before[0]===after[0]&&before[1]===after[1]};
       }finally{a.onclick=originalA;b.onclick=originalB}
     });
-    assert.deepEqual(await testFunctionPulse(),{first:false,repeated:false,next:false,oldCleared:true,disabled:true,stable:true},'function buttons respect reduced motion');
+    assert.deepEqual(await testFunctionPulse(),{first:false,repeated:false,next:false,oldCleared:true,innerOnly:true,disabled:true,stable:true},'function buttons respect reduced motion');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
-    assert.deepEqual(await testFunctionPulse(),{first:true,repeated:true,next:true,oldCleared:true,disabled:true,stable:true},'function button click feedback replays cleanly without changing layout');
+    assert.deepEqual(await testFunctionPulse(),{first:true,repeated:true,next:true,oldCleared:true,innerOnly:true,disabled:true,stable:true},'inner-only click feedback replays cleanly without scaling or changing layout');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#settingsToggle').click());
     const settingsStyles=await evaluate(()=>['#settingsClose','#print','#transferGenerate','#transferCopy','#transferImport'].map(s=>{const el=document.querySelector(s),c=getComputedStyle(el);return {id:s,disabled:el.disabled,style:[c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow],opacity:c.opacity}}));
