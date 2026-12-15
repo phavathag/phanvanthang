@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - khôi phục giao diện cũ, đồng bộ nút chức năng (2026-12-15)
+- UI-53 (Mức 1, theo xác nhận chủ dự án): khôi phục giao diện UI-51, hủy theme xanh sage UI-52. Chỉ 17 nút chức năng tĩnh có class function-button dùng chung kiểu nút Nghe cũ (#E3E9F5 nền, #344675 chữ, #B7C3D7 viền 1px, bo 9px, bóng/hiệu ứng nhấn nhẹ): Nghe, Tùy chọn, In bảng, Sao lưu, Phục hồi, trước/sau, ngôi sao, Kiểm tra và các nút trong bài kiểm tra. Giữ nguyên giao diện bảng/danh sách, bốn thanh điệu (màu vàng chọn cũ #F5E6C6), hộp chọn, ô tìm kiếm và nút xóa tìm kiếm bên trong, liên kết Trang học, nền, kích thước/vị trí điều khiển. Sao được đánh dấu vẫn có icon vàng; đáp án đúng/sai vẫn màu phản hồi riêng. Giữ nguyên toàn bộ logic, dữ liệu, cache audio và bản in. Thêm kiểm thử phạm vi class và computed style. UI-52 Actions run 49499581896 đã thành công, nhưng theme bị thay thế theo yêu cầu thiết kế.
+- 10037 kiểm tra logic/mô phỏng đạt.
+
 ## Pinyin - thống nhất giao diện nút bấm (2026-12-15)
 - UI-52: đồng bộ nút bấm và hộp chọn trên trang Pinyin bằng một bộ biến CSS dùng chung: nền xanh sage rất nhạt #F7F9F3, chữ #354A39, viền 1px #A4B39B, bo góc 8px; trạng thái chọn #E6EEDC, chữ #2F5038, viền #738C68. Bỏ hiệu ứng đổ bóng/viền kép riêng của từng nút; dùng một trạng thái hover, active, focus, disabled thống nhất. Áp dụng cho bốn thanh, âm tiết bảng/danh sách, nút nghe, mũi tên, sao, tùy chọn, in, sao lưu/phục hồi, kiểm tra và hộp chọn; ô bảng giữ viền lưới để không bị viền đôi. Đáp án đúng/sai vẫn dùng màu riêng theo ý nghĩa. Giữ kích thước vùng chạm, biểu tượng, bố cục, toàn bộ logic, dữ liệu 411 âm tiết, cache audio và CSS in. Thêm kiểm tra computed style trong smoke Chromium.
 - 10021 kiểm tra logic/mô phỏng đạt; smoke UI-52 chưa xác nhận chạy.

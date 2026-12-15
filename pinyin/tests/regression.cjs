@@ -20,6 +20,11 @@ function runRegression(app,dataCode,html,sw){
   const check=(ok,label)=>{if(!ok)throw Error(label);count++};
   new Function(app);new Function(sw);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
+  const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
+  check(functionTags.length===17,'exactly 17 opt-in function buttons');
+  for(const id of ['settingsToggle','print','exportBackup','importBackup','prevSyllable','nextSyllable','favoriteToggle','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
+  check(functionTags.filter(tag=>tag.includes('data-answer=')).length===4,'four quiz answer buttons styled');
+  check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   const missing=new Set(D.missingHuman),pairKey=([s,t])=>s.replace(/ü/g,'v')+t;
   for(const s of order){
     check(logic.queryToneForResult('',s)===1,'default tone 1');
