@@ -17,6 +17,17 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - name: Verify checked-out commit
+        shell: bash
+        run: |
+          actual="$(git rev-parse HEAD)"
+          if [ "$actual" != "$GITHUB_SHA" ]; then
+            echo "::error::Checked-out ref differs from the triggering commit; refusing to report tests for a different revision."
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

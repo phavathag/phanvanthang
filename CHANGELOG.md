@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - bỏ Hoàn tác và sửa đồng bộ đánh dấu (2026-12-15)
+- UI-50: bỏ nút Hoàn tác, trạng thái và hàm phục hồi riêng, gộp dòng thông báo thành một phần tử. Ngôi sao ghi nhận ý định thêm/bỏ theo trạng thái người dùng đang thấy trước khi đồng bộ tab khác, không đảo ngược thao tác nếu tab khác đã thực hiện cùng thay đổi; giữ cảnh báo lưu thất bại. Bỏ âm khó cuối cùng cập nhật danh sách và ẩn trình phát; đánh dấu lại từ Bảng/Danh sách thường. Thêm kiểm thử hồi quy thao tác ngôi sao và smoke Chromium cho bỏ âm cuối. UI-49 Actions run 49496325711 thất bại ở checkout vì remote không tìm thấy commit, chưa chạy test; UI-50 checkout ref của sự kiện, kiểm tra HEAD đúng GITHUB_SHA trước khi chạy để không báo đạt nhầm phiên bản. Giữ dữ liệu, cache âm thanh, 411 âm tiết, sao lưu v2, bản in, không thêm nút.
+- 10005 kiểm tra hồi quy logic/mô phỏng đạt.
+
 ## Pinyin - quản lý bộ nhớ âm thanh và kiểm thử tự động (2026-12-15)
 - UI-49: tách nhóm giọng máy đang giải mã khỏi LRU đã giải mã, giữ tối đa bốn nhóm/32 MiB bộ đệm PCM đã giải mã; giải phóng bản Base64 trước giải mã, giới hạn chờ giải mã 12 giây và bỏ kết quả quá hạn, cho phép thử lại. Service worker chỉ cache bản âm thanh đầy đủ đúng loại MIME (MP3/JS hoặc octet-stream), từ chối range không hợp lệ; giữ cache audio cũ, không tải toàn bộ kho tự động. Thêm pinyin/tests/browser-smoke.cjs (Node 22 + Chrome/Chromium có sẵn, không npm) và workflow .github/workflows/pinyin-check.yml kiểm tra logic và browser khi push/PR. Không đổi giao diện, dữ liệu 411 âm tiết, schema sao lưu hoặc CSS in.
 - 9999 kiểm tra hồi quy mô phỏng đạt; browser smoke/Actions chưa xác nhận chạy.

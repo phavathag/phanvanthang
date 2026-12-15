@@ -1,4 +1,4 @@
-/* pvt-release:ui-49 */
+/* pvt-release:ui-50 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -40,7 +40,7 @@ const favorites=new Set(restored.favorites);
 let favoritesOnly=false;
 // Keep failed local changes until a later write succeeds; merge only those edits.
 const pendingFavorites=new Map();
-let undoFavoriteKey=null,quiz=null,preferredPlayScope='all';
+let quiz=null,preferredPlayScope='all';
 // Keep the last studied syllable for backups, but never preselect it on entry.
 let selected=null,lastStudied=restored.syllable,tone=1,ctx=null,cached=new Map(),session=null;
 function currentPreferences(){
@@ -356,41 +356,26 @@ function updateFavoriteControls(){
   toggle.title=label;
   const countLabel='Âm khó ('+favorites.size+')';
   if(viewSelect.options[2].textContent!==countLabel)viewSelect.options[2].textContent=countLabel;
-  if(undoFavoriteKey&&favorites.has(undoFavoriteKey))undoFavoriteKey=null;
-  const undo=$('undoFavorite');
-  undo.hidden=!undoFavoriteKey;
-  if(undoFavoriteKey){
-    const [s,t]=undoFavoriteKey.split(':');
-    undo.title='Khôi phục '+mark(s,Number(t));
-    undo.setAttribute('aria-label',undo.title);
-  }
 }
 function toggleFavorite(){
   if(!practiceOrder.includes(selected)||!allowedTones(selected).includes(tone))return;
+  // Capture the user's visible star state before merging another tab's edits.
+  const key=favoriteKey(selected,tone),display=mark(selected,tone),wasSaved=favorites.has(key);
+  const desired=!wasSaved;
   syncStoredFavorites();
-  // If another tab removed this item, do not accidentally re-add it from a stale review.
   if(favoritesOnly&&!allowedTones(selected).includes(tone)){
     refreshFavoriteDisplay();
     status('Danh sách âm khó đã được cập nhật từ tab khác.');
     return;
   }
-  const key=favoriteKey(selected,tone),display=mark(selected,tone),wasSaved=favorites.has(key);
-  if(wasSaved){favorites.delete(key);undoFavoriteKey=key}else favorites.add(key);
-  pendingFavorites.set(key,!wasSaved);
+  // Apply an explicit add/remove, not a second toggle of the newly synced state.
+  if(desired)favorites.add(key);else favorites.delete(key);
+  pendingFavorites.set(key,desired);
   const saved=savePreferences();
   if(favoritesOnly)render(true);
-  updateFavoriteControls();
+  else updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
-  else if(!session)status(wasSaved?'Đã bỏ đánh dấu '+display+'.':'Đã đánh dấu '+display+' để ôn lại.');
-}
-function undoFavoriteRemoval(){
-  if(!undoFavoriteKey)return;
-  syncStoredFavorites();
-  const key=undoFavoriteKey;undoFavoriteKey=null;
-  favorites.add(key);pendingFavorites.set(key,true);
-  const saved=savePreferences();
-  refreshFavoriteDisplay();
-  if(!session)status(saved?'Đã khôi phục âm khó vừa bỏ.':'Đã khôi phục trong phiên này; hãy sao lưu dữ liệu.',!saved);
+  else if(!session)status(desired?'Đã đánh dấu '+display+' để ôn lại.':'Đã bỏ đánh dấu '+display+'.');
 }
 function refreshFavoriteDisplay(){
   if(favoritesOnly)render(true);
@@ -529,7 +514,7 @@ function render(force=false){
     if(!available.includes(tone))tone=available[0];
   }
   updateView();updateDetail();updatePlaybackButtons();
-  if(changed&&selected===null&&!undoFavoriteKey){$('statusRow').hidden=true;$('status').textContent=''}
+  if(changed&&selected===null){$('status').hidden=true;$('status').textContent=''}
   if((force===true||changed||wasFiltering&&!q)&&practiceOrder.includes(selected))revealSyllable(selected);
 }
 
@@ -571,7 +556,7 @@ function updateDetail(){
 function status(s,err=false){
   if(session?.kind==='quiz'){quizAudioMessage(s,err);return}
   const prefix=session?.kind==='group'?'Luyện '+session.position+'/'+session.total+' · ':'';
-  $('statusRow').hidden=false;
+  $('status').hidden=false;
   $('status').textContent=prefix+s;
   $('status').classList.toggle('error',err);
 }
@@ -1062,7 +1047,6 @@ $('quizClose').onclick=()=>$('quizDialog').close();
 $('quizDialog').addEventListener('close',endToneQuiz);
 $('quizDialog').addEventListener('cancel',e=>{e.preventDefault();$('quizDialog').close()});
 $('favoriteToggle').onclick=toggleFavorite;
-$('undoFavorite').onclick=undoFavoriteRemoval;
 $('source').onchange=()=>{cancel();savePreferences();status('Đã đổi giọng đọc.')};
 $('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));savePreferences()};
 $('query').oninput=e=>{if(!e.isComposing)render()};

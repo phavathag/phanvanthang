@@ -70,7 +70,7 @@ async function main(){
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await send('Page.navigate',{url:origin+'/'});
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411),'initial list');
-    assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')),'startup is unselected, no stop button');
+    assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')&&!document.querySelector('#undoFavorite')),'startup is unselected, removed controls absent');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ma3';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
     await evaluate(()=>document.querySelector('#mobileMatches button[data-s="ma"]').click());
@@ -86,11 +86,16 @@ async function main(){
     await send('Page.reload');
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (1)'),'reload restores favorites without selecting');
     assert(await evaluate(()=>document.querySelector('#player').hidden),'reload hides player');
+    await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='favorites';v.dispatchEvent(new Event('change',{bubbles:true}))});
+    await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-key="ma:3"]').length===1),'saved tone survives reload');
+    await evaluate(()=>document.querySelector('#mobileMatches button[data-key="ma:3"]').click());
+    await evaluate(()=>document.querySelector('#favoriteToggle').click());
+    await until(()=>evaluate(()=>document.querySelector('#player').hidden&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (0)'&&document.querySelectorAll('#mobileMatches button[data-key]').length===0&&!document.querySelector('#undoFavorite')),'remove last saved tone without undo');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='matrix';v.dispatchEvent(new Event('change',{bubbles:true}))});
     await until(()=>evaluate(()=>!document.querySelector('#chart').hidden&&document.querySelectorAll('#chart button[data-s]').length===411),'desktop matrix');
     assert.deepEqual(errors,[],'uncaught browser exceptions');
-    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, desktop matrix passed');
+    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, removal, desktop matrix passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();

@@ -88,7 +88,7 @@ function runRegression(app,dataCode,html,sw){
   check(choose('ni',[],'ma')===null,'empty clears selection');
   check(choose(null,['ma','mai'],'ma',true)===null,'typing does not select before first click');
   check(choose(null,order,'ma')===null,'startup does not auto-select');
-  check(/id="player"[^>]* hidden>/.test(html)&&/id="statusRow"[^>]* hidden>/.test(html),'initial HTML hides player and status');
+  check(/id="player"[^>]* hidden>/.test(html)&&/id="status"[^>]* hidden>/.test(html),'initial HTML hides player and status');
   const viewCode=take('function setView(','function chooseVisibleSelection(');
   const viewRig=new Function(`
     let view='matrix',normalView='matrix',favoritesOnly=false,manualView=false,session={kind:'single'};
@@ -151,14 +151,14 @@ function runRegression(app,dataCode,html,sw){
     ${take('function chooseVisibleSelection(','function status(')}
     ${take('function status(','const icons=')}
     ${take('async function play(seq','// Quiz is')}
-    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,undoFavoriteKey=null;
+    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null;
     const events=[],nodes=new Map();
     function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},setAttribute(k,v){this.attrs[k]=v}}}
     const $=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
     const viewSelect=$('viewSelect'),toneGrid=$('toneGrid'),normalized=new Map(data.map(r=>[r[2],norm(r[2])]));
     const toneNodes=tones.map(t=>Object.assign(make(),{dataset:{tone:String(t)}}));
     toneGrid.querySelectorAll=()=>toneGrid.innerHTML?toneNodes:[];
-    $('statusRow').hidden=true;
+    $('status').hidden=true;
     const document={body:make()};
     const cells=data.map(r=>({key:norm(r[2]),cell:Object.assign(make(),{dataset:{cell:r[2]}}),button:make()}));
     const cellByKey=new Map(cells.map(c=>[c.key,c]));
@@ -176,7 +176,7 @@ function runRegression(app,dataCode,html,sw){
     function one(s,t){events.push('heard:'+s+t);return Promise.resolve(true)}
     function sleep(){return Promise.resolve()}function neutralNotice(){events.push('neutral')}
     render();
-    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('statusRow').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;render(true)},click(s){return playSyllable(s)},play,events,
+    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;render(true)},click(s){return playSyllable(s)},play,events,
       session:()=>session,addSaved(k){favorites.add(k);refreshFavoriteDisplay()},removeSaved(k){favorites.delete(k);refreshFavoriteDisplay()}};
   `)(rows,byS);
   const initial=startupRig.state();
@@ -353,6 +353,33 @@ function runRegression(app,dataCode,html,sw){
   check(validAudio(response('application/javascript; charset=utf-8'),{pathname:'/audio/m.js'}),'accept JS audio group');
   check(!validAudio(response('text/html'),{pathname:'/ma1.mp3'})&&!validAudio(response('text/plain'),{pathname:'/ma1.mp3'}),'reject wrong media');
   check(!validAudio(response('audio/mpeg',206),{pathname:'/ma1.mp3'})&&!validAudio(response('audio/mpeg',200,'bytes 0-1/2'),{pathname:'/ma1.mp3'}),'reject partial response for full cache');
+  check(!html.includes('id="undoFavorite"')&&!app.includes('undoFavorite'),'undo removed completely');
+  const starRig=new Function(`
+    const practiceOrder=['ma','ni'],favorites=new Set(),pendingFavorites=new Map();
+    let favoritesOnly=false,selected='ma',tone=3,session=null,external=null,renders=0,saves=0,updates=0,fail=false;
+    const messages=[];
+    function allowedTones(s){return favoritesOnly?[1,2,3,4].filter(t=>favorites.has(s+':'+t)):[1,2,3,4]}
+    function favoriteKey(s,t){return s+':'+t}
+    function mark(s,t){return s+t}
+    function syncStoredFavorites(){if(external!==null){favorites.clear();for(const k of external)favorites.add(k);external=null;return true}return false}
+    function refreshFavoriteDisplay(){renders++}
+    function savePreferences(){saves++;return !fail}
+    function render(){renders++}
+    function updateFavoriteControls(){updates++}
+    function status(s,err=false){messages.push([s,err])}
+    ${take('function toggleFavorite()','function refreshFavoriteDisplay()')}
+    return {toggleFavorite,favorites,pendingFavorites,messages,reset(keys,next,saved=false,failure=false){favorites.clear();for(const k of keys)favorites.add(k);pendingFavorites.clear();external=next;favoritesOnly=saved;fail=failure;messages.length=0;renders=saves=updates=0},state:()=>({renders,saves,updates})};
+  `)();
+  starRig.reset([],['ma:3','ni:2']);starRig.toggleFavorite();
+  check(starRig.favorites.has('ma:3')&&starRig.favorites.has('ni:2')&&starRig.pendingFavorites.get('ma:3')===true,'stale unstarred click remains add, not remove');
+  starRig.reset(['ma:3'],['ni:2']);starRig.toggleFavorite();
+  check(!starRig.favorites.has('ma:3')&&starRig.favorites.has('ni:2')&&starRig.pendingFavorites.get('ma:3')===false,'stale starred click remains remove, not add');
+  starRig.reset(['ma:3'],['ni:2'],true);starRig.toggleFavorite();
+  check(!starRig.favorites.has('ma:3')&&starRig.state().renders===1&&starRig.state().saves===0,'stale saved-only click never re-adds removed tone');
+  starRig.reset(['ma:3'],null,true);starRig.toggleFavorite();
+  check(starRig.favorites.size===0&&starRig.state().renders===1&&starRig.state().saves===1&&starRig.messages[0][0].includes('Đã bỏ đánh dấu'),'remove final saved tone without undo and preserve feedback');
+  starRig.reset([],null,false,true);starRig.toggleFavorite();
+  check(starRig.favorites.has('ma:3')&&starRig.pendingFavorites.get('ma:3')===true&&starRig.messages[0][1],'storage failure retains change and warning');
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;
