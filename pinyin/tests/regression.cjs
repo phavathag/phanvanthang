@@ -63,6 +63,7 @@ function runRegression(app,dataCode,html,sw){
     function resume(){session.state='playing'}
     function cancel(){session=null;$('playScope').value=preferredPlayScope}
     function status(){}function neutralNotice(){}
+    function syncStoredFavorites(){return false}function refreshFavoriteDisplay(){}
     ${playbackCode}
     return {togglePlayback,selectTone,changePlaybackScope,events,state:()=>session?.state,preferred:()=>preferredPlayScope,clear(){session=null},mode(v){$('playScope').value=v}};
   `)();
@@ -166,6 +167,8 @@ function runRegression(app,dataCode,html,sw){
     function updateSyllableNav(){}function syncListSelection(){}
     function updatePracticeControls(){}function updatePlaybackButtons(){}
     function savePreferences(){events.push('saved:'+lastStudied);return true}
+    function syncStoredFavorites(){return false}
+    function refreshFavoriteDisplay(){render(true)}
     function revealSyllable(s){events.push('reveal:'+s)}
     function cancel(){session=null}
     function live(s){return session===s}
@@ -173,7 +176,8 @@ function runRegression(app,dataCode,html,sw){
     function one(s,t){events.push('heard:'+s+t);return Promise.resolve(true)}
     function sleep(){return Promise.resolve()}function neutralNotice(){events.push('neutral')}
     render();
-    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('statusRow').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;render(true)},click(s){return playSyllable(s)},play,events};
+    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('statusRow').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;render(true)},click(s){return playSyllable(s)},play,events,
+      session:()=>session,addSaved(k){favorites.add(k);refreshFavoriteDisplay()},removeSaved(k){favorites.delete(k);refreshFavoriteDisplay()}};
   `)(rows,byS);
   const initial=startupRig.state();
   check(initial.selected===null&&initial.lastStudied==='ni'&&initial.hidden&&initial.statusHidden&&initial.count===411,'startup hides panel despite restored syllable');
@@ -187,6 +191,13 @@ function runRegression(app,dataCode,html,sw){
   startupRig.query('');check(startupRig.state().hidden&&startupRig.state().count===411&&startupRig.state().lastStudied==='ma','clear after empty does not auto-select');
   startupRig.saved(true);startupRig.play([['ni',2]]);
   check(!startupRig.state().hidden&&startupRig.state().large==='ní'&&startupRig.state().activeTones.join()==='2','saved pair click reveals exact tone');
+  startupRig.play([['ni',2],['ma',3]],'group');
+  const activeQueue=startupRig.session();
+  startupRig.addSaved('ba:1');
+  check(startupRig.session()===activeQueue,'unrelated added favorite preserves active group');
+  startupRig.removeSaved('ma:3');
+  check(startupRig.session()===null,'pending removed favorite cancels active group');
+  check(startupRig.state().stars==='Âm khó (2)','count refreshed after remove');
   const jumpHelper=new Function('Option',take('function updateGroupJump(','function updateView()')+'return updateGroupJump;')(function Option(text,value){this.text=text;this.value=value});
   const jump={hidden:false,disabled:false,value:'m',children:[],replaceChildren(...children){this.children=children},appendChild(child){this.children.push(child)}};
   const groups=new Map([['m',[{syllable:'ma'}]],['n',[{syllable:'ni'}]]]);
@@ -255,6 +266,47 @@ function runRegression(app,dataCode,html,sw){
     ${take('async function play(seq','// Quiz is')}
     return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
   `)();
+  // Regression for A -> B -> A writes across tabs and quota-failure merges.
+  const storageRig=new Function('byS',`
+    const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
+    let raw=JSON.stringify({favorites:['ma:3']}),fail=false,refreshes=0;
+    const localStorage={getItem(){return raw},setItem(k,v){if(fail)throw Error('quota');raw=v}};
+    function currentPreferences(){return {favorites:[...favorites]}}
+    function refreshFavoriteDisplay(){refreshes++}
+    const queueMicrotask=fn=>fn();
+    ${helper}
+    ${take('function sanitizePreferences(','function readPreferences(')}
+    ${take('function syncStoredFavorites()','const BACKUP_KIND=')}
+    return {syncStoredFavorites,savePreferences,favorites,pendingFavorites,
+      external(keys){raw=JSON.stringify({favorites:keys})},
+      add(key){favorites.add(key);pendingFavorites.set(key,true)},
+      remove(key){favorites.delete(key);pendingFavorites.set(key,false)},
+      fail(v){fail=v},read(){return JSON.parse(raw).favorites},refreshes:()=>refreshes};
+  `)(byS);
+  check(storageRig.savePreferences(),'initial preference save');
+  storageRig.external(['ma:3','ni:2']);
+  check(storageRig.syncStoredFavorites()&&storageRig.favorites.has('ni:2'),'A to B external write');
+  storageRig.external(['ma:3']);
+  check(storageRig.syncStoredFavorites()&&!storageRig.favorites.has('ni:2'),'B back to prior A reconciles');
+  check(!storageRig.syncStoredFavorites(),'same favorites no refresh');
+  storageRig.add('ni:2');storageRig.fail(true);
+  check(!storageRig.savePreferences()&&storageRig.pendingFavorites.has('ni:2'),'failed addition retained');
+  storageRig.external(['ma:3','lü:4']);
+  check(storageRig.syncStoredFavorites()&&storageRig.favorites.has('ni:2')&&storageRig.favorites.has('lü:4'),'pending addition survives external sync');
+  storageRig.remove('ma:3');storageRig.external(['ma:3','ba:1']);
+  check(storageRig.syncStoredFavorites()&&!storageRig.favorites.has('ma:3')&&storageRig.favorites.has('ba:1')&&storageRig.favorites.has('ni:2'),'pending removal survives external sync');
+  storageRig.fail(false);
+  check(storageRig.savePreferences()&&storageRig.pendingFavorites.size===0&&storageRig.read().sort().join()===['ba:1','ni:2'].sort().join(),'retry persists exact merged pairs');
+  const queueAllowed=new Function(take('function remainingQueueAllowed(','function render(force=false)')+'return remainingQueueAllowed;')();
+  const liveQueue={kind:'group',sequence:[['ma',3],['ma',4],['ni',2]],completed:1,failed:0};
+  const permitted=new Set(['ma:4','ni:2','ba:1']),visible=new Set(['ma','ni','ba']);
+  const allowed=s=>[1,2,3,4].filter(t=>permitted.has(s+':'+t));
+  check(queueAllowed(liveQueue,visible,allowed),'adding unrelated favorite does not invalidate remaining queue');
+  permitted.delete('ma:4');
+  check(!queueAllowed(liveQueue,visible,allowed),'removing pending exact tone invalidates queue');
+  permitted.add('ma:4');visible.delete('ni');
+  check(!queueAllowed(liveQueue,visible,allowed),'removing pending syllable invalidates queue');
+  check(queueAllowed({kind:'quiz'},visible,allowed),'quiz is isolated');
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;

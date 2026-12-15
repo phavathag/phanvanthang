@@ -1,4 +1,4 @@
-/* pvt-release:ui-46 */
+/* pvt-release:ui-47 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -42,14 +42,15 @@ let favoritesOnly=false;
 const pendingFavorites=new Map();
 let undoFavoriteKey=null,quiz=null,preferredPlayScope='all';
 // Keep the last studied syllable for backups, but never preselect it on entry.
-let selected=null,lastStudied=restored.syllable,tone=1,ctx=null,cached=new Map(),session=null,lastSaved='';
+let selected=null,lastStudied=restored.syllable,tone=1,ctx=null,cached=new Map(),session=null;
 function currentPreferences(){
   return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:lastStudied,favorites:[...favorites]},byS);
 }
 function syncStoredFavorites(){
   try{
     const raw=localStorage.getItem(PREF_KEY);
-    if(raw===null||raw===lastSaved)return false;
+    // A different tab may restore an earlier value; compare the actual favorites, not our last write.
+    if(raw===null)return false;
     const parsed=JSON.parse(raw);
     if(!parsed||!Array.isArray(parsed.favorites))return false;
     const incoming=new Set(sanitizePreferences(parsed,byS).favorites);
@@ -65,7 +66,6 @@ function savePreferences(){
     if(syncStoredFavorites())queueMicrotask(refreshFavoriteDisplay);
     const value=JSON.stringify(currentPreferences());
     if(value!==localStorage.getItem(PREF_KEY)){localStorage.setItem(PREF_KEY,value)}
-    lastSaved=value;
     pendingFavorites.clear();
     return true;
   }catch(_){return false}
@@ -351,7 +351,8 @@ function updateFavoriteControls(){
   const label=available?(marked?'Bỏ đánh dấu âm khó: ':'Đánh dấu âm khó: ')+mark(selected,tone)+' (thanh '+tone+')':'Đánh dấu âm khó';
   toggle.setAttribute('aria-label',label);
   toggle.title=label;
-  viewSelect.options[2].textContent='Âm khó ('+favorites.size+')';
+  const countLabel='Âm khó ('+favorites.size+')';
+  if(viewSelect.options[2].textContent!==countLabel)viewSelect.options[2].textContent=countLabel;
   if(undoFavoriteKey&&favorites.has(undoFavoriteKey))undoFavoriteKey=null;
   const undo=$('undoFavorite');
   undo.hidden=!undoFavoriteKey;
@@ -374,7 +375,7 @@ function toggleFavorite(){
   if(wasSaved){favorites.delete(key);undoFavoriteKey=key}else favorites.add(key);
   pendingFavorites.set(key,!wasSaved);
   const saved=savePreferences();
-  if(favoritesOnly){if(session)cancel();render(true)}
+  if(favoritesOnly)render(true);
   updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
   else if(!session)status(wasSaved?'Đã bỏ đánh dấu '+display+'.':'Đã đánh dấu '+display+' để ôn lại.');
@@ -389,7 +390,7 @@ function undoFavoriteRemoval(){
   if(!session)status(saved?'Đã khôi phục âm khó vừa bỏ.':'Đã khôi phục trong phiên này; hãy sao lưu dữ liệu.',!saved);
 }
 function refreshFavoriteDisplay(){
-  if(favoritesOnly){if(session&&session.kind!=='quiz')cancel();render(true)}
+  if(favoritesOnly)render(true);
   else updateFavoriteControls();
 }
 function updateGroupJump(jump,view,saved,available,groupItems){
@@ -477,6 +478,11 @@ function chooseVisibleSelection(current,visible,preferred,preferExact=false){
   if(visible.includes(current))return current;
   return visible.includes(preferred)?preferred:(visible[0]??current);
 }
+// Revalidate only the unprocessed part of a saved-only queue.
+function remainingQueueAllowed(s,visible,allowed){
+  if(!s||s.kind==='quiz')return true;
+  return s.sequence.slice(s.completed+s.failed).every(([sy,t])=>visible.has(sy)&&allowed(sy).includes(t));
+}
 function render(force=false){
   const value=$('query').value,{key:q,tone:requested}=parseQuery(value);
   $('clearQuery').hidden=value.length===0;
@@ -494,7 +500,10 @@ function render(force=false){
     cell.classList.toggle('dim',!hit);
     button.disabled=!hit;
   }
-  if(session&&session.kind!=='quiz'&&(!included.has(selected)||!allowedTones(selected).includes(tone)||favoritesOnly&&session.kind==='all')){cancel();status('Đã dừng phát vì thay đổi phạm vi ôn tập.')}
+  if(session&&session.kind!=='quiz'&&(!included.has(selected)||!allowedTones(selected).includes(tone)
+    ||favoritesOnly&&!remainingQueueAllowed(session,included,allowedTones))){
+    cancel();status('Đã dừng phát vì thay đổi phạm vi ôn tập.');
+  }
   const target=findSearchTarget(q);
   const next=chooseVisibleSelection(selected,visible,target?.cell.dataset.cell,inputChanged&&target?.key===q);
   const changed=next!==selected;
@@ -781,11 +790,12 @@ async function one(syllable,t,s){
   return ok;
 }
 async function play(seq,kind='single'){
+  if(favoritesOnly&&syncStoredFavorites())refreshFavoriteDisplay();
   if(!seq.length||seq.some(([sy,t])=>!practiceOrder.includes(sy)||!allowedTones(sy).includes(t)))return;
   cancel();
   const [first,firstTone]=seq[0];
   selected=first;tone=firstTone;updateDetail();
-  const s={kind,state:'playing',audible:false,clip:null,clipLabel:'',waiters:[],position:1,completed:0,failed:0,total:seq.length};
+  const s={kind,state:'playing',audible:false,clip:null,clipLabel:'',waiters:[],position:1,completed:0,failed:0,total:seq.length,sequence:seq};
   session=s;updatePlaybackButtons();
   if(kind==='group'||favoritesOnly)revealSyllable(selected);
   status('Đang chuẩn bị: '+mark(selected,tone)+' …');
@@ -798,6 +808,13 @@ async function play(seq,kind='single'){
       if(s.state==='paused'&&!await waitPlaying(s))return;
       s.position=i+1;
       const [syllable,t]=seq[i];
+      // Read storage just before each saved clip, including after a pause.
+      if(favoritesOnly&&syncStoredFavorites())refreshFavoriteDisplay();
+      if(!live(s))return;
+      if(favoritesOnly&&!allowedTones(syllable).includes(t)){
+        status('Âm khó đã thay đổi. Hãy bắt đầu lại lượt ôn.',true);
+        return;
+      }
       const ok=await one(syllable,t,s);
       if(!live(s))return;
       if(ok){s.completed++;consecutiveFailures=0}
@@ -935,6 +952,13 @@ function changePlaybackScope(mode){
 }
 function togglePlayback(){
   if(quiz||!practiceOrder.includes(selected))return;
+  // A paused queue may have become stale in another tab.
+  if(favoritesOnly&&syncStoredFavorites()){
+    const before=session;
+    refreshFavoriteDisplay();
+    if(before&&!session)return;
+    if(!practiceOrder.includes(selected))return;
+  }
   if(session){
     if(session.state==='playing')pause();else resume();
     return;

@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - đồng bộ âm khó và hàng đợi an toàn hơn (2026-12-15)
+- UI-47: sửa đồng bộ Âm khó khi tab khác ghi dữ liệu rồi trở về đúng giá trị trước đó; không bỏ qua lần đọc chỉ vì trùng lần ghi cũ. Giữ thao tác chưa lưu và gộp khi ghi lại. Lượt ôn đang phát không tự hủy khi thêm âm khó không liên quan; kiểm tra các tổ hợp chưa xử lý, hủy lượt nếu thanh đang phát hoặc thanh sắp phát bị bỏ khỏi phạm vi. Kiểm tra lại storage trước khi bắt đầu/phát từng âm khó và khi tiếp tục. Giảm cập nhật nhãn đếm dư thừa. Không thay đổi bố cục, nút điều khiển, schema v2, kho âm thanh, cache audio và bản in.
+- 9960 kiểm tra logic/controller mô phỏng đạt.
+
 ## Pinyin - tăng độ ổn định trình phát (2026-12-15)
 - UI-46: tăng độ ổn định trình phát mà không thêm nút. Giải phóng nguồn bản thu người thật sau khi phát xong hoặc hủy/lỗi. Giới hạn chờ AudioContext.resume() 4,5 giây; hủy bộ đếm khi tạm dừng/hủy và bỏ qua resume đến muộn. Luyện nhiều lượt bỏ qua mẫu không phát được, đếm riêng lượt thành công/lỗi, dừng nếu 3 lỗi liên tiếp và thông báo số lượt thực sự nghe; phát riêng giữ thông báo lỗi. Giảm ghi DOM thanh tiến độ, bỏ trường query không còn dùng. Giữ trình phát UI-45, dữ liệu, cache audio, 411 âm tiết, bản in và sao lưu v2.
 - 9945 kiểm tra logic/controller mô phỏng đạt.
