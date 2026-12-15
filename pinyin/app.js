@@ -1,4 +1,4 @@
-/* pvt-release:ui-138 */
+/* pvt-release:ui-139 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -529,6 +529,43 @@ const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) a
 // Start with the complete matrix on every device; view changes are explicit.
 let view = 'matrix', manualView = false, normalView=view;
 let initialFilter='';
+const VIEW_PREF_KEY='pvt-pinyin-view-v1';
+// Keep ordinary navigation preferences independent from synchronized study data.
+function sanitizeViewPreference(raw,groups){
+  const mode=['matrix','list','favorites'].includes(raw?.view)?raw.view:'matrix';
+  return {view:mode,normalView:mode==='favorites'?(raw?.normalView==='list'?'list':'matrix'):mode,
+    initialFilter:mode==='list'&&typeof raw?.initialFilter==='string'&&groups.has(raw.initialFilter)?raw.initialFilter:'',
+    manualView:raw?.manualView===true};
+}
+function readViewPreference(groups){
+  try{return sanitizeViewPreference(JSON.parse(localStorage.getItem(VIEW_PREF_KEY)),groups)}
+  catch(_){return sanitizeViewPreference(null,groups)}
+}
+function writeViewPreference(value,groups){
+  try{
+    const raw=JSON.stringify(sanitizeViewPreference(value,groups));
+    if(localStorage.getItem(VIEW_PREF_KEY)!==raw)localStorage.setItem(VIEW_PREF_KEY,raw);
+    return true;
+  }catch(_){return false}
+}
+function rememberViewPreference(generation){
+  // A concurrently restored workspace wins over a stale navigation gesture.
+  if(generation!==activeRestoreId||restoringBackup||backupBusy||quiz)return;
+  if(activeRestoreId){savePreferences();return}
+  writeViewPreference({view:favoritesOnly?'favorites':view,normalView,initialFilter,manualView},allInitialGroups);
+}
+function requestStudyView(next){
+  if(!['matrix','list','favorites'].includes(next))return;
+  const generation=activeRestoreId;
+  setView(next,true);
+  rememberViewPreference(generation);
+}
+function requestStudyGroup(next){
+  if(view!=='list'||favoritesOnly||(next&&!allInitialGroups.has(next)))return;
+  const generation=activeRestoreId;
+  changeInitialFilter(next);
+  rememberViewPreference(generation);
+}
 let lastQuery = null, lastInput = null, foundRows = data, practiceOrder = [];
 let practiceKeys=[],practiceItemByKey=new Map();
 
@@ -1689,7 +1726,7 @@ $('groupJump').onchange=()=>{
   const jump=$('groupJump');
   if(!jump.hidden&&!jump.disabled&&view==='list'&&!favoritesOnly){
     stopLearningFeedback();
-    changeInitialFilter(jump.value);
+    requestStudyGroup(jump.value);
     if($('workspaceListTab').dataset.active==='true')animateFunctionFeedback($('workspaceListTab'));
   }
 };
@@ -1752,13 +1789,13 @@ $('practiceOrderMode').onchange=()=>settingsSaveNotice('practiceOrder');
 $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
-viewSelect.onchange=()=>{stopLearningFeedback();setView(viewSelect.value,true)};
+viewSelect.onchange=()=>{stopLearningFeedback();requestStudyView(viewSelect.value)};
 $('workspaceViews').addEventListener('click',e=>{
   const button=e.target.closest('button[data-view]');
   if(!button||button.hidden||button.disabled||!['matrix','list','favorites'].includes(button.dataset.view))return;
   // The visible control requests navigation; updateView owns the backing value.
   stopLearningFeedback();
-  setView(button.dataset.view,true);
+  requestStudyView(button.dataset.view);
 });
 // One shared inner highlight for action buttons and the combined navigation tabs.
 // Preserve playback transforms and quiz feedback colors.
@@ -1845,7 +1882,13 @@ activeRestoreId=restored.restoreId||null;
 const startupWorkspace=readStoredWorkspace(restored,byS);
 try{readStoredFavoriteSnapshot(localStorage.getItem(PREF_KEY))}catch(_){}
 if(startupWorkspace)applyBackupWorkspace(startupWorkspace.preferences,startupWorkspace.state);
-else{activeRestoreId=null;render()}
+else{
+  activeRestoreId=null;
+  const mode=readViewPreference(allInitialGroups);
+  favoritesOnly=mode.view==='favorites';view=favoritesOnly?'list':mode.view;
+  normalView=mode.normalView;initialFilter=mode.initialFilter;manualView=mode.manualView;
+  render();
+}
 initializeAutoBackup();
 try{
   transferController=window.PinyinTransfer.mount({

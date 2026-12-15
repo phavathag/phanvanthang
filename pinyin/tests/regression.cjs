@@ -29,6 +29,51 @@ function runRegression(app,dataCode,html,sw,transfer){
   const legacyMode=new Function('compactScreen',take('function legacyWorkspace(','function persistBackupPreferences(')+'return legacyWorkspace();');
   check([true,false].every(matches=>{const s=legacyMode({matches});return s.view==='matrix'&&s.normalView==='matrix'&&s.selected===null&&s.query===''&&s.initialFilter===''}),'legacy restore without view defaults to complete matrix');
   check(!app.includes('onScreenChange')&&!app.includes('compactScreen.addEventListener')&&!app.includes('compactScreen.addListener'),'screen changes never override the selected view');
+  const viewPreferenceCode=take('const VIEW_PREF_KEY=','let lastQuery =');
+  const preferenceRig=new Function(`
+    let view='matrix',normalView='matrix',favoritesOnly=false,initialFilter='',manualView=false,activeRestoreId=null,restoringBackup=false,backupBusy=false,quiz=null;
+    let raw=null,writes=0,saves=0,blocked=false,restoreNext=false;
+    const allInitialGroups=new Map([['m',['ma']],['n',['ni']],['∅',['a']]]);
+    const localStorage={getItem(){if(blocked)throw Error('blocked');return raw},setItem(k,v){if(blocked)throw Error('blocked');writes++;raw=v}};
+    function setView(next){if(restoreNext){activeRestoreId='new';restoreNext=false;return}favoritesOnly=next==='favorites';view=favoritesOnly?'list':next;normalView=favoritesOnly?normalView:view;initialFilter='';manualView=true}
+    function changeInitialFilter(next){if(restoreNext){activeRestoreId='new';restoreNext=false;return}initialFilter=next;manualView=true}
+    function savePreferences(){saves++;return true}
+    ${viewPreferenceCode}
+    return {read:()=>readViewPreference(allInitialGroups),requestStudyView,requestStudyGroup,write:v=>writeViewPreference(v,allInitialGroups),
+      raw(v){raw=v},blocked(v){blocked=v},counts:()=>({writes,saves}),restoreNext(){restoreNext=true},generation(v){activeRestoreId=v},
+      mode(v){backupBusy=!!v.busy;restoringBackup=!!v.restoring;quiz=v.quiz?{}:null}};
+  `)();
+  check(JSON.stringify(preferenceRig.read())===JSON.stringify({view:'matrix',normalView:'matrix',initialFilter:'',manualView:false})&&!preferenceRig.counts().writes,'first visit is matrix without writing a preference');
+  preferenceRig.requestStudyView('list');
+  check(preferenceRig.read().view==='list'&&preferenceRig.read().initialFilter===''&&preferenceRig.counts().writes===1,'explicit List choice persists immediately');
+  preferenceRig.requestStudyGroup('m');
+  check(preferenceRig.read().view==='list'&&preferenceRig.read().initialFilter==='m'&&preferenceRig.counts().writes===2,'last group is persisted for next visit');
+  preferenceRig.requestStudyGroup('m');
+  check(preferenceRig.counts().writes===2,'unchanged navigation does not rewrite storage');
+  preferenceRig.requestStudyView('favorites');
+  check(preferenceRig.read().view==='favorites'&&preferenceRig.read().normalView==='list'&&preferenceRig.read().initialFilter==='','saved-only preference never inherits a group');
+  preferenceRig.requestStudyGroup('n');
+  check(preferenceRig.read().view==='favorites'&&preferenceRig.counts().writes===3,'inactive group cannot change the saved view');
+  preferenceRig.requestStudyView('list');
+  check(preferenceRig.read().initialFilter===''&&preferenceRig.read().view==='list','returning from favorites still opens all initials');
+  preferenceRig.requestStudyGroup('∅');
+  check(preferenceRig.read().initialFilter==='∅','no-initial group survives reload');
+  preferenceRig.requestStudyView('matrix');
+  check(preferenceRig.read().view==='matrix'&&preferenceRig.read().initialFilter==='','matrix preference clears group');
+  preferenceRig.raw('{invalid');check(preferenceRig.read().view==='matrix','corrupt view preference falls back safely');
+  preferenceRig.raw(JSON.stringify({view:'list',initialFilter:'unknown'}));
+  check(preferenceRig.read().view==='list'&&preferenceRig.read().initialFilter==='','invalid initial falls back to all initials');
+  preferenceRig.raw(JSON.stringify({view:'unknown',initialFilter:'m'}));
+  check(preferenceRig.read().view==='matrix'&&preferenceRig.read().initialFilter==='','invalid mode falls back to matrix');
+  preferenceRig.blocked(true);
+  check(preferenceRig.read().view==='matrix'&&!preferenceRig.write({view:'list'}),'blocked storage leaves usable default and safe write failure');
+  preferenceRig.blocked(false);preferenceRig.requestStudyView('list');const previousViewWrites=preferenceRig.counts().writes;
+  preferenceRig.restoreNext();preferenceRig.requestStudyView('matrix');
+  check(preferenceRig.counts().writes===previousViewWrites&&preferenceRig.counts().saves===0,'concurrent full restore is not overwritten by stale navigation');
+  preferenceRig.requestStudyView('list');
+  check(preferenceRig.counts().writes===previousViewWrites&&preferenceRig.counts().saves===1,'existing restored workspace uses its own atomic persistence');
+  preferenceRig.mode({busy:true});preferenceRig.requestStudyView('matrix');
+  check(preferenceRig.counts().saves===1,'busy restore prevents navigation preference writes');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
   check(functionTags.length===20,'20 opt-in function buttons without manual syllable arrows');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');

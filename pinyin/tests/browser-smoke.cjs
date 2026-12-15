@@ -298,8 +298,7 @@ async function main(){
     assert(await evaluate(()=>JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1')).length>=2),'automatic backup history survives F5');
     await evaluate(()=>{for(const [id,val] of [['source','human'],['speed','1'],['practiceOrderMode','ordered']]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#transferSend').open=false;document.querySelector('#settingsClose').click()});
     assert(await evaluate(()=>!document.querySelector('#settingsPanel').open&&document.querySelector('#settingsToggle').getAttribute('aria-expanded')==='false'),'back returns to learning');
-    assert(await initialMatrix(),'ordinary reload starts in matrix after closing restored settings');
-    await evaluate(()=>document.querySelector('#workspaceListOpen').click());
+    assert(await evaluate(()=>document.querySelector('#viewSelect').value==='list'&&document.querySelector('#groupJump').value===''&&document.querySelectorAll('#mobileMatches button[data-s]').length===411&&document.querySelector('#player').hidden),'ordinary reload retains explicitly selected List without autoplay');
     const filterGroup=value=>evaluate(v=>{const s=document.querySelector('#groupJump');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return [...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial)},value);
     assert.deepEqual(await filterGroup('m'),['m'],'selecting m shows only m');
     assert(await evaluate(()=>!document.querySelector('#workspaceListTab').getAnimations().some(a=>a.id==='pvt-function-feedback')),'native filter respects reduced motion');
@@ -372,6 +371,9 @@ async function main(){
     await until(()=>evaluate(()=>innerWidth===390),'portrait viewport restored');
     await integratedFilter('mobile native picker remains inside list tab without a separate row');
     assert(await evaluate(()=>document.querySelector('#groupJump').value==='m'),'mobile retains group selection');
+    await send('Page.reload');
+    await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='list'&&document.querySelector('#groupJump').value==='m'&&document.querySelectorAll('#mobileMatches .syllable-group').length===1),'reload remembers last group');
+    assert(await evaluate(()=>document.querySelector('#mobileMatches .syllable-group').dataset.initial==='m'&&document.querySelector('#player').hidden),'filtered List returns without selection or playback');
     const mItems=await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-s]')].map(b=>b.dataset.s));
     assert(mItems.length>0&&mItems.every(s=>s.startsWith('m')),'only m syllables visible');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ni';q.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -598,8 +600,8 @@ async function main(){
     await evaluate(()=>{const q=document.querySelector('#query');q.value='zzzzz';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'empty results hide player');
     await send('Page.reload');
-    await until(()=>evaluate(()=>document.querySelectorAll('#chart button[data-s]').length===411&&!document.querySelector('#chart').hidden&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (1)'),'reload opens matrix and restores favorites without selecting');
-    assert(await initialMatrix(),'ordinary reload does not reopen saved-only or list view');
+    await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (1)'&&document.querySelectorAll('#mobileMatches button[data-key="ma:3"]').length===1),'reload remembers saved-only view and favorites without selecting');
+    assert(await evaluate(()=>document.querySelector('#query').value===''&&document.querySelector('#player').hidden&&document.querySelector('#groupJump').hidden),'ordinary reload remembers view but not transient search or playback');
     assert(await evaluate(()=>document.querySelector('#player').hidden),'reload hides player');
     await evaluate(()=>document.querySelector('#workspaceFavoriteTab').click());
     assert(await evaluate(()=>document.querySelector('#workspaceFavoriteTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#workspaceFavoriteTab').textContent===document.querySelector('#viewSelect').options[2].textContent),'favorite tab synchronizes mode and saved count');
