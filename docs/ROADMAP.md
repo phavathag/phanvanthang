@@ -10,3 +10,5 @@
 | 1.0 | Bản ổn định kỹ thuật HSK 1 | Không lỗi nghiêm trọng đã biết; minh bạch AI và giới hạn |
 
 Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. Không mở rộng cấp độ nếu nền tảng chưa ổn định.
+
+- Pinyin (mốc 0.3): bảng 409 âm tiết, hai giọng đọc, tìm kiếm mobile và cache theo nhu cầu. Cần nghiệm thu trên thiết bị thật; bốn mẫu yo vẫn dùng giọng máy dự phòng.

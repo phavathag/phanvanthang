@@ -20,4 +20,14 @@ Cả hai nguồn dùng đường dẫn tương đối trên cùng website, khôn
 
 [Audio-CMN](https://github.com/hugolpz/audio-cmn/) (2015), Chen Wang, Hugo Pierre Lopez — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Nguồn: `64k/syllabs` tại commit `3b48e380c5eb5d23c1d3d815d52c182a812c81c8`. Bản thu bổ sung jù (具): Yue Tan, Nicolas Vion, Hugo Pierre Lopez, Audio-CMN (2015), CC BY-SA 4.0, `64k/hsk/cmn-具.mp3` tại cùng commit. Bản thu MP3 giữ nguyên từng byte; xem `human-audio/ATTRIBUTION.md` và `human-audio/manifest.json` để biết nguồn và mã kiểm tra. Giọng máy được tổng hợp bằng eSpeak, không phải giọng bản ngữ.
 
-Các tệp chính: `index.html`, `style.css`, `data.js`, `app.js`, `sw.js`, `offline.js`, `audio/` và `human-audio/`.
+## Cấu trúc
+
+- `index.html`: giao diện.
+- `style.css`: desktop, mobile và in bảng; quy tắc responsive chính.
+- `data.js`: 409 âm tiết, tải khi mở trang.
+- `app.js`: bảng chỉ dựng một lần; tìm kiếm cập nhật các ô; trình phát và đăng ký service worker. Tải chỉ mục giọng máy khi cần, giữ tối đa bốn nhóm PCM đã giải mã.
+- `sw.js`: cache app shell theo phiên bản, giữ cache âm thanh trước đó, hỗ trợ Range của MP3.
+- `audio/index.js`: chỉ mục 1.636 mẫu và 24 nhóm giọng máy; các tệp nhóm giữ nguyên.
+- `human-audio/`: 1.708 MP3 và tài liệu giấy phép/kiểm tra nguồn.
+
+Khi cập nhật giao diện hoặc mã, tăng phiên bản query trong `index.html` và hằng shell trong `sw.js` đồng bộ. Không xóa dữ liệu âm thanh đã lưu của người học.

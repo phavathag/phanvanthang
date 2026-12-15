@@ -1,45 +1,71 @@
 'use strict';
-// Reuse previously saved audio; never delete the user's existing offline data.
-const CACHE = 'pvt-pinyin-offline-v1';
-const ROOT = new URL(self.registration.scope);
-const asset = path => new URL(path, ROOT).href;
-const CORE = ['style.css','data.js','app.js','offline.js','sw.js'];
+// Keep audio previously cached; version the app shell separately.
+const AUDIO_CACHE='pvt-pinyin-offline-v1';
+const SHELL_CACHE='pvt-pinyin-shell-clean-1';
+const ROOT=new URL(self.registration.scope);
+const asset=path=>new URL(path,ROOT).href;
+const CORE=['index.html','style.css?v=clean-1','data.js?v=clean-1','app.js?v=clean-1'];
+const VERSIONED=new Set(CORE.map(asset));
+const LEGACY=new Set(['style.css','data.js','app.js','offline.js','sw.js']);
 
-self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(SHELL_CACHE);
+  await cache.addAll(CORE.map(path=>new Request(asset(path),{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== ROOT.origin ||
-      !url.pathname.startsWith(ROOT.pathname) || request.headers.has('Range')) return;
-  const relative = url.pathname.slice(ROOT.pathname.length);
-  const isPage = relative === '' || relative === 'index.html';
-  const isAudio = /^(?:audio\/[a-z]+\.js|human-audio\/cmn-[a-z0-9_-]+\.mp3)$/.test(relative);
-  if (!isPage && !isAudio && !CORE.includes(relative)) return;
-  const key = asset(isPage ? 'index.html' : relative);
+async function open(name){try{return await caches.open(name)}catch(_){return null}}
+async function match(cache,key){try{return cache&&await cache.match(key)}catch(_){return null}}
+async function save(cache,key,response){if(cache&&response.status===200&&response.type!=='opaque'){try{await cache.put(key,response.clone())}catch(_){}}}
+function isFile(response){return response&&response.status===200&&response.type!=='opaque'&&!(response.headers.get('Content-Type')||'').includes('text/html')}
 
-  event.respondWith((async () => {
-    let cache, saved;
-    try {
-      cache = await caches.open(CACHE);
-      saved = await cache.match(key);
-    } catch (_) { /* Storage is optional; online use must still work. */ }
-
-    // Audio files are served from our own GitHub Pages directory.
-    // Automatically cache only the groups the visitor actually plays.
-    if (isAudio && saved && request.cache !== 'reload') return saved;
-    try {
-      const response = await fetch(request);
-      if (!response.ok) return saved || response;
-      if (cache && response.type !== 'opaque' &&
-          (isPage || !(response.headers.get('Content-Type') || '').includes('text/html'))) {
-        try { await cache.put(key, response.clone()); } catch (_) {}
-      }
-      return response;
-    } catch (error) {
-      if (saved) return saved;
-      throw error;
-    }
-  })());
+async function shell(request,url,relative,page){
+  const cache=await open(SHELL_CACHE),key=page?asset('index.html'):url.href;
+  const saved=await match(cache,key);
+  if(!page&&VERSIONED.has(key)&&saved&&request.cache!=='reload')return saved;
+  const legacy=!page&&!VERSIONED.has(key)?await match(await open(AUDIO_CACHE),asset(relative)):null;
+  try{
+    const response=await fetch(request);
+    if(!response.ok)return saved||legacy||response;
+    if(page||isFile(response))await save(cache,key,response);
+    return response;
+  }catch(error){if(saved||legacy)return saved||legacy;throw error}
+}
+async function rangeResponse(response,range){
+  const m=/^bytes=(\d*)-(\d*)$/i.exec(range);
+  const bytes=await response.arrayBuffer(),size=bytes.byteLength;
+  const start=m[1]?Number(m[1]):Math.max(0,size-Number(m[2]));
+  const end=m[1]&&m[2]?Math.min(Number(m[2]),size-1):size-1;
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||end<start||start>=size)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+  const headers=new Headers(response.headers);
+  headers.delete('Content-Encoding');
+  headers.set('Accept-Ranges','bytes');
+  headers.set('Content-Range','bytes '+start+'-'+end+'/'+size);
+  headers.set('Content-Length',String(end-start+1));
+  return new Response(bytes.slice(start,end+1),{status:206,headers});
+}
+async function audio(request,url,range){
+  const cache=await open(AUDIO_CACHE),saved=await match(cache,url.href);
+  let full=isFile(saved)?saved:null;
+  if(!full||request.cache==='reload'){
+    try{
+      const headers=new Headers(request.headers);
+      headers.delete('Range');headers.delete('If-Range');
+      const response=await fetch(range?new Request(request,{headers}):request);
+      if(isFile(response)){full=response;await save(cache,url.href,response)}
+      else if(!full)return range?fetch(request):response;
+    }catch(error){if(!full)throw error}
+  }
+  return range?rangeResponse(full,range):full;
+}
+self.addEventListener('fetch',event=>{
+  const request=event.request,url=new URL(request.url);
+  if(request.method!=='GET'||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
+  const relative=url.pathname.slice(ROOT.pathname.length),page=relative===''||relative==='index.html';
+  if(/^(?:audio\/[a-z]+\.js|human-audio\/cmn-[a-z0-9_-]+\.mp3)$/.test(relative)){
+    const range=request.headers.get('Range');
+    if(range&&(!/^human-audio\//.test(relative)||!/^bytes=(?:\d+-\d*|-\d+)$/i.test(range)))return;
+    event.respondWith(audio(request,url,range));
+  }else if(page||LEGACY.has(relative))event.respondWith(shell(request,url,relative,page));
 });
