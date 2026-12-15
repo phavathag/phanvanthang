@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - ổn định trình phát và sao lưu cục bộ (2026-12-15)
+- UI-32: đồng bộ âm đang chọn với tìm kiếm/Âm khó mà không tự phát; dừng phiên khi đổi truy vấn hoặc âm đang phát bị loại, vô hiệu hóa trình phát khi không có kết quả. Tách trạng thái phiên khỏi sự kiện phát âm thực tế: loa động chỉ khi phát, ẩn khi đang tải/chờ hoặc nghỉ giữa âm; tạm dừng vẫn có biểu tượng riêng. Thêm thanh tiến độ lượt đã phát trong luyện liên tục. Sao lưu JSON phiên bản 1, kiểm tra định dạng và kích thước, xác nhận trước khi phục hồi và gộp âm khó thay vì ghi đè; toàn bộ cục bộ, không tải lên máy chủ.
+- Đồng bộ shell ui-32; 4551 assertion đạt trên dữ liệu và mô phỏng, chưa nghiệm thu trình duyệt thật.
+
 ## Pinyin - đánh dấu và ôn âm khó (2026-12-15)
 - UI-31: thêm ngôi sao đánh dấu âm khó, bộ lọc Âm khó và Ôn âm khó liên tục; kết hợp tìm kiếm và thanh điệu, lưu danh sách cục bộ (tương thích tùy chọn UI-30). Sửa chọn kết quả ưu tiên/Enter để bỏ qua âm tiết bị lọc; cập nhật trạng thái rỗng, dừng phiên luyện khi đổi bộ lọc hoặc thay đổi danh sách đang ôn. SVG nội bộ, không gửi dữ liệu ra ngoài. Không sửa kho âm thanh, dữ liệu hoặc CSS in.
 - Đồng bộ shell ui-31; 7416 assertion đạt trên dữ liệu và mô phỏng, chưa nghiệm thu trực quan.

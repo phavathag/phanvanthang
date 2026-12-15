@@ -24,11 +24,58 @@ const restored=readPreferences(byS);
 const favorites=new Set(restored.favorites);
 let favoritesOnly=false;
 let selected=restored.syllable||'ma',tone=1,ctx=null,cached=new Map(),session=null,lastSaved='';
+function currentPreferences(){
+  return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:selected,favorites:[...favorites]},byS);
+}
 function savePreferences(){
   try{
-    const value=JSON.stringify(sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:selected,favorites:[...favorites]},byS));
+    const value=JSON.stringify(currentPreferences());
     if(value!==lastSaved){localStorage.setItem(PREF_KEY,value);lastSaved=value}
-  }catch(_){/* Storage may be unavailable; practice still works. */}
+    return true;
+  }catch(_){return false}
+}
+const BACKUP_KIND='pvt-pinyin-backup';
+function parseBackup(text,valid){
+  const doc=JSON.parse(text);
+  const p=doc?.preferences;
+  if(doc?.kind!==BACKUP_KIND||doc.version!==1||!p||typeof p!=='object'||Array.isArray(p)
+    ||!['human','offline'].includes(p.source)||!['1','0.8','0.65'].includes(p.speed)
+    ||(p.syllable!==null&&(typeof p.syllable!=='string'||!valid.has(p.syllable)))
+    ||!Array.isArray(p.favorites)||p.favorites.length>valid.size
+    ||p.favorites.some(s=>typeof s!=='string'||!valid.has(s)))throw Error('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.');
+  return sanitizePreferences(p,valid);
+}
+function mergeBackupFavorites(existing,incoming){
+  return [...new Set([...existing,...incoming])];
+}
+function exportBackup(){
+  let url=null;
+  try{
+    const doc={kind:BACKUP_KIND,version:1,preferences:currentPreferences()};
+    url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');
+    a.href=url;a.download='pinyin-backup.json';document.body.appendChild(a);
+    try{a.click()}finally{a.remove()}
+    status('Đã tạo tệp sao lưu Pinyin. Kiểm tra thư mục tải về.');
+  }catch(_){status('Không tạo được tệp sao lưu.',true)}
+  finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),30000)}
+}
+async function importBackup(file){
+  if(!file)return;
+  if(file.size>65536){status('Tệp sao lưu quá lớn (tối đa 64 KB).',true);return}
+  let p;
+  try{p=parseBackup(await file.text(),byS)}
+  catch(_){status('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.',true);return}
+  if(!window.confirm('Phục hồi giọng đọc, tốc độ và vị trí học? Các âm khó từ tệp sẽ được gộp với danh sách hiện tại.'))return;
+  cancel();
+  const merged=mergeBackupFavorites(favorites,p.favorites);
+  favorites.clear();for(const s of merged)favorites.add(s);
+  $('source').value=p.source;$('speed').value=p.speed;
+  if(p.syllable)selected=p.syllable;
+  tone=1;favoritesOnly=false;$('query').value='';
+  render(true);updateDetail();revealSyllable(selected);
+  const saved=savePreferences();
+  status(saved?'Đã phục hồi tùy chọn và '+favorites.size+' âm khó.':'Đã phục hồi trong phiên này; trình duyệt không cho lưu dữ liệu. Hãy giữ tệp sao lưu.',!saved);
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
 const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
@@ -49,6 +96,7 @@ function queryToneForResult(input,syllable){
   return q.tone===0||q.tone===5?null:q.tone;
 }
 function playSyllable(syllable){
+  if(!practiceOrder.includes(syllable))return false;
   const nextTone=queryToneForResult($('query').value,syllable);
   if(nextTone===null){neutralNotice();return false;}
   play([[syllable,nextTone]]);
@@ -80,7 +128,7 @@ let previousSelection=null,renderedSyllable=null;
 const listButtons=new Map();
 const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
 let view = compactScreen.matches ? 'list' : 'matrix', manualView = false;
-let lastQuery = null, foundRows = data, practiceOrder = [];
+let lastQuery = null, lastInput = null, foundRows = data, practiceOrder = [];
 
 let searchTarget=null;
 function findSearchTarget(q){
@@ -212,7 +260,8 @@ function matchesScope(syllable,key,only,saved){
   return (!only||saved.has(syllable))&&(!key||norm(syllable).includes(key));
 }
 function updateFavoriteControls(){
-  const marked=favorites.has(selected),toggle=$('favoriteToggle');
+  const available=practiceOrder.includes(selected),marked=available&&favorites.has(selected),toggle=$('favoriteToggle');
+  toggle.disabled=!available;
   toggle.setAttribute('aria-pressed',String(marked));
   const label=(marked?'Bỏ đánh dấu âm khó: ':'Đánh dấu âm khó: ')+selected;
   toggle.setAttribute('aria-label',label);
@@ -224,12 +273,14 @@ function stopGroupForFilter(){
   if(session?.kind==='group')cancel();
 }
 function toggleFavorite(){
+  if(!practiceOrder.includes(selected))return;
   const syllable=selected,wasSaved=favorites.has(syllable);
   if(wasSaved)favorites.delete(syllable);else favorites.add(syllable);
-  savePreferences();
+  const saved=savePreferences();
   if(favoritesOnly){stopGroupForFilter();render(true)}
   updateFavoriteControls();
-  if(!session)status(wasSaved?'Đã bỏ đánh dấu '+syllable+'.':'Đã đánh dấu '+syllable+' để ôn lại.');
+  if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
+  else if(!session)status(wasSaved?'Đã bỏ đánh dấu '+syllable+'.':'Đã đánh dấu '+syllable+' để ôn lại.');
 }
 function toggleFavoriteFilter(){
   stopGroupForFilter();
@@ -282,30 +333,41 @@ function setView(next,explicit=false){
   updateView();
   if(practiceOrder.includes(selected))revealSyllable(selected);
 }
+function chooseVisibleSelection(current,visible,preferred){
+  if(visible.includes(current))return current;
+  return visible.includes(preferred)?preferred:(visible[0]??current);
+}
 function render(force=false){
-  const value=$('query').value,q=norm(value);
+  const value=$('query').value,{key:q,tone:requested}=parseQuery(value);
   $('clearQuery').hidden=value.length===0;
-  if(session?.kind==='group'&&value!==session.query){cancel();status('Đã dừng luyện liên tục vì thay đổi tìm kiếm.')}
-  if(force!==true&&q===lastQuery)return;
-  const wasFiltering=Boolean(lastQuery);
+  const inputChanged=value!==lastInput,wasFiltering=Boolean(lastQuery);
+  if(force!==true&&!inputChanged)return;
+  if(inputChanged&&session){cancel();status('Đã dừng phát vì thay đổi tìm kiếm.')}
+  lastInput=value;
   lastQuery=q;
   foundRows=data.filter(r=>matchesScope(r[2],q,favoritesOnly,favorites));
-  const included=new Set(foundRows.map(r=>r[2]));
+  const visible=foundRows.map(r=>r[2]),included=new Set(visible);
   for(const {cell,button} of cells){
     const hit=included.has(cell.dataset.cell);
     cell.classList.toggle('hit',(Boolean(q)||favoritesOnly)&&hit);
     cell.classList.toggle('dim',!hit);
     button.disabled=!hit;
   }
-  updateView();
-  if((force===true||wasFiltering&&!q)&&practiceOrder.includes(selected))revealSyllable(selected);
+  if(session&&!included.has(selected)){cancel();status('Đã dừng phát vì âm tiết nằm ngoài bộ lọc.')}
+  const next=chooseVisibleSelection(selected,visible,findSearchTarget(q)?.cell.dataset.cell);
+  const changed=next!==selected;
+  if(changed){selected=next;tone=queryToneForResult(value,selected)??1}
+  else if(inputChanged&&visible.length&&requested>=1&&requested<=4&&q)tone=requested;
+  updateView();updateDetail();updatePlaybackButtons();
+  if((force===true||changed||wasFiltering&&!q)&&practiceOrder.includes(selected))revealSyllable(selected);
 }
 
 function updateDetail(){
   const r=byS.get(selected);
   updateSyllableNav();
-  $('large').textContent=mark(selected,tone);
-  $('decomp').textContent=(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]);
+  const available=practiceOrder.includes(selected);
+  $('large').textContent=available?mark(selected,tone):'—';
+  $('decomp').textContent=available?(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]):'Không có âm tiết phù hợp';
   // Rebuild tone buttons only when the syllable changes, retaining keyboard focus on tone changes.
   if(renderedSyllable!==selected){
     toneGrid.innerHTML=tones.map(t=>{
@@ -315,7 +377,8 @@ function updateDetail(){
     renderedSyllable=selected;
   }
   toneGrid.querySelectorAll('[data-tone]').forEach(b=>{
-    const active=Number(b.dataset.tone)===tone;
+    const active=available&&Number(b.dataset.tone)===tone;
+    b.disabled=!available;
     b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
   });
   if(previousSelection!==selected){
@@ -343,10 +406,14 @@ const icons={
   repeat:'<path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 function updatePlaybackButtons(){
-  $('player').dataset.playback=session?.state||'idle';
+  $('player').dataset.playback=session?.state==='paused'?'paused':session?.audible?'playing':session?'loading':'idle';
+  const progress=$('practiceProgress');
+  progress.hidden=session?.kind!=='group';
+  if(!progress.hidden){progress.max=session.total;progress.value=session.completed}
   updateGroupControls();
   for(const [id,kind,defaultIcon,label] of [['allTones','all','play','Nghe toàn bộ'],['repeat','single','repeat','Nghe lại']]){
     const b=$(id),state=session&&session.kind===kind?session.state:'idle';
+    b.disabled=!practiceOrder.includes(selected);
     if(b.dataset.state===state)continue;
     const icon=state==='playing'?'pause':state==='paused'?'play':defaultIcon;
     const text=state==='playing'?'Tạm dừng':state==='paused'?'Tiếp tục':label;
@@ -356,6 +423,12 @@ function updatePlaybackButtons(){
   }
 }
 function live(s){return session===s}
+function setAudible(s,audible){
+  if(!live(s)||s.audible===audible)return;
+  s.audible=audible;
+  updatePlaybackButtons();
+  if(audible&&s.clipLabel)status(s.clipLabel);
+}
 function wake(s){for(const f of s.waiters.splice(0))f()}
 async function waitPlaying(s){
   while(live(s)&&s.state==='paused')await new Promise(resolve=>s.waiters.push(resolve));
@@ -388,14 +461,15 @@ function humanClip(url,s){
     const clear=()=>{if(timer!==null){clearTimeout(timer);timer=null}};
     const done=ok=>{
       if(settled)return;settled=true;attempt++;clear();
-      a.onended=a.onerror=null;
+      a.onended=a.onerror=a.onplaying=a.onwaiting=null;
+      setAudible(s,false);
       if(s.clip===control)s.clip=null;
       if(!ok){a.pause();a.removeAttribute('src');a.load()}
       resolve(ok);
     };
     const start=()=>{
       if(settled||!live(s)||s.state!=='playing')return;
-      const n=++attempt;clear();timer=setTimeout(()=>done(false),4500);
+      const n=++attempt;setAudible(s,false);clear();timer=setTimeout(()=>done(false),4500);
       try{
         Promise.resolve(a.play()).then(()=>{
           if(settled||n!==attempt)return;
@@ -404,7 +478,7 @@ function humanClip(url,s){
       }catch(_){if(n===attempt)done(false)}
     };
     const control={
-      pause(){attempt++;clear();a.pause()},
+      pause(){attempt++;clear();a.pause();setAudible(s,false)},
       resume:start,
       setRate(rate){a.playbackRate=rate},
       cancel(){done(false)}
@@ -412,6 +486,8 @@ function humanClip(url,s){
     s.clip=control;
     a.onended=()=>done(true);
     a.onerror=()=>done(false);
+    a.onplaying=()=>{if(!settled&&s.state==='playing'&&!a.paused)setAudible(s,true)};
+    a.onwaiting=()=>{if(!settled&&s.state==='playing'&&live(s)){setAudible(s,false);status('Đang chờ âm thanh…')}};
     a.playbackRate=Number($('speed').value);a.preservesPitch=true;a.src=url;
     start();
   });
@@ -473,6 +549,7 @@ async function offlineClip(syllable,t,s){
     const dispose=()=>{
       if(!node)return;
       const n=node;node=null;n.onended=null;
+      setAudible(s,false);
       try{n.stop()}catch(_){}
       try{n.disconnect()}catch(_){}
     };
@@ -491,7 +568,7 @@ async function offlineClip(syllable,t,s){
         const n=c.createBufferSource();node=n;rate=Number($('speed').value);
         n.buffer=buffer;n.playbackRate.value=rate;n.connect(c.destination);
         n.onended=()=>{if(node===n)done(true)};
-        started=c.currentTime;n.start(0,position,remaining);
+        started=c.currentTime;n.start(0,position,remaining);setAudible(s,true);
       }catch(_){if(id===attempt)done(false)}
     };
     const advance=()=>{
@@ -520,7 +597,9 @@ async function one(syllable,t,s){
   const display=mark(syllable,t),key=syllable.replace(/ü/g,'v')+t;
   const human=$('source').value==='human',onlyHuman=humanOnly.has(syllable);let ok=false;
   if((human||onlyHuman)&&!missingHuman.has(key)){
-    status((!human&&onlyHuman?'Chưa có giọng máy · ':'')+'Đang phát giọng người thật: '+display+' …');
+    const prefix=!human&&onlyHuman?'Chưa có giọng máy · ':'';
+    s.clipLabel=prefix+'Đang phát giọng người thật: '+display;
+    status(prefix+'Đang chuẩn bị giọng người thật: '+display+' …');
     ok=await humanClip('human-audio/cmn-'+key+'.mp3',s);
     if(!await waitPlaying(s))return false;
     if(ok)status((!human&&onlyHuman?'Chưa có giọng máy · ':'')+'Đã phát giọng người thật: '+display+' · Audio-CMN');
@@ -528,7 +607,9 @@ async function one(syllable,t,s){
   if(!await waitPlaying(s))return false;
   if(!ok&&onlyHuman){status('Chưa phát được bản thu của '+display+'. Âm này hiện chỉ có giọng người thật.',true);return false}
   if(!ok){
-    status((human?(missingHuman.has(key)?'Chưa có bản thu người thật · ':'Không phát được bản thu người thật · '):'')+'Đang phát giọng máy: '+display);
+    const prefix=human?(missingHuman.has(key)?'Chưa có bản thu người thật · ':'Không phát được bản thu người thật · '):'';
+    s.clipLabel=prefix+'Đang phát giọng máy: '+display;
+    status(prefix+'Đang chuẩn bị giọng máy: '+display);
     try{ok=await offlineClip(syllable,t,s)}catch(_){ok=false}
     if(!await waitPlaying(s))return false;
     if(ok)status('Đã phát giọng máy: '+display+' · không phải giọng bản ngữ');
@@ -537,11 +618,11 @@ async function one(syllable,t,s){
   return ok;
 }
 async function play(seq,kind='single'){
-  if(!seq.length)return;
+  if(!seq.length||seq.some(([sy,t])=>!practiceOrder.includes(sy)||!tones.includes(t)))return;
   cancel();
   const [first,firstTone]=seq[0];
   selected=first;tone=firstTone;updateDetail();
-  const s={kind,state:'playing',clip:null,waiters:[],position:1,total:seq.length,query:kind==='group'?$('query').value:''};
+  const s={kind,state:'playing',audible:false,clip:null,clipLabel:'',waiters:[],position:1,completed:0,total:seq.length,query:kind==='group'?$('query').value:''};
   session=s;updatePlaybackButtons();
   if(kind==='group')revealSyllable(selected);
   status('Đang chuẩn bị: '+mark(selected,tone)+' …');
@@ -554,6 +635,7 @@ async function play(seq,kind='single'){
       s.position=i+1;
       const [syllable,t]=seq[i];
       if(!await one(syllable,t,s)||!live(s))return;
+      s.completed=i+1;updatePlaybackButtons();
       if(i<seq.length-1)await sleep(320);
     }
     if(kind==='group'&&live(s))status('Hoàn thành lượt luyện liên tục.');
@@ -599,7 +681,7 @@ $('scroller').addEventListener('click',e=>{
 });
 toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');
-  if(b)play([[selected,Number(b.dataset.tone)]]);
+  if(b&&!b.disabled)play([[selected,Number(b.dataset.tone)]]);
 });
 $('prevSyllable').onclick=()=>stepSyllable(-1);
 $('nextSyllable').onclick=()=>stepSyllable(1);
@@ -628,10 +710,16 @@ $('query').onkeydown=e=>{
   if(r)playSyllable(r[2]);
   else if(key&&foundRows.length===1)playSyllable(foundRows[0][2]);
 };
+$('exportBackup').onclick=exportBackup;
+$('importBackup').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=e=>{
+  const file=e.target.files?.[0];e.target.value='';
+  if(file)importBackup(file);
+};
 $('print').onclick=()=>window.print();
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.state==='playing')pause()});
-render();updateDetail();updatePlaybackButtons();
+render();
 if(restored.syllable)revealSyllable(selected);
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
