@@ -1,4 +1,4 @@
-/* pvt-release:ui-132 */
+/* pvt-release:ui-133 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -464,8 +464,7 @@ const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
 // Cache only the latest parsed query; never retain an unbounded search history.
 let parsedQueryInput=null,parsedQueryResult=null;
 function mark(s,t){let p=s.indexOf('a');if(p<0)p=s.indexOf('e');if(p<0)p=s.indexOf('ou');if(p<0){for(let i=s.length-1;i>=0;i--)if(accents[s[i]]){p=i;break}}return p<0?s:s.slice(0,p)+accents[s[p]][t-1]+s.slice(p+1)}
-function parseQuery(input){
-  if(input===parsedQueryInput&&parsedQueryResult)return parsedQueryResult;
+function normalizeQuery(input){
   // Copied Pinyin can contain soft hyphens, zero-width and bidi formatting characters.
   // Remove format characters without removing meaningful combining tone marks or ü.
   const raw=input.replace(/[\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g,'').normalize('NFKC').toLowerCase().trim().replace(/u:/g,'ü').replace(/v/g,'ü').normalize('NFD');
@@ -473,10 +472,15 @@ function parseQuery(input){
   const accent=Array.from(raw).find(c=>toneMarks.includes(c));
   const requestedTone=number?Number(number[0]):accent?toneMarks.indexOf(accent)+1:null;
   const key=raw.replace(/[\u0300\u0301\u0304\u030c]/g,'').replace(/[0-5]$/,'').trim().normalize('NFC').replace(/^([jqxy])ü/,'$1u');
-  parsedQueryInput=input;parsedQueryResult=Object.freeze({key,tone:requestedTone});
+  return {key,tone:requestedTone};
+}
+function parseQuery(input){
+  if(input===parsedQueryInput&&parsedQueryResult)return parsedQueryResult;
+  parsedQueryInput=input;parsedQueryResult=Object.freeze(normalizeQuery(input));
   return parsedQueryResult;
 }
-const norm=s=>parseQuery(s).key;
+// Static syllables and historical input must not evict the active search cache.
+const norm=s=>normalizeQuery(s).key;
 // A bare syllable starts at tone 1. Only explicit search notation overrides it.
 function queryToneForResult(input,syllable){
   const q=parseQuery(input);
@@ -598,6 +602,17 @@ function buildPracticeItems(order,only,saved,requested=null){
     ?savedTonesFor(syllable,saved,requested).map(t=>({syllable,tone:t,key:favoriteKey(syllable,t),label:mark(syllable,t)}))
     :[{syllable,tone:null,key:syllable,label:syllable}]);
 }
+// The matrix uses the shared syllable order, not list-entry objects.
+function buildViewItems(mode,available,groups,only,saved,requested){
+  const groupItems=new Map(),keys=[],byKey=new Map();
+  if(mode!=='list')return {groupItems,keys,byKey};
+  for(const initial of available){
+    const items=buildPracticeItems(groups.get(initial),only,saved,requested);
+    groupItems.set(initial,items);
+    for(const item of items){keys.push(item.key);byKey.set(item.key,item)}
+  }
+  return {groupItems,keys,byKey};
+}
 function currentItemKey(){
   return selected===null?null:favoritesOnly?favoriteKey(selected,tone):selected;
 }
@@ -608,7 +623,7 @@ function findListButton(syllable){
   return t?listButtons.get(favoriteKey(syllable,t)):null;
 }
 function syncListSelection(){
-  const key=practiceItemByKey.has(currentItemKey())?currentItemKey():null;
+  const candidate=currentItemKey(),key=practiceItemByKey.has(candidate)?candidate:null;
   if(previousListKey===key)return;
   const old=listButtons.get(previousListKey),current=listButtons.get(key);
   if(old){old.classList.remove('selected');old.setAttribute('aria-pressed','false')}
@@ -624,7 +639,7 @@ function playPracticeItem(item){
 }
 function revealSyllable(s){
   if(view==='matrix'){
-    const target=cellByKey.get(norm(s));
+    const target=cellByKey.get(normalized.get(s));
     if(target&&!$('chart').hidden)scrollMatrixTo(target);
   }else{
     const button=findListButton(s);
@@ -796,10 +811,9 @@ function updateView(){
   const available=initials.filter(i=>groups.has(i));
   practiceOrder=available.flatMap(i=>groups.get(i));
   const requested=parseQuery($('query').value).tone;
-  const groupItems=new Map(available.map(i=>[i,buildPracticeItems(groups.get(i),favoritesOnly,favorites,requested)]));
-  const practiceItems=available.flatMap(i=>groupItems.get(i));
-  practiceKeys=practiceItems.map(item=>item.key);
-  practiceItemByKey=new Map(practiceItems.map(item=>[item.key,item]));
+  const {groupItems,keys,byKey}=buildViewItems(view,available,groups,favoritesOnly,favorites,requested);
+  practiceKeys=keys;
+  practiceItemByKey=byKey;
   // Render/detail and transport own their respective controls; no duplicate updates here.
   viewSelect.value=favoritesOnly?'favorites':view;
   for(const [id,value] of [['workspaceMatrixTab','matrix'],['workspaceFavoriteTab','favorites']]){
@@ -905,9 +919,9 @@ function remainingQueueAllowed(s,visible,allowed){
   return true;
 }
 function render(force=false){
-  const value=$('query').value,{key:q,tone:requested}=parseQuery(value);
+  const value=$('query').value,current=parseQuery(value),{key:q,tone:requested}=current;
   $('clearQuery').hidden=value.length===0;
-  const previous=parseQuery(lastInput||''),previousTone=previous.tone,wasFiltering=Boolean(lastQuery);
+  const previous=lastInput===value?current:normalizeQuery(lastInput||''),previousTone=previous.tone,wasFiltering=Boolean(lastQuery);
   // Equivalent spelling/spacing (ma3, mǎ, MA 3) must not interrupt playback.
   const inputChanged=lastInput===null||q!==previous.key||requested!==previousTone;
   lastInput=value;
@@ -1009,8 +1023,8 @@ function updateDetail(){
   });
   const matrixSelection=available?selected:null;
   if(previousSelection!==matrixSelection){
-    if(previousSelection){const old=cellByKey.get(norm(previousSelection));old?.cell.classList.toggle('selected',false);old?.button.setAttribute('aria-pressed','false')}
-    const current=matrixSelection?cellByKey.get(norm(matrixSelection)):null;
+    if(previousSelection){const old=cellByKey.get(normalized.get(previousSelection));old?.cell.classList.toggle('selected',false);old?.button.setAttribute('aria-pressed','false')}
+    const current=matrixSelection?cellByKey.get(normalized.get(matrixSelection)):null;
     current?.cell.classList.toggle('selected',true);current?.button.setAttribute('aria-pressed','true');
     previousSelection=matrixSelection;
     if(matrixSelection&&!restoringBackup){lastStudied=matrixSelection;savePreferences()}
