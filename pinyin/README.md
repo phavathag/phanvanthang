@@ -62,3 +62,5 @@ Yoyo Chinese chỉ dùng làm nguồn đối chiếu; không tích hợp mã ngu
 ## Ảnh và icon ngoại tuyến
 
 Favicon PNG được nhúng trực tiếp trong `index.html`, dùng cùng ảnh gốc với trang học. Icon điều hướng, tìm kiếm, danh sách, bảng, phát/tạm dừng, nghe lại và loa động là SVG nội bộ trong HTML, JS hoặc CSS. Không dùng icon font/CDN, không tải ảnh từ URL ngoài; các tài nguyên giao diện của Pinyin nằm trong shell cache sau khi cài đặt thành công.
+
+UI-36: Âm khó luôn mở danh sách từng thanh riêng trên cả desktop/mobile; tạm khóa dạng Bảng khi ôn và trả lại kiểu xem trước đó khi thoát. Đồng bộ thay đổi danh sách giữa các tab cùng trình duyệt bằng storage/pageshow, đọc dữ liệu mới trước thao tác đánh dấu và lưu tùy chọn để hạn chế ghi đè dữ liệu cũ. Giữ schema v2, không đồng bộ giữa thiết bị. Chưa kiểm tra trình duyệt thật hoặc website đã triển khai.

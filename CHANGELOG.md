@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin UI-36 (2026-12-15)
+- UI-36: Âm khó luôn mở danh sách từng thanh riêng trên cả desktop/mobile; tạm khóa dạng Bảng khi ôn và trả lại kiểu xem trước đó khi thoát. Đồng bộ thay đổi danh sách giữa các tab cùng trình duyệt bằng storage/pageshow, đọc dữ liệu mới trước thao tác đánh dấu và lưu tùy chọn để hạn chế ghi đè dữ liệu cũ. Giữ schema v2, không đồng bộ giữa thiết bị. Chưa kiểm tra trình duyệt thật hoặc website đã triển khai.
+
 ## Pinyin - đồng bộ danh sách âm khó (2026-12-15)
 - UI-35: đồng bộ danh sách Âm khó theo từng tổ hợp âm tiết/thanh. Mỗi thanh đã lưu có một ô có dấu và khóa riêng, số thứ tự/nút trước-sau, trạng thái chọn và lượt ôn sử dụng cùng thứ tự. Bảng gom các thanh đã lưu vào ô âm tiết (bấm nghe thanh đang chọn nếu phù hợp hoặc thanh lưu đầu tiên); bản in vẫn dùng âm tiết gốc. Khi mở Âm khó, xóa truy vấn cũ để hiện toàn bộ danh sách; tìm kiếm trong bộ lọc hiển thị số phù hợp/tổng. Bỏ đánh dấu cập nhật ngay danh sách, số đếm và lựa chọn. Giữ khóa lưu v2, JSON v2 và dữ liệu đã lưu; không sửa âm thanh, bản in hoặc tài nguyên offline.
 - Đồng bộ shell ui-35; 41121 assertion đạt trên dữ liệu và mô phỏng DOM, chưa nghiệm thu thiết bị thật.

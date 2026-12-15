@@ -28,3 +28,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-33: tách màu ngôi sao, bộ lọc và trạng thái chọn thanh; kiểm tra hồi quy đánh dấu/lọc, cần nghiệm thu trực quan.
 - UI-34: sửa khóa Âm khó theo thanh, di chuyển dữ liệu cũ và kiểm tra hồi quy phát trong bộ lọc; cần nghiệm thu trình duyệt thật.
 - UI-35: danh sách/điều hướng/đếm Âm khó theo từng thanh, đồng bộ trạng thái và lọc; cần nghiệm thu trình duyệt/mobile.
+- UI-36: Âm khó luôn mở danh sách từng thanh riêng trên cả desktop/mobile; tạm khóa dạng Bảng khi ôn và trả lại kiểu xem trước đó khi thoát. Đồng bộ thay đổi danh sách giữa các tab cùng trình duyệt bằng storage/pageshow, đọc dữ liệu mới trước thao tác đánh dấu và lưu tùy chọn để hạn chế ghi đè dữ liệu cũ. Giữ schema v2, không đồng bộ giữa thiết bị. Chưa kiểm tra trình duyệt thật hoặc website đã triển khai.

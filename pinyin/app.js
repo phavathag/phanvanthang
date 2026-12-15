@@ -41,10 +41,24 @@ let selected=restored.syllable||'ma',tone=1,ctx=null,cached=new Map(),session=nu
 function currentPreferences(){
   return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:selected,favorites:[...favorites]},byS);
 }
-function savePreferences(){
+function syncStoredFavorites(){
   try{
+    const raw=localStorage.getItem(PREF_KEY);
+    if(raw===null||raw===lastSaved)return false;
+    const parsed=JSON.parse(raw);
+    if(!parsed||!Array.isArray(parsed.favorites))return false;
+    const incoming=sanitizePreferences(parsed,byS).favorites;
+    if(incoming.length===favorites.size&&incoming.every(k=>favorites.has(k)))return false;
+    favorites.clear();for(const k of incoming)favorites.add(k);
+    return true;
+  }catch(_){return false}
+}
+function savePreferences(favoritesChanged=false){
+  try{
+    if(!favoritesChanged&&syncStoredFavorites())queueMicrotask(refreshFavoriteDisplay);
     const value=JSON.stringify(currentPreferences());
-    if(value!==lastSaved){localStorage.setItem(PREF_KEY,value);lastSaved=value}
+    if(value!==localStorage.getItem(PREF_KEY)){localStorage.setItem(PREF_KEY,value)}
+    lastSaved=value;
     return true;
   }catch(_){return false}
 }
@@ -82,13 +96,14 @@ async function importBackup(file){
   catch(_){status('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.',true);return}
   if(!window.confirm('Phục hồi giọng đọc, tốc độ và vị trí học? Các âm khó từ tệp sẽ được gộp với danh sách hiện tại. Tệp phiên bản cũ chưa lưu thanh điệu sẽ được chuyển về thanh 1.'))return;
   cancel();
+  syncStoredFavorites();
   const merged=mergeBackupFavorites(favorites,p.favorites);
   favorites.clear();for(const s of merged)favorites.add(s);
   $('source').value=p.source;$('speed').value=p.speed;
   if(p.syllable)selected=p.syllable;
-  tone=1;favoritesOnly=false;$('query').value='';
+  tone=1;if(favoritesOnly)view=normalView;favoritesOnly=false;$('query').value='';
+  const saved=savePreferences(true);
   render(true);updateDetail();revealSyllable(selected);
-  const saved=savePreferences();
   status(saved?'Đã phục hồi tùy chọn và '+favorites.size+' âm khó.':'Đã phục hồi trong phiên này; trình duyệt không cho lưu dữ liệu. Hãy giữ tệp sao lưu.',!saved);
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
@@ -149,7 +164,7 @@ const toneGrid=$('toneGrid');
 let previousSelection=null,previousListKey=null,renderedSyllable=null;
 const listButtons=new Map();
 const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
-let view = compactScreen.matches ? 'list' : 'matrix', manualView = false;
+let view = compactScreen.matches ? 'list' : 'matrix', manualView = false, normalView=view;
 let lastQuery = null, lastInput = null, foundRows = data, practiceOrder = [];
 let practiceItems=[],practiceKeys=[],practiceItemByKey=new Map();
 
@@ -326,19 +341,25 @@ function stopGroupForFilter(){
 }
 function toggleFavorite(){
   if(!practiceOrder.includes(selected)||!allowedTones(selected).includes(tone))return;
+  syncStoredFavorites();
   const key=favoriteKey(selected,tone),display=mark(selected,tone),wasSaved=favorites.has(key);
   if(wasSaved)favorites.delete(key);else favorites.add(key);
-  const saved=savePreferences();
+  const saved=savePreferences(true);
   if(favoritesOnly){if(session)cancel();render(true)}
   updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
   else if(!session)status(wasSaved?'Đã bỏ đánh dấu '+display+'.':'Đã đánh dấu '+display+' để ôn lại.');
 }
+function refreshFavoriteDisplay(){
+  if(favoritesOnly){if(session)cancel();render(true)}
+  else updateFavoriteControls();
+}
 function toggleFavoriteFilter(){
+  syncStoredFavorites();
   stopGroupForFilter();
   favoritesOnly=!favoritesOnly;
-  // Open the complete saved list, rather than silently carrying over a search.
-  if(favoritesOnly)$('query').value='';
+  if(favoritesOnly){normalView=view;view='list';$('query').value=''}
+  else view=normalView;
   render(true);
   if(!session)status(favoritesOnly?'Đang hiển thị các âm khó đã đánh dấu.':'Đã trở về toàn bộ âm tiết.');
 }
@@ -355,7 +376,7 @@ function updateView(){
   updateSyllableNav();
   updateGroupControls();
   updateFavoriteControls();
-  viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  viewButtons.forEach(b=>{b.disabled=favoritesOnly&&b.dataset.view==='matrix';b.setAttribute('aria-pressed',String(b.dataset.view===view))});
   $('chartHint').textContent=favoritesOnly?(practiceItems.length===favorites.size?practiceItems.length:practiceItems.length+' / '+favorites.size)+' âm khó':lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
@@ -389,6 +410,7 @@ function updateView(){
   }
 }
 function setView(next,explicit=false){
+  if(favoritesOnly)return;
   if(explicit)manualView=true;
   if(view===next)return;
   view=next;
@@ -796,6 +818,10 @@ $('backupFile').onchange=e=>{
 $('print').onclick=()=>window.print();
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.state==='playing')pause()});
+window.addEventListener('storage',e=>{
+  if(e.key===PREF_KEY&&syncStoredFavorites())refreshFavoriteDisplay();
+});
+window.addEventListener('pageshow',()=>{if(syncStoredFavorites())refreshFavoriteDisplay()});
 render();
 if(restored.syllable)revealSyllable(selected);
 
