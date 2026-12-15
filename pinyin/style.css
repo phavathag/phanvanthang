@@ -277,6 +277,18 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .practice { min-height:0; align-self:stretch; overflow-y:auto; overscroll-behavior:auto; padding:2px 3px 4px; }
   .chart-wrap { overscroll-behavior:auto; }
 }
+
+/* Keep continuous practice controls alongside the chart navigation. */
+.group-actions { display:flex; flex:0 1 auto; align-items:center; gap:5px; min-width:0; }
+.group-actions button { min-height:44px; padding:6px 10px; border:1px solid #b5bfd2; border-radius:8px; background:var(--pale); color:var(--accent-dark); font-size:13px; font-weight:650; white-space:nowrap; }
+.group-actions button:disabled { opacity:.55; }
+.group-actions button[data-state="playing"],.group-actions button[data-state="paused"] { background:var(--selected); color:var(--selected-ink); border-color:var(--selected-border); }
+.group-actions .group-stop { background:var(--paper); color:var(--muted); }
+@media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
+  .group-jump { flex:1 1 145px; width:auto; }
+  .group-actions { margin-left:auto; }
+  .group-actions button { padding:6px 8px; }
+}
 .print-note,.print-syllable { display: none; }
 /* Print the complete chart on one A4 landscape sheet. */
 @page { size: A4 landscape; margin: 8mm; }

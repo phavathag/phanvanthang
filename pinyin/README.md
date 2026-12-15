@@ -11,6 +11,8 @@ Công cụ luyện phát âm tiếng Phổ thông miễn phí bằng tiếng Vi�
 - Chọn giọng Người thật/Máy, tốc độ 1×/0,8×/0,65×. Trên điện thoại, mở **Tùy chọn** để đổi giọng, tốc độ hoặc in bảng; bấm **Thu gọn** để dành thêm diện tích luyện âm.
 - Tìm kiếm bằng Pinyin không dấu, có dấu hoặc số thanh (ví dụ `ni`, `nǐ`, `ni3`, `lv4`). Chạm kết quả, mũi tên trước/sau hoặc Enter phát đúng thanh đã nhập, mặc định thanh 1 nếu không chỉ định; Enter ưu tiên âm khớp chính xác, nếu không có thì phát khi chỉ còn một kết quả. Thanh nhẹ 0/5 có thông báo riêng; v/u: thay cho ü. Đổi Bảng/Danh sách hoặc xóa tìm kiếm giữ vị trí âm đang luyện nếu có thể.
 - Chuyển Bảng/Danh sách trên máy tính hoặc điện thoại. Cả hai dạng tự cuộn tới kết quả ưu tiên; danh sách có tiêu đề nhóm cố định và mục **Đến nhóm thanh mẫu** để nhảy nhanh, chỉ gồm các nhóm có kết quả. Số kết quả hiển thị khi tìm kiếm. Khi xoay ngang điện thoại, trình phát nằm cạnh bảng để dễ thao tác.
+- **Luyện nhóm** nghe liên tục bốn thanh của từng âm tiết thuộc nhóm đang chọn. Khi có tìm kiếm, nút đổi thành **Luyện kết quả** và chỉ luyện các kết quả; nếu nhập dấu/số thanh thì chỉ nghe thanh đó. Có tạm dừng, tiếp tục, dừng và tiến độ lượt phát. Đổi tìm kiếm hoặc chọn âm khác sẽ dừng lượt hiện tại.
+- Giọng đọc, tốc độ và âm tiết gần nhất được lưu trên thiết bị nếu trình duyệt cho phép. Khi mở lại không tự phát, mặc định thanh 1; không lưu lên máy chủ.
 - **In bảng**: toàn bộ 411 âm tiết, A4 ngang, lề 8 mm, không phụ thuộc tìm kiếm hoặc kiểu xem. Nếu máy in tự đổi khổ, chọn A4 ngang, tắt đầu/chân trang trình duyệt và giữ tỉ lệ 100% hoặc vừa trang.
 
 ## Dữ liệu âm thanh

@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - luyện nghe liên tục và ghi nhớ tùy chọn (2026-12-15)
+- UI-30: thêm Luyện nhóm/Luyện kết quả, phát tuần tự bốn thanh trong nhóm đang chọn hoặc kết quả tìm kiếm, chỉ phát thanh được chỉ định nếu có dấu/số; hiển thị tiến độ từng lượt phát, tạm dừng/tiếp tục/dừng, tự cuộn khi đổi âm tiết. Hủy lượt khi đổi tìm kiếm hoặc chọn âm khác. Lưu giọng đọc, tốc độ và âm tiết gần nhất trong localStorage, kiểm tra giá trị khi khôi phục; không tự phát khi tải lại, thanh mặc định là 1; không gửi dữ liệu ra ngoài.
+- Đồng bộ shell ui-30; 4543 assertion trên dữ liệu và mô phỏng, chưa nghiệm thu trình duyệt thật.
+
 ## Pinyin - tối ưu cấu trúc và tài nguyên (2026-12-15)
 - UI-29: kiểm kê kho âm thanh, chuyển 68 MP3 ngoài phạm vi (884.056 byte) ra khỏi main, giữ bản gốc và manifest đầy đủ trên archive/pinyin-full-audio-ui28. Main giữ 1.640 MP3, 24 nhóm máy và 411 âm tiết. Gộp nhóm dữ liệu điều hướng/hiển thị, dùng Map cho nút danh sách, cập nhật chỉ hai nút khi đổi lựa chọn, giải phóng Base64 nhóm máy sau giải mã, bỏ fallback D.index và route offline.js không còn tệp, dọn CSS bị ghi đè. Giữ reset thanh, loa động, icon offline và CSS in.
 - Kiểm tra tĩnh và logic; chưa nghiệm thu trình duyệt thật.

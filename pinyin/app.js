@@ -5,7 +5,28 @@ const elements=new Map();
 const $=id=>{if(!elements.has(id))elements.set(id,document.getElementById(id));return elements.get(id)};
 const initials=['∅','b','p','m','f','d','t','n','l','g','k','h','j','q','x','z','c','s','zh','ch','sh','r'],finals=['-i','a','ai','an','ang','ao','e','ei','en','eng','er','i','ia','ian','iang','iao','ie','in','ing','io','iong','iou','o','ong','ou','u','ua','uai','uan','uang','uei','uen','ueng','uo','ü','üan','üe','ün'];
 const accents={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
-const byS=new Map(data.map(r=>[r[2],r]));let selected='ma',tone=1,ctx=null,cached=new Map(),session=null;
+const PREF_KEY='pvt-pinyin-preferences-v1';
+function sanitizePreferences(raw,valid){
+  const p=raw&&typeof raw==='object'?raw:{};
+  return {
+    source:p.source==='offline'?'offline':'human',
+    speed:['1','0.8','0.65'].includes(p.speed)?p.speed:'1',
+    syllable:typeof p.syllable==='string'&&valid.has(p.syllable)?p.syllable:null
+  };
+}
+function readPreferences(valid){
+  try{return sanitizePreferences(JSON.parse(localStorage.getItem(PREF_KEY)),valid)}
+  catch(_){return sanitizePreferences(null,valid)}
+}
+const byS=new Map(data.map(r=>[r[2],r]));
+const restored=readPreferences(byS);
+let selected=restored.syllable||'ma',tone=1,ctx=null,cached=new Map(),session=null,lastSaved='';
+function savePreferences(){
+  try{
+    const value=JSON.stringify(sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:selected},byS));
+    if(value!==lastSaved){localStorage.setItem(PREF_KEY,value);lastSaved=value}
+  }catch(_){/* Storage may be unavailable; practice still works. */}
+}
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
 const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
 function mark(s,t){let p=s.indexOf('a');if(p<0)p=s.indexOf('e');if(p<0)p=s.indexOf('ou');if(p<0){for(let i=s.length-1;i>=0;i--)if(accents[s[i]]){p=i;break}}return p<0?s:s.slice(0,p)+accents[s[p]][t-1]+s.slice(p+1)}
@@ -149,11 +170,44 @@ function stepSyllable(direction){
   if(playSyllable(target))revealSyllable(target);
 }
 
+// Without a query, practice the selected initial's group. A query narrows the scope.
+function buildGroupSequence(order,rowsByS,current,query){
+  const {key,tone:requested}=parseQuery(query);
+  if(requested===0||requested===5)return [];
+  const initial=rowsByS.get(current)?.[0];
+  const scope=key?order:order.filter(s=>rowsByS.get(s)?.[0]===initial);
+  const chosenTones=key&&requested!==null?[requested]:tones;
+  return scope.flatMap(s=>chosenTones.map(t=>[s,t]));
+}
+function updateGroupControls(){
+  const running=session?.kind==='group';
+  const b=$('groupPlay'),stop=$('groupStop');
+  const label=running?(session.state==='paused'?'Tiếp tục':'Tạm dừng'):(lastQuery?'Luyện kết quả':'Luyện nhóm');
+  if(b.textContent!==label)b.textContent=label;
+  b.dataset.state=running?session.state:'idle';
+  b.disabled=!running&&!practiceOrder.length;
+  const initial=byS.get(selected)?.[0];
+  b.setAttribute('aria-label',running?label+' luyện liên tục':lastQuery?'Luyện liên tục các kết quả tìm kiếm':'Luyện liên tục nhóm '+(initial==='∅'?'không thanh mẫu':initial));
+  stop.hidden=!running;
+}
+function toggleGroup(){
+  if(session?.kind==='group'){
+    if(session.state==='playing')pause();else resume();
+    return;
+  }
+  const query=$('query').value,requested=parseQuery(query).tone;
+  if(requested===0||requested===5){neutralNotice();return}
+  const seq=buildGroupSequence(practiceOrder,byS,selected,query);
+  if(!seq.length){status('Không có âm tiết để luyện.',true);return}
+  play(seq,'group');
+}
+
 function updateView(){
   const groups=groupRows(foundRows);
   const available=initials.filter(i=>groups.has(i));
   practiceOrder=available.flatMap(i=>groups.get(i));
   updateSyllableNav();
+  updateGroupControls();
   viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   $('chartHint').textContent=lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
@@ -193,6 +247,7 @@ function setView(next,explicit=false){
 function render(){
   const value=$('query').value,q=norm(value);
   $('clearQuery').hidden=value.length===0;
+  if(session?.kind==='group'&&value!==session.query){cancel();status('Đã dừng luyện liên tục vì thay đổi tìm kiếm.')}
   if(q===lastQuery)return;
   const wasFiltering=Boolean(lastQuery);
   lastQuery=q;
@@ -232,9 +287,15 @@ function updateDetail(){
     if(oldList){oldList.classList.remove('selected');oldList.setAttribute('aria-pressed','false')}
     if(currentList){currentList.classList.add('selected');currentList.setAttribute('aria-pressed','true')}
     previousSelection=selected;
+    savePreferences();
   }
+  updateGroupControls();
 }
-function status(s,err=false){$('status').textContent=s;$('status').classList.toggle('error',err)}
+function status(s,err=false){
+  const prefix=session?.kind==='group'?'Luyện '+session.position+'/'+session.total+' · ':'';
+  $('status').textContent=prefix+s;
+  $('status').classList.toggle('error',err);
+}
 
 const icons={
   play:'<path d="M7 4.5 20 12 7 19.5Z" fill="currentColor"/>',
@@ -243,6 +304,7 @@ const icons={
 };
 function updatePlaybackButtons(){
   $('player').dataset.playback=session?.state||'idle';
+  updateGroupControls();
   for(const [id,kind,defaultIcon,label] of [['allTones','all','play','Nghe toàn bộ'],['repeat','single','repeat','Nghe lại']]){
     const b=$(id),state=session&&session.kind===kind?session.state:'idle';
     if(b.dataset.state===state)continue;
@@ -410,7 +472,11 @@ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function one(syllable,t,s){
   if(!live(s))return false;
   if(s.state==='paused'&&!await waitPlaying(s))return false;
-  if(selected!==syllable||tone!==t){selected=syllable;tone=t;updateDetail()}
+  if(selected!==syllable||tone!==t){
+    const changed=selected!==syllable;
+    selected=syllable;tone=t;updateDetail();
+    if(changed&&s.kind==='group')revealSyllable(syllable);
+  }
   const display=mark(syllable,t),key=syllable.replace(/ü/g,'v')+t;
   const human=$('source').value==='human',onlyHuman=humanOnly.has(syllable);let ok=false;
   if((human||onlyHuman)&&!missingHuman.has(key)){
@@ -435,8 +501,9 @@ async function play(seq,kind='single'){
   cancel();
   const [first,firstTone]=seq[0];
   selected=first;tone=firstTone;updateDetail();
-  const s={kind,state:'playing',clip:null,waiters:[]};
+  const s={kind,state:'playing',clip:null,waiters:[],position:1,total:seq.length,query:kind==='group'?$('query').value:''};
   session=s;updatePlaybackButtons();
+  if(kind==='group')revealSyllable(selected);
   status('Đang chuẩn bị: '+mark(selected,tone)+' …');
   // Start the first clip in the original tap, before any asynchronous wait, where possible.
   try{getCtx()}catch(_){}
@@ -444,10 +511,12 @@ async function play(seq,kind='single'){
     for(let i=0;i<seq.length;i++){
       if(!live(s))return;
       if(s.state==='paused'&&!await waitPlaying(s))return;
+      s.position=i+1;
       const [syllable,t]=seq[i];
       if(!await one(syllable,t,s)||!live(s))return;
       if(i<seq.length-1)await sleep(320);
     }
+    if(kind==='group'&&live(s))status('Hoàn thành lượt luyện liên tục.');
   }catch(_){
     if(live(s))status('Không phát được âm thanh.',true);
   }finally{
@@ -463,7 +532,8 @@ function toggle(kind){
   play(kind==='all'?tones.map(t=>[s,t]):[[s,tone]],kind);
 }
 
-$('source').value='human';
+$('source').value=restored.source;
+$('speed').value=restored.speed;
 const settings=$('settingsToggle');
 settings.onclick=()=>{
   const expanded=settings.getAttribute('aria-expanded')!=='true';
@@ -495,8 +565,10 @@ $('prevSyllable').onclick=()=>stepSyllable(-1);
 $('nextSyllable').onclick=()=>stepSyllable(1);
 $('allTones').onclick=()=>toggle('all');
 $('repeat').onclick=()=>toggle('single');
-$('source').onchange=()=>{cancel();status('Đã đổi giọng đọc.')};
-$('speed').onchange=()=>session?.clip?.setRate(Number($('speed').value));
+$('groupPlay').onclick=toggleGroup;
+$('groupStop').onclick=()=>{cancel();status('Đã dừng luyện liên tục.')};
+$('source').onchange=()=>{cancel();savePreferences();status('Đã đổi giọng đọc.')};
+$('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));savePreferences()};
 $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',render);
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
@@ -518,6 +590,7 @@ $('print').onclick=()=>window.print();
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.state==='playing')pause()});
 render();updateDetail();updatePlaybackButtons();
+if(restored.syllable)revealSyllable(selected);
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});

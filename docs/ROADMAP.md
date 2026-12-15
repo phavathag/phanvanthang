@@ -22,3 +22,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-27: hiệu ứng sóng loa khi phát, hỗ trợ giảm chuyển động; cần nghiệm thu hiển thị thực tế.
 - UI-28: tài nguyên ảnh và icon tự chứa trong mã nguồn; cần kiểm tra cache/offline thực tế trên thiết bị.
 - UI-29: dọn kho âm thanh có bản lưu trữ, giảm cập nhật DOM và bộ nhớ nhóm giải mã; cần nghiệm thu trình duyệt/offline.
+- UI-30: luyện nghe liên tục theo nhóm/kết quả, lưu tùy chọn cục bộ; kiểm tra hồi quy logic, tiếp tục nghiệm thu trình duyệt và thiết bị thật.
