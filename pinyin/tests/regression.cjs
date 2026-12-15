@@ -1,7 +1,7 @@
 'use strict';
 // Run: node pinyin/tests/regression.cjs
 // Dependency-free checks of the actual source helpers and simulated quiz events.
-function runRegression(app,dataCode,html,sw){
+function runRegression(app,dataCode,html,sw,transfer){
   const w={};new Function('window',dataCode)(w);
   const D=w.PINYIN_DATA,rows=D.rows,order=rows.map(r=>r[2]),byS=new Map(rows.map(r=>[r[2],r]));
   const take=(from,to)=>{
@@ -18,7 +18,7 @@ function runRegression(app,dataCode,html,sw){
   const logic=new Function(accents+'const tones=[1,2,3,4];'+helper+parser+group+quizCode+'return {mark,queryToneForResult,buildGroupSequence,buildPlaybackSequence,buildToneQuiz,recordQuizAnswer};')();
   let count=0;
   const check=(ok,label)=>{if(!ok)throw Error(label);count++};
-  new Function(app);new Function(sw);
+  new Function(app);new Function(sw);new Function(transfer);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
   check(functionTags.length===20,'20 opt-in function buttons without manual syllable arrows');
@@ -714,7 +714,55 @@ function runRegression(app,dataCode,html,sw){
     ${quizCode}
     return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),node:$,failSave(v){saveFails=v},saveAttempts:()=>saveAttempts,finish(ok){const r=resolver;resolver=null;r(ok)}};
   `)(rows,missing);
+  // Exercise the actual transfer controller with deferred permission and clipboard promises.
+  const transportSource=transfer.slice(transfer.indexOf('/* Pinyin device-to-device snapshot transport.'));
+  const transferRig=new Function('source',`
+    const nodes=new Map(),timers=new Map();let serial=0,permission,clipboard,stops=0,ended;
+    function make(){
+      const events=new Map(),cls=new Set();
+      return {value:'',textContent:'',hidden:true,disabled:false,open:false,readyState:0,
+        classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains:k=>cls.has(k)},
+        addEventListener(k,fn){events.set(k,fn)},emit(k){events.get(k)?.()},pause(){},play(){return Promise.resolve()},
+        focus(){this.focused=true},select(){this.selected=true}};
+    }
+    const $=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
+    $('settingsPanel').open=true;$('transferReceive').open=true;
+    const document={getElementById:$,createElement:()=>({getContext:()=>({})}),addEventListener(){},hidden:false};
+    const window={jsQR(){},addEventListener(){}};
+    const navigator={mediaDevices:{getUserMedia(){return new Promise((resolve,reject)=>{permission={resolve,reject}})}},
+      clipboard:{writeText(){return new Promise((resolve,reject)=>{clipboard={resolve,reject}})}}};
+    const setTimeout=fn=>{timers.set(++serial,fn);return serial},clearTimeout=id=>timers.delete(id);
+    new Function('window','document','navigator','setTimeout','clearTimeout',source)(window,document,navigator,setTimeout,clearTimeout);
+    const controller=window.PinyinTransfer.mount({setBusy(v){controller.setBusy(v)}});
+    function grant(){
+      const track={readyState:'live',addEventListener(k,fn){if(k==='ended')ended=fn},stop(){stops++;this.readyState='ended'}};
+      permission.resolve({getTracks:()=>[track],getVideoTracks:()=>[track]});
+    }
+    return {$,timers,grant,deny(){permission.reject(Error('permission denied'))},end(){ended()},stops:()=>stops,
+      camera(){return $('transferCamera').onclick()},copy(){return $('transferCopy').onclick()},resolveCopy(){clipboard.resolve()},
+      rejectCopy(){clipboard.reject(Error('clipboard denied'))},close(){const d=$('settingsPanel');d.open=false;d.emit('close')},
+      reopen(){$('settingsPanel').open=true},busy:v=>controller.setBusy(v)};
+  `)(transportSource);
   return (async()=>{
+    const input=transferRig.$('transferInput'),video=transferRig.$('transferVideo'),camera=transferRig.$('transferCamera'),notice=transferRig.$('transferStatus');
+    input.value='PVT1.R.saved';input.emit('input');
+    let permissionTask=transferRig.camera();
+    check(input.value==='PVT1.R.saved'&&input.disabled&&camera.textContent==='Dừng camera','camera request preserves pasted code and locks editing');
+    transferRig.deny();await permissionTask;
+    check(input.value==='PVT1.R.saved'&&!input.disabled&&!transferRig.$('transferImport').disabled&&notice.classList.contains('error'),'denied permission preserves importable code');
+    permissionTask=transferRig.camera();await transferRig.camera();transferRig.grant();await permissionTask;
+    check(video.hidden&&transferRig.stops()===1&&!input.disabled&&input.value==='PVT1.R.saved','cancelled permission stops late stream and retains code');
+    permissionTask=transferRig.camera();transferRig.grant();await permissionTask;
+    check(!video.hidden&&transferRig.timers.size===1&&input.disabled,'active camera starts scan loop');
+    transferRig.end();
+    check(video.hidden&&!input.disabled&&!transferRig.timers.size&&transferRig.stops()===2&&notice.classList.contains('error')&&input.value==='PVT1.R.saved','ended camera releases stream and restores import controls');
+    const output=transferRig.$('transferOutput');output.value='PVT1.R.copy';
+    let copyTask=transferRig.copy();transferRig.close();transferRig.reopen();transferRig.resolveCopy();await copyTask;
+    check(!notice.textContent&&!output.value,'late clipboard success cannot resurrect a cleared notice');
+    output.value='PVT1.R.new';copyTask=transferRig.copy();transferRig.rejectCopy();await copyTask;
+    check(output.focused&&output.selected&&notice.textContent.includes('Đã chọn mã'),'current clipboard failure offers manual selection');
+    copyTask=transferRig.copy();transferRig.busy(true);transferRig.busy(false);const oldNotice=notice.textContent;transferRig.resolveCopy();await copyTask;
+    check(notice.textContent===oldNotice,'late clipboard result cannot overwrite transfer operation feedback');
     importRig.$('source').value='human';importRig.$('speed').value='0.8';importRig.$('query').value='ma';importRig.$('practiceOrderMode').value='ordered';
     const originalImportState=JSON.stringify(importRig.state()),originalKeys=[...importRig.favorites].join(),originalStored=JSON.stringify(importRig.stored());
     const backupText=JSON.stringify(partial);
@@ -1034,5 +1082,5 @@ module.exports=runRegression;
 if(typeof require!=='undefined'&&require.main===module){
   const fs=require('node:fs'),path=require('node:path');
   const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
-  runRegression(read('app.js'),read('data.js'),read('index.html'),read('sw.js')).then(n=>console.log(n+' checks passed')).catch(err=>{console.error(err);process.exitCode=1});
+  runRegression(read('app.js'),read('data.js'),read('index.html'),read('sw.js'),read('transfer.js')).then(n=>console.log(n+' checks passed')).catch(err=>{console.error(err);process.exitCode=1});
 }

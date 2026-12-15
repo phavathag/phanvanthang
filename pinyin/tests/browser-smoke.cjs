@@ -771,6 +771,17 @@ async function main(){
     assert.deepEqual(transferCheck.doc.preferences,backupV4.preferences,'transfer code includes entire current preferences');
     assert.deepEqual(transferCheck.doc.state,backupV4.state,'transfer code includes full workspace');
     assert(transferCheck.image&&transferCheck.raw&&transferCheck.parts>1&&transferCheck.assembled&&transferCheck.rejected&&transferCheck.mixed,'QR image decode, raw encoding, multipart assembly, mixed and invalid rejection');
+    const cameraDenied=await evaluate(async()=>{
+      const details=document.querySelector('#transferReceive'),input=document.querySelector('#transferInput'),camera=document.querySelector('#transferCamera'),notice=document.querySelector('#transferStatus');
+      details.open=true;input.value=document.querySelector('#transferOutput').value;input.dispatchEvent(new Event('input'));
+      const code=input.value,devices=navigator.mediaDevices,original=devices.getUserMedia;
+      try{
+        devices.getUserMedia=()=>Promise.reject(new DOMException('Test denied','NotAllowedError'));
+        await camera.onclick();
+        return {preserved:input.value===code,editable:!input.disabled,importable:!document.querySelector('#transferImport').disabled,error:notice.classList.contains('error'),hidden:document.querySelector('#transferVideo').hidden};
+      }finally{devices.getUserMedia=original}
+    });
+    assert.deepEqual(cameraDenied,{preserved:true,editable:true,importable:true,error:true,hidden:true},'camera permission rejection does not erase pasted backup code');
     await evaluate(()=>{document.querySelector('#transferReceive').open=true;const input=document.querySelector('#transferInput');input.value='PVT1.R.invalid';input.dispatchEvent(new Event('input'));document.querySelector('#transferImport').click()});
     await until(()=>evaluate(()=>document.querySelector('#transferStatus').classList.contains('error')&&!document.querySelector('#transferImport').disabled),'invalid code rejected without changing data');
     assert(await evaluate(()=>{const n=document.querySelector('#transferStatus');return !n.classList.contains('success')&&getComputedStyle(n).color==='rgb(179, 38, 30)'}),'invalid transfer has red notice without stale success');

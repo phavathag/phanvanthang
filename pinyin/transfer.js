@@ -1,4 +1,4 @@
-/* pvt-release:ui-112 */
+/* pvt-release:ui-113 */
 /* Vendored QR Code Generator 2.0.4 (MIT), jsQR 1.4.0 (Apache-2.0). See QR-LICENSES.txt. */
 //---------------------------------------------------------------------
 //
@@ -12515,7 +12515,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     const $=id=>document.getElementById(id),rec=receiver();
     const output=$('transferOutput'),input=$('transferInput'),video=$('transferVideo'),canvas=$('transferQR');
     const capture=document.createElement('canvas'),ctx=capture.getContext('2d',{willReadFrequently:true});
-    let sending=[],index=0,stream=null,requesting=false,cameraEpoch=0,timer=null,busy=false,partial=false;
+    let sending=[],index=0,stream=null,requesting=false,cameraEpoch=0,copyEpoch=0,timer=null,busy=false,partial=false;
     function notice(text,error=false,success=false){
       const el=$('transferStatus');el.textContent=text;
       el.classList.toggle('error',error);
@@ -12559,7 +12559,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       controls();return progress;
     }
     function clearSend(){
-      sending=[];index=0;output.value='';canvas.width=canvas.height=0;showFrame();
+      copyEpoch++;sending=[];index=0;output.value='';canvas.width=canvas.height=0;showFrame();
     }
     function clearReceive(){
       stopCamera();rec.reset();partial=false;input.value='';controls();
@@ -12586,12 +12586,19 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
       if(!navigator.mediaDevices?.getUserMedia||typeof root.jsQR!=='function'){
         notice('Trình duyệt không hỗ trợ quét camera. Hãy sao chép mã sao lưu.',true);return
       }
-      if(!partial)input.value='';
+      // Keep a pasted backup until a valid QR frame actually replaces it.
       const epoch=++cameraEpoch;requesting=true;controls();
       try{
         const received=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
         if(epoch!==cameraEpoch||busy||!$('settingsPanel').open||document.hidden){for(const track of received.getTracks())track.stop();return}
         stream=received;requesting=false;video.srcObject=stream;video.hidden=false;
+        const ended=()=>{
+          if(epoch!==cameraEpoch||stream!==received)return;
+          stopCamera();notice('Camera đã bị ngắt. Có thể mở lại camera hoặc nhập mã sao lưu.',true);
+        };
+        const tracks=received.getVideoTracks();
+        for(const track of tracks)track.addEventListener('ended',ended,{once:true});
+        if(!tracks.length||tracks.every(track=>track.readyState==='ended')){ended();return}
         await video.play();
         if(epoch!==cameraEpoch)return;
         controls();notice('Hướng camera về mã QR Pinyin trên thiết bị gửi.');scan(epoch);
@@ -12610,8 +12617,10 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     };
     $('transferCopy').onclick=async()=>{
       if(busy||!output.value)return;
-      try{await navigator.clipboard.writeText(output.value);notice('Đã sao chép mã sao lưu.',false,true)}
-      catch(_){output.focus();output.select();notice('Đã chọn mã. Hãy dùng lệnh Sao chép của thiết bị.')}
+      const code=output.value,epoch=++copyEpoch;
+      const current=()=>epoch===copyEpoch&&!busy&&$('settingsPanel').open&&output.value===code;
+      try{await navigator.clipboard.writeText(code);if(current())notice('Đã sao chép mã sao lưu.',false,true)}
+      catch(_){if(current()){output.focus();output.select();notice('Đã chọn mã. Hãy dùng lệnh Sao chép của thiết bị.')}}
     };
     $('transferPrev').onclick=()=>{if(!busy&&index>0){index--;showFrame()}};
     $('transferNext').onclick=()=>{if(!busy&&index<sending.length-1){index++;showFrame()}};
@@ -12633,7 +12642,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
     window.addEventListener('pagehide',stopCamera);
     controls();
-    return {setBusy(value){busy=value;if(value)stopCamera();controls()},stopCamera};
+    return {setBusy(value){busy=value;if(value){copyEpoch++;stopCamera()}controls()},stopCamera};
   }
   root.PinyinTransfer={encode,decode,frames,receiver,qrMatrix,drawQR,mount};
 })(window);
