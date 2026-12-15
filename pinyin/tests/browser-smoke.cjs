@@ -413,6 +413,16 @@ async function main(){
     await evaluate(()=>{const source=document.querySelector('#source');source.value='offline';source.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#toneGrid button[data-tone="3"]').click()});
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'&&document.querySelector('#status').hidden&&document.querySelector('#status').getBoundingClientRect().height===0),'real machine clip ended',40000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='human';source.dispatchEvent(new Event('change',{bubbles:true}))});
+    const retainedTones=await evaluate(()=>{
+      const grid=document.querySelector('#toneGrid'),buttons=[...grid.querySelectorAll('button')],old=selected,oldTone=tone,query=document.querySelector('#query'),oldQuery=query.value;
+      // Keep the focus on a real tone control while switching to another visible syllable.
+      query.value='';render();buttons[2].focus();
+      selected='ni';tone=3;updateDetail();
+      const current=[...grid.querySelectorAll('button')],result={same:current.every((button,i)=>button===buttons[i]),focus:document.activeElement===buttons[2],label:buttons[2].querySelector('strong').textContent,aria:buttons[2].getAttribute('aria-label')};
+      selected=old;tone=oldTone;query.value=oldQuery;render(true);query.blur();buttons[2].blur();
+      return result;
+    });
+    assert.deepEqual(retainedTones,{same:true,focus:true,label:'nǐ',aria:'Nghe nǐ (thanh 3)'},'switching syllables preserves four tone controls, focus and labels');
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
     assert.deepEqual(selectedStyles[0],['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(25, 103, 210)'],'list selection uses sky blue');
     assert.deepEqual(selectedStyles[1],['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(25, 103, 210)'],'tone selection uses sky blue');

@@ -206,12 +206,13 @@ function runRegression(app,dataCode,html,sw,transfer){
     function setTimeout(fn){noticeTimers.set(++noticeSerial,fn);return noticeSerial}
     function clearTimeout(id){noticeTimers.delete(id)}
     const allInitialGroups=new Map(data.map(r=>[r[0],true]));
-    const events=[],nodes=new Map();
-    function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},setAttribute(k,v){this.attrs[k]=v}}}
+    const events=[],nodes=new Map();let attributeWrites=0,toneBuilds=0;
+    function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},getAttribute(k){return this.attrs[k]??null},setAttribute(k,v){attributeWrites++;this.attrs[k]=v}}}
     const $=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
     const viewSelect=$('viewSelect'),toneGrid=$('toneGrid'),normalized=new Map(data.map(r=>[r[2],norm(r[2])]));
-    const toneNodes=tones.map(t=>Object.assign(make(),{dataset:{tone:String(t)}}));
-    toneGrid.querySelectorAll=()=>toneGrid.innerHTML?toneNodes:[];
+    let toneNodes=[],toneMarkup='';
+    Object.defineProperty(toneGrid,'innerHTML',{get(){return toneMarkup},set(value){toneMarkup=value;toneBuilds++;toneNodes=value?tones.map(t=>{const strong={textContent:''},style=new Map();return Object.assign(make(),{dataset:{tone:String(t)},querySelector:()=>strong,style:{getPropertyValue:k=>style.get(k)||'',setProperty:(k,v)=>style.set(k,v)}})}):[]}});
+    toneGrid.querySelectorAll=()=>toneNodes;
     $('status').hidden=true;
     const document={body:make()};
     const cells=data.map(r=>({key:norm(r[2]),cell:Object.assign(make(),{dataset:{cell:r[2]}}),button:make()}));
@@ -231,7 +232,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     function sleep(){return Promise.resolve()}function neutralNotice(){events.push('neutral')}
     render();
     return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;initialFilter='';render(true)},filter:changeInitialFilter,order:()=>practiceOrder.slice(),initial:()=>initialFilter,manual:()=>manualView,mode:()=>favoritesOnly?'favorites':view,viewUpdates:()=>viewUpdates,matrix(){favoritesOnly=false;view='matrix';initialFilter='';render(true)},click(s){return playSyllable(s)},play,events,
-      session:()=>session,addSaved(k){favorites.add(k);refreshFavoriteDisplay()},removeSaved(k){favorites.delete(k);refreshFavoriteDisplay()}};
+      session:()=>session,toneNodes:()=>toneNodes,toneBuilds:()=>toneBuilds,attributeWrites:()=>attributeWrites,redraw:()=>render(true),addSaved(k){favorites.add(k);refreshFavoriteDisplay()},removeSaved(k){favorites.delete(k);refreshFavoriteDisplay()}};
   `)(rows,byS);
   // Deterministic lifecycle tests run the actual notice function.
   const noticeRig=new Function(`
@@ -295,6 +296,10 @@ function runRegression(app,dataCode,html,sw,transfer){
   startupRig.saved(false);
   startupRig.click('ma');check(startupRig.state().selected==='ma'&&startupRig.state().tone===3&&!startupRig.state().hidden&&startupRig.state().large==='mǎ','first click reveals exact marked tone');
   check(startupRig.state().activeTones.join()==='3'&&startupRig.state().marked==='true'&&startupRig.state().lastStudied==='ma'&&startupRig.events.includes('heard:ma3'),'first click exact star, sound and persisted position');
+  const initialToneNodes=startupRig.toneNodes(),initialToneBuilds=startupRig.toneBuilds();
+  const beforeRedraw=startupRig.attributeWrites();startupRig.redraw();
+  check(startupRig.toneNodes()===initialToneNodes&&startupRig.toneBuilds()===initialToneBuilds,'same selection keeps tone controls intact');
+  check(startupRig.attributeWrites()===beforeRedraw,'unchanged detail does not repeat ARIA writes');
   const running=startupRig.session();
   startupRig.query('mǎ');
   check(startupRig.session()===running&&startupRig.state().tone===3,'equivalent marked query does not cancel');
@@ -481,9 +486,9 @@ function runRegression(app,dataCode,html,sw,transfer){
   `)(byS);
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
-    let raw=globalThis.JSON.stringify({favorites:['ma:3']}),fail=false,refreshes=0,reads=0,parses=0;
+    let raw=globalThis.JSON.stringify({favorites:['ma:3']}),fail=false,refreshes=0,reads=0,parses=0,writes=0;
     const JSON={stringify:globalThis.JSON.stringify,parse(v){parses++;return globalThis.JSON.parse(v)}};
-    const localStorage={getItem(){reads++;return raw},setItem(k,v){if(fail)throw Error('quota');raw=v}};
+    const localStorage={getItem(){reads++;return raw},setItem(k,v){if(fail)throw Error('quota');writes++;raw=v}};
     let quiz=null,session=null,preferredPlayScope='all';
     const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'',classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
     $('source').value='human';$('speed').value='1';$('practiceOrderMode').value='ordered';
@@ -500,7 +505,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     ${take('let storedFavoriteRaw,','const BACKUP_KIND=')}
     ${take('function settingsSaveNotice(','settings.onclick=')}
     return {syncStoredFavorites,savePreferences,settingsSaveNotice,notice:()=>$('settingsSaveStatus'),favorites,pendingFavorites,
-      external(keys){raw=JSON.stringify({favorites:keys})},raw(v){raw=v},counts:()=>({reads,parses}),
+      external(keys){raw=JSON.stringify({favorites:keys})},raw(v){raw=v},counts:()=>({reads,parses,writes}),snapshot:()=>storedFavoriteSnapshot,
       add(key){favorites.add(key);pendingFavorites.set(key,true)},
       remove(key){favorites.delete(key);pendingFavorites.set(key,false)},
       fail(v){fail=v},read(){return JSON.parse(raw).favorites},record(){return globalThis.JSON.parse(raw)},settings(v){$('practiceOrderMode').value=v.practiceOrder;preferredPlayScope=v.playScope;pendingStudySettings.add('practiceOrder');pendingStudySettings.add('playScope')},field(k,v){$(k).value=v;pendingStudySettings.add(k)},fields:()=>({source:$('source').value,speed:$('speed').value,...currentStudySettings()}),pendingStudySettings,refreshes:()=>refreshes};
@@ -532,6 +537,8 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(storageRig.counts().parses===cachedParse,'unchanged storage is not repeatedly parsed');
   const beforeSave=storageRig.counts();
   check(storageRig.savePreferences()&&storageRig.counts().reads===beforeSave.reads+1&&storageRig.counts().parses===beforeSave.parses,'save uses single reconciled snapshot');
+  const unchangedSnapshot=storageRig.snapshot(),beforeNoop=storageRig.counts();
+  check(storageRig.savePreferences()&&storageRig.snapshot()===unchangedSnapshot&&storageRig.counts().writes===beforeNoop.writes,'identical save neither writes storage nor rebuilds favorite snapshot');
   storageRig.raw('{invalid');
   check(!storageRig.syncStoredFavorites()&&storageRig.favorites.has('ma:3'),'malformed storage never wipes current favorites');
   const malformed=storageRig.counts().parses;
@@ -708,7 +715,7 @@ function runRegression(app,dataCode,html,sw,transfer){
   const animationRig=new Function(`
     const tones=[1,2,3,4],practiceOrder=['ma','ni'],favorites=new Set(),viewSelect={options:[{},{},{}]};
     let selected='ma',tone=3,canceled=0;
-    const button={dataset:{},setAttribute(k,v){this[k]=v}};
+    const button={dataset:{},disabled:false,getAttribute(k){return this[k]??null},setAttribute(k,v){this[k]=v}};
     const $=()=>button;
     const favoriteKey=(s,t)=>s+':'+t,allowedTones=()=>tones,mark=(s,t)=>s+t;
     ${take('let favoriteAnimation=null;','function toggleFavorite()')}

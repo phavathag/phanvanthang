@@ -1,4 +1,4 @@
-/* pvt-release:ui-121 */
+/* pvt-release:ui-122 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -127,7 +127,11 @@ function syncStoredFavorites(raw){
     syncStudySettings(storedRecord);
     const incoming=pendingFavorites.size?new Set(snapshot):snapshot;
     for(const [key,present] of pendingFavorites){if(present)incoming.add(key);else incoming.delete(key)}
-    if(incoming.size===favorites.size&&[...incoming].every(k=>favorites.has(k)))return false;
+    if(incoming.size===favorites.size){
+      let same=true;
+      for(const key of incoming)if(!favorites.has(key)){same=false;break}
+      if(same)return false;
+    }
     favorites.clear();for(const k of incoming)favorites.add(k);
     return true;
   }catch(_){return false}
@@ -142,8 +146,10 @@ function savePreferences(){
     const record=activeRestoreId?{...base,restoreId:activeRestoreId,workspace:quiz?storedRecord?.workspace:snapshotWorkspace(),
       recovery:storedRecord?.recovery||null}:base;
     const value=JSON.stringify(record);
-    if(value!==raw)localStorage.setItem(PREF_KEY,value);
-    storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);storedRecord=record;
+    if(value!==raw){
+      localStorage.setItem(PREF_KEY,value);
+      storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);storedRecord=record;
+    }
     const savedSettings=pendingStudySettings.size>0;
     pendingFavorites.clear();pendingStudySettings.clear();
     if(savedSettings)showSettingsSaveStatus('Đã lưu cài đặt trên thiết bị.');
@@ -683,11 +689,12 @@ function updateFavoriteControls(){
     stopFavoriteAnimation();
     toggle.dataset.favoriteKey=key;
   }
-  toggle.disabled=!available;
-  toggle.setAttribute('aria-pressed',String(marked));
+  if(toggle.disabled===available)toggle.disabled=!available;
+  const pressed=String(marked);
+  if(toggle.getAttribute('aria-pressed')!==pressed)toggle.setAttribute('aria-pressed',pressed);
   const label=available?(marked?'Bỏ đánh dấu âm khó: ':'Đánh dấu âm khó: ')+mark(selected,tone)+' (thanh '+tone+')':'Đánh dấu âm khó';
-  toggle.setAttribute('aria-label',label);
-  toggle.title=label;
+  if(toggle.getAttribute('aria-label')!==label)toggle.setAttribute('aria-label',label);
+  if(toggle.title!==label)toggle.title=label;
   const countLabel='Âm khó ('+favorites.size+')';
   if(viewSelect.options[2].textContent!==countLabel)viewSelect.options[2].textContent=countLabel;
   const favoriteTab=$('workspaceFavoriteTab');
@@ -970,21 +977,29 @@ function updateDetail(){
   const label=available?mark(selected,tone):'',description=available?(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]):'';
   if(large.textContent!==label)large.textContent=label;
   if(decomp.textContent!==description)decomp.textContent=description;
-  // Rebuild tone buttons only when the syllable changes, retaining keyboard focus on tone changes.
+  // Keep the four native controls alive while switching syllables, including
+  // automatic group playback. Update their labels instead of rebuilding DOM.
   const toneLabels=available?selected:null;
   if(renderedSyllable!==toneLabels){
-    toneGrid.innerHTML=available?tones.map(t=>{
-      const s=mark(selected,t);
+    if(!available)toneGrid.innerHTML='';
+    else{
+      if(renderedSyllable===null)toneGrid.innerHTML=tones.map(t=>'<button type="button" data-tone="'+t+'"><span class="tone-playback-icon" aria-hidden="true"></span><strong></strong></button>').join('');
       const units=Math.max(1.6,selected.length*.70+.4).toFixed(2);
-      return '<button type="button" data-tone="'+t+'" style="--tone-label-units:'+units+'" aria-label="Nghe '+s+' (thanh '+t+')"><span class="tone-playback-icon" aria-hidden="true"></span><strong>'+s+'</strong></button>';
-    }).join(''):'';
+      for(const b of toneGrid.querySelectorAll('button[data-tone]')){
+        const t=Number(b.dataset.tone),s=mark(selected,t);
+        if(b.style.getPropertyValue('--tone-label-units')!==units)b.style.setProperty('--tone-label-units',units);
+        b.querySelector('strong').textContent=s;
+        b.setAttribute('aria-label','Nghe '+s+' (thanh '+t+')');
+      }
+    }
     renderedSyllable=toneLabels;
   }
   const permitted=available?allowedTones(selected):[];
   toneGrid.querySelectorAll('button[data-tone]').forEach(b=>{
-    const t=Number(b.dataset.tone),enabled=permitted.includes(t),active=enabled&&t===tone;
-    b.disabled=!enabled;
-    b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+    const t=Number(b.dataset.tone),enabled=permitted.includes(t),active=enabled&&t===tone,pressed=String(active);
+    if(b.disabled===enabled)b.disabled=!enabled;
+    if(b.classList.contains('active')!==active)b.classList.toggle('active',active);
+    if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);
   });
   const matrixSelection=available?selected:null;
   if(previousSelection!==matrixSelection){
