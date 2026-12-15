@@ -463,7 +463,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   body { font-size:var(--type-body); }
   .status,.settings-hint,.settings-save-status,.backup-info { font-size:var(--type-sm); line-height:1.5; }
   .label { font-size:var(--type-sm); }
-  .search,.control:not(.function-button),.settings-card,.chart-card,.player { border-color:#c9cec3; }
+  .settings-card,.chart-card,.player { border-color:#c9cec3; }
   .search,.view-select,.group-jump,.label select,.actions .play-scope { font-size:max(1rem,var(--type-ui)); }
   .group-title { line-height:1.4; }
   .settings-card h3 { color:var(--accent-dark); }
