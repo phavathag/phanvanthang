@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-94 - Nhãn lọc nhóm gọn trên màn hình nhỏ
+- UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) và rút gọn nhãn nhóm thành dạng “Không thanh mẫu (12)”, giữ số âm tiết, cỡ chữ và vùng chạm. UI-93 Actions 49573404996: 10.233 kiểm tra logic/cache đạt, Chromium báo nhãn nhóm rộng 270px nhưng chỉ có 244px ở 320×568. Sửa nhãn thực tế và cập nhật fixture kiểm tra độ vừa; tăng phiên bản cache đồng bộ. Chưa xác nhận CI UI-94.
+
 ## UI-93 - Pinyin Learning Workspace
 - UI-93 · Pinyin Learning Workspace: thay đổi cấu trúc riêng trang Pinyin trên nền UI-92. Desktop rộng có ba vùng Khám phá (tìm và lọc nhóm), Âm tiết đang học (âm lớn, sao và bốn thanh), Luyện nghe (phạm vi, Nghe/Tạm dừng, tiến độ). Tablet chia hai cột học/điều khiển; mobile xếp dọc, Cài đặt chuyển lên header, landscape giữ bảng bên cạnh khi đủ rộng. Ba nút Bảng/Danh sách/Âm khó thay select hiển thị; dùng lại state và handler cũ, đồng bộ số âm khó và aria-pressed. Kiểm tra luôn truy cập được từ toolbar kể cả chưa chọn âm. Không thêm lại mũi tên, dòng trạng thái phát âm thường lệ hoặc nút Dừng. Giữ dữ liệu, màu bảng, audio, logic học, schema sao lưu/QR và bản in A4; chỉ thay điều hướng hiển thị, CSS và đồng bộ version shell. Bổ sung kiểm thử tab và hình học ba vùng trên 10 viewport; CI/trình duyệt thiết bị thật chưa xác nhận tại thời điểm commit.
 

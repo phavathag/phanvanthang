@@ -1,4 +1,4 @@
-/* pvt-release:ui-93 */
+/* pvt-release:ui-94 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -681,7 +681,7 @@ function updateGroupJump(jump,view,saved,available,groups,current=''){
   const oldChoices=Array.from(jump.options,o=>o.value);
   if(oldChoices.length!==choices.length||choices.some((i,n)=>i!==oldChoices[n])){
     jump.replaceChildren(new Option('Tất cả thanh mẫu',''),...choices.slice(1).map(i=>
-      new Option((i==='∅'?'Không thanh mẫu':i)+' · '+groups.get(i).length+' âm tiết',i)));
+      new Option((i==='∅'?'Không thanh mẫu':i)+' ('+groups.get(i).length+')',i)));
   }
   jump.value=show&&available.includes(current)?current:'';
 }

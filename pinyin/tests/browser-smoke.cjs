@@ -437,9 +437,9 @@ async function main(){
         try{
           group.hidden=false;
           // Exercise realistic longest labels in the narrow layout, including the no-initial group and all saved tones.
-          group.replaceChildren(new Option('Tất cả thanh mẫu',''),new Option('Không thanh mẫu · 12 âm tiết','zero'));
+          group.replaceChildren(new Option('Tất cả thanh mẫu',''),new Option('Không thanh mẫu (12)','zero'));
           group.value='zero';
-          const labels={groupJump:['Không thanh mẫu · 12 âm tiết','Tất cả thanh mẫu'],playScope:['Thanh hiện tại','Thanh đã lưu','Luyện kết quả']};
+          const labels={groupJump:['Không thanh mẫu (12)','Tất cả thanh mẫu'],playScope:['Thanh hiện tại','Thanh đã lưu','Luyện kết quả']};
           const measurements=Object.entries(labels).map(([id,list])=>{
             const el=document.getElementById(id),c=getComputedStyle(el);
             ctx.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;

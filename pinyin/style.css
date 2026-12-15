@@ -1,4 +1,4 @@
-/* pvt-release:ui-93 */
+/* pvt-release:ui-94 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -505,7 +505,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .chart-toolbar .quiz-open { grid-column:-2/-1; }
 }
 
-/* UI-93: role-colored selects, fluid controls and stable field feedback.
+/* UI-94: role-colored selects, fluid controls and stable field feedback.
    Scope to screen to preserve the dedicated print layout. */
 @media screen {
   :root {
@@ -601,7 +601,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 
 
-/* UI-93 — Modern Study Workspace. Retain the learning palette and exact print sheet. */
+/* UI-94 — Modern Study Workspace. Retain the learning palette and exact print sheet. */
 @media screen {
   :root {
     --ink:#243447; --muted:#526477; --accent:#17675f; --accent-dark:#17675f;
