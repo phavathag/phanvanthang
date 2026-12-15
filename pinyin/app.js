@@ -1,4 +1,4 @@
-/* pvt-release:ui-43 */
+/* pvt-release:ui-44 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -391,6 +391,19 @@ function refreshFavoriteDisplay(){
   if(favoritesOnly){if(session&&session.kind!=='quiz')cancel();render(true)}
   else updateFavoriteControls();
 }
+function updateGroupJump(jump,view,saved,available,groupItems){
+  const show=view==='list'&&!saved&&available.length>=2;
+  jump.hidden=!show;
+  jump.disabled=!show;
+  jump.replaceChildren(new Option('Đến nhóm thanh mẫu',''));
+  if(show){
+    for(const i of available){
+      const title=i==='∅'?'Không thanh mẫu':i;
+      jump.appendChild(new Option(title+' · '+groupItems.get(i).length+' âm tiết',i));
+    }
+  }
+  jump.value='';
+}
 function updateView(){
   const groups=groupRows(foundRows);
   const available=initials.filter(i=>groups.has(i));
@@ -410,15 +423,11 @@ function updateView(){
   list.hidden=view!=='list'||foundRows.length===0;
   $('empty').hidden=foundRows.length!==0;
   $('empty').textContent=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
-  const jump=$('groupJump');
-  jump.hidden=true;
+  updateGroupJump($('groupJump'),view,favoritesOnly,available,groupItems);
   listButtons.clear();
   previousListKey=null;
   if(view==='list'){
     const titleOf=i=>i==='∅'?'Không thanh mẫu':i;
-    jump.replaceChildren(new Option('Đến nhóm thanh mẫu',''),...available.map(i=>new Option(titleOf(i)+' · '+groupItems.get(i).length+(favoritesOnly?' âm khó':' âm tiết'),i)));
-    jump.value='';
-    jump.hidden=available.length<2;
     list.innerHTML=available.map(i=>{
       const title=titleOf(i);
       return '<section class="syllable-group" data-initial="'+i+'"><h2 class="group-title" tabindex="-1">'+title+'</h2><div class="group-grid">'+groupItems.get(i).map(item=>{
@@ -921,7 +930,7 @@ settings.onclick=()=>{
 };
 $('groupJump').onchange=()=>{
   const jump=$('groupJump'),initial=jump.value;
-  if(!initial||view!=='list')return;
+  if(!initial||view!=='list'||favoritesOnly||jump.disabled)return;
   jump.value='';
   const group=Array.from($('mobileMatches').querySelectorAll('[data-initial]')).find(g=>g.dataset.initial===initial);
   if(!group)return;

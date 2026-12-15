@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - bỏ nhảy nhóm trong Âm khó (2026-12-15)
+- UI-44: bỏ mục Đến nhóm thanh mẫu trong Âm khó, ẩn và khóa điều khiển, không tạo danh sách nhóm cho mục này; giữ nguyên điều hướng nhóm trong Danh sách thường khi có ít nhất hai nhóm. Không thay đổi dữ liệu, trình phát hoặc bản in. 9929 kiểm tra hồi quy logic/mô phỏng đạt; chưa nghiệm thu trực quan trên thiết bị thật.
+
 ## Pinyin - bỏ bộ đếm vị trí (2026-12-15)
 - UI-43: bỏ bộ đếm vị trí dạng 54 / 411 khỏi trình phát, xóa HTML/JS/CSS tương ứng. Giữ ngôi sao Âm khó, nút trước/sau, bộ đếm tiến độ phiên luyện và bài kiểm tra, dữ liệu 411 âm tiết. 9924 kiểm tra hồi quy logic/mô phỏng đạt; chưa nghiệm thu trực quan trên thiết bị thật.
 
