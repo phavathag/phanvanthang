@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - phát/tạm dừng/tiếp tục (2026-12-15)
+- Bỏ nút Dừng riêng; hai nút nghe đổi biểu tượng và nhãn theo trạng thái.
+- Tiếp tục đúng vị trí của MP3 người thật và clip giọng máy; giữ chuỗi bốn thanh đang nghe.
+
 ## Pinyin - bảng màu chàm dịu (2026-12-15)
 - Phối nền trắng ngà, xanh chàm, xám xanh; thay hàng tiêu đề tối bằng nền chàm nhạt và chữ đậm.
 - Phân biệt ô trống, hàng xen kẽ, kết quả tìm kiếm và ô đang chọn; kiểm tra tỷ lệ tương phản các trạng thái chữ.

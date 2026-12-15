@@ -3,7 +3,7 @@
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
 const $=id=>document.getElementById(id),initials=['∅','b','p','m','f','d','t','n','l','g','k','h','j','q','x','z','c','s','zh','ch','sh','r'],finals=['-i','a','ai','an','ang','ao','e','ei','en','eng','er','i','ia','ian','iang','iao','ie','in','ing','io','iong','iou','o','ong','ou','u','ua','uai','uan','uang','uei','uen','ueng','uo','ü','üan','üe','ün'];
 const accents={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
-const byS=new Map(data.map(r=>[r[2],r]));let selected='ma',tone=1,run=0,activeMedia=null,activeNode=null,ctx=null,cached=new Map(),pendingCancel=null;
+const byS=new Map(data.map(r=>[r[2],r]));let selected='ma',tone=1,ctx=null,cached=new Map(),session=null;
 function mark(s,t){let p=s.indexOf('a');if(p<0)p=s.indexOf('e');if(p<0)p=s.indexOf('ou');if(p<0){for(let i=s.length-1;i>=0;i--)if(accents[s[i]]){p=i;break}}return p<0?s:s.slice(0,p)+accents[s[p]][t-1]+s.slice(p+1)}
 function norm(s){return s.toLowerCase().replace(/u:/g,'ü').replace(/v/g,'ü').normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g,'').normalize('NFC').replace(/[1-5]/g,'').trim()}
 // Build the full matrix once; search changes classes, not table markup.
@@ -86,9 +86,82 @@ function updateDetail(){
   });
 }
 function status(s,err=false){$('status').textContent=s;$('status').classList.toggle('error',err)}
-function cancel(){run++;if(pendingCancel){const f=pendingCancel;pendingCancel=null;f()}if(activeMedia){activeMedia.pause();activeMedia.removeAttribute('src');activeMedia.load();activeMedia=null}if(activeNode){try{activeNode.stop()}catch(e){}activeNode=null}}
-function getCtx(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Trình duyệt không hỗ trợ Web Audio');ctx=new C()}if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}
-function humanClip(url,token){return new Promise(resolve=>{if(token!==run)return resolve(false);let a=new Audio();activeMedia=a;let settled=false;const done=ok=>{if(settled)return;settled=true;clearTimeout(timer);a.onended=a.onerror=null;if(pendingCancel===abort)pendingCancel=null;if(activeMedia===a){if(!ok){a.pause();a.removeAttribute('src');a.load()}activeMedia=null}resolve(ok)};const abort=()=>done(false);pendingCancel=abort;let timer=setTimeout(()=>done(false),4500);a.onended=()=>done(true);a.onerror=()=>done(false);a.playbackRate=Number($('speed').value);a.preservesPitch=true;a.src=url;a.play().then(()=>{if(settled)return;clearTimeout(timer);timer=setTimeout(()=>done(false),12000)}).catch(()=>done(false))})}
+
+const icons={
+  play:'<path d="M7 4.5 20 12 7 19.5Z" fill="currentColor"/>',
+  pause:'<rect x="6" y="4" width="4.5" height="16" rx="1" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1" fill="currentColor"/>',
+  repeat:'<path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+function updatePlaybackButtons(){
+  for(const [id,kind,defaultIcon,label] of [['allTones','all','play','Cả 4 thanh'],['repeat','single','repeat','Nghe lại']]){
+    const b=$(id),state=session&&session.kind===kind?session.state:'idle';
+    const icon=state==='playing'?'pause':state==='paused'?'play':defaultIcon;
+    const text=state==='playing'?'Tạm dừng':state==='paused'?'Tiếp tục':label;
+    b.dataset.state=state;
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg><span>'+text+'</span>';
+    b.setAttribute('aria-label',state==='idle'?(kind==='all'?'Nghe cả 4 thanh':'Nghe lại âm tiết'):text+' phát âm');
+  }
+}
+function live(s){return session===s}
+function wake(s){for(const f of s.waiters.splice(0))f()}
+async function waitPlaying(s){
+  while(live(s)&&s.state==='paused')await new Promise(resolve=>s.waiters.push(resolve));
+  return live(s);
+}
+function cancel(){
+  const s=session;
+  session=null;
+  if(s){s.clip?.cancel();wake(s)}
+  updatePlaybackButtons();
+}
+function pause(){
+  const s=session;if(!s||s.state!=='playing')return;
+  s.state='paused';s.clip?.pause();updatePlaybackButtons();status('Đã tạm dừng.');
+}
+function resume(){
+  const s=session;if(!s||s.state!=='paused')return;
+  s.state='playing';updatePlaybackButtons();status('Đang phát tiếp: '+mark(selected,tone)+' …');
+  s.clip?.resume();wake(s);
+}
+function getCtx(){
+  if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Trình duyệt không hỗ trợ Web Audio');ctx=new C()}
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  return ctx;
+}
+function humanClip(url,s){
+  return new Promise(resolve=>{
+    if(!live(s))return resolve(false);
+    const a=new Audio();let settled=false,timer=null,attempt=0;
+    const clear=()=>{if(timer!==null){clearTimeout(timer);timer=null}};
+    const done=ok=>{
+      if(settled)return;settled=true;attempt++;clear();
+      a.onended=a.onerror=null;
+      if(s.clip===control)s.clip=null;
+      if(!ok){a.pause();a.removeAttribute('src');a.load()}
+      resolve(ok);
+    };
+    const start=()=>{
+      if(settled||!live(s)||s.state!=='playing')return;
+      const n=++attempt;clear();timer=setTimeout(()=>done(false),4500);
+      try{
+        Promise.resolve(a.play()).then(()=>{
+          if(settled||n!==attempt)return;
+          clear();timer=setTimeout(()=>done(false),12000);
+        }).catch(()=>{if(!settled&&n===attempt)done(false)});
+      }catch(_){if(n===attempt)done(false)}
+    };
+    const control={
+      pause(){attempt++;clear();a.pause()},
+      resume:start,
+      cancel(){done(false)}
+    };
+    s.clip=control;
+    a.onended=()=>done(true);
+    a.onerror=()=>done(false);
+    a.playbackRate=Number($('speed').value);a.preservesPitch=true;a.src=url;
+    start();
+  });
+}
 // Load machine index and groups only on demand.
 const audioLoads=new Map();
 function loadScript(path,ready){
@@ -129,38 +202,113 @@ function decode(group,groups){
   task.catch(()=>{if(cached.get(group)===task)cached.delete(group)});
   return task;
 }
-async function offlineClip(s,t,token){const c=getCtx(),{index,groups}=await getMachine();if(token!==run)return false;const [g,start,len]=index[s+t],buffer=await decode(g,groups);if(token!==run)return false;await c.resume();if(token!==run)return false;return new Promise(resolve=>{let n=c.createBufferSource();activeNode=n;n.buffer=buffer;n.playbackRate.value=Number($('speed').value);n.connect(c.destination);n.onended=()=>{if(activeNode===n)activeNode=null;resolve(token===run)};n.start(0,start+0.025,Math.min(len,buffer.duration-start-0.025))})}
-function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
-const missingHuman=new Set(["yo1","yo2","yo3","yo4"]);
-async function one(s,t,token){
-  if(token!==run)return false;
-  if(selected!==s||tone!==t){selected=s;tone=t;updateDetail()}
-  const display=mark(s,t),key=s.replace(/ü/g,'v')+t;
+
+async function offlineClip(syllable,t,s){
+  const c=getCtx(),{index,groups}=await getMachine();
+  if(!live(s))return false;
+  const [g,start,len]=index[syllable+t],buffer=await decode(g,groups);
+  if(!await waitPlaying(s))return false;
+  return new Promise(resolve=>{
+    const offset=start+0.025, duration=Math.min(len,buffer.duration-offset);
+    let remaining=duration,position=offset,node=null,started=0,rate=1,settled=false,attempt=0;
+    const dispose=()=>{
+      if(!node)return;
+      const n=node;node=null;n.onended=null;
+      try{n.stop()}catch(_){}
+      try{n.disconnect()}catch(_){}
+    };
+    const done=ok=>{
+      if(settled)return;settled=true;attempt++;dispose();
+      if(s.clip===control)s.clip=null;
+      resolve(ok);
+    };
+    const begin=async()=>{
+      if(settled||!live(s)||s.state!=='playing')return;
+      const id=++attempt;
+      try{
+        await c.resume();
+        if(settled||id!==attempt||!live(s)||s.state!=='playing')return;
+        if(remaining<=0.001)return done(true);
+        const n=c.createBufferSource();node=n;rate=Number($('speed').value);
+        n.buffer=buffer;n.playbackRate.value=rate;n.connect(c.destination);
+        n.onended=()=>{if(node===n)done(true)};
+        started=c.currentTime;n.start(0,position,remaining);
+      }catch(_){if(id===attempt)done(false)}
+    };
+    const control={
+      pause(){
+        attempt++;
+        if(node){
+          const elapsed=Math.min(remaining,Math.max(0,(c.currentTime-started)*rate));
+          position+=elapsed;remaining-=elapsed;dispose();
+        }
+      },
+      resume:begin,
+      cancel(){done(false)}
+    };
+    s.clip=control;
+    if(duration<=0)done(false);else begin();
+  });
+}
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const missingHuman=new Set(['yo1','yo2','yo3','yo4']);
+async function one(syllable,t,s){
+  if(!await waitPlaying(s))return false;
+  if(selected!==syllable||tone!==t){selected=syllable;tone=t;updateDetail()}
+  const display=mark(syllable,t),key=syllable.replace(/ü/g,'v')+t;
   const human=$('source').value==='human';let ok=false;
   if(human&&!missingHuman.has(key)){
     status('Đang phát giọng người thật: '+display+' …');
-    ok=await humanClip('human-audio/cmn-'+key+'.mp3',token);
-    if(ok&&token===run)status('Đã phát giọng người thật: '+display+' · Audio-CMN');
+    ok=await humanClip('human-audio/cmn-'+key+'.mp3',s);
+    if(!await waitPlaying(s))return false;
+    if(ok)status('Đã phát giọng người thật: '+display+' · Audio-CMN');
   }
-  if(token!==run)return false;
+  if(!await waitPlaying(s))return false;
   if(!ok){
     status((human?(missingHuman.has(key)?'Chưa có bản thu người thật · ':'Không phát được bản thu người thật · '):'')+'Đang phát giọng máy: '+display);
-    try{ok=await offlineClip(s,t,token)}catch(e){if(token===run)status('Không phát được âm thanh. Kiểm tra kết nối tới website hoặc thử Chrome/Edge.',true);return false}
-    if(ok&&token===run)status('Đã phát giọng máy: '+display+' · không phải giọng bản ngữ');
+    try{ok=await offlineClip(syllable,t,s)}catch(_){ok=false}
+    if(!await waitPlaying(s))return false;
+    if(ok)status('Đã phát giọng máy: '+display+' · không phải giọng bản ngữ');
+    else status('Không phát được âm thanh. Kiểm tra kết nối tới website hoặc thử Chrome/Edge.',true);
   }
-  
   return ok;
 }
-async function play(seq){cancel();const token=run;try{getCtx()}catch(e){}for(let i=0;i<seq.length;i++){if(token!==run)return;const [s,t]=seq[i];const ok=await one(s,t,token);if(!ok||token!==run)return;if(i<seq.length-1)await sleep(320)}}
+async function play(seq,kind='single'){
+  cancel();
+  const s={kind,state:'playing',clip:null,waiters:[]};
+  session=s;updatePlaybackButtons();
+  // Unlock Web Audio synchronously during the tap, including human-to-machine fallback.
+  try{getCtx()}catch(_){}
+  try{
+    for(let i=0;i<seq.length;i++){
+      if(!await waitPlaying(s))return;
+      const [syllable,t]=seq[i];
+      if(!await one(syllable,t,s)||!live(s))return;
+      if(i<seq.length-1)await sleep(320);
+    }
+  }catch(_){
+    if(live(s))status('Không phát được âm thanh.',true);
+  }finally{
+    if(live(s)){session=null;updatePlaybackButtons()}
+  }
+}
+function toggle(kind){
+  if(session&&session.kind===kind){
+    if(session.state==='playing')pause();else resume();
+    return;
+  }
+  const s=selected;
+  play(kind==='all'?[1,2,3,4].map(t=>[s,t]):[[s,tone]],kind);
+}
 
 $('source').value='human';
-$('scroller').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&!b.disabled)play([[b.dataset.s,tone]])});$('toneGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(b)play([[selected,Number(b.dataset.tone)]])});$('allTones').onclick=()=>{const s=selected;play([1,2,3,4].map(t=>[s,t]))};$('repeat').onclick=()=>play([[selected,tone]]);$('stop').onclick=()=>{cancel();status('Đã dừng phát.')};$('source').onchange=()=>{cancel();status('Đã đổi nguồn âm thanh.')};$('query').oninput=render;
+$('scroller').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&!b.disabled)play([[b.dataset.s,tone]])});$('toneGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(b)play([[selected,Number(b.dataset.tone)]])});$('allTones').onclick=()=>toggle('all');$('repeat').onclick=()=>toggle('single');$('source').onchange=()=>{cancel();status('Đã đổi nguồn âm thanh.')};$('query').oninput=render;
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view,true));
 const onScreenChange=()=>{if(!manualView)setView(compactScreen.matches?'list':'matrix')};
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
-$('query').onkeydown=e=>{if(e.key==='Enter'){const q=norm(e.target.value),t=Number(e.target.value.match(/[1-4]$/)?.[0]||tone),r=data.find(x=>norm(x[2])===q);if(r)play([[r[2],t]])}};$('print').onclick=()=>window.print();document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();status('Đã dừng phát.')}});render();updateDetail();
+$('query').onkeydown=e=>{if(e.key==='Enter'){const q=norm(e.target.value),t=Number(e.target.value.match(/[1-4]$/)?.[0]||tone),r=data.find(x=>norm(x[2])===q);if(r)play([[r[2],t]])}};$('print').onclick=()=>window.print();document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.state==='playing')pause()});render();updateDetail();updatePlaybackButtons();
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
