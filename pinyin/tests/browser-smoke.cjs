@@ -98,9 +98,21 @@ async function main(){
     assert.equal(styles.page,'rgb(248, 247, 243)','old page background');
     assert.equal(styles.header,'rgb(227, 233, 245)','old table header');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
-    const settingsStyles=await evaluate(()=>['#print','#saveLocalBackup','#exportBackup','#importBackup'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
+    const settingsStyles=await evaluate(()=>['#settingsClose','#print','#saveLocalBackup','#exportBackup','#importBackup'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
     for(const s of settingsStyles)assert.deepEqual(s,listenStyle,'settings actions match Listen');
-    await evaluate(()=>document.querySelector('#settingsToggle').click());
+    assert(await evaluate(()=>{
+      const d=document.querySelector('#settingsPanel'),r=d.getBoundingClientRect();
+      return d.matches(':modal')&&r.x===0&&r.y===0&&Math.abs(r.width-innerWidth)<2&&Math.abs(r.height-innerHeight)<2
+        &&[document.elementFromPoint(4,4),document.elementFromPoint(innerWidth-4,innerHeight-4)].every(el=>d.contains(el));
+    }),'mobile settings covers learning view and uses native modal');
+    await evaluate(()=>{for(const [id,val] of [['source','offline'],['speed','0.65'],['practiceOrderMode','shuffle']]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#backupFiles').open=true});
+    await until(()=>evaluate(()=>JSON.parse(sessionStorage.getItem('pvt-pinyin-settings-screen-v1')).filesOpen),'remember expanded JSON section');
+    await send('Page.reload');
+    await until(()=>evaluate(()=>document.querySelector('#settingsPanel').matches(':modal')&&document.querySelector('#practiceOrderMode').value==='shuffle'),'F5 preserves settings screen and order before restore');
+    assert.deepEqual(await evaluate(()=>[document.querySelector('#source').value,document.querySelector('#speed').value,document.querySelector('#practiceOrderMode').value,document.querySelector('#backupFiles').open]),['offline','0.65','shuffle',true],'F5 preserves every settings choice and disclosure');
+    assert(await evaluate(()=>!JSON.parse(localStorage.getItem('pvt-pinyin-preferences-v2')).restoreId),'ordinary settings need no backup import');
+    await evaluate(()=>{for(const [id,val] of [['source','human'],['speed','1'],['practiceOrderMode','ordered']]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#backupFiles').open=false;document.querySelector('#settingsClose').click()});
+    assert(await evaluate(()=>!document.querySelector('#settingsPanel').open&&document.querySelector('#settingsToggle').getAttribute('aria-expanded')==='false'),'back returns to learning');
     const filterGroup=value=>evaluate(v=>{const s=document.querySelector('#groupJump');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return [...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial)},value);
     assert.deepEqual(await filterGroup('m'),['m'],'selecting m shows only m');
     assert(await evaluate(()=>{const s=document.querySelector('#groupJump');return s.value==='m'&&!s.hidden&&!s.disabled&&s.options[0].textContent==='Tất cả thanh mẫu'&&document.querySelector('#player').hidden}),'selected group retained, no automatic playback');
@@ -127,7 +139,7 @@ async function main(){
     for(const s of selectedStyles)assert.deepEqual(s,['rgb(245, 230, 198)','rgb(101, 73, 30)','rgb(179, 147, 88)'],'selected Pinyin keeps UI-51 gold');
     const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     for(const s of playerStyles)assert.deepEqual(s,listenStyle,'player function buttons match Listen');
-    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===19&&document.querySelector('#undoBackup').hidden&&document.querySelector('#restoreLocalBackup').disabled&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
+    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===20&&document.querySelector('#undoBackup').hidden&&document.querySelector('#restoreLocalBackup').disabled&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
     const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
     assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
@@ -187,6 +199,7 @@ async function main(){
     await evaluate(()=>document.querySelector('#quizClose').click());
     // Round-trip the file chooser handler and actual browser download.
     await evaluate(()=>document.querySelector('#settingsToggle').click());
+    assert(await evaluate(()=>{const d=document.querySelector('#settingsPanel'),r=d.getBoundingClientRect();return d.matches(':modal')&&r.width===innerWidth&&r.height===innerHeight&&d.contains(document.elementFromPoint(5,5))}),'desktop settings fills the viewport');
     assert(await evaluate(()=>document.querySelector('#restoreLocalBackup').disabled&&!document.querySelector('#backupFiles').open),'direct backup initially absent and JSON collapsed');
     const uploadBackup=async(doc,accept=true)=>{
       await evaluate((content,yes)=>{
@@ -249,7 +262,7 @@ async function main(){
     await send('Page.reload');
     await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='list'&&document.querySelector('#query').value==='ni'&&!document.querySelector('#player').hidden&&document.querySelector('#player').dataset.playback==='idle'),'restored workspace survives reload');
     assert.deepEqual(await evaluate(()=>[document.querySelector('#source').value,document.querySelector('#speed').value,document.querySelector('#practiceOrderMode').value,document.querySelector('#toneGrid button.active')?.dataset.tone]),['offline','0.65','shuffle','2'],'reload keeps restored settings and tone');
-    await evaluate(()=>document.querySelector('#settingsToggle').click());
+    assert(await evaluate(()=>document.querySelector('#settingsPanel').matches(':modal')),'F5 after restore keeps settings open');
     assert(await evaluate(()=>!document.querySelector('#undoBackup').hidden&&!document.querySelector('#restoreLocalBackup').disabled),'recovery and direct backup survive reload');
     assert.equal(await evaluate(()=>localStorage.getItem('pvt-pinyin-manual-backup-v5')),manualRaw,'manual backup persists unchanged after reload');
     await evaluate(()=>{window.confirm=()=>true;document.querySelector('#undoBackup').click()});
@@ -261,7 +274,7 @@ async function main(){
       state:{...backupV4.state,selected:null,tone:1,view:'matrix',normalView:'matrix',initialFilter:'',query:'',playScope:'all',practiceOrder:'ordered'}};
     imported=await uploadBackup(idle);
     assert(imported.hidden,'neutral snapshot hides player');
-    await evaluate(()=>document.querySelector('#settingsToggle').click());
+    await evaluate(()=>document.querySelector('#settingsClose').click());
     // Prove that both audio sources are present in Cache Storage before cutting the network.
     const cached=await evaluate(async()=>{
       const cache=await caches.open('pvt-pinyin-offline-v1');

@@ -59,3 +59,5 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-63: v5 kiểm tra toàn vẹn, lưu trạng thái phục hồi qua tải lại, dự phòng/hoàn tác cục bộ và kiểm thử.
 
 - UI-64: sao lưu/phục hồi trực tiếp, giữ bản chụp cục bộ riêng và nhập/xuất JSON tùy chọn.
+
+- UI-65: lưu cài đặt trước cả lần phục hồi đầu tiên, màn hình Cài đặt riêng và kiểm thử F5.

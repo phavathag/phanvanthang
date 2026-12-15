@@ -1,4 +1,4 @@
-/* pvt-release:ui-64 */
+/* pvt-release:ui-65 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -25,11 +25,16 @@ function sanitizePreferences(raw,valid,legacy=false){
     favorites:Array.isArray(p.favorites)?[...new Set(p.favorites.filter(s=>legacy?typeof s==='string'&&valid.has(s):validFavoriteKey(s,valid)).map(s=>legacy?favoriteKey(s,1):s))]:[]
   };
 }
+function sanitizeStudySettings(raw){
+  return {practiceOrder:raw?.practiceOrder==='shuffle'?'shuffle':'ordered',
+    playScope:['single','all','group'].includes(raw?.playScope)?raw.playScope:'all'};
+}
 function readPreferences(valid){
   try{
     const current=localStorage.getItem(PREF_KEY);
     if(current!==null){
       const raw=JSON.parse(current),p=sanitizePreferences(raw,valid);
+      p.studySettings=sanitizeStudySettings(raw?.studySettings||raw?.workspace);
       if(typeof raw?.restoreId==='string'&&raw.restoreId&&raw.workspace){
         p.restoreId=raw.restoreId;p.workspace=raw.workspace;
       }
@@ -46,12 +51,14 @@ const favorites=new Set(restored.favorites);
 let favoritesOnly=false;
 // Keep failed local changes until a later write succeeds; merge only those edits.
 const pendingFavorites=new Map();
-let quiz=null,preferredPlayScope='all';
+const initialStudySettings=sanitizeStudySettings(restored.studySettings);
+let quiz=null,preferredPlayScope=initialStudySettings.playScope;
 // Keep the last studied syllable; ordinary startup stays unselected until a full restore.
 let selected=null,lastStudied=restored.syllable,tone=1,ctx=null,cached=new Map(),session=null;
 function currentPreferences(){
   return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:lastStudied,favorites:[...favorites]},byS);
 }
+function currentStudySettings(){return sanitizeStudySettings({practiceOrder:$('practiceOrderMode').value,playScope:preferredPlayScope})}
 // Memoize the parsed snapshot, not the last successful sync. A -> B -> A
 // still reconciles correctly; pending local edits are overlaid each time.
 let storedFavoriteRaw,storedFavoriteSnapshot=null,storedRecord=null,activeRestoreId=null;
@@ -94,9 +101,9 @@ function savePreferences(){
     const generation=activeRestoreId;
     if(syncStoredFavorites(raw))queueMicrotask(refreshFavoriteDisplay);
     if(generation!==activeRestoreId)return true;
-    const preferences=currentPreferences();
-    const record=activeRestoreId?{...preferences,restoreId:activeRestoreId,workspace:quiz?storedRecord?.workspace:snapshotWorkspace(),
-      recovery:storedRecord?.recovery||null}:preferences;
+    const preferences=currentPreferences(),base={...preferences,studySettings:currentStudySettings()};
+    const record=activeRestoreId?{...base,restoreId:activeRestoreId,workspace:quiz?storedRecord?.workspace:snapshotWorkspace(),
+      recovery:storedRecord?.recovery||null}:base;
     const value=JSON.stringify(record);
     if(value!==raw)localStorage.setItem(PREF_KEY,value);
     storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);storedRecord=record;
@@ -229,7 +236,7 @@ function persistBackupPreferences(preferences,state,recovery){
   // One atomic record contains both the replacement and its single safety snapshot.
   try{
     const restoreId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-    const record={...preferences,restoreId,workspace:backupStateFields(state),recovery};
+    const record={...preferences,studySettings:sanitizeStudySettings(state),restoreId,workspace:backupStateFields(state),recovery};
     const value=JSON.stringify(record);
     localStorage.setItem(PREF_KEY,value);
     storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);storedRecord=record;
@@ -1328,13 +1335,41 @@ function selectTone(t){
 
 $('source').value=restored.source;
 $('speed').value=restored.speed;
-const settings=$('settingsToggle');
-settings.onclick=()=>{
-  const expanded=settings.getAttribute('aria-expanded')!=='true';
-  settings.setAttribute('aria-expanded',String(expanded));
-  $('settingsPanel').hidden=!expanded;
-  if(expanded)updateLocalBackupStatus();
-};
+$('practiceOrderMode').value=initialStudySettings.practiceOrder;
+const settings=$('settingsToggle'),settingsScreen=$('settingsPanel'),SETTINGS_UI_KEY='pvt-pinyin-settings-screen-v1';
+function readSettingsScreen(){
+  try{
+    const value=JSON.parse(sessionStorage.getItem(SETTINGS_UI_KEY));
+    return {open:value?.open===true,filesOpen:value?.filesOpen===true};
+  }catch(_){return {open:false,filesOpen:false}}
+}
+function rememberSettingsScreen(open=settingsScreen.open){
+  try{sessionStorage.setItem(SETTINGS_UI_KEY,JSON.stringify({open,filesOpen:$('backupFiles').open}))}catch(_){}
+}
+function setSettingsOpen(open){
+  if(open){
+    if(quiz||settingsScreen.open)return;
+    if(session)cancel();
+    updateLocalBackupStatus();updateRecoveryButton();
+    settingsScreen.showModal();settings.setAttribute('aria-expanded','true');
+    $('settingsClose').focus({preventScroll:true});
+  }else{
+    if(settingsScreen.open)settingsScreen.close();
+    settings.setAttribute('aria-expanded','false');
+  }
+  rememberSettingsScreen(open);
+}
+function settingsSaveNotice(){
+  const saved=savePreferences(),node=$('settingsSaveStatus');
+  node.textContent=saved?'Đã lưu cài đặt trên thiết bị.':'Chưa lưu được cài đặt trên thiết bị. Hãy kiểm tra bộ nhớ trình duyệt.';
+  node.classList.toggle('error',!saved);
+  return saved;
+}
+settings.onclick=()=>setSettingsOpen(true);
+$('settingsClose').onclick=()=>setSettingsOpen(false);
+settingsScreen.addEventListener('cancel',e=>{e.preventDefault();setSettingsOpen(false)});
+settingsScreen.addEventListener('close',()=>{if(!settingsScreen.open){settings.setAttribute('aria-expanded','false');rememberSettingsScreen(false)}});
+$('backupFiles').addEventListener('toggle',()=>{if(settingsScreen.open)rememberSettingsScreen()});
 $('groupJump').onchange=()=>{
   const jump=$('groupJump');
   if(!jump.disabled)changeInitialFilter(jump.value);
@@ -1354,7 +1389,7 @@ toneGrid.addEventListener('click',e=>{
 });
 $('prevSyllable').onclick=()=>stepSyllable(-1);
 $('nextSyllable').onclick=()=>stepSyllable(1);
-$('playScope').onchange=()=>changePlaybackScope($('playScope').value);
+$('playScope').onchange=()=>{changePlaybackScope($('playScope').value);if(!savePreferences())status('Chưa lưu được phạm vi phát trên thiết bị.',true)};
 $('playControl').onclick=togglePlayback;
 $('quizOpen').onclick=startToneQuiz;
 $('quizListen').onclick=playQuizQuestion;
@@ -1376,8 +1411,9 @@ $('favoriteToggle').onclick=()=>{
   const animation=favoriteAnimation;
   animation.onfinish=()=>{if(favoriteAnimation===animation)favoriteAnimation=null};
 };
-$('source').onchange=()=>{cancel();savePreferences();status('Đã đổi giọng đọc.')};
-$('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));savePreferences()};
+$('source').onchange=()=>{cancel();if(settingsSaveNotice())status('Đã đổi giọng đọc.')};
+$('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));settingsSaveNotice()};
+$('practiceOrderMode').onchange=settingsSaveNotice;
 $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
@@ -1405,7 +1441,7 @@ $('backupFile').onchange=e=>{
   const file=e.target.files?.[0];e.target.value='';
   if(file)importBackup(file);
 };
-$('print').onclick=()=>window.print();
+$('print').onclick=()=>{setSettingsOpen(false);window.print()};
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden)flushWorkspaceSave()});
 for(const event of ['click','input','change','compositionend'])document.addEventListener(event,scheduleWorkspaceSave);
@@ -1428,6 +1464,9 @@ try{readStoredFavoriteSnapshot(localStorage.getItem(PREF_KEY))}catch(_){}
 if(startupWorkspace)applyBackupWorkspace(startupWorkspace.preferences,startupWorkspace.state);
 else{activeRestoreId=null;render()}
 updateRecoveryButton();updateLocalBackupStatus();
+const initialSettingsScreen=readSettingsScreen();
+$('backupFiles').open=initialSettingsScreen.filesOpen;
+if(initialSettingsScreen.open)setSettingsOpen(true);
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});

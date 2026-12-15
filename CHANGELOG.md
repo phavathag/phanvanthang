@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - lưu cài đặt qua F5 và màn hình Cài đặt riêng (2026-12-15)
+- UI-65: đổi Tùy chọn thành Cài đặt toàn màn hình, tách khỏi bố cục học, modal native nền đục và chặn tương tác nền, Quay lại/Esc, nhóm Phát âm và luyện nghe / Sao lưu và phục hồi / In bảng. Lưu giọng, tốc độ, thứ tự luyện và phạm vi nghe ngay cả khi chưa từng phục hồi; đọc bản cũ và workspace v4/v5. Giữ màn hình Cài đặt và mục JSON đang mở qua F5 trong cùng tab bằng sessionStorage (không đưa trạng thái điều hướng vào tệp sao lưu). Không tự phát; khi vào Cài đặt dừng lượt nghe; in đóng Cài đặt để in bảng như cũ. Giữ màu, dữ liệu, schema sao lưu, phục hồi thay thế, bản dự phòng và kho âm thanh. Bổ sung kiểm thử F5 trước/sau phục hồi, modal trên mobile/desktop và cài đặt lưu độc lập.
+
 ## Pinyin - sao lưu và phục hồi không cần tệp (2026-12-15)
 - UI-64: Sao lưu/Phục hồi trực tiếp trên cùng trình duyệt, không cần tệp. Lưu một bản chụp v5 riêng khỏi dữ liệu học hiện tại, kiểm tra CRC-32/kích thước; hiển thị thời điểm và số Âm khó, khóa phục hồi nếu không có bản hợp lệ. Xác nhận khi thay thế bản sao lưu hoặc phục hồi; lỗi ghi không làm mất bản cũ. Phục hồi đúng toàn bộ dữ liệu, giữ bản sao lưu thủ công và bản dự phòng hoàn tác độc lập. Nhập/Xuất JSON vẫn có trong mục tùy chọn để chuyển thiết bị; không gửi dữ liệu lên máy chủ. Xóa bộ nhớ trình duyệt, chế độ riêng tư hoặc đổi trình duyệt/thiết bị có thể làm mất hoặc không truy cập được bản cục bộ. Giữ tông màu và chức năng khác.
 

@@ -21,11 +21,13 @@ function runRegression(app,dataCode,html,sw){
   new Function(app);new Function(sw);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
-  check(functionTags.length===19,'19 opt-in function buttons including direct and file backup');
+  check(functionTags.length===20,'20 opt-in function buttons including settings navigation');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
-  for(const id of ['settingsToggle','print','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
+  for(const id of ['settingsToggle','settingsClose','print','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
   check(functionTags.filter(tag=>tag.includes('data-answer=')).length===4,'four quiz answer buttons styled');
   check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
+  check(/<dialog id="settingsPanel" class="settings-screen" aria-labelledby="settingsTitle">/.test(html)&&/<h2 id="settingsTitle">Cài đặt<\/h2>/.test(html),'dedicated settings-only dialog');
+  check(html.indexOf('<dialog id="settingsPanel"')>html.indexOf('</main>'),'settings screen outside learning layout');
   const missing=new Set(D.missingHuman),pairKey=([s,t])=>s.replace(/ü/g,'v')+t;
   for(const s of order){
     check(logic.queryToneForResult('',s)===1,'default tone 1');
@@ -336,7 +338,9 @@ function runRegression(app,dataCode,html,sw){
     return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
   `)();
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
-  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation,readStoredWorkspace,readRecovery,backupByteLength};')();
+  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation,readStoredWorkspace,readRecovery,backupByteLength,sanitizeStudySettings};')();
+  check(JSON.stringify(backupLogic.sanitizeStudySettings({practiceOrder:'shuffle',playScope:'group'}))===JSON.stringify({practiceOrder:'shuffle',playScope:'group'}),'valid study settings preserved');
+  check(JSON.stringify(backupLogic.sanitizeStudySettings({practiceOrder:'bad',playScope:'bad'}))===JSON.stringify({practiceOrder:'ordered',playScope:'all'}),'invalid settings fall back safely');
   const allKeys=order.flatMap(s=>[1,2,3,4].map(t=>s+':'+t));
   const fullPreferences={source:'offline',speed:'0.65',syllable:'ni',favorites:allKeys};
   const workspace={selected:'ni',tone:2,view:'list',normalView:'list',manualView:true,initialFilter:'n',query:'ni',playScope:'single',practiceOrder:'shuffle',scrollTop:12,scrollLeft:0};
@@ -394,6 +398,7 @@ function runRegression(app,dataCode,html,sw){
     const JSON={stringify:globalThis.JSON.stringify,parse(v){parses++;return globalThis.JSON.parse(v)}};
     const localStorage={getItem(){reads++;return raw},setItem(k,v){if(fail)throw Error('quota');raw=v}};
     function currentPreferences(){return {favorites:[...favorites]}}let quiz=null;
+    let studySettings={practiceOrder:'ordered',playScope:'all'};function currentStudySettings(){return studySettings}
     function snapshotWorkspace(){return {selected:null,tone:1,view:'matrix',normalView:'matrix',manualView:true,initialFilter:'',query:'',playScope:'all',practiceOrder:'ordered',scrollTop:0,scrollLeft:0}};
     function readStoredWorkspace(r){return r?.workspace?{preferences:r,state:r.workspace}:null}
     function applyBackupWorkspace(p){favorites.clear();for(const k of p.favorites)favorites.add(k)}function updateRecoveryButton(){}
@@ -406,9 +411,11 @@ function runRegression(app,dataCode,html,sw){
       external(keys){raw=JSON.stringify({favorites:keys})},raw(v){raw=v},counts:()=>({reads,parses}),
       add(key){favorites.add(key);pendingFavorites.set(key,true)},
       remove(key){favorites.delete(key);pendingFavorites.set(key,false)},
-      fail(v){fail=v},read(){return JSON.parse(raw).favorites},refreshes:()=>refreshes};
+      fail(v){fail=v},read(){return JSON.parse(raw).favorites},record(){return globalThis.JSON.parse(raw)},settings(v){studySettings=v},refreshes:()=>refreshes};
   `)(byS);
   check(storageRig.savePreferences(),'initial preference save');
+  storageRig.settings({practiceOrder:'shuffle',playScope:'group'});
+  check(storageRig.savePreferences()&&JSON.stringify(storageRig.record().studySettings)===JSON.stringify({practiceOrder:'shuffle',playScope:'group'})&&!storageRig.record().restoreId,'settings persist before any backup restoration');
   storageRig.external(['ma:3','ni:2']);
   check(storageRig.syncStoredFavorites()&&storageRig.favorites.has('ni:2'),'A to B external write');
   storageRig.external(['ma:3']);
@@ -614,6 +621,7 @@ function runRegression(app,dataCode,html,sw){
     await importRig.importBackup(backupFile);
     check(importRig.favorites.size===2&&!importRig.favorites.has('ma:4')&&importRig.favorites.has('ni:2')&&!importRig.pendingFavorites.size,'replacement deletes extra pairs and clears pending edits');
     check(JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).preferences)===JSON.stringify(partial.preferences)&&JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).state)===JSON.stringify(workspace),'stored full workspace and preferences exactly match backup');
+    check(JSON.stringify(importRig.stored().studySettings)===JSON.stringify({practiceOrder:'shuffle',playScope:'single'}),'restore persists study settings in the same atomic record');
     check(importRig.state().selected==='ni'&&importRig.state().tone===2&&importRig.state().view==='list'&&importRig.state().initialFilter==='n'&&importRig.state().manualView&&importRig.state().preferredPlayScope==='single'&&importRig.$('query').value==='ni'&&importRig.$('practiceOrderMode').value==='shuffle'&&importRig.$('scroller').scrollTop===12,'workspace restored exactly');
     check(importRig.$('source').value==='offline'&&importRig.$('speed').value==='0.65','voice and speed restored');
     const recoveryBefore=JSON.stringify(importRig.stored().recovery);
