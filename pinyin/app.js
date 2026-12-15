@@ -1,4 +1,4 @@
-/* pvt-release:ui-99 */
+/* pvt-release:ui-100 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -689,6 +689,8 @@ function updateGroupJump(jump,view,saved,available,groups,current='',matchingGro
   }
   const value=show&&available.includes(current)?current:'';
   if(jump.value!==value)jump.value=value;
+  const filtered=String(Boolean(value));
+  if(jump.dataset.filtered!==filtered)jump.dataset.filtered=filtered;
 }
 function updateListContent(list,available,groupItems){
   const key=view==='list'?JSON.stringify([favoritesOnly,practiceKeys]):null;

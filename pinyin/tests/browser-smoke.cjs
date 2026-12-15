@@ -150,7 +150,7 @@ async function main(){
     })));
     assert.deepEqual(selectRoles,{
       viewSelect:['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(138, 180, 248)'],
-      groupJump:['rgb(230, 244, 234)','rgb(19, 115, 51)','rgb(129, 201, 149)'],
+      groupJump:['rgb(255, 255, 255)','rgb(95, 99, 104)','rgb(128, 134, 139)'],
       playScope:['rgb(206, 234, 214)','rgb(19, 115, 51)','rgb(129, 201, 149)'],
       source:['rgb(254, 247, 224)','rgb(122, 79, 0)','rgb(148, 98, 0)'],
       speed:['rgb(254, 247, 224)','rgb(122, 79, 0)','rgb(148, 98, 0)'],
@@ -226,6 +226,11 @@ async function main(){
     assert(await evaluate(()=>!document.querySelector('#settingsPanel').open&&document.querySelector('#settingsToggle').getAttribute('aria-expanded')==='false'),'back returns to learning');
     const filterGroup=value=>evaluate(v=>{const s=document.querySelector('#groupJump');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return [...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial)},value);
     assert.deepEqual(await filterGroup('m'),['m'],'selecting m shows only m');
+    const activeFilter=await evaluate(()=>{
+      const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(f);
+      return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor};
+    });
+    assert.deepEqual(activeFilter,{active:'true',fill:'rgb(232, 240, 254)',ink:'rgb(23, 78, 166)',edge:'rgb(25, 103, 210)'},'active group has blue selection styling');
     assert(await evaluate(()=>{const s=document.querySelector('#groupJump');return s.closest('.chart-toolbar')&&s.value==='m'&&!s.hidden&&!s.disabled&&s.options[0].textContent==='Tất cả thanh mẫu'&&document.querySelector('#player').hidden}),'filter belongs to list toolbar; selected group retained, no automatic playback');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await until(()=>evaluate(()=>!matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)').matches),'desktop viewport entered');
@@ -252,6 +257,11 @@ async function main(){
     assert.deepEqual(await filterGroup('∅'),['∅'],'no-initial group supported');
     await filterGroup('');
     assert(await evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411&&document.querySelector('#player').hidden),'all restores complete list');
+    const clearedFilter=await evaluate(()=>{
+      const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(f);
+      return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor};
+    });
+    assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(255, 255, 255)',ink:'rgb(95, 99, 104)',edge:'rgb(128, 134, 139)'},'all groups restore neutral filter styling');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ＭＡ ３';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
     await evaluate(()=>document.querySelector('#mobileMatches button[data-s="ma"]').click());
@@ -469,13 +479,13 @@ async function main(){
         return icons&&controls.every(el=>{const r=el.getBoundingClientRect(),style=getComputedStyle(el);return r.height>=43.99&&parseFloat(style.fontSize)>=13.99&&(el.matches('input,select')||el.scrollWidth<=el.clientWidth+2)});
       }),'responsive input and button icons '+width+'x'+height);
       const selectFit=await evaluate(()=>{
-        const group=document.querySelector('#groupJump'),wasHidden=group.hidden,options=[...group.options],original=group.value;
+        const group=document.querySelector('#groupJump'),wasHidden=group.hidden,options=[...group.options],original=group.value,filtered=group.dataset.filtered;
         const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
         try{
           group.hidden=false;
           // Exercise realistic longest labels in the narrow layout, including the no-initial group and all saved tones.
           group.replaceChildren(new Option('Tất cả thanh mẫu',''),new Option('Không thanh mẫu (12)','zero'));
-          group.value='zero';
+          group.value='zero';group.dataset.filtered='true';
           const labels={groupJump:['Không thanh mẫu (12)','Tất cả thanh mẫu'],playScope:['Thanh hiện tại','Thanh đã lưu','Luyện kết quả']};
           const measurements=Object.entries(labels).map(([id,list])=>{
             const el=document.getElementById(id),c=getComputedStyle(el);
@@ -484,7 +494,7 @@ async function main(){
             return {id,needed,room,height:el.getBoundingClientRect().height,fit:needed<=room+2};
           });
           return measurements;
-        }finally{group.replaceChildren(...options);group.value=original;group.hidden=wasHidden}
+        }finally{group.replaceChildren(...options);group.value=original;group.hidden=wasHidden;group.dataset.filtered=filtered}
       });
       assert(selectFit.every(m=>m.fit&&m.height>=43.99),'long select labels fit '+width+'x'+height+': '+JSON.stringify(selectFit));
       assert(await evaluate(()=>{

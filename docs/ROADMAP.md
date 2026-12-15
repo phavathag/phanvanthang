@@ -83,3 +83,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-98: hoàn thiện bốn họ màu, sao vàng và cài đặt vàng nhạt; xác nhận CI và triển khai.
 
 - UI-99: ổn định Danh sách/lọc thanh mẫu và số kết quả tìm kiếm; xác nhận hồi quy UI và thiết bị thật.
+
+- UI-100: bộ lọc theo trạng thái và chiều rộng chart; kiểm tra phiên bản cache chính xác và hồi quy trình duyệt.
