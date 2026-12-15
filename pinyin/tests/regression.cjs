@@ -1170,7 +1170,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     // Exercise the actual service worker against fake cache/network responses.
     const workerRig=new Function('source','page','data',`
       const buckets=new Map(),events=new Map(),ROOT_URL='https://test.local/pinyin/';
-      let network=new Map(),offline=false,fetches=0,activated=false,claimed=false,keysFail=false,deleteFail=false,stall=false,serial=0;
+      let network=new Map(),offline=false,fetches=0,activated=false,claimed=false,keysFail=false,deleteFail=false,stall=false,serial=0,putStall=false;
       const timers=new Map();
       class AbortController{constructor(){this.signal={aborted:false,onabort:null}}abort(){this.signal.aborted=true;this.signal.onabort?.()}}
       const setTimeout=(fn,ms)=>{timers.set(++serial,{fn,ms});return serial},clearTimeout=id=>timers.delete(id);
@@ -1180,14 +1180,14 @@ function runRegression(app,dataCode,html,sw,transfer){
       class Response{
         constructor(body,{status=200,type='basic',mime='text/javascript'}={}){this.body=body;this.status=status;this.type=type;this.ok=status>=200&&status<300;this.headers={get:()=>mime}}
         clone(){return this}
-        async text(){return this.body}
+        async text(){if(this.readError)throw Error('body unavailable');return this.body}
       }
       class Request{constructor(url,init={}){this.url=url;this.cache=init.cache||'default';this.signal=init.signal}}
-      const stalledRequests=[];
-      async function fetch(request,init={}){fetches++;if(offline)throw Error('offline');if(stall){const signal=init.signal||request.signal;stalledRequests.push(signal);return new Promise((_,reject)=>{if(signal&&stall!=='ignore')signal.onabort=()=>reject(Error('aborted'))})}return network.get(typeof request==='string'?request:request.url)||new Response('missing',{status:404})}
+      const stalledRequests=[],lateResponses=[];
+      async function fetch(request,init={}){fetches++;if(offline)throw Error('offline');if(stall){const signal=init.signal||request.signal;stalledRequests.push(signal);return new Promise((resolve,reject)=>{lateResponses.push(resolve);if(signal&&stall!=='ignore')signal.onabort=()=>reject(Error('aborted'))})}return network.get(typeof request==='string'?request:request.url)||new Response('missing',{status:404})}
       const caches={async keys(){if(keysFail)throw Error('cache enumeration blocked');return [...buckets.keys()]},async delete(name){if(deleteFail)throw Error('cache delete blocked');return buckets.delete(name)},async open(name){
         if(!buckets.has(name))buckets.set(name,new Map());const bucket=buckets.get(name);
-        return {match:async key=>bucket.get(key),put:async(key,value)=>bucket.set(key,value),addAll:async requests=>{for(const r of requests){const res=await fetch(r);if(!res.ok)throw Error('bad fetch');bucket.set(r.url,res)}}};
+        return {match:async key=>bucket.get(key),put:async(key,value)=>{if(putStall)return new Promise(()=>{});bucket.set(key,value)},addAll:async requests=>{for(const r of requests){const res=await fetch(r);if(!res.ok)throw Error('bad fetch');bucket.set(r.url,res)}}};
       }};
       const self={registration:{scope:ROOT_URL},addEventListener(type,fn){events.set(type,fn)},async skipWaiting(){activated=true},clients:{async claim(){claimed=true}}};
       const api=new Function('URL','Request','Response','fetch','caches','self','AbortController','setTimeout','clearTimeout',source+'\\nreturn {shell,previousShells,SHELL_CACHE,CORE,RELEASE};')(URL,Request,Response,fetch,caches,self,AbortController,setTimeout,clearTimeout);
@@ -1195,7 +1195,7 @@ function runRegression(app,dataCode,html,sw,transfer){
       function good(){set('index.html',page,'text/html');for(const f of api.CORE.slice(1))set(f,f.startsWith('data.js')?data:'/* pvt-release:'+api.RELEASE+' */')}
       async function event(type){let task;events.get(type)({waitUntil(p){task=p}});try{await task;return true}catch(_){return false}}
       async function request(path,page=false,cache='default'){const req=new Request(ROOT_URL+path,{cache}),url=new URL(req.url);return api.shell(req,url,page?'index.html':path.split('?')[0],page)}
-      return {good,set,event,request,buckets,api,stalledRequests,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},keysFail(v){keysFail=v},deleteFail(v){deleteFail=v},resetClaim(){claimed=false},stall(v){stall=v},timers,expire(){for(const t of [...timers.values()])t.fn()},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
+      return {good,set,event,request,buckets,api,stalledRequests,lateResponses,putStall(v){putStall=v},response:(body,mime)=>new Response(body,{mime}),activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},keysFail(v){keysFail=v},deleteFail(v){deleteFail=v},resetClaim(){claimed=false},stall(v){stall=v},timers,expire(){for(const t of [...timers.values()])t.fn()},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
     `)(sw,html,dataCode);
     workerRig.good();
     const ver=workerRig.api.RELEASE,stylePath='style.css?v='+ver,appPath='app.js?v='+ver,dataPath='data.js?v='+ver;
@@ -1249,12 +1249,40 @@ function runRegression(app,dataCode,html,sw,transfer){
     check(workerRig.timers.size===1&&[...workerRig.timers.values()][0].ms===3000,'cached script reload has a three-second deadline');
     workerRig.expire();
     check((await (await slowAsset).text()).startsWith('/* pvt-release:'+ver+' */')&&!workerRig.timers.size,'slow script revalidation falls back to installed version');
+    workerRig.stall('ignore');
+    const ignoredAbort=workerRig.request(appPath,false,'reload');
+    for(let i=0;i<16;i++)await Promise.resolve();
+    const lateResponse=workerRig.lateResponses.at(-1);
+    const shellBucket=workerRig.buckets.get(workerRig.api.SHELL_CACHE),appKey='https://test.local/pinyin/'+appPath,oldApp=shellBucket.get(appKey);
+    workerRig.expire();
+    check(await ignoredAbort===oldApp&&!workerRig.timers.size&&workerRig.stalledRequests.at(-1).aborted,'reload returns cached asset even when network ignores abort');
+    lateResponse(workerRig.response('/* pvt-release:'+ver+' */ late','text/javascript'));
+    for(let i=0;i<16;i++)await Promise.resolve();
+    check(shellBucket.get(appKey)===oldApp,'expired response cannot begin a cache write');
     workerRig.stall(false);
+    workerRig.putStall(true);
+    const slowWrite=workerRig.request(appPath,false,'reload');
+    for(let i=0;i<20;i++)await Promise.resolve();
+    check(workerRig.timers.size===1,'shell cache write remains covered by deadline');
+    workerRig.expire();
+    check(await slowWrite===oldApp&&!workerRig.timers.size,'stalled cache write does not block cached response');
+    workerRig.putStall(false);
+    shellBucket.delete(appKey);
+    workerRig.stall('ignore');
+    const missingAsset=workerRig.request(appPath).catch(()=>null);
+    for(let i=0;i<16;i++)await Promise.resolve();
+    check(workerRig.timers.size===1&&[...workerRig.timers.values()][0].ms===12000,'uncached current asset has a bounded 12-second deadline');
+    workerRig.expire();
+    check(await missingAsset===null&&!workerRig.timers.size&&!shellBucket.has(appKey),'uncached timeout rejects without poisoning cache');
+    workerRig.stall(false);
+    check((await workerRig.request(appPath)).status===200&&shellBucket.has(appKey),'missing shell asset can retry and repair cache');
     const beforeNoCache=workerRig.fetches();
     check((await workerRig.request(appPath,false,'no-cache')).status===200&&workerRig.fetches()===beforeNoCache+1&&!workerRig.timers.size,'explicit no-cache also revalidates versioned assets');
     workerRig.seed('pvt-pinyin-shell-'+prior,'style.css?v='+prior,'/* pvt-release:'+ver+' */');
     workerRig.set('style.css?v='+prior,'/* pvt-release:'+prior+' */');
     check((await (await workerRig.request('style.css?v='+prior)).text())==='/* pvt-release:'+prior+' */','mismatched prior cache falls back to exact network version');
+    workerRig.buckets.get('pvt-pinyin-shell-'+prior).get('https://test.local/pinyin/style.css?v='+prior).readError=true;
+    check((await (await workerRig.request('style.css?v='+prior)).text())==='/* pvt-release:'+prior+' */','unreadable previous cache falls back to exact network version');
     workerRig.set(appPath,'old app');
     check((await (await workerRig.request(appPath,false,'reload')).text()).startsWith('/* pvt-release:'+ver+' */'),'mismatched reload retains installed JS');
     workerRig.set('app.js?v='+older,'/* pvt-release:'+ver+' */');

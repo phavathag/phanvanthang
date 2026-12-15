@@ -1,7 +1,7 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const RELEASE='ui-129',SHELL_PREFIX='pvt-pinyin-shell-';
+const RELEASE='ui-130',SHELL_PREFIX='pvt-pinyin-shell-';
 const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
@@ -13,7 +13,8 @@ async function matchesRelease(response,page=false,release=RELEASE){
   if(!response||response.status!==200||response.type==='opaque')return false;
   const type=(response.headers.get('Content-Type')||'').toLowerCase();
   if(page&&!type.includes('text/html')||!page&&type.includes('text/html'))return false;
-  const content=await response.clone().text();
+  let content;
+  try{content=await response.clone().text()}catch(_){return false}
   if(!page)return content.startsWith('/* pvt-release:'+release+' */');
   // Match complete attribute values, never a prefix (one release must never match a longer release number).
   const references=new Set(Array.from(content.matchAll(/\b(?:href|src)\s*=\s*(["'])([^"']+)\1/gi),m=>m[2]));
@@ -98,25 +99,33 @@ async function shell(request,url,relative,page){
   if(saved&&request.cache!=='reload'&&request.cache!=='no-cache')return saved;
   // A validated installed shell needs no network on ordinary navigation.
   // Explicit revalidation may try the network, but cannot strand a cached page.
-  let timer,controller;
+  const controller=new AbortController();
+  let timer;
+  const deadline=new Promise((_,reject)=>{
+    timer=setTimeout(()=>{
+      controller.abort();
+      reject(Error('Pinyin shell download timed out'));
+    },saved?3000:12000);
+  });
   try{
-    if(saved){
-      controller=new AbortController();
-      timer=setTimeout(()=>controller.abort(),3000);
-    }
-    const options=page?{cache:'no-cache'}:{};
-    if(controller)options.signal=controller.signal;
-    const response=await fetch(request,options);
-    if(!response.ok)return saved||response;
-    if(!await matchesRelease(response,page)){
-      // During a rolling deploy, stay on the complete installed release until
-      // the browser activates the next worker. Never mix old HTML and new JS.
-      return saved||new Response('Pinyin shell version mismatch',{status:503});
-    }
-    // Validation has consumed a clone, so the complete body has arrived.
-    clearTimeout(timer);
-    await save(cache,key,response);
-    return response;
+    const download=(async()=>{
+      const options=page?{cache:'no-cache',signal:controller.signal}:{signal:controller.signal};
+      const response=await fetch(request,options);
+      if(controller.signal.aborted)throw Error('Pinyin shell download expired');
+      if(!response.ok)return saved||response;
+      const valid=await matchesRelease(response,page);
+      if(controller.signal.aborted)throw Error('Pinyin shell download expired');
+      if(!valid){
+        // During a rolling deploy, retain the installed release; never mix versions.
+        return saved||new Response('Pinyin shell version mismatch',{status:503});
+      }
+      // Keep the deadline active during the cache write as well. A timed-out
+      // response must not begin a new write; any already-started write is same-release.
+      await save(cache,key,response);
+      if(controller.signal.aborted)throw Error('Pinyin shell download expired');
+      return response;
+    })();
+    return await Promise.race([download,deadline]);
   }catch(error){if(saved)return saved;throw error}
   finally{clearTimeout(timer)}
 }
