@@ -28,6 +28,35 @@ const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) a
 let view = compactScreen.matches ? 'list' : 'matrix', manualView = false;
 let lastQuery = null, foundRows = data;
 
+let searchTarget=null;
+function findSearchTarget(q){
+  if(!q)return null;
+  return cells.find(c=>c.key===q)||cells.find(c=>c.key.startsWith(q))||cells.find(c=>c.key.includes(q))||null;
+}
+function jumpToMatch(focus=false){
+  const target=view==='matrix'?findSearchTarget(lastQuery):null;
+  if(searchTarget!==target){
+    if(searchTarget)searchTarget.cell.classList.toggle('search-target',false);
+    searchTarget=target;
+    if(target)target.cell.classList.toggle('search-target',true);
+  }
+  if(!target||$('chart').hidden)return null;
+  // Keep typing focus while filtering. Transfer focus only on explicit Enter.
+  if(focus)target.button.focus({preventScroll:true});
+  // Scroll only the matrix viewport, accounting for sticky headers on both axes.
+  const scroller=$('scroller'),rect=scroller.getBoundingClientRect();
+  const cell=target.cell.getBoundingClientRect();
+  const headerHeight=$('chart').tHead?.getBoundingClientRect().height||0;
+  const headerWidth=target.cell.parentElement.querySelector('th')?.getBoundingClientRect().width||0;
+  const width=Math.max(1,scroller.clientWidth-headerWidth);
+  const height=Math.max(1,scroller.clientHeight-headerHeight);
+  const left=scroller.scrollLeft+cell.left-rect.left-scroller.clientLeft-headerWidth-(width-cell.width)/2;
+  const top=scroller.scrollTop+cell.top-rect.top-scroller.clientTop-headerHeight-(height-cell.height)/2;
+  scroller.scrollLeft=Math.max(0,Math.min(left,scroller.scrollWidth-scroller.clientWidth));
+  scroller.scrollTop=Math.max(0,Math.min(top,scroller.scrollHeight-scroller.clientHeight));
+  return target;
+}
+
 function updateView(){
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   $('chartHint').textContent=view==='matrix'?'Cuộn ngang, dọc':'Chạm để nghe';
@@ -48,8 +77,11 @@ function updateView(){
       ).join('')+'</div></section>';
     }).join('');
   }else list.innerHTML='';
-  $('scroller').scrollTop=0;
-  $('scroller').scrollLeft=0;
+  // A query in matrix view jumps to its best match instead of resetting to the origin.
+  if(!jumpToMatch()){
+    $('scroller').scrollTop=0;
+    $('scroller').scrollLeft=0;
+  }
 }
 function setView(next,explicit=false){
   if(explicit)manualView=true;
@@ -308,7 +340,16 @@ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.data
 const onScreenChange=()=>{if(!manualView)setView(compactScreen.matches?'list':'matrix')};
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
-$('query').onkeydown=e=>{if(e.key==='Enter'){const q=norm(e.target.value),t=Number(e.target.value.match(/[1-4]$/)?.[0]||tone),r=data.find(x=>norm(x[2])===q);if(r)play([[r[2],t]])}};$('print').onclick=()=>window.print();document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.state==='playing')pause()});render();updateDetail();updatePlaybackButtons();
+$('query').onkeydown=e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  e.preventDefault();
+  render();
+  jumpToMatch(true);
+  const q=norm(e.target.value),t=Number(e.target.value.match(/[1-4]$/)?.[0]||tone);
+  const r=data.find(x=>normalized.get(x[2])===q);
+  // Retain the existing shortcut: an exact match plays the requested tone.
+  if(r)play([[r[2],t]]);
+};$('print').onclick=()=>window.print();document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.state==='playing')pause()});render();updateDetail();updatePlaybackButtons();
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});

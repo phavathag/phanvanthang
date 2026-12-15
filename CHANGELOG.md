@@ -1,5 +1,10 @@
 # Changelog
 
+## Pinyin - điều hướng kết quả tìm kiếm (2026-12-15)
+- Dạng bảng tự cuộn ngang/dọc tới âm tiết khớp chính xác, hoặc kết quả bắt đầu bằng/có chứa từ khóa đầu tiên.
+- Giữ con trỏ trong ô tìm kiếm khi gõ; Enter chuyển focus tới kết quả và giữ chức năng phát âm khớp chính xác.
+- Tính khoảng trống cho hàng/cột tiêu đề cố định; tô viền ô đích, không đổi màu ô đang phát.
+
 ## Pinyin - phát/tạm dừng/tiếp tục (2026-12-15)
 - Bỏ nút Dừng riêng; hai nút nghe đổi biểu tượng và nhãn theo trạng thái.
 - Tiếp tục đúng vị trí của MP3 người thật và clip giọng máy; giữ chuỗi bốn thanh đang nghe.
