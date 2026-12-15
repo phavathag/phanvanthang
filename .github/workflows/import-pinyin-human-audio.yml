@@ -15,17 +15,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: pinyin-human-audio
       - name: Copy and verify original licensed MP3s
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          ASKPASS="$(mktemp)"
+          cat > "$ASKPASS" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' x-access-token ;;
+            *Password*) printf '%s\n' "$GH_TOKEN" ;;
+          esac
+          SH
+          chmod 700 "$ASKPASS"
+          export GIT_ASKPASS="$ASKPASS"
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 origin refs/heads/pinyin-human-audio
+          git checkout --detach FETCH_HEAD
           SRC_REV=3b48e380c5eb5d23c1d3d815d52c182a812c81c8
           SRC_DIR="$(mktemp -d)"
-          trap 'rm -rf "$SRC_DIR"' EXIT
-          git -C "$SRC_DIR" init
+          trap 'rm -rf "$SRC_DIR"; rm -f "$ASKPASS"' EXIT
+          git -C "$SRC_DIR" init --object-format=sha1
           git -C "$SRC_DIR" remote add origin https://github.com/hugolpz/audio-cmn.git
           git -C "$SRC_DIR" sparse-checkout init --cone
           git -C "$SRC_DIR" sparse-checkout set 64k/syllabs
