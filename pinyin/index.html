@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f7f3">
   <meta name="description" content="Bảng Pinyin tương tác tiếng Việt. Luyện phát âm bằng giọng người thật hoặc giọng máy.">
   <title>Bảng Pinyin tương tác | PVT</title>
-  <link rel="stylesheet" href="style.css?v=ui-21">
+  <link rel="stylesheet" href="style.css?v=ui-22">
 </head>
 <body>
   <header class="topbar">
@@ -20,10 +20,11 @@
           <input class="search" id="query" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Tìm âm tiết Pinyin" placeholder="Tìm Pinyin (ma, ni, lv…)">
           <button type="button" class="clear" id="clearQuery" aria-label="Xóa tìm kiếm" hidden>×</button>
         </div>
-        <label class="label">Giọng đọc
+        <button type="button" class="control settings-toggle" id="settingsToggle" aria-expanded="false" aria-controls="sourceSetting speedSetting print">Tùy chọn</button>
+        <label class="label" id="sourceSetting">Giọng đọc
           <select class="control" id="source"><option value="human" selected>Người thật</option><option value="offline">Máy</option></select>
         </label>
-        <label class="label">Tốc độ
+        <label class="label" id="speedSetting">Tốc độ
           <select class="control" id="speed"><option value="1">1×</option><option value="0.8">0,8×</option><option value="0.65">0,65×</option></select>
         </label>
         <button type="button" class="control print" id="print">In bảng</button>
@@ -46,6 +47,7 @@
           <button type="button" data-view="list" aria-pressed="false"><span aria-hidden="true">☷</span> Danh sách</button>
         </div>
         <span class="chart-hint" id="chartHint" aria-live="polite">Cuộn để xem thêm</span>
+        <select id="groupJump" class="group-jump" aria-label="Đến nhóm thanh mẫu" aria-controls="mobileMatches" hidden><option value="">Đến nhóm thanh mẫu</option></select>
       </div>
       <div class="chart-wrap" id="scroller" tabindex="0" aria-label="Các âm tiết Pinyin">
         <table id="chart" aria-label="Bảng thanh mẫu và vận mẫu tiếng Trung"></table>
@@ -56,7 +58,7 @@
     <p class="print-note">© Phan Văn Thắng - 0354450308</p>
     <footer class="footer"><a href="https://github.com/phavathag/phanvanthang/blob/main/pinyin/human-audio/ATTRIBUTION.md" target="_blank" rel="noopener">Nguồn âm thanh và giấy phép</a></footer>
   </main>
-  <script src="data.js?v=ui-21"></script>
-  <script src="app.js?v=ui-21"></script>
+  <script src="data.js?v=ui-22"></script>
+  <script src="app.js?v=ui-22"></script>
 </body>
 </html>

@@ -192,6 +192,21 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .chart-card { grid-column: 2; grid-row: 1; min-height: 180px; }
   .footer { grid-column: 2; grid-row: 2; margin: 0; }
 }
+
+/* Compact settings and quick navigation, kept outside the print layout. */
+.settings-toggle { display:none; }
+.chart-toolbar { flex-wrap:wrap; }
+.group-jump { min-width:0; max-width:100%; min-height:44px; padding:6px 9px; border:1px solid #aeb8cb; border-radius:9px; background:var(--paper); color:var(--ink); font-size:16px; }
+.mobile-syllable.search-target:not(.selected) { outline:2px solid var(--accent); outline-offset:-3px; background:var(--pale); }
+@media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
+  .controls .search-wrap { grid-column:1/3; }
+  .settings-toggle { display:block; min-width:0; min-height:44px; padding:6px 8px; font-size:13px; font-weight:650; white-space:nowrap; }
+  .settings-toggle[aria-expanded="false"] ~ .label,.settings-toggle[aria-expanded="false"] ~ .print { display:none; }
+  .search { padding-left:34px; padding-right:44px; }
+  .search-icon { left:9px; width:18px; height:18px; }
+  .group-jump { flex:1 1 100%; width:100%; }
+  .chart-toolbar { row-gap:4px; }
+}
 .print-note,.print-syllable { display: none; }
 /* Print the complete chart on one A4 landscape sheet. */
 @page { size: A4 landscape; margin: 8mm; }

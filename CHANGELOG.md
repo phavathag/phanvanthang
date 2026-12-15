@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - điều hướng nhanh trên mobile (2026-12-15)
+- Giao diện UI-22: thu gọn tùy chọn giọng đọc, tốc độ và in trên mobile (mặc định đóng, desktop vẫn hiện); thêm chọn nhanh nhóm thanh mẫu trong danh sách, chỉ hiện nhóm có kết quả; danh sách tự cuộn tới kết quả tìm kiếm ưu tiên và Enter chuyển focus tới kết quả. Không sửa dữ liệu, logic phát âm, màu chủ đạo hoặc CSS bản in.
+- Đồng bộ shell ui-22, giữ cache audio. Kiểm tra mô phỏng Chromium 8 kích thước; chưa nghiệm thu bản triển khai.
+
 ## Pinyin - tối ưu mobile (2026-12-15)
 - Tối ưu giao diện mobile: tiêu đề một hàng trên điện thoại nhỏ, vùng chạm chính từ 44 px, nút nghe cân đối, nhóm âm tiết bám đầu vùng cuộn và hiển thị số kết quả; chế độ xoay ngang chia hai cột trình phát/bảng. Giữ tông màu, dữ liệu, logic âm thanh và bản in.
 - Tăng phiên bản shell ui-21, giữ cache âm thanh. Kiểm tra bố cục mô phỏng Chromium ở 8 kích thước; chưa kiểm tra trên thiết bị thật.

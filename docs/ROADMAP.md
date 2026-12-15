@@ -14,3 +14,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - Pinyin (mốc 0.3): bảng 411 âm tiết, hai giọng đọc, tìm kiếm mobile, bản in A4 ngang đủ 411 âm tiết và cache theo nhu cầu. Cần nghiệm thu trên thiết bị thật; bốn mẫu yo vẫn dùng giọng máy dự phòng; pou/kei hiện có bản thu người thật nhưng chưa có giọng máy. Chưa thẩm định từng bản thu.
 - Giao diện Pinyin: chân trang đã rút gọn, giữ liên kết ghi công âm thanh; không thay đổi phạm vi nghiệm thu.
 - Giao diện Pinyin: tối ưu màn hình dọc và ngang, tăng diện tích bảng, kiểm tra bố cục mô phỏng 8 kích thước; tiếp tục nghiệm thu thiết bị thật, âm thanh và bản in.
+- UI-22: tùy chọn mobile thu gọn, nhảy nhóm và cuộn tới kết quả trong danh sách. Tiếp tục kiểm tra tích hợp và thiết bị thật.

@@ -73,6 +73,22 @@ function jumpToMatch(focus=false){
   return target;
 }
 
+function scrollListTo(target,offset=0){
+  const scroller=$('scroller');
+  scroller.scrollTop+=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientTop-offset;
+}
+function jumpListMatch(focus=false){
+  if(view!=='list'||!lastQuery)return;
+  const target=findSearchTarget(lastQuery);
+  if(!target)return;
+  const button=Array.from($('mobileMatches').querySelectorAll('button[data-s]')).find(b=>b.dataset.s===target.cell.dataset.cell);
+  if(!button)return;
+  button.classList.add('search-target');
+  if(focus)button.focus({preventScroll:true});
+  const header=button.closest('.syllable-group').querySelector('.group-title');
+  scrollListTo(button,header.getBoundingClientRect().height+6);
+}
+
 function updateView(){
   viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   $('chartHint').textContent=lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
@@ -80,15 +96,22 @@ function updateView(){
   const list=$('mobileMatches');
   list.hidden=view!=='list'||foundRows.length===0;
   $('empty').hidden=foundRows.length!==0;
+  const jump=$('groupJump');
+  jump.hidden=true;
   if(view==='list'){
     const groups=new Map();
     for(const r of foundRows){
       if(!groups.has(r[0]))groups.set(r[0],[]);
       groups.get(r[0]).push(r[2]);
     }
-    list.innerHTML=initials.filter(i=>groups.has(i)).map(i=>{
-      const title=i==='∅'?'Không thanh mẫu':i;
-      return '<section class="syllable-group"><h2 class="group-title">'+title+'</h2><div class="group-grid">'+groups.get(i).map(s=>
+    const available=initials.filter(i=>groups.has(i));
+    const titleOf=i=>i==='∅'?'Không thanh mẫu':i;
+    jump.replaceChildren(new Option('Đến nhóm thanh mẫu',''),...available.map(i=>new Option(titleOf(i)+' · '+groups.get(i).length+' âm tiết',i)));
+    jump.value='';
+    jump.hidden=available.length<2;
+    list.innerHTML=available.map(i=>{
+      const title=titleOf(i);
+      return '<section class="syllable-group" data-initial="'+i+'"><h2 class="group-title" tabindex="-1">'+title+'</h2><div class="group-grid">'+groups.get(i).map(s=>
         '<button type="button" class="mobile-syllable'+(s===selected?' selected':'')+'" data-cell="'+s+'" data-s="'+s+'" aria-pressed="'+(s===selected)+'" aria-label="Nghe '+s+'">'+s+'</button>'
       ).join('')+'</div></section>';
     }).join('');
@@ -97,6 +120,7 @@ function updateView(){
   if(!jumpToMatch()){
     $('scroller').scrollTop=0;
     $('scroller').scrollLeft=0;
+    if(view==='list')jumpListMatch();
   }
 }
 function setView(next,explicit=false){
@@ -368,6 +392,21 @@ function toggle(kind){
 }
 
 $('source').value='human';
+const settings=$('settingsToggle');
+settings.onclick=()=>{
+  const expanded=settings.getAttribute('aria-expanded')!=='true';
+  settings.setAttribute('aria-expanded',String(expanded));
+  settings.textContent=expanded?'Thu gọn':'Tùy chọn';
+};
+$('groupJump').onchange=()=>{
+  const jump=$('groupJump'),initial=jump.value;
+  if(!initial||view!=='list')return;
+  jump.value='';
+  const group=Array.from($('mobileMatches').querySelectorAll('[data-initial]')).find(g=>g.dataset.initial===initial);
+  if(!group)return;
+  group.querySelector('.group-title')?.focus({preventScroll:true});
+  scrollListTo(group);
+};
 $('scroller').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');
   if(b&&!b.disabled)play([[b.dataset.s,tone]]);
@@ -394,7 +433,7 @@ $('query').onkeydown=e=>{
   if(requested===0||requested===5){
     cancel();status('Bảng luyện bốn thanh chính; thanh nhẹ chưa có mẫu đầy đủ.');return;
   }
-  jumpToMatch(true);
+  if(view==='list')jumpListMatch(true);else jumpToMatch(true);
   if(r)play([[r[2],requested??tone]]);
 };
 $('print').onclick=()=>window.print();
