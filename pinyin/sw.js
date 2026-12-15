@@ -1,32 +1,45 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const SHELL_CACHE='pvt-pinyin-shell-ui-47';
+const RELEASE='ui-48',SHELL_PREFIX='pvt-pinyin-shell-';
+const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
-const CORE=['index.html','style.css?v=ui-47','data.js?v=ui-47','app.js?v=ui-47'];
+const CORE=['index.html',...['style.css','data.js','app.js'].map(path=>path+'?v='+RELEASE)];
 const VERSIONED=new Set(CORE.map(asset));
 const SHELL_FILES=new Set(['style.css','data.js','app.js']);
 
+async function matchesRelease(response,page=false){
+  if(!response||response.status!==200||response.type==='opaque')return false;
+  const type=response.headers.get('Content-Type')||'';
+  if(page&&!type.includes('text/html')||!page&&type.includes('text/html'))return false;
+  const content=await response.clone().text();
+  return page?CORE.slice(1).every(path=>content.includes(path)):content.startsWith('/* pvt-release:'+RELEASE+' */');
+}
 self.addEventListener('install',event=>event.waitUntil((async()=>{
-  const cache=await caches.open(SHELL_CACHE);
-  await cache.addAll(CORE.map(path=>new Request(asset(path),{cache:'reload'})));
-  // During a Pages rollout, do not activate a shell with HTML from a different release.
-  const page=await cache.match(asset('index.html'));
-  const appFile=await cache.match(asset('app.js?v=ui-47'));
-  const styleFile=await cache.match(asset('style.css?v=ui-47'));
-  if(!page||!(await page.text()).includes('app.js?v=ui-47')
-    ||!appFile||!(await appFile.text()).startsWith('/* pvt-release:ui-47 */')
-    ||!styleFile||!(await styleFile.text()).startsWith('/* pvt-release:ui-47 */')){
+  try{
+    const cache=await caches.open(SHELL_CACHE);
+    await cache.addAll(CORE.map(path=>new Request(asset(path),{cache:'reload'})));
+    // Activate only after every member of the new shell has been validated.
+    for(const path of CORE){
+      if(!await matchesRelease(await cache.match(asset(path)),path==='index.html'))throw Error('Pinyin shell version mismatch');
+    }
+  }catch(error){
     await caches.delete(SHELL_CACHE);
-    throw new Error('Pinyin shell version mismatch');
+    throw error;
   }
   await self.skipWaiting();
 })()));
+function previousShells(names){
+  const current=Number(RELEASE.slice(3));
+  return names.filter(n=>n.startsWith(SHELL_PREFIX)&&/^ui-\d+$/.test(n.slice(SHELL_PREFIX.length)))
+    .map(name=>({name,version:Number(name.slice(SHELL_PREFIX.length+3))}))
+    .filter(x=>x.version<current).sort((a,b)=>b.version-a.version).map(x=>x.name);
+}
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
-  // Remove old app-shell versions only; keep the audio cache and unrelated caches.
-  const names=await caches.keys();
-  await Promise.all(names.filter(n=>n.startsWith('pvt-pinyin-shell-')&&n!==SHELL_CACHE).map(n=>caches.delete(n)));
+  const names=await caches.keys(),previous=previousShells(names)[0];
+  // Retain the most recent old shell for an already-open tab. Audio is untouched.
+  await Promise.all(names.filter(n=>n.startsWith(SHELL_PREFIX)&&n!==SHELL_CACHE&&n!==previous).map(n=>caches.delete(n)));
   await self.clients.claim();
 })()));
 
@@ -38,26 +51,33 @@ function isFile(response){return response&&response.status===200&&response.type!
 async function shell(request,url,relative,page){
   const cache=await open(SHELL_CACHE),key=page?asset('index.html'):url.href;
   const saved=await match(cache,key);
-  if(!page&&VERSIONED.has(key)&&saved&&request.cache!=='reload')return saved;
-  const legacy=!page&&!url.search&&!VERSIONED.has(key)?await match(await open(AUDIO_CACHE),asset(relative)):null;
+  if(!page&&!VERSIONED.has(key)){
+    const version=url.searchParams.get('v');
+    if(version&&/^ui-\d+$/.test(version)){
+      const name=SHELL_PREFIX+version;
+      // Never manufacture an empty version cache or return a different version.
+      if((await caches.keys()).includes(name)){
+        const previous=await match(await open(name),key);
+        if(previous)return previous;
+      }
+    }else if(!url.search){
+      const legacy=await match(await open(AUDIO_CACHE),asset(relative));
+      if(legacy)return legacy;
+    }
+    return fetch(request);
+  }
+  if(!page&&saved&&request.cache!=='reload')return saved;
   try{
     const response=await fetch(request,page?{cache:'no-cache'}:undefined);
-    if(!response.ok)return saved||legacy||response;
-    if(page){
-      // Never replace an offline shell with HTML that refers to a different version.
-      if((await response.clone().text()).includes('app.js?v=ui-47'))await save(cache,key,response);
-    }else if(VERSIONED.has(key)&&isFile(response)){
-      if(relative==='app.js'||relative==='style.css'){
-        const content=await response.clone().text();
-        if(!content.startsWith('/* pvt-release:ui-47 */')){
-          if(saved)return saved;
-          return new Response('Pinyin shell version mismatch',{status:503});
-        }
-      }
-      await save(cache,key,response);
+    if(!response.ok)return saved||response;
+    if(!await matchesRelease(response,page)){
+      // During a rolling deploy, stay on the complete installed release until
+      // the browser activates the next worker. Never mix old HTML and new JS.
+      return saved||new Response('Pinyin shell version mismatch',{status:503});
     }
+    await save(cache,key,response);
     return response;
-  }catch(error){if(saved||legacy)return saved||legacy;throw error}
+  }catch(error){if(saved)return saved;throw error}
 }
 async function rangeResponse(response,range){
   const m=/^bytes=(\d*)-(\d*)$/i.exec(range);

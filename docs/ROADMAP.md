@@ -40,3 +40,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-45: bỏ nút Dừng, tinh gọn trình phát; giữ chuyển phạm vi sau tạm dừng.
 - UI-46: ổn định vòng đời âm thanh và xử lý lỗi hàng đợi; cần nghiệm thu trình duyệt/âm thanh thật.
 - UI-47: gia cố đồng bộ và hàng đợi Âm khó, thêm kiểm thử hồi quy; cần nghiệm thu trực tiếp.
+- UI-48: kiểm tra đồng nhất shell, giữ bản trước và tái sử dụng danh sách; cần nghiệm thu trình duyệt thực tế.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - ổn định cập nhật offline và tối ưu danh sách (2026-12-15)
+- UI-48: service worker kiểm tra đủ bốn tệp giao diện/dữ liệu theo phiên bản trước khi kích hoạt, từ chối cache lẫn bản khi triển khai, giữ HTML đã xác minh khi máy chủ trả bản khác; giữ một cache shell liền trước cho tab đang mở, không xóa cache âm thanh hoặc cache khác. Thêm dấu phiên bản vào data.js, giữ nguyên nội dung 411 âm tiết. Tái sử dụng DOM danh sách khi các khóa hiển thị không đổi, giữ cuộn khi không có truy vấn, xóa dấu tìm kiếm cũ, dùng khóa Pinyin chuẩn hóa đã tính sẵn. Không thêm nút hoặc đổi bố cục.
+- 9975 kiểm tra hồi quy đạt trong mô phỏng.
+
 ## Pinyin - đồng bộ âm khó và hàng đợi an toàn hơn (2026-12-15)
 - UI-47: sửa đồng bộ Âm khó khi tab khác ghi dữ liệu rồi trở về đúng giá trị trước đó; không bỏ qua lần đọc chỉ vì trùng lần ghi cũ. Giữ thao tác chưa lưu và gộp khi ghi lại. Lượt ôn đang phát không tự hủy khi thêm âm khó không liên quan; kiểm tra các tổ hợp chưa xử lý, hủy lượt nếu thanh đang phát hoặc thanh sắp phát bị bỏ khỏi phạm vi. Kiểm tra lại storage trước khi bắt đầu/phát từng âm khó và khi tiếp tục. Giảm cập nhật nhãn đếm dư thừa. Không thay đổi bố cục, nút điều khiển, schema v2, kho âm thanh, cache audio và bản in.
 - 9960 kiểm tra logic/controller mô phỏng đạt.

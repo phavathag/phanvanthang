@@ -155,7 +155,7 @@ function runRegression(app,dataCode,html,sw){
     const events=[],nodes=new Map();
     function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},setAttribute(k,v){this.attrs[k]=v}}}
     const $=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
-    const viewSelect=$('viewSelect'),toneGrid=$('toneGrid');
+    const viewSelect=$('viewSelect'),toneGrid=$('toneGrid'),normalized=new Map(data.map(r=>[r[2],norm(r[2])]));
     const toneNodes=tones.map(t=>Object.assign(make(),{dataset:{tone:String(t)}}));
     toneGrid.querySelectorAll=()=>toneGrid.innerHTML?toneNodes:[];
     $('statusRow').hidden=true;
@@ -307,6 +307,29 @@ function runRegression(app,dataCode,html,sw){
   permitted.add('ma:4');visible.delete('ni');
   check(!queueAllowed(liveQueue,visible,allowed),'removing pending syllable invalidates queue');
   check(queueAllowed({kind:'quiz'},visible,allowed),'quiz is isolated');
+  // Real list rendering helper with simulated DOM writes and scroll targets.
+  const listRig=new Function(`
+    let view='list',favoritesOnly=false,practiceKeys=['ma','ni'],renderedListKey=null,listSearchTarget=null,previousListKey=null,current='ma',writes=0,syncs=0,search='ma';
+    const listButtons=new Map(),nodes=new Map();
+    const list={set innerHTML(v){writes++;this.markup=v;nodes.clear();for(const key of practiceKeys){const classes=new Set();nodes.set(key,{dataset:{key},classes,classList:{add(s){classes.add(s)},remove(s){classes.delete(s)}},closest(){return {querySelector(){return {getBoundingClientRect(){return {height:10}}}}}}})}},querySelectorAll(){return [...nodes.values()]}};
+    function syncListSelection(){syncs++}function currentItemKey(){return current}
+    function findSearchTarget(q){return {cell:{dataset:{cell:q}}}}
+    function findListButton(s){return listButtons.get(s)}
+    function scrollListTo(){}
+    let lastQuery='ma';
+    ${take('function jumpListMatch(','// Group once for navigation and rendering.')}
+    ${take('function updateListContent(','function updateView()')}
+    return {render(){return updateListContent(list,['m','n'],new Map([['m',[{syllable:'ma',tone:null,key:'ma',label:'ma'}]],['n',[{syllable:'ni',tone:null,key:'ni',label:'ni'}]]]))},writes:()=>writes,nodes,search(q){lastQuery=q;jumpListMatch()},select(s){current=s},mode(v){view=v},syncs:()=>syncs};
+  `)();
+  check(listRig.render()&&listRig.writes()===1,'first list builds');
+  const firstNode=listRig.nodes.get('ma');
+  listRig.select('ni');
+  check(!listRig.render()&&listRig.writes()===1&&listRig.nodes.get('ma')===firstNode&&listRig.syncs()===2,'same keys retain DOM and synchronize selection');
+  listRig.search('ma');check(firstNode.classes.has('search-target'),'list search marks result');
+  listRig.search('ni');check(!firstNode.classes.has('search-target')&&listRig.nodes.get('ni').classes.has('search-target'),'previous search mark removed');
+  listRig.search('');check(!listRig.nodes.get('ni').classes.has('search-target'),'clearing query removes search mark');
+  listRig.mode('matrix');check(listRig.render()&&listRig.writes()===2,'leaving list clears nodes');
+  listRig.mode('list');check(listRig.render()&&listRig.writes()===3,'returning to list rebuilds');
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;
@@ -397,6 +420,56 @@ function runRegression(app,dataCode,html,sw){
     controller.endToneQuiz();controller.startToneQuiz();task=controller.playQuizQuestion();
     controller.endToneQuiz();await task;
     check(controller.current().quiz===null&&controller.current().session===null,'close cancels in-flight audio');
+    // Exercise the actual service worker against fake cache/network responses.
+    const workerRig=new Function('source','page','data',`
+      const buckets=new Map(),events=new Map(),ROOT_URL='https://test.local/pinyin/';
+      let network=new Map(),offline=false,fetches=0,activated=false,claimed=false;
+      class URL{
+        constructor(path,base){this.href=path.startsWith('https://')?path:(typeof base==='string'?base:base.href)+path;this.origin='https://test.local';this.pathname=this.href.slice(this.origin.length).split('?')[0];this.search=this.href.includes('?')?'?'+this.href.split('?')[1]:'';this.searchParams={get:k=>k==='v'&&this.search.startsWith('?v=')?this.search.slice(3):null}}
+      }
+      class Response{
+        constructor(body,{status=200,type='basic',mime='text/javascript'}={}){this.body=body;this.status=status;this.type=type;this.ok=status>=200&&status<300;this.headers={get:()=>mime}}
+        clone(){return this}
+        async text(){return this.body}
+      }
+      class Request{constructor(url,init={}){this.url=url;this.cache=init.cache||'default'}}
+      async function fetch(request){fetches++;if(offline)throw Error('offline');return network.get(typeof request==='string'?request:request.url)||new Response('missing',{status:404})}
+      const caches={async keys(){return [...buckets.keys()]},async delete(name){return buckets.delete(name)},async open(name){
+        if(!buckets.has(name))buckets.set(name,new Map());const bucket=buckets.get(name);
+        return {match:async key=>bucket.get(key),put:async(key,value)=>bucket.set(key,value),addAll:async requests=>{for(const r of requests){const res=await fetch(r);if(!res.ok)throw Error('bad fetch');bucket.set(r.url,res)}}};
+      }};
+      const self={registration:{scope:ROOT_URL},addEventListener(type,fn){events.set(type,fn)},async skipWaiting(){activated=true},clients:{async claim(){claimed=true}}};
+      const api=new Function('URL','Request','Response','fetch','caches','self',source+'\\nreturn {shell,previousShells,SHELL_CACHE,CORE,RELEASE};')(URL,Request,Response,fetch,caches,self);
+      const set=(path,body,mime='text/javascript',status=200)=>network.set(ROOT_URL+path,new Response(body,{mime,status}));
+      function good(){set('index.html',page,'text/html');for(const f of api.CORE.slice(1))set(f,f.startsWith('data.js')?data:'/* pvt-release:'+api.RELEASE+' */')}
+      async function event(type){let task;events.get(type)({waitUntil(p){task=p}});try{await task;return true}catch(_){return false}}
+      async function request(path,page=false,cache='default'){const req=new Request(ROOT_URL+path,{cache}),url=new URL(req.url);return api.shell(req,url,page?'index.html':path.split('?')[0],page)}
+      return {good,set,event,request,buckets,api,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
+    `)(sw,html,dataCode);
+    workerRig.good();
+    const ver=workerRig.api.RELEASE,stylePath='style.css?v='+ver,appPath='app.js?v='+ver,dataPath='data.js?v='+ver;
+    workerRig.set(dataPath,'old data');
+    check(!await workerRig.event('install')&&!workerRig.activated()&&!workerRig.buckets.has(workerRig.api.SHELL_CACHE),'install rejects mismatched data and removes incomplete cache');
+    workerRig.good();
+    workerRig.set(stylePath,'/* pvt-release:'+ver+' */',{});
+    // Restore valid response headers before the successful install.
+    workerRig.good();
+    check(await workerRig.event('install')&&workerRig.activated(),'all four release assets validate');
+    const prior='ui-'+(Number(ver.slice(3))-1),older='ui-'+(Number(ver.slice(3))-2);
+    workerRig.seed('pvt-pinyin-shell-'+prior,'app.js?v='+prior,'previous app');
+    workerRig.seed('pvt-pinyin-shell-'+older,'app.js?v='+older,'older app');
+    workerRig.seed('pvt-pinyin-offline-v1','human-audio/cmn-ma1.mp3','cached audio');
+    workerRig.seed('unrelated','other','other');
+    check(await workerRig.event('activate')&&workerRig.claimed()&&workerRig.buckets.has('pvt-pinyin-shell-'+prior)&&!workerRig.buckets.has('pvt-pinyin-shell-'+older)&&workerRig.buckets.has('pvt-pinyin-offline-v1')&&workerRig.buckets.has('unrelated'),'retain preceding shell, audio and unrelated cache only');
+    workerRig.set('index.html',html.replaceAll(ver,'ui-999'),'text/html');
+    check(await (await workerRig.request('index.html',true)).text()===html,'mixed deployment uses installed HTML');
+    workerRig.set(appPath,'old app');
+    check((await (await workerRig.request(appPath,false,'reload')).text()).startsWith('/* pvt-release:'+ver+' */'),'mismatched reload retains installed JS');
+    workerRig.offline(true);
+    check(await (await workerRig.request('index.html',true)).text()===html,'offline navigation retains verified HTML');
+    check(await (await workerRig.request('app.js?v='+prior)).text()==='previous app','already-open prior tab can load exact old asset offline');
+    const beforeFetch=workerRig.fetches();
+    check((await workerRig.request(dataPath)).status===200&&workerRig.fetches()===beforeFetch,'installed data uses cache without network');
     return count;
   })();
 }

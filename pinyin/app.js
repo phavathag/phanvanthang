@@ -1,4 +1,4 @@
-/* pvt-release:ui-47 */
+/* pvt-release:ui-48 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -171,7 +171,7 @@ const cells=buildChart();
 const cellByKey=new Map(cells.map(c=>[c.key,c]));
 const viewSelect=$('viewSelect');
 const toneGrid=$('toneGrid');
-let previousSelection=null,previousListKey=null,renderedSyllable=null;
+let previousSelection=null,previousListKey=null,renderedSyllable=null,renderedListKey=null,listSearchTarget=null;
 const listButtons=new Map();
 const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
 let view = compactScreen.matches ? 'list' : 'matrix', manualView = false, normalView=view;
@@ -217,15 +217,18 @@ function scrollListTo(target,offset=0){
   scroller.scrollTop+=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientTop-offset;
 }
 function jumpListMatch(focus=false){
-  if(view!=='list'||!lastQuery)return;
-  const target=findSearchTarget(lastQuery);
-  if(!target)return;
-  const button=findListButton(target.cell.dataset.cell);
-  if(!button)return;
-  button.classList.add('search-target');
+  const target=view==='list'&&lastQuery?findSearchTarget(lastQuery):null;
+  const button=target?findListButton(target.cell.dataset.cell):null;
+  if(listSearchTarget!==button){
+    listSearchTarget?.classList.remove('search-target');
+    listSearchTarget=button;
+    button?.classList.add('search-target');
+  }
+  if(!button)return null;
   if(focus)button.focus({preventScroll:true});
   const header=button.closest('.syllable-group').querySelector('.group-title');
   scrollListTo(button,header.getBoundingClientRect().height+6);
+  return button;
 }
 
 // Group once for navigation and rendering.
@@ -342,7 +345,7 @@ function updatePracticeControls(){
 
 // A saved item is a syllable-tone pair, never an entire syllable.
 function matchesScope(syllable,key,only,saved,requested=null){
-  return (!only||savedTonesFor(syllable,saved,requested).length>0)&&(!key||norm(syllable).includes(key));
+  return (!key||normalized.get(syllable).includes(key))&&(!only||savedTonesFor(syllable,saved,requested).length>0);
 }
 function updateFavoriteControls(){
   const available=practiceOrder.includes(selected)&&allowedTones(selected).includes(tone),marked=available&&favorites.has(favoriteKey(selected,tone)),toggle=$('favoriteToggle');
@@ -406,6 +409,28 @@ function updateGroupJump(jump,view,saved,available,groupItems){
   }
   jump.value='';
 }
+function updateListContent(list,available,groupItems){
+  const key=view==='list'?JSON.stringify([favoritesOnly,practiceKeys]):null;
+  if(renderedListKey===key){
+    if(view==='list')syncListSelection();
+    return false;
+  }
+  renderedListKey=key;
+  listSearchTarget=null;listButtons.clear();previousListKey=null;
+  if(view!=='list'){list.innerHTML='';return true}
+  const titleOf=i=>i==='∅'?'Không thanh mẫu':i;
+  const current=currentItemKey();
+  list.innerHTML=available.map(i=>{
+    const title=titleOf(i);
+    return '<section class="syllable-group" data-initial="'+i+'"><h2 class="group-title" tabindex="-1">'+title+'</h2><div class="group-grid">'+groupItems.get(i).map(item=>{
+      const active=item.key===current;
+      return '<button type="button" class="mobile-syllable'+(active?' selected':'')+'" data-cell="'+item.syllable+'" data-s="'+item.syllable+'" data-key="'+item.key+'"'+(item.tone===null?'':' data-saved-tone="'+item.tone+'"')+' aria-pressed="'+active+'" aria-label="Nghe '+item.label+'">'+item.label+'</button>';
+    }).join('')+'</div></section>';
+  }).join('');
+  for(const b of list.querySelectorAll('button[data-s]'))listButtons.set(b.dataset.key,b);
+  syncListSelection();
+  return true;
+}
 function updateView(){
   const groups=groupRows(foundRows);
   const available=initials.filter(i=>groups.has(i));
@@ -426,25 +451,14 @@ function updateView(){
   $('empty').hidden=foundRows.length!==0;
   $('empty').textContent=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
   updateGroupJump($('groupJump'),view,favoritesOnly,available,groupItems);
-  listButtons.clear();
-  previousListKey=null;
+  const rebuilt=updateListContent(list,available,groupItems);
+  // Keep the existing list nodes and scroll position when the visible keys do not change.
   if(view==='list'){
-    const titleOf=i=>i==='∅'?'Không thanh mẫu':i;
-    list.innerHTML=available.map(i=>{
-      const title=titleOf(i);
-      return '<section class="syllable-group" data-initial="'+i+'"><h2 class="group-title" tabindex="-1">'+title+'</h2><div class="group-grid">'+groupItems.get(i).map(item=>{
-        const active=item.key===currentItemKey();
-        return '<button type="button" class="mobile-syllable'+(active?' selected':'')+'" data-cell="'+item.syllable+'" data-s="'+item.syllable+'" data-key="'+item.key+'"'+(item.tone===null?'':' data-saved-tone="'+item.tone+'"')+' aria-pressed="'+active+'" aria-label="Nghe '+item.label+'">'+item.label+'</button>';
-      }).join('')+'</div></section>';
-    }).join('');
-    for(const b of list.querySelectorAll('button[data-s]'))listButtons.set(b.dataset.key,b);
-    syncListSelection();
-  }else list.innerHTML='';
-  // A query in matrix view jumps to its best match instead of resetting to the origin.
-  if(!jumpToMatch()){
+    jumpToMatch();
+    if(!jumpListMatch()&&rebuilt){$('scroller').scrollTop=0;$('scroller').scrollLeft=0}
+  }else if(!jumpToMatch()){
     $('scroller').scrollTop=0;
     $('scroller').scrollLeft=0;
-    if(view==='list')jumpListMatch();
   }
 }
 function setView(next,explicit=false){
