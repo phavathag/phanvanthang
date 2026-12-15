@@ -21,15 +21,16 @@ function runRegression(app,dataCode,html,sw){
   new Function(app);new Function(sw);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
-  check(functionTags.length===28,'28 opt-in function buttons including device transfer');
+  check(functionTags.length===22,'22 opt-in function buttons with device transfer only');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
-  for(const id of ['settingsToggle','settingsClose','print','restoreAutoBackup','transferGenerate','transferCopy','transferPrev','transferNext','transferCamera','transferReset','transferImport','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
+  for(const id of ['settingsToggle','settingsClose','print','transferGenerate','transferCopy','transferPrev','transferNext','transferCamera','transferReset','transferImport','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
   check(functionTags.filter(tag=>tag.includes('data-answer=')).length===4,'four quiz answer buttons styled');
   check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   check(/<dialog id="settingsPanel" class="settings-screen" aria-labelledby="settingsTitle">/.test(html)&&/<h2 id="settingsTitle">Cài đặt<\/h2>/.test(html),'dedicated settings-only dialog');
   check(html.indexOf('<dialog id="settingsPanel"')>html.indexOf('</main>'),'settings screen outside learning layout');
-  check(html.includes('src="transfer.js?v=ui-68"')&&sw.includes("'transfer.js'"),'local QR bundle is included in versioned offline shell');
+  check(html.includes('src="transfer.js?v=ui-69"')&&sw.includes("'transfer.js'"),'local QR bundle is included in versioned offline shell');
   check(html.includes('id="transferVideo"')&&html.includes('playsinline muted hidden'),'camera preview starts hidden, no permission on startup');
+  check(!['settingsBackupTitle','autoBackupSelect','restoreAutoBackup','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','backupFile','undoBackup'].some(id=>html.includes('id="'+id+'"')),'backup and file controls removed from settings');
   const missing=new Set(D.missingHuman),pairKey=([s,t])=>s.replace(/ü/g,'v')+t;
   for(const s of order){
     check(logic.queryToneForResult('',s)===1,'default tone 1');
@@ -340,7 +341,7 @@ function runRegression(app,dataCode,html,sw){
     return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
   `)();
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
-  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation,readStoredWorkspace,readRecovery,backupByteLength,sanitizeStudySettings};')();
+  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupSummary,backupConfirmation,readStoredWorkspace,readRecovery,backupByteLength,sanitizeStudySettings};')();
   check(JSON.stringify(backupLogic.sanitizeStudySettings({practiceOrder:'shuffle',playScope:'group'}))===JSON.stringify({practiceOrder:'shuffle',playScope:'group'}),'valid study settings preserved');
   check(JSON.stringify(backupLogic.sanitizeStudySettings({practiceOrder:'bad',playScope:'bad'}))===JSON.stringify({practiceOrder:'ordered',playScope:'all'}),'invalid settings fall back safely');
   const allKeys=order.flatMap(s=>[1,2,3,4].map(t=>s+':'+t));
@@ -348,7 +349,6 @@ function runRegression(app,dataCode,html,sw){
   const workspace={selected:'ni',tone:2,view:'list',normalView:'list',manualView:true,initialFilter:'n',query:'ni',playScope:'single',practiceOrder:'shuffle',scrollTop:12,scrollLeft:0};
   const backupDoc=backupLogic.buildBackupDocument(fullPreferences,workspace,byS,new Date('2026-12-15T08:30:42.123Z'));
   check(backupDoc.version===5&&Object.keys(backupDoc).join()==='kind,version,createdAt,preferences,state,checksum'&&/^[0-9a-f]{8}$/.test(backupDoc.checksum),'full backup v5 schema with checksum');
-  check(backupLogic.backupFilename(new Date('2026-12-15T08:30:42.123Z'))==='pinyin-backup-2026-12-15T08-30-42-123Z.json','portable timestamped filename');
   const roundtrip=backupLogic.parseBackup(JSON.stringify(backupDoc),byS);
   check(JSON.stringify(roundtrip.preferences)===JSON.stringify(fullPreferences)&&JSON.stringify(roundtrip.state)===JSON.stringify(workspace),'all 1644 exact pairs and workspace roundtrip');
   check(roundtrip.createdAt==='2026-12-15T08:30:42.123Z','creation date verified');
@@ -394,7 +394,14 @@ function runRegression(app,dataCode,html,sw){
     ${parser}
     ${take('function sanitizePreferences(','function readPreferences(')}
     ${take('const BACKUP_KIND=','const tones=[1,2,3,4],missingHuman')}
-    return {importBackup,undoBackup,saveLocalBackup,restoreLocalBackup,readLocalBackup,updateLocalBackupStatus,initializeAutoBackup,autoBackupNow,readAutoBackups,restoreAutoBackup,autoRaw:()=>slots.get(AUTO_BACKUP_KEY),autoCorrupt(v){slots.set(AUTO_BACKUP_KEY,v)},restartAuto(){autoBackupInitialized=false;autoBackupBaseline=null;initializeAutoBackup()},slot:()=>slots.get(LOCAL_BACKUP_KEY),corrupt(v){slots.set(LOCAL_BACKUP_KEY,v)},block(v){inaccessible=v},$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
+    function restoreText(text){
+      setBackupBusy(true);
+      try{
+        let doc;try{doc=parseBackup(text,byS)}catch(_){backupNotice('Dữ liệu không hợp lệ.',true);return false}
+        return confirmAndRestoreBackup(doc);
+      }finally{setBackupBusy(false)}
+    }
+    return {restoreText,setBackupBusy,initializeAutoBackup,autoBackupNow,readAutoBackups,autoRaw:()=>slots.get(AUTO_BACKUP_KEY),autoCorrupt(v){slots.set(AUTO_BACKUP_KEY,v)},restartAuto(){autoBackupInitialized=false;autoBackupBaseline=null;initializeAutoBackup()},slot:()=>slots.get('pvt-pinyin-manual-backup-v5'),seedManual(v){slots.set('pvt-pinyin-manual-backup-v5',v)},block(v){inaccessible=v},$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy})};
   `)(byS);
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
@@ -614,78 +621,42 @@ function runRegression(app,dataCode,html,sw){
   return (async()=>{
     importRig.$('source').value='human';importRig.$('speed').value='0.8';importRig.$('query').value='ma';importRig.$('practiceOrderMode').value='ordered';
     const originalImportState=JSON.stringify(importRig.state()),originalKeys=[...importRig.favorites].join(),originalStored=JSON.stringify(importRig.stored());
-    const backupText=JSON.stringify(partial),backupFile={size:backupText.length,text:async()=>backupText};
-    await importRig.importBackup({size:0,text:async()=>{throw Error('must not read')}});
-    check(importRig.$('backupStatus').textContent.includes('trống')&&importRig.events.length===0,'empty file rejected before reading');
-    await importRig.importBackup({size:65537,text:async()=>{throw Error('must not read')}});
-    check(importRig.$('backupStatus').textContent.includes('64 KB')&&importRig.events.length===0,'oversized file rejected before reading');
-    await importRig.importBackup({size:50,text:async()=>{throw Error('read failed')}});
-    check(importRig.$('backupStatus').textContent.includes('Không đọc')&&!importRig.state().busy,'read failure unlocks controls');
-    await importRig.importBackup({size:3,text:async()=>'{x}'});
-    check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&importRig.events.length===0,'invalid file leaves learning state unchanged');
-    importRig.accept(false);
-    const held=importRig.importBackup(importRig.held());
-    check(importRig.state().busy&&importRig.$('exportBackup').disabled&&importRig.$('importBackup').disabled&&importRig.$('settingsClose').disabled&&importRig.$('print').disabled&&importRig.$('source').disabled&&importRig.$('speed').disabled&&importRig.$('practiceOrderMode').disabled,'reading locks backup and settings controls');
-    await importRig.importBackup(backupFile);
-    check(importRig.events.length===0,'duplicate import blocked while reading');
-    importRig.release(backupText);await held;
-    check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&!importRig.$('importBackup').disabled&&importRig.events.length===1,'cancelled restore makes no changes');
+    const backupText=JSON.stringify(partial);
+    importRig.restoreText('{x}');
+    check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&importRig.events.length===0,'invalid transfer leaves learning state unchanged');
+    importRig.setBackupBusy(true);
+    check(importRig.state().busy&&importRig.$('settingsClose').disabled&&importRig.$('print').disabled&&importRig.$('source').disabled&&importRig.$('speed').disabled&&importRig.$('practiceOrderMode').disabled,'transfer locks settings controls');
+    importRig.setBackupBusy(false);
+    importRig.accept(false);importRig.restoreText(backupText);
+    check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&!importRig.$('settingsClose').disabled&&importRig.events.length===1,'cancelled transfer makes no changes');
     importRig.accept(true);importRig.quiz({});
-    await importRig.importBackup(backupFile);
+    importRig.restoreText(backupText);
     check(importRig.events.length===1&&importRig.$('backupStatus').textContent.includes('đóng bài kiểm tra'),'active quiz prevents restoration');
     importRig.quiz(null);importRig.persist(false);
-    await importRig.importBackup(backupFile);
+    importRig.restoreText(backupText);
     check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&JSON.stringify(importRig.stored())===originalStored&&importRig.pendingFavorites.has('ma:4'),'quota failure leaves all state and pending edits unchanged');
     check(importRig.$('backupStatus').classList.error&&importRig.$('backupStatus').textContent.includes('Chưa phục hồi'),'quota failure clearly reported');
     importRig.persist(true);
-    await importRig.importBackup(backupFile);
+    importRig.restoreText(backupText);
     check(importRig.favorites.size===2&&!importRig.favorites.has('ma:4')&&importRig.favorites.has('ni:2')&&!importRig.pendingFavorites.size,'replacement deletes extra pairs and clears pending edits');
     check(JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).preferences)===JSON.stringify(partial.preferences)&&JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).state)===JSON.stringify(workspace),'stored full workspace and preferences exactly match backup');
     check(JSON.stringify(importRig.stored().studySettings)===JSON.stringify({practiceOrder:'shuffle',playScope:'single'}),'restore persists study settings in the same atomic record');
     check(importRig.state().selected==='ni'&&importRig.state().tone===2&&importRig.state().view==='list'&&importRig.state().initialFilter==='n'&&importRig.state().manualView&&importRig.state().preferredPlayScope==='single'&&importRig.$('query').value==='ni'&&importRig.$('practiceOrderMode').value==='shuffle'&&importRig.$('scroller').scrollTop===12,'workspace restored exactly');
     check(importRig.$('source').value==='offline'&&importRig.$('speed').value==='0.65','voice and speed restored');
     const recoveryBefore=JSON.stringify(importRig.stored().recovery);
-    check(!importRig.$('undoBackup').hidden&&backupLogic.readRecovery(importRig.stored(),byS).preferences.favorites.join()==='ma:3,ma:4','safety snapshot captured before overwrite');
-    await importRig.importBackup(backupFile);
+    check(backupLogic.readRecovery(importRig.stored(),byS).preferences.favorites.join()==='ma:3,ma:4','safety snapshot captured before overwrite');
+    importRig.restoreText(backupText);
     check(importRig.favorites.size===2&&!importRig.$('backupStatus').classList.error&&!importRig.state().busy&&JSON.stringify(importRig.stored().recovery)===recoveryBefore,'repeat import keeps useful recovery snapshot');
-    importRig.undoBackup();
-    check([...importRig.favorites].join()==='ma:3,ma:4'&&importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().selected==='ma','undo restores exact pre-import snapshot');
-    importRig.undoBackup();
-    check([...importRig.favorites].join()==='ma:3,ni:2'&&importRig.$('source').value==='offline'&&importRig.state().selected==='ni','undo can swap back to imported snapshot');
-    const emptyText=JSON.stringify(emptyDoc);await importRig.importBackup({size:emptyText.length,text:async()=>emptyText});
-    check(importRig.favorites.size===0&&importRig.stored().favorites.length===0,'empty backup clears all current favorites');
-    const oldText=JSON.stringify(v2);await importRig.importBackup({size:oldText.length,text:async()=>oldText});
-    check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().lastStudied==='ma'&&importRig.favorites.size===2,'v2 exact replacement and included settings');
-    const onlyText=JSON.stringify({...v3,favorites:['ni:4']});await importRig.importBackup({size:onlyText.length,text:async()=>onlyText});
-    check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&[...importRig.favorites].join()==='ni:4','v3 replaces only included favorites and preserves absent preferences');
-    check(importRig.updateLocalBackupStatus().status==='missing'&&importRig.$('restoreLocalBackup').disabled,'no local backup disables direct restore');
-    importRig.saveLocalBackup();
-    const directRaw=importRig.slot(),directDoc=backupLogic.parseBackup(directRaw,byS);
-    check(directDoc.preferences.favorites.join()==='ni:4'&&!importRig.$('restoreLocalBackup').disabled,'direct backup saves full snapshot without file');
-    check(importRig.readLocalBackup()===importRig.readLocalBackup(),'unchanged local backup reuses validated snapshot');
-    importRig.accept(false);importRig.saveLocalBackup();
-    check(importRig.slot()===directRaw,'cancel overwrite keeps previous local snapshot');
-    importRig.accept(true);importRig.persist(false);importRig.saveLocalBackup();
-    check(importRig.slot()===directRaw,'quota failure keeps previous manual backup');
-    importRig.persist(true);
-    await importRig.importBackup(backupFile);
-    check(importRig.slot()===directRaw&&importRig.favorites.size===2,'normal restore never mutates manual snapshot');
-    importRig.accept(false);importRig.restoreLocalBackup();
-    check(importRig.favorites.size===2&&importRig.slot()===directRaw,'direct restore cancel preserves current data and backup');
-    importRig.accept(true);importRig.restoreLocalBackup();
-    check([...importRig.favorites].join()==='ni:4'&&importRig.slot()===directRaw,'direct restore exactly replaces current favorites');
-    check(JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).state)===JSON.stringify(directDoc.state),'direct restore restores full workspace');
-    importRig.undoBackup();
-    check(importRig.favorites.size===2&&importRig.slot()===directRaw,'undo restores pre-direct state without changing manual snapshot');
-    importRig.corrupt('{invalid');
-    check(importRig.updateLocalBackupStatus().status==='invalid'&&importRig.$('restoreLocalBackup').disabled,'corrupt manual snapshot disables restore');
-    importRig.restoreLocalBackup();
-    check(importRig.favorites.size===2,'corrupt snapshot leaves current data alone');
-    importRig.block(true);
-    check(importRig.updateLocalBackupStatus().status==='unavailable'&&importRig.$('saveLocalBackup').disabled&&importRig.$('restoreLocalBackup').disabled,'blocked storage disables direct actions');
-    importRig.block(false);importRig.saveLocalBackup();
-    check(importRig.readLocalBackup().status==='ready','corrupt snapshot can be replaced after confirmation');
-    check(!importRig.$('settingsClose').disabled&&!importRig.$('source').disabled&&!importRig.$('speed').disabled,'all settings unlocked after restore');
+    importRig.restoreText(recoveryBefore);
+    check([...importRig.favorites].join()==='ma:3,ma:4'&&importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().selected==='ma','internal recovery snapshot remains usable');
+    importRig.restoreText(backupText);
+    check([...importRig.favorites].join()==='ma:3,ni:2'&&importRig.$('source').value==='offline'&&importRig.state().selected==='ni','transfer restores full snapshot again');
+    importRig.restoreText(JSON.stringify(emptyDoc));
+    check(importRig.favorites.size===0&&importRig.stored().favorites.length===0,'empty snapshot clears all current favorites');
+    importRig.restoreText(JSON.stringify(v2));
+    check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().lastStudied==='ma'&&importRig.favorites.size===2,'v2 data remains internally compatible');
+    importRig.restoreText(backupText);
+    importRig.seedManual('existing manual snapshot');
     const manualBefore=importRig.slot();
     importRig.initializeAutoBackup();
     const firstAuto=importRig.readAutoBackups();
@@ -695,12 +666,11 @@ function runRegression(app,dataCode,html,sw){
     importRig.$('speed').value='1';
     check(importRig.autoBackupNow()&&importRig.readAutoBackups().entries.length===2,'changed settings create a second automatic snapshot');
     const oldEntry=importRig.readAutoBackups().entries[1],historyBefore=importRig.autoRaw();
-    importRig.$('autoBackupSelect').value=oldEntry.id;importRig.accept(false);
-    importRig.restoreAutoBackup();
-    check(importRig.$('speed').value==='1'&&importRig.autoRaw()===historyBefore,'cancel automatic restore preserves data and history');
-    importRig.accept(true);importRig.restoreAutoBackup();
-    check(importRig.$('speed').value===oldEntry.doc.preferences.speed&&importRig.autoRaw()===historyBefore,'selected automatic snapshot restores exact settings');
-    check(importRig.slot()===manualBefore,'automatic backup and restore do not change manual backup');
+    importRig.accept(false);importRig.restoreText(JSON.stringify(oldEntry.item));
+    check(importRig.$('speed').value==='1'&&importRig.autoRaw()===historyBefore,'cancel transfer preserves history');
+    importRig.accept(true);importRig.restoreText(JSON.stringify(oldEntry.item));
+    check(importRig.$('speed').value===oldEntry.doc.preferences.speed&&importRig.autoRaw()===historyBefore,'transfer preserves automatic history');
+    check(importRig.slot()===manualBefore,'legacy manual backup not deleted or modified');
     importRig.$('query').value='';importRig.$('scroller').scrollTop=2;
     const beforeRestart=importRig.autoRaw();importRig.restartAuto();
     check(importRig.autoRaw()===beforeRestart,'reload does not replace a useful automatic snapshot with startup state');

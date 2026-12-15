@@ -1,4 +1,4 @@
-/* pvt-release:ui-68 */
+/* pvt-release:ui-69 */
 /* Vendored QR Code Generator 2.0.4 (MIT), jsQR 1.4.0 (Apache-2.0). See QR-LICENSES.txt. */
 //---------------------------------------------------------------------
 //
@@ -12613,7 +12613,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
         const raw=await decode(input.value),doc=api.parse(raw);
         if(doc.version!==5||!doc.state)invalid();
         if(api.restore(doc)){input.value='';rec.reset();notice('Đã phục hồi chính xác dữ liệu từ thiết bị khác.')}
-        else notice('Chưa phục hồi. Xem thông báo trong mục Sao lưu.');
+        else notice('Chưa phục hồi. Xem thông báo bên dưới.');
       }catch(e){notice(e?.message||'Mã sao lưu không hợp lệ.',true)}
       finally{api.setBusy(false)}
     };

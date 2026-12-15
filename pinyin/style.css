@@ -1,4 +1,4 @@
-/* pvt-release:ui-68 */
+/* pvt-release:ui-69 */
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #263247; background: #f8f7f3; color-scheme: light;
@@ -312,8 +312,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .backup-actions button { min-height:44px; padding:6px 12px; font-size:13px; }
 .backup-status { grid-column:1/-1; margin:0; min-height:0; }
 .backup-info { grid-column:1/-1; margin:0; color:var(--muted); font-size:12px; line-height:1.45; overflow-wrap:anywhere; }
-.backup-info.error { color:#a13340; }
-.auto-backup-select { max-width:100%; width:100%; }
 .transfer-group { border:1px solid var(--line); border-radius:10px; padding:10px; }
 .transfer-group summary { color:var(--accent-dark); font-weight:650; }
 .transfer-content { display:grid; min-width:0; gap:10px; margin-top:8px; }
@@ -327,7 +325,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .backup-files { grid-column:1/-1; min-width:0; }
 .backup-files summary { color:var(--muted); font-size:13px; cursor:pointer; padding:4px 0; }
 .backup-files[open] .backup-actions { margin:6px 0; }
-.backup-undo { grid-column:1/-1; justify-self:end; min-height:44px; padding:6px 12px; font-size:13px; }
 .practice-progress { display:block; width:100%; height:5px; margin:6px 0 0; border:0; border-radius:9px; accent-color:var(--accent); overflow:hidden; }
 .practice-progress::-webkit-progress-bar { background:var(--pale); border-radius:9px; }
 .practice-progress::-webkit-progress-value { background:var(--accent); border-radius:9px; }

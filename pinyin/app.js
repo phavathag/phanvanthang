@@ -1,4 +1,4 @@
-/* pvt-release:ui-68 */
+/* pvt-release:ui-69 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -105,7 +105,7 @@ function syncStoredFavorites(raw){
       const doc=readStoredWorkspace(storedRecord,byS);
       if(doc){
         activeRestoreId=generation;pendingFavorites.clear();pendingStudySettings.clear();
-        applyBackupWorkspace(doc.preferences,doc.state);updateRecoveryButton();
+        applyBackupWorkspace(doc.preferences,doc.state);
         return true;
       }
     }
@@ -133,7 +133,7 @@ function savePreferences(){
     return true;
   }catch(_){return false}
 }
-const BACKUP_KIND='pvt-pinyin-backup',BACKUP_MAX_BYTES=64*1024,LOCAL_BACKUP_KEY='pvt-pinyin-manual-backup-v5',AUTO_BACKUP_KEY='pvt-pinyin-auto-backups-v1',AUTO_BACKUP_LIMIT=10;
+const BACKUP_KIND='pvt-pinyin-backup',BACKUP_MAX_BYTES=64*1024,AUTO_BACKUP_KEY='pvt-pinyin-auto-backups-v1',AUTO_BACKUP_LIMIT=10;
 function backupStateFields(s){
   return {selected:s.selected,tone:s.tone,view:s.view,normalView:s.normalView,manualView:s.manualView,
     initialFilter:s.initialFilter,query:s.query,playScope:s.playScope,practiceOrder:s.practiceOrder,
@@ -209,24 +209,6 @@ function backupByteLength(text){
   for(const ch of text){const n=ch.codePointAt(0);bytes+=n<=0x7f?1:n<=0x7ff?2:n<=0xffff?3:4}
   return bytes;
 }
-let localBackupCachedRaw,localBackupCachedSlot=null;
-function readLocalBackup(){
-  let raw;
-  try{raw=localStorage.getItem(LOCAL_BACKUP_KEY)}catch(_){return {status:'unavailable'}}
-  if(raw===localBackupCachedRaw&&localBackupCachedSlot)return localBackupCachedSlot;
-  let slot;
-  if(raw===null)slot={status:'missing',raw};
-  else{
-    try{
-      if(raw.length>BACKUP_MAX_BYTES||backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('size');
-      const doc=parseBackup(raw,byS);
-      if(doc.version!==5||!doc.state)throw Error('version');
-      slot={status:'ready',raw,doc};
-    }catch(_){slot={status:'invalid',raw}}
-  }
-  localBackupCachedRaw=raw;localBackupCachedSlot=slot;
-  return slot;
-}
 function autoBackupSignature(doc){
   return JSON.stringify([doc.preferences,doc.state]);
 }
@@ -259,9 +241,6 @@ function readAutoBackups(){
   const status=damaged?'invalid':entries.length?'ready':'missing';
   autoHistoryRaw=raw;autoHistoryCache={raw,status,entries};return autoHistoryCache;
 }
-function backupFilename(now=new Date()){
-  return 'pinyin-backup-'+now.toISOString().replace(/[:.]/g,'-')+'.json';
-}
 function backupSummary(doc,existing){
   const keys=doc.preferences.favorites,incoming=new Set(keys),added=keys.filter(k=>!existing.has(k)).length;
   return {total:keys.length,added,removed:[...existing].filter(k=>!incoming.has(k)).length,unchanged:keys.length-added};
@@ -276,7 +255,7 @@ function backupConfirmation(doc,existing){
     doc.version===1?'Tệp v1: âm khó cũ được chuyển về thanh 1.':'',
     doc.version<3?'Tệp cũ không có trạng thái hiển thị; khôi phục các cài đặt có trong tệp.':'',
     doc.state?'Khôi phục cả âm đang chọn, thanh điệu, bộ lọc và chế độ luyện.':'',
-    'Một bản dự phòng trước khi ghi đè được giữ trên thiết bị. Nên xuất JSON nếu muốn giữ bản sao bên ngoài trình duyệt.'].filter(Boolean).join('\n');
+    'Một bản dự phòng trước khi ghi đè được giữ trên thiết bị. Hãy lưu mã chuyển dữ liệu riêng nếu cần.'].filter(Boolean).join('\n');
 }
 function snapshotWorkspace(){
   const scroller=$('scroller'),query=$('query').value,q=parseQuery(query);
@@ -324,7 +303,7 @@ function applyBackupWorkspace(p,s){
 let backupBusy=false;
 let transferController=null;
 let restoringBackup=false,workspaceTimer=null;
-let autoBackupInitialized=false,autoBackupBaseline=null,autoBackupTimer=null,autoBackupError=false,autoBackupRunning=false;
+let autoBackupInitialized=false,autoBackupBaseline=null,autoBackupTimer=null,autoBackupRunning=false;
 function flushWorkspaceSave(){
   if(workspaceTimer!==null){clearTimeout(workspaceTimer);workspaceTimer=null}
   if(activeRestoreId&&!restoringBackup&&!backupBusy&&!quiz)savePreferences();
@@ -336,27 +315,6 @@ function scheduleWorkspaceSave(){
   if(workspaceTimer!==null)clearTimeout(workspaceTimer);
   workspaceTimer=setTimeout(flushWorkspaceSave,250);
 }
-function updateAutoBackupStatus(){
-  const history=readAutoBackups(),select=$('autoBackupSelect'),info=$('autoBackupInfo');
-  const entries=history.entries,latest=entries[0],previous=select.value;
-  const oldLatest=select.dataset?.latest||'';
-  const markup=entries.map(e=>'<option value="'+e.id+'">'+new Date(e.doc.createdAt).toLocaleString('vi-VN')+' · '+e.doc.preferences.favorites.length+' âm khó</option>').join('')
-    ||'<option value="">Chưa có mốc tự động</option>';
-  if(select.innerHTML!==markup){
-    select.innerHTML=markup;
-    select.value=previous&&previous!==oldLatest&&entries.some(e=>e.id===previous)?previous:(latest?.id||'');
-  }
-  if(select.dataset)select.dataset.latest=latest?.id||'';
-  select.disabled=backupBusy||!entries.length;
-  $('restoreAutoBackup').disabled=backupBusy||!entries.length;
-  info.textContent=history.status==='unavailable'?'Không truy cập được bộ nhớ sao lưu tự động.'
-    :autoBackupError?'Lần sao lưu mới nhất chưa thành công. Các mốc cũ vẫn được giữ nếu còn hợp lệ.'
-    :history.status==='invalid'?'Một số dữ liệu sao lưu bị lỗi. Chỉ hiển thị các mốc còn hợp lệ.'
-    :latest?'Tự động sao lưu · '+new Date(latest.doc.createdAt).toLocaleString('vi-VN')+' · '+entries.length+'/'+AUTO_BACKUP_LIMIT+' mốc'
-    :'Đang chờ bản sao lưu tự động đầu tiên.';
-  info.classList.toggle('error',history.status==='unavailable'||history.status==='invalid'||autoBackupError);
-  return history;
-}
 function autoBackupNow(initial=false){
   if(!autoBackupInitialized||autoBackupRunning||backupBusy||quiz||restoringBackup)return false;
   autoBackupRunning=true;
@@ -366,18 +324,18 @@ function autoBackupNow(initial=false){
     const history=readAutoBackups();
     if(history.status==='unavailable')throw Error('storage');
     // An ordinary reload must not replace useful history with the default workspace.
-    if(initial&&history.entries.length){autoBackupBaseline=signature;autoBackupError=false;return true}
+    if(initial&&history.entries.length){autoBackupBaseline=signature;return true}
     if(history.status==='ready'&&(signature===autoBackupBaseline||signature===history.entries[0]?.signature)){
-      autoBackupBaseline=signature;autoBackupError=false;return true;
+      autoBackupBaseline=signature;return true;
     }
     const doc=buildBackupDocument(preferences,state,byS),raw=JSON.stringify(doc);
     if(backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('size');
     parseBackup(raw,byS);
     const list=[doc,...history.entries.filter(e=>e.signature!==signature).map(e=>e.item)].slice(0,AUTO_BACKUP_LIMIT);
     localStorage.setItem(AUTO_BACKUP_KEY,JSON.stringify(list));
-    autoBackupBaseline=signature;autoBackupError=false;return true;
-  }catch(_){autoBackupError=true;return false}
-  finally{autoBackupRunning=false;updateAutoBackupStatus()}
+    autoBackupBaseline=signature;return true;
+  }catch(_){return false}
+  finally{autoBackupRunning=false}
 }
 function flushAutoBackup(){
   if(autoBackupTimer!==null){clearTimeout(autoBackupTimer);autoBackupTimer=null}
@@ -390,18 +348,6 @@ function scheduleAutoBackup(){
 }
 function initializeAutoBackup(){
   autoBackupInitialized=true;autoBackupNow(true);
-}
-function restoreAutoBackup(){
-  if(backupBusy)return;
-  const history=readAutoBackups(),id=$('autoBackupSelect').value;
-  const entry=history.entries.find(e=>e.id===id);
-  if(!entry){updateAutoBackupStatus();backupNotice('Mốc sao lưu không còn hợp lệ. Hãy chọn lại.',true);return}
-  setBackupBusy(true);
-  try{confirmAndRestoreBackup(entry.doc)}finally{setBackupBusy(false)}
-}
-function updateRecoveryButton(){
-  const button=$('undoBackup');
-  button.hidden=!readRecovery(storedRecord,byS);button.disabled=backupBusy;
 }
 function restoreSnapshot(doc){
   const p=doc.version===3?{...currentPreferences(),favorites:doc.preferences.favorites}:doc.preferences;
@@ -417,27 +363,7 @@ function restoreSnapshot(doc){
   if(!persistBackupPreferences(p,state,recovery)){
     backupNotice('Không thể lưu dữ liệu trên thiết bị. Chưa phục hồi; dữ liệu hiện tại được giữ nguyên.',true);return false
   }
-  applyBackupWorkspace(p,state);updateRecoveryButton();scheduleAutoBackup();return true;
-}
-function undoBackup(){
-  if(backupBusy)return;
-  if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi hoàn tác.',true);return}
-  if(syncStoredFavorites())refreshFavoriteDisplay();
-  const doc=readRecovery(storedRecord,byS);
-  if(!doc){updateRecoveryButton();backupNotice('Không có bản dự phòng hợp lệ trên thiết bị.',true);return}
-  if(!window.confirm('Quay lại trạng thái trước lần phục hồi?\n'+backupConfirmation(doc,favorites)))return;
-  if(restoreSnapshot(doc))backupNotice('Đã quay lại trạng thái trước đó: '+favorites.size+' âm khó. Có thể đổi lại bằng nút Hoàn tác phục hồi.');
-}
-function updateLocalBackupStatus(){
-  const slot=readLocalBackup(),info=$('localBackupInfo');
-  $('saveLocalBackup').disabled=backupBusy||slot.status==='unavailable';
-  $('restoreLocalBackup').disabled=backupBusy||slot.status!=='ready';
-  info.textContent=slot.status==='ready'
-    ?'Đã sao lưu: '+new Date(slot.doc.createdAt).toLocaleString('vi-VN')+' · '+slot.doc.preferences.favorites.length+' âm khó'
-    :slot.status==='missing'?'Chưa có bản sao lưu trên trình duyệt này.'
-    :slot.status==='invalid'?'Bản sao lưu cục bộ không hợp lệ. Có thể tạo bản mới hoặc nhập JSON.'
-    :'Trình duyệt không cho truy cập bộ nhớ sao lưu. Có thể dùng JSON.';
-  return slot;
+  applyBackupWorkspace(p,state);scheduleAutoBackup();return true;
 }
 function captureBackup(){
   if(syncStoredFavorites())refreshFavoriteDisplay();
@@ -446,23 +372,6 @@ function captureBackup(){
   if(backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('Bản sao lưu quá lớn (tối đa 64 KB). Hãy rút ngắn nội dung tìm kiếm.');
   parseBackup(raw,byS);
   return {doc,raw,now};
-}
-function saveLocalBackup(){
-  if(backupBusy)return;
-  if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi sao lưu.',true);return}
-  const previous=readLocalBackup();
-  if(previous.status==='unavailable'){updateLocalBackupStatus();backupNotice('Không truy cập được bộ nhớ sao lưu. Hãy dùng Xuất JSON.',true);return}
-  if(previous.status!=='missing'&&!window.confirm('Thay thế bản sao lưu đang có trên trình duyệt bằng toàn bộ dữ liệu hiện tại? Bản cũ sẽ bị thay thế.'))return;
-  try{
-    const {doc,raw}=captureBackup(),latest=readLocalBackup();
-    if(latest.status==='unavailable'||latest.raw!==previous.raw){
-      updateLocalBackupStatus();backupNotice('Bản sao lưu đã thay đổi hoặc không truy cập được. Hãy thử lại.',true);return
-    }
-    // A separate key keeps the manual snapshot unchanged as study data evolves.
-    localStorage.setItem(LOCAL_BACKUP_KEY,raw);
-    updateLocalBackupStatus();
-    backupNotice('Đã sao lưu trực tiếp '+doc.preferences.favorites.length+' âm khó và toàn bộ trạng thái học. Không cần tệp.');
-  }catch(_){updateLocalBackupStatus();backupNotice('Không lưu được bản sao lưu. Bản cũ (nếu có) được giữ nguyên. Có thể xuất JSON.',true)}
 }
 function confirmAndRestoreBackup(doc){
   if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi phục hồi.',true);return false}
@@ -473,54 +382,16 @@ function confirmAndRestoreBackup(doc){
     (doc.version<4?' Tệp cũ chỉ phục hồi các trường có sẵn.':'')+' Có bản dự phòng trên thiết bị.');
   return true;
 }
-function restoreLocalBackup(){
-  if(backupBusy)return;
-  const slot=updateLocalBackupStatus();
-  if(slot.status!=='ready'){backupNotice('Không có bản sao lưu cục bộ hợp lệ để phục hồi.',true);return}
-  setBackupBusy(true);
-  try{confirmAndRestoreBackup(slot.doc)}finally{setBackupBusy(false)}
-}
 function setBackupBusy(busy){
   backupBusy=busy;
   transferController?.setBusy(busy);
-  $('exportBackup').disabled=busy;$('importBackup').disabled=busy;$('undoBackup').disabled=busy;
   for(const id of ['settingsClose','print','source','speed'])$(id).disabled=busy;
   $('practiceOrderMode').disabled=busy||session?.kind==='group';
-  updateLocalBackupStatus();updateAutoBackupStatus();
   if(!busy)scheduleAutoBackup();
 }
 function backupNotice(message,error=false){
   const node=$('backupStatus');
   node.textContent=message;node.classList.toggle('error',error);node.hidden=false;
-}
-function exportBackup(){
-  if(backupBusy)return;
-  let url=null;
-  try{
-    const {doc,raw,now}=captureBackup(),name=backupFilename(now);
-    const blob=new Blob([raw],{type:'application/json'});
-    url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;a.download=name;document.body.appendChild(a);
-    try{a.click()}finally{a.remove()}
-    backupNotice('Đã sao lưu toàn bộ dữ liệu ('+doc.preferences.favorites.length+' âm khó). Kiểm tra tệp '+name+' trong thư mục tải về.');
-  }catch(e){backupNotice(e?.message?.startsWith('Bản sao lưu quá lớn')?e.message:'Không tạo được tệp sao lưu. Hãy thử lại.',true)}
-  finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),30000)}
-}
-async function importBackup(file){
-  if(!file||backupBusy)return;
-  if(file.size===0){backupNotice('Tệp sao lưu trống.',true);return}
-  if(file.size>BACKUP_MAX_BYTES){backupNotice('Tệp sao lưu quá lớn (tối đa 64 KB).',true);return}
-  setBackupBusy(true);
-  backupNotice('Đang kiểm tra tệp sao lưu…');
-  try{
-    let content,doc;
-    try{content=await file.text()}
-    catch(_){backupNotice('Không đọc được tệp sao lưu. Hãy chọn lại tệp.',true);return}
-    try{doc=parseBackup(content,byS)}
-    catch(_){backupNotice('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ. Dữ liệu hiện tại không bị thay đổi.',true);return}
-    confirmAndRestoreBackup(doc);
-  }finally{setBackupBusy(false)}
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
 const toneMarks=['\u0304','\u0301','\u030c','\u0300'];
@@ -1481,18 +1352,18 @@ const settings=$('settingsToggle'),settingsScreen=$('settingsPanel'),SETTINGS_UI
 function readSettingsScreen(){
   try{
     const value=JSON.parse(sessionStorage.getItem(SETTINGS_UI_KEY));
-    return {open:value?.open===true,filesOpen:value?.filesOpen===true};
-  }catch(_){return {open:false,filesOpen:false}}
+    return {open:value?.open===true};
+  }catch(_){return {open:false}}
 }
 function rememberSettingsScreen(open=settingsScreen.open){
-  try{sessionStorage.setItem(SETTINGS_UI_KEY,JSON.stringify({open,filesOpen:$('backupFiles').open}))}catch(_){}
+  try{sessionStorage.setItem(SETTINGS_UI_KEY,JSON.stringify({open}))}catch(_){}
 }
 function setSettingsOpen(open){
-  if(!open&&backupBusy){backupNotice('Đang xử lý bản sao lưu. Vui lòng hoàn tất trước khi quay lại.',true);return}
+  if(!open&&backupBusy){backupNotice('Đang xử lý dữ liệu chuyển thiết bị. Vui lòng hoàn tất trước khi quay lại.',true);return}
   if(open){
     if(quiz||settingsScreen.open)return;
     if(session)cancel();
-    flushAutoBackup();updateLocalBackupStatus();updateRecoveryButton();updateAutoBackupStatus();
+    flushAutoBackup();
     settingsScreen.showModal();settings.setAttribute('aria-expanded','true');
     $('settingsClose').focus({preventScroll:true});
   }else{
@@ -1513,7 +1384,6 @@ settings.onclick=()=>setSettingsOpen(true);
 $('settingsClose').onclick=()=>setSettingsOpen(false);
 settingsScreen.addEventListener('cancel',e=>{e.preventDefault();setSettingsOpen(false)});
 settingsScreen.addEventListener('close',()=>{if(!settingsScreen.open){settings.setAttribute('aria-expanded','false');rememberSettingsScreen(false)}});
-$('backupFiles').addEventListener('toggle',()=>{if(settingsScreen.open)rememberSettingsScreen()});
 $('groupJump').onchange=()=>{
   const jump=$('groupJump');
   if(!jump.disabled)changeInitialFilter(jump.value);
@@ -1576,16 +1446,6 @@ $('query').onkeydown=e=>{
   else if(key&&foundRows.length===1)playSyllable(foundRows[0][2]);
   else if(!key&&requested>=1&&requested<=4&&practiceOrder.includes(selected))playSyllable(selected);
 };
-$('restoreAutoBackup').onclick=restoreAutoBackup;
-$('saveLocalBackup').onclick=saveLocalBackup;
-$('restoreLocalBackup').onclick=restoreLocalBackup;
-$('exportBackup').onclick=exportBackup;
-$('importBackup').onclick=()=>$('backupFile').click();
-$('undoBackup').onclick=undoBackup;
-$('backupFile').onchange=e=>{
-  const file=e.target.files?.[0];e.target.value='';
-  if(file)importBackup(file);
-};
 $('print').onclick=()=>{setSettingsOpen(false);window.print()};
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden)flushWorkspaceSave()});
@@ -1593,9 +1453,7 @@ for(const event of ['click','input','change','compositionend'])document.addEvent
 $('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
 window.addEventListener('pagehide',flushWorkspaceSave);
 window.addEventListener('storage',e=>{
-  if(e.key===PREF_KEY){if(syncStoredFavorites())refreshFavoriteDisplay();updateRecoveryButton()}
-  if(e.key===LOCAL_BACKUP_KEY||e.key===null)updateLocalBackupStatus();
-  if(e.key===AUTO_BACKUP_KEY||e.key===null)updateAutoBackupStatus();
+  if(e.key===PREF_KEY&&syncStoredFavorites())refreshFavoriteDisplay();
 });
 function refreshStoredPractice(){
   if(syncStoredFavorites())refreshFavoriteDisplay();
@@ -1609,7 +1467,7 @@ const startupWorkspace=readStoredWorkspace(restored,byS);
 try{readStoredFavoriteSnapshot(localStorage.getItem(PREF_KEY))}catch(_){}
 if(startupWorkspace)applyBackupWorkspace(startupWorkspace.preferences,startupWorkspace.state);
 else{activeRestoreId=null;render()}
-updateRecoveryButton();updateLocalBackupStatus();initializeAutoBackup();
+initializeAutoBackup();
 try{
   transferController=window.PinyinTransfer.mount({
     capture:captureBackup,parse:raw=>parseBackup(raw,byS),
@@ -1619,7 +1477,6 @@ try{
   $('transferSection').hidden=true;
 }
 const initialSettingsScreen=readSettingsScreen();
-$('backupFiles').open=initialSettingsScreen.filesOpen;
 if(initialSettingsScreen.open)setSettingsOpen(true);
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
