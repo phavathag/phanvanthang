@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - bỏ nút dừng và tinh gọn trình phát (2026-12-15)
+- UI-45: bỏ nút Dừng, mã HTML/CSS/JS đi kèm và cột điều khiển thừa. Giữ một nút Nghe/Tạm dừng/Tiếp tục. Khi tạm dừng có thể đổi phạm vi để kết thúc lượt cũ mà không tự phát lượt mới; giữ hủy nội bộ khi chọn âm khác, đổi bộ lọc hoặc đóng bài kiểm tra. Chỉ cập nhật nội dung lựa chọn phạm vi khi giá trị thay đổi, giảm ghi DOM dư. Giữ kho âm thanh, dữ liệu, cache audio và bản in. 9934 kiểm tra hồi quy logic/mô phỏng đạt; chưa nghiệm thu trực quan trên thiết bị thật.
+
 ## Pinyin - bỏ nhảy nhóm trong Âm khó (2026-12-15)
 - UI-44: bỏ mục Đến nhóm thanh mẫu trong Âm khó, ẩn và khóa điều khiển, không tạo danh sách nhóm cho mục này; giữ nguyên điều hướng nhóm trong Danh sách thường khi có ít nhất hai nhóm. Không thay đổi dữ liệu, trình phát hoặc bản in. 9929 kiểm tra hồi quy logic/mô phỏng đạt; chưa nghiệm thu trực quan trên thiết bị thật.
 

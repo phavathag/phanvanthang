@@ -13,8 +13,8 @@ function runRegression(app,dataCode,html,sw){
   const helper=take('const favoriteKey=','function sanitizePreferences(');
   const parser=take('const toneMarks=','function allowedTones(');
   const group=take('function shuffledSequence(','function updatePracticeControls(');
-  const playbackCode=take('function togglePlayback()',"$('source').value=restored.source;");
-  const quizCode=take('function buildToneQuiz(','function togglePlayback()');
+  const playbackCode=take('function changePlaybackScope(',"$('source').value=restored.source;");
+  const quizCode=take('function buildToneQuiz(','function changePlaybackScope(');
   const logic=new Function(accents+'const tones=[1,2,3,4];'+helper+parser+group+quizCode+'return {mark,queryToneForResult,buildGroupSequence,buildPlaybackSequence,buildToneQuiz,recordQuizAnswer};')();
   let count=0;
   const check=(ok,label)=>{if(!ok)throw Error(label);count++};
@@ -53,7 +53,7 @@ function runRegression(app,dataCode,html,sw){
   check(a.length===411&&a.every(x=>x[1]===3)&&new Set(a.map(pairKey)).size===411,'shuffled tone scope');
   const transport=new Function(`
     const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:id==='playScope'?'all':'ordered'});return nodes.get(id)};
-    let session=null,quiz=null,selected='ma',tone=3,favoritesOnly=false;
+    let session=null,quiz=null,selected='ma',tone=3,favoritesOnly=false,preferredPlayScope='all';
     const practiceOrder=['ma'],byS=new Map(),favorites=new Set(),events=[];
     function parseQuery(){return {tone:null}}
     function allowedTones(){return [1,2,3,4]}
@@ -61,9 +61,10 @@ function runRegression(app,dataCode,html,sw){
     function play(seq,kind='single'){events.push([kind,seq]);tone=seq[0][1];session={kind,state:'playing'}}
     function pause(){session.state='paused'}
     function resume(){session.state='playing'}
+    function cancel(){session=null;$('playScope').value=preferredPlayScope}
     function status(){}function neutralNotice(){}
     ${playbackCode}
-    return {togglePlayback,selectTone,events,state:()=>session?.state,clear(){session=null},mode(v){$('playScope').value=v}};
+    return {togglePlayback,selectTone,changePlaybackScope,events,state:()=>session?.state,preferred:()=>preferredPlayScope,clear(){session=null},mode(v){$('playScope').value=v}};
   `)();
   transport.togglePlayback();check(transport.events[0][0]==='all','unified all playback');
   transport.togglePlayback();check(transport.state()==='paused','unified pause');
@@ -71,7 +72,14 @@ function runRegression(app,dataCode,html,sw){
   transport.selectTone(3);check(transport.events.at(-1)[0]==='single'&&transport.events.at(-1)[1][0][1]===3,'tone tap interrupts queue');
   transport.selectTone(3);check(transport.state()==='paused','same tone tap pauses');
   transport.selectTone(3);check(transport.state()==='playing','same tone tap resumes');
-  transport.clear();transport.mode('group');transport.togglePlayback();check(transport.events.at(-1)[0]==='group','unified group mode');
+  transport.changePlaybackScope('group');check(transport.preferred()==='all'&&transport.state()==='playing','cannot change scope mid-play');
+  transport.togglePlayback();
+  const before=transport.events.length;
+  transport.changePlaybackScope('group');
+  check(transport.preferred()==='group'&&!transport.state()&&transport.events.length===before,'scope change while paused cancels old queue without autoplay');
+  transport.togglePlayback();check(transport.events.at(-1)[0]==='group','new scope starts explicitly');
+  transport.togglePlayback();transport.changePlaybackScope('bad');
+  check(transport.state()==='paused'&&transport.preferred()==='group','invalid scope preserves queue');
   const choose=new Function(take('function chooseVisibleSelection(','function render(force=false)')+'return chooseVisibleSelection;')();
   check(choose('mai',['ma','mai'],'ma',true)==='ma','exact search wins');
   check(choose('mai',['ma','mai'],'ma',false)==='mai','partial/refresh preserves selection');
@@ -113,9 +121,12 @@ function runRegression(app,dataCode,html,sw){
   check(controls.$('playScope').value==='group'&&!controls.$('playScope').disabled,'preferred idle scope');
   controls.set({kind:'single',state:'playing',audible:true});controls.updatePlaybackButtons();
   check(controls.$('playScope').value==='single'&&controls.$('playScope').disabled,'active scope matches clip');
+  controls.set({kind:'single',state:'paused'});controls.updatePlaybackButtons();
+  check(controls.$('playScope').value==='single'&&!controls.$('playScope').disabled,'paused scope can be changed');
   controls.set(null,true);controls.updatePlaybackButtons();
   check(controls.$('playScope').value==='group'&&controls.$('playScope').options[2].textContent==='Ôn âm khó','preferred scope restored');
   check(!html.includes('id="favoriteFilter"')&&!html.includes('id="chartHint"')&&html.includes('value="favorites"'),'no redundant filter or count');
+  check(!html.includes('id="stopControl"')&&!app.includes('stopControl'),'stop button and JS removed');
   check(!html.includes('id="syllablePosition"')&&!app.includes("$('syllablePosition')"),'position counter removed');
   const navRig=new Function(`
     const practiceKeys=['ma:3','ni:2'],practiceItemByKey=new Map([['ma:3',{label:'mǎ'}],['ni:2',{label:'ní'}]]);

@@ -53,3 +53,5 @@ UI-42: khi tải trang không tự chọn âm mặc định hoặc âm đã họ
 UI-43: bỏ bộ đếm vị trí dạng 54 / 411 khỏi trình phát, xóa HTML/JS/CSS tương ứng. Giữ ngôi sao Âm khó, nút trước/sau, bộ đếm tiến độ phiên luyện và bài kiểm tra, dữ liệu 411 âm tiết. 9924 kiểm tra hồi quy logic/mô phỏng đạt; chưa nghiệm thu trực quan trên thiết bị thật.
 
 UI-44: bỏ mục Đến nhóm thanh mẫu trong Âm khó, ẩn và khóa điều khiển, không tạo danh sách nhóm cho mục này; giữ nguyên điều hướng nhóm trong Danh sách thường khi có ít nhất hai nhóm. Không thay đổi dữ liệu, trình phát hoặc bản in. 9929 kiểm tra hồi quy logic/mô phỏng đạt; chưa nghiệm thu trực quan trên thiết bị thật.
+
+UI-45: bỏ nút Dừng, mã HTML/CSS/JS đi kèm và cột điều khiển thừa. Giữ một nút Nghe/Tạm dừng/Tiếp tục. Khi tạm dừng có thể đổi phạm vi để kết thúc lượt cũ mà không tự phát lượt mới; giữ hủy nội bộ khi chọn âm khác, đổi bộ lọc hoặc đóng bài kiểm tra. Chỉ cập nhật nội dung lựa chọn phạm vi khi giá trị thay đổi, giảm ghi DOM dư. Giữ kho âm thanh, dữ liệu, cache audio và bản in. 9934 kiểm tra hồi quy logic/mô phỏng đạt; chưa nghiệm thu trực quan trên thiết bị thật.

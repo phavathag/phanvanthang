@@ -1,10 +1,10 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const SHELL_CACHE='pvt-pinyin-shell-ui-44';
+const SHELL_CACHE='pvt-pinyin-shell-ui-45';
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
-const CORE=['index.html','style.css?v=ui-44','data.js?v=ui-44','app.js?v=ui-44'];
+const CORE=['index.html','style.css?v=ui-45','data.js?v=ui-45','app.js?v=ui-45'];
 const VERSIONED=new Set(CORE.map(asset));
 const SHELL_FILES=new Set(['style.css','data.js','app.js']);
 
@@ -13,11 +13,11 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   await cache.addAll(CORE.map(path=>new Request(asset(path),{cache:'reload'})));
   // During a Pages rollout, do not activate a shell with HTML from a different release.
   const page=await cache.match(asset('index.html'));
-  const appFile=await cache.match(asset('app.js?v=ui-44'));
-  const styleFile=await cache.match(asset('style.css?v=ui-44'));
-  if(!page||!(await page.text()).includes('app.js?v=ui-44')
-    ||!appFile||!(await appFile.text()).startsWith('/* pvt-release:ui-44 */')
-    ||!styleFile||!(await styleFile.text()).startsWith('/* pvt-release:ui-44 */')){
+  const appFile=await cache.match(asset('app.js?v=ui-45'));
+  const styleFile=await cache.match(asset('style.css?v=ui-45'));
+  if(!page||!(await page.text()).includes('app.js?v=ui-45')
+    ||!appFile||!(await appFile.text()).startsWith('/* pvt-release:ui-45 */')
+    ||!styleFile||!(await styleFile.text()).startsWith('/* pvt-release:ui-45 */')){
     await caches.delete(SHELL_CACHE);
     throw new Error('Pinyin shell version mismatch');
   }
@@ -45,11 +45,11 @@ async function shell(request,url,relative,page){
     if(!response.ok)return saved||legacy||response;
     if(page){
       // Never replace an offline shell with HTML that refers to a different version.
-      if((await response.clone().text()).includes('app.js?v=ui-44'))await save(cache,key,response);
+      if((await response.clone().text()).includes('app.js?v=ui-45'))await save(cache,key,response);
     }else if(VERSIONED.has(key)&&isFile(response)){
       if(relative==='app.js'||relative==='style.css'){
         const content=await response.clone().text();
-        if(!content.startsWith('/* pvt-release:ui-44 */')){
+        if(!content.startsWith('/* pvt-release:ui-45 */')){
           if(saved)return saved;
           return new Response('Pinyin shell version mismatch',{status:503});
         }

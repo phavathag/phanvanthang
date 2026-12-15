@@ -37,3 +37,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-42: ẩn trình phát tới khi chọn âm, không chọn mặc định, bảo toàn dữ liệu học; cần nghiệm thu trực quan.
 - UI-43: bỏ bộ đếm vị trí, giữ điều hướng; cần nghiệm thu trực quan.
 - UI-44: bỏ điều hướng nhóm trong Âm khó; giữ Danh sách thường.
+- UI-45: bỏ nút Dừng, tinh gọn trình phát; giữ chuyển phạm vi sau tạm dừng.

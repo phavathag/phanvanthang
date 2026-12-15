@@ -1,4 +1,4 @@
-/* pvt-release:ui-44 */
+/* pvt-release:ui-45 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -332,10 +332,11 @@ function updatePracticeControls(){
   const {key,tone:requested}=parseQuery($('query').value);
   const allLabel=favoritesOnly?'Thanh đã lưu':'Bốn thanh';
   const groupLabel=favoritesOnly?'Ôn âm khó':key||requested!==null?'Luyện kết quả':'Luyện nhóm';
-  scope.options[1].textContent=allLabel;
-  scope.options[2].textContent=groupLabel;
-  scope.value=active?session.kind:preferredPlayScope;
-  scope.disabled=Boolean(active)||!available;
+  if(scope.options[1].textContent!==allLabel)scope.options[1].textContent=allLabel;
+  if(scope.options[2].textContent!==groupLabel)scope.options[2].textContent=groupLabel;
+  const mode=active?session.kind:preferredPlayScope;
+  if(scope.value!==mode)scope.value=mode;
+  scope.disabled=Boolean(active&&session.state==='playing')||!available;
   $('practiceOrderMode').disabled=session?.kind==='group';
 }
 
@@ -565,7 +566,6 @@ function updatePlaybackButtons(){
   const active=session&&session.kind!=='quiz',state=active?session.state:'idle';
   const b=$('playControl');
   b.disabled=!active&&!practiceOrder.includes(selected);
-  $('stopControl').disabled=!active;
   if(b.dataset.state!==state){
     const icon=state==='playing'?'pause':'play';
     const label=state==='playing'?'Tạm dừng':state==='paused'?'Tiếp tục':'Nghe';
@@ -901,6 +901,12 @@ function endToneQuiz(){
   status('Đã đóng bài kiểm tra thanh điệu.');
 }
 
+function changePlaybackScope(mode){
+  if(quiz||session?.state==='playing'||!['single','all','group'].includes(mode))return;
+  preferredPlayScope=mode;
+  // Changing scope after pausing abandons the previous queue without starting another.
+  if(session){cancel();status('Đã đổi phạm vi. Bấm Nghe để bắt đầu.')}
+}
 function togglePlayback(){
   if(quiz||!practiceOrder.includes(selected))return;
   if(session){
@@ -952,9 +958,8 @@ toneGrid.addEventListener('click',e=>{
 });
 $('prevSyllable').onclick=()=>stepSyllable(-1);
 $('nextSyllable').onclick=()=>stepSyllable(1);
-$('playScope').onchange=()=>{if(!session)preferredPlayScope=$('playScope').value};
+$('playScope').onchange=()=>changePlaybackScope($('playScope').value);
 $('playControl').onclick=togglePlayback;
-$('stopControl').onclick=()=>{if(session&&session.kind!=='quiz'){cancel();status('Đã dừng phát âm.')}};
 $('quizOpen').onclick=startToneQuiz;
 $('quizListen').onclick=playQuizQuestion;
 $('quizAnswers').addEventListener('click',e=>{const b=e.target.closest('button[data-answer]');if(b&&!b.disabled)answerToneQuiz(Number(b.dataset.answer))});
