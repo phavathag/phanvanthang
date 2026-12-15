@@ -1,5 +1,10 @@
 # Changelog
 
+## Pinyin - giao diện tương phản cao (2026-12-15)
+- Màu trung tính, chữ đậm, xanh dương cho lựa chọn; hàng đầu bảng navy, cột vận mẫu xám sáng.
+- Thu gọn tiêu đề và trình phát; vùng cuộn bảng thích ứng chiều cao màn hình.
+- Kiểm tra bố cục cục bộ tại 320, 390, 1024 và 1440 px với dữ liệu mẫu; giữ nguyên logic và dữ liệu âm thanh.
+
 ## Pinyin - giao diện thích ứng (2026-12-15)
 - Bỏ nhãn mô tả dưới bốn nút thanh điệu.
 - Thêm hai kiểu xem bảng/danh sách, mặc định danh sách trên mobile, nút xóa tìm kiếm.
