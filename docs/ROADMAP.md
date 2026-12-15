@@ -25,3 +25,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-30: luyện nghe liên tục theo nhóm/kết quả, lưu tùy chọn cục bộ; kiểm tra hồi quy logic, tiếp tục nghiệm thu trình duyệt và thiết bị thật.
 - UI-31: đánh dấu/ôn âm khó, lọc kết hợp và bảo vệ tìm kiếm khỏi lựa chọn ngoài phạm vi; cần nghiệm thu trình duyệt/mobile.
 - UI-32: sao lưu/phục hồi JSON cục bộ, đồng bộ phạm vi trình phát và trạng thái loa, tiến độ luyện; cần nghiệm thu trình duyệt và thao tác tệp trên iOS/Android.
+- UI-33: tách màu ngôi sao, bộ lọc và trạng thái chọn thanh; kiểm tra hồi quy đánh dấu/lọc, cần nghiệm thu trực quan.

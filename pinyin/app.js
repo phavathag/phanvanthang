@@ -349,7 +349,8 @@ function render(force=false){
   const visible=foundRows.map(r=>r[2]),included=new Set(visible);
   for(const {cell,button} of cells){
     const hit=included.has(cell.dataset.cell);
-    cell.classList.toggle('hit',(Boolean(q)||favoritesOnly)&&hit);
+    // Saved-only filtering dims excluded cells but never highlights all saved cells.
+    cell.classList.toggle('hit',Boolean(q)&&hit);
     cell.classList.toggle('dim',!hit);
     button.disabled=!hit;
   }
@@ -376,7 +377,7 @@ function updateDetail(){
     }).join('');
     renderedSyllable=selected;
   }
-  toneGrid.querySelectorAll('[data-tone]').forEach(b=>{
+  toneGrid.querySelectorAll('button[data-tone]').forEach(b=>{
     const active=available&&Number(b.dataset.tone)===tone;
     b.disabled=!available;
     b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));

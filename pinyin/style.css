@@ -40,7 +40,7 @@ main { max-width: 1600px; width: 100%; margin: auto; padding: 18px 24px 24px; }
 .tones { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; min-width: 0; }
 .tones button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 64px; padding: 8px 3px; border: 1px solid #b5bfd2; border-radius: 8px; background: #fff; color: var(--ink); }
 .tones button strong { font-size: clamp(19px,2vw,27px); font-weight: 700; line-height: 1.25; max-width: 100%; overflow-wrap: anywhere; }
-.tones button.active { background: var(--selected); color: var(--selected-ink); border-color: var(--selected-border); box-shadow: inset 0 0 0 1px var(--selected-border); }
+.tones button[data-tone][aria-pressed="true"] { background: var(--selected); color: var(--selected-ink); border-color: var(--selected-border); box-shadow: inset 0 0 0 1px var(--selected-border); }
 .actions {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px;
   padding-bottom: 2px;
@@ -100,7 +100,7 @@ td.selected .syllable,tbody tr:nth-child(even) td.selected .syllable { backgroun
 @media (hover:hover) {
   .nav:hover { color: var(--accent); }
   .clear:hover,.print:hover,.view-toggle button:hover { background: var(--pale); }
-  .tones button:not(.active):hover,.mobile-syllable:not(.selected):hover,tbody td:not(.selected):not(.dim) .syllable:hover { background: var(--pale); color: var(--accent-dark); }
+  .tones button[data-tone][aria-pressed="false"]:hover,.mobile-syllable:not(.selected):hover,tbody td:not(.selected):not(.dim) .syllable:hover { background: var(--pale); color: var(--accent-dark); }
   .actions button:not([data-state="playing"]):hover {
     background: var(--button-fill); color: var(--button-ink); border-color: #96a7c2;
     box-shadow: inset 0 1px 0 #ffffffcc, 0 1.5px 0 #9cacc5, 0 4px 7px #3446751c;
@@ -218,23 +218,23 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .nav .local-icon,.clear .local-icon { width:22px; height:22px; }
 .view-toggle .local-icon { width:16px; height:16px; margin-right:2px; }
 /* A small state icon in the corner: no additional layout or external request. */
-.player[data-playback="playing"] .tones button.active::after,
-.player[data-playback="paused"] .tones button.active::after {
+.player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after,
+.player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after {
   --tone-state-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209h4l5-4v14l-5-4H3z%22%20fill%3D%22black%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M16%209a4%204%200%200%201%200%206M19%206a8%208%200%200%201%200%2012%22%2F%3E%3C%2Fsvg%3E");
   content:""; position:absolute; width:13px; height:13px; top:3px; right:3px;
   pointer-events:none; background:var(--selected-ink);
   -webkit-mask:var(--tone-state-icon) center/contain no-repeat;
   mask:var(--tone-state-icon) center/contain no-repeat;
 }
-.player[data-playback="paused"] .tones button.active::after {
+.player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after {
   --tone-state-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%224%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%224%22%20height%3D%2216%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E");
 }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
-  .player[data-playback="playing"] .tones button.active::after,
-  .player[data-playback="paused"] .tones button.active::after { width:12px; height:12px; top:2px; right:3px; }
+  .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after,
+  .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after { width:12px; height:12px; top:2px; right:3px; }
 }
 /* Reveal the two sound waves in stages; the speaker body never moves. */
-.player[data-playback="playing"] .tones button.active::after {
+.player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after {
   animation:tone-speaker-waves 900ms step-end infinite;
 }
 @keyframes tone-speaker-waves {
@@ -245,7 +245,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   100% { clip-path:inset(0 40% 0 0); }
 }
 @media (prefers-reduced-motion:reduce) {
-  .player[data-playback="playing"] .tones button.active::after {
+  .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after {
     animation:none; clip-path:none;
   }
 }
@@ -294,13 +294,13 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .selection-meta { display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; }
 .selection-meta .syllable-position { margin:0; }
 .favorite-toggle { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid transparent; border-radius:8px; color:var(--muted); background:transparent; }
-.favorite-toggle[aria-pressed="true"],.group-actions .favorite-filter[aria-pressed="true"] { color:var(--selected-ink); background:var(--selected); border-color:var(--selected-border); }
-.favorite-toggle[aria-pressed="true"] svg,.favorite-filter[aria-pressed="true"] svg { fill:currentColor; }
+/* Favorite state colors only the star, never the button or the tone grid. */
+.favorite-toggle[aria-pressed="true"] svg,.favorite-filter[aria-pressed="true"] svg { color:var(--selected-border); fill:currentColor; }
 .favorite-filter { display:inline-flex; align-items:center; justify-content:center; gap:4px; }
 .favorite-filter svg { width:16px; height:16px; flex:none; }
 .group-actions { flex-wrap:wrap; }
 @media (hover:hover) {
-  .favorite-toggle:not([aria-pressed="true"]):hover { background:var(--pale); }
+  .favorite-toggle:hover svg,.favorite-filter:hover svg { stroke:var(--selected-ink); }
 }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
   .selection-meta { gap:4px; }

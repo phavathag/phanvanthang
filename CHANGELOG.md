@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - sửa màu đánh dấu âm khó (2026-12-15)
+- UI-33: tách màu đánh dấu Âm khó khỏi trạng thái chọn thanh. Chỉ tô vàng SVG ngôi sao, không đổi nền nút; bộ lọc Âm khó không tô sáng toàn bộ các ô đã lưu (vẫn làm mờ ô ngoài phạm vi ở dạng bảng). Màu thanh và loa chỉ áp dụng cho nút thanh điệu có aria-pressed=true; đánh dấu/bỏ đánh dấu giữ nguyên thanh đang chọn khi âm tiết vẫn nằm trong phạm vi. Khi bỏ âm cuối hoặc loại âm khỏi bộ lọc, đồng bộ lựa chọn theo phạm vi hiện tại.
+- Đồng bộ shell ui-33; 4943 assertion đạt trên DOM mô phỏng và dữ liệu thật, chưa kiểm tra trực quan.
+
 ## Pinyin - ổn định trình phát và sao lưu cục bộ (2026-12-15)
 - UI-32: đồng bộ âm đang chọn với tìm kiếm/Âm khó mà không tự phát; dừng phiên khi đổi truy vấn hoặc âm đang phát bị loại, vô hiệu hóa trình phát khi không có kết quả. Tách trạng thái phiên khỏi sự kiện phát âm thực tế: loa động chỉ khi phát, ẩn khi đang tải/chờ hoặc nghỉ giữa âm; tạm dừng vẫn có biểu tượng riêng. Thêm thanh tiến độ lượt đã phát trong luyện liên tục. Sao lưu JSON phiên bản 1, kiểm tra định dạng và kích thước, xác nhận trước khi phục hồi và gộp âm khó thay vì ghi đè; toàn bộ cục bộ, không tải lên máy chủ.
 - Đồng bộ shell ui-32; 4551 assertion đạt trên dữ liệu và mô phỏng, chưa nghiệm thu trình duyệt thật.
