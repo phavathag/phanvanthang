@@ -1,7 +1,7 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const RELEASE='ui-48',SHELL_PREFIX='pvt-pinyin-shell-';
+const RELEASE='ui-49',SHELL_PREFIX='pvt-pinyin-shell-';
 const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
@@ -79,13 +79,21 @@ async function shell(request,url,relative,page){
     return response;
   }catch(error){if(saved)return saved;throw error}
 }
-async function rangeResponse(response,range){
+function byteRange(range,size){
   const m=/^bytes=(\d*)-(\d*)$/i.exec(range);
+  if(!m||(!m[1]&&!m[2])||!Number.isSafeInteger(size)||size<=0)return null;
+  const first=m[1]?Number(m[1]):null,last=m[2]?Number(m[2]):null;
+  if(first!==null&&!Number.isSafeInteger(first)||last!==null&&!Number.isSafeInteger(last))return null;
+  if(first===null&&last===0)return null;
+  const start=first===null?Math.max(0,size-last):first;
+  const end=first!==null&&last!==null?Math.min(last,size-1):size-1;
+  return start>=0&&start<size&&end>=start?[start,end]:null;
+}
+async function rangeResponse(response,range){
   const bytes=await response.arrayBuffer(),size=bytes.byteLength;
-  if(!m||(!m[1]&&!m[2]))return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
-  const start=m[1]?Number(m[1]):Math.max(0,size-Number(m[2]));
-  const end=m[1]&&m[2]?Math.min(Number(m[2]),size-1):size-1;
-  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||end<start||start>=size)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+  const bounds=byteRange(range,size);
+  if(!bounds)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size,'Accept-Ranges':'bytes'}});
+  const [start,end]=bounds;
   const headers=new Headers(response.headers);
   headers.delete('Content-Encoding');
   headers.set('Accept-Ranges','bytes');
@@ -93,15 +101,22 @@ async function rangeResponse(response,range){
   headers.set('Content-Length',String(end-start+1));
   return new Response(bytes.slice(start,end+1),{status:206,headers});
 }
+function validAudioResponse(response,url){
+  if(!isFile(response)||response.headers.get('Content-Range'))return false;
+  const mime=(response.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase();
+  if(mime==='application/octet-stream'||mime==='binary/octet-stream')return true;
+  return url.pathname.endsWith('.mp3')?mime.startsWith('audio/')||mime==='application/mp3':
+    /^(?:application|text)\/(?:javascript|x-javascript|ecmascript)$/.test(mime);
+}
 async function audio(request,url,range){
   const cache=await open(AUDIO_CACHE),saved=await match(cache,url.href);
-  let full=isFile(saved)?saved:null;
+  let full=validAudioResponse(saved,url)?saved:null;
   if(!full||request.cache==='reload'){
     try{
       const headers=new Headers(request.headers);
       headers.delete('Range');headers.delete('If-Range');
       const response=await fetch(range?new Request(request,{headers}):request);
-      if(isFile(response)){full=response;await save(cache,url.href,response)}
+      if(validAudioResponse(response,url)){full=response;await save(cache,url.href,response)}
       else if(!full)return range?fetch(request):response;
     }catch(error){if(!full)throw error}
   }

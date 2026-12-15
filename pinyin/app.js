@@ -1,4 +1,4 @@
-/* pvt-release:ui-48 */
+/* pvt-release:ui-49 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -672,7 +672,8 @@ function humanClip(url,s){
   });
 }
 // Load machine index and groups only on demand.
-const audioLoads=new Map();
+const audioLoads=new Map(),decoding=new Map();
+const MAX_DECODED_GROUPS=4,MAX_DECODED_BYTES=32*1024*1024;
 function loadScript(path,ready){
   if(ready())return Promise.resolve();
   if(!audioLoads.has(path)){
@@ -695,24 +696,52 @@ async function getMachine(){
   await loadScript('audio/index.js',()=>Boolean(window.PINYIN_MACHINE));
   return window.PINYIN_MACHINE;
 }
+function bufferBytes(buffer){return buffer.length*buffer.numberOfChannels*4}
+function rememberDecoded(group,buffer){
+  const size=bufferBytes(buffer);
+  if(!Number.isFinite(size)||size>MAX_DECODED_BYTES)return;
+  cached.delete(group);
+  cached.set(group,buffer);
+  let used=[...cached.values()].reduce((sum,b)=>sum+bufferBytes(b),0);
+  while(cached.size>MAX_DECODED_GROUPS||used>MAX_DECODED_BYTES){
+    const oldest=cached.keys().next().value;
+    used-=bufferBytes(cached.get(oldest));cached.delete(oldest);
+  }
+}
+function decodeWithTimeout(c,bytes){
+  let timer;
+  return Promise.race([
+    Promise.resolve().then(()=>c.decodeAudioData(bytes)),
+    new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Audio decode timed out')),12000)})
+  ]).finally(()=>clearTimeout(timer));
+}
 function decode(group,groups){
   if(cached.has(group)){
-    const task=cached.get(group);
-    cached.delete(group);cached.set(group,task);
-    return task;
+    const buffer=cached.get(group);
+    cached.delete(group);cached.set(group,buffer);
+    return Promise.resolve(buffer);
   }
+  // In-flight work is separate from the LRU; rapid switching cannot evict a pending decode.
+  if(decoding.has(group))return decoding.get(group);
   const c=getCtx();
   const task=(async()=>{
     await loadScript('audio/'+groups[group]+'.js',()=>Boolean(audioData[group]));
-    const bin=atob(audioData[group]),bytes=new Uint8Array(bin.length);
-    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    const buffer=await c.decodeAudioData(bytes.buffer);
-    delete audioData[group];
+    let bytes;
+    try{
+      const bin=atob(audioData[group]);
+      bytes=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    }finally{
+      // Drop the encoded copy even if decoding fails.
+      delete audioData[group];
+    }
+    const buffer=await decodeWithTimeout(c,bytes.buffer);
+    rememberDecoded(group,buffer);
     return buffer;
   })();
-  cached.set(group,task);
-  if(cached.size>4)cached.delete(cached.keys().next().value);
-  task.catch(()=>{if(cached.get(group)===task)cached.delete(group)});
+  decoding.set(group,task);
+  const clear=()=>{if(decoding.get(group)===task)decoding.delete(group)};
+  task.then(clear,clear);
   return task;
 }
 

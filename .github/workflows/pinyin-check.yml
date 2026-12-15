@@ -1,0 +1,26 @@
+name: Pinyin regression
+on:
+  push:
+    paths:
+      - 'pinyin/**'
+      - '.github/workflows/pinyin-check.yml'
+  pull_request:
+    paths:
+      - 'pinyin/**'
+      - '.github/workflows/pinyin-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Logic and cache regression
+        run: node pinyin/tests/regression.cjs
+      - name: Chromium browser smoke
+        run: node pinyin/tests/browser-smoke.cjs

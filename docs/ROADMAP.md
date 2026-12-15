@@ -41,3 +41,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-46: ổn định vòng đời âm thanh và xử lý lỗi hàng đợi; cần nghiệm thu trình duyệt/âm thanh thật.
 - UI-47: gia cố đồng bộ và hàng đợi Âm khó, thêm kiểm thử hồi quy; cần nghiệm thu trực tiếp.
 - UI-48: kiểm tra đồng nhất shell, giữ bản trước và tái sử dụng danh sách; cần nghiệm thu trình duyệt thực tế.
+- UI-49: giới hạn bộ nhớ đệm PCM, xử lý giải mã/Range, thêm CI logic và smoke trình duyệt; xác nhận kết quả Actions khi có.

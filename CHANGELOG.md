@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - quản lý bộ nhớ âm thanh và kiểm thử tự động (2026-12-15)
+- UI-49: tách nhóm giọng máy đang giải mã khỏi LRU đã giải mã, giữ tối đa bốn nhóm/32 MiB bộ đệm PCM đã giải mã; giải phóng bản Base64 trước giải mã, giới hạn chờ giải mã 12 giây và bỏ kết quả quá hạn, cho phép thử lại. Service worker chỉ cache bản âm thanh đầy đủ đúng loại MIME (MP3/JS hoặc octet-stream), từ chối range không hợp lệ; giữ cache audio cũ, không tải toàn bộ kho tự động. Thêm pinyin/tests/browser-smoke.cjs (Node 22 + Chrome/Chromium có sẵn, không npm) và workflow .github/workflows/pinyin-check.yml kiểm tra logic và browser khi push/PR. Không đổi giao diện, dữ liệu 411 âm tiết, schema sao lưu hoặc CSS in.
+- 9999 kiểm tra hồi quy mô phỏng đạt; browser smoke/Actions chưa xác nhận chạy.
+
 ## Pinyin - ổn định cập nhật offline và tối ưu danh sách (2026-12-15)
 - UI-48: service worker kiểm tra đủ bốn tệp giao diện/dữ liệu theo phiên bản trước khi kích hoạt, từ chối cache lẫn bản khi triển khai, giữ HTML đã xác minh khi máy chủ trả bản khác; giữ một cache shell liền trước cho tab đang mở, không xóa cache âm thanh hoặc cache khác. Thêm dấu phiên bản vào data.js, giữ nguyên nội dung 411 âm tiết. Tái sử dụng DOM danh sách khi các khóa hiển thị không đổi, giữ cuộn khi không có truy vấn, xóa dấu tìm kiếm cũ, dùng khóa Pinyin chuẩn hóa đã tính sẵn. Không thêm nút hoặc đổi bố cục.
 - 9975 kiểm tra hồi quy đạt trong mô phỏng.

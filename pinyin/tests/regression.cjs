@@ -330,6 +330,29 @@ function runRegression(app,dataCode,html,sw){
   listRig.search('');check(!listRig.nodes.get('ni').classes.has('search-target'),'clearing query removes search mark');
   listRig.mode('matrix');check(listRig.render()&&listRig.writes()===2,'leaving list clears nodes');
   listRig.mode('list');check(listRig.render()&&listRig.writes()===3,'returning to list rebuilds');
+  const cacheRig=new Function(`
+    const cached=new Map(),decoding=new Map(),audioData=Object.create(null),MAX_DECODED_GROUPS=4,MAX_DECODED_BYTES=32*1024*1024;
+    const groups=['a','b','c','d','e','f','g'],pending=[],timers=new Map(),loads=[];
+    let serial=0;
+    const c={decodeAudioData(){return new Promise((resolve,reject)=>pending.push({resolve,reject}))}};
+    function getCtx(){return c}
+    async function loadScript(path,ready){const g=groups.indexOf(path.slice(6,-3));if(!ready()){loads.push(g);audioData[g]='A'}}
+    function atob(s){return s}
+    function setTimeout(fn){timers.set(++serial,fn);return serial}
+    function clearTimeout(id){timers.delete(id)}
+    ${take('function bufferBytes(','async function offlineClip(')}
+    return {decode:g=>decode(g,groups),cached,decoding,audioData,pending,timers,loads,rememberDecoded,expire(){for(const fn of [...timers.values()])fn()}};
+  `)();
+  const ranges=new Function(sw.slice(sw.indexOf('function byteRange('),sw.indexOf('async function rangeResponse('))+'return byteRange;')();
+  for(const [range,size,expected] of [['bytes=0-9',100,[0,9]],['bytes=95-',100,[95,99]],['bytes=-8',100,[92,99]],['bytes=-1000',100,[0,99]],['bytes=0-999',100,[0,99]],['bytes=100-',100,null],['bytes=9-1',100,null],['bytes=-0',100,null],['bytes=0-',0,null],['bytes=0-1,5-6',100,null],['bytes=9007199254740992-',100,null]]){
+    check(JSON.stringify(ranges(range,size))===JSON.stringify(expected),'byte range '+range);
+  }
+  const validAudio=new Function("function isFile(r){return r&&r.status===200&&r.type!=='opaque'&&!(r.headers.get('Content-Type')||'').includes('text/html')}"+sw.slice(sw.indexOf('function validAudioResponse('),sw.indexOf('async function audio('))+'return validAudioResponse;')();
+  const response=(mime,status=200,range=null)=>({status,type:'basic',headers:{get:k=>k==='Content-Type'?mime:k==='Content-Range'?range:null}});
+  check(validAudio(response('audio/mpeg'),{pathname:'/ma1.mp3'}),'accept complete MP3');
+  check(validAudio(response('application/javascript; charset=utf-8'),{pathname:'/audio/m.js'}),'accept JS audio group');
+  check(!validAudio(response('text/html'),{pathname:'/ma1.mp3'})&&!validAudio(response('text/plain'),{pathname:'/ma1.mp3'}),'reject wrong media');
+  check(!validAudio(response('audio/mpeg',206),{pathname:'/ma1.mp3'})&&!validAudio(response('audio/mpeg',200,'bytes 0-1/2'),{pathname:'/ma1.mp3'}),'reject partial response for full cache');
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;
@@ -364,6 +387,31 @@ function runRegression(app,dataCode,html,sw){
     return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),finish(ok){const r=resolver;resolver=null;r(ok)}};
   `)(rows,missing);
   return (async()=>{
+    const firstDecode=cacheRig.decode(0),sameDecode=cacheRig.decode(0);
+    check(firstDecode===sameDecode&&cacheRig.decoding.size===1,'coalesce pending group decode');
+    const otherDecodes=[1,2,3,4].map(g=>cacheRig.decode(g));
+    check(cacheRig.decode(0)===firstDecode&&cacheRig.decoding.size===5,'pending group survives cache pressure');
+    for(let i=0;i<8;i++)await Promise.resolve();
+    check(cacheRig.pending.length===5&&Object.keys(cacheRig.audioData).length===0,'release encoded copy before decode finishes');
+    for(const p of cacheRig.pending)p.resolve({length:1024,numberOfChannels:2});
+    await Promise.all([firstDecode,...otherDecodes]);
+    check(cacheRig.cached.size===4&&cacheRig.decoding.size===0&&cacheRig.timers.size===0,'bounded completed LRU and cleared pending');
+    const last=await cacheRig.decode(4);check(cacheRig.cached.get(4)===last&&cacheRig.loads.length===5,'completed buffer reused');
+    cacheRig.rememberDecoded(5,{length:5*1024*1024,numberOfChannels:1});
+    cacheRig.rememberDecoded(6,{length:5*1024*1024,numberOfChannels:1});
+    check(!cacheRig.cached.has(5)&&cacheRig.cached.has(6),'decoded byte budget evicts oldest');
+    const stuck=cacheRig.decode(0);
+    const caught=stuck.catch(()=>null);
+    for(let i=0;i<8;i++)await Promise.resolve();
+    cacheRig.expire();
+    check(await caught===null&&!cacheRig.decoding.has(0)&&!cacheRig.cached.has(0),'stalled decode times out and can retry');
+    cacheRig.pending.at(-1).resolve({length:1024,numberOfChannels:1});
+    await Promise.resolve();
+    check(!cacheRig.cached.has(0),'late result cannot revive expired decode');
+    const retry=cacheRig.decode(0);
+    for(let i=0;i<8;i++)await Promise.resolve();
+    cacheRig.pending.at(-1).resolve({length:1024,numberOfChannels:1});
+    check(await retry&&cacheRig.cached.has(0),'decode retries after timeout');
     const mediaTask=humanRig.start();
     humanRig.audio().onplaying();
     check(humanRig.session.audible===true,'human event starts speaker');
