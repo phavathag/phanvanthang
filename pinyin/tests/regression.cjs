@@ -428,7 +428,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
   `)();
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
-  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupSummary,backupConfirmation,readStoredWorkspace,readRecovery,backupByteLength,sanitizeStudySettings};')();
+  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupSummary,backupConfirmation,readStoredWorkspace,readRecovery,backupByteLength,sanitizeStudySettings,backupChecksum};')();
   check(JSON.stringify(backupLogic.sanitizeStudySettings({practiceOrder:'shuffle',playScope:'group'}))===JSON.stringify({practiceOrder:'shuffle',playScope:'group'}),'valid study settings preserved');
   check(JSON.stringify(backupLogic.sanitizeStudySettings({practiceOrder:'bad',playScope:'bad'}))===JSON.stringify({practiceOrder:'ordered',playScope:'all'}),'invalid settings fall back safely');
   const allKeys=order.flatMap(s=>[1,2,3,4].map(t=>s+':'+t));
@@ -436,6 +436,23 @@ function runRegression(app,dataCode,html,sw,transfer){
   const workspace={selected:'ni',tone:2,view:'list',normalView:'list',manualView:true,initialFilter:'n',query:'ni',playScope:'single',practiceOrder:'shuffle',scrollTop:12,scrollLeft:0};
   const backupDoc=backupLogic.buildBackupDocument(fullPreferences,workspace,byS,new Date('2026-12-15T08:30:42.123Z'));
   check(backupDoc.version===5&&Object.keys(backupDoc).join()==='kind,version,createdAt,preferences,state,checksum'&&/^[0-9a-f]{8}$/.test(backupDoc.checksum),'full backup v5 schema with checksum');
+  // Independent legacy bitwise implementation, including both UTF-16 surrogate code units.
+  function legacyChecksum(payload){
+    const text=JSON.stringify(payload);let crc=0xffffffff;
+    for(let i=0;i<text.length;i++){
+      const code=text.charCodeAt(i);
+      for(const byte of [code&255,code>>>8]){
+        crc^=byte;
+        for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+      }
+    }
+    return ((crc^0xffffffff)>>>0).toString(16).padStart(8,'0');
+  }
+  const {checksum:legacyFull,...fullPayload}=backupDoc;
+  for(const payload of [null,{},'',{query:'mǎ nǚ 中文 😀'},Array.from({length:256},(_,i)=>String.fromCharCode(i)).join(''),fullPayload]){
+    check(backupLogic.backupChecksum(payload)===legacyChecksum(payload),'table CRC matches legacy bitwise UTF-16LE checksum');
+  }
+  check(legacyFull===legacyChecksum(fullPayload)&&backupLogic.parseBackup(JSON.stringify({...fullPayload,checksum:legacyFull}),byS).version===5,'existing v5 backup checksum remains valid');
   const roundtrip=backupLogic.parseBackup(JSON.stringify(backupDoc),byS);
   check(JSON.stringify(roundtrip.preferences)===JSON.stringify(fullPreferences)&&JSON.stringify(roundtrip.state)===JSON.stringify(workspace),'all 1644 exact pairs and workspace roundtrip');
   check(roundtrip.createdAt==='2026-12-15T08:30:42.123Z','creation date verified');
@@ -461,6 +478,24 @@ function runRegression(app,dataCode,html,sw,transfer){
     let rejected=false;try{backupLogic.parseBackup(broken,byS)}catch(_){rejected=true}
     check(rejected,'invalid backup rejected without repair');
   }
+  const confirmationRig=new Function(`
+    const PREF_KEY='v2',favorites=new Set(['ma:3']);
+    let quiz=null,raw=JSON.stringify({favorites:['ma:3']}),next=null,confirmed=[],restored=[],notices=[],reads=0;
+    const localStorage={getItem(){reads++;if(next!==null){raw=next;next=null}return raw}};
+    function syncStoredFavorites(snapshot=raw){favorites.clear();for(const key of JSON.parse(snapshot).favorites)favorites.add(key);return true}
+    function refreshFavoriteDisplay(){}
+    function backupConfirmation(){return [...favorites].join(',')}
+    function restoreSnapshot(){restored.push([...favorites].join(','));return true}
+    function backupNotice(message,error=false){notices.push([message,error])}
+    let duringConfirm=null;
+    const window={confirm(message){confirmed.push(message);if(duringConfirm!==null){raw=duringConfirm;duringConfirm=null}return true}};
+    ${take('function confirmAndRestoreBackup(','function setBackupBusy(')}
+    return {run:()=>confirmAndRestoreBackup({version:5}),remote(keys){next=JSON.stringify({favorites:keys})},during(keys){duringConfirm=JSON.stringify({favorites:keys})},confirmed,restored,notices,reads:()=>reads};
+  `)();
+  confirmationRig.remote(['ni:2','ma:4']);
+  check(confirmationRig.run()&&confirmationRig.confirmed[0]==='ni:2,ma:4'&&confirmationRig.restored[0]==='ni:2,ma:4'&&confirmationRig.reads()===2,'restore preview and safety snapshot use the same latest record');
+  confirmationRig.remote(['ma:1']);confirmationRig.during(['ni:3']);
+  check(!confirmationRig.run()&&confirmationRig.confirmed[1]==='ma:1'&&confirmationRig.restored.length===1&&confirmationRig.notices.at(-1)[1],'concurrent update during confirmation still aborts restoration');
   const importRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3','ma:4']),pendingFavorites=new Map([['ma:4',true]]),nodes=new Map(),events=[];
     let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,accepted=true,persist=true,storedFavoriteRaw,storedFavoriteSnapshot,storedRecord=null,activeRestoreId=null,session=null;

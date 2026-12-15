@@ -1,4 +1,4 @@
-/* pvt-release:ui-123 */
+/* pvt-release:ui-124 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -166,14 +166,18 @@ function backupStateFields(s){
     scrollTop:s.scrollTop,scrollLeft:s.scrollLeft};
 }
 // CRC-32 over UTF-16LE code units; detects accidental edits, not authentication.
+// The fixed 1 KiB lookup table preserves the existing v5 checksum exactly.
+const backupCrcTable=Uint32Array.from({length:256},(_,byte)=>{
+  let crc=byte;
+  for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+  return crc>>>0;
+});
 function backupChecksum(payload){
   const text=JSON.stringify(payload);let crc=0xffffffff;
   for(let i=0;i<text.length;i++){
     const code=text.charCodeAt(i);
-    crc^=code&255;
-    for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
-    crc^=code>>>8;
-    for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    crc=(crc>>>8)^backupCrcTable[(crc^code)&255];
+    crc=(crc>>>8)^backupCrcTable[(crc^(code>>>8))&255];
   }
   return ((crc^0xffffffff)>>>0).toString(16).padStart(8,'0');
 }
@@ -421,9 +425,10 @@ function captureBackup(){
 }
 function confirmAndRestoreBackup(doc){
   if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi phục hồi.',true);return false}
-  if(syncStoredFavorites())refreshFavoriteDisplay();
   let rawBefore;
   try{rawBefore=localStorage.getItem(PREF_KEY)}catch(_){backupNotice('Không truy cập được bộ nhớ thiết bị. Chưa phục hồi.',true);return false}
+  // Preview and conflict detection must refer to exactly the same stored record.
+  if(syncStoredFavorites(rawBefore))refreshFavoriteDisplay();
   if(!window.confirm(backupConfirmation(doc,favorites))){backupNotice('Đã hủy phục hồi. Dữ liệu hiện tại không bị thay đổi.');return false}
   // Another tab may have written while the confirmation was open.
   try{
