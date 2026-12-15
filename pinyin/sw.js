@@ -1,10 +1,10 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const SHELL_CACHE='pvt-pinyin-shell-ui-3';
+const SHELL_CACHE='pvt-pinyin-shell-ui-4';
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
-const CORE=['index.html','style.css?v=ui-3','data.js?v=ui-3','app.js?v=ui-3'];
+const CORE=['index.html','style.css?v=ui-4','data.js?v=ui-4','app.js?v=ui-4'];
 const VERSIONED=new Set(CORE.map(asset));
 const LEGACY=new Set(['style.css','data.js','app.js','offline.js','sw.js']);
 

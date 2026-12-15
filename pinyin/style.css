@@ -2,6 +2,7 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #263247; background: #f8f7f3; color-scheme: light;
   --ink: #263247; --muted: #536175; --accent: #465b91;
+  --selected: #d4e3e8; --selected-ink: #244a58; --selected-border: #6d929f;
   --accent-dark: #344675; --pale: #eef1f8; --line: #dce1e9;
   --paper: #ffffff; --header: #e3e9f5; --header-ink: #344675; --soft: #fafbfe;
   font-synthesis: none;
@@ -38,7 +39,7 @@ main { max-width: 1600px; width: 100%; margin: auto; padding: 18px 24px 24px; }
 .tones { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; min-width: 0; }
 .tones button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 64px; padding: 8px 3px; border: 1px solid #b5bfd2; border-radius: 8px; background: #fff; color: var(--ink); }
 .tones button strong { font-size: clamp(19px,2vw,27px); font-weight: 700; line-height: 1.25; max-width: 100%; overflow-wrap: anywhere; }
-.tones button.active { background: var(--accent); color: white; border-color: var(--accent); }
+.tones button.active { background: var(--selected); color: var(--selected-ink); border-color: var(--selected-border); box-shadow: inset 0 0 0 1px var(--selected-border); }
 .actions { display: grid; grid-template-columns: 1.4fr 1fr .85fr; gap: 6px; }
 .actions button { font-weight: 650; font-size: 13px; line-height: 1.25; min-width: 0; padding: 6px 3px; white-space: normal; }
 .actions .primary { color: #fff; background: var(--accent); border-color: var(--accent); }
@@ -63,14 +64,14 @@ td .syllable { display: block; border: 0; background: #fff; color: var(--ink); w
 tbody tr:nth-child(even) td:not(.blank) .syllable { background: var(--soft); }
 td.hit .syllable,tbody tr:nth-child(even) td.hit .syllable { background: #e9eefb; color: var(--accent-dark); }
 td.dim .syllable,tbody tr:nth-child(even) td.dim .syllable { background: #f2f3f6; color: #657084; font-weight: 400; }
-td.selected .syllable,tbody tr:nth-child(even) td.selected .syllable { background: var(--accent); color: #fff; font-weight: 750; }
+td.selected .syllable,tbody tr:nth-child(even) td.selected .syllable { background: var(--selected); color: var(--selected-ink); box-shadow: inset 0 0 0 2px var(--selected-border); font-weight: 750; }
 .syllable-list { padding: 14px 16px 18px; }
 .syllable-group + .syllable-group { margin-top: 20px; }
 .group-title { font-size: 16px; font-weight: 750; color: var(--header-ink); margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
 .group-title::after { content: ""; height: 1px; flex: 1; background: var(--line); }
 .group-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(78px,1fr)); gap: 7px; }
 .mobile-syllable { border: 1px solid #bcc6d8; border-radius: 7px; background: white; color: var(--ink); min-height: 48px; min-width: 0; padding: 6px 3px; font-size: 18px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
-.mobile-syllable.selected { color: #fff; background: var(--accent); border-color: var(--accent); }
+.mobile-syllable.selected { color: var(--selected-ink); background: var(--selected); border-color: var(--selected-border); box-shadow: inset 0 0 0 1px var(--selected-border); }
 #empty { padding: 32px 15px; font-size: 14px; text-align: center; color: var(--muted); }
 .footer { margin-top: 12px; font-size: 11px; text-align: center; }
 .footer a { color: var(--muted); overflow-wrap: anywhere; }
