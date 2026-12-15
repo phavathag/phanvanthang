@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-99 - Tối ưu bộ lọc Danh sách Pinyin
+- UI-99: chỉnh nhẹ Pinyin, giữ nguyên bốn màu UI-98 (Actions 49576929291 và Pages 49576925370 đều thành công). Bộ lọc nhóm chuyển từ khu Khám phá sang toolbar Danh sách, nằm cạnh tab trên desktop và dưới tab trên màn hình hẹp. Lựa chọn nhóm chủ động khóa chế độ Danh sách khi xoay/đổi kích thước, tránh mất lọc do tự chuyển sang Bảng. Khi tìm kiếm, nhãn nhóm hiển thị số kết quả phù hợp, kể cả 0; vẫn chọn được mọi nhóm, giữ nguyên từ khóa và lựa chọn, xóa tìm kiếm trả lại tổng số. Cập nhật text option tại chỗ, không dựng lại picker khi đổi số. Bổ sung hồi quy cho resize, nhóm rỗng/khớp, đếm kết quả, xóa tìm kiếm và không tự phát âm. Giữ ID, bảng màu, dữ liệu 411 âm tiết, sao, audio, sao lưu/QR, bản in và trang chủ; CI UI-99 chưa xác nhận lúc commit.
+
 ## UI-98 - Bốn màu tối giản
 - UI-98: hoàn thiện bốn họ màu lấy cảm hứng từ Google. Giữ xanh dương cho hành động/lựa chọn, xanh lá cho luyện tập/kết quả đúng, đỏ cho lỗi/sai. Thêm vàng #FBBC04 cho sao Âm khó, nét vàng đậm #946200 để dễ nhìn trên nền trắng; không thêm khung/nền bên ngoài, giữ hiệu ứng. Cài đặt/In và select cài đặt dùng vàng nhạt #FEF7E0 với chữ #7A4F00. Nền trắng/xám trung tính; không đổi bố cục, logic, âm thanh, dữ liệu, QR/sao lưu, trang học hoặc bản in. UI-97 regression 49576321163 và Pages 49576320065 đã thành công; bổ sung kiểm thử màu vàng, độ tương phản, nét sao; UI-98 CI chưa xác nhận lúc commit.
 

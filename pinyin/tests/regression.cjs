@@ -185,7 +185,7 @@ function runRegression(app,dataCode,html,sw){
     ${take('function chooseVisibleSelection(','function status(')}
     ${take('function status(','const icons=')}
     ${take('function isPlayableSequence(','// Quiz is')}
-    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list';
+    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list',manualView=false;
     let restoringBackup=false,activeRestoreId=null;function scheduleWorkspaceSave(){}
     const allInitialGroups=new Map(data.map(r=>[r[0],true]));
     const events=[],nodes=new Map();
@@ -212,7 +212,7 @@ function runRegression(app,dataCode,html,sw){
     function one(s,t){events.push('heard:'+s+t);return Promise.resolve(true)}
     function sleep(){return Promise.resolve()}function neutralNotice(){events.push('neutral')}
     render();
-    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;initialFilter='';render(true)},filter:changeInitialFilter,order:()=>practiceOrder.slice(),initial:()=>initialFilter,click(s){return playSyllable(s)},play,events,
+    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;initialFilter='';render(true)},filter:changeInitialFilter,order:()=>practiceOrder.slice(),initial:()=>initialFilter,manual:()=>manualView,click(s){return playSyllable(s)},play,events,
       session:()=>session,addSaved(k){favorites.add(k);refreshFavoriteDisplay()},removeSaved(k){favorites.delete(k);refreshFavoriteDisplay()}};
   `)(rows,byS);
   const initial=startupRig.state();
@@ -222,7 +222,7 @@ function runRegression(app,dataCode,html,sw){
   for(const i of groupNames){
     startupRig.filter(i);
     const expected=rows.filter(r=>r[0]===i).map(r=>r[2]);
-    check(startupRig.initial()===i&&JSON.stringify(startupRig.order())===JSON.stringify(expected),'exact initial group '+i);
+    check(startupRig.initial()===i&&startupRig.manual()&&JSON.stringify(startupRig.order())===JSON.stringify(expected),'exact initial group locks list view '+i);
     check(startupRig.state().hidden&&startupRig.events.length===0,'initial filtering does not select or play '+i);
   }
   startupRig.filter('invalid');check(startupRig.initial()===groupNames.at(-1),'invalid group ignored');
@@ -272,7 +272,10 @@ function runRegression(app,dataCode,html,sw){
   const options=jump.children;
   jumpHelper(jump,'list',false,['m','n'],groups,'n');
   check(jump.children===options&&jump.value==='n','change group without replacing options');
+  jumpHelper(jump,'list',false,['m','n'],groups,'m',new Map([['n',['ni']]]));
+  check(jump.children===options&&jump.value==='m'&&jump.children[1].text==='m (0)'&&jump.children[2].text==='n (1)','query updates counts without replacing options, including selected zero-result group');
   jumpHelper(jump,'list',false,['m','n'],groups,'');
+  check(jump.children===options&&jump.children[1].text==='m (1)','clear search restores full group counts without replacing options');
   check(!jump.hidden&&jump.value===''&&jump.children[0].text==='Tất cả thanh mẫu','all choice always available');
   jumpHelper(jump,'matrix',false,['m','n'],groups,'n');
   check(jump.hidden&&jump.disabled&&jump.children.length===1&&jump.value==='','matrix hides group filter');

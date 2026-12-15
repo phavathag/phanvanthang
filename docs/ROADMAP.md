@@ -81,3 +81,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-97: ba họ màu Google-inspired, kiểm tra tương phản và màu phản hồi; nghiệm thu CI và thiết bị thật.
 
 - UI-98: hoàn thiện bốn họ màu, sao vàng và cài đặt vàng nhạt; xác nhận CI và triển khai.
+
+- UI-99: ổn định Danh sách/lọc thanh mẫu và số kết quả tìm kiếm; xác nhận hồi quy UI và thiết bị thật.

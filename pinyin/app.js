@@ -1,4 +1,4 @@
-/* pvt-release:ui-98 */
+/* pvt-release:ui-99 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -532,6 +532,7 @@ function groupRows(rows){
   return groups;
 }
 const allInitialGroups=groupRows(data);
+const allInitialChoices=initials.filter(i=>allInitialGroups.has(i));
 // A list entry has its own identity in saved-only mode, even when two tones share a syllable.
 function buildPracticeItems(order,only,saved,requested=null){
   return order.flatMap(syllable=>only
@@ -673,17 +674,21 @@ function refreshFavoriteDisplay(){
   }else updateFavoriteControls();
 }
 // The filter choices come from the complete chart, not the already filtered results.
-function updateGroupJump(jump,view,saved,available,groups,current=''){
+function updateGroupJump(jump,view,saved,available,groups,current='',matchingGroups=groups){
   const show=view==='list'&&!saved&&available.length>=2;
   jump.hidden=!show;
   jump.disabled=!show;
   const choices=show?['',...available]:[''];
+  const label=i=>i?(i==='∅'?'Không thanh mẫu':i)+' ('+(matchingGroups.get(i)?.length||0)+')':'Tất cả thanh mẫu';
   const oldChoices=Array.from(jump.options,o=>o.value);
   if(oldChoices.length!==choices.length||choices.some((i,n)=>i!==oldChoices[n])){
-    jump.replaceChildren(new Option('Tất cả thanh mẫu',''),...choices.slice(1).map(i=>
-      new Option((i==='∅'?'Không thanh mẫu':i)+' ('+groups.get(i).length+')',i)));
+    jump.replaceChildren(...choices.map(i=>new Option(label(i),i)));
+  }else{
+    // Update counts in place so searching does not recreate the picker or lose its selected group.
+    for(const option of jump.options){const text=label(option.value);if(option.text!==text)option.text=text}
   }
-  jump.value=show&&available.includes(current)?current:'';
+  const value=show&&available.includes(current)?current:'';
+  if(jump.value!==value)jump.value=value;
 }
 function updateListContent(list,available,groupItems){
   const key=view==='list'?JSON.stringify([favoritesOnly,practiceKeys]):null;
@@ -725,7 +730,9 @@ function updateView(){
   list.hidden=view!=='list'||foundRows.length===0;
   $('empty').hidden=foundRows.length!==0;
   $('empty').textContent=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):initialFilter?'Không tìm thấy âm tiết trong nhóm đã chọn. Đổi thanh mẫu hoặc xóa tìm kiếm.':'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
-  updateGroupJump($('groupJump'),view,favoritesOnly,initials.filter(i=>allInitialGroups.has(i)),allInitialGroups,initialFilter);
+  const matchingGroups=view==='list'&&!favoritesOnly&&lastQuery
+    ?groupRows(filterPracticeRows(data,lastQuery,false,favorites,requested)):allInitialGroups;
+  updateGroupJump($('groupJump'),view,favoritesOnly,allInitialChoices,allInitialGroups,initialFilter,matchingGroups);
   const rebuilt=updateListContent(list,available,groupItems);
   // Keep the existing list nodes and scroll position when the visible keys do not change.
   if(view==='list'){
@@ -769,6 +776,8 @@ function setView(next,explicit=false){
 }
 function changeInitialFilter(next){
   if(view!=='list'||favoritesOnly||next===initialFilter||(next&&!allInitialGroups.has(next)))return;
+  // An explicit group choice is an explicit choice of list mode. Do not drop it on rotation.
+  manualView=true;
   if(session&&session.kind!=='quiz')cancel();
   initialFilter=next;
   // Filtering is not a tap on a syllable: never select or play a different one implicitly.
