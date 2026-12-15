@@ -1,4 +1,4 @@
-/* pvt-release:ui-77 */
+/* pvt-release:ui-78 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1506,11 +1506,13 @@ function animateFunctionFeedback(button){
   stopFunctionFeedback();
   if(!button||button.disabled||button.closest('dialog:not([open])')||!button.getClientRects().length
     ||learningMotion.matches||typeof button.animate!=='function')return;
+  const shadow=getComputedStyle(button).boxShadow;
+  const ring=(size,color)=>(shadow==='none'?'':shadow+', ')+'0 0 0 '+size+'px '+color;
   const animation=button.animate([
-    {scale:'.97',offset:0},
-    {scale:'1.035',offset:.38},
-    {scale:'.995',offset:.74},
-    {scale:'1'}
+    {scale:'.97',boxShadow:ring(0,'#91aa8955'),offset:0},
+    {scale:'1.035',boxShadow:ring(3,'#91aa8955'),offset:.38},
+    {scale:'.995',boxShadow:ring(4,'#91aa8922'),offset:.74},
+    {scale:'1',boxShadow:ring(5,'#91aa8900')}
   ],{duration:280,easing:'ease-out'});
   animation.id='pvt-function-feedback';
   functionFeedback=animation;

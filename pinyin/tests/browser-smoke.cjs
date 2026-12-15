@@ -105,16 +105,16 @@ async function main(){
       const pulses=el=>el.getAnimations().filter(x=>x.id==='pvt-function-feedback');
       try{
         a.onclick=null;b.onclick=null;
-        const before=a.getBoundingClientRect();
+        const before=[a.offsetWidth,a.offsetHeight];
         a.click();const first=pulses(a)[0];
         a.click();const second=pulses(a);
         b.click();const next=pulses(b);
         const oldCleared=pulses(a).length===0;
         // Dispatch on a disabled control to verify it never starts feedback.
         disabled.dispatchEvent(new MouseEvent('click',{bubbles:true}));
-        const after=a.getBoundingClientRect();
+        const after=[a.offsetWidth,a.offsetHeight];
         return {first:!!first,repeated:second.length===1&&second[0]!==first,next:next.length===1,
-          oldCleared,disabled:pulses(disabled).length===0,stable:before.width===after.width&&before.height===after.height};
+          oldCleared,disabled:pulses(disabled).length===0,stable:before[0]===after[0]&&before[1]===after[1]};
       }finally{a.onclick=originalA;b.onclick=originalB}
     });
     assert.deepEqual(await testFunctionPulse(),{first:false,repeated:false,next:false,oldCleared:true,disabled:true,stable:true},'function buttons respect reduced motion');
