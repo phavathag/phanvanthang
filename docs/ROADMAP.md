@@ -53,3 +53,5 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-58: bảo vệ phiên bản shell, xử lý If-Range và kiểm thử ngắt mạng thực tế trên Chromium.
 - UI-59: cache-first shell, giới hạn revalidation khi có cache, gộp tải audio đồng thời và kiểm thử byte-range thực tế.
 - UI-60: sao lưu có thời điểm, xem trước và gộp an toàn, kiểm thử nhập/tải tệp trong Chromium.
+
+- UI-62: sao lưu đầy đủ v4, phục hồi thay thế chính xác, kiểm thử dữ liệu rỗng, tương thích tệp cũ và lỗi lưu.

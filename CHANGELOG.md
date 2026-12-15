@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - sao lưu đầy đủ, phục hồi chính xác (2026-12-15)
+- UI-62: sao lưu v4 toàn bộ dữ liệu người dùng (Âm khó, giọng, tốc độ, vị trí học, âm/thanh đang chọn, chế độ hiển thị, bộ lọc, tìm kiếm, phạm vi/thứ tự luyện và vị trí cuộn). Phục hồi thay thế chính xác danh sách và cài đặt, không gộp, kể cả tệp rỗng; xác nhận số mục bị bỏ, kiểm tra trước khi ghi, không thay đổi dữ liệu nếu ghi thất bại. Đọc v1/v2/v3 theo những trường thực sự có trong tệp. Không sao lưu mã nguồn, kho audio, bộ nhớ đệm hay phiên âm thanh đang chạy; không tự phát. Cài đặt lưu lâu dài vẫn theo cơ chế hiện có; trạng thái hiển thị được khôi phục khi nhập tệp. Giữ giao diện và cache audio.
+
 ## Pinyin - sao lưu chỉ dữ liệu Âm khó (2026-12-15)
 - UI-61: xuất JSON v3 rút gọn chỉ gồm danh sách cặp âm tiết–thanh điệu đã đánh dấu cùng mã định dạng và phiên bản; không chứa cài đặt, thời điểm tạo trong nội dung, mã nguồn hoặc âm thanh. Tên tệp vẫn có ngày giờ UTC. Nhập v1/v2/v3 chỉ gộp Âm khó, không đổi cài đặt hoặc vị trí học. Bổ sung kiểm thử, giữ giao diện và cache âm thanh.
 

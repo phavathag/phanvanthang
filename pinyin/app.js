@@ -1,4 +1,4 @@
-/* pvt-release:ui-61 */
+/* pvt-release:ui-62 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -84,34 +84,99 @@ function savePreferences(){
   }catch(_){return false}
 }
 const BACKUP_KIND='pvt-pinyin-backup',BACKUP_MAX_BYTES=64*1024;
+function backupStateFields(s){
+  return {selected:s.selected,tone:s.tone,view:s.view,normalView:s.normalView,manualView:s.manualView,
+    initialFilter:s.initialFilter,query:s.query,playScope:s.playScope,practiceOrder:s.practiceOrder,
+    scrollTop:s.scrollTop,scrollLeft:s.scrollLeft};
+}
 function parseBackup(text,valid){
   const doc=JSON.parse(text.replace(/^\uFEFF/,''));
-  const v=doc?.version,p=doc?.preferences;
-  const keys=v===3?doc.favorites:p?.favorites;
-  if(doc?.kind!==BACKUP_KIND||![1,2,3].includes(v)
-    ||(v!==3&&(!p||typeof p!=='object'||Array.isArray(p)))
+  const v=doc?.version,p=doc?.preferences,keys=v===3?doc.favorites:p?.favorites;
+  const invalid=()=>{throw Error('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.')};
+  if(doc?.kind!==BACKUP_KIND||![1,2,3,4].includes(v)
+    ||(v!==3&&(!p||typeof p!=='object'||Array.isArray(p)||!['human','offline'].includes(p.source)
+      ||!['1','0.8','0.65'].includes(p.speed)||(p.syllable!==null&&!valid.has(p.syllable))))
     ||!Array.isArray(keys)||keys.length>valid.size*(v===1?1:4)
-    ||keys.some(s=>v===1?typeof s!=='string'||!valid.has(s):!validFavoriteKey(s,valid)))throw Error('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.');
-  return {version:v,favorites:[...new Set(v===1?keys.map(s=>favoriteKey(s,1)):keys)]};
+    ||keys.some(s=>v===1?typeof s!=='string'||!valid.has(s):!validFavoriteKey(s,valid)))invalid();
+  const preferences=v===3?{favorites:[...new Set(keys)]}:sanitizePreferences(p,valid,v===1);
+  let state=null;
+  if(v===4){
+    const s=doc.state;
+    if(!s||typeof s!=='object'||Array.isArray(s)
+      ||(s.selected!==null&&!valid.has(s.selected))||![1,2,3,4].includes(s.tone)
+      ||!['matrix','list','favorites'].includes(s.view)||!['matrix','list'].includes(s.normalView)
+      ||typeof s.manualView!=='boolean'||typeof s.initialFilter!=='string'||typeof s.query!=='string'
+      ||!['single','all','group'].includes(s.playScope)||!['ordered','shuffle'].includes(s.practiceOrder)
+      ||![s.scrollTop,s.scrollLeft].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0)
+      ||(s.initialFilter&&(s.view!=='list'||![...valid.values()].some(r=>r[0]===s.initialFilter))))invalid();
+    if(s.selected!==null){
+      const q=parseQuery(s.query),r=valid.get(s.selected);
+      if((s.initialFilter&&r[0]!==s.initialFilter)||(q.key&&!parseQuery(s.selected).key.includes(q.key))
+        ||(s.view==='favorites'&&(!preferences.favorites.includes(favoriteKey(s.selected,s.tone))
+          ||(q.tone!==null&&q.tone!==s.tone))))invalid();
+    }
+    state=backupStateFields(s);
+  }
+  return {version:v,preferences,state};
 }
-function buildBackupDocument(keys,valid){
-  return {kind:BACKUP_KIND,version:3,favorites:[...new Set([...keys].filter(s=>validFavoriteKey(s,valid)))]};
+function buildBackupDocument(preferences,state,valid){
+  return {kind:BACKUP_KIND,version:4,preferences:sanitizePreferences(preferences,valid),state:backupStateFields(state)};
 }
 function backupFilename(now=new Date()){
   return 'pinyin-backup-'+now.toISOString().replace(/[:.]/g,'-')+'.json';
 }
 function backupSummary(doc,existing){
-  const added=doc.favorites.filter(k=>!existing.has(k)).length;
-  return {total:doc.favorites.length,added,overlap:doc.favorites.length-added,merged:existing.size+added};
+  const keys=doc.preferences.favorites,incoming=new Set(keys),added=keys.filter(k=>!existing.has(k)).length;
+  return {total:keys.length,added,removed:[...existing].filter(k=>!incoming.has(k)).length,unchanged:keys.length-added};
 }
 function backupConfirmation(doc,existing){
-  const s=backupSummary(doc,existing);
-  return ['Phục hồi Âm khó Pinyin?',
-    'Âm khó trong tệp: '+s.total,'Thêm mới: '+s.added+' · Đã có: '+s.overlap,'Sau khi gộp (dự kiến): '+s.merged,
-    doc.version===1?'Bản sao lưu v1: âm khó cũ được chuyển về thanh 1.':'',
-    'Chỉ gộp Âm khó; giữ nguyên cài đặt và vị trí học hiện tại.'].filter(Boolean).join('\n');
+  const s=backupSummary(doc,existing),p=doc.preferences;
+  return ['Phục hồi chính xác bản sao lưu Pinyin?',
+    'Dữ liệu Âm khó hiện tại sẽ được THAY THẾ, không gộp.',
+    'Âm khó sau phục hồi: '+s.total,'Thêm: '+s.added+' · Bỏ: '+s.removed+' · Giữ: '+s.unchanged,
+    doc.version===3?'Tệp v3 chỉ chứa Âm khó; giữ cài đặt hiện tại.': 'Giọng đọc: '+(p.source==='human'?'Người thật':'Máy')+' · Tốc độ: '+p.speed.replace('.',',')+'×',
+    doc.version===1?'Tệp v1: âm khó cũ được chuyển về thanh 1.':'',
+    doc.version<3?'Tệp cũ không có trạng thái hiển thị; khôi phục các cài đặt có trong tệp.':'',
+    doc.state?'Khôi phục cả âm đang chọn, thanh điệu, bộ lọc và chế độ luyện.':'',
+    'Hãy sao lưu dữ liệu hiện tại trước nếu muốn giữ lại.'].filter(Boolean).join('\n');
+}
+function snapshotWorkspace(){
+  const scroller=$('scroller');
+  return {selected,tone,view:favoritesOnly?'favorites':view,normalView,manualView,initialFilter,
+    query:$('query').value,playScope:preferredPlayScope,practiceOrder:$('practiceOrderMode').value,
+    scrollTop:Math.max(0,scroller.scrollTop),scrollLeft:Math.max(0,scroller.scrollLeft)};
+}
+function legacyWorkspace(){
+  const mode=compactScreen.matches?'list':'matrix';
+  return {selected:null,tone:1,view:mode,normalView:mode,manualView:false,initialFilter:'',
+    query:'',playScope:'all',practiceOrder:'ordered',scrollTop:0,scrollLeft:0};
+}
+function persistBackupPreferences(preferences){
+  // Replace the storage snapshot directly: the normal save path merges pending tab edits.
+  try{
+    const value=JSON.stringify(preferences);
+    localStorage.setItem(PREF_KEY,value);
+    storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);
+    pendingFavorites.clear();
+    return true;
+  }catch(_){return false}
+}
+function applyBackupWorkspace(p,s){
+  cancel();
+  favorites.clear();for(const key of p.favorites)favorites.add(key);
+  $('source').value=p.source;$('speed').value=p.speed;
+  selected=s.selected;lastStudied=p.syllable;tone=s.tone;
+  favoritesOnly=s.view==='favorites';view=favoritesOnly?'list':s.view;normalView=s.normalView;manualView=s.manualView;
+  initialFilter=s.initialFilter;$('query').value=s.query;
+  preferredPlayScope=s.playScope;$('practiceOrderMode').value=s.practiceOrder;
+  lastInput=s.query;lastQuery=parseQuery(s.query).key;
+  restoringBackup=true;
+  try{render(true)}finally{restoringBackup=false}
+  const scroller=$('scroller');scroller.scrollTop=s.scrollTop;scroller.scrollLeft=s.scrollLeft;
+  $('status').hidden=true;$('status').textContent='';
 }
 let backupBusy=false;
+let restoringBackup=false;
 function setBackupBusy(busy){
   backupBusy=busy;
   $('exportBackup').disabled=busy;$('importBackup').disabled=busy;
@@ -125,12 +190,14 @@ function exportBackup(){
   let url=null;
   try{
     if(syncStoredFavorites())refreshFavoriteDisplay();
-    const doc=buildBackupDocument(favorites,byS),name=backupFilename();
-    url=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
+    const doc=buildBackupDocument(currentPreferences(),snapshotWorkspace(),byS),name=backupFilename();
+    const blob=new Blob([JSON.stringify(doc)],{type:'application/json'});
+    if(blob.size>BACKUP_MAX_BYTES){backupNotice('Bản sao lưu quá lớn (tối đa 64 KB). Hãy rút ngắn nội dung tìm kiếm.',true);return}
+    url=URL.createObjectURL(blob);
     const a=document.createElement('a');
     a.href=url;a.download=name;document.body.appendChild(a);
     try{a.click()}finally{a.remove()}
-    backupNotice('Đã tạo bản sao lưu '+doc.favorites.length+' âm khó. Kiểm tra tệp '+name+' trong thư mục tải về.');
+    backupNotice('Đã sao lưu toàn bộ dữ liệu ('+doc.preferences.favorites.length+' âm khó). Kiểm tra tệp '+name+' trong thư mục tải về.');
   }catch(_){backupNotice('Không tạo được tệp sao lưu. Hãy thử lại.',true)}
   finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),30000)}
 }
@@ -149,14 +216,14 @@ async function importBackup(file){
     if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi phục hồi.',true);return}
     if(syncStoredFavorites())refreshFavoriteDisplay();
     if(!window.confirm(backupConfirmation(doc,favorites))){backupNotice('Đã hủy phục hồi. Không nhập dữ liệu từ tệp.');return}
-    syncStoredFavorites();
-    const summary=backupSummary(doc,favorites);
-    for(const key of doc.favorites){favorites.add(key);pendingFavorites.set(key,true)}
-    const saved=!pendingFavorites.size||savePreferences();
-    refreshFavoriteDisplay();
-    backupNotice((saved?'Đã phục hồi. ':'Đã phục hồi trong phiên này nhưng chưa lưu được trên thiết bị. ')+
-      'Thêm '+summary.added+' âm khó, bỏ qua '+summary.overlap+' mục đã có. Tổng: '+favorites.size+' âm khó.'+
-      (saved?'':' Hãy giữ tệp sao lưu.'),!saved);
+    const p=doc.version===3?{...currentPreferences(),favorites:doc.preferences.favorites}:doc.preferences;
+    const state=doc.state||(doc.version===3?{...snapshotWorkspace(),selected:null,tone:1}:legacyWorkspace());
+    if(!persistBackupPreferences(p)){
+      backupNotice('Không thể lưu dữ liệu trên thiết bị. Chưa phục hồi; dữ liệu hiện tại được giữ nguyên.',true);return
+    }
+    applyBackupWorkspace(p,state);
+    backupNotice('Đã phục hồi đúng bản sao lưu: '+favorites.size+' âm khó. Không gộp với dữ liệu cũ.'+
+      (doc.version<4?' Tệp cũ chỉ phục hồi các trường có sẵn.':''));
   }finally{setBackupBusy(false)}
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
@@ -623,7 +690,7 @@ function updateDetail(){
     const current=matrixSelection?cellByKey.get(norm(matrixSelection)):null;
     current?.cell.classList.toggle('selected',true);current?.button.setAttribute('aria-pressed','true');
     previousSelection=matrixSelection;
-    if(matrixSelection){lastStudied=matrixSelection;savePreferences()}
+    if(matrixSelection&&!restoringBackup){lastStudied=matrixSelection;savePreferences()}
   }
   syncListSelection();
   updateFavoriteControls();

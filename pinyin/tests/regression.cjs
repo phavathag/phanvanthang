@@ -335,44 +335,52 @@ function runRegression(app,dataCode,html,sw){
     return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
   `)();
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
-  const backupLogic=new Function(helper+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation};')();
+  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation};')();
   const allKeys=order.flatMap(s=>[1,2,3,4].map(t=>s+':'+t));
-  const backupDoc=backupLogic.buildBackupDocument(allKeys,byS);
-  check(backupDoc.version===3&&Object.keys(backupDoc).join()==='kind,version,favorites','backup v3 contains only exact pairs and format markers');
+  const fullPreferences={source:'offline',speed:'0.65',syllable:'ni',favorites:allKeys};
+  const workspace={selected:'ni',tone:2,view:'list',normalView:'list',manualView:true,initialFilter:'n',query:'ni',playScope:'single',practiceOrder:'shuffle',scrollTop:12,scrollLeft:0};
+  const backupDoc=backupLogic.buildBackupDocument(fullPreferences,workspace,byS);
+  check(backupDoc.version===4&&Object.keys(backupDoc).join()==='kind,version,preferences,state','full backup v4 schema');
   check(backupLogic.backupFilename(new Date('2026-12-15T08:30:42.123Z'))==='pinyin-backup-2026-12-15T08-30-42-123Z.json','portable timestamped filename');
-  check(JSON.stringify(backupLogic.parseBackup(JSON.stringify(backupDoc),byS).favorites)===JSON.stringify(allKeys),'all 1644 exact pairs roundtrip');
-  check(backupLogic.buildBackupDocument(['ma:3','ma:3','bogus:1','ni:5'],byS).favorites.join()==='ma:3','export whitelists valid unique pairs');
-  check(backupLogic.parseBackup(JSON.stringify(backupLogic.buildBackupDocument([],byS)),byS).favorites.length===0,'empty list roundtrip');
+  const roundtrip=backupLogic.parseBackup(JSON.stringify(backupDoc),byS);
+  check(JSON.stringify(roundtrip.preferences)===JSON.stringify(fullPreferences)&&JSON.stringify(roundtrip.state)===JSON.stringify(workspace),'all 1644 exact pairs and workspace roundtrip');
+  const emptyDoc=backupLogic.buildBackupDocument({...fullPreferences,favorites:[]},workspace,byS);
+  check(backupLogic.parseBackup(JSON.stringify(emptyDoc),byS).preferences.favorites.length===0,'empty list roundtrip');
   const v1={kind:'pvt-pinyin-backup',version:1,preferences:{source:'human',speed:'1',syllable:null,favorites:['ma','ni','ma']}};
   const legacyBackup=backupLogic.parseBackup('\uFEFF'+JSON.stringify(v1),byS);
-  check(legacyBackup.version===1&&legacyBackup.favorites.join()==='ma:1,ni:1','BOM and old v1 migration deduplicated');
-  const v2={kind:'pvt-pinyin-backup',version:2,preferences:{source:'offline',speed:'0.65',syllable:'ni',favorites:['ma:3','ni:2','ma:3']}};
-  check(backupLogic.parseBackup(JSON.stringify(v2),byS).favorites.join()==='ma:3,ni:2','v2 restores only exact pairs');
-  const partial={kind:'pvt-pinyin-backup',version:3,favorites:['ma:3','ni:2','ma:3']};
+  check(legacyBackup.version===1&&legacyBackup.preferences.favorites.join()==='ma:1,ni:1','BOM and old v1 migration deduplicated');
+  const v2={kind:'pvt-pinyin-backup',version:2,preferences:{source:'human',speed:'0.8',syllable:'ma',favorites:['ma:3','ni:2','ma:3']}};
+  check(backupLogic.parseBackup(JSON.stringify(v2),byS).preferences.source==='human','v2 preserves included settings');
+  const v3={kind:'pvt-pinyin-backup',version:3,favorites:['ma:3','ni:2','ma:3']};
+  check(backupLogic.parseBackup(JSON.stringify(v3),byS).preferences.favorites.join()==='ma:3,ni:2','v3 retains exact pairs only');
+  const partial=backupLogic.buildBackupDocument({...fullPreferences,favorites:['ma:3','ni:2']},workspace,byS);
   const parsedBackup=backupLogic.parseBackup(JSON.stringify(partial),byS);
-  check(parsedBackup.favorites.join()==='ma:3,ni:2','v3 duplicate pairs removed');
-  check(JSON.stringify(backupLogic.backupSummary(parsedBackup,new Set(['ma:3','ma:4'])))===JSON.stringify({total:2,added:1,overlap:1,merged:3}),'preview exact pair overlap preserves other tones');
+  check(JSON.stringify(backupLogic.backupSummary(parsedBackup,new Set(['ma:3','ma:4'])))===JSON.stringify({total:2,added:1,removed:1,unchanged:1}),'preview reports exact replacement');
   check(backupLogic.backupConfirmation(legacyBackup,new Set()).includes('thanh 1'),'legacy migration explained');
-  check(!backupLogic.backupConfirmation(parsedBackup,new Set()).includes('Bản sao lưu v1'),'v3 omits legacy warning');
-  check(!backupLogic.backupConfirmation(backupLogic.parseBackup(JSON.stringify(v2),byS),new Set()).includes('Giọng đọc:'),'legacy settings excluded from preview');
-  for(const broken of ['{broken','null',JSON.stringify({...partial,kind:'other'}),JSON.stringify({...partial,version:4}),JSON.stringify({...partial,favorites:['ma:5']}),JSON.stringify({...partial,favorites:['bogus:1']}),JSON.stringify({...partial,favorites:'ma:3'}),JSON.stringify({...partial,favorites:Array(1645).fill('ma:3')}),JSON.stringify({...v2,preferences:null})]){
+  check(backupLogic.backupConfirmation(parsedBackup,new Set()).includes('THAY THẾ'),'explicit destructive restore warning');
+  check(backupLogic.backupConfirmation(backupLogic.parseBackup(JSON.stringify(v3),byS),new Set()).includes('chỉ chứa Âm khó'),'v3 limitation explained');
+  for(const broken of ['{broken','null',JSON.stringify({...partial,kind:'other'}),JSON.stringify({...partial,version:5}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['ma:5']}}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['bogus:1']}}),JSON.stringify({...partial,preferences:{...partial.preferences,speed:'bad'}}),JSON.stringify({...partial,state:{...workspace,tone:5}}),JSON.stringify({...partial,state:{...workspace,initialFilter:'b'}}),JSON.stringify({...partial,state:{...workspace,view:'favorites',selected:'ma',tone:4,initialFilter:'',query:''}}),JSON.stringify({...partial,state:null})]){
     let rejected=false;try{backupLogic.parseBackup(broken,byS)}catch(_){rejected=true}
     check(rejected,'invalid backup rejected without repair');
   }
   const importRig=new Function('byS',`
-    const favorites=new Set(['ma:3','ma:4']),pendingFavorites=new Map(),nodes=new Map(),events=[];
-    let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',initialFilter='',quiz=null,accepted=true,persist=true,resolveRead;
-    const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
+    const PREF_KEY='v2',favorites=new Set(['ma:3','ma:4']),pendingFavorites=new Map([['ma:4',true]]),nodes=new Map(),events=[];
+    let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,accepted=true,persist=true,resolveRead,storedFavoriteRaw,storedFavoriteSnapshot;
+    const compactScreen={matches:false};
+    const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',scrollTop:0,scrollLeft:0,classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
+    let raw=JSON.stringify({source:'human',speed:'0.8',syllable:'ma',favorites:[...favorites]});
+    const localStorage={setItem(k,v){events.push('write');if(!persist)throw Error('quota');raw=v}};
+    function currentPreferences(){return {source:$('source').value,speed:$('speed').value,syllable:lastStudied,favorites:[...favorites]}}
     function cancel(){events.push('cancel')}
     function syncStoredFavorites(){return false}
     function refreshFavoriteDisplay(){}
-    function savePreferences(){events.push('save');return persist}
     function render(){events.push('render')}
     const window={confirm(message){events.push(message);return accepted}};
     ${helper}
+    ${parser}
     ${take('function sanitizePreferences(','function readPreferences(')}
     ${take('const BACKUP_KIND=','const tones=[1,2,3,4],missingHuman')}
-    return {importBackup,$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},state:()=>({selected,lastStudied,tone,favoritesOnly,view,initialFilter,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
+    return {importBackup,$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
   `)(byS);
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
@@ -565,8 +573,8 @@ function runRegression(app,dataCode,html,sw){
     return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),finish(ok){const r=resolver;resolver=null;r(ok)}};
   `)(rows,missing);
   return (async()=>{
-    importRig.$('source').value='human';importRig.$('speed').value='0.8';importRig.$('query').value='ma';
-    const originalImportState=JSON.stringify(importRig.state()),originalKeys=[...importRig.favorites].join();
+    importRig.$('source').value='human';importRig.$('speed').value='0.8';importRig.$('query').value='ma';importRig.$('practiceOrderMode').value='ordered';
+    const originalImportState=JSON.stringify(importRig.state()),originalKeys=[...importRig.favorites].join(),originalStored=JSON.stringify(importRig.stored());
     const backupText=JSON.stringify(partial),backupFile={size:backupText.length,text:async()=>backupText};
     await importRig.importBackup({size:0,text:async()=>{throw Error('must not read')}});
     check(importRig.$('backupStatus').textContent.includes('trống')&&importRig.events.length===0,'empty file rejected before reading');
@@ -588,15 +596,22 @@ function runRegression(app,dataCode,html,sw){
     check(importRig.events.length===1&&importRig.$('backupStatus').textContent.includes('đóng bài kiểm tra'),'active quiz prevents restoration');
     importRig.quiz(null);importRig.persist(false);
     await importRig.importBackup(backupFile);
-    check(importRig.favorites.size===3&&importRig.favorites.has('ma:4')&&importRig.pendingFavorites.get('ni:2')===true,'merge preserves local exact pairs even on quota failure');
-    check(importRig.$('backupStatus').classList.error&&importRig.$('backupStatus').textContent.includes('chưa lưu được'),'quota failure clearly reported');
-    check(JSON.stringify(importRig.state())===originalImportState&&!importRig.events.includes('cancel'),'restore preserves selection, view, tone and playback');
+    check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&JSON.stringify(importRig.stored())===originalStored&&importRig.pendingFavorites.has('ma:4'),'quota failure leaves all state and pending edits unchanged');
+    check(importRig.$('backupStatus').classList.error&&importRig.$('backupStatus').textContent.includes('Chưa phục hồi'),'quota failure clearly reported');
     importRig.persist(true);
     await importRig.importBackup(backupFile);
-    check(importRig.favorites.size===3&&importRig.$('backupStatus').textContent.includes('Thêm 0')&&importRig.$('backupStatus').textContent.includes('bỏ qua 2'),'repeat import idempotent');
-    check(!importRig.$('backupStatus').classList.error&&!importRig.state().busy,'successful restore unlocks buttons');
+    check(importRig.favorites.size===2&&!importRig.favorites.has('ma:4')&&importRig.favorites.has('ni:2')&&!importRig.pendingFavorites.size,'replacement deletes extra pairs and clears pending edits');
+    check(JSON.stringify(importRig.stored())===JSON.stringify(partial.preferences),'stored preferences exactly match backup');
+    check(importRig.state().selected==='ni'&&importRig.state().tone===2&&importRig.state().view==='list'&&importRig.state().initialFilter==='n'&&importRig.state().manualView&&importRig.state().preferredPlayScope==='single'&&importRig.$('query').value==='ni'&&importRig.$('practiceOrderMode').value==='shuffle'&&importRig.$('scroller').scrollTop===12,'workspace restored exactly');
+    check(importRig.$('source').value==='offline'&&importRig.$('speed').value==='0.65','voice and speed restored');
+    await importRig.importBackup(backupFile);
+    check(importRig.favorites.size===2&&!importRig.$('backupStatus').classList.error&&!importRig.state().busy,'repeat import idempotent and controls unlocked');
+    const emptyText=JSON.stringify(emptyDoc);await importRig.importBackup({size:emptyText.length,text:async()=>emptyText});
+    check(importRig.favorites.size===0&&importRig.stored().favorites.length===0,'empty backup clears all current favorites');
     const oldText=JSON.stringify(v2);await importRig.importBackup({size:oldText.length,text:async()=>oldText});
-    check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.$('query').value==='ma'&&JSON.stringify(importRig.state())===originalImportState,'old backup also leaves learning preferences and filter unchanged');
+    check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().lastStudied==='ma'&&importRig.favorites.size===2,'v2 exact replacement and included settings');
+    const onlyText=JSON.stringify({...v3,favorites:['ni:4']});await importRig.importBackup({size:onlyText.length,text:async()=>onlyText});
+    check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&[...importRig.favorites].join()==='ni:4','v3 replaces only included favorites and preserves absent preferences');
     const firstDecode=cacheRig.decode(0),sameDecode=cacheRig.decode(0);
     check(firstDecode===sameDecode&&cacheRig.decoding.size===1,'coalesce pending group decode');
     const otherDecodes=[1,2,3,4].map(g=>cacheRig.decode(g));
