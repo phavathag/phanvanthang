@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - sao lưu và phục hồi không cần tệp (2026-12-15)
+- UI-64: Sao lưu/Phục hồi trực tiếp trên cùng trình duyệt, không cần tệp. Lưu một bản chụp v5 riêng khỏi dữ liệu học hiện tại, kiểm tra CRC-32/kích thước; hiển thị thời điểm và số Âm khó, khóa phục hồi nếu không có bản hợp lệ. Xác nhận khi thay thế bản sao lưu hoặc phục hồi; lỗi ghi không làm mất bản cũ. Phục hồi đúng toàn bộ dữ liệu, giữ bản sao lưu thủ công và bản dự phòng hoàn tác độc lập. Nhập/Xuất JSON vẫn có trong mục tùy chọn để chuyển thiết bị; không gửi dữ liệu lên máy chủ. Xóa bộ nhớ trình duyệt, chế độ riêng tư hoặc đổi trình duyệt/thiết bị có thể làm mất hoặc không truy cập được bản cục bộ. Giữ tông màu và chức năng khác.
+
 ## Pinyin - sao lưu an toàn và giữ trạng thái sau tải lại (2026-12-15)
 - UI-63: sao lưu v5 toàn bộ dữ liệu học, thời điểm tạo và CRC-32 phát hiện lỗi ngẫu nhiên; nhập được v1–v5. Sau phục hồi, trạng thái học được lưu cùng dữ liệu và duy trì qua tải lại; người chưa phục hồi vẫn khởi động như cũ. Một bản dự phòng cục bộ trước ghi đè được lưu nguyên tử cùng bản mới, nút Hoàn tác phục hồi chỉ hiện khi có bản hợp lệ, có thể đổi qua lại hai trạng thái; nhập lại cùng dữ liệu không làm mất bản dự phòng hữu ích. Nhận diện lần phục hồi mới giữa các tab để bỏ thao tác Âm khó chờ ghi cũ. Không xuất lịch sử dự phòng, mã nguồn, audio, cache hoặc phiên phát/quiz đang chạy; không tự phát. CRC-32 không phải xác thực hay mã hóa. Vị trí cuộn phụ thuộc kích thước màn hình.
 

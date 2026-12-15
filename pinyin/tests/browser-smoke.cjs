@@ -98,7 +98,7 @@ async function main(){
     assert.equal(styles.page,'rgb(248, 247, 243)','old page background');
     assert.equal(styles.header,'rgb(227, 233, 245)','old table header');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
-    const settingsStyles=await evaluate(()=>['#print','#exportBackup','#importBackup'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
+    const settingsStyles=await evaluate(()=>['#print','#saveLocalBackup','#exportBackup','#importBackup'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
     for(const s of settingsStyles)assert.deepEqual(s,listenStyle,'settings actions match Listen');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
     const filterGroup=value=>evaluate(v=>{const s=document.querySelector('#groupJump');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return [...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial)},value);
@@ -127,7 +127,7 @@ async function main(){
     for(const s of selectedStyles)assert.deepEqual(s,['rgb(245, 230, 198)','rgb(101, 73, 30)','rgb(179, 147, 88)'],'selected Pinyin keeps UI-51 gold');
     const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     for(const s of playerStyles)assert.deepEqual(s,listenStyle,'player function buttons match Listen');
-    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===17&&document.querySelector('#undoBackup').hidden&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
+    assert(await evaluate(()=>document.querySelectorAll('.function-button').length===19&&document.querySelector('#undoBackup').hidden&&document.querySelector('#restoreLocalBackup').disabled&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
     const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
     assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
@@ -187,6 +187,7 @@ async function main(){
     await evaluate(()=>document.querySelector('#quizClose').click());
     // Round-trip the file chooser handler and actual browser download.
     await evaluate(()=>document.querySelector('#settingsToggle').click());
+    assert(await evaluate(()=>document.querySelector('#restoreLocalBackup').disabled&&!document.querySelector('#backupFiles').open),'direct backup initially absent and JSON collapsed');
     const uploadBackup=async(doc,accept=true)=>{
       await evaluate((content,yes)=>{
         window.__backupConfirmMessage='';
@@ -221,15 +222,20 @@ async function main(){
       playScope:document.querySelector('#playScope').value,order:document.querySelector('#practiceOrderMode').value,tone:document.querySelector('#toneGrid button.active')?.dataset.tone,
       playback:document.querySelector('#player').dataset.playback}));
     assert.deepEqual(ui,{source:'offline',speed:'0.65',query:'ni',view:'list',filter:'n',playScope:'single',order:'shuffle',tone:'2',playback:'idle'},'restores full controls without autoplay');
+    await evaluate(()=>document.querySelector('#saveLocalBackup').click());
+    const manualRaw=await evaluate(()=>localStorage.getItem('pvt-pinyin-manual-backup-v5'));
+    assert.deepEqual(JSON.parse(manualRaw).preferences,backupV4.preferences,'direct backup captures full preferences');
+    assert(await evaluate(()=>!document.querySelector('#restoreLocalBackup').disabled&&document.querySelector('#localBackupInfo').textContent.includes('2 âm khó')),'direct restore becomes available');
     imported=await uploadBackup({...backupV4,preferences:{...backupV4.preferences,favorites:[]}});
     assert(imported.count==='Âm khó (0)','empty backup clears favorites');
-    imported=await uploadBackup(backupV4);
-    assert(imported.count==='Âm khó (2)','reimport restores exact snapshot');
+    await evaluate(()=>document.querySelector('#restoreLocalBackup').click());
+    assert(await evaluate(()=>document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'&&document.querySelector('#query').value==='ni'&&document.querySelector('#speed').value==='0.65'),'direct restore replaces exact snapshot without file picker');
+    assert.equal(await evaluate(()=>localStorage.getItem('pvt-pinyin-manual-backup-v5')),manualRaw,'manual backup remains unchanged after restore');
     await evaluate(()=>{window.confirm=window.__originalConfirm;delete window.__originalConfirm;delete window.__backupConfirmMessage});
     const exportDir=path.join(profile,'backup-downloads');
     await fs.mkdir(exportDir,{recursive:true});
     await send('Page.setDownloadBehavior',{behavior:'allow',downloadPath:exportDir});
-    await evaluate(()=>document.querySelector('#exportBackup').click());
+    await evaluate(()=>{document.querySelector('#backupFiles').open=true;document.querySelector('#exportBackup').click()});
     const exportedName=await until(async()=>{const names=await fs.readdir(exportDir);return names.find(n=>/^pinyin-backup-.*Z\.json$/.test(n))},'timestamped JSON file downloaded');
     const exported=JSON.parse(await fs.readFile(path.join(exportDir,exportedName),'utf8'));
     assert.equal(exported.kind,'pvt-pinyin-backup');
@@ -244,7 +250,8 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='list'&&document.querySelector('#query').value==='ni'&&!document.querySelector('#player').hidden&&document.querySelector('#player').dataset.playback==='idle'),'restored workspace survives reload');
     assert.deepEqual(await evaluate(()=>[document.querySelector('#source').value,document.querySelector('#speed').value,document.querySelector('#practiceOrderMode').value,document.querySelector('#toneGrid button.active')?.dataset.tone]),['offline','0.65','shuffle','2'],'reload keeps restored settings and tone');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
-    assert(await evaluate(()=>!document.querySelector('#undoBackup').hidden),'recovery survives reload');
+    assert(await evaluate(()=>!document.querySelector('#undoBackup').hidden&&!document.querySelector('#restoreLocalBackup').disabled),'recovery and direct backup survive reload');
+    assert.equal(await evaluate(()=>localStorage.getItem('pvt-pinyin-manual-backup-v5')),manualRaw,'manual backup persists unchanged after reload');
     await evaluate(()=>{window.confirm=()=>true;document.querySelector('#undoBackup').click()});
     assert(await evaluate(()=>document.querySelector('#viewSelect').options[2].textContent==='Âm khó (0)'),'undo replaces with previous empty snapshot');
     await evaluate(()=>document.querySelector('#undoBackup').click());

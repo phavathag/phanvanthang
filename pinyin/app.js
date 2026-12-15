@@ -1,4 +1,4 @@
-/* pvt-release:ui-63 */
+/* pvt-release:ui-64 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -104,7 +104,7 @@ function savePreferences(){
     return true;
   }catch(_){return false}
 }
-const BACKUP_KIND='pvt-pinyin-backup',BACKUP_MAX_BYTES=64*1024;
+const BACKUP_KIND='pvt-pinyin-backup',BACKUP_MAX_BYTES=64*1024,LOCAL_BACKUP_KEY='pvt-pinyin-manual-backup-v5';
 function backupStateFields(s){
   return {selected:s.selected,tone:s.tone,view:s.view,normalView:s.normalView,manualView:s.manualView,
     initialFilter:s.initialFilter,query:s.query,playScope:s.playScope,practiceOrder:s.practiceOrder,
@@ -175,6 +175,22 @@ function readRecovery(record,valid){
   try{const doc=parseBackup(JSON.stringify(record.recovery),valid);return doc.state?doc:null}
   catch(_){return null}
 }
+function backupByteLength(text){
+  let bytes=0;
+  for(const ch of text){const n=ch.codePointAt(0);bytes+=n<=0x7f?1:n<=0x7ff?2:n<=0xffff?3:4}
+  return bytes;
+}
+function readLocalBackup(){
+  let raw;
+  try{raw=localStorage.getItem(LOCAL_BACKUP_KEY)}catch(_){return {status:'unavailable'}}
+  if(raw===null)return {status:'missing',raw};
+  try{
+    if(backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('size');
+    const doc=parseBackup(raw,byS);
+    if(doc.version!==5||!doc.state)throw Error('version');
+    return {status:'ready',raw,doc};
+  }catch(_){return {status:'invalid',raw}}
+}
 function backupFilename(now=new Date()){
   return 'pinyin-backup-'+now.toISOString().replace(/[:.]/g,'-')+'.json';
 }
@@ -192,7 +208,7 @@ function backupConfirmation(doc,existing){
     doc.version===1?'Tệp v1: âm khó cũ được chuyển về thanh 1.':'',
     doc.version<3?'Tệp cũ không có trạng thái hiển thị; khôi phục các cài đặt có trong tệp.':'',
     doc.state?'Khôi phục cả âm đang chọn, thanh điệu, bộ lọc và chế độ luyện.':'',
-    'Một bản dự phòng trước khi ghi đè được giữ trên thiết bị. Nên tải thêm bản sao lưu nếu muốn lưu lâu dài.'].filter(Boolean).join('\n');
+    'Một bản dự phòng trước khi ghi đè được giữ trên thiết bị. Nên xuất JSON nếu muốn giữ bản sao bên ngoài trình duyệt.'].filter(Boolean).join('\n');
 }
 function snapshotWorkspace(){
   const scroller=$('scroller'),query=$('query').value,q=parseQuery(query);
@@ -275,9 +291,61 @@ function undoBackup(){
   if(!window.confirm('Quay lại trạng thái trước lần phục hồi?\n'+backupConfirmation(doc,favorites)))return;
   if(restoreSnapshot(doc))backupNotice('Đã quay lại trạng thái trước đó: '+favorites.size+' âm khó. Có thể đổi lại bằng nút Hoàn tác phục hồi.');
 }
+function updateLocalBackupStatus(){
+  const slot=readLocalBackup(),info=$('localBackupInfo');
+  $('saveLocalBackup').disabled=backupBusy||slot.status==='unavailable';
+  $('restoreLocalBackup').disabled=backupBusy||slot.status!=='ready';
+  info.textContent=slot.status==='ready'
+    ?'Đã sao lưu: '+new Date(slot.doc.createdAt).toLocaleString('vi-VN')+' · '+slot.doc.preferences.favorites.length+' âm khó'
+    :slot.status==='missing'?'Chưa có bản sao lưu trên trình duyệt này.'
+    :slot.status==='invalid'?'Bản sao lưu cục bộ không hợp lệ. Có thể tạo bản mới hoặc nhập JSON.'
+    :'Trình duyệt không cho truy cập bộ nhớ sao lưu. Có thể dùng JSON.';
+  return slot;
+}
+function captureBackup(){
+  if(syncStoredFavorites())refreshFavoriteDisplay();
+  const now=new Date(),doc=buildBackupDocument(currentPreferences(),snapshotWorkspace(),byS,now);
+  const raw=JSON.stringify(doc);
+  if(backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('Bản sao lưu quá lớn (tối đa 64 KB). Hãy rút ngắn nội dung tìm kiếm.');
+  parseBackup(raw,byS);
+  return {doc,raw,now};
+}
+function saveLocalBackup(){
+  if(backupBusy)return;
+  if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi sao lưu.',true);return}
+  const previous=readLocalBackup();
+  if(previous.status==='unavailable'){updateLocalBackupStatus();backupNotice('Không truy cập được bộ nhớ sao lưu. Hãy dùng Xuất JSON.',true);return}
+  if(previous.status!=='missing'&&!window.confirm('Thay thế bản sao lưu đang có trên trình duyệt bằng toàn bộ dữ liệu hiện tại? Bản cũ sẽ bị thay thế.'))return;
+  try{
+    const {doc,raw}=captureBackup(),latest=readLocalBackup();
+    if(latest.status==='unavailable'||latest.raw!==previous.raw){
+      updateLocalBackupStatus();backupNotice('Bản sao lưu đã thay đổi hoặc không truy cập được. Hãy thử lại.',true);return
+    }
+    // A separate key keeps the manual snapshot unchanged as study data evolves.
+    localStorage.setItem(LOCAL_BACKUP_KEY,raw);
+    updateLocalBackupStatus();
+    backupNotice('Đã sao lưu trực tiếp '+doc.preferences.favorites.length+' âm khó và toàn bộ trạng thái học. Không cần tệp.');
+  }catch(_){updateLocalBackupStatus();backupNotice('Không lưu được bản sao lưu. Bản cũ (nếu có) được giữ nguyên. Có thể xuất JSON.',true)}
+}
+function confirmAndRestoreBackup(doc){
+  if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi phục hồi.',true);return false}
+  if(syncStoredFavorites())refreshFavoriteDisplay();
+  if(!window.confirm(backupConfirmation(doc,favorites))){backupNotice('Đã hủy phục hồi. Dữ liệu hiện tại không bị thay đổi.');return false}
+  if(!restoreSnapshot(doc))return false;
+  backupNotice('Đã phục hồi đúng bản sao lưu: '+favorites.size+' âm khó. Không gộp với dữ liệu cũ.'+
+    (doc.version<4?' Tệp cũ chỉ phục hồi các trường có sẵn.':'')+' Có bản dự phòng trên thiết bị.');
+  return true;
+}
+function restoreLocalBackup(){
+  if(backupBusy)return;
+  const slot=updateLocalBackupStatus();
+  if(slot.status!=='ready'){backupNotice('Không có bản sao lưu cục bộ hợp lệ để phục hồi.',true);return}
+  setBackupBusy(true);
+  try{confirmAndRestoreBackup(slot.doc)}finally{setBackupBusy(false)}
+}
 function setBackupBusy(busy){
   backupBusy=busy;
-  $('exportBackup').disabled=busy;$('importBackup').disabled=busy;$('undoBackup').disabled=busy;
+  $('exportBackup').disabled=busy;$('importBackup').disabled=busy;$('undoBackup').disabled=busy;updateLocalBackupStatus();
 }
 function backupNotice(message,error=false){
   const node=$('backupStatus');
@@ -287,17 +355,14 @@ function exportBackup(){
   if(backupBusy)return;
   let url=null;
   try{
-    if(syncStoredFavorites())refreshFavoriteDisplay();
-    const now=new Date(),doc=buildBackupDocument(currentPreferences(),snapshotWorkspace(),byS,now),name=backupFilename(now);
-    parseBackup(JSON.stringify(doc),byS);
-    const blob=new Blob([JSON.stringify(doc)],{type:'application/json'});
-    if(blob.size>BACKUP_MAX_BYTES){backupNotice('Bản sao lưu quá lớn (tối đa 64 KB). Hãy rút ngắn nội dung tìm kiếm.',true);return}
+    const {doc,raw,now}=captureBackup(),name=backupFilename(now);
+    const blob=new Blob([raw],{type:'application/json'});
     url=URL.createObjectURL(blob);
     const a=document.createElement('a');
     a.href=url;a.download=name;document.body.appendChild(a);
     try{a.click()}finally{a.remove()}
     backupNotice('Đã sao lưu toàn bộ dữ liệu ('+doc.preferences.favorites.length+' âm khó). Kiểm tra tệp '+name+' trong thư mục tải về.');
-  }catch(_){backupNotice('Không tạo được tệp sao lưu. Hãy thử lại.',true)}
+  }catch(e){backupNotice(e?.message?.startsWith('Bản sao lưu quá lớn')?e.message:'Không tạo được tệp sao lưu. Hãy thử lại.',true)}
   finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),30000)}
 }
 async function importBackup(file){
@@ -312,12 +377,7 @@ async function importBackup(file){
     catch(_){backupNotice('Không đọc được tệp sao lưu. Hãy chọn lại tệp.',true);return}
     try{doc=parseBackup(content,byS)}
     catch(_){backupNotice('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ. Dữ liệu hiện tại không bị thay đổi.',true);return}
-    if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi phục hồi.',true);return}
-    if(syncStoredFavorites())refreshFavoriteDisplay();
-    if(!window.confirm(backupConfirmation(doc,favorites))){backupNotice('Đã hủy phục hồi. Không nhập dữ liệu từ tệp.');return}
-    if(!restoreSnapshot(doc))return;
-    backupNotice('Đã phục hồi đúng bản sao lưu: '+favorites.size+' âm khó. Không gộp với dữ liệu cũ.'+
-      (doc.version<4?' Tệp cũ chỉ phục hồi các trường có sẵn.':'')+' Có bản dự phòng trên thiết bị.');
+    confirmAndRestoreBackup(doc);
   }finally{setBackupBusy(false)}
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
@@ -1273,6 +1333,7 @@ settings.onclick=()=>{
   const expanded=settings.getAttribute('aria-expanded')!=='true';
   settings.setAttribute('aria-expanded',String(expanded));
   $('settingsPanel').hidden=!expanded;
+  if(expanded)updateLocalBackupStatus();
 };
 $('groupJump').onchange=()=>{
   const jump=$('groupJump');
@@ -1335,6 +1396,8 @@ $('query').onkeydown=e=>{
   else if(key&&foundRows.length===1)playSyllable(foundRows[0][2]);
   else if(!key&&requested>=1&&requested<=4&&practiceOrder.includes(selected))playSyllable(selected);
 };
+$('saveLocalBackup').onclick=saveLocalBackup;
+$('restoreLocalBackup').onclick=restoreLocalBackup;
 $('exportBackup').onclick=exportBackup;
 $('importBackup').onclick=()=>$('backupFile').click();
 $('undoBackup').onclick=undoBackup;
@@ -1350,10 +1413,12 @@ $('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
 window.addEventListener('pagehide',flushWorkspaceSave);
 window.addEventListener('storage',e=>{
   if(e.key===PREF_KEY){if(syncStoredFavorites())refreshFavoriteDisplay();updateRecoveryButton()}
+  if(e.key===LOCAL_BACKUP_KEY||e.key===null)updateLocalBackupStatus();
 });
 function refreshStoredPractice(){
   if(syncStoredFavorites())refreshFavoriteDisplay();
   if(pendingFavorites.size)savePreferences();
+  updateLocalBackupStatus();
 }
 window.addEventListener('pageshow',refreshStoredPractice);
 window.addEventListener('focus',refreshStoredPractice);
@@ -1362,7 +1427,7 @@ const startupWorkspace=readStoredWorkspace(restored,byS);
 try{readStoredFavoriteSnapshot(localStorage.getItem(PREF_KEY))}catch(_){}
 if(startupWorkspace)applyBackupWorkspace(startupWorkspace.preferences,startupWorkspace.state);
 else{activeRestoreId=null;render()}
-updateRecoveryButton();
+updateRecoveryButton();updateLocalBackupStatus();
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});

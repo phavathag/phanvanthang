@@ -21,9 +21,9 @@ function runRegression(app,dataCode,html,sw){
   new Function(app);new Function(sw);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
-  check(functionTags.length===17,'17 opt-in function buttons including recovery');
+  check(functionTags.length===19,'19 opt-in function buttons including direct and file backup');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
-  for(const id of ['settingsToggle','print','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
+  for(const id of ['settingsToggle','print','saveLocalBackup','restoreLocalBackup','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
   check(functionTags.filter(tag=>tag.includes('data-answer=')).length===4,'four quiz answer buttons styled');
   check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   const missing=new Set(D.missingHuman),pairKey=([s,t])=>s.replace(/ü/g,'v')+t;
@@ -336,7 +336,7 @@ function runRegression(app,dataCode,html,sw){
     return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
   `)();
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
-  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation,readStoredWorkspace,readRecovery};')();
+  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation,readStoredWorkspace,readRecovery,backupByteLength};')();
   const allKeys=order.flatMap(s=>[1,2,3,4].map(t=>s+':'+t));
   const fullPreferences={source:'offline',speed:'0.65',syllable:'ni',favorites:allKeys};
   const workspace={selected:'ni',tone:2,view:'list',normalView:'list',manualView:true,initialFilter:'n',query:'ni',playScope:'single',practiceOrder:'shuffle',scrollTop:12,scrollLeft:0};
@@ -346,6 +346,7 @@ function runRegression(app,dataCode,html,sw){
   const roundtrip=backupLogic.parseBackup(JSON.stringify(backupDoc),byS);
   check(JSON.stringify(roundtrip.preferences)===JSON.stringify(fullPreferences)&&JSON.stringify(roundtrip.state)===JSON.stringify(workspace),'all 1644 exact pairs and workspace roundtrip');
   check(roundtrip.createdAt==='2026-12-15T08:30:42.123Z','creation date verified');
+  check(backupLogic.backupByteLength('aü😀')===7&&backupLogic.backupByteLength('')===0,'UTF-8 backup size exact');
   const v4={kind:'pvt-pinyin-backup',version:4,preferences:fullPreferences,state:workspace};
   check(backupLogic.parseBackup(JSON.stringify(v4),byS).state.query==='ni','v4 snapshot without checksum still supported');
   const emptyDoc=backupLogic.buildBackupDocument({...fullPreferences,favorites:[]},workspace,byS);
@@ -373,7 +374,8 @@ function runRegression(app,dataCode,html,sw){
     const compactScreen={matches:false};
     const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',scrollTop:0,scrollLeft:0,classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
     let raw=JSON.stringify({source:'human',speed:'0.8',syllable:'ma',favorites:[...favorites]});
-    const localStorage={setItem(k,v){events.push('write');if(!persist)throw Error('quota');raw=v}};
+    const slots=new Map();let inaccessible=false;
+    const localStorage={getItem(k){if(inaccessible)throw Error('blocked');return k===PREF_KEY?raw:slots.get(k)??null},setItem(k,v){events.push('write');if(!persist||inaccessible)throw Error('quota');if(k===PREF_KEY)raw=v;else slots.set(k,v)}};
     function currentPreferences(){return {source:$('source').value,speed:$('speed').value,syllable:lastStudied,favorites:[...favorites]}}
     function cancel(){events.push('cancel')}
     function syncStoredFavorites(){return false}
@@ -384,7 +386,7 @@ function runRegression(app,dataCode,html,sw){
     ${parser}
     ${take('function sanitizePreferences(','function readPreferences(')}
     ${take('const BACKUP_KIND=','const tones=[1,2,3,4],missingHuman')}
-    return {importBackup,undoBackup,$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
+    return {importBackup,undoBackup,saveLocalBackup,restoreLocalBackup,readLocalBackup,updateLocalBackupStatus,slot:()=>slots.get(LOCAL_BACKUP_KEY),corrupt(v){slots.set(LOCAL_BACKUP_KEY,v)},block(v){inaccessible=v},$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
   `)(byS);
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
@@ -628,6 +630,32 @@ function runRegression(app,dataCode,html,sw){
     check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().lastStudied==='ma'&&importRig.favorites.size===2,'v2 exact replacement and included settings');
     const onlyText=JSON.stringify({...v3,favorites:['ni:4']});await importRig.importBackup({size:onlyText.length,text:async()=>onlyText});
     check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&[...importRig.favorites].join()==='ni:4','v3 replaces only included favorites and preserves absent preferences');
+    check(importRig.updateLocalBackupStatus().status==='missing'&&importRig.$('restoreLocalBackup').disabled,'no local backup disables direct restore');
+    importRig.saveLocalBackup();
+    const directRaw=importRig.slot(),directDoc=backupLogic.parseBackup(directRaw,byS);
+    check(directDoc.preferences.favorites.join()==='ni:4'&&!importRig.$('restoreLocalBackup').disabled,'direct backup saves full snapshot without file');
+    importRig.accept(false);importRig.saveLocalBackup();
+    check(importRig.slot()===directRaw,'cancel overwrite keeps previous local snapshot');
+    importRig.accept(true);importRig.persist(false);importRig.saveLocalBackup();
+    check(importRig.slot()===directRaw,'quota failure keeps previous manual backup');
+    importRig.persist(true);
+    await importRig.importBackup(backupFile);
+    check(importRig.slot()===directRaw&&importRig.favorites.size===2,'normal restore never mutates manual snapshot');
+    importRig.accept(false);importRig.restoreLocalBackup();
+    check(importRig.favorites.size===2&&importRig.slot()===directRaw,'direct restore cancel preserves current data and backup');
+    importRig.accept(true);importRig.restoreLocalBackup();
+    check([...importRig.favorites].join()==='ni:4'&&importRig.slot()===directRaw,'direct restore exactly replaces current favorites');
+    check(JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).state)===JSON.stringify(directDoc.state),'direct restore restores full workspace');
+    importRig.undoBackup();
+    check(importRig.favorites.size===2&&importRig.slot()===directRaw,'undo restores pre-direct state without changing manual snapshot');
+    importRig.corrupt('{invalid');
+    check(importRig.updateLocalBackupStatus().status==='invalid'&&importRig.$('restoreLocalBackup').disabled,'corrupt manual snapshot disables restore');
+    importRig.restoreLocalBackup();
+    check(importRig.favorites.size===2,'corrupt snapshot leaves current data alone');
+    importRig.block(true);
+    check(importRig.updateLocalBackupStatus().status==='unavailable'&&importRig.$('saveLocalBackup').disabled&&importRig.$('restoreLocalBackup').disabled,'blocked storage disables direct actions');
+    importRig.block(false);importRig.saveLocalBackup();
+    check(importRig.readLocalBackup().status==='ready','corrupt snapshot can be replaced after confirmation');
     const firstDecode=cacheRig.decode(0),sameDecode=cacheRig.decode(0);
     check(firstDecode===sameDecode&&cacheRig.decoding.size===1,'coalesce pending group decode');
     const otherDecodes=[1,2,3,4].map(g=>cacheRig.decode(g));
