@@ -1,9 +1,8 @@
-/* pvt-release:ui-79 */
+/* pvt-release:ui-80 */
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #392b29; background: #f8f5ec; color-scheme: light;
   --ink: #392b29; --muted: #665651; --accent: #365d48;
-  --selected: #fad7c7; --selected-ink: #713d32; --selected-border: #b4775e;
   --learning-fill: #e1ebd8; --learning-hover: #eef5e9; --learning-press: #cfe1c6;
   --learning-ink: #2c5039; --learning-edge: #688662; --learning-edge-active: #466b43;
   --accent-dark: #365d48; --pale: #e8f1e3; --line: #dcded0;
@@ -82,14 +81,15 @@ td.selected .syllable { color: var(--learning-ink); box-shadow: inset 0 0 0 2px 
 .group-title::after { content: ""; height: 1px; flex: 1; background: var(--line); }
 .group-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(78px,1fr)); gap: 7px; }
 .mobile-syllable { border: 1px solid #91a38b; border-radius: 7px; background: white; color: var(--ink); min-height: 48px; min-width: 0; padding: 6px 3px; font-size: 18px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
-.mobile-syllable.selected { color: var(--selected-ink); background: var(--selected); border-color: var(--selected-border); box-shadow: inset 0 0 0 1px var(--selected-border); }
+.mobile-syllable.selected { color: var(--learning-ink); background: var(--learning-fill); border-color: var(--learning-edge); box-shadow: inset 0 0 0 1px var(--learning-edge); }
 #empty { padding: 32px 15px; font-size: 14px; text-align: center; color: var(--muted); }
 .footer { margin-top: 12px; font-size: 11px; text-align: center; }
 .footer a { color: var(--muted); overflow-wrap: anywhere; }
 @media (hover:hover) {
   .nav:hover { color: var(--accent); }
   .clear:hover { background: var(--pale); }
-  .mobile-syllable:not(.selected):hover { background: var(--pale); color: var(--accent-dark); }
+  .mobile-syllable:not(.selected):hover:not(:disabled) { background: var(--learning-hover); color: var(--learning-ink); border-color: var(--learning-edge); }
+  .mobile-syllable.selected:hover:not(:disabled) { background: var(--learning-press); border-color: var(--learning-edge-active); box-shadow: inset 0 0 0 1px var(--learning-edge-active); }
 }
 button:active:not(:disabled) { filter: brightness(.93); }
 /* Matrix and tone feedback shares the green palette without shifting the grid.
@@ -246,7 +246,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after,
 .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after {
   --tone-state-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209h4l5-4v14l-5-4H3z%22%20fill%3D%22black%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M16%209a4%204%200%200%201%200%206M19%206a8%208%200%200%201%200%2012%22%2F%3E%3C%2Fsvg%3E");
-  content:""; position:absolute; width:13px; height:13px; top:3px; right:3px;
+  content:""; position:absolute; width:16px; height:16px; top:3px; right:3px;
   pointer-events:none; background:var(--learning-ink);
   -webkit-mask:var(--tone-state-icon) center/contain no-repeat;
   mask:var(--tone-state-icon) center/contain no-repeat;
@@ -256,7 +256,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
   .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after,
-  .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after { width:12px; height:12px; top:2px; right:3px; }
+  .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"]::after { width:15px; height:15px; top:2px; right:3px; }
 }
 /* Reveal the two sound waves in stages; the speaker body never moves. */
 .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"]::after {
@@ -328,7 +328,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   color:var(--muted); -webkit-tap-highlight-color:transparent;
 }
 .favorite-toggle svg {
-  width:22px; height:22px; color:inherit; fill:none; stroke:currentColor;
+  width:26px; height:26px; color:inherit; fill:none; stroke:currentColor;
   transform-origin:center; transition:transform 120ms ease;
 }
 .favorite-toggle[aria-pressed="true"] svg { color:var(--star); fill:currentColor; }

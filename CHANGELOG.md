@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - tăng kích thước biểu tượng và đồng bộ màu ôn tập
+- UI-80: loa/tạm dừng 16 px desktop, 15 px mobile; sao 26 px, giữ vùng bấm 44 px không khung. Danh sách và Âm khó dùng nền xanh lá cho ô đang chọn như thanh điệu, hover đồng bộ; bỏ màu đào cũ trong Pinyin. Giữ nền bảng trắng, màu vận mẫu/thanh mẫu, hiệu ứng và dữ liệu. Thêm kiểm tra kích thước biểu tượng và màu ôn tập. UI-79 Actions 49557062405 đã đạt.
+
 ## Pinyin - thiết kế lại hiệu ứng nút bấm
 - UI-79: bỏ bounce co giãn và ripple ngoài ở nút chức năng; hover nâng 0,5 px, nhấn lún 1,5 px, nhả mượt 110 ms và phản sáng bên trong 210 ms. Không thay kích thước, màu nhận diện hoặc màu kết quả quiz; giữ hiệu ứng riêng của âm tiết, thanh điệu và sao. Hover chỉ dùng với con trỏ tinh, tôn trọng giảm chuyển động. Kiểm thử replay xác nhận không có scale/transform trong animation nhả. UI-78 Actions 49556205957 đã đạt.
 

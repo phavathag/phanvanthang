@@ -169,12 +169,25 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'real machine clip ended',40000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='human';source.dispatchEvent(new Event('change',{bubbles:true}))});
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
-    assert.deepEqual(selectedStyles[0],['rgb(250, 215, 199)','rgb(113, 61, 50)','rgb(180, 119, 94)'],'list selection unchanged');
+    assert.deepEqual(selectedStyles[0],['rgb(225, 235, 216)','rgb(44, 80, 57)','rgb(104, 134, 98)'],'list selection uses leaf green');
     assert.deepEqual(selectedStyles[1],['rgb(225, 235, 216)','rgb(44, 80, 57)','rgb(104, 134, 98)'],'tone selection uses leaf green');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"] strong')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     for(const s of playerStyles)assert.deepEqual(s,listenStyle,'player function buttons match Listen');
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===22&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
+    const iconSizes=()=>evaluate(()=>{
+      const player=document.querySelector('#player'),button=document.querySelector('#toneGrid button[aria-pressed="true"]'),previous=player.dataset.playback;
+      try{
+        const speaker=['playing','paused'].map(state=>{
+          player.dataset.playback=state;
+          const c=getComputedStyle(button,'::after');
+          return [c.width,c.height];
+        });
+        const star=getComputedStyle(document.querySelector('#favoriteToggle svg'));
+        return {speaker,star:[star.width,star.height]};
+      }finally{player.dataset.playback=previous}
+    });
+    assert.deepEqual(await iconSizes(),{speaker:[['15px','15px'],['15px','15px']],star:['26px','26px']},'mobile playback and star icons are enlarged');
     const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
     const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
     assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
@@ -228,6 +241,10 @@ async function main(){
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='favorites';v.dispatchEvent(new Event('change',{bubbles:true}))});
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-key="ma:3"]').length===1),'saved tone survives reload');
     await evaluate(()=>document.querySelector('#mobileMatches button[data-key="ma:3"]').click());
+    assert.deepEqual(await evaluate(()=>{
+      const c=getComputedStyle(document.querySelector('#mobileMatches button[data-key="ma:3"]'));
+      return [c.backgroundColor,c.color,c.borderTopColor];
+    }),['rgb(225, 235, 216)','rgb(44, 80, 57)','rgb(104, 134, 98)'],'saved review selection matches green tone palette');
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
     await until(()=>evaluate(()=>document.querySelector('#player').hidden&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (0)'&&document.querySelectorAll('#mobileMatches button[data-key]').length===0&&!document.querySelector('#undoFavorite')),'remove last saved tone without undo');
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='list';v.dispatchEvent(new Event('change',{bubbles:true}))});
@@ -273,6 +290,7 @@ async function main(){
         stable:before.width===after.width&&before.height===after.height};
     });
     assert.deepEqual(matrixPulse,{first:true,repeated:true,oldCleared:true,next:true,white:true,stable:true},'matrix pulse repeats cleanly, stays white and preserves cell size');
+    assert.deepEqual(await iconSizes(),{speaker:[['16px','16px'],['16px','16px']],star:['26px','26px']},'desktop playback and star icons are enlarged');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#quizOpen').click());
     assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
