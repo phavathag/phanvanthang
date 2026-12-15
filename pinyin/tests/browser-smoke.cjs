@@ -105,7 +105,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(246, 232, 212)","rgb(114, 80, 41)","rgb(154, 126, 85)","1px","9px"],"exam":["rgb(234, 229, 243)","rgb(85, 68, 111)","rgb(139, 123, 157)","1px","9px"],"transfer":["rgb(224, 238, 235)","rgb(49, 92, 89)","rgb(107, 147, 139)","1px","9px"],"nav":["rgb(240, 238, 232)","rgb(102, 86, 81)","rgb(150, 137, 129)","1px","9px"],"listen":["rgb(225, 235, 216)","rgb(54, 93, 72)","rgb(114, 135, 101)","1px","9px"]};
+    const palettes={"settings":["rgb(244, 235, 222)","rgb(112, 86, 56)","rgb(156, 133, 102)","1px","9px"],"exam":["rgb(238, 233, 243)","rgb(87, 71, 107)","rgb(139, 123, 157)","1px","9px"],"transfer":["rgb(226, 238, 235)","rgb(53, 93, 89)","rgb(107, 147, 139)","1px","9px"],"nav":["rgb(245, 243, 238)","rgb(98, 87, 82)","rgb(157, 145, 134)","1px","9px"],"listen":["rgb(228, 236, 217)","rgb(54, 90, 69)","rgb(114, 135, 101)","1px","9px"]};
     const checkRole=(style,role,label,disabled=false)=>{
       assert.deepEqual(style.slice(0,5),palettes[role],label+' palette');
       assert.equal(style[5]==='none',disabled,label+' shadow state');
@@ -189,31 +189,36 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'real machine clip ended',40000);
     await evaluate(()=>{const source=document.querySelector('#source');source.value='human';source.dispatchEvent(new Event('change',{bubbles:true}))});
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
-    assert.deepEqual(selectedStyles[0],['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(80, 121, 155)'],'list selection uses sky blue');
-    assert.deepEqual(selectedStyles[1],['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(80, 121, 155)'],'tone selection uses sky blue');
+    assert.deepEqual(selectedStyles[0],['rgb(225, 236, 243)','rgb(43, 76, 100)','rgb(83, 124, 152)'],'list selection uses sky blue');
+    assert.deepEqual(selectedStyles[1],['rgb(225, 236, 243)','rgb(43, 76, 100)','rgb(83, 124, 152)'],'tone selection uses sky blue');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl','#prevSyllable:not(:disabled),#nextSyllable:not(:disabled)'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     playerStyles.forEach((s,i)=>checkRole(s,i===0?'listen':'nav','player control '+i));
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===22&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const iconSizes=()=>evaluate(()=>{
       const player=document.querySelector('#player'),button=document.querySelector('#toneGrid button[aria-pressed="true"]'),previous=player.dataset.playback;
+      const center=(a,b)=>Math.abs(a-b)<1.1;
+      const rectMid=r=>(r.top+r.bottom)/2;
       try{
-        const label=button.querySelector('strong'),icon=button.querySelector('.tone-playback-icon'),rects=[];
+        const label=button.querySelector('strong'),icon=button.querySelector('.tone-playback-icon'),rects=[],tileRects=[];
         const speaker=['idle','playing','paused'].map(state=>{
           player.dataset.playback=state;
-          const c=getComputedStyle(icon),r=label.getBoundingClientRect(),i=icon.getBoundingClientRect();
-          rects.push([r.x,r.y,r.width,r.height]);
-          const aligned=Math.abs((i.left+i.right)/2-(r.left+r.right)/2)<1&&i.bottom<=r.top+.5;
-          return [c.width,c.height,c.position,c.gridRowStart,c.visibility,aligned];
+          const c=getComputedStyle(icon),r=label.getBoundingClientRect(),i=icon.getBoundingClientRect(),b=button.getBoundingClientRect();
+          rects.push([r.x,r.y,r.width,r.height]);tileRects.push([b.x,b.y,b.width,b.height]);
+          const horizontal=center((r.left+r.right)/2,(b.left+b.right)/2);
+          const balanced=state==='idle'?center(rectMid(r),rectMid(b)):i.bottom<=r.top+.5&&center((i.top+r.bottom)/2,rectMid(b))&&center((i.left+i.right)/2,(r.left+r.right)/2);
+          const others=[...document.querySelectorAll('#toneGrid button')].filter(x=>x!==button);
+          const othersCentered=others.every(x=>center(rectMid(x.querySelector('strong').getBoundingClientRect()),rectMid(x.getBoundingClientRect())));
+          return [c.width,c.height,c.visibility,horizontal,balanced,othersCentered];
         });
         const star=getComputedStyle(document.querySelector('#favoriteToggle svg'));
-        const stable=rects.every(r=>r.every((v,i)=>Math.abs(v-rects[0][i])<.1));
-        const labels=[...document.querySelectorAll('#toneGrid strong')].map(x=>x.getBoundingClientRect().top);
-        return {speaker,stable,alignedRows:labels.every(y=>Math.abs(y-labels[0])<1),star:[star.width,star.height]};
+        const stable=tileRects.every(r=>r.every((v,i)=>Math.abs(v-tileRects[0][i])<.1));
+        const moves=rects[1][1]>rects[0][1]+5&&rects[1].every((v,i)=>Math.abs(v-rects[2][i])<.1);
+        return {speaker,stable,moves,star:[star.width,star.height]};
       }finally{player.dataset.playback=previous}
     });
-    const expectedIcon=size=>({speaker:[...['hidden','visible','visible'].map(v=>[size,size,'static','1',v,true])],stable:true,alignedRows:true,star:['26px','26px']});
-    assert.deepEqual(await iconSizes(),expectedIcon('19px'),'mobile speaker above text and stable aligned rows');
+    const expectedIcon=size=>({speaker:['hidden','visible','visible'].map(v=>[size,size,v,true,true,true]),stable:true,moves:true,star:['26px','26px']});
+    assert.deepEqual(await iconSizes(),expectedIcon('19px'),'mobile idle text centered, active speaker above text');
     const starSurface=()=>{const b=document.querySelector('#favoriteToggle'),c=getComputedStyle(b);return [c.backgroundColor,c.borderTopWidth,c.boxShadow,c.width,c.height,getComputedStyle(b.querySelector('svg')).fill]};
     const bare=['rgba(0, 0, 0, 0)','0px','none','44px','44px'];
     assert.deepEqual((await evaluate(starSurface)).slice(0,5),bare,'unmarked star has no visible frame');
@@ -283,7 +288,7 @@ async function main(){
     assert.deepEqual(await evaluate(()=>{
       const c=getComputedStyle(document.querySelector('#mobileMatches button[data-key="ma:3"]'));
       return [c.backgroundColor,c.color,c.borderTopColor];
-    }),['rgb(220, 235, 246)','rgb(39, 77, 109)','rgb(80, 121, 155)'],'saved review selection matches blue tone palette');
+    }),['rgb(225, 236, 243)','rgb(43, 76, 100)','rgb(83, 124, 152)'],'saved review selection matches blue tone palette');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     assert(await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-key="ma:3"]');b.click();
@@ -309,7 +314,7 @@ async function main(){
         const states=['hit','dim','search-target','selected'].map(state=>{
           cell.className=state;return white(cell)&&white(button);
         });
-        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(80, 121, 155)'),selectedInk=selected.color==='rgb(39, 77, 109)',reducedMotion=selected.transitionDuration==='0s';
+        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(83, 124, 152)'),selectedInk=selected.color==='rgb(43, 76, 100)',reducedMotion=selected.transitionDuration==='0s';
         return {allWhite,initialColors,finalColors,states,selectedEdge,selectedInk,reducedMotion};
       }finally{cell.className=original}
     });
@@ -335,8 +340,8 @@ async function main(){
         stable:before.width===after.width&&before.height===after.height};
     });
     assert.deepEqual(matrixPulse,{first:true,repeated:true,oldCleared:true,next:true,white:true,stable:true},'matrix pulse repeats cleanly, stays white and preserves cell size');
-    assert.deepEqual(await iconSizes(),expectedIcon('20px'),'desktop speaker above text and stable aligned rows');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    assert.deepEqual(await iconSizes(),expectedIcon('20px'),'desktop idle text centered, active speaker above text');
     // Test selected player on varied viewports. The matrix may scroll inside its own container, never the page.
     for(const [width,height] of screenSizes){
       await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=844});
@@ -351,7 +356,9 @@ async function main(){
           player.dataset.playback='playing';
           const aligned=tiles.every(b=>{
             const l=b.querySelector('strong').getBoundingClientRect(),i=b.querySelector('.tone-playback-icon').getBoundingClientRect(),r=b.getBoundingClientRect();
-            return i.bottom<=l.top+.5&&Math.abs((i.left+i.right-l.left-l.right)/2)<1&&l.left>=r.left-1&&l.right<=r.right+1;
+            const active=b.getAttribute('aria-pressed')==='true';
+            const vertical=active?i.bottom<=l.top+.5&&Math.abs((i.top+l.bottom-r.top-r.bottom)/2)<1.1:Math.abs((l.top+l.bottom-r.top-r.bottom)/2)<1.1;
+            return vertical&&Math.abs((l.left+l.right-r.left-r.right)/2)<1.1&&l.left>=r.left-1&&l.right<=r.right+1;
           });
           return {page:document.documentElement.scrollWidth<=innerWidth+1,main:fits(main),player:fits(player),
             tiles:tiles.length===4&&tiles.every(b=>fits(b)&&b.scrollWidth<=b.clientWidth+2&&b.offsetHeight>=44),

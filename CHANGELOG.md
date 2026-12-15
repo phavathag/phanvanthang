@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-85 - căn giữa chữ khi chưa phát và tiết chế bảng màu
+- Chữ đứng chính giữa khi không có loa; ô phát/tạm dừng mở hàng loa trên chữ, căn giữa cả cụm, giữ chiều cao và chuyển tiếp 130 ms. Phối xanh dương xám, lá dịu, lavender, kem, ngọc và trung tính ít bão hòa; đồng bộ trang học. Sửa viền CSS chung ghi đè màu nút chức năng của UI-84. Bổ sung kiểm thử căn giữa ở mọi trạng thái, giữ các kiểm thử 10 viewport, A4, dữ liệu, âm thanh và QR.
+
 ## UI-84 - loa trên chữ và tinh chỉnh responsive
 - Loa/tạm dừng nằm hàng riêng phía trên chữ, 20/19 px, tất cả thanh điệu căn cùng hàng, không xô chữ khi thay đổi phát. Tinh chỉnh viền màu, độ tương phản, chữ phụ và line-height, nhấn phản sáng bên trong 190/220 ms; trang học đồng bộ nút nghe xanh lá. Kiểm thử 10 viewport, nhãn Pinyin dài, tọa độ loa/chữ, 6 route; giữ màu đầu bảng, nền trắng, chức năng, dữ liệu và A4. UI-83 Actions 49561351306 đã đạt.
 
