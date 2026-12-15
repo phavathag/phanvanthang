@@ -138,7 +138,7 @@ function runRegression(app,dataCode,html,sw){
   viewRig.setView('list',true);viewRig.filter('n');viewRig.setView('favorites',true);
   check(viewRig.state().initialFilter===''&&viewRig.state().favoritesOnly,'saved mode never inherits initial filter');
   const controls=new Function(`
-    let session=null,selected='ma',preferredPlayScope='group',favoritesOnly=false,practiceOrder=['ma'];
+    let session=null,selected='ma',preferredPlayScope='group',favoritesOnly=false,practiceOrder=['ma'],backupBusy=false;
     const tones=[1,2,3,4],missingHuman=new Set(),icons={play:'',pause:''},nodes=new Map();
     const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',dataset:{},options:[{},{},{}],setAttribute(k,v){this[k]=v}});return nodes.get(id)};
     function parseQuery(){return {key:'',tone:null}}
@@ -374,7 +374,8 @@ function runRegression(app,dataCode,html,sw){
   }
   const importRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3','ma:4']),pendingFavorites=new Map([['ma:4',true]]),nodes=new Map(),events=[];
-    let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,accepted=true,persist=true,resolveRead,storedFavoriteRaw,storedFavoriteSnapshot,storedRecord=null,activeRestoreId=null;
+    let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,accepted=true,persist=true,resolveRead,storedFavoriteRaw,storedFavoriteSnapshot,storedRecord=null,activeRestoreId=null,session=null;
+    const pendingStudySettings=new Set();
     const compactScreen={matches:false};
     const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',scrollTop:0,scrollLeft:0,classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
     let raw=JSON.stringify({source:'human',speed:'0.8',syllable:'ma',favorites:[...favorites]});
@@ -397,8 +398,12 @@ function runRegression(app,dataCode,html,sw){
     let raw=globalThis.JSON.stringify({favorites:['ma:3']}),fail=false,refreshes=0,reads=0,parses=0;
     const JSON={stringify:globalThis.JSON.stringify,parse(v){parses++;return globalThis.JSON.parse(v)}};
     const localStorage={getItem(){reads++;return raw},setItem(k,v){if(fail)throw Error('quota');raw=v}};
-    function currentPreferences(){return {favorites:[...favorites]}}let quiz=null;
-    let studySettings={practiceOrder:'ordered',playScope:'all'};function currentStudySettings(){return studySettings}
+    let quiz=null,session=null,preferredPlayScope='all';
+    const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'',classList:{toggle(){}}});return nodes.get(id)};
+    $('source').value='human';$('speed').value='1';$('practiceOrderMode').value='ordered';
+    function currentPreferences(){return {source:$('source').value,speed:$('speed').value,favorites:[...favorites]}}
+    function currentStudySettings(){return {practiceOrder:$('practiceOrderMode').value,playScope:preferredPlayScope}}
+    function cancel(){session=null}function updatePlaybackButtons(){}
     function snapshotWorkspace(){return {selected:null,tone:1,view:'matrix',normalView:'matrix',manualView:true,initialFilter:'',query:'',playScope:'all',practiceOrder:'ordered',scrollTop:0,scrollLeft:0}};
     function readStoredWorkspace(r){return r?.workspace?{preferences:r,state:r.workspace}:null}
     function applyBackupWorkspace(p){favorites.clear();for(const k of p.favorites)favorites.add(k)}function updateRecoveryButton(){}
@@ -411,11 +416,21 @@ function runRegression(app,dataCode,html,sw){
       external(keys){raw=JSON.stringify({favorites:keys})},raw(v){raw=v},counts:()=>({reads,parses}),
       add(key){favorites.add(key);pendingFavorites.set(key,true)},
       remove(key){favorites.delete(key);pendingFavorites.set(key,false)},
-      fail(v){fail=v},read(){return JSON.parse(raw).favorites},record(){return globalThis.JSON.parse(raw)},settings(v){studySettings=v},refreshes:()=>refreshes};
+      fail(v){fail=v},read(){return JSON.parse(raw).favorites},record(){return globalThis.JSON.parse(raw)},settings(v){$('practiceOrderMode').value=v.practiceOrder;preferredPlayScope=v.playScope;pendingStudySettings.add('practiceOrder');pendingStudySettings.add('playScope')},field(k,v){$(k).value=v;pendingStudySettings.add(k)},fields:()=>({source:$('source').value,speed:$('speed').value,...currentStudySettings()}),pendingStudySettings,refreshes:()=>refreshes};
   `)(byS);
   check(storageRig.savePreferences(),'initial preference save');
   storageRig.settings({practiceOrder:'shuffle',playScope:'group'});
   check(storageRig.savePreferences()&&JSON.stringify(storageRig.record().studySettings)===JSON.stringify({practiceOrder:'shuffle',playScope:'group'})&&!storageRig.record().restoreId,'settings persist before any backup restoration');
+  storageRig.raw(JSON.stringify({favorites:['ma:3'],source:'offline',speed:'0.65',studySettings:{practiceOrder:'ordered',playScope:'single'}}));
+  check(!storageRig.syncStoredFavorites()&&JSON.stringify(storageRig.fields())===JSON.stringify({source:'offline',speed:'0.65',practiceOrder:'ordered',playScope:'single'}),'external settings sync even with same favorites');
+  storageRig.field('speed','0.8');
+  storageRig.raw(JSON.stringify({favorites:['ma:3'],source:'human',speed:'1',studySettings:{practiceOrder:'shuffle',playScope:'group'}}));
+  check(storageRig.savePreferences()&&storageRig.record().source==='human'&&storageRig.record().speed==='0.8'&&storageRig.record().studySettings.playScope==='group'&&!storageRig.pendingStudySettings.size,'explicit field edit preserves unrelated remote settings');
+  storageRig.field('source','offline');storageRig.fail(true);
+  check(!storageRig.savePreferences()&&storageRig.pendingStudySettings.has('source'),'failed settings write retains local edit');
+  storageRig.raw(JSON.stringify({favorites:['ma:3'],source:'human',speed:'0.65',studySettings:{practiceOrder:'ordered',playScope:'all'}}));
+  storageRig.fail(false);
+  check(storageRig.savePreferences()&&storageRig.record().source==='offline'&&storageRig.record().speed==='0.65','retry preserves local field and latest remote fields');
   storageRig.external(['ma:3','ni:2']);
   check(storageRig.syncStoredFavorites()&&storageRig.favorites.has('ni:2'),'A to B external write');
   storageRig.external(['ma:3']);
@@ -507,19 +522,19 @@ function runRegression(app,dataCode,html,sw){
   check(!html.includes('id="undoFavorite"')&&!app.includes('undoFavorite'),'undo removed completely');
   const starRig=new Function(`
     const practiceOrder=['ma','ni'],favorites=new Set(),pendingFavorites=new Map();
-    let favoritesOnly=false,selected='ma',tone=3,session=null,external=null,renders=0,saves=0,updates=0,fail=false;
+    let favoritesOnly=false,selected='ma',tone=3,session=null,external=null,renders=0,saves=0,updates=0,fail=false,activeRestoreId=null,externalRestore=false;
     const messages=[];
     function allowedTones(s){return favoritesOnly?[1,2,3,4].filter(t=>favorites.has(s+':'+t)):[1,2,3,4]}
     function favoriteKey(s,t){return s+':'+t}
     function mark(s,t){return s+t}
-    function syncStoredFavorites(){if(external!==null){favorites.clear();for(const k of external)favorites.add(k);external=null;return true}return false}
+    function syncStoredFavorites(){if(external!==null){favorites.clear();for(const k of external)favorites.add(k);external=null;if(externalRestore){activeRestoreId='new';externalRestore=false}return true}return false}
     function refreshFavoriteDisplay(){renders++}
     function savePreferences(){saves++;return !fail}
     function render(){renders++}
     function updateFavoriteControls(){updates++}
     function status(s,err=false){messages.push([s,err])}
     ${take('function toggleFavorite()','function refreshFavoriteDisplay()')}
-    return {toggleFavorite,favorites,pendingFavorites,messages,reset(keys,next,saved=false,failure=false){favorites.clear();for(const k of keys)favorites.add(k);pendingFavorites.clear();external=next;favoritesOnly=saved;fail=failure;messages.length=0;renders=saves=updates=0},state:()=>({renders,saves,updates})};
+    return {toggleFavorite,favorites,pendingFavorites,messages,reset(keys,next,saved=false,failure=false){favorites.clear();for(const k of keys)favorites.add(k);pendingFavorites.clear();external=next;favoritesOnly=saved;fail=failure;messages.length=0;renders=saves=updates=0},restore(){externalRestore=true},state:()=>({renders,saves,updates})};
   `)();
   starRig.reset([],['ma:3','ni:2']);starRig.toggleFavorite();
   check(starRig.favorites.has('ma:3')&&starRig.favorites.has('ni:2')&&starRig.pendingFavorites.get('ma:3')===true,'stale unstarred click remains add, not remove');
@@ -531,6 +546,8 @@ function runRegression(app,dataCode,html,sw){
   check(starRig.favorites.size===0&&starRig.state().renders===1&&starRig.state().saves===1&&starRig.messages[0][0].includes('Đã bỏ đánh dấu'),'remove final saved tone without undo and preserve feedback');
   starRig.reset([],null,false,true);starRig.toggleFavorite();
   check(starRig.favorites.has('ma:3')&&starRig.pendingFavorites.get('ma:3')===true&&starRig.messages[0][1],'storage failure retains change and warning');
+  starRig.reset([],['ni:2']);starRig.restore();starRig.toggleFavorite();
+  check([...starRig.favorites].join()==='ni:2'&&!starRig.pendingFavorites.size&&starRig.state().saves===0,'stale star click cannot overwrite a newly restored snapshot');
   // The star's active animation belongs to one exact syllable/tone, not the shared DOM node.
   const animationRig=new Function(`
     const tones=[1,2,3,4],practiceOrder=['ma','ni'],favorites=new Set(),viewSelect={options:[{},{},{}]};
@@ -605,7 +622,7 @@ function runRegression(app,dataCode,html,sw){
     check(JSON.stringify(importRig.state())===originalImportState&&[...importRig.favorites].join()===originalKeys&&importRig.events.length===0,'invalid file leaves learning state unchanged');
     importRig.accept(false);
     const held=importRig.importBackup(importRig.held());
-    check(importRig.state().busy&&importRig.$('exportBackup').disabled&&importRig.$('importBackup').disabled,'reading locks backup controls');
+    check(importRig.state().busy&&importRig.$('exportBackup').disabled&&importRig.$('importBackup').disabled&&importRig.$('settingsClose').disabled&&importRig.$('print').disabled&&importRig.$('source').disabled&&importRig.$('speed').disabled&&importRig.$('practiceOrderMode').disabled,'reading locks backup and settings controls');
     await importRig.importBackup(backupFile);
     check(importRig.events.length===0,'duplicate import blocked while reading');
     importRig.release(backupText);await held;
@@ -642,6 +659,7 @@ function runRegression(app,dataCode,html,sw){
     importRig.saveLocalBackup();
     const directRaw=importRig.slot(),directDoc=backupLogic.parseBackup(directRaw,byS);
     check(directDoc.preferences.favorites.join()==='ni:4'&&!importRig.$('restoreLocalBackup').disabled,'direct backup saves full snapshot without file');
+    check(importRig.readLocalBackup()===importRig.readLocalBackup(),'unchanged local backup reuses validated snapshot');
     importRig.accept(false);importRig.saveLocalBackup();
     check(importRig.slot()===directRaw,'cancel overwrite keeps previous local snapshot');
     importRig.accept(true);importRig.persist(false);importRig.saveLocalBackup();
@@ -664,6 +682,7 @@ function runRegression(app,dataCode,html,sw){
     check(importRig.updateLocalBackupStatus().status==='unavailable'&&importRig.$('saveLocalBackup').disabled&&importRig.$('restoreLocalBackup').disabled,'blocked storage disables direct actions');
     importRig.block(false);importRig.saveLocalBackup();
     check(importRig.readLocalBackup().status==='ready','corrupt snapshot can be replaced after confirmation');
+    check(!importRig.$('settingsClose').disabled&&!importRig.$('source').disabled&&!importRig.$('speed').disabled,'all settings unlocked after restore');
     const firstDecode=cacheRig.decode(0),sameDecode=cacheRig.decode(0);
     check(firstDecode===sameDecode&&cacheRig.decoding.size===1,'coalesce pending group decode');
     const otherDecodes=[1,2,3,4].map(g=>cacheRig.decode(g));

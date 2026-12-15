@@ -1,4 +1,4 @@
-/* pvt-release:ui-65 */
+/* pvt-release:ui-66 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -62,6 +62,27 @@ function currentStudySettings(){return sanitizeStudySettings({practiceOrder:$('p
 // Memoize the parsed snapshot, not the last successful sync. A -> B -> A
 // still reconciles correctly; pending local edits are overlaid each time.
 let storedFavoriteRaw,storedFavoriteSnapshot=null,storedRecord=null,activeRestoreId=null;
+const pendingStudySettings=new Set();
+function syncStudySettings(record){
+  if(!record)return;
+  const p=record.studySettings||record.workspace;
+  const settings=p&&typeof p==='object'?sanitizeStudySettings(p):null;
+  const source=$('source'),speed=$('speed'),order=$('practiceOrderMode');
+  const sourceChanged=['human','offline'].includes(record.source)&&!pendingStudySettings.has('source')&&source.value!==record.source;
+  const speedChanged=['1','0.8','0.65'].includes(record.speed)&&!pendingStudySettings.has('speed')&&speed.value!==record.speed;
+  const orderChanged=settings&&!pendingStudySettings.has('practiceOrder')&&order.value!==settings.practiceOrder;
+  const scopeChanged=settings&&!pendingStudySettings.has('playScope')&&preferredPlayScope!==settings.playScope;
+  if(!sourceChanged&&!speedChanged&&!orderChanged&&!scopeChanged)return;
+  if(sourceChanged)source.value=record.source;
+  if(speedChanged)speed.value=record.speed;
+  if(orderChanged)order.value=settings.practiceOrder;
+  if(scopeChanged)preferredPlayScope=settings.playScope;
+  if(session&&session.kind!=='quiz'&&(sourceChanged||orderChanged&&session.kind==='group'||scopeChanged))cancel();
+  else if(speedChanged&&session?.kind!=='quiz')session?.clip?.setRate(Number(speed.value));
+  updatePlaybackButtons();
+  const node=$('settingsSaveStatus');
+  node.textContent='Đã đồng bộ cài đặt từ tab khác.';node.classList.toggle('error',false);
+}
 function readStoredFavoriteSnapshot(raw){
   if(raw===storedFavoriteRaw)return storedFavoriteSnapshot;
   storedFavoriteRaw=raw;storedFavoriteSnapshot=null;storedRecord=null;
@@ -83,11 +104,12 @@ function syncStoredFavorites(raw){
     if(generation&&generation!==activeRestoreId){
       const doc=readStoredWorkspace(storedRecord,byS);
       if(doc){
-        activeRestoreId=generation;pendingFavorites.clear();
+        activeRestoreId=generation;pendingFavorites.clear();pendingStudySettings.clear();
         applyBackupWorkspace(doc.preferences,doc.state);updateRecoveryButton();
         return true;
       }
     }
+    syncStudySettings(storedRecord);
     const incoming=pendingFavorites.size?new Set(snapshot):snapshot;
     for(const [key,present] of pendingFavorites){if(present)incoming.add(key);else incoming.delete(key)}
     if(incoming.size===favorites.size&&[...incoming].every(k=>favorites.has(k)))return false;
@@ -107,7 +129,7 @@ function savePreferences(){
     const value=JSON.stringify(record);
     if(value!==raw)localStorage.setItem(PREF_KEY,value);
     storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);storedRecord=record;
-    pendingFavorites.clear();
+    pendingFavorites.clear();pendingStudySettings.clear();
     return true;
   }catch(_){return false}
 }
@@ -187,16 +209,23 @@ function backupByteLength(text){
   for(const ch of text){const n=ch.codePointAt(0);bytes+=n<=0x7f?1:n<=0x7ff?2:n<=0xffff?3:4}
   return bytes;
 }
+let localBackupCachedRaw,localBackupCachedSlot=null;
 function readLocalBackup(){
   let raw;
   try{raw=localStorage.getItem(LOCAL_BACKUP_KEY)}catch(_){return {status:'unavailable'}}
-  if(raw===null)return {status:'missing',raw};
-  try{
-    if(backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('size');
-    const doc=parseBackup(raw,byS);
-    if(doc.version!==5||!doc.state)throw Error('version');
-    return {status:'ready',raw,doc};
-  }catch(_){return {status:'invalid',raw}}
+  if(raw===localBackupCachedRaw&&localBackupCachedSlot)return localBackupCachedSlot;
+  let slot;
+  if(raw===null)slot={status:'missing',raw};
+  else{
+    try{
+      if(raw.length>BACKUP_MAX_BYTES||backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('size');
+      const doc=parseBackup(raw,byS);
+      if(doc.version!==5||!doc.state)throw Error('version');
+      slot={status:'ready',raw,doc};
+    }catch(_){slot={status:'invalid',raw}}
+  }
+  localBackupCachedRaw=raw;localBackupCachedSlot=slot;
+  return slot;
 }
 function backupFilename(now=new Date()){
   return 'pinyin-backup-'+now.toISOString().replace(/[:.]/g,'-')+'.json';
@@ -240,11 +269,12 @@ function persistBackupPreferences(preferences,state,recovery){
     const value=JSON.stringify(record);
     localStorage.setItem(PREF_KEY,value);
     storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);storedRecord=record;
-    activeRestoreId=restoreId;pendingFavorites.clear();
+    activeRestoreId=restoreId;pendingFavorites.clear();pendingStudySettings.clear();
     return true;
   }catch(_){return false}
 }
 function applyBackupWorkspace(p,s){
+  if(quiz){quiz=null;const dialog=$('quizDialog');if(dialog.open)dialog.close()}
   cancel();
   favorites.clear();for(const key of p.favorites)favorites.add(key);
   $('source').value=p.source;$('speed').value=p.speed;
@@ -257,6 +287,7 @@ function applyBackupWorkspace(p,s){
   try{render(true)}finally{restoringBackup=false}
   const scroller=$('scroller');scroller.scrollTop=s.scrollTop;scroller.scrollLeft=s.scrollLeft;
   $('status').hidden=true;$('status').textContent='';
+  const node=$('settingsSaveStatus');node.textContent='Cài đặt đã được phục hồi trên thiết bị.';node.classList.toggle('error',false);
 }
 let backupBusy=false;
 let restoringBackup=false,workspaceTimer=null;
@@ -278,7 +309,7 @@ function restoreSnapshot(doc){
   const state=doc.state||(doc.version===3?{...snapshotWorkspace(),selected:null,tone:1}:legacyWorkspace());
   const current=buildBackupDocument(currentPreferences(),snapshotWorkspace(),byS);
   // Verify the safety snapshot before replacing anything.
-  try{parseBackup(JSON.stringify(current),byS)}catch(_){
+  try{const raw=JSON.stringify(current);if(backupByteLength(raw)>BACKUP_MAX_BYTES)throw Error('size');parseBackup(raw,byS)}catch(_){
     backupNotice('Không tạo được bản dự phòng an toàn. Chưa phục hồi.',true);return false
   }
   const identical=JSON.stringify(current.preferences)===JSON.stringify(p)&&JSON.stringify(current.state)===JSON.stringify(state);
@@ -352,7 +383,10 @@ function restoreLocalBackup(){
 }
 function setBackupBusy(busy){
   backupBusy=busy;
-  $('exportBackup').disabled=busy;$('importBackup').disabled=busy;$('undoBackup').disabled=busy;updateLocalBackupStatus();
+  $('exportBackup').disabled=busy;$('importBackup').disabled=busy;$('undoBackup').disabled=busy;
+  for(const id of ['settingsClose','print','source','speed'])$(id).disabled=busy;
+  $('practiceOrderMode').disabled=busy||session?.kind==='group';
+  updateLocalBackupStatus();
 }
 function backupNotice(message,error=false){
   const node=$('backupStatus');
@@ -613,7 +647,7 @@ function updatePracticeControls(){
   const mode=active?session.kind:preferredPlayScope;
   if(scope.value!==mode)scope.value=mode;
   scope.disabled=Boolean(active&&session.state==='playing')||!available;
-  $('practiceOrderMode').disabled=session?.kind==='group';
+  $('practiceOrderMode').disabled=backupBusy||session?.kind==='group';
 }
 
 // A saved item is a syllable-tone pair, never an entire syllable.
@@ -645,8 +679,9 @@ function toggleFavorite(){
   if(!practiceOrder.includes(selected)||!allowedTones(selected).includes(tone))return;
   // Capture the user's visible star state before merging another tab's edits.
   const key=favoriteKey(selected,tone),display=mark(selected,tone),wasSaved=favorites.has(key);
-  const desired=!wasSaved;
+  const desired=!wasSaved,generation=activeRestoreId;
   syncStoredFavorites();
+  if(generation!==activeRestoreId){status('Dữ liệu vừa được phục hồi từ tab khác. Hãy chọn lại âm khó.');return}
   if(favoritesOnly&&!allowedTones(selected).includes(tone)){
     refreshFavoriteDisplay();
     status('Danh sách âm khó đã được cập nhật từ tab khác.');
@@ -662,8 +697,11 @@ function toggleFavorite(){
   else if(!session)status(desired?'Đã đánh dấu '+display+' để ôn lại.':'Đã bỏ đánh dấu '+display+'.');
 }
 function refreshFavoriteDisplay(){
-  if(favoritesOnly)render(true);
-  else updateFavoriteControls();
+  if(favoritesOnly){
+    const scroller=$('scroller'),top=scroller.scrollTop,left=scroller.scrollLeft,before=selected,previousTone=tone;
+    render(true);
+    if(before===selected&&previousTone===tone){scroller.scrollTop=top;scroller.scrollLeft=left}
+  }else updateFavoriteControls();
 }
 // The filter choices come from the complete chart, not the already filtered results.
 function updateGroupJump(jump,view,saved,available,groups,current=''){
@@ -1291,12 +1329,14 @@ function saveMissedQuizTones(){
   const q=quiz;
   if(!q||q.index<q.items.length||q.savedMissed)return;
   syncStoredFavorites();
+  if(quiz!==q)return;
   for(const key of q.missed){favorites.add(key);pendingFavorites.set(key,true)}
   const saved=savePreferences();
   q.savedMissed=true;refreshFavoriteDisplay();renderQuiz();
   quizAudioMessage(saved?'Đã gộp các âm sai vào danh sách Âm khó.':'Đã thêm trong phiên này; hãy sao lưu trước khi đóng trang.',!saved);
 }
 function endToneQuiz(){
+  if(!quiz)return;
   quiz=null;
   if(session?.kind==='quiz')cancel();
   status('Đã đóng bài kiểm tra thanh điệu.');
@@ -1347,6 +1387,7 @@ function rememberSettingsScreen(open=settingsScreen.open){
   try{sessionStorage.setItem(SETTINGS_UI_KEY,JSON.stringify({open,filesOpen:$('backupFiles').open}))}catch(_){}
 }
 function setSettingsOpen(open){
+  if(!open&&backupBusy){backupNotice('Đang xử lý bản sao lưu. Vui lòng hoàn tất trước khi quay lại.',true);return}
   if(open){
     if(quiz||settingsScreen.open)return;
     if(session)cancel();
@@ -1359,7 +1400,8 @@ function setSettingsOpen(open){
   }
   rememberSettingsScreen(open);
 }
-function settingsSaveNotice(){
+function settingsSaveNotice(field){
+  pendingStudySettings.add(field);
   const saved=savePreferences(),node=$('settingsSaveStatus');
   node.textContent=saved?'Đã lưu cài đặt trên thiết bị.':'Chưa lưu được cài đặt trên thiết bị. Hãy kiểm tra bộ nhớ trình duyệt.';
   node.classList.toggle('error',!saved);
@@ -1389,7 +1431,7 @@ toneGrid.addEventListener('click',e=>{
 });
 $('prevSyllable').onclick=()=>stepSyllable(-1);
 $('nextSyllable').onclick=()=>stepSyllable(1);
-$('playScope').onchange=()=>{changePlaybackScope($('playScope').value);if(!savePreferences())status('Chưa lưu được phạm vi phát trên thiết bị.',true)};
+$('playScope').onchange=()=>{changePlaybackScope($('playScope').value);pendingStudySettings.add('playScope');if(!savePreferences())status('Chưa lưu được phạm vi phát trên thiết bị.',true)};
 $('playControl').onclick=togglePlayback;
 $('quizOpen').onclick=startToneQuiz;
 $('quizListen').onclick=playQuizQuestion;
@@ -1411,9 +1453,9 @@ $('favoriteToggle').onclick=()=>{
   const animation=favoriteAnimation;
   animation.onfinish=()=>{if(favoriteAnimation===animation)favoriteAnimation=null};
 };
-$('source').onchange=()=>{cancel();if(settingsSaveNotice())status('Đã đổi giọng đọc.')};
-$('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));settingsSaveNotice()};
-$('practiceOrderMode').onchange=settingsSaveNotice;
+$('source').onchange=()=>{cancel();if(settingsSaveNotice('source'))status('Đã đổi giọng đọc.')};
+$('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));settingsSaveNotice('speed')};
+$('practiceOrderMode').onchange=()=>settingsSaveNotice('practiceOrder');
 $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
@@ -1453,7 +1495,7 @@ window.addEventListener('storage',e=>{
 });
 function refreshStoredPractice(){
   if(syncStoredFavorites())refreshFavoriteDisplay();
-  if(pendingFavorites.size)savePreferences();
+  if(pendingFavorites.size||pendingStudySettings.size)savePreferences();
   updateLocalBackupStatus();
 }
 window.addEventListener('pageshow',refreshStoredPractice);

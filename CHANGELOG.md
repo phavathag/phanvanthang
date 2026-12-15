@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - khắc phục lỗi đồng bộ và phục hồi (2026-12-15)
+- UI-66: đồng bộ giọng/tốc độ/thứ tự/phạm vi giữa các tab theo trường chỉnh sửa thực sự; giữ thao tác chưa lưu khi lỗi bộ nhớ, bỏ khi có lần phục hồi mới. Ngăn click sao và kết quả quiz cũ ghi đè snapshot đã phục hồi; đóng quiz cũ khi tab khác phục hồi. Giữ vị trí cuộn Âm khó khi đồng bộ không đổi lựa chọn. Khóa Quay lại/In/các điều khiển cài đặt trong lúc đọc tệp; kiểm tra kích thước bản dự phòng và cache kết quả kiểm tra JSON cục bộ theo nội dung. Giữ giao diện và schema sao lưu hiện có.
+
 ## Pinyin - lưu cài đặt qua F5 và màn hình Cài đặt riêng (2026-12-15)
 - UI-65: đổi Tùy chọn thành Cài đặt toàn màn hình, tách khỏi bố cục học, modal native nền đục và chặn tương tác nền, Quay lại/Esc, nhóm Phát âm và luyện nghe / Sao lưu và phục hồi / In bảng. Lưu giọng, tốc độ, thứ tự luyện và phạm vi nghe ngay cả khi chưa từng phục hồi; đọc bản cũ và workspace v4/v5. Giữ màn hình Cài đặt và mục JSON đang mở qua F5 trong cùng tab bằng sessionStorage (không đưa trạng thái điều hướng vào tệp sao lưu). Không tự phát; khi vào Cài đặt dừng lượt nghe; in đóng Cài đặt để in bảng như cũ. Giữ màu, dữ liệu, schema sao lưu, phục hồi thay thế, bản dự phòng và kho âm thanh. Bổ sung kiểm thử F5 trước/sau phục hồi, modal trên mobile/desktop và cài đặt lưu độc lập.
 
