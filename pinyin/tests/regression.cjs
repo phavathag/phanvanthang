@@ -113,7 +113,7 @@ function runRegression(app,dataCode,html,sw){
   check(/id="player"[^>]* hidden>/.test(html)&&/id="status"[^>]* hidden>/.test(html),'initial HTML hides player and status');
   const viewCode=take('function setView(','function chooseVisibleSelection(');
   const viewRig=new Function(`
-    let view='matrix',normalView='matrix',favoritesOnly=false,manualView=false,session={kind:'single'};
+    let view='matrix',normalView='matrix',favoritesOnly=false,manualView=false,session={kind:'single'},initialFilter='';
     const events=[],query={value:'ma3'},$=()=>query,practiceOrder=['ma'],selected='ma';
     function cancel(){session=null;events.push('cancel')}
     function syncStoredFavorites(){events.push('sync')}
@@ -122,7 +122,7 @@ function runRegression(app,dataCode,html,sw){
     function updateView(){events.push('view')}
     function revealSyllable(){}
     ${viewCode}
-    return {setView,events,state:()=>({view,normalView,favoritesOnly,manualView,session,query:query.value}),play(){session={kind:'group'}},search(q){query.value=q}};
+    return {setView,events,state:()=>({view,normalView,favoritesOnly,manualView,session,query:query.value,initialFilter}),play(){session={kind:'group'}},search(q){query.value=q},filter(i){initialFilter=i}};
   `)();
   viewRig.setView('favorites',true);
   check(viewRig.state().favoritesOnly&&viewRig.state().view==='list'&&!viewRig.state().session&&viewRig.state().query===''&&!viewRig.state().manualView,'single selector enters saved scope and cancels');
@@ -131,6 +131,10 @@ function runRegression(app,dataCode,html,sw){
   viewRig.play();viewRig.setView('matrix',true);
   check(!viewRig.state().favoritesOnly&&viewRig.state().view==='matrix'&&!viewRig.state().session&&viewRig.state().manualView,'leave saved cancels and restores normal view');
   viewRig.setView('list',true);check(viewRig.state().view==='list'&&viewRig.events.at(-1)==='view','normal view switch');
+  viewRig.filter('m');viewRig.play();viewRig.setView('matrix',true);
+  check(viewRig.state().initialFilter===''&&!viewRig.state().session&&viewRig.events.at(-1)==='render','leaving filtered list clears filter, cancels queue and rebuilds full matrix');
+  viewRig.setView('list',true);viewRig.filter('n');viewRig.setView('favorites',true);
+  check(viewRig.state().initialFilter===''&&viewRig.state().favoritesOnly,'saved mode never inherits initial filter');
   const controls=new Function(`
     let session=null,selected='ma',preferredPlayScope='group',favoritesOnly=false,practiceOrder=['ma'];
     const tones=[1,2,3,4],missingHuman=new Set(),icons={play:'',pause:''},nodes=new Map();
@@ -170,10 +174,12 @@ function runRegression(app,dataCode,html,sw){
     ${take('function allowedTones(','// Build the full matrix once;')}
     ${take('function matchesScope(','function updateFavoriteControls()')}
     ${take('function updateFavoriteControls()','function toggleFavorite()')}
+    ${take('function changeInitialFilter(','function chooseVisibleSelection(')}
     ${take('function chooseVisibleSelection(','function status(')}
     ${take('function status(','const icons=')}
     ${take('async function play(seq','// Quiz is')}
-    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null;
+    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list';
+    const allInitialGroups=new Map(data.map(r=>[r[0],true]));
     const events=[],nodes=new Map();
     function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},setAttribute(k,v){this.attrs[k]=v}}}
     const $=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
@@ -198,12 +204,24 @@ function runRegression(app,dataCode,html,sw){
     function one(s,t){events.push('heard:'+s+t);return Promise.resolve(true)}
     function sleep(){return Promise.resolve()}function neutralNotice(){events.push('neutral')}
     render();
-    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;render(true)},click(s){return playSyllable(s)},play,events,
+    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;initialFilter='';render(true)},filter:changeInitialFilter,order:()=>practiceOrder.slice(),initial:()=>initialFilter,click(s){return playSyllable(s)},play,events,
       session:()=>session,addSaved(k){favorites.add(k);refreshFavoriteDisplay()},removeSaved(k){favorites.delete(k);refreshFavoriteDisplay()}};
   `)(rows,byS);
   const initial=startupRig.state();
   check(initial.selected===null&&initial.lastStudied==='ni'&&initial.hidden&&initial.statusHidden&&initial.count===411,'startup hides panel despite restored syllable');
   check(!initial.selectedCells.length&&!initial.activeTones.length&&initial.stars==='Âm khó (2)'&&startupRig.events.length===0,'startup no active cells, no writes or audio, saved count retained');
+  const groupNames=[...new Set(rows.map(r=>r[0]))];
+  for(const i of groupNames){
+    startupRig.filter(i);
+    const expected=rows.filter(r=>r[0]===i).map(r=>r[2]);
+    check(startupRig.initial()===i&&JSON.stringify(startupRig.order())===JSON.stringify(expected),'exact initial group '+i);
+    check(startupRig.state().hidden&&startupRig.events.length===0,'initial filtering does not select or play '+i);
+  }
+  startupRig.filter('invalid');check(startupRig.initial()===groupNames.at(-1),'invalid group ignored');
+  startupRig.filter('m');startupRig.query('ni');
+  check(startupRig.state().count===0&&startupRig.initial()==='m','search intersects current group, no hidden reset');
+  startupRig.query('');check(startupRig.order().every(s=>byS.get(s)[0]==='m'),'clear search preserves selected initial');
+  startupRig.filter('');check(startupRig.state().count===411&&startupRig.state().hidden,'all initials restore 411 without selecting');
   startupRig.query('ma3');check(startupRig.state().hidden&&startupRig.state().selected===null,'search before selection stays hidden');
   startupRig.saved(true);check(startupRig.state().hidden&&startupRig.state().count===1,'saved filter before selection stays hidden');
   startupRig.saved(false);
@@ -216,6 +234,15 @@ function runRegression(app,dataCode,html,sw){
   check(startupRig.session()===running&&startupRig.state().tone===3,'equivalent fullwidth query preserves playback');
   startupRig.query('ma 4');
   check(startupRig.session()===null&&startupRig.state().tone===4,'different explicit tone cancels old playback');
+  startupRig.query('');startupRig.click('ma');
+  check(startupRig.session()!==null,'playback running before group switch');
+  startupRig.filter('n');
+  check(startupRig.session()===null&&startupRig.state().selected===null&&startupRig.state().hidden&&startupRig.order().every(s=>byS.get(s)[0]==='n'),'switch to another group cancels old audio and clears out-of-group selection');
+  check(!startupRig.click('ma'),'out-of-group syllable cannot play');
+  const groupQueue=logic.buildGroupSequence(startupRig.order(),byS,'ni','');
+  check(groupQueue.length===startupRig.order().length*4&&groupQueue.every(([s])=>byS.get(s)[0]==='n'),'group playback uses only filtered syllables');
+  check(logic.buildToneQuiz(startupRig.order(),missing).every(([s])=>byS.get(s)[0]==='n'),'quiz uses only filtered syllables');
+  startupRig.filter('');startupRig.click('ma');
   startupRig.query('zzzzz');check(startupRig.state().hidden&&startupRig.state().selected===null&&!startupRig.state().selectedCells.length,'no results hides and clears player');
   startupRig.query('');check(startupRig.state().hidden&&startupRig.state().count===411&&startupRig.state().lastStudied==='ma','clear after empty does not auto-select');
   startupRig.saved(true);startupRig.play([['ni',2]]);
@@ -227,19 +254,22 @@ function runRegression(app,dataCode,html,sw){
   startupRig.removeSaved('ma:3');
   check(startupRig.session()===null,'pending removed favorite cancels active group');
   check(startupRig.state().stars==='Âm khó (2)','count refreshed after remove');
-  const jumpHelper=new Function('Option',take('function updateGroupJump(','function updateView()')+'return updateGroupJump;')(function Option(text,value){this.text=text;this.value=value});
-  const jump={hidden:false,disabled:false,value:'m',children:[],replaceChildren(...children){this.children=children},appendChild(child){this.children.push(child)}};
-  const groups=new Map([['m',[{syllable:'ma'}]],['n',[{syllable:'ni'}]]]);
-  jumpHelper(jump,'list',true,['m','n'],groups);
-  check(jump.hidden&&jump.disabled&&jump.children.length===1&&jump.value==='','saved view hides and disables group jump');
-  jumpHelper(jump,'list',false,['m','n'],groups);
-  check(!jump.hidden&&!jump.disabled&&jump.children.map(o=>o.value).join(',')===',m,n','normal list restores group jump');
-  jumpHelper(jump,'matrix',false,['m','n'],groups);
-  check(jump.hidden&&jump.disabled&&jump.children.length===1,'matrix hides group jump');
-  jumpHelper(jump,'list',false,['m'],groups);
-  check(jump.hidden&&jump.disabled&&jump.children.length===1,'single group hides jump');
+  const jumpHelper=new Function('Option',take('function updateGroupJump(','function updateListContent(')+'return updateGroupJump;')(function Option(text,value){this.text=text;this.value=value});
+  const jump={hidden:false,disabled:false,value:'m',children:[],get options(){return this.children},replaceChildren(...children){this.children=children}};
+  const groups=new Map([['m',['ma']],['n',['ni']]]);
+  jumpHelper(jump,'list',true,['m','n'],groups,'m');
+  check(jump.hidden&&jump.disabled&&jump.children.length===1&&jump.value==='','saved view hides and disables group filter');
+  jumpHelper(jump,'list',false,['m','n'],groups,'m');
+  check(!jump.hidden&&!jump.disabled&&jump.value==='m'&&jump.children.map(o=>o.value).join(',')===',m,n','normal list preserves selected group and all choices');
+  const options=jump.children;
+  jumpHelper(jump,'list',false,['m','n'],groups,'n');
+  check(jump.children===options&&jump.value==='n','change group without replacing options');
+  jumpHelper(jump,'list',false,['m','n'],groups,'');
+  check(!jump.hidden&&jump.value===''&&jump.children[0].text==='Tất cả thanh mẫu','all choice always available');
+  jumpHelper(jump,'matrix',false,['m','n'],groups,'n');
+  check(jump.hidden&&jump.disabled&&jump.children.length===1&&jump.value==='','matrix hides group filter');
   jumpHelper(jump,'list',true,[],groups);
-  check(jump.hidden&&jump.disabled&&jump.children.length===1,'empty saved view hides jump');
+  check(jump.hidden&&jump.disabled&&jump.children.length===1,'empty saved view hides group filter');
   // Actual media adapters and playback loop with deterministic timers, no real speakers.
   const humanRig=new Function(`
     let session={state:'playing',clip:null},audio=null,serial=0;

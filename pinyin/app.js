@@ -1,4 +1,4 @@
-/* pvt-release:ui-54 */
+/* pvt-release:ui-55 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -111,7 +111,7 @@ async function importBackup(file){
   favorites.clear();for(const s of merged)favorites.add(s);
   $('source').value=p.source;$('speed').value=p.speed;
   selected=null;lastStudied=p.syllable;
-  tone=1;if(favoritesOnly)view=normalView;favoritesOnly=false;$('query').value='';
+  tone=1;if(favoritesOnly)view=normalView;favoritesOnly=false;initialFilter='';$('query').value='';
   const saved=savePreferences();
   render(true);
   status(saved?'Đã phục hồi tùy chọn và '+favorites.size+' âm khó.':'Đã phục hồi trong phiên này; trình duyệt không cho lưu dữ liệu. Hãy giữ tệp sao lưu.',!saved);
@@ -175,6 +175,7 @@ let previousSelection=null,previousListKey=null,renderedSyllable=null,renderedLi
 const listButtons=new Map();
 const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
 let view = compactScreen.matches ? 'list' : 'matrix', manualView = false, normalView=view;
+let initialFilter='';
 let lastQuery = null, lastInput = null, foundRows = data, practiceOrder = [];
 let practiceItems=[],practiceKeys=[],practiceItemByKey=new Map();
 
@@ -240,6 +241,7 @@ function groupRows(rows){
   }
   return groups;
 }
+const allInitialGroups=groupRows(data);
 // A list entry has its own identity in saved-only mode, even when two tones share a syllable.
 function buildPracticeItems(order,only,saved,requested=null){
   return order.flatMap(syllable=>only
@@ -347,6 +349,9 @@ function updatePracticeControls(){
 function matchesScope(syllable,key,only,saved,requested=null){
   return (!key||normalized.get(syllable).includes(key))&&(!only||savedTonesFor(syllable,saved,requested).length>0);
 }
+function filterPracticeRows(rows,key,only,saved,requested,initial=''){
+  return rows.filter(r=>(only||!initial||r[0]===initial)&&matchesScope(r[2],key,only,saved,requested));
+}
 function updateFavoriteControls(){
   const available=practiceOrder.includes(selected)&&allowedTones(selected).includes(tone),marked=available&&favorites.has(favoriteKey(selected,tone)),toggle=$('favoriteToggle');
   toggle.disabled=!available;
@@ -381,18 +386,18 @@ function refreshFavoriteDisplay(){
   if(favoritesOnly)render(true);
   else updateFavoriteControls();
 }
-function updateGroupJump(jump,view,saved,available,groupItems){
+// The filter choices come from the complete chart, not the already filtered results.
+function updateGroupJump(jump,view,saved,available,groups,current=''){
   const show=view==='list'&&!saved&&available.length>=2;
   jump.hidden=!show;
   jump.disabled=!show;
-  jump.replaceChildren(new Option('Đến nhóm thanh mẫu',''));
-  if(show){
-    for(const i of available){
-      const title=i==='∅'?'Không thanh mẫu':i;
-      jump.appendChild(new Option(title+' · '+groupItems.get(i).length+' âm tiết',i));
-    }
+  const choices=show?['',...available]:[''];
+  const oldChoices=Array.from(jump.options,o=>o.value);
+  if(oldChoices.length!==choices.length||choices.some((i,n)=>i!==oldChoices[n])){
+    jump.replaceChildren(new Option('Tất cả thanh mẫu',''),...choices.slice(1).map(i=>
+      new Option((i==='∅'?'Không thanh mẫu':i)+' · '+groups.get(i).length+' âm tiết',i)));
   }
-  jump.value='';
+  jump.value=show&&available.includes(current)?current:'';
 }
 function updateListContent(list,available,groupItems){
   const key=view==='list'?JSON.stringify([favoritesOnly,practiceKeys]):null;
@@ -434,8 +439,8 @@ function updateView(){
   const list=$('mobileMatches');
   list.hidden=view!=='list'||foundRows.length===0;
   $('empty').hidden=foundRows.length!==0;
-  $('empty').textContent=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
-  updateGroupJump($('groupJump'),view,favoritesOnly,available,groupItems);
+  $('empty').textContent=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):initialFilter?'Không tìm thấy âm tiết trong nhóm đã chọn. Đổi thanh mẫu hoặc xóa tìm kiếm.':'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
+  updateGroupJump($('groupJump'),view,favoritesOnly,initials.filter(i=>allInitialGroups.has(i)),allInitialGroups,initialFilter);
   const rebuilt=updateListContent(list,available,groupItems);
   // Keep the existing list nodes and scroll position when the visible keys do not change.
   if(view==='list'){
@@ -452,6 +457,8 @@ function setView(next,explicit=false){
   if(explicit&&!saved)manualView=true;
   if(!scopeChanged&&view===next)return;
   if(saved&&favoritesOnly)return;
+  const resetInitial=Boolean(initialFilter);
+  initialFilter='';
   if(scopeChanged){
     if(session&&session.kind!=='quiz')cancel();
     if(saved){
@@ -467,8 +474,22 @@ function setView(next,explicit=false){
     return;
   }
   view=next;normalView=next;
-  updateView();
-  if(practiceOrder.includes(selected))revealSyllable(selected);
+  if(resetInitial){
+    if(session&&session.kind!=='quiz')cancel();
+    render(true);
+  }else{
+    updateView();
+    if(practiceOrder.includes(selected))revealSyllable(selected);
+  }
+}
+function changeInitialFilter(next){
+  if(view!=='list'||favoritesOnly||next===initialFilter||(next&&!allInitialGroups.has(next)))return;
+  if(session&&session.kind!=='quiz')cancel();
+  initialFilter=next;
+  // Filtering is not a tap on a syllable: never select or play a different one implicitly.
+  if(next&&selected!==null&&byS.get(selected)?.[0]!==next){selected=null;tone=1}
+  $('status').hidden=true;$('status').textContent='';
+  render(true);
 }
 
 function chooseVisibleSelection(current,visible,preferred,preferExact=false){
@@ -495,7 +516,7 @@ function render(force=false){
     if(session&&session.kind!=='quiz'){cancel();status('Đã dừng phát vì thay đổi tìm kiếm.')}
   }
   lastQuery=q;
-  foundRows=data.filter(r=>matchesScope(r[2],q,favoritesOnly,favorites,requested));
+  foundRows=filterPracticeRows(data,q,favoritesOnly,favorites,requested,view==='list'&&!favoritesOnly?initialFilter:'');
   const visible=foundRows.map(r=>r[2]),included=new Set(visible);
   for(const {cell,button} of cells){
     const hit=included.has(cell.dataset.cell);
@@ -1017,13 +1038,8 @@ settings.onclick=()=>{
   $('settingsPanel').hidden=!expanded;
 };
 $('groupJump').onchange=()=>{
-  const jump=$('groupJump'),initial=jump.value;
-  if(!initial||view!=='list'||favoritesOnly||jump.disabled)return;
-  jump.value='';
-  const group=Array.from($('mobileMatches').querySelectorAll('[data-initial]')).find(g=>g.dataset.initial===initial);
-  if(!group)return;
-  group.querySelector('.group-title')?.focus({preventScroll:true});
-  scrollListTo(group);
+  const jump=$('groupJump');
+  if(!jump.disabled)changeInitialFilter(jump.value);
 };
 function neutralNotice(){
   cancel();status('Bảng luyện bốn thanh chính; thanh nhẹ chưa có mẫu đầy đủ.');
@@ -1058,7 +1074,7 @@ $('favoriteToggle').onclick=()=>{
   const icon=button.querySelector('svg');
   if(!icon?.animate)return;
   for(const animation of icon.getAnimations?.()||[])animation.cancel();
-  icon.animate([{transform:'scale(1)'},{transform:'scale(1.24)',offset:.38},{transform:'scale(.96)',offset:.74},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});
+  icon.animate([{transform:'scale(1)'},{transform:'scale(1.38)',offset:.36},{transform:'scale(.91)',offset:.72},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
 };
 $('source').onchange=()=>{cancel();savePreferences();status('Đã đổi giọng đọc.')};
 $('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));savePreferences()};

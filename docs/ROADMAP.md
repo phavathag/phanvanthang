@@ -47,3 +47,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-52: đồng bộ theme điều khiển, thêm kiểm tra computed style; kiểm tra trực quan thiết bị thật.
 - UI-53: khôi phục UI-51 và chỉ đồng bộ nút chức năng với nút Nghe; kiểm tra hồi quy trực quan.
 - UI-54: bỏ khung/nền ngôi sao, thêm hiệu ứng icon và kiểm tra riêng; giữ UI-53 còn lại.
+- UI-55: tăng hiệu ứng sao và lọc danh sách theo thanh mẫu, giữ đầy đủ nhóm để đổi lọc; nghiệm thu trình duyệt.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - lọc thanh mẫu và tăng hiệu ứng sao (2026-12-15)
+- UI-55: tăng hiệu ứng ngôi sao từ 1,24×/240ms lên 1,38×/320ms (nhấn 0,84×, hover 1,12×), không khung, không nền, hỗ trợ giảm chuyển động. Chuyển groupJump từ cuộn tới nhóm sang lọc theo đúng thanh mẫu trong Danh sách; luôn có Tất cả thanh mẫu và đầy đủ 22 nhóm, gồm Không thanh mẫu, kể cả khi kết quả tìm kiếm rỗng. Tìm kiếm kết hợp lọc, phạm vi trước/sau, phát và kiểm tra dùng foundRows đã lọc. Đổi nhóm hủy lượt phát, bỏ lựa chọn âm ngoài nhóm và không tự phát; chuyển Bảng/Âm khó hoặc phục hồi sao lưu đặt lại nhóm; giữ bản in đủ 411 âm tiết. Không thêm nút hoặc đổi bảng màu. UI-54 Actions run 49502677896 thành công. Thêm kiểm thử từng nhóm và smoke Chromium cho lọc, đổi nhóm, xóa tìm kiếm và khôi phục Tất cả.
+- 10093 kiểm tra hồi quy logic/mô phỏng đạt.
+
 ## Pinyin - ngôi sao không khung và hiệu ứng nhấn (2026-12-15)
 - UI-54: ngôi sao là ngoại lệ của bộ nút Nghe. Xóa class function-button khỏi favoriteToggle; nền trong suốt, không viền, không bóng; giữ vùng chạm 44×44px, icon 22px, vàng khi đã lưu. Hiệu ứng co khi chạm và nảy 240ms khi nhấp, chỉ trên icon, không dịch chuyển bố cục; hủy animation trước khi bấm lại, bỏ hiệu ứng nếu đổi âm/ẩn nút hoặc bật giảm chuyển động; vẫn có focus bàn phím. 16 nút chức năng còn lại giữ đúng kiểu UI-53; không đổi dữ liệu, logic đánh dấu, màu ô học, kho âm thanh và bản in. UI-53 Actions run 49501682419 đã đạt logic nhưng Chromium thất bại khi lấy nút Nghe đang disabled làm mẫu bóng; sửa bài kiểm thử dùng nút Tùy chọn đang bật làm mẫu, đối chiếu Nghe sau khi chọn âm và kiểm tra ngôi sao riêng.
 - 10037 kiểm tra hồi quy logic/mô phỏng đạt.

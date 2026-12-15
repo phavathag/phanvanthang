@@ -92,6 +92,20 @@ async function main(){
     const settingsStyles=await evaluate(()=>['#print','#exportBackup','#importBackup'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
     for(const s of settingsStyles)assert.deepEqual(s,listenStyle,'settings actions match Listen');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
+    const filterGroup=value=>evaluate(v=>{const s=document.querySelector('#groupJump');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return [...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial)},value);
+    assert.deepEqual(await filterGroup('m'),['m'],'selecting m shows only m');
+    assert(await evaluate(()=>{const s=document.querySelector('#groupJump');return s.value==='m'&&!s.hidden&&!s.disabled&&s.options[0].textContent==='Tất cả thanh mẫu'&&document.querySelector('#player').hidden}),'selected group retained, no automatic playback');
+    const mItems=await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-s]')].map(b=>b.dataset.s));
+    assert(mItems.length>0&&mItems.every(s=>s.startsWith('m')),'only m syllables visible');
+    await evaluate(()=>{const q=document.querySelector('#query');q.value='ni';q.dispatchEvent(new Event('input',{bubbles:true}))});
+    assert(await evaluate(()=>!document.querySelector('#empty').hidden&&!document.querySelector('#groupJump').hidden&&document.querySelector('#groupJump').value==='m'),'zero search results retain group filter');
+    await evaluate(()=>document.querySelector('#clearQuery').click());
+    assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-s]')].map(b=>b.dataset.s)),mItems,'clear query keeps initial group');
+    assert.deepEqual(await filterGroup('zh'),['zh'],'zh is separate from z');
+    assert(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-s]')].every(b=>b.dataset.s.startsWith('zh'))),'exact digraph group');
+    assert.deepEqual(await filterGroup('∅'),['∅'],'no-initial group supported');
+    await filterGroup('');
+    assert(await evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411&&document.querySelector('#player').hidden),'all restores complete list');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ＭＡ ３';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
     await evaluate(()=>document.querySelector('#mobileMatches button[data-s="ma"]').click());
@@ -113,15 +127,16 @@ async function main(){
     const pop=await evaluate(()=>{
       const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
       b.click();
-      const a=icon.getAnimations().find(a=>a.effect?.getTiming().duration===240);
+      const a=icon.getAnimations().find(a=>a.effect?.getTiming().duration===320);
       const first=Boolean(a);
       b.click();
-      const next=icon.getAnimations().filter(a=>a.effect?.getTiming().duration===240);
+      const next=icon.getAnimations().filter(a=>a.effect?.getTiming().duration===320);
       return {first,second:next.length===1&&next[0]!==a,pressed:b.getAttribute('aria-pressed')};
     });
     assert.deepEqual(pop,{first:true,second:true,pressed:'true'},'each click animates; rapid repeat cancels previous bounce');
     assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(179, 147, 88)'],'animation does not introduce a background or border');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    await filterGroup('m');
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='favorites';v.dispatchEvent(new Event('change',{bubbles:true}))});
     assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-key]')].map(b=>b.dataset.key)),['ma:3']);
     assert(await evaluate(()=>document.querySelector('#groupJump').hidden&&document.querySelector('#groupJump').disabled),'saved mode hides jump');
@@ -135,6 +150,8 @@ async function main(){
     await evaluate(()=>document.querySelector('#mobileMatches button[data-key="ma:3"]').click());
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
     await until(()=>evaluate(()=>document.querySelector('#player').hidden&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (0)'&&document.querySelectorAll('#mobileMatches button[data-key]').length===0&&!document.querySelector('#undoFavorite')),'remove last saved tone without undo');
+    await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='list';v.dispatchEvent(new Event('change',{bubbles:true}))});
+    await filterGroup('n');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='matrix';v.dispatchEvent(new Event('change',{bubbles:true}))});
     await until(()=>evaluate(()=>!document.querySelector('#chart').hidden&&document.querySelectorAll('#chart button[data-s]').length===411),'desktop matrix');
@@ -147,7 +164,7 @@ async function main(){
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
     await evaluate(()=>document.querySelector('#quizClose').click());
     assert.deepEqual(errors,[],'uncaught browser exceptions');
-    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation passed');
+    console.log('Chromium smoke: startup, search, real media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();
