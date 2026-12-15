@@ -1,4 +1,4 @@
-/* pvt-release:ui-100 */
+/* pvt-release:ui-101 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -675,22 +675,24 @@ function refreshFavoriteDisplay(){
 }
 // The filter choices come from the complete chart, not the already filtered results.
 function updateGroupJump(jump,view,saved,available,groups,current='',matchingGroups=groups){
-  const show=view==='list'&&!saved&&available.length>=2;
-  jump.hidden=!show;
-  jump.disabled=!show;
-  const choices=show?['',...available]:[''];
-  const label=i=>i?(i==='∅'?'Không thanh mẫu':i)+' ('+(matchingGroups.get(i)?.length||0)+')':'Tất cả thanh mẫu';
+  const active=view==='list'&&!saved;
+  jump.hidden=false;
+  jump.disabled=available.length===0;
+  // In another mode, a disabled placeholder lets "Tất cả" or a group enter List directly.
+  const inactive='__list_inactive__';
+  const choices=active?['',...available]:[inactive,'',...available];
+  const label=i=>i===inactive?'Danh sách':i?(i==='∅'?'Không thanh mẫu':i)+' ('+(matchingGroups.get(i)?.length||0)+')':'Tất cả thanh mẫu';
   const oldChoices=Array.from(jump.options,o=>o.value);
   if(oldChoices.length!==choices.length||choices.some((i,n)=>i!==oldChoices[n])){
-    jump.replaceChildren(...choices.map(i=>new Option(label(i),i)));
+    jump.replaceChildren(...choices.map(i=>{const option=new Option(label(i),i);option.disabled=i===inactive;return option}));
   }else{
-    // Update counts in place so searching does not recreate the picker or lose its selected group.
     for(const option of jump.options){const text=label(option.value);if(option.text!==text)option.text=text}
   }
-  const value=show&&available.includes(current)?current:'';
+  const value=active?(available.includes(current)?current:''):inactive;
   if(jump.value!==value)jump.value=value;
-  const filtered=String(Boolean(value));
+  const filtered=String(active&&Boolean(value));
   if(jump.dataset.filtered!==filtered)jump.dataset.filtered=filtered;
+  return active&&value?(value==='∅'?'∅':value)+' ('+(matchingGroups.get(value)?.length||0)+')':'';
 }
 function updateListContent(list,available,groupItems){
   const key=view==='list'?JSON.stringify([favoritesOnly,practiceKeys]):null;
@@ -725,16 +727,20 @@ function updateView(){
   practiceItemByKey=new Map(practiceItems.map(item=>[item.key,item]));
   // Render/detail and transport own their respective controls; no duplicate updates here.
   viewSelect.value=favoritesOnly?'favorites':view;
-  for(const [id,value] of [['workspaceMatrixTab','matrix'],['workspaceListTab','list'],['workspaceFavoriteTab','favorites']])$(''+id).setAttribute('aria-pressed',String(viewSelect.value===value));
+  for(const [id,value] of [['workspaceMatrixTab','matrix'],['workspaceFavoriteTab','favorites']])$(id).setAttribute('aria-pressed',String(viewSelect.value===value));
+  $('workspaceListTab').dataset.active=String(viewSelect.value==='list');
   $('quizOpen').disabled=!practiceOrder.some(s=>tones.some(t=>!missingHuman.has(s.replace(/ü/g,'v')+t)));
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
   list.hidden=view!=='list'||foundRows.length===0;
   $('empty').hidden=foundRows.length!==0;
   $('empty').textContent=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):initialFilter?'Không tìm thấy âm tiết trong nhóm đã chọn. Đổi thanh mẫu hoặc xóa tìm kiếm.':'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
-  const matchingGroups=view==='list'&&!favoritesOnly&&lastQuery
+  const matchingGroups=lastQuery
     ?groupRows(filterPracticeRows(data,lastQuery,false,favorites,requested)):allInitialGroups;
-  updateGroupJump($('groupJump'),view,favoritesOnly,allInitialChoices,allInitialGroups,initialFilter,matchingGroups);
+  const groupCaption=updateGroupJump($('groupJump'),view,favoritesOnly,allInitialChoices,allInitialGroups,initialFilter,matchingGroups);
+  const caption=$('workspaceListGroup');
+  if(caption.textContent!==groupCaption)caption.textContent=groupCaption;
+  caption.hidden=!groupCaption;
   const rebuilt=updateListContent(list,available,groupItems);
   // Keep the existing list nodes and scroll position when the visible keys do not change.
   if(view==='list'){
@@ -777,9 +783,12 @@ function setView(next,explicit=false){
   }
 }
 function changeInitialFilter(next){
-  if(view!=='list'||favoritesOnly||next===initialFilter||(next&&!allInitialGroups.has(next)))return;
+  if(next&&!allInitialGroups.has(next))return;
+  // The combined picker can enter List from Matrix or Favorites.
+  if(view!=='list'||favoritesOnly)setView('list',true);
   // An explicit group choice is an explicit choice of list mode. Do not drop it on rotation.
   manualView=true;
+  if(next===initialFilter)return;
   if(session&&session.kind!=='quiz')cancel();
   initialFilter=next;
   // Filtering is not a tap on a syllable: never select or play a different one implicitly.
@@ -1429,7 +1438,7 @@ settingsScreen.addEventListener('cancel',e=>{e.preventDefault();setSettingsOpen(
 settingsScreen.addEventListener('close',()=>{if(!settingsScreen.open){settings.setAttribute('aria-expanded','false');rememberSettingsScreen(false)}});
 $('groupJump').onchange=()=>{
   const jump=$('groupJump');
-  if(!jump.disabled)changeInitialFilter(jump.value);
+  if(!jump.disabled){stopLearningFeedback();changeInitialFilter(jump.value)}
 };
 function neutralNotice(){
   cancel();status('Bảng luyện bốn thanh chính; thanh nhẹ chưa có mẫu đầy đủ.');

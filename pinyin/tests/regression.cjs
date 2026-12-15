@@ -266,7 +266,7 @@ function runRegression(app,dataCode,html,sw){
   const jump={hidden:false,disabled:false,value:'m',dataset:{},children:[],get options(){return this.children},replaceChildren(...children){this.children=children}};
   const groups=new Map([['m',['ma']],['n',['ni']]]);
   jumpHelper(jump,'list',true,['m','n'],groups,'m');
-  check(jump.hidden&&jump.disabled&&jump.children.length===1&&jump.value==='','saved view hides and disables group filter');
+  check(!jump.hidden&&!jump.disabled&&jump.children.length===4&&jump.value==='__list_inactive__'&&jump.children[0].disabled&&jump.dataset.filtered==='false','saved mode exposes combined list picker with disabled placeholder');
   jumpHelper(jump,'list',false,['m','n'],groups,'m');
   check(!jump.hidden&&!jump.disabled&&jump.value==='m'&&jump.dataset.filtered==='true'&&jump.children.map(o=>o.value).join(',')===',m,n','normal list preserves selected group and all choices');
   const options=jump.children;
@@ -278,9 +278,9 @@ function runRegression(app,dataCode,html,sw){
   check(jump.children===options&&jump.children[1].text==='m (1)','clear search restores full group counts without replacing options');
   check(!jump.hidden&&jump.value===''&&jump.dataset.filtered==='false'&&jump.children[0].text==='Tất cả thanh mẫu','all choice always available');
   jumpHelper(jump,'matrix',false,['m','n'],groups,'n');
-  check(jump.hidden&&jump.disabled&&jump.children.length===1&&jump.value==='','matrix hides group filter');
+  check(!jump.hidden&&!jump.disabled&&jump.children.length===4&&jump.value==='__list_inactive__'&&jump.children[0].disabled,'matrix exposes combined list picker');
   jumpHelper(jump,'list',true,[],groups);
-  check(jump.hidden&&jump.disabled&&jump.children.length===1,'empty saved view hides group filter');
+  check(!jump.hidden&&jump.disabled&&jump.children.length===2,'empty chart safely disables combined list picker');
   // Actual media adapters and playback loop with deterministic timers, no real speakers.
   const humanRig=new Function(`
     let session={state:'playing',clip:null},audio=null,serial=0;

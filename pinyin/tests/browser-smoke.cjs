@@ -117,7 +117,7 @@ async function main(){
     await until(()=>evaluate(()=>Boolean(navigator.serviceWorker.controller)),'installed service worker controls page',30000);
     assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')&&!document.querySelector('#undoFavorite')),'startup is unselected, removed controls absent');
     assert(await evaluate(()=>!document.querySelector('#prevSyllable,#nextSyllable,.syllable-step')),'manual previous/next arrows removed');
-    assert(await evaluate(()=>document.querySelector('#viewSelect').hidden&&document.querySelector('#workspaceListTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#workspaceViews').querySelectorAll('button').length===3),'visible tabs mirror initial list and native backing select');
+    assert(await evaluate(()=>document.querySelector('#viewSelect').hidden&&document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#workspaceViews').querySelectorAll('button').length===2&&document.querySelector('#workspaceListTab select')===document.querySelector('#groupJump')),'visible tabs mirror initial list and native backing select');
     const styles=await evaluate(()=>{
       const read=s=>{const el=document.querySelector(s),c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]};
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
@@ -145,12 +145,11 @@ async function main(){
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
-    const selectRoles=await evaluate(()=>Object.fromEntries(['viewSelect','groupJump','playScope','source','speed','practiceOrderMode'].map(id=>{
+    const selectRoles=await evaluate(()=>Object.fromEntries(['viewSelect','playScope','source','speed','practiceOrderMode'].map(id=>{
       const c=getComputedStyle(document.getElementById(id));return [id,[c.backgroundColor,c.color,c.borderTopColor]];
     })));
     assert.deepEqual(selectRoles,{
       viewSelect:['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(138, 180, 248)'],
-      groupJump:['rgb(255, 255, 255)','rgb(95, 99, 104)','rgb(128, 134, 139)'],
       playScope:['rgb(206, 234, 214)','rgb(19, 115, 51)','rgb(129, 201, 149)'],
       source:['rgb(254, 247, 224)','rgb(122, 79, 0)','rgb(148, 98, 0)'],
       speed:['rgb(254, 247, 224)','rgb(122, 79, 0)','rgb(148, 98, 0)'],
@@ -162,7 +161,7 @@ async function main(){
       const linear=n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4};
       const lum=color=>color.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).reduce((v,n,i)=>v+linear(n)*[.2126,.7152,.0722][i],0);
       const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
-      return ['#settingsToggle','#quizOpen','#playControl','#groupJump','#playScope','#workspaceListTab','#workspaceMatrixTab','.mobile-syllable'].map(selector=>{
+      return ['#settingsToggle','#quizOpen','#playControl','#playScope','#workspaceListTab','#workspaceMatrixTab','.mobile-syllable'].map(selector=>{
         const c=getComputedStyle(document.querySelector(selector)),bg=c.backgroundColor==='rgba(0, 0, 0, 0)'?getComputedStyle(document.querySelector('#workspaceViews')).backgroundColor:c.backgroundColor;
         return {selector,ratio:contrast(c.color,bg)};
       });
@@ -227,19 +226,23 @@ async function main(){
     const filterGroup=value=>evaluate(v=>{const s=document.querySelector('#groupJump');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return [...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial)},value);
     assert.deepEqual(await filterGroup('m'),['m'],'selecting m shows only m');
     const activeFilter=await evaluate(()=>{
-      const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(f);
-      return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor};
+      const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
+      return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,caption:document.querySelector('#workspaceListGroup').textContent};
     });
-    assert.deepEqual(activeFilter,{active:'true',fill:'rgb(232, 240, 254)',ink:'rgb(23, 78, 166)',edge:'rgb(25, 103, 210)'},'active group has blue selection styling');
-    assert(await evaluate(()=>{const s=document.querySelector('#groupJump');return s.closest('.chart-toolbar')&&s.value==='m'&&!s.hidden&&!s.disabled&&s.options[0].textContent==='Tất cả thanh mẫu'&&document.querySelector('#player').hidden}),'filter belongs to list toolbar; selected group retained, no automatic playback');
+    assert(activeFilter.active==='true'&&activeFilter.fill==='rgb(232, 240, 254)'&&activeFilter.ink==='rgb(23, 78, 166)'&&activeFilter.edge==='rgb(25, 103, 210)'&&/^m \(\d+\)$/.test(activeFilter.caption),'active combined tab displays blue selection and group count');
+    assert(await evaluate(()=>{const s=document.querySelector('#groupJump');return s.closest('#workspaceListTab')&&s.value==='m'&&!s.hidden&&!s.disabled&&s.options[0].textContent==='Tất cả thanh mẫu'&&document.querySelector('#player').hidden}),'filter belongs to list toolbar; selected group retained, no automatic playback');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await until(()=>evaluate(()=>!matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)').matches),'desktop viewport entered');
-    assert(await evaluate(()=>document.querySelector('#workspaceListTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#groupJump').value==='m'&&[...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial).join()==='m'),'explicit group selection survives desktop resize');
-    const desktopFilter=await evaluate(()=>{const f=document.querySelector('#groupJump').getBoundingClientRect(),q=document.querySelector('#quizOpen').getBoundingClientRect(),t=document.querySelector('#workspaceViews').getBoundingClientRect();return f.left>=t.right-1&&q.left>=f.right-1&&Math.abs(f.top-q.top)<4});
-    assert(desktopFilter,'wide list filter sits beside tabs and quiz');
+    assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#groupJump').value==='m'&&[...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial).join()==='m'),'explicit group selection survives desktop resize');
+    const integratedFilter=()=>evaluate(()=>{
+      const tab=document.querySelector('#workspaceListTab'),picker=document.querySelector('#groupJump'),r=tab.getBoundingClientRect(),p=picker.getBoundingClientRect(),q=document.querySelector('#quizOpen').getBoundingClientRect();
+      return picker.parentElement===tab&&Math.abs(r.left-p.left)<2&&Math.abs(r.right-p.right)<2&&Math.abs(r.top-p.top)<2&&Math.abs(r.bottom-p.bottom)<2&&p.height>=44&&q.left>=r.right-1;
+    });
+    assert(await integratedFilter(),'desktop native picker fills the single list tab');
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await until(()=>evaluate(()=>innerWidth===390),'portrait viewport restored');
-    assert(await evaluate(()=>document.querySelector('#groupJump').value==='m'&&document.querySelector('#groupJump').getBoundingClientRect().top>=document.querySelector('#workspaceViews').getBoundingClientRect().bottom-1),'mobile retains group and moves filter below tabs');
+    assert(await integratedFilter(),'mobile native picker remains inside list tab without a separate row');
+    assert(await evaluate(()=>document.querySelector('#groupJump').value==='m'),'mobile retains group selection');
     const mItems=await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-s]')].map(b=>b.dataset.s));
     assert(mItems.length>0&&mItems.every(s=>s.startsWith('m')),'only m syllables visible');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ni';q.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -258,10 +261,10 @@ async function main(){
     await filterGroup('');
     assert(await evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411&&document.querySelector('#player').hidden),'all restores complete list');
     const clearedFilter=await evaluate(()=>{
-      const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(f);
-      return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor};
+      const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
+      return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,captionHidden:document.querySelector('#workspaceListGroup').hidden};
     });
-    assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(255, 255, 255)',ink:'rgb(95, 99, 104)',edge:'rgb(128, 134, 139)'},'all groups restore neutral filter styling');
+    assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(232, 240, 254)',ink:'rgb(23, 78, 166)',edge:'rgb(138, 180, 248)',captionHidden:true},'all groups retain active list tab without group caption');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ＭＡ ３';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
     await evaluate(()=>document.querySelector('#mobileMatches button[data-s="ma"]').click());
@@ -377,7 +380,7 @@ async function main(){
     await evaluate(()=>document.querySelector('#workspaceFavoriteTab').click());
     assert(await evaluate(()=>document.querySelector('#workspaceFavoriteTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#workspaceFavoriteTab').textContent===document.querySelector('#viewSelect').options[2].textContent),'favorite tab synchronizes mode and saved count');
     assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-key]')].map(b=>b.dataset.key)),['ma:3']);
-    assert(await evaluate(()=>document.querySelector('#groupJump').hidden&&document.querySelector('#groupJump').disabled),'saved mode hides jump');
+    assert(await evaluate(()=>{const f=document.querySelector('#groupJump');return !f.hidden&&!f.disabled&&f.value==='__list_inactive__'&&f.options[0].disabled&&document.querySelector('#workspaceListGroup').hidden}),'saved mode keeps the integrated picker available to enter a normal list');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='zzzzz';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'empty results hide player');
     await send('Page.reload');
@@ -399,13 +402,16 @@ async function main(){
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
     await until(()=>evaluate(()=>document.querySelector('#player').hidden&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (0)'&&document.querySelectorAll('#mobileMatches button[data-key]').length===0&&!document.querySelector('#undoFavorite')),'remove last saved tone without undo');
-    await evaluate(()=>document.querySelector('#workspaceListTab').click());
-    assert(await evaluate(()=>document.querySelector('#workspaceListTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='list'&&document.querySelector('#workspaceFavoriteTab').textContent==='Âm khó (0)'),'list tab synchronizes mode after clearing last favorite');
+    await filterGroup('');
+    assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#viewSelect').value==='list'&&document.querySelector('#workspaceFavoriteTab').textContent==='Âm khó (0)'),'list tab synchronizes mode after clearing last favorite');
     await filterGroup('n');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>document.querySelector('#workspaceMatrixTab').click());
-    assert(await evaluate(()=>document.querySelector('#viewSelect').value==='matrix'&&document.querySelector('#workspaceMatrixTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#workspaceListTab').getAttribute('aria-pressed')==='false'),'matrix tab selects existing view');
+    assert(await evaluate(()=>document.querySelector('#viewSelect').value==='matrix'&&document.querySelector('#workspaceMatrixTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#workspaceListTab').dataset.active==='false'),'matrix tab selects existing view');
     await until(()=>evaluate(()=>!document.querySelector('#chart').hidden&&document.querySelectorAll('#chart button[data-s]').length===411),'desktop matrix');
+    assert.deepEqual(await filterGroup('zh'),['zh'],'one picker choice enters filtered list directly from matrix');
+    assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#groupJump').value==='zh'),'combined tab synchronizes list state');
+    await evaluate(()=>document.querySelector('#workspaceMatrixTab').click());
     const matrixBefore=await evaluate(()=>{const c=getComputedStyle(document.querySelector('#chart button[data-s="ma"]'));return [c.backgroundColor,c.borderTopWidth]});
     assert.deepEqual(matrixBefore,['rgb(255, 255, 255)','0px'],'matrix cells are white without double borders');
     const whiteMatrix=await evaluate(()=>{
@@ -479,24 +485,13 @@ async function main(){
         return icons&&controls.every(el=>{const r=el.getBoundingClientRect(),style=getComputedStyle(el);return r.height>=43.99&&parseFloat(style.fontSize)>=13.99&&(el.matches('input,select')||el.scrollWidth<=el.clientWidth+2)});
       }),'responsive input and button icons '+width+'x'+height);
       const selectFit=await evaluate(()=>{
-        const group=document.querySelector('#groupJump'),wasHidden=group.hidden,options=[...group.options],original=group.value,filtered=group.dataset.filtered;
-        const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-        try{
-          group.hidden=false;
-          // Exercise realistic longest labels in the narrow layout, including the no-initial group and all saved tones.
-          group.replaceChildren(new Option('Tất cả thanh mẫu',''),new Option('Không thanh mẫu (12)','zero'));
-          group.value='zero';group.dataset.filtered='true';
-          const labels={groupJump:['Không thanh mẫu (12)','Tất cả thanh mẫu'],playScope:['Thanh hiện tại','Thanh đã lưu','Luyện kết quả']};
-          const measurements=Object.entries(labels).map(([id,list])=>{
-            const el=document.getElementById(id),c=getComputedStyle(el);
-            ctx.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
-            const needed=Math.max(...list.map(s=>ctx.measureText(s).width)),room=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
-            return {id,needed,room,height:el.getBoundingClientRect().height,fit:needed<=room+2};
-          });
-          return measurements;
-        }finally{group.replaceChildren(...options);group.value=original;group.hidden=wasHidden;group.dataset.filtered=filtered}
+        const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),el=document.querySelector('#playScope'),c=getComputedStyle(el);
+        ctx.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
+        const needed=Math.max(...['Thanh hiện tại','Thanh đã lưu','Luyện kết quả'].map(s=>ctx.measureText(s).width)),room=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+        return {needed,room,height:el.getBoundingClientRect().height,fit:needed<=room+2};
       });
-      assert(selectFit.every(m=>m.fit&&m.height>=43.99),'long select labels fit '+width+'x'+height+': '+JSON.stringify(selectFit));
+      assert(selectFit.fit&&selectFit.height>=43.99,'play scope labels fit '+width+'x'+height+': '+JSON.stringify(selectFit));
+      assert(await integratedFilter(),'combined list picker fills tab '+width+'x'+height);
       assert(await evaluate(()=>{
         const chart=document.querySelector('.chart-card').getBoundingClientRect(),wrap=document.querySelector('#scroller').getBoundingClientRect();
         const toolbar=document.querySelector('.chart-toolbar'),tr=toolbar.getBoundingClientRect();
@@ -508,7 +503,7 @@ async function main(){
         try{
           favorite.textContent='Âm khó (1644)';
           const tabFits=tabs.length===3&&tabs.every(b=>b.getBoundingClientRect().height>=44&&b.scrollWidth<=b.clientWidth+2);
-          const selected=tabs.filter(b=>b.getAttribute('aria-pressed')==='true');
+          const selected=tabs.filter(b=>b.getAttribute('aria-pressed')==='true'||b.dataset.active==='true');
           return within&&separated&&wrap.height>0&&wrap.top>=tr.bottom-1&&wrap.bottom<=chart.bottom+1&&
             quiz.right>=tr.right-16&&tabFits&&selected.length===1&&selected[0].dataset.view===document.querySelector('#viewSelect').value;
         }finally{favorite.textContent=label}

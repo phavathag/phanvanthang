@@ -85,3 +85,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-99: ổn định Danh sách/lọc thanh mẫu và số kết quả tìm kiếm; xác nhận hồi quy UI và thiết bị thật.
 
 - UI-100: bộ lọc theo trạng thái và chiều rộng chart; kiểm tra phiên bản cache chính xác và hồi quy trình duyệt.
+
+- UI-101: gộp Danh sách/lọc thanh mẫu trong một tab native, nghiệm thu responsive và chọn nhóm từ mọi chế độ.
