@@ -127,7 +127,7 @@ function runRegression(app,dataCode,html,sw){
     function cancel(){session=null;events.push('cancel')}
     function syncStoredFavorites(){events.push('sync')}
     function render(){events.push('render')}
-    function status(){}
+    function status(){}function clearStudyNotice(){}
     function updateView(){events.push('view')}
     function revealSyllable(){}
     ${viewCode}
@@ -187,6 +187,9 @@ function runRegression(app,dataCode,html,sw){
     ${take('function isPlayableSequence(','// Quiz is')}
     let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list',normalView='list',manualView=false,viewUpdates=0;
     let restoringBackup=false,activeRestoreId=null;function scheduleWorkspaceSave(){}
+    let noticeSerial=0;const noticeTimers=new Map();
+    function setTimeout(fn){noticeTimers.set(++noticeSerial,fn);return noticeSerial}
+    function clearTimeout(id){noticeTimers.delete(id)}
     const allInitialGroups=new Map(data.map(r=>[r[0],true]));
     const events=[],nodes=new Map();
     function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},setAttribute(k,v){this.attrs[k]=v}}}
@@ -215,6 +218,37 @@ function runRegression(app,dataCode,html,sw){
     return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('status').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;initialFilter='';render(true)},filter:changeInitialFilter,order:()=>practiceOrder.slice(),initial:()=>initialFilter,manual:()=>manualView,mode:()=>favoritesOnly?'favorites':view,viewUpdates:()=>viewUpdates,matrix(){favoritesOnly=false;view='matrix';initialFilter='';render(true)},click(s){return playSyllable(s)},play,events,
       session:()=>session,addSaved(k){favorites.add(k);refreshFavoriteDisplay()},removeSaved(k){favorites.delete(k);refreshFavoriteDisplay()}};
   `)(rows,byS);
+  // Deterministic lifecycle tests run the actual notice function.
+  const noticeRig=new Function(`
+    let session=null,serial=0,writes=0;const timers=new Map(),history=[],classes=new Set();
+    const node={hidden:true,text:'',get textContent(){return this.text},set textContent(v){this.text=v;writes++},classList:{toggle(k,v){if(v)classes.add(k);else classes.delete(k)},contains(k){return classes.has(k)}}};
+    const $=()=>node;function quizAudioMessage(...args){history.push(args)}
+    function setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id}
+    function clearTimeout(id){timers.delete(id)}
+    ${take('function status(','const icons=')}
+    return {status,clearStudyNotice,node,timers,history,writes:()=>writes,session(v){session=v},expire(){for(const t of [...timers.values()])t.fn()}};
+  `)();
+  noticeRig.status('Saved',false,false,'success');
+  check(!noticeRig.node.hidden&&noticeRig.node.classList.contains('success')&&noticeRig.timers.size===1&&[...noticeRig.timers.values()][0].ms===5000,'success notice auto-hides after five seconds');
+  const stale=[...noticeRig.timers.values()][0].fn,oldWrites=noticeRig.writes();
+  noticeRig.status('Saved',false,false,'success');
+  check(noticeRig.writes()===oldWrites&&noticeRig.timers.size===1,'identical notice does not rewrite live region or restart timer');
+  noticeRig.status('Important error',true);
+  stale();
+  check(!noticeRig.node.hidden&&noticeRig.node.textContent==='Important error'&&noticeRig.node.classList.contains('error')&&!noticeRig.node.classList.contains('success')&&noticeRig.timers.size===0,'stale expiry cannot erase newer error');
+  noticeRig.status('Routine audio',false,true);
+  check(noticeRig.node.textContent==='Important error'&&!noticeRig.node.hidden,'quiet playback cannot hide visible error');
+  noticeRig.clearStudyNotice();noticeRig.status('Routine audio',false,true);
+  check(noticeRig.node.hidden&&noticeRig.node.textContent==='Routine audio'&&noticeRig.timers.size===0,'new playback retains hidden diagnostics only');
+  noticeRig.status('Unsupported tone',false,false,'warning');
+  noticeRig.expire();
+  check(!noticeRig.node.hidden&&noticeRig.node.classList.contains('warning')&&!noticeRig.node.classList.contains('error'),'warnings persist without timer');
+  noticeRig.status('Information');
+  check(!noticeRig.node.classList.contains('warning')&&[...noticeRig.timers.values()][0].ms===8000,'information replaces warning with eight-second timeout');
+  noticeRig.expire();
+  check(noticeRig.node.hidden&&!noticeRig.node.textContent&&noticeRig.timers.size===0,'expiry clears notice and timer');
+  noticeRig.session({kind:'quiz'});noticeRig.status('Quiz saved',false,false,'success');
+  check(JSON.stringify(noticeRig.history)==='[["Quiz saved",false,true]]'&&noticeRig.node.hidden,'quiz routes to its own live region');
   const initial=startupRig.state();
   check(initial.selected===null&&initial.lastStudied==='ni'&&initial.hidden&&initial.statusHidden&&initial.count===411,'startup hides panel despite restored syllable');
   check(!initial.selectedCells.length&&!initial.activeTones.length&&initial.stars==='Âm khó (2)'&&startupRig.events.length===0,'startup no active cells, no writes or audio, saved count retained');
@@ -333,6 +367,7 @@ function runRegression(app,dataCode,html,sw){
     const $=()=>({value:''});
     function allowedTones(){return [1,2,3,4]}
     function cancel(){session=null}
+    function clearStudyNotice(){}
     function updateDetail(){}
     function updatePlaybackButtons(){if(session)progress.push([session.completed,session.failed])}
     function revealSyllable(){}
@@ -392,6 +427,7 @@ function runRegression(app,dataCode,html,sw){
     const localStorage={getItem(k){if(inaccessible)throw Error('blocked');return k===PREF_KEY?raw:slots.get(k)??null},setItem(k,v){events.push('write');if(!persist||inaccessible)throw Error('quota');if(k===PREF_KEY)raw=v;else slots.set(k,v)}};
     function currentPreferences(){return {source:$('source').value,speed:$('speed').value,syllable:lastStudied,favorites:[...favorites]}}
     function cancel(){events.push('cancel')}
+    function clearStudyNotice(){$('status').hidden=true;$('status').textContent=''}
     function syncStoredFavorites(){return false}
     function refreshFavoriteDisplay(){}
     function render(){events.push('render')}

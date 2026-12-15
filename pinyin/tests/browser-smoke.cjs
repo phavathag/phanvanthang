@@ -326,7 +326,7 @@ async function main(){
         node.className='status success error';const error=read(node);
         node.textContent='';node.className='status';const emptyQuiet=getComputedStyle(node).paddingTop==='0px'&&getComputedStyle(node).borderTopWidth==='0px';
         node.hidden=true;const hidden=node.getBoundingClientRect().height===0;
-        return {info,success,error,warning,emptyQuiet,hidden,live:node.getAttribute('aria-live')==='polite'};
+        return {info,success,error,warning,emptyQuiet,hidden,live:node.getAttribute('aria-live')==='polite'&&node.getAttribute('aria-atomic')==='true'&&empty.getAttribute('role')==='status'};
       }finally{node.textContent=old.text;node.hidden=old.hidden;node.className=old.cls}
     });
     const noticePalette={info:['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(25, 103, 210)'],success:['rgb(230, 244, 234)','rgb(19, 115, 51)','rgb(24, 128, 56)'],error:['rgb(252, 232, 230)','rgb(179, 38, 30)','rgb(217, 48, 37)'],warning:['rgb(254, 247, 224)','rgb(122, 79, 0)','rgb(148, 98, 0)']};
@@ -336,6 +336,21 @@ async function main(){
       assert(n.stripe==='3px'&&n.fit,'notice wraps without horizontal overflow '+kind);
     }
     assert(noticeStyles.emptyQuiet&&noticeStyles.hidden&&noticeStyles.live,'empty and hidden notices remain quiet; live region is preserved');
+    const noticeLifecycle=await evaluate(()=>{
+      const n=document.querySelector('#status');
+      try{
+        status('Đã lưu thử',false,false,'success');const green=n.classList.contains('success')&&studyNoticeTimer!==null;
+        status('Lỗi kiểm thử',true);const red=n.classList.contains('error')&&!n.classList.contains('success')&&studyNoticeTimer===null;
+        status('Âm thanh thường',false,true);const preserved=!n.hidden&&n.textContent==='Lỗi kiểm thử';
+        clearStudyNotice();status('Thanh nhẹ chưa có mẫu.',false,false,'warning');
+        const warning=n.classList.contains('warning')&&getComputedStyle(n).color==='rgb(122, 79, 0)'&&studyNoticeTimer===null;
+        clearStudyNotice();status('Thông tin kiểm thử');
+        const info=!n.classList.contains('warning')&&studyNoticeTimer!==null;
+        clearStudyNotice();status('Âm thanh thường',false,true);
+        return {green,red,preserved,warning,info,quiet:n.hidden&&n.textContent==='Âm thanh thường'&&studyNoticeTimer===null};
+      }finally{clearStudyNotice()}
+    });
+    assert(Object.values(noticeLifecycle).every(Boolean),'actual notices distinguish warnings, errors, transient feedback and quiet audio: '+JSON.stringify(noticeLifecycle));
     const filterCounts=await evaluate(()=>{const f=document.querySelector('#groupJump');return {m:[...f.options].find(o=>o.value==='m').text,n:[...f.options].find(o=>o.value==='n').text,length:f.options.length}});
     assert(filterCounts.m==='m (0)'&&/^n \([1-9]\d*\)$/.test(filterCounts.n)&&filterCounts.length>20,'group labels show counts matching search, including zero');
     assert.deepEqual(await filterGroup('n'),['n'],'switching to a matching group immediately shows results');

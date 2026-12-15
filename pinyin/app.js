@@ -1,4 +1,4 @@
-/* pvt-release:ui-108 */
+/* pvt-release:ui-109 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -306,7 +306,7 @@ function applyBackupWorkspace(p,s){
   restoringBackup=true;
   try{render(true)}finally{restoringBackup=false}
   const scroller=$('scroller');scroller.scrollTop=s.scrollTop;scroller.scrollLeft=s.scrollLeft;
-  $('status').hidden=true;$('status').textContent='';
+  clearStudyNotice();
   const node=$('settingsSaveStatus');node.textContent='Cài đặt đã được phục hồi trên thiết bị.';node.classList.toggle('error',false);node.classList.toggle('success',true);
 }
 let backupBusy=false;
@@ -662,7 +662,7 @@ function toggleFavorite(){
   const key=favoriteKey(selected,tone),display=mark(selected,tone),wasSaved=favorites.has(key);
   const desired=!wasSaved,generation=activeRestoreId;
   syncStoredFavorites();
-  if(generation!==activeRestoreId){status('Dữ liệu vừa được phục hồi từ tab khác. Hãy chọn lại âm khó.');return}
+  if(generation!==activeRestoreId){status('Dữ liệu vừa được phục hồi từ tab khác. Hãy chọn lại âm khó.',false,false,'warning');return}
   if(favoritesOnly&&!allowedTones(selected).includes(tone)){
     refreshFavoriteDisplay();
     status('Danh sách âm khó đã được cập nhật từ tab khác.');
@@ -675,7 +675,7 @@ function toggleFavorite(){
   if(favoritesOnly)render(true);
   else updateFavoriteControls();
   if(!saved)status('Thay đổi chỉ lưu trong phiên này. Hãy sao lưu trước khi đóng trang.',true);
-  else if(!session)status(desired?'Đã đánh dấu '+display+' để ôn lại.':'Đã bỏ đánh dấu '+display+'.',false,false,true);
+  else if(!session)status(desired?'Đã đánh dấu '+display+' để ôn lại.':'Đã bỏ đánh dấu '+display+'.',false,false,'success');
 }
 function refreshFavoriteDisplay(){
   if(favoritesOnly){
@@ -747,8 +747,12 @@ function updateView(){
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
   list.hidden=view!=='list'||foundRows.length===0;
-  $('empty').hidden=foundRows.length!==0;
-  $('empty').textContent=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):initialFilter?'Không tìm thấy âm tiết trong nhóm đã chọn. Đổi thanh mẫu hoặc xóa tìm kiếm.':'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
+  const empty=$('empty'),noResults=foundRows.length===0;
+  if(noResults){
+    const message=favoritesOnly?(favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):initialFilter?'Không tìm thấy âm tiết trong nhóm đã chọn. Đổi thanh mẫu hoặc xóa tìm kiếm.':'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
+    if(empty.textContent!==message)empty.textContent=message;
+  }
+  if(empty.hidden===noResults)empty.hidden=!noResults;
   // The already grouped results are sufficient when no scope narrows them.
   const matchingGroups=!lastQuery?allInitialGroups:!favoritesOnly&&!initialFilter?groups:
     groupRows(filterPracticeRows(data,lastQuery,false,favorites,requested));
@@ -773,6 +777,7 @@ function setView(next,explicit=false){
   if(!scopeChanged&&view===next)return;
   if(saved&&favoritesOnly)return;
   const resetInitial=Boolean(initialFilter);
+  if(scopeChanged||resetInitial)clearStudyNotice();
   initialFilter='';
   if(scopeChanged){
     if(session&&session.kind!=='quiz')cancel();
@@ -808,7 +813,7 @@ function changeInitialFilter(next){
   if(scopeChanged&&session&&session.kind!=='quiz')cancel();
   favoritesOnly=false;view='list';normalView='list';initialFilter=next;
   if(next&&selected!==null&&byS.get(selected)?.[0]!==next){selected=null;tone=1}
-  if(scopeChanged){$('status').hidden=true;$('status').textContent=''}
+  if(scopeChanged){clearStudyNotice();}
   render(true);
 }
 
@@ -832,7 +837,7 @@ function render(force=false){
   lastInput=value;
   if(force!==true&&!inputChanged)return;
   if(inputChanged){
-    $('status').hidden=true;$('status').textContent='';
+    clearStudyNotice();
     if(session&&session.kind!=='quiz'){cancel();status('Đã dừng phát vì thay đổi tìm kiếm.')}
   }
   lastQuery=q;
@@ -861,7 +866,7 @@ function render(force=false){
     if(!available.includes(tone))tone=available[0];
   }
   updateView();updateDetail();updatePlaybackButtons();
-  if(changed&&selected===null){$('status').hidden=true;$('status').textContent=''}
+  if(changed&&selected===null){clearStudyNotice();}
   if((force===true||changed||wasFiltering&&!q)&&practiceOrder.includes(selected))revealSyllable(selected);
 }
 
@@ -928,14 +933,43 @@ function updateDetail(){
   scheduleWorkspaceSave();
 }
 // Keep routine playback feedback in the existing player controls, not a visible text row.
-function status(s,err=false,quiet=false,success=false){
-  if(session?.kind==='quiz'){quizAudioMessage(s,err,success);return}
+function status(s,err=false,quiet=false,level='info'){
+  if(session?.kind==='quiz'){quizAudioMessage(s,err,level==='success');return}
   const prefix=session?.kind==='group'?'Luyện '+session.position+'/'+session.total+' · ':'';
-  const node=$('status');
-  node.hidden=quiet&&!err;
-  node.textContent=prefix+s;
+  const node=$('status'),warning=!err&&level==='warning',success=!err&&!warning&&level==='success';
+  if(!s){clearStudyNotice();return}
+  // Routine playback must not replace an explicit confirmation or important error.
+  if(quiet&&!err&&!node.hidden&&node.textContent)return;
+  const hidden=quiet&&!err&&!warning,message=prefix+s;
+  if(node.hidden===hidden&&node.textContent===message
+    &&node.classList.contains('error')===err
+    &&node.classList.contains('warning')===warning
+    &&node.classList.contains('success')===success)return;
+  cancelStudyNoticeTimer();
   node.classList.toggle('error',err);
-  node.classList.toggle('success',!err&&success);
+  node.classList.toggle('warning',warning);
+  node.classList.toggle('success',success);
+  node.hidden=hidden;
+  if(node.textContent!==message)node.textContent=message;
+  // One timer for brief main-page feedback, not warnings/errors or modal notices.
+  if(!hidden&&!err&&!warning){
+    const version=studyNoticeVersion;
+    studyNoticeTimer=setTimeout(()=>{
+      if(version===studyNoticeVersion)clearStudyNotice();
+    },success?5000:8000);
+  }
+}
+let studyNoticeTimer=null,studyNoticeVersion=0;
+function cancelStudyNoticeTimer(){
+  if(studyNoticeTimer!==null){clearTimeout(studyNoticeTimer);studyNoticeTimer=null}
+  studyNoticeVersion++;
+}
+function clearStudyNotice(){
+  cancelStudyNoticeTimer();
+  const node=$('status');
+  node.hidden=true;
+  if(node.textContent)node.textContent='';
+  for(const level of ['error','warning','success'])node.classList.toggle(level,false);
 }
 
 const icons={
@@ -1226,6 +1260,7 @@ async function play(seq,kind='single'){
   if(generation!==activeRestoreId)return;
   if(!isPlayableSequence(seq,practiceOrder,allowedTones))return;
   cancel();
+  clearStudyNotice();
   const [first,firstTone]=seq[0];
   selected=first;tone=firstTone;updateDetail();
   if(generation!==activeRestoreId)return;
@@ -1464,7 +1499,7 @@ $('groupJump').onchange=()=>{
   }
 };
 function neutralNotice(){
-  cancel();status('Bảng luyện bốn thanh chính; thanh nhẹ chưa có mẫu đầy đủ.');
+  cancel();status('Bảng luyện bốn thanh chính; thanh nhẹ chưa có mẫu đầy đủ.',false,false,'warning');
 }
 $('scroller').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');

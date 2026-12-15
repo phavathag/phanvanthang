@@ -1,4 +1,4 @@
-/* pvt-release:ui-108 */
+/* pvt-release:ui-109 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -857,7 +857,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
 /* UI-108: inline notices share one visual treatment and semantic palette.
    Keep existing live regions mounted; an empty or hidden message draws no box. */
 @media screen {
-  :is(.status,#quizFeedback,#empty) {
+  /* Zero specificity defaults: explicit state classes must override them. */
+  :where(.status,#quizFeedback,#empty) {
     --notice-fill:#e8f0fe; --notice-ink:#174ea6; --notice-edge:#1967d2;
   }
   .status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback {
