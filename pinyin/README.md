@@ -1,44 +1,54 @@
 # Bảng Pinyin tương tác
 
-411 âm tiết trong phạm vi bảng luyện tập, 1.644 tổ hợp với bốn thanh điệu.
+Công cụ luyện phát âm tiếng Phổ thông miễn phí bằng tiếng Việt, không cần đăng ký hay cài đặt.
 
-## Sử dụng trực tiếp
+**[Mở bảng Pinyin](https://phavathag.github.io/phanvanthang/pinyin/)** · [Trang học](https://phavathag.github.io/phanvanthang/) · [Báo lỗi](https://github.com/phavathag/phanvanthang/issues)
 
-Mở https://phavathag.github.io/phanvanthang/pinyin/ và bấm vào âm tiết hoặc thanh điệu để nghe. Không cần bấm tải âm thanh hay cài đặt.
+## Sử dụng
 
-- **Giọng người thật** (mặc định): 1.708 MP3 64 kbps (1.707 bản thu âm tiết và 1 bản thu chữ 具) từ Audio-CMN, lưu trực tiếp trong `pinyin/human-audio/`. Có 1.640/1.644 mẫu tương ứng trong bảng hiện tại.
-- **Giọng máy**: 24 tệp MP3 mã hóa Base64 trong `pinyin/audio/`, chứa 1.636 mẫu eSpeak. `pou` và `kei` hiện chỉ có bản thu người thật; nếu chọn Máy, trình phát sẽ báo rõ việc dùng bản thu thay thế.
-- 4 mẫu chưa có bản thu người thật được xác minh: yo1, yo2, yo3, yo4. Trình phát dùng giọng máy cho các mẫu này hoặc khi không thể phát bản thu.
+- Chạm âm tiết hoặc một trong bốn thanh để nghe; **Nghe toàn bộ** phát lần lượt bốn thanh, **Nghe lại** phát thanh đang chọn. Cả hai nút hỗ trợ tạm dừng và tiếp tục.
+- Chọn giọng Người thật/Máy, tốc độ 1×/0,8×/0,65×.
+- Tìm kiếm bằng Pinyin không dấu, có dấu hoặc số thanh (ví dụ `ni`, `nǐ`, `ni3`, `lv4`). Enter chọn đúng thanh được nhập; v/u: thay cho ü.
+- Chuyển Bảng/Danh sách trên máy tính hoặc điện thoại. Dạng bảng tự cuộn tới kết quả.
+- **In bảng**: toàn bộ 411 âm tiết, A4 ngang, lề 8 mm, không phụ thuộc tìm kiếm hoặc kiểu xem. Nếu máy in tự đổi khổ, chọn A4 ngang, tắt đầu/chân trang trình duyệt và giữ tỉ lệ 100% hoặc vừa trang.
 
-Cả hai nguồn dùng đường dẫn tương đối trên cùng website, không gọi máy chủ âm thanh bên ngoài. Lần đầu truy cập website hoặc khi phát tệp chưa lưu trong bộ nhớ đệm vẫn cần Internet. Service Worker tự lưu giao diện và các tệp âm thanh phù hợp khi trình duyệt hỗ trợ; không bảo đảm mọi bản thu đều có sẵn khi mất mạng.
+## Dữ liệu âm thanh
+
+| Hạng mục | Số lượng |
+| --- | ---: |
+| Âm tiết trong bảng | 411 |
+| Tổ hợp luyện bốn thanh | 1.644 |
+| Bản thu người thật tương ứng | 1.640 |
+| Mẫu giọng máy tương ứng | 1.636 |
+
+Kho chứa 1.708 MP3 người thật (gồm bản thu ngoài phạm vi bảng), cùng 24 nhóm audio eSpeak. `yo` chưa có bản thu người thật được xác minh; `pou` và `kei` chưa có mẫu máy. Ứng dụng thông báo khi chuyển sang nguồn thay thế. Giọng máy là âm tổng hợp, không phải giọng bản ngữ.
+
+Âm thanh lưu cùng website, tải theo nhu cầu và tự lưu vào cache nếu trình duyệt hỗ trợ. Cần Internet cho lần tải đầu tiên của từng tệp; không bảo đảm toàn bộ kho âm thanh dùng được offline. Có thể [tải ZIP](https://github.com/phavathag/phanvanthang/archive/refs/heads/main.zip), giải nén và mở `pinyin/index.html` bằng Chrome/Edge, giữ nguyên cấu trúc.
 
 ## Phạm vi luyện âm
 
-- Đối chiếu danh sách âm tiết với [Chinese Language Institute](https://studycli.org/pinyin-chart/) ngày 15/12/2026; bổ sung `pou` và `kei`, giữ các mục hiếm đã có (`den`, `dia`, `nun`, `lo`, `yo`). Ví dụ `pou`: 剖 trong [CC-CEDICT/MDBG](https://www.mdbg.net/chinese/dictionary?cdqchc=%E5%89%96).
-- Quy tắc viết theo [Hán ngữ Pinyin phương án (1958)](https://zh.wikisource.org/zh-hans/汉语拼音方案) và [vị trí dấu thanh](https://pinyin.info/rules/where.html). ∅ nghĩa là không thanh mẫu; y/w được dùng khi viết âm tiết không thanh mẫu. i đặc biệt ở zi, ci, si, zhi, chi, shi, ri khác i thông thường.
-- Bốn nút thanh dùng luyện cách phát âm, không phải danh mục từ: không phải âm tiết nào cũng có từ thực tế ở cả bốn thanh. Thanh nhẹ không đánh dấu; bảng chưa có đủ mẫu thanh nhẹ và không bao phủ mọi âm cảm thán hay biến thể hiếm.
-- Enter nhận số thanh 1–4 hoặc dấu thanh (ví dụ ni3, nǐ, lǜ); v/u: thay cho ü. Số 0/5 được giải thích là thanh nhẹ chưa hỗ trợ đầy đủ. Giọng máy là âm tổng hợp, không dùng thay cho kiểm chứng bản ngữ.
-- Đã kiểm tra quy tắc chính tả, danh sách tham chiếu, tính nhất quán tệp và logic mô phỏng; chưa nghe thẩm định từng bản thu hoặc được chuyên gia duyệt.
-
-## Sao lưu và sử dụng từ máy tính
-
-[Tải bản ZIP của repository](https://github.com/phavathag/phanvanthang/archive/refs/heads/main.zip). Giải nén toàn bộ thư mục, mở `pinyin/index.html` trong Chrome hoặc Edge. Giữ nguyên cấu trúc thư mục.
-
-## Dữ liệu và giấy phép
-
-[Audio-CMN](https://github.com/hugolpz/audio-cmn/) (2015), Chen Wang, Hugo Pierre Lopez — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Nguồn: `64k/syllabs` tại commit `3b48e380c5eb5d23c1d3d815d52c182a812c81c8`. Bản thu bổ sung jù (具): Yue Tan, Nicolas Vion, Hugo Pierre Lopez, Audio-CMN (2015), CC BY-SA 4.0, `64k/hsk/cmn-具.mp3` tại cùng commit. Bản thu MP3 giữ nguyên từng byte; xem `human-audio/ATTRIBUTION.md` và `human-audio/manifest.json` để biết nguồn và mã kiểm tra. Giọng máy được tổng hợp bằng eSpeak, không phải giọng bản ngữ.
+- Bảng sử dụng 21 thanh mẫu phụ âm và cột ∅ (không thanh mẫu); y/w là quy tắc chính tả khi viết âm tiết không thanh mẫu. `-i` biểu thị i đặc biệt trong zi, ci, si, zhi, chi, shi, ri.
+- Bốn thanh dùng để luyện âm, không phải danh sách từ có thật ở mọi thanh. Chưa hỗ trợ đầy đủ thanh nhẹ (0/5), âm cảm thán và mọi biến thể hiếm.
+- Đối chiếu trước đây (15/12/2026): [Yoyo Chinese – bảng tương tác](https://yoyochinese.com/chinese-learning-tools/Mandarin-Chinese-pronunciation-lesson/pinyin-chart-table) công bố 409 âm tiết. Khi đếm bản [PDF của Yoyo](https://cdn.yoyochinese.com/download/Yoyo%20Chinese%20Pinyin%20Chart.pdf), ghi nhận 402 âm tiết và bảng này chứa đủ 402, cộng chín mục: den, nou, nun, lo, kei, chua, chuai, rua, yo. Chưa xác minh trực tiếp tất cả ô của bản tương tác; không suy ra hai bảng trực tuyến giống nhau tuyệt đối.
+- Tham khảo thêm [CLI Pinyin Chart](https://studycli.org/pinyin-chart/), [Hán ngữ Pinyin phương án](https://zh.wikisource.org/zh-hans/汉语拼音方案), [quy tắc đặt dấu thanh](https://pinyin.info/rules/where.html).
+- Đã kiểm tra tính nhất quán dữ liệu, chính tả và logic mô phỏng; chưa thẩm định từng bản thu bằng tai hoặc được chuyên gia duyệt.
 
 ## Cấu trúc
 
-- `index.html`: giao diện.
-- `style.css`: desktop, mobile và in bảng; quy tắc responsive chính.
-- `data.js`: 411 âm tiết và metadata độ bao phủ âm thanh, tải khi mở trang.
-- `app.js`: bảng chỉ dựng một lần; cache tham chiếu DOM, tìm kiếm và cập nhật chọn theo ô; trình phát và đăng ký service worker. Tải chỉ mục giọng máy khi cần, giữ tối đa bốn nhóm PCM đã giải mã.
-- `sw.js`: cache app shell theo phiên bản, giữ cache âm thanh trước đó, hỗ trợ Range của MP3; dọn cache shell cũ, không xóa cache audio.
-- `audio/index.js`: chỉ mục 1.636 mẫu và 24 nhóm giọng máy; các tệp nhóm giữ nguyên.
-- `human-audio/`: 1.708 MP3 và tài liệu giấy phép/kiểm tra nguồn.
+| Tệp / thư mục | Vai trò |
+| --- | --- |
+| `index.html` | Giao diện |
+| `style.css` | Responsive, nút bấm và bản in |
+| `data.js` | Nguồn dữ liệu duy nhất cho bảng, danh sách và bản in |
+| `app.js` | Hiển thị, tìm kiếm, phát âm |
+| `sw.js` | Cache shell theo phiên bản và MP3 theo nhu cầu |
+| `audio/` | Chỉ mục và các nhóm âm tổng hợp eSpeak |
+| `human-audio/` | Bản thu gốc, nguồn và giấy phép |
 
-Khi cập nhật giao diện hoặc mã, tăng phiên bản query trong `index.html` và hằng shell trong `sw.js` đồng bộ. Không xóa dữ liệu âm thanh đã lưu của người học.
+Không có dependency bên ngoài hoặc backend. Khi sửa shell, cập nhật đồng bộ phiên bản tài nguyên trong `index.html` và `sw.js`; giữ cache audio. Kiểm tra số lượng/ô duy nhất, chính tả, tệp âm thanh, tìm kiếm, phát/tạm dừng, bản in và cache trước khi phát hành.
 
+## Nguồn và giấy phép
 
-Giao diện: mặc định dạng bảng trên máy tính, danh sách theo thanh mẫu trên màn hình nhỏ; có thể đổi kiểu hiển thị ở thanh công cụ. Bốn nút thanh điệu chỉ hiện Pinyin có dấu. Tìm kiếm và chọn âm tiết hoạt động ở cả hai kiểu. Không có tài nguyên UI từ bên ngoài.
+Bản thu người thật: [Audio-CMN](https://github.com/hugolpz/audio-cmn/) (2015), Chen Wang, Hugo Pierre Lopez; bổ sung jù (具): Yue Tan, Nicolas Vion, Hugo Pierre Lopez. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). MP3 gốc giữ nguyên byte; chi tiết nguồn, phiên bản và mã kiểm tra tại [ATTRIBUTION.md](human-audio/ATTRIBUTION.md), [manifest.json](human-audio/manifest.json) và [supplemental-manifest.json](human-audio/supplemental-manifest.json).
+
+Yoyo Chinese chỉ dùng làm nguồn đối chiếu; không tích hợp mã nguồn, bản thu, hình ảnh hoặc video của Yoyo. Giấy phép của Audio-CMN không mặc nhiên áp dụng cho mã ứng dụng.

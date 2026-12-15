@@ -28,7 +28,7 @@ function buildChart(){
     out+='<tr'+(['a','i','o','u','ü'].includes(f)?' class="section-start"':'')+'><th scope="row">'+(f==='-i'?'i<small>đặc biệt</small>':f)+'</th>';
     for(const i of cs){
       const s=lookup.get(i+'|'+f);
-      out+=s?'<td data-cell="'+s+'"><button type="button" class="syllable" data-s="'+s+'" aria-label="Nghe '+s+'" title="Nghe '+s+'">'+s+'</button></td>':'<td class="blank"></td>';
+      out+=s?'<td data-cell="'+s+'"><button type="button" class="syllable" data-s="'+s+'" aria-label="Nghe '+s+'" title="Nghe '+s+'">'+s+'</button><span class="print-syllable">'+s+'</span></td>':'<td class="blank"></td>';
     }
     out+='</tr>';
   }
@@ -398,6 +398,7 @@ $('query').onkeydown=e=>{
   if(r)play([[r[2],requested??tone]]);
 };
 $('print').onclick=()=>window.print();
+// Print CSS exposes plain text for every matrix cell, including disabled search results.
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.state==='playing')pause()});
 render();updateDetail();updatePlaybackButtons();
 

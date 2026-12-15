@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - đồng bộ bản in và README (2026-12-15)
+- Bản in dùng văn bản tĩnh từ cùng bảng dữ liệu 411 âm tiết; không in các nút bị vô hiệu hóa bởi tìm kiếm. Thu gọn hàng và giữ nguyên ghi chú cuối trang.
+- Rút gọn README Pinyin, bổ sung README ở gốc, ghi rõ phạm vi đối chiếu Yoyo và giấy phép âm thanh.
+
 ## Pinyin - rà soát nội dung và tối ưu mã (2026-12-15)
 - Bổ sung pou, kei từ bộ bản thu có sẵn; bảng 411 âm tiết, 1.640 mẫu người thật trong 1.644 tổ hợp, 1.636 mẫu máy. Ghi rõ ngoại lệ nguồn âm và phạm vi luyện âm.
 - Enter nhận đúng dấu thanh hoặc số thanh, không ngầm phát thanh khác khi nhập 0/5. Cập nhật tốc độ ngay trong lúc phát.

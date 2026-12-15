@@ -175,7 +175,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   h1 { grid-column: 1; width: 100%; font-size: clamp(17px,4.8vw,23px); }
 }
 @media screen and (max-width:350px) { h1 { font-size: 17px; } .actions button { font-size: 12px; } }
-.print-note { display: none; }
+.print-note,.print-syllable { display: none; }
 /* Print the complete chart on one A4 landscape sheet. */
 @page { size: A4 landscape; margin: 8mm; }
 @media print {
@@ -186,7 +186,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
     display: block; width: auto; max-width: none; height: auto; min-height: 0; max-height: none;
     margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
   }
-  h1 { margin: 0 0 3mm; font-size: 15pt; line-height: 1.2; text-align: center; font-weight: 700; letter-spacing: .02em; }
+  h1 { margin: 0 0 2.5mm; font-size: 15pt; line-height: 1.2; text-align: center; font-weight: 700; letter-spacing: .02em; }
   #chart {
     display: table !important; width: 100%; min-width: 0; table-layout: fixed;
     border-collapse: collapse; border-spacing: 0; font-size: 9pt; line-height: 1.15;
@@ -196,7 +196,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   #chart thead { display: table-header-group; }
   #chart tr { break-inside: avoid; page-break-inside: avoid; }
   #chart th,#chart td {
-    height: 4.5mm; padding: 0 .25mm; border: .35pt solid #bcc6d4;
+    height: 4.35mm; padding: 0 .25mm; border: .35pt solid #bcc6d4;
     text-align: center; vertical-align: middle; white-space: nowrap;
   }
   #chart thead th,#chart tbody th {
@@ -208,11 +208,10 @@ button:active:not(:disabled) { filter: brightness(.93); }
   #chart tbody th small { display: inline; margin-left: .7mm; font-size: 6.5pt; }
   #chart td.blank { background: #f4f5f7; }
   #chart tr.section-start th,#chart tr.section-start td { border-top: .8pt solid #9aa9bd; }
-  #chart td .syllable {
-    display: block; width: 100%; min-height: 0; height: auto; margin: 0; padding: 0;
-    font: 500 9pt/1.15 Arial, "Segoe UI", sans-serif; white-space: nowrap;
-    color: #263247 !important; background: #fff !important; border: 0; border-radius: 0;
-    box-shadow: none !important; outline: none !important; opacity: 1; filter: none;
-    transform: none; appearance: none;
+  /* Never print interactive buttons: disabled and selected cells print identically. */
+  #chart td .syllable { display: none !important; }
+  #chart td .print-syllable {
+    display: block; color: #263247; font: 400 9pt/1.15 Arial, "Segoe UI", sans-serif;
+    white-space: nowrap; margin: 0; padding: 0; text-align: center;
   }
 }
