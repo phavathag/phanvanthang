@@ -69,3 +69,5 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-91: màu select theo chức năng, bố cục theo chiều rộng thực, kiểm tra nhãn dài và focus trên 10 viewport; nghiệm thu CI và thiết bị thật.
 
 - UI-92: Modern Study Workspace; đồng bộ thiết kế trang học và Pinyin, kiểm tra focus và responsive trên 10 viewport, nghiệm thu CI và thiết bị thật.
+
+- UI-93: bố cục Workspace ba vùng, tab trực tiếp, kiểm tra responsive và đồng bộ tab/âm khó trong CI; nghiệm thu thiết bị thật trước merge.

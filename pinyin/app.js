@@ -1,4 +1,4 @@
-/* pvt-release:ui-92 */
+/* pvt-release:ui-93 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -641,6 +641,8 @@ function updateFavoriteControls(){
   toggle.title=label;
   const countLabel='Âm khó ('+favorites.size+')';
   if(viewSelect.options[2].textContent!==countLabel)viewSelect.options[2].textContent=countLabel;
+  const favoriteTab=$('workspaceFavoriteTab');
+  if(favoriteTab&&favoriteTab.textContent!==countLabel)favoriteTab.textContent=countLabel;
 }
 function toggleFavorite(){
   if(!practiceOrder.includes(selected)||!allowedTones(selected).includes(tone))return;
@@ -716,6 +718,7 @@ function updateView(){
   practiceItemByKey=new Map(practiceItems.map(item=>[item.key,item]));
   // Render/detail and transport own their respective controls; no duplicate updates here.
   viewSelect.value=favoritesOnly?'favorites':view;
+  for(const [id,value] of [['workspaceMatrixTab','matrix'],['workspaceListTab','list'],['workspaceFavoriteTab','favorites']])$(''+id).setAttribute('aria-pressed',String(viewSelect.value===value));
   $('quizOpen').disabled=!practiceOrder.some(s=>tones.some(t=>!missingHuman.has(s.replace(/ü/g,'v')+t)));
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
@@ -1461,6 +1464,12 @@ $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
 viewSelect.onchange=()=>{stopLearningFeedback();setView(viewSelect.value,true)};
+$('workspaceViews').addEventListener('click',e=>{
+  const button=e.target.closest('button[data-view]');
+  if(!button||!['matrix','list','favorites'].includes(button.dataset.view))return;
+  viewSelect.value=button.dataset.view;
+  viewSelect.onchange();
+});
 const learningMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 // A brief inner highlight on release, without resizing or an external ripple.
 // Preserve playback transforms and quiz feedback colors.
