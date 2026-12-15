@@ -29,6 +29,8 @@ function runRegression(app,dataCode,html,sw){
   check(/<dialog id="settingsPanel" class="settings-screen" aria-labelledby="settingsTitle">/.test(html)&&/<h2 id="settingsTitle">Cài đặt<\/h2>/.test(html),'dedicated settings-only dialog');
   check(html.indexOf('<dialog id="settingsPanel"')>html.indexOf('</main>'),'settings screen outside learning layout');
   const shellRelease=sw.match(/const RELEASE='(ui-\d+)'/)[1];
+  check(html.includes('<small class="release-note">Pinyin '+shellRelease.toUpperCase()+'</small>'),'visible release label agrees with service worker');
+  check(['style.css','data.js','transfer.js','app.js'].every(p=>html.includes(p+'?v='+shellRelease)),'all shell asset URLs agree with service worker');
   check(html.includes('src="transfer.js?v='+shellRelease+'"')&&sw.includes("'transfer.js'"),'local QR bundle is included in versioned offline shell');
   check(html.includes('rel="icon" type="image/webp" sizes="64x64" href="data:image/webp;base64,UklG'),'embedded image favicon works without extra fetch');
   check(html.includes('id="transferVideo"')&&html.includes('playsinline muted hidden'),'camera preview starts hidden, no permission on startup');
@@ -513,6 +515,32 @@ function runRegression(app,dataCode,html,sw){
   storageRig.add('ma:4');
   storageRig.raw(JSON.stringify({favorites:['ni:1'],restoreId:'new-restore',workspace:{view:'matrix'},recovery:{}}));
   check(storageRig.syncStoredFavorites()&&storageRig.pendingFavorites.size===0&&[...storageRig.favorites].join()==='ni:1','new restore generation discards old pending edits');
+  const flushRig=new Function(`
+    const pendingFavorites=new Map(),pendingStudySettings=new Set();
+    let workspaceTimer=null,activeRestoreId=null,restoringBackup=false,backupBusy=false,quiz=null,writes=0,serial=0;
+    const timers=new Map();
+    function setTimeout(fn){timers.set(++serial,fn);return serial}
+    function clearTimeout(id){timers.delete(id)}
+    function scheduleAutoBackup(){}
+    function savePreferences(){writes++;pendingFavorites.clear();pendingStudySettings.clear();return true}
+    ${take('function flushWorkspaceSave()','function autoBackupNow(')}
+    return {pendingFavorites,pendingStudySettings,flushWorkspaceSave,scheduleWorkspaceSave,timers,writes:()=>writes,
+      mode(v){activeRestoreId=v.restored?'restore':null;restoringBackup=!!v.restoring;backupBusy=!!v.busy;quiz=v.quiz?{}:null}};
+  `)();
+  flushRig.flushWorkspaceSave();
+  check(flushRig.writes()===0,'clean ordinary workspace does not write on exit');
+  flushRig.pendingFavorites.set('ma:3',true);flushRig.scheduleWorkspaceSave();
+  check(flushRig.timers.size===1,'failed star before restore schedules retry');
+  flushRig.flushWorkspaceSave();
+  check(flushRig.writes()===1&&flushRig.pendingFavorites.size===0&&flushRig.timers.size===0,'page exit retries pending star and clears scheduled retry');
+  flushRig.pendingStudySettings.add('speed');flushRig.flushWorkspaceSave();
+  check(flushRig.writes()===2&&flushRig.pendingStudySettings.size===0,'page exit retries pending settings before restore');
+  flushRig.pendingFavorites.set('ni:2',true);flushRig.mode({busy:true});flushRig.flushWorkspaceSave();
+  check(flushRig.writes()===2&&flushRig.pendingFavorites.has('ni:2'),'backup transaction blocks retry');
+  flushRig.mode({quiz:true});flushRig.flushWorkspaceSave();
+  check(flushRig.writes()===3&&!flushRig.pendingFavorites.size,'quiz explicit edits can flush safely');
+  flushRig.mode({restored:true});flushRig.scheduleWorkspaceSave();flushRig.flushWorkspaceSave();
+  check(flushRig.writes()===4,'restored workspace still persists');
   const queueAllowed=new Function(take('function remainingQueueAllowed(','function render(force=false)')+'return remainingQueueAllowed;')();
   const liveQueue={kind:'group',sequence:[['ma',3],['ma',4],['ni',2]],completed:1,failed:0};
   const permitted=new Set(['ma:4','ni:2','ba:1']),visible=new Set(['ma','ni','ba']);

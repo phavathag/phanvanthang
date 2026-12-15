@@ -1,4 +1,4 @@
-/* pvt-release:ui-110 */
+/* pvt-release:ui-111 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -315,14 +315,15 @@ let restoringBackup=false,workspaceTimer=null;
 let autoBackupInitialized=false,autoBackupBaseline=null,autoBackupTimer=null,autoBackupRunning=false;
 function flushWorkspaceSave(){
   if(workspaceTimer!==null){clearTimeout(workspaceTimer);workspaceTimer=null}
-  if(activeRestoreId&&!restoringBackup&&!backupBusy&&!quiz)savePreferences();
+  // Retry explicit failed edits even before the first restore, including pagehide.
+  if(!restoringBackup&&!backupBusy&&(pendingFavorites.size||pendingStudySettings.size||(activeRestoreId&&!quiz)))savePreferences();
 }
 function flushStudyData(){
   flushWorkspaceSave();flushAutoBackup();
 }
 function scheduleWorkspaceSave(){
   scheduleAutoBackup();
-  if(!activeRestoreId||restoringBackup||backupBusy||quiz)return;
+  if(restoringBackup||backupBusy||quiz||(!activeRestoreId&&!pendingFavorites.size&&!pendingStudySettings.size))return;
   if(workspaceTimer!==null)clearTimeout(workspaceTimer);
   workspaceTimer=setTimeout(flushWorkspaceSave,250);
 }
@@ -742,8 +743,12 @@ function updateView(){
   practiceItemByKey=new Map(practiceItems.map(item=>[item.key,item]));
   // Render/detail and transport own their respective controls; no duplicate updates here.
   viewSelect.value=favoritesOnly?'favorites':view;
-  for(const [id,value] of [['workspaceMatrixTab','matrix'],['workspaceFavoriteTab','favorites']])$(id).setAttribute('aria-pressed',String(viewSelect.value===value));
-  $('workspaceListTab').dataset.active=String(viewSelect.value==='list');
+  for(const [id,value] of [['workspaceMatrixTab','matrix'],['workspaceFavoriteTab','favorites']]){
+    const node=$(id),pressed=String(viewSelect.value===value);
+    if(node.getAttribute('aria-pressed')!==pressed)node.setAttribute('aria-pressed',pressed);
+  }
+  const listTab=$('workspaceListTab'),active=String(viewSelect.value==='list');
+  if(listTab.dataset.active!==active)listTab.dataset.active=active;
   $('quizOpen').disabled=!practiceOrder.some(s=>tones.some(t=>!missingHuman.has(s.replace(/ü/g,'v')+t)));
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
