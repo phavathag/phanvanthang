@@ -1,5 +1,10 @@
 # Changelog
 
+## Pinyin - bảng màu chàm dịu (2026-12-15)
+- Phối nền trắng ngà, xanh chàm, xám xanh; thay hàng tiêu đề tối bằng nền chàm nhạt và chữ đậm.
+- Phân biệt ô trống, hàng xen kẽ, kết quả tìm kiếm và ô đang chọn; kiểm tra tỷ lệ tương phản các trạng thái chữ.
+- Giữ nguyên bố cục thích ứng, chức năng phát âm và dữ liệu.
+
 ## Pinyin - giao diện tương phản cao (2026-12-15)
 - Màu trung tính, chữ đậm, xanh dương cho lựa chọn; hàng đầu bảng navy, cột vận mẫu xám sáng.
 - Thu gọn tiêu đề và trình phát; vùng cuộn bảng thích ứng chiều cao màn hình.
