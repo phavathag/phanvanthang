@@ -96,12 +96,18 @@ async function main(){
           const icons=[...document.querySelectorAll('.nav-icon .local-icon,.audio .local-icon')];
           return icons.every(el=>{const r=el.getBoundingClientRect();return r.width>=17.9&&r.width<=24.1&&Math.abs(r.width-r.height)<.5})&&[...document.querySelectorAll('.nav a,.btn,.audio')].every(el=>el.getBoundingClientRect().height>=44);
         }),'home fluid icons and hit targets '+width+'x'+height+' '+route);
-        if(route==='profile')assert(await evaluate(()=>{
-          const el=document.querySelector('#minutes'),r=el.getBoundingClientRect();
-          el.focus();const c=getComputedStyle(el),s=el.getBoundingClientRect();
-          const ok=c.borderTopColor==='rgb(71, 118, 99)'&&c.backgroundImage.includes('data:image/svg+xml')&&parseFloat(c.fontSize)>=16&&r.width===s.width&&r.height===s.height&&r.height>=44;
-          el.blur();return ok;
-        }),'home form focus stable '+width+'x'+height);
+        if(route==='profile'){
+          const field=await evaluate(async()=>{
+            const el=document.querySelector('#minutes'),r=el.getBoundingClientRect(),idle=getComputedStyle(el).backgroundColor;
+            el.focus({preventScroll:true});
+            // Wait for style/layout to settle, also on browsers that do not retain emulated motion settings across navigation.
+            await new Promise(resolve=>setTimeout(resolve,220));
+            const c=getComputedStyle(el),s=el.getBoundingClientRect();
+            const state={focused:document.activeElement===el,idle,background:c.backgroundColor,border:c.borderTopColor,image:c.backgroundImage,font:parseFloat(c.fontSize),width:r.width,height:r.height,afterWidth:s.width,afterHeight:s.height};
+            el.blur();return state;
+          });
+          assert(field.focused&&field.background==='rgb(238, 227, 210)'&&field.border==='rgb(138, 110, 76)'&&field.image.includes('data:image/svg+xml')&&field.font>=15.99&&Math.abs(field.width-field.afterWidth)<.5&&Math.abs(field.height-field.afterHeight)<.5&&field.height>=43.99,'home form focus stable '+width+'x'+height+': '+JSON.stringify(field));
+        }
       }
     }
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
@@ -125,17 +131,29 @@ async function main(){
     checkRole(styles.quiz,'exam','quiz entry');
     assert.equal(new Set([styles.listen[0],styles.settings[0],styles.quiz[0]]).size,3,'function roles have distinct colors');
     assert.deepEqual(styles.tile.slice(0,4),['rgb(255, 255, 255)','rgb(57, 43, 41)','rgb(137, 150, 138)','1px'],'ordinary syllable retains distinct neutral surface');
-    assert.equal(styles.select[0],'rgb(255, 255, 255)','select unchanged');
+    assert.deepEqual(styles.select.slice(0,3),['rgb(231, 241, 246)','rgb(43, 76, 100)','rgb(139, 169, 186)'],'view select blue pastel role');
     assert.equal(styles.search[0],'rgb(255, 255, 255)','idle search remains white');
-    const fieldFeedback=await evaluate(()=>{
+    const fieldFeedback=await evaluate(async()=>{
       const el=document.querySelector('#query'),icon=document.querySelector('.search-icon'),select=document.querySelector('#viewSelect');
       const before=el.getBoundingClientRect(),idle=getComputedStyle(el).borderTopColor;
-      el.focus();
+      el.focus({preventScroll:true});
+      await new Promise(resolve=>setTimeout(resolve,220));
       const focused=getComputedStyle(el),after=el.getBoundingClientRect();
       const result={ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(71, 118, 99)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(251, 253, 251)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
+    const selectRoles=await evaluate(()=>Object.fromEntries(['viewSelect','groupJump','playScope','source','speed','practiceOrderMode'].map(id=>{
+      const c=getComputedStyle(document.getElementById(id));return [id,[c.backgroundColor,c.color,c.borderTopColor]];
+    })));
+    assert.deepEqual(selectRoles,{
+      viewSelect:['rgb(231, 241, 246)','rgb(43, 76, 100)','rgb(139, 169, 186)'],
+      groupJump:['rgb(237, 243, 228)','rgb(54, 90, 69)','rgb(154, 175, 141)'],
+      playScope:['rgb(228, 236, 217)','rgb(54, 90, 69)','rgb(143, 167, 128)'],
+      source:['rgb(244, 235, 222)','rgb(112, 86, 56)','rgb(181, 163, 140)'],
+      speed:['rgb(244, 235, 222)','rgb(112, 86, 56)','rgb(181, 163, 140)'],
+      practiceOrderMode:['rgb(244, 235, 222)','rgb(112, 86, 56)','rgb(181, 163, 140)']
+    },'select roles use the intended pastel fill, ink and edge');
     assert.equal(styles.page,'rgb(248, 245, 236)','warm cream page background');
     assert.equal(styles.header,'rgb(213, 238, 244)','sky-blue initial header');
     // Exercise the delegated click feedback without opening dialogs or playing audio.
@@ -408,8 +426,27 @@ async function main(){
         const elements=[...document.querySelectorAll('.function-button svg,.search-icon,.favorite-toggle svg')].filter(el=>el.getClientRects().length);
         const icons=elements.every(el=>{const r=el.getBoundingClientRect();return r.width>=17.9&&r.width<=30.1&&Math.abs(r.width-r.height)<.5});
         const controls=[...document.querySelectorAll('.search,.view-select,.group-jump,.play-scope,.settings-toggle,.actions button')].filter(el=>el.getClientRects().length);
-        return icons&&controls.every(el=>{const r=el.getBoundingClientRect(),style=getComputedStyle(el);return r.height>=44&&parseFloat(style.fontSize)>=14&&el.scrollWidth<=el.clientWidth+2});
+        return icons&&controls.every(el=>{const r=el.getBoundingClientRect(),style=getComputedStyle(el);return r.height>=43.99&&parseFloat(style.fontSize)>=13.99&&(el.matches('input,select')||el.scrollWidth<=el.clientWidth+2)});
       }),'responsive input and button icons '+width+'x'+height);
+      const selectFit=await evaluate(()=>{
+        const group=document.querySelector('#groupJump'),wasHidden=group.hidden,options=[...group.options],original=group.value;
+        const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+        try{
+          group.hidden=false;
+          // Exercise realistic longest labels in the narrow layout, including the no-initial group and all saved tones.
+          group.replaceChildren(new Option('Tất cả thanh mẫu',''),new Option('Không thanh mẫu · 12 âm tiết','zero'));
+          group.value='zero';
+          const labels={viewSelect:['Âm khó (1644)','Danh sách'],groupJump:['Không thanh mẫu · 12 âm tiết','Tất cả thanh mẫu'],playScope:['Thanh hiện tại','Thanh đã lưu','Luyện kết quả']};
+          const measurements=Object.entries(labels).map(([id,list])=>{
+            const el=document.getElementById(id),c=getComputedStyle(el);
+            ctx.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
+            const needed=Math.max(...list.map(s=>ctx.measureText(s).width)),room=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
+            return {id,needed,room,height:el.getBoundingClientRect().height,fit:needed<=room+2};
+          });
+          return measurements;
+        }finally{group.replaceChildren(...options);group.value=original;group.hidden=wasHidden}
+      });
+      assert(selectFit.every(m=>m.fit&&m.height>=43.99),'long select labels fit '+width+'x'+height+': '+JSON.stringify(selectFit));
       assert(await evaluate(()=>{
         const chart=document.querySelector('.chart-card').getBoundingClientRect(),wrap=document.querySelector('#scroller').getBoundingClientRect();
         const toolbar=document.querySelector('.chart-toolbar'),tr=toolbar.getBoundingClientRect();

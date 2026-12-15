@@ -62,13 +62,18 @@ body[data-section="profile"] .eyebrow{color:var(--settings-ink)}
 @media(max-width:700px) and (orientation:landscape) and (max-height:450px){.layout{padding-bottom:calc(84px + env(safe-area-inset-bottom))}.hero{padding:14px}.nav a{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.nav a,.btn,.audio,.choice,.progress span{transition:none}}
 
-/* UI-90: same responsive form and icon system as Pinyin, using local SVG only. */
+/* UI-91: consistent role-colored selects and responsive form controls. */
 @media screen {
   :root { --field-border:#aab6a8;--field-hover:#7d9385;--field-focus:#477663;--field-ring:#47766326;--field-active:#fbfdfb;--select-chevron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23665651%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E"); }
-  .input { min-height:44px; min-width:0; max-width:100%; padding:9px 12px; font-size:var(--type-ui); line-height:1.4; border:1px solid var(--field-border); border-radius:10px; background-color:#fff; caret-color:var(--action); box-shadow:inset 0 1px 2px #392b2908; transition:border-color 160ms ease,background-color 160ms ease,box-shadow 160ms ease; }
-  select.input { appearance:none;-webkit-appearance:none;padding-inline-end:30px;background-image:var(--select-chevron);background-repeat:no-repeat;background-position:right 9px center;background-size:16px 16px;cursor:pointer; }
+  select.input {
+    --field-fill:#f4ebde; --field-ink:#705638; --field-border:#b5a38c; --field-hover:#9c8566;
+    --field-focus:#8a6e4c; --field-ring:#8a6e4c29; --field-active:#eee3d2; --select-chevron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23705638%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
+  }
+  .input { min-height:44px; min-width:0; max-width:100%; padding:9px 12px; font-size:var(--type-ui); line-height:1.4; border:1px solid var(--field-border); border-radius:10px; background-color:var(--field-fill,#fff); color:var(--field-ink,var(--ink)); caret-color:var(--action); box-shadow:inset 0 1px 2px #392b2908; transition:border-color 160ms ease,background-color 160ms ease,box-shadow 160ms ease; }
+  select.input { appearance:none;-webkit-appearance:none;font-weight:600;padding-inline-end:30px;background-image:var(--select-chevron);background-repeat:no-repeat;background-position:right 9px center;background-size:16px 16px;cursor:pointer; }
   .input:focus:not(:disabled) { border-color:var(--field-focus);background-color:var(--field-active);box-shadow:0 0 0 3px var(--field-ring),inset 0 1px 2px #392b2908;outline:2px solid transparent;outline-offset:1px; }
   .input:disabled { opacity:.65;cursor:default; }
+  select.input option { background:#fff;color:var(--ink); }
   .field:has(input[type=checkbox]) { display:flex;align-items:center;gap:9px;min-height:44px; }
   .field input[type=checkbox] { width:1.125rem;height:1.125rem;flex:none;margin:0;accent-color:var(--action); }
   .nav-icon { display:grid;place-items:center;flex:none;width:calc(var(--icon-nav) + 4px);line-height:1; }
@@ -88,6 +93,9 @@ body[data-section="profile"] .eyebrow{color:var(--settings-ink)}
   .nav a { font-size:clamp(.6875rem,.64rem + .18vw,.8125rem);gap:3px;min-height:52px; }
   .nav-icon { width:calc(var(--icon-nav) + 2px); }
   .task-info small { font-size:var(--type-sm); }
+  .field:has(input[type=checkbox]) { align-items:flex-start; }
+  .field input[type=checkbox] { margin-top:.2em; }
+  .actions>* { flex:1 1 min(100%,9rem); }
 }
 @media screen and (max-width:700px) and (orientation:landscape) and (max-height:450px) {
   .nav a { min-height:44px;gap:2px; }

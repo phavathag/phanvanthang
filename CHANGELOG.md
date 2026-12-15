@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-91 - Phối màu select và cải thiện responsive
+- phối màu select theo vai trò: Kiểu hiển thị xanh lam pastel, Thanh mẫu xanh sage, Phạm vi nghe xanh lá, Cài đặt và mục tiêu học màu kem. Viền, chữ, mũi tên SVG nội bộ và vòng focus đồng bộ theo từng vai trò; ô tìm kiếm giữ nền trắng, danh sách option vẫn dùng native. Tăng chiều rộng tương đối của phạm vi nghe, nới cột trình phát desktop/landscape, bộ lọc xuống hàng khi vùng bảng ≤650px, cài đặt tự chia cột. Thêm kiểm thử màu select và nhãn dài ở 10 viewport. UI-90 Actions 49568177569: 10233 kiểm tra logic/cache đạt; Chromium không đạt focus mục tiêu ở 320×568. UI-91 bổ sung chờ ổn định style, đo sai số subpixel và xuất chẩn đoán focus; không bỏ kiểm tra. Chưa xác nhận nguyên nhân gốc hoặc kết quả CI UI-91 tại thời điểm commit. Giữ nguyên dữ liệu, logic, sao lưu, âm thanh, CSS in và màu bảng.
+
 ## UI-90 - Đồng bộ input, font và icon responsive
 - đồng bộ hệ font và icon co giãn trên trang học chính và Pinyin, giữ cỡ chữ nhập tối thiểu 16px, vùng chạm 44px; loa, sao và icon nút tăng trong giới hạn theo chiều rộng. Thêm phản hồi hover/focus không dịch chuyển, vòng focus dịu, mũi tên select SVG nhúng, trạng thái readonly/disabled, căn icon tìm kiếm/xóa và chữ nút; hỗ trợ giảm chuyển động và forced colors. Bộ lọc tự xuống hàng theo chiều rộng thực của bảng. Giữ nguyên bảng màu chức năng, thanh mẫu/vận mẫu, logic, dữ liệu, sao lưu, âm thanh và CSS in. Bổ sung kiểm thử focus, icon và vùng chạm trên 10 viewport; chưa chạy trình duyệt hoặc nghiệm thu thiết bị thật tại thời điểm commit. UI-89 Actions 49566452830 thành công.
 
