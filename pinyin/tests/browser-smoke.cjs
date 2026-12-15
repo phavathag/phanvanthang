@@ -127,7 +127,7 @@ async function main(){
     });
     assert(Object.values(copyright).every(Boolean),'copyright uses current local year, refreshes cached pages, and preserves source in settings: '+JSON.stringify(copyright));
     assert(await evaluate(()=>!document.querySelector('#prevSyllable,#nextSyllable,.syllable-step')),'manual previous/next arrows removed');
-    assert(await evaluate(()=>document.querySelector('#viewSelect').hidden&&document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#workspaceViews').querySelectorAll('button').length===2&&document.querySelector('#workspaceListTab select')===document.querySelector('#groupJump')),'visible tabs mirror initial list and native backing select');
+    assert(await evaluate(()=>document.querySelector('#viewSelect').hidden&&document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#workspaceViews').querySelectorAll('button').length===3&&document.querySelector('#workspaceListOpen').hidden&&!document.querySelector('#groupJump').hidden&&document.querySelector('#workspaceListTab select')===document.querySelector('#groupJump')),'visible tabs mirror initial list and native backing select');
     const styles=await evaluate(()=>{
       const read=s=>{const el=document.querySelector(s),c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]};
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
@@ -299,9 +299,14 @@ async function main(){
       const pulses=el=>el.getAnimations().filter(a=>a.id==='pvt-function-feedback');
       const choose=value=>{picker.value=value;picker.dispatchEvent(new Event('change',{bubbles:true}))};
       matrix.click();const first=pulses(matrix)[0];
+      const opener=document.querySelector('#workspaceListOpen');
+      const inactive=!opener.hidden&&!opener.disabled&&picker.hidden&&picker.disabled;
+      opener.focus();opener.click();
+      const entered=opener.hidden&&opener.disabled&&!picker.hidden&&!picker.disabled&&picker.value===''&&document.activeElement===picker&&document.querySelectorAll('#mobileMatches button[data-s]').length===411;
+      const enterPulse=pulses(tab).length===1;
       choose('n');const second=pulses(tab)[0];
       choose('m');const latest=pulses(tab);
-      return {matrix:!!first,filter:!!second,repeat:latest.length===1&&latest[0]!==second,
+      return {inactive,entered,enterPulse,matrix:!!first,filter:!!second,repeat:latest.length===1&&latest[0]!==second,
         previousCleared:pulses(matrix).length===0,innerOnly:latest[0]?.effect.getKeyframes().every(f=>!('transform' in f)&&f.boxShadow.includes('inset')),
         correct:tab.dataset.active==='true'&&picker.value==='m'&&[...document.querySelectorAll('#mobileMatches .syllable-group')].every(g=>g.dataset.initial==='m')&&document.querySelector('#player').hidden};
     });
@@ -326,13 +331,14 @@ async function main(){
           // On short stacked landscape, scroll the real control into the viewport.
           let r=rect(tab);
           if(r.top<0||r.bottom>innerHeight)tab.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
-          r=rect(tab);const p=rect(picker),q=rect(document.querySelector('#quizOpen'));
-          const fills=picker.parentElement===tab&&['left','right','top','bottom'].every(k=>Math.abs(r[k]-p[k])<=1)&&p.height>=43.99&&r.height>=43.99;
+          const control=picker.hidden?document.querySelector('#workspaceListOpen'):picker;
+          r=rect(tab);const p=rect(control),q=rect(document.querySelector('#quizOpen'));
+          const fills=control.parentElement===tab&&['left','right','top','bottom'].every(k=>Math.abs(r[k]-p[k])<=1)&&p.height>=43.99&&r.height>=43.99;
           const noOverlap=q.left>=r.right-1&&q.left>=p.right-1;
           const points=[[r.left+2,r.top+2],[r.right-2,r.top+2],[r.left+2,r.bottom-2],[r.right-2,r.bottom-2],[(r.left+r.right)/2,(r.top+r.bottom)/2]];
           const hitTargets=points.map(([x,y])=>{
             const el=document.elementFromPoint(x,y);
-            return {x,y,target:el?.id||el?.tagName||null,ok:el===picker};
+            return {x,y,target:el?.id||el?.tagName||null,ok:el===control};
           });
           const fit=[...document.querySelectorAll('.workspace-tab')].every(b=>b.scrollWidth<=b.clientWidth+2&&b.getBoundingClientRect().height>=43.99);
           const hit=hitTargets.every(t=>t.ok);
@@ -578,7 +584,7 @@ async function main(){
     await evaluate(()=>document.querySelector('#workspaceFavoriteTab').click());
     assert(await evaluate(()=>document.querySelector('#workspaceFavoriteTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#workspaceFavoriteTab').textContent===document.querySelector('#viewSelect').options[2].textContent),'favorite tab synchronizes mode and saved count');
     assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-key]')].map(b=>b.dataset.key)),['ma:3']);
-    assert(await evaluate(()=>{const f=document.querySelector('#groupJump');return !f.hidden&&!f.disabled&&f.value==='__list_inactive__'&&f.selectedOptions[0].disabled&&!f.selectedOptions[0].hidden&&document.querySelector('#workspaceListGroup').hidden}),'saved mode keeps the integrated picker available to enter a normal list');
+    assert(await evaluate(()=>{const f=document.querySelector('#groupJump'),o=document.querySelector('#workspaceListOpen');return f.hidden&&f.disabled&&f.value===''&&!o.hidden&&!o.disabled&&document.querySelector('#workspaceListGroup').hidden}),'saved mode exposes a direct all-initials List button instead of the picker');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='zzzzz';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'empty results hide player');
     await send('Page.reload');
@@ -600,8 +606,8 @@ async function main(){
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
     await until(()=>evaluate(()=>document.querySelector('#player').hidden&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (0)'&&document.querySelectorAll('#mobileMatches button[data-key]').length===0&&!document.querySelector('#undoFavorite')),'remove last saved tone without undo');
-    await filterGroup('');
-    assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#viewSelect').value==='list'&&document.querySelector('#workspaceFavoriteTab').textContent==='Âm khó (0)'),'list tab synchronizes mode after clearing last favorite');
+    await evaluate(()=>document.querySelector('#workspaceListOpen').click());
+    assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#viewSelect').value==='list'&&document.querySelector('#groupJump').value===''&&document.querySelectorAll('#mobileMatches button[data-s]').length===411&&document.querySelector('#workspaceFavoriteTab').textContent==='Âm khó (0)'),'one click from favorites opens all 411 syllables after clearing last favorite');
     await filterGroup('n');
     const focusContinuity=await evaluate(()=>{
       const list=document.querySelector('#mobileMatches'),query=document.querySelector('#query');
@@ -621,7 +627,22 @@ async function main(){
     assert(await evaluate(()=>document.querySelector('#groupJump option[value="n"]')===window.__listOption),'switching views preserves native option nodes');
     assert(await evaluate(()=>document.querySelector('#viewSelect').value==='matrix'&&document.querySelector('#workspaceMatrixTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#workspaceListTab').dataset.active==='false'),'matrix tab selects existing view');
     await until(()=>evaluate(()=>!document.querySelector('#chart').hidden&&document.querySelectorAll('#chart button[data-s]').length===411),'desktop matrix');
-    assert.deepEqual(await filterGroup('zh'),['zh'],'one picker choice enters filtered list directly from matrix');
+    const fromMatrix=await evaluate(()=>{
+      const opener=document.querySelector('#workspaceListOpen'),picker=document.querySelector('#groupJump'),q=document.querySelector('#query');
+      const inactive=!opener.hidden&&picker.hidden&&picker.disabled;
+      // A stale synthetic change from the inactive picker cannot switch views.
+      picker.value='zh';picker.dispatchEvent(new Event('change',{bubbles:true}));
+      const ignored=document.querySelector('#viewSelect').value==='matrix';
+      opener.click();
+      const full=picker.value===''&&document.querySelectorAll('#mobileMatches button[data-s]').length===411;
+      document.querySelector('#workspaceMatrixTab').click();q.value='ni';q.dispatchEvent(new Event('input',{bubbles:true}));
+      opener.click();
+      const searchKept=picker.value===''&&q.value==='ni'&&[...document.querySelectorAll('#mobileMatches button[data-s]')].every(el=>el.dataset.s.includes('ni'))&&document.querySelector('#empty').hidden;
+      q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));
+      return {inactive,ignored,full,searchKept};
+    });
+    assert(Object.values(fromMatrix).every(Boolean),'direct list entry resets group, ignores stale picker changes and retains search: '+JSON.stringify(fromMatrix));
+    assert.deepEqual(await filterGroup('zh'),['zh'],'active picker filters zh after direct list entry');
     assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#groupJump').value==='zh'&&document.querySelector('#groupJump option[value="n"]')===window.__listOption),'combined tab synchronizes list state without rebuilding native options');
     await evaluate(()=>{delete window.__listOption});
     await evaluate(()=>document.querySelector('#workspaceMatrixTab').click());

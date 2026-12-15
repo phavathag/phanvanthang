@@ -1,4 +1,4 @@
-/* pvt-release:ui-135 */
+/* pvt-release:ui-136 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -761,26 +761,33 @@ function refreshFavoriteDisplay(){
 // The filter choices come from the complete chart, not the already filtered results.
 function updateGroupJump(jump,view,saved,available,groups,current='',matchingGroups=groups){
   const active=view==='list'&&!saved;
-  jump.hidden=false;
-  jump.disabled=available.length===0;
-  // Keep the same native options across view changes; the last disabled entry is
-  // only selected while another view is active.
-  const inactive='__list_inactive__';
-  const choices=['',...available,inactive];
-  const label=i=>i===inactive?'Danh sách':i?(i==='∅'?'Không thanh mẫu':i)+' ('+(matchingGroups.get(i)?.length||0)+')':'Tất cả thanh mẫu';
+  if(jump.hidden===active)jump.hidden=!active;
+  const disabled=!active||available.length===0;
+  if(jump.disabled!==disabled)jump.disabled=disabled;
+  // Keep options intact across view switches; the inactive tab is a button.
+  const choices=['',...available];
+  const label=i=>i?(i==='∅'?'Không thanh mẫu':i)+' ('+(matchingGroups.get(i)?.length||0)+')':'Tất cả thanh mẫu';
   const oldChoices=Array.from(jump.options,o=>o.value);
   if(oldChoices.length!==choices.length||choices.some((i,n)=>i!==oldChoices[n])){
-    jump.replaceChildren(...choices.map(i=>{const option=new Option(label(i),i);option.disabled=i===inactive;return option}));
+    jump.replaceChildren(...choices.map(i=>new Option(label(i),i)));
   }else{
     for(const option of jump.options){const text=label(option.value);if(option.text!==text)option.text=text}
   }
-  const value=active&&available.includes(current)?current:active?'':inactive;
-  const placeholder=jump.options[jump.options.length-1];
-  if(placeholder.hidden!==active)placeholder.hidden=active;
+  const value=active&&available.includes(current)?current:'';
   if(jump.value!==value)jump.value=value;
   const filtered=active&&Boolean(value);
   if(jump.dataset.filtered!==String(filtered))jump.dataset.filtered=String(filtered);
   return filtered?value+' ('+(matchingGroups.get(value)?.length||0)+')':'';
+}
+// Exactly one keyboard/touch target occupies the List tab at a time.
+function updateListNavigation(opener,jump,view,saved,available,groups,current,matchingGroups,focused){
+  const active=view==='list'&&!saved;
+  const caption=updateGroupJump(jump,view,saved,available,groups,current,matchingGroups);
+  if(opener.hidden!==active)opener.hidden=active;
+  if(opener.disabled!==active)opener.disabled=active;
+  if(active&&focused===opener&&!jump.disabled)jump.focus({preventScroll:true});
+  else if(!active&&focused===jump)opener.focus({preventScroll:true});
+  return caption;
 }
 function updateListContent(list,available,groupItems){
   const key=view==='list'?JSON.stringify([favoritesOnly,practiceKeys]):null;
@@ -845,7 +852,7 @@ function updateView(){
   // The already grouped results are sufficient when no scope narrows them.
   const matchingGroups=!lastQuery?allInitialGroups:!favoritesOnly&&!initialFilter?groups:
     groupRows(filterPracticeRows(data,lastQuery,false,favorites,requested));
-  const groupCaption=updateGroupJump($('groupJump'),view,favoritesOnly,allInitialChoices,allInitialGroups,initialFilter,matchingGroups);
+  const groupCaption=updateListNavigation($('workspaceListOpen'),$('groupJump'),view,favoritesOnly,allInitialChoices,allInitialGroups,initialFilter,matchingGroups,document.activeElement);
   const caption=$('workspaceListGroup');
   if(caption.textContent!==groupCaption)caption.textContent=groupCaption;
   if(caption.hidden!==!groupCaption)caption.hidden=!groupCaption;
@@ -1674,7 +1681,7 @@ settingsScreen.addEventListener('cancel',e=>{e.preventDefault();setSettingsOpen(
 settingsScreen.addEventListener('close',()=>{if(!settingsScreen.open){settings.setAttribute('aria-expanded','false');rememberSettingsScreen(false)}});
 $('groupJump').onchange=()=>{
   const jump=$('groupJump');
-  if(!jump.disabled){
+  if(!jump.hidden&&!jump.disabled&&view==='list'&&!favoritesOnly){
     stopLearningFeedback();
     changeInitialFilter(jump.value);
     if($('workspaceListTab').dataset.active==='true')animateFunctionFeedback($('workspaceListTab'));
@@ -1742,7 +1749,7 @@ $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
 viewSelect.onchange=()=>{stopLearningFeedback();setView(viewSelect.value,true)};
 $('workspaceViews').addEventListener('click',e=>{
   const button=e.target.closest('button[data-view]');
-  if(!button||!['matrix','list','favorites'].includes(button.dataset.view))return;
+  if(!button||button.hidden||button.disabled||!['matrix','list','favorites'].includes(button.dataset.view))return;
   viewSelect.value=button.dataset.view;
   viewSelect.onchange();
 });
@@ -1776,7 +1783,7 @@ const visualFieldSelector='.search,select.control,.transfer-code';
 document.addEventListener('focusin',e=>{if(e.target.matches?.(visualFieldSelector))e.target.setAttribute('data-field-focused','')});
 document.addEventListener('focusout',e=>{if(e.target.matches?.(visualFieldSelector))e.target.removeAttribute('data-field-focused')});
 document.addEventListener('click',e=>{
-  const target=e.target.closest?.('button.function-button')||e.target.closest?.('button.workspace-tab');
+  const target=e.target.closest?.('button.function-button')||e.target.closest?.('button.workspace-tab')||e.target.closest?.('#workspaceListOpen')?.parentElement;
   if(target)animateFunctionFeedback(target);
 });
 function stopAllFeedback(){
