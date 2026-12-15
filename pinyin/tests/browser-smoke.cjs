@@ -274,6 +274,25 @@ async function main(){
     assert(await evaluate(()=>document.querySelector('#settingsPanel').matches(':modal')),'F5 after restore keeps settings open');
     assert(await evaluate(()=>JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1')).length>=2&&!!JSON.parse(localStorage.getItem('pvt-pinyin-preferences-v2')).recovery),'automatic history and internal safety snapshot survive reload');
     assert.equal(await evaluate(()=>localStorage.getItem('pvt-pinyin-manual-backup-v5')),manualRaw,'old manual backup is not deleted');
+    // The printed chart must ignore the current filtered list and hide every control.
+    await send('Emulation.setEmulatedMedia',{media:'print',features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    try{
+      const layout=await evaluate(()=>{
+        const hidden=s=>getComputedStyle(document.querySelector(s)).display==='none';
+        const table=document.querySelector('#chart'),cells=[...table.querySelectorAll('.print-syllable')];
+        return {visible:getComputedStyle(table).display==='table',count:cells.length,
+          allVisible:cells.every(c=>getComputedStyle(c).display==='block'),
+          rows:table.tBodies[0].rows.length,controlsHidden:['.nav','.practice','.chart-toolbar','.syllable-list','.footer','#settingsPanel','#quizDialog'].every(hidden),
+          noNote:!document.querySelector('.print-note')};
+      });
+      assert.deepEqual(layout,{visible:true,count:411,allVisible:true,rows:38,controlsHidden:true,noNote:true},'print exposes complete chart and hides all non-print content');
+      const printed=await send('Page.printToPDF',{preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+      const pages=Buffer.from(printed.data,'base64').toString('latin1').match(/\/Type\s*\/Page\b/g)||[];
+      assert.equal(pages.length,1,'complete chart fits on one A4 landscape PDF page');
+    }finally{
+      await send('Emulation.setEmulatedMedia',{media:'screen',features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    }
+    assert(await evaluate(()=>document.querySelector('#settingsPanel').matches(':modal')&&document.querySelector('#query').value==='ni'&&document.querySelector('#viewSelect').value==='list'),'printing leaves current workspace unchanged');
     // Restore a neutral matrix state so the independent offline test starts unselected.
     const idle={...backupV4,preferences:{...backupV4.preferences,source:'human',speed:'1'},
       state:{...backupV4.state,selected:null,tone:1,view:'matrix',normalView:'matrix',initialFilter:'',query:'',playScope:'all',practiceOrder:'ordered'}};
@@ -319,7 +338,7 @@ async function main(){
     await evaluate(()=>document.querySelector('#settingsClose').click());
     await until(()=>evaluate(()=>!document.querySelector('#transferOutput').value&&document.querySelector('#transferSendResult').hidden),'closing settings clears transient transfer code');
     assert.deepEqual(errors,[],'no uncaught exceptions after offline transfer');
-    console.log('Chromium smoke: startup, search, audio, favorites, F5, filters, navigation, automatic backups, QR/code transfer, cached range, concurrent downloads and offline replay passed');
+    console.log('Chromium smoke: startup, search, audio, favorites, F5, filters, navigation, automatic backups, QR/code transfer, one-page A4 print, cached range, concurrent downloads and offline replay passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();

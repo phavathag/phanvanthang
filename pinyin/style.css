@@ -1,4 +1,4 @@
-/* pvt-release:ui-70 */
+/* pvt-release:ui-71 */
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #263247; background: #f8f7f3; color-scheme: light;
@@ -383,34 +383,33 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .quiz-answers .quiz-wrong { background:#fae1e2; border-color:#b35a63; color:#8d303a; opacity:1; }
 #quizFeedback { min-height:2.8em; font-size:14px; }
 @media print { .quiz-dialog,.settings-screen,.settings-screen::backdrop { display:none!important; } }
-.print-note,.print-syllable { display: none; }
+.print-syllable { display: none; }
 /* Print the complete chart on one A4 landscape sheet. */
-@page { size: A4 landscape; margin: 8mm; }
+@page { size: A4 landscape; margin: 10mm; }
 @media print {
   :root,body { background: #fff !important; color: #263247; font-family: Arial, "Segoe UI", sans-serif; }
-  body { display: block; width: auto; height: auto; min-height: 0; margin: 0; }
+  body { display: block; width: auto; height: auto; min-height: 0; margin: 0; padding: 0; overflow: visible; }
   .nav,.practice,.chart-toolbar,.syllable-list,.footer,#empty { display: none !important; }
   .topbar,.header-inner,main,.chart-card,.chart-wrap {
     display: block; width: auto; max-width: none; height: auto; min-height: 0; max-height: none;
-    margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+    margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; outline: 0; overflow: visible;
   }
-  h1 { margin: 0 0 2.5mm; font-size: 15pt; line-height: 1.2; text-align: center; font-weight: 700; letter-spacing: .02em; }
+  h1 { margin: 0 0 4mm; font-size: 17pt; line-height: 1.12; text-align: center; font-weight: 700; letter-spacing: .02em; color: #263247; }
   #chart {
     display: table !important; width: 100%; min-width: 0; table-layout: fixed;
     border-collapse: collapse; border-spacing: 0; font-size: 9pt; line-height: 1.15;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
-  .print-note { display: block; margin: 1.5mm 0 0; padding: 0; text-align: right; color: #536175; font: 400 8pt/1.2 Arial, "Segoe UI", sans-serif; white-space: nowrap; break-inside: avoid; }
   #chart thead { display: table-header-group; }
   #chart tr { break-inside: avoid; page-break-inside: avoid; }
   #chart th,#chart td {
-    height: 4.35mm; padding: 0 .25mm; border: .35pt solid #bcc6d4;
+    height: 4.45mm; padding: 0 .25mm; border: .35pt solid #bcc6d4;
     text-align: center; vertical-align: middle; white-space: nowrap;
   }
   #chart thead th,#chart tbody th {
     position: static; color: #344675; background: #e3e9f5; font-size: 9pt; font-weight: 700;
   }
-  #chart thead th { height: 7mm; }
+  #chart thead th { height: 7.2mm; }
   #chart thead th:first-child { width: 21mm; font-size: 7.5pt; line-height: 1.15; }
   #chart tbody th { background: #edf0f6; }
   #chart tbody th small { display: inline; margin-left: .7mm; font-size: 6.5pt; }

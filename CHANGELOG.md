@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - tinh gọn bản in A4 (2026-12-15)
+- UI-71: bỏ dòng tác giả trong bản in, chỉ giữ tiêu đề và bảng 411 âm tiết; lề 10 mm, tăng khoảng cách tiêu đề và cân chiều cao hàng, không in bộ điều khiển. Thêm hướng dẫn tắt header/footer trình duyệt. Kiểm thử Chromium in PDF một trang và giữ nguyên trạng thái học. Không đổi sao lưu tự động, QR/mã, dữ liệu hoặc giao diện học ngoài dấu phiên bản.
+
 ## Pinyin - sửa lỗi tồn đọng và tối ưu luồng lưu/chuyển dữ liệu (2026-12-15)
 - UI-70: sửa lỗi focus/pageshow gọi hàm sao lưu đã xóa; sửa kiểm thử CSS phân biệt nút bật/tắt. Dùng chung một vùng thông báo chuyển thiết bị và hàm xác thực snapshot; giảm cấp phát CRC-32, dùng lại lịch sử đã kiểm tra, bỏ metadata mốc không còn dùng, tách debounce ghi workspace 250 ms khỏi sao lưu 1,2 s (flush cả hai khi rời trang). Ngăn thay thế khi tab khác ghi trong lúc xác nhận, dừng lượt phát cũ sau lần phục hồi từ tab khác. Không cho nhập mã còn thiếu QR, xóa mã gửi cũ khi tạo thất bại hoặc đóng Cài đặt, dừng camera khi rời trang. Không khôi phục nút sao lưu/JSON; giữ dữ liệu cũ, 10 mốc tự động, QR/mã, giao diện và cache audio.
 
