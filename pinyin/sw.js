@@ -1,10 +1,10 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const SHELL_CACHE='pvt-pinyin-shell-ui-22';
+const SHELL_CACHE='pvt-pinyin-shell-ui-23';
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
-const CORE=['index.html','style.css?v=ui-22','data.js?v=ui-22','app.js?v=ui-22'];
+const CORE=['index.html','style.css?v=ui-23','data.js?v=ui-23','app.js?v=ui-23'];
 const VERSIONED=new Set(CORE.map(asset));
 const LEGACY=new Set(['style.css','data.js','app.js','offline.js','sw.js']);
 
@@ -35,7 +35,7 @@ async function shell(request,url,relative,page){
     if(!response.ok)return saved||legacy||response;
     if(page){
       // Never replace an offline shell with HTML that refers to a different version.
-      if((await response.clone().text()).includes('app.js?v=ui-22'))await save(cache,key,response);
+      if((await response.clone().text()).includes('app.js?v=ui-23'))await save(cache,key,response);
     }else if(VERSIONED.has(key)&&isFile(response))await save(cache,key,response);
     return response;
   }catch(error){if(saved||legacy)return saved||legacy;throw error}

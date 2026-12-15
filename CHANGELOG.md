@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - điều hướng luyện âm (2026-12-15)
+- UI-23: thêm nút chuyển âm tiết trước/sau cạnh âm đang luyện và chỉ số vị trí; đi theo nhóm thanh mẫu và phạm vi tìm kiếm, không vòng lặp ở đầu/cuối. Khi chuyển, giữ thanh điệu, phát âm mới và cuộn bảng tới ô tương ứng. Bổ sung dấu trạng thái phiên nghe trên thanh đang chọn và dành hai dòng cho thông báo mobile.
+- Đồng bộ shell ui-23, giữ cache âm thanh. Kiểm tra cú pháp và logic trên dữ liệu thật; chưa nghiệm thu trình duyệt tích hợp.
+
 ## Pinyin - điều hướng nhanh trên mobile (2026-12-15)
 - Giao diện UI-22: thu gọn tùy chọn giọng đọc, tốc độ và in trên mobile (mặc định đóng, desktop vẫn hiện); thêm chọn nhanh nhóm thanh mẫu trong danh sách, chỉ hiện nhóm có kết quả; danh sách tự cuộn tới kết quả tìm kiếm ưu tiên và Enter chuyển focus tới kết quả. Không sửa dữ liệu, logic phát âm, màu chủ đạo hoặc CSS bản in.
 - Đồng bộ shell ui-22, giữ cache audio. Kiểm tra mô phỏng Chromium 8 kích thước; chưa nghiệm thu bản triển khai.

@@ -42,7 +42,7 @@ const toneGrid=$('toneGrid');
 let previousSelection=null,renderedSyllable=null;
 const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
 let view = compactScreen.matches ? 'list' : 'matrix', manualView = false;
-let lastQuery = null, foundRows = data;
+let lastQuery = null, foundRows = data, practiceOrder = [];
 
 let searchTarget=null;
 function findSearchTarget(q){
@@ -59,6 +59,10 @@ function jumpToMatch(focus=false){
   if(!target||$('chart').hidden)return null;
   // Keep typing focus while filtering. Transfer focus only on explicit Enter.
   if(focus)target.button.focus({preventScroll:true});
+  scrollMatrixTo(target);
+  return target;
+}
+function scrollMatrixTo(target){
   // Scroll only the matrix viewport, accounting for sticky headers on both axes.
   const scroller=$('scroller'),rect=scroller.getBoundingClientRect();
   const cell=target.cell.getBoundingClientRect();
@@ -70,7 +74,6 @@ function jumpToMatch(focus=false){
   const top=scroller.scrollTop+cell.top-rect.top-scroller.clientTop-headerHeight-(height-cell.height)/2;
   scroller.scrollLeft=Math.max(0,Math.min(left,scroller.scrollWidth-scroller.clientWidth));
   scroller.scrollTop=Math.max(0,Math.min(top,scroller.scrollHeight-scroller.clientHeight));
-  return target;
 }
 
 function scrollListTo(target,offset=0){
@@ -89,7 +92,57 @@ function jumpListMatch(focus=false){
   scrollListTo(button,header.getBoundingClientRect().height+6);
 }
 
+// Use the same group order as the list in both display modes.
+function buildPracticeOrder(rows){
+  const groups=new Map();
+  for(const r of rows){
+    if(!groups.has(r[0]))groups.set(r[0],[]);
+    groups.get(r[0]).push(r[2]);
+  }
+  return initials.flatMap(i=>groups.get(i)||[]);
+}
+function navigationState(order,current){
+  const index=order.indexOf(current);
+  return {index,previous:index>0?order[index-1]:null,next:index+1<order.length?order[index+1]:null};
+}
+function updateSyllableNav(){
+  const {index,previous,next}=navigationState(practiceOrder,selected);
+  const counter=$('syllablePosition');
+  counter.textContent=(index<0?'—':index+1)+' / '+practiceOrder.length;
+  counter.setAttribute('aria-label',index<0?'Âm tiết đang chọn không nằm trong '+practiceOrder.length+' kết quả':'Âm tiết '+(index+1)+' trên '+practiceOrder.length);
+  for(const [id,target,label] of [['prevSyllable',previous,'Âm tiết trước'],['nextSyllable',next,'Âm tiết sau']]){
+    const b=$(id);
+    b.disabled=!target;
+    b.setAttribute('aria-label',target?label+': '+target:label);
+  }
+}
+function revealSyllable(s){
+  if(view==='matrix'){
+    const target=cellByKey.get(norm(s));
+    if(target&&!$('chart').hidden)scrollMatrixTo(target);
+  }else{
+    const button=Array.from($('mobileMatches').querySelectorAll('button[data-s]')).find(b=>b.dataset.s===s);
+    if(button){
+      const header=button.closest('.syllable-group').querySelector('.group-title');
+      scrollListTo(button,header.getBoundingClientRect().height+6);
+    }
+  }
+}
+function stepSyllable(direction){
+  const {previous,next}=navigationState(practiceOrder,selected);
+  const target=direction<0?previous:next;
+  if(!target)return;
+  // Update selection immediately so rapid repeated taps cannot repeat a stale target.
+  cancel();
+  selected=target;
+  updateDetail();
+  revealSyllable(target);
+  play([[target,tone]]);
+}
+
 function updateView(){
+  practiceOrder=buildPracticeOrder(foundRows);
+  updateSyllableNav();
   viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   $('chartHint').textContent=lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
@@ -146,6 +199,7 @@ function render(){
 
 function updateDetail(){
   const r=byS.get(selected);
+  updateSyllableNav();
   $('large').textContent=mark(selected,tone);
   $('decomp').textContent=(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]);
   // Rebuild tone buttons only when the syllable changes, retaining keyboard focus on tone changes.
@@ -178,6 +232,7 @@ const icons={
   repeat:'<path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 function updatePlaybackButtons(){
+  $('player').dataset.playback=session?.state||'idle';
   for(const [id,kind,defaultIcon,label] of [['allTones','all','play','Nghe toàn bộ'],['repeat','single','repeat','Nghe lại']]){
     const b=$(id),state=session&&session.kind===kind?session.state:'idle';
     if(b.dataset.state===state)continue;
@@ -415,6 +470,8 @@ toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');
   if(b)play([[selected,Number(b.dataset.tone)]]);
 });
+$('prevSyllable').onclick=()=>stepSyllable(-1);
+$('nextSyllable').onclick=()=>stepSyllable(1);
 $('allTones').onclick=()=>toggle('all');
 $('repeat').onclick=()=>toggle('single');
 $('source').onchange=()=>{cancel();status('Đã đổi giọng đọc.')};
