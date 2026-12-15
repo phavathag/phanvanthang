@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - bỏ bộ đếm vị trí (2026-12-15)
+- UI-43: bỏ bộ đếm vị trí dạng 54 / 411 khỏi trình phát, xóa HTML/JS/CSS tương ứng. Giữ ngôi sao Âm khó, nút trước/sau, bộ đếm tiến độ phiên luyện và bài kiểm tra, dữ liệu 411 âm tiết. 9924 kiểm tra hồi quy logic/mô phỏng đạt; chưa nghiệm thu trực quan trên thiết bị thật.
+
 ## Pinyin - ẩn trình phát trước khi chọn âm (2026-12-15)
 - UI-42: khi tải trang không tự chọn âm mặc định hoặc âm đã học gần nhất; ẩn toàn bộ trình phát và trạng thái ban đầu trong HTML và JS. Tìm kiếm, đổi kiểu xem/Âm khó trước lần chọn đầu không tự mở trình phát; chọn âm hoặc Enter phát kết quả mới mở. Không tô âm/thanh khi chưa chọn. Khi không có kết quả, bỏ lựa chọn và ẩn trình phát; xóa tìm kiếm không tự chọn lại. Lưu riêng vị trí học gần nhất trong schema v2 để bảo toàn sao lưu; phục hồi không tự chọn âm. Dành thêm diện tích danh sách trên màn hình thấp và ngang lúc chưa chọn. Giữ kho âm thanh, âm khó, bài kiểm tra, Tùy chọn, icon offline và CSS in.
 - Đồng bộ shell ui-42; 9921 kiểm tra logic/controller mô phỏng đạt.

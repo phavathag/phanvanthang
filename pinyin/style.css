@@ -1,4 +1,4 @@
-/* pvt-release:ui-42 */
+/* pvt-release:ui-43 */
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #263247; background: #f8f7f3; color-scheme: light;
@@ -209,7 +209,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .current .step { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid #c5cfe4; border-radius:9px; color:var(--accent-dark); background:var(--pale); }
 .step svg { width:21px; height:21px; }
 .current .step:disabled { color:#8690a0; background:#f4f5f7; border-color:var(--line); }
-.syllable-position { display:block; color:var(--muted); font-size:11px; line-height:1.3; margin-top:4px; font-variant-numeric:tabular-nums; }
 .tones button { position:relative; }
 .local-icon { display:inline-block; width:18px; height:18px; vertical-align:middle; flex-shrink:0; }
 .nav .local-icon,.clear .local-icon { width:22px; height:22px; }
@@ -251,7 +250,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
   .current-text { display:flex; justify-content:center; align-items:baseline; flex-wrap:wrap; gap:2px 8px; }
   .current-text strong { font-size:28px; }
-  .syllable-position { margin-top:0; }
   .syllable-step { gap:5px; }
 }
 @media screen and (max-width:350px) {
@@ -297,7 +295,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Saved difficult syllables; SVG is embedded in the HTML. */
 .selection-meta { display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; }
-.selection-meta .syllable-position { margin:0; }
 .favorite-toggle { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid transparent; border-radius:8px; color:var(--muted); background:transparent; }
 /* Favorite state colors only the star, never the button or the tone grid. */
 .favorite-toggle[aria-pressed="true"] svg { color:var(--selected-border); fill:currentColor; }

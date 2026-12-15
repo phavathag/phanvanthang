@@ -116,6 +116,17 @@ function runRegression(app,dataCode,html,sw){
   controls.set(null,true);controls.updatePlaybackButtons();
   check(controls.$('playScope').value==='group'&&controls.$('playScope').options[2].textContent==='Ôn âm khó','preferred scope restored');
   check(!html.includes('id="favoriteFilter"')&&!html.includes('id="chartHint"')&&html.includes('value="favorites"'),'no redundant filter or count');
+  check(!html.includes('id="syllablePosition"')&&!app.includes("$('syllablePosition')"),'position counter removed');
+  const navRig=new Function(`
+    const practiceKeys=['ma:3','ni:2'],practiceItemByKey=new Map([['ma:3',{label:'mǎ'}],['ni:2',{label:'ní'}]]);
+    let key='ma:3';
+    const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{disabled:false,setAttribute(k,v){this[k]=v}});return nodes.get(id)};
+    function currentItemKey(){return key}
+    ${take('function navigationState(','function revealSyllable(')}
+    return {updateSyllableNav,$,select(k){key=k;updateSyllableNav()}};
+  `)();
+  navRig.select('ma:3');check(navRig.$('prevSyllable').disabled&&!navRig.$('nextSyllable').disabled&&navRig.$('nextSyllable')['aria-label']==='Âm sau: ní','first saved navigation without counter');
+  navRig.select('ni:2');check(!navRig.$('prevSyllable').disabled&&navRig.$('nextSyllable').disabled,'last saved navigation without counter');
   // Actual render, detail, and first-click playback, using a minimal DOM and fake audio.
   const startupRig=new Function('data','byS',`
     const tones=[1,2,3,4],missingHuman=new Set(),favorites=new Set(['ma:3','ni:2']);

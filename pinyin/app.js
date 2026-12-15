@@ -1,4 +1,4 @@
-/* pvt-release:ui-42 */
+/* pvt-release:ui-43 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -272,10 +272,7 @@ function navigationState(order,current){
   return {index,previous:index>0?order[index-1]:null,next:index+1<order.length?order[index+1]:null};
 }
 function updateSyllableNav(){
-  const {index,previous,next}=navigationState(practiceKeys,currentItemKey());
-  const counter=$('syllablePosition');
-  counter.textContent=(index<0?'—':index+1)+' / '+practiceKeys.length;
-  counter.setAttribute('aria-label',index<0?'Âm đang chọn không nằm trong '+practiceKeys.length+' kết quả':'Âm '+(index+1)+' trên '+practiceKeys.length);
+  const {previous,next}=navigationState(practiceKeys,currentItemKey());
   for(const [id,key,label] of [['prevSyllable',previous,'Âm trước'],['nextSyllable',next,'Âm sau']]){
     const b=$(id),item=practiceItemByKey.get(key);
     b.disabled=!item;

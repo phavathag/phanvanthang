@@ -35,3 +35,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-40: đơn giản hóa trình phát và tùy chọn, xóa điều khiển trùng, kiểm thử hồi quy phát và kiểm tra nghe; cần nghiệm thu trực quan trên thiết bị thật.
 - UI-41: một hộp chọn nội dung, giảm điều khiển dư, đồng bộ phạm vi phát và tìm chính xác, bảo vệ shell khi cập nhật; còn nghiệm thu trình duyệt.
 - UI-42: ẩn trình phát tới khi chọn âm, không chọn mặc định, bảo toàn dữ liệu học; cần nghiệm thu trực quan.
+- UI-43: bỏ bộ đếm vị trí, giữ điều hướng; cần nghiệm thu trực quan.
