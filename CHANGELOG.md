@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - đơn giản hóa giao diện và trình phát (2026-12-15)
+- UI-40: gộp Nghe lại/Nghe toàn bộ/Luyện liên tục thành một trình phát: chọn phạm vi, Nghe/Tạm dừng/Tiếp tục và Dừng. Chạm lại thanh đang phát riêng để tạm dừng/tiếp tục, chạm thanh khác phát riêng. Tùy chọn đóng mặc định trên mọi màn hình, chứa giọng, tốc độ, thứ tự luyện, in, sao lưu/phục hồi; bỏ nút Trộn riêng. Gộp Bảng/Danh sách thành một lựa chọn, ẩn khi ôn Âm khó. Bỏ logic và CSS điều khiển cũ, bỏ nhãn gom thanh trong Bảng vốn không dùng sau UI-36. Sửa kiểm tra nghe: phát lại lỗi trước khi trả lời phải nghe thành công lại; cập nhật âm khó từ tab khác không hủy bản thu kiểm tra đang phát. Giữ dữ liệu âm khó v2, sao lưu v1/v2, audio cache, 411 âm tiết, icon nội bộ và bản in.
+- Đồng bộ shell ui-40; 9897 kiểm tra logic/controller mô phỏng đạt, chưa nghiệm thu trình duyệt thật.
+
 ## Pinyin - kiểm tra nhận biết thanh điệu (2026-12-15)
 - UI-39: thêm Kiểm tra thanh điệu với tối đa 10 tổ hợp không trùng từ âm tiết đang hiển thị, thử cả bốn thanh bằng bản thu người thật có sẵn (không giới hạn thanh đã lưu, loại bốn mẫu yo chưa có). Chỉ chấm sau khi nghe thành công, không tự phát, không đổi âm đang luyện; kết quả trong phiên, có thể chủ động thêm đúng tổ hợp trả lời sai vào Âm khó. Hủy âm kiểm tra khi đóng hoặc ẩn trang. Sửa luyện chỉ theo số thanh 1–4 để dùng toàn bộ phạm vi đang hiển thị; khi bỏ số/dấu thanh trong truy vấn thường, trở về thanh 1. Thêm pinyin/tests/regression.cjs kiểm tra mã thật và controller mô phỏng, chạy bằng Node không cài thư viện. Giữ kho âm thanh, localStorage/JSON v2, icon offline và bản in.
 - Đồng bộ shell ui-39; 4544 assertion đạt trong môi trường JavaScript, chưa nghiệm thu trực quan hoặc nghe thật.

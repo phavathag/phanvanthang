@@ -39,7 +39,7 @@ const favorites=new Set(restored.favorites);
 let favoritesOnly=false;
 // Keep failed local changes until a later write succeeds; merge only those edits.
 const pendingFavorites=new Map();
-let undoFavoriteKey=null,shufflePractice=false,quiz=null;
+let undoFavoriteKey=null,quiz=null;
 let selected=restored.syllable||'ma',tone=1,ctx=null,cached=new Map(),session=null,lastSaved='';
 function currentPreferences(){
   return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:selected,favorites:[...favorites]},byS);
@@ -167,7 +167,7 @@ function buildChart(){
 }
 const cells=buildChart();
 const cellByKey=new Map(cells.map(c=>[c.key,c]));
-const viewButtons=[...document.querySelectorAll('[data-view]')];
+const viewSelect=$('viewSelect');
 const toneGrid=$('toneGrid');
 let previousSelection=null,previousListKey=null,renderedSyllable=null;
 const listButtons=new Map();
@@ -316,38 +316,28 @@ function buildGroupSequence(order,rowsByS,current,query,saved=null){
   const chosenTones=requested!==null?[requested]:tones;
   return scope.flatMap(s=>(saved?savedTonesFor(s,saved,requested):chosenTones).map(t=>[s,t]));
 }
-function updateGroupControls(){
-  const running=session?.kind==='group';
-  const b=$('groupPlay'),stop=$('groupStop');
-  const label=running?(session.state==='paused'?'Tiếp tục':'Tạm dừng'):(lastQuery?'Luyện kết quả':favoritesOnly?'Ôn âm khó':'Luyện nhóm');
-  if(b.textContent!==label)b.textContent=label;
-  b.dataset.state=running?session.state:'idle';
-  b.disabled=!running&&!practiceOrder.length;
-  const initial=byS.get(selected)?.[0];
-  b.setAttribute('aria-label',running?label+' luyện liên tục':lastQuery?'Luyện liên tục các kết quả tìm kiếm':favoritesOnly?'Luyện liên tục các âm khó đã đánh dấu':'Luyện liên tục nhóm '+(initial==='∅'?'không thanh mẫu':initial));
-  stop.hidden=!running;
-  const shuffle=$('shufflePractice');
-  shuffle.disabled=running||!practiceOrder.length;
-  shuffle.setAttribute('aria-pressed',String(shufflePractice));
-  shuffle.title=shufflePractice?'Đang bật trộn thứ tự':'Bật trộn thứ tự luyện nghe';
-  $('quizOpen').disabled=!practiceOrder.length;
-}
-function toggleShuffle(){
-  if(session?.kind==='group'||!practiceOrder.length)return;
-  shufflePractice=!shufflePractice;
-  updateGroupControls();
-  if(!session)status(shufflePractice?'Đã bật trộn thứ tự cho lượt luyện tiếp theo.':'Đã trở về luyện theo thứ tự.');
-}
-function toggleGroup(){
-  if(session?.kind==='group'){
-    if(session.state==='playing')pause();else resume();
-    return;
+function buildPlaybackSequence(mode,order,rowsByS,current,currentTone,query,saved=null,shuffle=false){
+  if(!order.includes(current))return [];
+  if(mode==='group'){
+    const seq=buildGroupSequence(order,rowsByS,current,query,saved);
+    return shuffle?shuffledSequence(seq):seq;
   }
-  const query=$('query').value,requested=parseQuery(query).tone;
-  if(requested===0||requested===5){neutralNotice();return}
-  const seq=buildGroupSequence(practiceOrder,byS,selected,query,favoritesOnly?favorites:null);
-  if(!seq.length){status('Không có âm tiết để luyện.',true);return}
-  play(shufflePractice?shuffledSequence(seq):seq,'group');
+  const permitted=saved?savedTonesFor(current,saved,parseQuery(query).tone):tones;
+  if(mode==='all')return permitted.map(t=>[current,t]);
+  if(mode==='single'&&permitted.includes(currentTone))return [[current,currentTone]];
+  return [];
+}
+function updatePracticeControls(){
+  const active=session&&session.kind!=='quiz',available=practiceOrder.includes(selected);
+  const scope=$('playScope');
+  const {key,tone:requested}=parseQuery($('query').value);
+  const allLabel=favoritesOnly?'Thanh đã lưu':'Bốn thanh';
+  const groupLabel=favoritesOnly?'Ôn âm khó':key||requested!==null?'Luyện kết quả':'Luyện nhóm';
+  scope.options[1].textContent=allLabel;
+  scope.options[2].textContent=groupLabel;
+  scope.disabled=Boolean(active)||!available;
+  $('practiceOrderMode').disabled=session?.kind==='group';
+  $('quizOpen').disabled=!practiceOrder.some(s=>tones.some(t=>!missingHuman.has(s.replace(/ü/g,'v')+t)));
 }
 
 // A saved item is a syllable-tone pair, never an entire syllable.
@@ -396,7 +386,7 @@ function undoFavoriteRemoval(){
   if(!session)status(saved?'Đã khôi phục âm khó vừa bỏ.':'Đã khôi phục trong phiên này; hãy sao lưu dữ liệu.',!saved);
 }
 function refreshFavoriteDisplay(){
-  if(favoritesOnly){if(session)cancel();render(true)}
+  if(favoritesOnly){if(session&&session.kind!=='quiz')cancel();render(true)}
   else updateFavoriteControls();
 }
 function toggleFavoriteFilter(){
@@ -419,9 +409,10 @@ function updateView(){
   practiceKeys=practiceItems.map(item=>item.key);
   practiceItemByKey=new Map(practiceItems.map(item=>[item.key,item]));
   updateSyllableNav();
-  updateGroupControls();
+  updatePracticeControls();
   updateFavoriteControls();
-  viewButtons.forEach(b=>{b.disabled=favoritesOnly&&b.dataset.view==='matrix';b.setAttribute('aria-pressed',String(b.dataset.view===view))});
+  viewSelect.value=view;
+  viewSelect.hidden=favoritesOnly;
   $('chartHint').textContent=favoritesOnly?(practiceItems.length===favorites.size?practiceItems.length:practiceItems.length+' / '+favorites.size)+' âm khó':lastQuery?foundRows.length+' kết quả':view==='matrix'?'Cuộn ngang, dọc':foundRows.length+' âm tiết';
   $('chart').hidden=view!=='matrix'||foundRows.length===0;
   const list=$('mobileMatches');
@@ -471,7 +462,7 @@ function render(force=false){
   $('clearQuery').hidden=value.length===0;
   const inputChanged=value!==lastInput,wasFiltering=Boolean(lastQuery),previousTone=parseQuery(lastInput||'').tone;
   if(force!==true&&!inputChanged)return;
-  if(inputChanged&&session){cancel();status('Đã dừng phát vì thay đổi tìm kiếm.')}
+  if(inputChanged&&session&&session.kind!=='quiz'){cancel();status('Đã dừng phát vì thay đổi tìm kiếm.')}
   lastInput=value;
   lastQuery=q;
   foundRows=data.filter(r=>matchesScope(r[2],q,favoritesOnly,favorites,requested));
@@ -482,16 +473,8 @@ function render(force=false){
     cell.classList.toggle('hit',Boolean(q)&&hit);
     cell.classList.toggle('dim',!hit);
     button.disabled=!hit;
-    // Keep the matrix's original print text; only the interactive label changes.
-    const syllable=cell.dataset.cell;
-    const savedLabels=favoritesOnly&&hit?savedTonesFor(syllable,favorites,requested).map(t=>mark(syllable,t)):[];
-    const label=savedLabels.length?savedLabels.join(' · '):syllable;
-    if(button.textContent!==label)button.textContent=label;
-    button.title='Nghe '+label;
-    button.setAttribute('aria-label','Nghe '+label);
-    button.toggleAttribute('data-saved-label',savedLabels.length>0);
   }
-  if(session&&(!included.has(selected)||!allowedTones(selected).includes(tone)||favoritesOnly&&session.kind==='all')){cancel();status('Đã dừng phát vì thay đổi phạm vi ôn tập.')}
+  if(session&&session.kind!=='quiz'&&(!included.has(selected)||!allowedTones(selected).includes(tone)||favoritesOnly&&session.kind==='all')){cancel();status('Đã dừng phát vì thay đổi phạm vi ôn tập.')}
   const next=chooseVisibleSelection(selected,visible,findSearchTarget(q)?.cell.dataset.cell);
   const changed=next!==selected;
   if(changed){selected=next;tone=queryToneForResult(value,selected)??1}
@@ -534,7 +517,7 @@ function updateDetail(){
     if(matrixSelection)savePreferences();
   }
   syncListSelection();
-  updateGroupControls();
+  updatePracticeControls();
   updateFavoriteControls();
 }
 function status(s,err=false){
@@ -546,25 +529,24 @@ function status(s,err=false){
 
 const icons={
   play:'<path d="M7 4.5 20 12 7 19.5Z" fill="currentColor"/>',
-  pause:'<rect x="6" y="4" width="4.5" height="16" rx="1" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1" fill="currentColor"/>',
-  repeat:'<path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+  pause:'<rect x="6" y="4" width="4.5" height="16" rx="1" fill="currentColor"/><rect x="13.5" y="4" width="4.5" height="16" rx="1" fill="currentColor"/>'
 };
 function updatePlaybackButtons(){
   $('player').dataset.playback=session?.kind==='quiz'?'idle':session?.state==='paused'?'paused':session?.audible?'playing':session?'loading':'idle';
   const progress=$('practiceProgress');
   progress.hidden=session?.kind!=='group';
   if(!progress.hidden){progress.max=session.total;progress.value=session.completed}
-  updateGroupControls();
-  for(const [id,kind,defaultIcon,label] of [['allTones','all','play',favoritesOnly?'Nghe âm khó':'Nghe toàn bộ'],['repeat','single','repeat','Nghe lại']]){
-    const b=$(id),state=session&&session.kind===kind?session.state:'idle';
-    b.disabled=!practiceOrder.includes(selected);
-    if(b.dataset.state===state&&b.dataset.label===label)continue;
-    b.dataset.label=label;
-    const icon=state==='playing'?'pause':state==='paused'?'play':defaultIcon;
-    const text=state==='playing'?'Tạm dừng':state==='paused'?'Tiếp tục':label;
+  updatePracticeControls();
+  const active=session&&session.kind!=='quiz',state=active?session.state:'idle';
+  const b=$('playControl');
+  b.disabled=!active&&!practiceOrder.includes(selected);
+  $('stopControl').disabled=!active;
+  if(b.dataset.state!==state){
+    const icon=state==='playing'?'pause':'play';
+    const label=state==='playing'?'Tạm dừng':state==='paused'?'Tiếp tục':'Nghe';
     b.dataset.state=state;
-    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg><span>'+text+'</span>';
-    b.setAttribute('aria-label',state==='idle'?(kind==='all'?(favoritesOnly?'Nghe các thanh đã đánh dấu':'Nghe toàn bộ 4 thanh'):'Nghe lại âm tiết'):text+' phát âm');
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg><span>'+label+'</span>';
+    b.setAttribute('aria-label',label+' phát âm');
   }
 }
 function live(s){return session===s}
@@ -854,7 +836,7 @@ async function playQuizQuestion(){
   if(!q||q.busy||q.index>=q.items.length)return;
   const [syllable,t]=q.items[q.index];
   cancel();
-  q.busy=true;renderQuiz();
+  q.busy=true;if(!q.answered)q.heard=false;renderQuiz();
   const s={kind:'quiz',state:'playing',audible:false,clip:null,clipLabel:'Đang phát bản thu người thật…',waiters:[]};
   session=s;updatePlaybackButtons();quizAudioMessage('Đang chuẩn bị âm thanh…');
   let ok=false;
@@ -862,7 +844,7 @@ async function playQuizQuestion(){
   catch(_){ok=false}
   const finished=live(s);
   if(finished){session=null;updatePlaybackButtons()}
-  if(quiz!==q)return;
+  if(quiz!==q||!$('quizDialog').open)return;
   q.busy=false;
   if(ok&&finished){q.heard=true;quizAudioMessage('Đã phát xong.')}
   else quizAudioMessage('Chưa nghe được đầy đủ. Hãy bấm nghe lại.',true);
@@ -894,13 +876,23 @@ function endToneQuiz(){
   status('Đã đóng bài kiểm tra thanh điệu.');
 }
 
-function toggle(kind){
-  if(session&&session.kind===kind){
+function togglePlayback(){
+  if(quiz)return;
+  if(session){
     if(session.state==='playing')pause();else resume();
     return;
   }
-  const s=selected;
-  play(kind==='all'?allowedTones(s).map(t=>[s,t]):[[s,tone]],kind);
+  const mode=$('playScope').value,query=$('query').value;
+  const requested=parseQuery(query).tone;
+  if(mode==='group'&&(requested===0||requested===5)){neutralNotice();return}
+  const seq=buildPlaybackSequence(mode,practiceOrder,byS,selected,tone,query,favoritesOnly?favorites:null,$('practiceOrderMode').value==='shuffle');
+  if(seq.length)play(seq,mode);else status('Không có âm tiết phù hợp để nghe.',true);
+}
+function selectTone(t){
+  if(quiz||!allowedTones(selected).includes(t)||!practiceOrder.includes(selected))return;
+  if(session?.kind==='single'&&tone===t){
+    if(session.state==='playing')pause();else resume();
+  }else play([[selected,t]]);
 }
 
 $('source').value=restored.source;
@@ -909,7 +901,7 @@ const settings=$('settingsToggle');
 settings.onclick=()=>{
   const expanded=settings.getAttribute('aria-expanded')!=='true';
   settings.setAttribute('aria-expanded',String(expanded));
-  settings.textContent=expanded?'Thu gọn':'Tùy chọn';
+  $('settingsPanel').hidden=!expanded;
 };
 $('groupJump').onchange=()=>{
   const jump=$('groupJump'),initial=jump.value;
@@ -931,13 +923,12 @@ $('scroller').addEventListener('click',e=>{
 });
 toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');
-  if(b&&!b.disabled)play([[selected,Number(b.dataset.tone)]]);
+  if(b&&!b.disabled)selectTone(Number(b.dataset.tone));
 });
 $('prevSyllable').onclick=()=>stepSyllable(-1);
 $('nextSyllable').onclick=()=>stepSyllable(1);
-$('allTones').onclick=()=>toggle('all');
-$('repeat').onclick=()=>toggle('single');
-$('groupPlay').onclick=toggleGroup;
+$('playControl').onclick=togglePlayback;
+$('stopControl').onclick=()=>{if(session&&session.kind!=='quiz'){cancel();status('Đã dừng phát âm.')}};
 $('quizOpen').onclick=startToneQuiz;
 $('quizListen').onclick=playQuizQuestion;
 $('quizAnswers').addEventListener('click',e=>{const b=e.target.closest('button[data-answer]');if(b&&!b.disabled)answerToneQuiz(Number(b.dataset.answer))});
@@ -945,17 +936,16 @@ $('quizNext').onclick=nextToneQuiz;
 $('quizSaveMissed').onclick=saveMissedQuizTones;
 $('quizClose').onclick=()=>$('quizDialog').close();
 $('quizDialog').addEventListener('close',endToneQuiz);
-$('shufflePractice').onclick=toggleShuffle;
+$('quizDialog').addEventListener('cancel',e=>{e.preventDefault();$('quizDialog').close()});
 $('favoriteToggle').onclick=toggleFavorite;
 $('favoriteFilter').onclick=toggleFavoriteFilter;
 $('undoFavorite').onclick=undoFavoriteRemoval;
-$('groupStop').onclick=()=>{cancel();status('Đã dừng luyện liên tục.')};
 $('source').onchange=()=>{cancel();savePreferences();status('Đã đổi giọng đọc.')};
 $('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));savePreferences()};
 $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
-viewButtons.forEach(b=>b.onclick=()=>setView(b.dataset.view,true));
+viewSelect.onchange=()=>setView(viewSelect.value,true);
 const onScreenChange=()=>{if(!manualView){const next=compactScreen.matches?'list':'matrix';if(favoritesOnly)normalView=next;else setView(next)}};
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);

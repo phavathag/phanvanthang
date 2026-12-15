@@ -12,9 +12,10 @@ function runRegression(app,dataCode,html,sw){
   const accents=app.match(/const accents=\{[^\n]+\};/)[0];
   const helper=take('const favoriteKey=','function sanitizePreferences(');
   const parser=take('const toneMarks=','function allowedTones(');
-  const group=take('function shuffledSequence(','function updateGroupControls(');
-  const quizCode=take('function buildToneQuiz(','function toggle(kind)');
-  const logic=new Function(accents+'const tones=[1,2,3,4];'+helper+parser+group+quizCode+'return {mark,queryToneForResult,buildGroupSequence,buildToneQuiz,recordQuizAnswer};')();
+  const group=take('function shuffledSequence(','function updatePracticeControls(');
+  const playbackCode=take('function togglePlayback()',"$('source').value=restored.source;");
+  const quizCode=take('function buildToneQuiz(','function togglePlayback()');
+  const logic=new Function(accents+'const tones=[1,2,3,4];'+helper+parser+group+quizCode+'return {mark,queryToneForResult,buildGroupSequence,buildPlaybackSequence,buildToneQuiz,recordQuizAnswer};')();
   let count=0;
   const check=(ok,label)=>{if(!ok)throw Error(label);count++};
   new Function(app);new Function(sw);
@@ -38,6 +39,39 @@ function runRegression(app,dataCode,html,sw){
     const seq=logic.buildGroupSequence(order,byS,'ma',String(t));
     check(seq.length===411&&seq.every(x=>x[1]===t),'tone-only query covers visible list');
   }
+  for(const s of order){
+    for(let t=1;t<=4;t++){
+      check(JSON.stringify(logic.buildPlaybackSequence('single',order,byS,s,t,'',null))===JSON.stringify([[s,t]]),'single exact tone');
+      const saved=new Set([s+':'+t]);
+      check(JSON.stringify(logic.buildPlaybackSequence('all',[s],byS,s,t,'',saved))===JSON.stringify([[s,t]]),'all honors saved scope');
+      check(logic.buildPlaybackSequence('single',[s],byS,s,t%4+1,'',saved).length===0,'disallow unsaved tone');
+    }
+    check(logic.buildPlaybackSequence('all',order,byS,s,1,'',null).length===4,'all four tones');
+  }
+  check(logic.buildPlaybackSequence('single',[],byS,'ma',1,'',null).length===0,'no results');
+  const a=logic.buildPlaybackSequence('group',order,byS,'ma',1,'3',null,true);
+  check(a.length===411&&a.every(x=>x[1]===3)&&new Set(a.map(pairKey)).size===411,'shuffled tone scope');
+  const transport=new Function(`
+    const nodes=new Map(),$=id=>{if(!nodes.has(id))nodes.set(id,{value:id==='playScope'?'all':'ordered'});return nodes.get(id)};
+    let session=null,quiz=null,selected='ma',tone=3,favoritesOnly=false;
+    const practiceOrder=['ma'],byS=new Map(),favorites=new Set(),events=[];
+    function parseQuery(){return {tone:null}}
+    function allowedTones(){return [1,2,3,4]}
+    function buildPlaybackSequence(mode,order,byS,s,t){return mode==='all'?[[s,1],[s,2],[s,3],[s,4]]:[[s,t]]}
+    function play(seq,kind='single'){events.push([kind,seq]);tone=seq[0][1];session={kind,state:'playing'}}
+    function pause(){session.state='paused'}
+    function resume(){session.state='playing'}
+    function status(){}function neutralNotice(){}
+    ${playbackCode}
+    return {togglePlayback,selectTone,events,state:()=>session?.state,clear(){session=null},mode(v){$('playScope').value=v}};
+  `)();
+  transport.togglePlayback();check(transport.events[0][0]==='all','unified all playback');
+  transport.togglePlayback();check(transport.state()==='paused','unified pause');
+  transport.togglePlayback();check(transport.state()==='playing'&&transport.events.length===1,'unified resume without restart');
+  transport.selectTone(3);check(transport.events.at(-1)[0]==='single'&&transport.events.at(-1)[1][0][1]===3,'tone tap interrupts queue');
+  transport.selectTone(3);check(transport.state()==='paused','same tone tap pauses');
+  transport.selectTone(3);check(transport.state()==='playing','same tone tap resumes');
+  transport.clear();transport.mode('group');transport.togglePlayback();check(transport.events.at(-1)[0]==='group','unified group mode');
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;
@@ -60,7 +94,7 @@ function runRegression(app,dataCode,html,sw){
     const $=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
     const answers=tones.map(t=>Object.assign(make(),{dataset:{answer:String(t)}}));
     $('quizAnswers').querySelectorAll=()=>answers;
-    $('quizDialog').showModal=()=>{open=true};
+    $('quizDialog').showModal=()=>{open=true;$('quizDialog').open=true};
     function shuffledSequence(seq){return seq.slice()}
     function mark(s,t){return s+t}
     function cancel(){const old=session;session=null;if(old&&resolver){const r=resolver;resolver=null;r(false)}}
@@ -79,6 +113,9 @@ function runRegression(app,dataCode,html,sw){
     check(controller.answers.every(b=>b.disabled),'failed audio cannot score');
     task=controller.playQuizQuestion();controller.finish(true);await task;
     check(controller.answers.every(b=>!b.disabled),'successful audio unlocks answers');
+    task=controller.playQuizQuestion();controller.finish(false);await task;
+    check(controller.answers.every(b=>b.disabled),'failed replay invalidates hearing');
+    task=controller.playQuizQuestion();controller.finish(true);await task;
     const expected=controller.current().quiz.items[0][1];
     controller.answerToneQuiz(expected%4+1);
     check(controller.current().quiz.missed.has('ma:'+expected),'missed pair tracked');

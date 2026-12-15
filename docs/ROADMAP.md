@@ -32,3 +32,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-37: giữ các thay đổi Âm khó chưa ghi được vào localStorage và gộp chúng khi đọc dữ liệu từ tab khác; xóa hàng đợi sau khi lưu thành công. Thêm Hoàn tác cho lần bỏ đánh dấu gần nhất trong phiên; sao lưu đọc danh sách mới nhất; cập nhật kiểu xem khi xoay màn hình trong chế độ Âm khó. Giữ schema v2, âm thanh và CSS in. Kiểm tra cú pháp và mô phỏng lỗi lưu; chưa kiểm tra trình duyệt thật.
 - UI-38: trộn lượt luyện, hỗ trợ nhập riêng số thanh, tăng độ bền đồng bộ âm khó; cần nghiệm thu trình duyệt/thiết bị thật.
 - UI-39: kiểm tra nhận biết thanh, thêm âm sai theo yêu cầu, bộ kiểm thử hồi quy Node; còn nghiệm thu trình duyệt/âm thanh và tích hợp CI.
+- UI-40: đơn giản hóa trình phát và tùy chọn, xóa điều khiển trùng, kiểm thử hồi quy phát và kiểm tra nghe; cần nghiệm thu trực quan trên thiết bị thật.
