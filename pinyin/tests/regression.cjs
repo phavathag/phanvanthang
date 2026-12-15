@@ -195,6 +195,54 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(controls.$('practiceProgress').value===5,'processed queue reaches full progress despite skipped clips');
   controls.set(null,true);controls.updatePlaybackButtons();
   check(controls.$('playScope').value==='group'&&controls.$('playScope').options[2].textContent==='Ôn âm khó','preferred scope restored');
+  let disabledWrites=0;
+  for(const id of ['playScope','practiceOrderMode']){
+    const node=controls.$(id);let disabled=node.disabled;
+    Object.defineProperty(node,'disabled',{get(){return disabled},set(v){disabledWrites++;disabled=v}});
+  }
+  controls.updatePlaybackButtons();
+  check(disabledWrites===0,'unchanged playback state does not rewrite disabled controls');
+  controls.set({kind:'group',state:'playing',total:5,completed:0,failed:0},true);controls.updatePlaybackButtons();
+  check(disabledWrites===2&&controls.$('playScope').disabled&&controls.$('practiceOrderMode').disabled,'changed playback state disables both controls exactly once');
+  controls.updatePlaybackButtons();
+  check(disabledWrites===2,'repeated group progress does not rewrite disabled controls');
+  controls.set(null,true);controls.updatePlaybackButtons();
+  check(disabledWrites===4&&!controls.$('playScope').disabled&&!controls.$('practiceOrderMode').disabled,'idle restores both controls exactly once');
+  const scrollRig=new Function(`
+    let x=40,y=60,cellX=220,cellY=160,listY=200;const events=[];
+    const read=(key,v)=>{events.push('read:'+key);return v};
+    const scroller={
+      get scrollLeft(){return read('left',x)},set scrollLeft(v){events.push('write:left');x=v},
+      get scrollTop(){return read('top',y)},set scrollTop(v){events.push('write:top');y=v},
+      get clientWidth(){return read('width',300)},get clientHeight(){return read('height',200)},
+      get clientLeft(){return read('borderX',2)},get clientTop(){return read('borderY',3)},
+      get scrollWidth(){return read('scrollWidth',900)},get scrollHeight(){return read('scrollHeight',700)},
+      getBoundingClientRect(){return read('viewport',{left:20,top:10})}
+    };
+    const chart={tHead:{getBoundingClientRect(){return read('header',{height:25})}}};
+    const target={cell:{getBoundingClientRect(){return read('cell',{left:cellX+40-x,top:cellY+60-y,width:50,height:30})},
+      parentElement:{querySelector(){return {getBoundingClientRect(){return read('sticky',{width:40})}}}}}};
+    const list={getBoundingClientRect(){return read('list',{top:listY+60-y})}};
+    const $=id=>id==='scroller'?scroller:chart;
+    ${take('function scrollMatrixTo(','function jumpListMatch(')}
+    return {matrix(){events.length=0;scrollMatrixTo(target);return {x,y,events:[...events]}},
+      list(offset){events.length=0;scrollListTo(list,offset);return {x,y,events:[...events]}},
+      cellAt(a,b){cellX=a;cellY=b},listAt(v){listY=v}};
+  `)();
+  let scrolled=scrollRig.matrix();
+  check(scrolled.x===93&&scrolled.y===109.5,'matrix centers cell within viewport excluding sticky headers and borders');
+  check(scrolled.events.slice(-2).join()==='write:left,write:top'&&scrolled.events.filter(e=>e==='read:width').length===1,'matrix reads both axes before either write and reads client width once');
+  check(!scrollRig.matrix().events.some(e=>e.startsWith('write:')),'already centered matrix cell does not rewrite scroll');
+  scrollRig.cellAt(2000,-1000);scrolled=scrollRig.matrix();
+  check(scrolled.x===600&&scrolled.y===0,'matrix clamps both axes at scroll boundaries');
+  check(!scrollRig.matrix().events.some(e=>e.startsWith('write:')),'matrix at boundary does not repeat scroll writes');
+  scrolled=scrollRig.list(25);
+  check(scrolled.y===222&&scrolled.x===600&&scrolled.events.at(-1)==='write:top','list scroll honors sticky offset and leaves horizontal position unchanged');
+  check(!scrollRig.list(25).events.some(e=>e.startsWith('write:')),'list already aligned does not rewrite scroll');
+  scrollRig.listAt(3000);
+  check(scrollRig.list(25).y===500&&!scrollRig.list(25).events.some(e=>e.startsWith('write:')),'list clamps to bottom and avoids redundant write');
+  scrollRig.listAt(-3000);
+  check(scrollRig.list(25).y===0&&!scrollRig.list(25).events.some(e=>e.startsWith('write:')),'list clamps to top and avoids redundant write');
   check(!html.includes('id="favoriteFilter"')&&!html.includes('id="chartHint"')&&html.includes('value="favorites"'),'no redundant filter or count');
   check(!html.includes('id="stopControl"')&&!app.includes('stopControl'),'stop button and JS removed');
   check(!html.includes('id="syllablePosition"')&&!app.includes("$('syllablePosition')"),'position counter removed');

@@ -1,4 +1,4 @@
-/* pvt-release:ui-133 */
+/* pvt-release:ui-134 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -558,17 +558,23 @@ function scrollMatrixTo(target){
   const cell=target.cell.getBoundingClientRect();
   const headerHeight=$('chart').tHead?.getBoundingClientRect().height||0;
   const headerWidth=target.cell.parentElement.querySelector('th')?.getBoundingClientRect().width||0;
-  const width=Math.max(1,scroller.clientWidth-headerWidth);
-  const height=Math.max(1,scroller.clientHeight-headerHeight);
-  const left=scroller.scrollLeft+cell.left-rect.left-scroller.clientLeft-headerWidth-(width-cell.width)/2;
-  const top=scroller.scrollTop+cell.top-rect.top-scroller.clientTop-headerHeight-(height-cell.height)/2;
-  scroller.scrollLeft=Math.max(0,Math.min(left,scroller.scrollWidth-scroller.clientWidth));
-  scroller.scrollTop=Math.max(0,Math.min(top,scroller.scrollHeight-scroller.clientHeight));
+  // Read geometry for both axes before writing either scroll position.
+  const {scrollLeft,scrollTop,clientWidth,clientHeight,clientLeft,clientTop,scrollWidth,scrollHeight}=scroller;
+  const width=Math.max(1,clientWidth-headerWidth);
+  const height=Math.max(1,clientHeight-headerHeight);
+  const left=scrollLeft+cell.left-rect.left-clientLeft-headerWidth-(width-cell.width)/2;
+  const top=scrollTop+cell.top-rect.top-clientTop-headerHeight-(height-cell.height)/2;
+  const nextLeft=Math.max(0,Math.min(left,scrollWidth-clientWidth));
+  const nextTop=Math.max(0,Math.min(top,scrollHeight-clientHeight));
+  if(Math.abs(nextLeft-scrollLeft)>=0.5)scroller.scrollLeft=nextLeft;
+  if(Math.abs(nextTop-scrollTop)>=0.5)scroller.scrollTop=nextTop;
 }
 
 function scrollListTo(target,offset=0){
-  const scroller=$('scroller');
-  scroller.scrollTop+=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top-scroller.clientTop-offset;
+  const scroller=$('scroller'),{scrollTop,clientTop,scrollHeight,clientHeight}=scroller;
+  const top=scrollTop+target.getBoundingClientRect().top-scroller.getBoundingClientRect().top-clientTop-offset;
+  const next=Math.max(0,Math.min(top,scrollHeight-clientHeight));
+  if(Math.abs(next-scrollTop)>=0.5)scroller.scrollTop=next;
 }
 function jumpListMatch(focus=false){
   const target=view==='list'&&lastQuery?findSearchTarget(lastQuery):null;
@@ -688,8 +694,10 @@ function updatePracticeControls(){
   if(scope.options[2].textContent!==groupLabel)scope.options[2].textContent=groupLabel;
   const mode=active?session.kind:preferredPlayScope;
   if(scope.value!==mode)scope.value=mode;
-  scope.disabled=Boolean(active&&session.state==='playing')||!available;
-  $('practiceOrderMode').disabled=backupBusy||session?.kind==='group';
+  const scopeDisabled=Boolean(active&&session.state==='playing')||!available;
+  if(scope.disabled!==scopeDisabled)scope.disabled=scopeDisabled;
+  const orderMode=$('practiceOrderMode'),orderDisabled=backupBusy||session?.kind==='group';
+  if(orderMode.disabled!==orderDisabled)orderMode.disabled=orderDisabled;
 }
 
 // A saved item is a syllable-tone pair, never an entire syllable.
@@ -815,18 +823,20 @@ function updateView(){
   practiceKeys=keys;
   practiceItemByKey=byKey;
   // Render/detail and transport own their respective controls; no duplicate updates here.
-  viewSelect.value=favoritesOnly?'favorites':view;
+  const viewValue=favoritesOnly?'favorites':view;
+  if(viewSelect.value!==viewValue)viewSelect.value=viewValue;
   for(const [id,value] of [['workspaceMatrixTab','matrix'],['workspaceFavoriteTab','favorites']]){
     const node=$(id),pressed=String(viewSelect.value===value);
     if(node.getAttribute('aria-pressed')!==pressed)node.setAttribute('aria-pressed',pressed);
   }
   const listTab=$('workspaceListTab'),active=String(viewSelect.value==='list');
   if(listTab.dataset.active!==active)listTab.dataset.active=active;
-  $('quizOpen').disabled=!practiceOrder.some(s=>tones.some(t=>!missingHuman.has(s.replace(/ü/g,'v')+t)));
-  $('chart').hidden=view!=='matrix'||foundRows.length===0;
-  const list=$('mobileMatches');
-  list.hidden=view!=='list'||foundRows.length===0;
-  const empty=$('empty'),noResults=foundRows.length===0;
+  const quizOpen=$('quizOpen'),quizDisabled=!practiceOrder.some(s=>tones.some(t=>!missingHuman.has(s.replace(/ü/g,'v')+t)));
+  if(quizOpen.disabled!==quizDisabled)quizOpen.disabled=quizDisabled;
+  const chart=$('chart'),list=$('mobileMatches'),empty=$('empty'),noResults=foundRows.length===0;
+  const chartHidden=view!=='matrix'||noResults,listHidden=view!=='list'||noResults;
+  if(chart.hidden!==chartHidden)chart.hidden=chartHidden;
+  if(list.hidden!==listHidden)list.hidden=listHidden;
   if(noResults){
     const message=favoritesOnly?(requested===0||requested===5?'Bảng hiện chỉ hỗ trợ bốn thanh chính. Hãy tìm thanh 1–4 để ôn âm khó.':favorites.size?'Không có âm khó phù hợp tìm kiếm.':'Chưa đánh dấu âm khó. Chọn âm tiết và bấm ngôi sao để lưu.'):initialFilter?'Không tìm thấy âm tiết trong nhóm đã chọn. Đổi thanh mẫu hoặc xóa tìm kiếm.':'Không tìm thấy âm tiết. Thử ma, ni hoặc lv.';
     if(empty.textContent!==message)empty.textContent=message;
@@ -838,15 +848,18 @@ function updateView(){
   const groupCaption=updateGroupJump($('groupJump'),view,favoritesOnly,allInitialChoices,allInitialGroups,initialFilter,matchingGroups);
   const caption=$('workspaceListGroup');
   if(caption.textContent!==groupCaption)caption.textContent=groupCaption;
-  caption.hidden=!groupCaption;
+  if(caption.hidden!==!groupCaption)caption.hidden=!groupCaption;
   const rebuilt=updateListContent(list,available,groupItems);
   // Keep the existing list nodes and scroll position when the visible keys do not change.
+  let resetScroll=false;
   if(view==='list'){
     jumpToMatch();
-    if(!jumpListMatch()&&rebuilt){$('scroller').scrollTop=0;$('scroller').scrollLeft=0}
-  }else if(!jumpToMatch()){
-    $('scroller').scrollTop=0;
-    $('scroller').scrollLeft=0;
+    resetScroll=!jumpListMatch()&&rebuilt;
+  }else resetScroll=!jumpToMatch();
+  if(resetScroll){
+    const scroller=$('scroller'),{scrollTop,scrollLeft}=scroller;
+    if(scrollTop!==0)scroller.scrollTop=0;
+    if(scrollLeft!==0)scroller.scrollLeft=0;
   }
 }
 function setView(next,explicit=false){
@@ -920,7 +933,8 @@ function remainingQueueAllowed(s,visible,allowed){
 }
 function render(force=false){
   const value=$('query').value,current=parseQuery(value),{key:q,tone:requested}=current;
-  $('clearQuery').hidden=value.length===0;
+  const clearQuery=$('clearQuery'),hideClear=value.length===0;
+  if(clearQuery.hidden!==hideClear)clearQuery.hidden=hideClear;
   const previous=lastInput===value?current:normalizeQuery(lastInput||''),previousTone=previous.tone,wasFiltering=Boolean(lastQuery);
   // Equivalent spelling/spacing (ma3, mǎ, MA 3) must not interrupt playback.
   const inputChanged=lastInput===null||q!==previous.key||requested!==previousTone;
@@ -991,8 +1005,9 @@ function updateDetail(){
   if(learningFeedback&&(learningFeedback.syllable!==selected||learningFeedback.tone!==tone))stopLearningFeedback();
   const r=byS.get(selected);
   const available=practiceOrder.includes(selected);
-  $('player').hidden=!available;
-  document.body.classList.toggle('has-selection',available);
+  const player=$('player');
+  if(player.hidden!==!available)player.hidden=!available;
+  if(document.body.classList.contains('has-selection')!==available)document.body.classList.toggle('has-selection',available);
   const large=$('large'),decomp=$('decomp');
   const label=available?mark(selected,tone):'',description=available?(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]):'';
   if(large.textContent!==label)large.textContent=label;
