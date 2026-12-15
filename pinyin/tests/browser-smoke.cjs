@@ -25,10 +25,13 @@ async function main(){
   const profile=await fs.mkdtemp(path.join(os.tmpdir(),'pinyin-browser-'));
   const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.mp3':'audio/mpeg'};
   let disconnected=false,blockedRequests=0;
+  const downloads=new Map();
   const server=createServer(async(req,res)=>{
     if(disconnected){blockedRequests++;res.destroy();return}
     try{
       const url=new URL(req.url,'http://127.0.0.1');
+      downloads.set(url.pathname,(downloads.get(url.pathname)||0)+1);
+      if(url.pathname==='/human-audio/cmn-ni3.mp3')await delay(180);
       const file=path.resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
       if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return}
       const body=await fs.readFile(file);
@@ -195,7 +198,19 @@ async function main(){
       return {status:r.status,range:r.headers.get('Content-Range'),length:(await r.arrayBuffer()).byteLength};
     });
     assert(range.status===206&&/^bytes 0-15\//.test(range.range)&&range.length===16,'cached MP3 serves a correct 16-byte range');
+    const beforeDownloads=downloads.get('/human-audio/cmn-ni3.mp3')||0;
+    const concurrent=await evaluate(async()=>{
+      const path='human-audio/cmn-ni3.mp3';
+      const cache=await caches.open('pvt-pinyin-offline-v1');
+      await cache.delete(new URL(path,location.href).href);
+      const results=await Promise.all([fetch(path,{headers:{Range:'bytes=0-7'}}),fetch(path,{headers:{Range:'bytes=8-15'}}),fetch(path)]);
+      return Promise.all(results.map(async r=>({status:r.status,length:(await r.arrayBuffer()).byteLength,range:r.headers.get('Content-Range')})));
+    });
+    assert(concurrent[0].status===206&&concurrent[0].length===8&&concurrent[1].status===206&&concurrent[1].length===8&&concurrent[2].status===200&&concurrent[2].length>16,'concurrent full and ranged audio responses are correct');
+    assert.equal(downloads.get('/human-audio/cmn-ni3.mp3')-beforeDownloads,1,'equivalent concurrent audio requests fetched once');
     disconnected=true;
+    // Use an unmanaged URL to prove server is unavailable, independent of shell cache policy.
+    assert(await evaluate(async()=>{try{await fetch('offline-proof.txt',{cache:'no-store'});return false}catch(_){return true}}),'uncached network probe fails');
     await send('Page.navigate',{url:origin+'/?offline-smoke=1'});
     await until(()=>evaluate(()=>location.search==='?offline-smoke=1'&&document.querySelectorAll('#chart button[data-s]').length===411&&document.querySelector('#player').hidden),'offline navigation restores app shell',30000);
     assert(blockedRequests>0,'network really unavailable');
@@ -204,7 +219,7 @@ async function main(){
     await evaluate(()=>{const source=document.querySelector('#source');source.value='offline';source.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#toneGrid button[data-tone="3"]').click()});
     await until(()=>evaluate(()=>document.querySelector('#status').textContent.includes('Đã phát giọng máy')&&document.querySelector('#player').dataset.playback==='idle'),'cached machine audio plays without server',40000);
     assert.deepEqual(errors,[],'uncaught browser exceptions');
-    console.log('Chromium smoke: startup, search, real human and machine media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering, navigation, cached range and offline replay passed');
+    console.log('Chromium smoke: startup, search, real human and machine media ended, favorite, saved list, empty results, reload, removal, desktop matrix, UI-51 colors, selective Listen button styling and bare star animation, exact initial filtering, navigation, cached range, concurrent downloads and offline replay passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();

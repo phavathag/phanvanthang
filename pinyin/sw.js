@@ -1,7 +1,7 @@
 'use strict';
 // Keep audio previously cached; version the app shell separately.
 const AUDIO_CACHE='pvt-pinyin-offline-v1';
-const RELEASE='ui-58',SHELL_PREFIX='pvt-pinyin-shell-';
+const RELEASE='ui-59',SHELL_PREFIX='pvt-pinyin-shell-';
 const SHELL_CACHE=SHELL_PREFIX+RELEASE;
 const ROOT=new URL(self.registration.scope);
 const asset=path=>new URL(path,ROOT).href;
@@ -74,18 +74,28 @@ async function shell(request,url,relative,page){
     }
     return fetch(request);
   }
-  if(!page&&saved&&request.cache!=='reload')return saved;
+  if(saved&&request.cache!=='reload'&&(!page||request.cache!=='no-cache'))return saved;
+  // A validated installed shell needs no network on ordinary navigation.
+  // Explicit revalidation may try the network, but cannot strand a cached page.
+  let timer,controller;
   try{
-    const response=await fetch(request,page?{cache:'no-cache'}:undefined);
+    if(page&&saved){
+      controller=new AbortController();
+      timer=setTimeout(()=>controller.abort(),3000);
+    }
+    const response=await fetch(request,page?{cache:'no-cache',...(controller?{signal:controller.signal}:{})}:undefined);
     if(!response.ok)return saved||response;
     if(!await matchesRelease(response,page)){
       // During a rolling deploy, stay on the complete installed release until
       // the browser activates the next worker. Never mix old HTML and new JS.
       return saved||new Response('Pinyin shell version mismatch',{status:503});
     }
+    // Validation has consumed a clone, so the complete body has arrived.
+    clearTimeout(timer);
     await save(cache,key,response);
     return response;
   }catch(error){if(saved)return saved;throw error}
+  finally{clearTimeout(timer)}
 }
 function byteRange(range,size){
   const m=/^bytes=(\d*)-(\d*)$/i.exec(range);
@@ -125,16 +135,35 @@ function validAudioResponse(response,url){
   return url.pathname.endsWith('.mp3')?mime.startsWith('audio/')||mime==='application/mp3':
     /^(?:application|text)\/(?:javascript|x-javascript|ecmascript)$/.test(mime);
 }
+// Share only equivalent full requests, never a partially consumed response.
+const audioInFlight=new Map();
+async function fetchFullAudio(request,url,cache,range){
+  const headers=new Headers(request.headers);
+  if(range){headers.delete('Range');headers.delete('If-Range')}
+  const fullRequest=range?new Request(request,{headers}):request;
+  const key=JSON.stringify([url.href,fullRequest.cache,fullRequest.mode,fullRequest.credentials,
+    fullRequest.redirect,fullRequest.integrity,[...headers]]);
+  let task=audioInFlight.get(key);
+  if(!task){
+    task=(async()=>{
+      const response=await fetch(fullRequest);
+      if(validAudioResponse(response,url))await save(cache,url.href,response);
+      return response;
+    })();
+    audioInFlight.set(key,task);
+    const clear=()=>{if(audioInFlight.get(key)===task)audioInFlight.delete(key)};
+    task.then(clear,clear);
+  }
+  return (await task).clone();
+}
 async function audio(request,url,range){
   const cache=await open(AUDIO_CACHE),saved=await match(cache,url.href);
   let full=validAudioResponse(saved,url)?saved:null;
-  if(!full||request.cache==='reload'){
+  if(!full||request.cache==='reload'||request.cache==='no-cache'){
     try{
-      const headers=new Headers(request.headers);
-      headers.delete('Range');headers.delete('If-Range');
-      const response=await fetch(range?new Request(request,{headers}):request);
-      if(validAudioResponse(response,url)){full=response;await save(cache,url.href,response)}
-      else if(!full)return range?fetch(request):response;
+      const response=await fetchFullAudio(request,url,cache,range);
+      if(validAudioResponse(response,url))full=response;
+      else if(!full)return range&&response.ok?fetch(request):response;
     }catch(error){if(!full)throw error}
   }
   return range&&ifRangeMatches(full,request.headers.get('If-Range'))?rangeResponse(full,range):full;
@@ -144,6 +173,7 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET'||url.origin!==ROOT.origin||!url.pathname.startsWith(ROOT.pathname))return;
   const relative=url.pathname.slice(ROOT.pathname.length),page=relative===''||relative==='index.html';
   if(/^(?:audio\/[a-z]+\.js|human-audio\/cmn-[a-z0-9_-]+\.mp3)$/.test(relative)){
+    if(request.cache==='no-store')return;
     const range=request.headers.get('Range');
     if(range&&(!/^human-audio\//.test(relative)||!/^bytes=(?:\d+-\d*|-\d+)$/i.test(range)))return;
     event.respondWith(audio(request,url,range));

@@ -51,3 +51,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-56: giảm cập nhật điều khiển dư, tối ưu kiểm tra hàng đợi, sửa điều hướng và animation sao; kiểm tra Chromium.
 - UI-57: giảm phân tích/lượt đọc storage, giới hạn chờ giọng máy và thêm kiểm tra browser cả hai nguồn âm.
 - UI-58: bảo vệ phiên bản shell, xử lý If-Range và kiểm thử ngắt mạng thực tế trên Chromium.
+- UI-59: cache-first shell, giới hạn revalidation khi có cache, gộp tải audio đồng thời và kiểm thử byte-range thực tế.

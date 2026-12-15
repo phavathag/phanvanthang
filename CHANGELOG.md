@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - tải trang và audio hiệu quả hơn (2026-12-15)
+- UI-59: điều hướng thông thường dùng HTML shell đã xác minh ngay từ cache; tải lại yêu cầu revalidation vẫn kiểm tra phiên bản và hủy chờ mạng sau 3 giây nếu có shell đã lưu. Service Worker tự kiểm tra bản cập nhật theo vòng đời trình duyệt; có thể cần thêm lượt tải trang sau khi worker mới kích hoạt. Gộp các yêu cầu tải audio toàn phần tương đương đang chạy (bỏ Range/If-Range khi lấy bản đầy đủ, khóa theo URL, headers và chế độ fetch), mỗi người nhận clone độc lập; lưu cache một lần, dọn pending khi thành công/lỗi, vẫn phát nếu ghi cache thất bại. Tôn trọng yêu cầu no-store, reload/no-cache; không trộn request khác header. Kiểm thử byte-range, lỗi quota/mạng, retry, deadline và Chromium tải đồng thời cùng MP3. UI-58 Actions run 49507235257 đã thành công, gồm reload mất mạng và hai nguồn âm thanh đã cache. Không đổi giao diện, logic ứng dụng, dữ liệu và bản in ngoài dấu phiên bản; không tải trước toàn bộ kho.
+- 10143 kiểm tra hồi quy logic/mô phỏng đạt.
+
 ## Pinyin - củng cố cache ngoại tuyến (2026-12-15)
 - UI-58: bảo vệ tab cũ khi cache shell bị dọn: chỉ nhận tệp CSS/JS từ mạng nếu marker đúng phiên bản yêu cầu, trả 503 nếu sai thay vì trộn bản; fallback mạng đã kiểm tra vẫn hoạt động nếu không liệt kê được cache. Các tệp cũ không có marker và không còn cache cần tải lại trang. Xử lý If-Range theo ETag mạnh hoặc ngày Last-Modified khớp, trả bản đầy đủ khi không khớp. Giữ cache audio cũ và toàn bộ logic ứng dụng, giao diện, dữ liệu, bản in ngoài dấu phiên bản. Bổ sung kiểm thử logic fallback phiên bản/If-Range và Chromium: đợi worker kiểm soát, kiểm tra Cache Storage, kiểm tra byte-range, ngắt máy chủ, tải lại trang và phát hai nguồn đã cache. UI-57 Actions run 49505852994 đã thành công. Không tuyên bố âm chưa tải sẽ phát offline.
 - 10126 kiểm tra hồi quy logic/mô phỏng đạt.

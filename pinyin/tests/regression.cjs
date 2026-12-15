@@ -632,7 +632,10 @@ function runRegression(app,dataCode,html,sw){
     // Exercise the actual service worker against fake cache/network responses.
     const workerRig=new Function('source','page','data',`
       const buckets=new Map(),events=new Map(),ROOT_URL='https://test.local/pinyin/';
-      let network=new Map(),offline=false,fetches=0,activated=false,claimed=false,keysFail=false;
+      let network=new Map(),offline=false,fetches=0,activated=false,claimed=false,keysFail=false,stall=false,serial=0;
+      const timers=new Map();
+      class AbortController{constructor(){this.signal={aborted:false,onabort:null}}abort(){this.signal.aborted=true;this.signal.onabort?.()}}
+      const setTimeout=(fn,ms)=>{timers.set(++serial,{fn,ms});return serial},clearTimeout=id=>timers.delete(id);
       class URL{
         constructor(path,base){this.href=path.startsWith('https://')?path:(typeof base==='string'?base:base.href)+path;this.origin='https://test.local';this.pathname=this.href.slice(this.origin.length).split('?')[0];this.search=this.href.includes('?')?'?'+this.href.split('?')[1]:'';this.searchParams={get:k=>k==='v'&&this.search.startsWith('?v=')?this.search.slice(3):null}}
       }
@@ -642,18 +645,18 @@ function runRegression(app,dataCode,html,sw){
         async text(){return this.body}
       }
       class Request{constructor(url,init={}){this.url=url;this.cache=init.cache||'default'}}
-      async function fetch(request){fetches++;if(offline)throw Error('offline');return network.get(typeof request==='string'?request:request.url)||new Response('missing',{status:404})}
+      async function fetch(request,init={}){fetches++;if(offline)throw Error('offline');if(stall)return new Promise((_,reject)=>{if(init.signal)init.signal.onabort=()=>reject(Error('aborted'))});return network.get(typeof request==='string'?request:request.url)||new Response('missing',{status:404})}
       const caches={async keys(){if(keysFail)throw Error('cache enumeration blocked');return [...buckets.keys()]},async delete(name){return buckets.delete(name)},async open(name){
         if(!buckets.has(name))buckets.set(name,new Map());const bucket=buckets.get(name);
         return {match:async key=>bucket.get(key),put:async(key,value)=>bucket.set(key,value),addAll:async requests=>{for(const r of requests){const res=await fetch(r);if(!res.ok)throw Error('bad fetch');bucket.set(r.url,res)}}};
       }};
       const self={registration:{scope:ROOT_URL},addEventListener(type,fn){events.set(type,fn)},async skipWaiting(){activated=true},clients:{async claim(){claimed=true}}};
-      const api=new Function('URL','Request','Response','fetch','caches','self',source+'\\nreturn {shell,previousShells,SHELL_CACHE,CORE,RELEASE};')(URL,Request,Response,fetch,caches,self);
+      const api=new Function('URL','Request','Response','fetch','caches','self','AbortController','setTimeout','clearTimeout',source+'\\nreturn {shell,previousShells,SHELL_CACHE,CORE,RELEASE};')(URL,Request,Response,fetch,caches,self,AbortController,setTimeout,clearTimeout);
       const set=(path,body,mime='text/javascript',status=200)=>network.set(ROOT_URL+path,new Response(body,{mime,status}));
       function good(){set('index.html',page,'text/html');for(const f of api.CORE.slice(1))set(f,f.startsWith('data.js')?data:'/* pvt-release:'+api.RELEASE+' */')}
       async function event(type){let task;events.get(type)({waitUntil(p){task=p}});try{await task;return true}catch(_){return false}}
       async function request(path,page=false,cache='default'){const req=new Request(ROOT_URL+path,{cache}),url=new URL(req.url);return api.shell(req,url,page?'index.html':path.split('?')[0],page)}
-      return {good,set,event,request,buckets,api,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},keysFail(v){keysFail=v},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
+      return {good,set,event,request,buckets,api,activated:()=>activated,claimed:()=>claimed,offline(v){offline=v},keysFail(v){keysFail=v},stall(v){stall=v},timers,expire(){for(const t of [...timers.values()])t.fn()},fetches:()=>fetches,seed(name,path,body){if(!buckets.has(name))buckets.set(name,new Map());buckets.get(name).set(ROOT_URL+path,new Response(body))}};
     `)(sw,html,dataCode);
     workerRig.good();
     const ver=workerRig.api.RELEASE,stylePath='style.css?v='+ver,appPath='app.js?v='+ver,dataPath='data.js?v='+ver;
@@ -671,7 +674,16 @@ function runRegression(app,dataCode,html,sw){
     workerRig.seed('unrelated','other','other');
     check(await workerRig.event('activate')&&workerRig.claimed()&&workerRig.buckets.has('pvt-pinyin-shell-'+prior)&&!workerRig.buckets.has('pvt-pinyin-shell-'+older)&&workerRig.buckets.has('pvt-pinyin-offline-v1')&&workerRig.buckets.has('unrelated'),'retain preceding shell, audio and unrelated cache only');
     workerRig.set('index.html',html.replaceAll(ver,'ui-999'),'text/html');
-    check(await (await workerRig.request('index.html',true)).text()===html,'mixed deployment uses installed HTML');
+    const navigationFetches=workerRig.fetches();
+    check(await (await workerRig.request('index.html',true)).text()===html&&workerRig.fetches()===navigationFetches,'ordinary navigation uses verified installed HTML without network');
+    check(await (await workerRig.request('index.html',true,'reload')).text()===html&&!workerRig.timers.size,'explicit reload rejects mixed deployment and clears timer');
+    workerRig.stall(true);
+    const slowNavigation=workerRig.request('index.html',true,'reload');
+    for(let i=0;i<12;i++)await Promise.resolve();
+    check(workerRig.timers.size===1&&[...workerRig.timers.values()][0].ms===3000,'slow reload has three-second deadline');
+    workerRig.expire();
+    check(await (await slowNavigation).text()===html&&!workerRig.timers.size,'slow reload falls back to installed page');
+    workerRig.stall(false);
     workerRig.set(appPath,'old app');
     check((await (await workerRig.request(appPath,false,'reload')).text()).startsWith('/* pvt-release:'+ver+' */'),'mismatched reload retains installed JS');
     workerRig.set('app.js?v='+older,'/* pvt-release:'+ver+' */');
@@ -682,10 +694,73 @@ function runRegression(app,dataCode,html,sw){
     check((await workerRig.request('app.js?v='+older)).status===200,'blocked cache enumeration still allows validated exact release');
     workerRig.keysFail(false);
     workerRig.offline(true);
-    check(await (await workerRig.request('index.html',true)).text()===html,'offline navigation retains verified HTML');
+    check(await (await workerRig.request('index.html',true,'reload')).text()===html,'offline navigation retains verified HTML');
     check(await (await workerRig.request('app.js?v='+prior)).text()==='previous app','already-open prior tab can load exact old asset offline');
     const beforeFetch=workerRig.fetches();
     check((await workerRig.request(dataPath)).status===200&&workerRig.fetches()===beforeFetch,'installed data uses cache without network');
+    const audioRig=new Function('source',`
+      class Headers{
+        constructor(init={}){this.map=new Map(init instanceof Headers?init.map:Object.entries(init).map(([k,v])=>[k.toLowerCase(),String(v)]))}
+        get(k){return this.map.get(k.toLowerCase())??null}
+        set(k,v){this.map.set(k.toLowerCase(),String(v))}
+        delete(k){this.map.delete(k.toLowerCase())}
+        [Symbol.iterator](){return [...this.map].sort((a,b)=>a[0].localeCompare(b[0]))[Symbol.iterator]()}
+      }
+      class Request{
+        constructor(input,options={}){const previous=typeof input==='string'?{}:input;this.url=typeof input==='string'?input:input.url;this.headers=new Headers(options.headers||previous.headers);this.cache=options.cache||previous.cache||'default';this.mode='cors';this.credentials='same-origin';this.redirect='follow';this.integrity=''}
+      }
+      class Response{
+        constructor(body,{status=200,headers={}}={}){this.bytes=body?new Uint8Array(body).slice():new Uint8Array();this.status=status;this.ok=status>=200&&status<300;this.type='basic';this.headers=new Headers(headers);this.used=false}
+        clone(){if(this.used)throw Error('body consumed');return new Response(this.bytes,{status:this.status,headers:this.headers})}
+        async arrayBuffer(){if(this.used)throw Error('body consumed');this.used=true;return this.bytes.slice().buffer}
+      }
+      const files=new Map(),pending=[];
+      let fetches=0,writes=0,failPut=false;
+      const cache={match:async key=>files.get(key)?.clone(),put:async(key,res)=>{if(failPut)throw Error('quota');writes++;files.set(key,res.clone())}};
+      const open=async()=>cache,match=async(c,k)=>c.match(k),save=async(c,k,r)=>{try{await c.put(k,r.clone())}catch(_){}};
+      const isFile=r=>r&&r.status===200&&r.type!=='opaque'&&!(r.headers.get('Content-Type')||'').includes('text/html');
+      const AUDIO_CACHE='audio';
+      async function fetch(req){fetches++;return new Promise((resolve,reject)=>pending.push({req,resolve,reject}))}
+      ${sw.slice(sw.indexOf('function byteRange('),sw.indexOf("self.addEventListener('fetch'"))}
+      return {request(path,range=null,condition=null,cacheMode='default',extra={}){
+        const url={href:'https://test.local/'+path,pathname:'/'+path},headers={...extra};
+        if(range)headers.Range=range;if(condition)headers['If-Range']=condition;
+        return audio(new Request(url.href,{headers,cache:cacheMode}),url,range);
+      },pending,files,counts:()=>({fetches,writes,inFlight:audioInFlight.size}),failPut(v){failPut=v},
+        respond(status=200,mime='audio/mpeg'){pending.shift().resolve(new Response(Uint8Array.from({length:32},(_,i)=>i),{status,headers:{'Content-Type':mime,'ETag':'"v1"'}}))},
+        reject(){pending.shift().reject(Error('offline'))}};
+    `)();
+    const flush=async()=>{for(let i=0;i<16;i++)await Promise.resolve()};
+    const clip='human-audio/cmn-ni3.mp3';
+    const firstRange=audioRig.request(clip,'bytes=0-7'),secondRange=audioRig.request(clip,'bytes=8-15'),fullClip=audioRig.request(clip);
+    await flush();
+    check(audioRig.counts().fetches===1&&audioRig.pending.length===1&&audioRig.counts().inFlight===1,'equivalent concurrent audio requests share one full fetch');
+    check(!audioRig.pending[0].req.headers.get('Range'),'shared fetch has no partial range');
+    audioRig.respond();
+    const [aRange,bRange,whole]=await Promise.all([firstRange,secondRange,fullClip]);
+    check(aRange.status===206&&bRange.status===206&&whole.status===200,'shared response gives each caller independent status');
+    check([...new Uint8Array(await aRange.arrayBuffer())].join()=== '0,1,2,3,4,5,6,7'&&[...new Uint8Array(await bRange.arrayBuffer())].join()==='8,9,10,11,12,13,14,15'&&(await whole.arrayBuffer()).byteLength===32,'each caller independently reads correct bytes');
+    check(audioRig.counts().writes===1&&audioRig.counts().inFlight===0,'shared fetch caches once and clears pending');
+    const suffix=await audioRig.request(clip,'bytes=-4');
+    check(suffix.status===206&&suffix.headers.get('Content-Range')==='bytes 28-31/32'&&[...new Uint8Array(await suffix.arrayBuffer())].join()==='28,29,30,31','cached suffix returns correct bytes');
+    check((await audioRig.request(clip,'bytes=32-')).status===416,'cached invalid range rejected');
+    check((await audioRig.request(clip,'bytes=0-3','"other"')).status===200,'If-Range mismatch returns full response');
+    check((await audioRig.request(clip,'bytes=0-3','"v1"')).status===206&&audioRig.counts().fetches===1,'matching If-Range uses existing cache');
+    audioRig.failPut(true);
+    const uncached='human-audio/cmn-ba1.mp3',one=audioRig.request(uncached),two=audioRig.request(uncached);
+    await flush();check(audioRig.counts().fetches===2,'quota failure still shares a pending download');
+    audioRig.respond();
+    check((await (await one).arrayBuffer()).byteLength===32&&(await (await two).arrayBuffer()).byteLength===32&&!audioRig.files.has('https://test.local/'+uncached),'quota failure does not prevent playback');
+    const err1=audioRig.request(uncached).catch(()=>null),err2=audioRig.request(uncached).catch(()=>null);
+    await flush();audioRig.reject();
+    check(await err1===null&&await err2===null&&audioRig.counts().inFlight===0,'network rejection clears shared pending entry');
+    audioRig.failPut(false);
+    const retryAudio=audioRig.request(uncached);await flush();audioRig.respond();
+    check((await retryAudio).status===200&&audioRig.counts().fetches===4,'later request retries failed download');
+    const headerPath='human-audio/cmn-pa1.mp3';
+    const differentA=audioRig.request(headerPath,null,null,'default',{Accept:'audio/mpeg'}),differentB=audioRig.request(headerPath,null,null,'default',{Accept:'*/*'});
+    await flush();check(audioRig.pending.length===2,'different request headers are not coalesced');
+    audioRig.respond();audioRig.respond();await Promise.all([differentA,differentB]);
     return count;
   })();
 }
