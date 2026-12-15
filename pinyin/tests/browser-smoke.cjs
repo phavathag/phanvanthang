@@ -117,6 +117,7 @@ async function main(){
     await until(()=>evaluate(()=>Boolean(navigator.serviceWorker.controller)),'installed service worker controls page',30000);
     assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')&&!document.querySelector('#undoFavorite')),'startup is unselected, removed controls absent');
     assert(await evaluate(()=>!document.querySelector('#prevSyllable,#nextSyllable,.syllable-step')),'manual previous/next arrows removed');
+    assert(await evaluate(()=>document.querySelector('#viewSelect').hidden&&document.querySelector('#workspaceListTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#workspaceViews').querySelectorAll('button').length===3),'visible tabs mirror initial list and native backing select');
     const styles=await evaluate(()=>{
       const read=s=>{const el=document.querySelector(s),c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]};
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
@@ -355,7 +356,8 @@ async function main(){
     await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='list';v.dispatchEvent(new Event('change',{bubbles:true}))});
     await filterGroup('n');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
-    await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='matrix';v.dispatchEvent(new Event('change',{bubbles:true}))});
+    await evaluate(()=>document.querySelector('#workspaceMatrixTab').click());
+    assert(await evaluate(()=>document.querySelector('#viewSelect').value==='matrix'&&document.querySelector('#workspaceMatrixTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#workspaceListTab').getAttribute('aria-pressed')==='false'),'matrix tab selects existing view');
     await until(()=>evaluate(()=>!document.querySelector('#chart').hidden&&document.querySelectorAll('#chart button[data-s]').length===411),'desktop matrix');
     const matrixBefore=await evaluate(()=>{const c=getComputedStyle(document.querySelector('#chart button[data-s="ma"]'));return [c.backgroundColor,c.borderTopWidth]});
     assert.deepEqual(matrixBefore,['rgb(255, 255, 255)','0px'],'matrix cells are white without double borders');
@@ -437,7 +439,7 @@ async function main(){
           // Exercise realistic longest labels in the narrow layout, including the no-initial group and all saved tones.
           group.replaceChildren(new Option('Tất cả thanh mẫu',''),new Option('Không thanh mẫu · 12 âm tiết','zero'));
           group.value='zero';
-          const labels={viewSelect:['Âm khó (1644)','Danh sách'],groupJump:['Không thanh mẫu · 12 âm tiết','Tất cả thanh mẫu'],playScope:['Thanh hiện tại','Thanh đã lưu','Luyện kết quả']};
+          const labels={groupJump:['Không thanh mẫu · 12 âm tiết','Tất cả thanh mẫu'],playScope:['Thanh hiện tại','Thanh đã lưu','Luyện kết quả']};
           const measurements=Object.entries(labels).map(([id,list])=>{
             const el=document.getElementById(id),c=getComputedStyle(el);
             ctx.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;
@@ -454,16 +456,27 @@ async function main(){
         const visible=[...toolbar.children].filter(el=>!el.hidden).map(el=>el.getBoundingClientRect());
         const within=visible.every(r=>r.left>=tr.left-1&&r.right<=tr.right+1&&r.top>=tr.top-1&&r.bottom<=tr.bottom+1&&r.height>=44);
         const separated=visible.every((r,i)=>visible.slice(i+1).every(s=>r.right<=s.left+1||s.right<=r.left+1||r.bottom<=s.top+1||s.bottom<=r.top+1));
-        const wide=innerWidth>=1001||innerWidth>=761&&innerHeight>=501;
-        const view=document.querySelector('#viewSelect').getBoundingClientRect();
+        const tabs=[...document.querySelectorAll('.workspace-tab')],favorite=document.querySelector('#workspaceFavoriteTab'),label=favorite.textContent;
         const quiz=document.querySelector('#quizOpen').getBoundingClientRect();
-        return within&&separated&&wrap.height>0&&wrap.top>=tr.bottom-1&&wrap.bottom<=chart.bottom+1&&
-          (!wide||view.width<=12*parseFloat(getComputedStyle(document.documentElement).fontSize)+1&&quiz.right>=tr.right-16);
+        try{
+          favorite.textContent='Âm khó (1644)';
+          const tabFits=tabs.length===3&&tabs.every(b=>b.getBoundingClientRect().height>=44&&b.scrollWidth<=b.clientWidth+2);
+          const selected=tabs.filter(b=>b.getAttribute('aria-pressed')==='true');
+          return within&&separated&&wrap.height>0&&wrap.top>=tr.bottom-1&&wrap.bottom<=chart.bottom+1&&
+            quiz.right>=tr.right-16&&tabFits&&selected.length===1&&selected[0].dataset.view===document.querySelector('#viewSelect').value;
+        }finally{favorite.textContent=label}
       }),'toolbar stays compact and chart uses remaining space '+width+'x'+height);
       assert(await evaluate(()=>{
         const s=document.querySelector('#playScope').getBoundingClientRect(),b=document.querySelector('#playControl').getBoundingClientRect();
-        return Math.abs(s.top-b.top)<1&&Math.abs(s.bottom-b.bottom)<1&&s.right<=b.left&&s.height>=44&&b.height>=44;
+        const stacked=innerWidth>=761&&innerHeight>=501;
+        return s.height>=44&&b.height>=44&&(stacked?s.bottom<=b.top+1&&Math.abs(s.left-b.left)<1&&Math.abs(s.right-b.right)<1:Math.abs(s.top-b.top)<1&&Math.abs(s.bottom-b.bottom)<1&&s.right<=b.left+1);
       }),'playback controls aligned '+width+'x'+height);
+      assert(await evaluate(()=>{
+        const e=document.querySelector('.explore-panel').getBoundingClientRect(),s=document.querySelector('.study-stage').getBoundingClientRect(),a=document.querySelector('.action-panel').getBoundingClientRect();
+        const wide=innerWidth>=1100&&innerHeight>=501;
+        const separate=(r,t)=>r.right<=t.left+1||t.right<=r.left+1||r.bottom<=t.top+1||t.bottom<=r.top+1;
+        return separate(e,s)&&separate(e,a)&&separate(s,a)&&(!wide||e.right<=s.left+1&&s.right<=a.left+1&&Math.abs(e.top-s.top)<2&&Math.abs(s.top-a.top)<2);
+      }),'workspace panels do not overlap and use three columns on desktop '+width+'x'+height);
     }
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>document.querySelector('#quizOpen').click());
@@ -553,7 +566,7 @@ async function main(){
           whiteCells:[...table.querySelectorAll('td')].every(c=>getComputedStyle(c).backgroundColor==='rgb(255, 255, 255)'),
           initialColors:[...table.querySelectorAll('thead th')].every(c=>getComputedStyle(c).backgroundColor==='rgb(213, 238, 244)'),
           finalColors:[...table.querySelectorAll('tbody th')].every(c=>getComputedStyle(c).backgroundColor==='rgb(237, 243, 228)'),
-          rows:table.tBodies[0].rows.length,controlsHidden:['.nav','.practice','.chart-toolbar','.syllable-list','.footer','#settingsPanel','#quizDialog'].every(hidden),
+          rows:table.tBodies[0].rows.length,controlsHidden:['.nav','#settingsToggle','.practice','.chart-toolbar','.syllable-list','.footer','#settingsPanel','#quizDialog'].every(hidden),
           noNote:!document.querySelector('.print-note')};
       });
       assert.deepEqual(layout,{visible:true,count:411,allVisible:true,whiteCells:true,initialColors:true,finalColors:true,rows:38,controlsHidden:true,noNote:true},'print exposes complete chart and hides all non-print content');
