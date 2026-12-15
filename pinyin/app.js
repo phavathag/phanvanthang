@@ -1,4 +1,4 @@
-/* pvt-release:ui-56 */
+/* pvt-release:ui-57 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -46,14 +46,26 @@ let selected=null,lastStudied=restored.syllable,tone=1,ctx=null,cached=new Map()
 function currentPreferences(){
   return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:lastStudied,favorites:[...favorites]},byS);
 }
-function syncStoredFavorites(){
+// Memoize the parsed snapshot, not the last successful sync. A -> B -> A
+// still reconciles correctly; pending local edits are overlaid each time.
+let storedFavoriteRaw,storedFavoriteSnapshot=null;
+function readStoredFavoriteSnapshot(raw){
+  if(raw===storedFavoriteRaw)return storedFavoriteSnapshot;
+  storedFavoriteRaw=raw;storedFavoriteSnapshot=null;
+  if(raw!==null){
+    try{
+      const parsed=JSON.parse(raw);
+      if(parsed&&Array.isArray(parsed.favorites))storedFavoriteSnapshot=new Set(sanitizePreferences(parsed,byS).favorites);
+    }catch(_){}
+  }
+  return storedFavoriteSnapshot;
+}
+function syncStoredFavorites(raw){
   try{
-    const raw=localStorage.getItem(PREF_KEY);
-    // A different tab may restore an earlier value; compare the actual favorites, not our last write.
-    if(raw===null)return false;
-    const parsed=JSON.parse(raw);
-    if(!parsed||!Array.isArray(parsed.favorites))return false;
-    const incoming=new Set(sanitizePreferences(parsed,byS).favorites);
+    if(raw===undefined)raw=localStorage.getItem(PREF_KEY);
+    const snapshot=readStoredFavoriteSnapshot(raw);
+    if(!snapshot)return false;
+    const incoming=pendingFavorites.size?new Set(snapshot):snapshot;
     for(const [key,present] of pendingFavorites){if(present)incoming.add(key);else incoming.delete(key)}
     if(incoming.size===favorites.size&&[...incoming].every(k=>favorites.has(k)))return false;
     favorites.clear();for(const k of incoming)favorites.add(k);
@@ -62,10 +74,11 @@ function syncStoredFavorites(){
 }
 function savePreferences(){
   try{
-    // Pending edits take precedence, but incorporate other tabs before every write.
-    if(syncStoredFavorites())queueMicrotask(refreshFavoriteDisplay);
-    const value=JSON.stringify(currentPreferences());
-    if(value!==localStorage.getItem(PREF_KEY)){localStorage.setItem(PREF_KEY,value)}
+    const raw=localStorage.getItem(PREF_KEY);
+    if(syncStoredFavorites(raw))queueMicrotask(refreshFavoriteDisplay);
+    const preferences=currentPreferences(),value=JSON.stringify(preferences);
+    if(value!==raw)localStorage.setItem(PREF_KEY,value);
+    storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);
     pendingFavorites.clear();
     return true;
   }catch(_){return false}
@@ -646,9 +659,14 @@ function resume(){
   s.state='playing';updatePlaybackButtons();status('Đang phát tiếp: '+mark(selected,tone)+' …');
   s.clip?.resume();wake(s);
 }
-function getCtx(){
-  if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Trình duyệt không hỗ trợ Web Audio');ctx=new C()}
-  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+function getCtx(activate=false){
+  if(!ctx||ctx.state==='closed'){
+    const C=window.AudioContext||window.webkitAudioContext;
+    if(!C)throw Error('Trình duyệt không hỗ trợ Web Audio');
+    ctx=new C();
+  }
+  // Prime from a user action; decoding and buffer lookup need no resume.
+  if(activate&&ctx.state!=='running')ctx.resume().catch(()=>{});
   return ctx;
 }
 function humanClip(url,s){
@@ -768,14 +786,22 @@ async function offlineClip(syllable,t,s){
   const c=getCtx(),{index,groups}=await getMachine();
   if(!live(s))return false;
   const clip=index[syllable+t];if(!clip)return false;
-  const [g,start,len]=clip,buffer=await decode(g,groups);
+  const [g,start,len]=clip;
+  if(!Number.isFinite(start)||start<0||!Number.isFinite(len)||len<=0)return false;
+  const buffer=await decode(g,groups);
   if(!await waitPlaying(s))return false;
+  const offset=start+0.025,duration=Math.min(len,buffer.duration-offset);
+  if(!Number.isFinite(duration)||duration<=0)return false;
   return new Promise(resolve=>{
-    const offset=start+0.025, duration=Math.min(len,buffer.duration-offset);
-    let remaining=duration,position=offset,node=null,started=0,rate=1,settled=false,attempt=0,resumeTimer=null;
-    const clearResumeTimer=()=>{
-      if(resumeTimer!==null){clearTimeout(resumeTimer);resumeTimer=null}
+    let remaining=duration,position=offset,node=null,started=0,rate=1,settled=false,attempt=0,watchdog=null;
+    const clearWatchdog=()=>{if(watchdog!==null){clearTimeout(watchdog);watchdog=null}};
+    const armWatchdog=ms=>{
+      clearWatchdog();
+      const id=attempt;
+      watchdog=setTimeout(()=>{if(!settled&&id===attempt)done(false)},ms);
     };
+    // A stalled context or missing onended must not leave a queue stuck.
+    const watchPlayback=()=>armWatchdog(Math.ceil(remaining/rate*1000)+5000);
     const dispose=()=>{
       if(!node)return;
       const n=node;node=null;n.onended=null;
@@ -784,25 +810,25 @@ async function offlineClip(syllable,t,s){
       try{n.disconnect()}catch(_){}
     };
     const done=ok=>{
-      if(settled)return;settled=true;attempt++;clearResumeTimer();dispose();
+      if(settled)return;settled=true;attempt++;clearWatchdog();dispose();
       if(s.clip===control)s.clip=null;
       resolve(ok);
     };
     const begin=async()=>{
       if(settled||!live(s)||s.state!=='playing')return;
       const id=++attempt;
-      clearResumeTimer();
       // Some mobile browsers leave AudioContext.resume() pending indefinitely.
-      resumeTimer=setTimeout(()=>{if(!settled&&id===attempt)done(false)},4500);
+      armWatchdog(4500);
       try{
         if(c.state!=='running')await c.resume();
         if(settled||id!==attempt||!live(s)||s.state!=='playing')return;
-        clearResumeTimer();
+        clearWatchdog();
+        if(c.state!=='running')return done(false);
         if(remaining<=0.001)return done(true);
         const n=c.createBufferSource();node=n;rate=Number($('speed').value);
         n.buffer=buffer;n.playbackRate.value=rate;n.connect(c.destination);
         n.onended=()=>{if(node===n)done(true)};
-        started=c.currentTime;n.start(0,position,remaining);setAudible(s,true);
+        started=c.currentTime;n.start(0,position,remaining);setAudible(s,true);watchPlayback();
       }catch(_){if(id===attempt)done(false)}
     };
     const advance=()=>{
@@ -810,13 +836,13 @@ async function offlineClip(syllable,t,s){
       position+=elapsed;remaining-=elapsed;started=c.currentTime;
     };
     const control={
-      pause(){attempt++;clearResumeTimer();if(node){advance();dispose()}},
+      pause(){attempt++;clearWatchdog();if(node){advance();dispose()}},
       resume:begin,
-      setRate(next){if(node){advance();rate=next;node.playbackRate.value=next}},
+      setRate(next){if(node&&Number.isFinite(next)&&next>0){advance();rate=next;node.playbackRate.value=next;watchPlayback()}},
       cancel(){done(false)}
     };
     s.clip=control;
-    if(duration<=0)done(false);else begin();
+    begin();
   });
 }
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -873,7 +899,7 @@ async function play(seq,kind='single'){
   if(kind==='group'||favoritesOnly)revealSyllable(selected);
   status('Đang chuẩn bị: '+mark(selected,tone)+' …');
   // Start the first clip in the original tap, before any asynchronous wait, where possible.
-  try{getCtx()}catch(_){}
+  try{getCtx(true)}catch(_){}
   try{
     let consecutiveFailures=0;
     for(let i=0;i<seq.length;i++){

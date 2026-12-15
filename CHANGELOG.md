@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - tối ưu đồng bộ lưu và chống treo giọng máy (2026-12-15)
+- UI-57: tối ưu đồng bộ Âm khó bằng cache bản chụp JSON đã phân tích, vẫn so sánh với trạng thái thực và gộp thao tác chưa lưu; lưu dùng một lần đọc storage, không phân tích lại nếu không đổi, không xóa dữ liệu khi storage lỗi. Giữ giới hạn không giao dịch nguyên tử giữa tab. AudioContext chỉ chủ động resume từ lượt nhấn phát, không resume thừa khi lấy context/giải mã; cho phép tạo lại context đã đóng. Giọng máy có watchdog lúc resume (4,5s) và khi đã phát (thời lượng còn lại theo tốc độ + 5s), tính lại khi đổi tốc độ, hủy khi pause/cancel/kết thúc; từ chối metadata sai hoặc nằm ngoài buffer. Nếu không nhận onended, báo lỗi thay vì treo/đếm thành công. Thêm kiểm thử storage, timer, lỗi metadata, context và kiểm thử Chromium phát cả bản thu người thật lẫn giọng máy. UI-56 Actions run 49505060170 đã thành công. Không đổi HTML/CSS/dữ liệu/cache audio ngoài dấu phiên bản.
+- 10120 kiểm tra hồi quy logic/mô phỏng đạt.
+
 ## Pinyin - tối ưu điều khiển và hàng đợi (2026-12-15)
 - UI-56: giữ nguyên giao diện UI-55 và phạm vi lọc. Sửa điều hướng trước/sau khi chưa chọn âm hoặc âm không còn trong danh sách (vô hiệu hóa cả hai mũi tên). Tách cập nhật danh sách, chi tiết và trạng thái phát, loại bỏ các lần gọi cập nhật điều khiển trùng lặp; biến practiceItems chỉ dùng cục bộ; chỉ ghi trạng thái ô bảng/progress/nút phát khi thay đổi. Kiểm tra hàng đợi bằng Set và Map, mỗi âm tra cứu thanh hợp lệ một lần (tối đa 411 lần cho 1644 tổ hợp). Quản lý đúng animation ngôi sao theo cặp âm/thanh, hủy khi đổi âm/thanh hoặc ẩn trình phát, không hủy nhầm animation khác; giữ 320ms/1,38×. Không thay đổi CSS, bố cục, dữ liệu, cache audio, bản in hoặc tính năng đã chốt, ngoài dấu phiên bản. UI-55 Actions run 49504092888 đã thành công (logic và Chromium). Thêm kiểm thử điều hướng, hàng đợi, vòng đời animation và browser smoke.
 - 10103 kiểm tra hồi quy logic/mô phỏng đạt.

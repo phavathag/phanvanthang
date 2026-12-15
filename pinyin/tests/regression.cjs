@@ -300,20 +300,20 @@ function runRegression(app,dataCode,html,sw){
     return {start(){return humanClip('sample.mp3',session)},audio:()=>audio,session,timers};
   `)();
   const offlineRig=new Function(`
-    let session={state:'playing',clip:null},serial=0,pending=[],nodes=0,stopped=0;
-    const timers=new Map();
-    const $=()=>({value:'1'});
-    const c={state:'suspended',currentTime:0,destination:{},resume(){return new Promise(resolve=>pending.push(resolve))},createBufferSource(){nodes++;return {playbackRate:{},connect(){},disconnect(){},start(){},stop(){stopped++}}}};
+    let session={state:'playing',clip:null},serial=0,pending=[],nodes=0,stopped=0,lastNode=null,metadata=[0,0,1],bufferDuration=2,speed='1';
+    const timers=new Map(),deadlines=new Map();
+    const $=()=>({value:speed});
+    const c={state:'suspended',currentTime:0,destination:{},resume(){return new Promise(resolve=>pending.push(resolve))},createBufferSource(){nodes++;lastNode={playbackRate:{},connect(){},disconnect(){},start(){},stop(){stopped++}};return lastNode}};
     function getCtx(){return c}
-    async function getMachine(){return {index:{ma1:[0,0,1]},groups:['m']}}
-    async function decode(){return {duration:2}}
+    async function getMachine(){return {index:{ma1:metadata},groups:['m']}}
+    async function decode(){return {duration:bufferDuration}}
     function live(s){return session===s}
     async function waitPlaying(s){return live(s)}
     function setAudible(s,v){s.audible=v}
-    function setTimeout(fn){timers.set(++serial,fn);return serial}
-    function clearTimeout(id){timers.delete(id)}
+    function setTimeout(fn,ms){timers.set(++serial,fn);deadlines.set(serial,ms);return serial}
+    function clearTimeout(id){timers.delete(id);deadlines.delete(id)}
     ${take('async function offlineClip(','const sleep=')}
-    return {start(){return offlineClip('ma',1,session)},session,timers,pending,state:()=>({nodes,stopped}),pause(){session.state='paused';session.clip.pause()},resume(){session.state='playing';session.clip.resume()},expire(){for(const f of [...timers.values()])f()},resolve(){c.state='running';pending.shift()?.()}};
+    return {start(){session.state='playing';return offlineClip('ma',1,session)},session,timers,pending,deadlines,state:()=>({nodes,stopped}),pause(){session.state='paused';session.clip.pause()},resume(){session.state='playing';session.clip.resume()},expire(){for(const f of [...timers.values()])f()},resolve(){c.state='running';pending.shift()?.()},advance(v){c.currentTime=v},rate(v){speed=String(v);session.clip.setRate(v)},end(){lastNode.onended()},invalid(v,d=2){metadata=v;bufferDuration=d}};
   `)();
   const queueRig=new Function(`
     let selected='ma',tone=1,session=null,favoritesOnly=false,outcomes=[],calls=[],messages=[],progress=[];
@@ -337,16 +337,17 @@ function runRegression(app,dataCode,html,sw){
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
-    let raw=JSON.stringify({favorites:['ma:3']}),fail=false,refreshes=0;
-    const localStorage={getItem(){return raw},setItem(k,v){if(fail)throw Error('quota');raw=v}};
+    let raw=globalThis.JSON.stringify({favorites:['ma:3']}),fail=false,refreshes=0,reads=0,parses=0;
+    const JSON={stringify:globalThis.JSON.stringify,parse(v){parses++;return globalThis.JSON.parse(v)}};
+    const localStorage={getItem(){reads++;return raw},setItem(k,v){if(fail)throw Error('quota');raw=v}};
     function currentPreferences(){return {favorites:[...favorites]}}
     function refreshFavoriteDisplay(){refreshes++}
     const queueMicrotask=fn=>fn();
     ${helper}
     ${take('function sanitizePreferences(','function readPreferences(')}
-    ${take('function syncStoredFavorites()','const BACKUP_KIND=')}
+    ${take('let storedFavoriteRaw,','const BACKUP_KIND=')}
     return {syncStoredFavorites,savePreferences,favorites,pendingFavorites,
-      external(keys){raw=JSON.stringify({favorites:keys})},
+      external(keys){raw=JSON.stringify({favorites:keys})},raw(v){raw=v},counts:()=>({reads,parses}),
       add(key){favorites.add(key);pendingFavorites.set(key,true)},
       remove(key){favorites.delete(key);pendingFavorites.set(key,false)},
       fail(v){fail=v},read(){return JSON.parse(raw).favorites},refreshes:()=>refreshes};
@@ -357,6 +358,17 @@ function runRegression(app,dataCode,html,sw){
   storageRig.external(['ma:3']);
   check(storageRig.syncStoredFavorites()&&!storageRig.favorites.has('ni:2'),'B back to prior A reconciles');
   check(!storageRig.syncStoredFavorites(),'same favorites no refresh');
+  const cachedParse=storageRig.counts().parses;
+  for(let i=0;i<20;i++)storageRig.syncStoredFavorites();
+  check(storageRig.counts().parses===cachedParse,'unchanged storage is not repeatedly parsed');
+  const beforeSave=storageRig.counts();
+  check(storageRig.savePreferences()&&storageRig.counts().reads===beforeSave.reads+1&&storageRig.counts().parses===beforeSave.parses,'save uses single reconciled snapshot');
+  storageRig.raw('{invalid');
+  check(!storageRig.syncStoredFavorites()&&storageRig.favorites.has('ma:3'),'malformed storage never wipes current favorites');
+  const malformed=storageRig.counts().parses;
+  check(!storageRig.syncStoredFavorites()&&storageRig.counts().parses===malformed,'malformed snapshot not repeatedly parsed');
+  storageRig.external(['ma:3']);
+  check(!storageRig.syncStoredFavorites(),'valid snapshot recovered after invalid data');
   storageRig.add('ni:2');storageRig.fail(true);
   check(!storageRig.savePreferences()&&storageRig.pendingFavorites.has('ni:2'),'failed addition retained');
   storageRig.external(['ma:3','lü:4']);
@@ -463,6 +475,18 @@ function runRegression(app,dataCode,html,sw){
   animationRig.select('ma',4);check(animationRig.canceled()===1,'tone change cancels previous star bounce');
   animationRig.animate();animationRig.select('ni',2);check(animationRig.canceled()===2,'syllable change cancels previous star bounce');
   animationRig.animate();animationRig.select(null,1);check(animationRig.canceled()===3&&animationRig.button.dataset.favoriteKey==='','hiding player cancels previous star bounce');
+  const contextRig=new Function(`
+    let ctx=null,created=0,resumed=0;
+    const window={AudioContext:class {constructor(){created++;this.state='suspended'}resume(){resumed++;return Promise.resolve()}}};
+    ${take('function getCtx(','function humanClip(')}
+    return {getCtx,counts:()=>({created,resumed}),close(){ctx.state='closed'}};
+  `)();
+  contextRig.getCtx();contextRig.getCtx();
+  check(contextRig.counts().created===1&&contextRig.counts().resumed===0,'context lookup does not trigger resume');
+  contextRig.getCtx(true);
+  check(contextRig.counts().resumed===1,'user playback primes context');
+  contextRig.close();contextRig.getCtx();
+  check(contextRig.counts().created===2,'closed context can be recreated');
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;
@@ -539,6 +563,28 @@ function runRegression(app,dataCode,html,sw){
     offlineRig.resolve();offlineRig.resolve();
     await Promise.resolve();
     check(offlineRig.state().nodes===0,'late resume never starts abandoned audio');
+    const stalled=offlineRig.start();
+    for(let i=0;i<8;i++)await Promise.resolve();
+    check(offlineRig.session.audible&&offlineRig.timers.size===1&&[...offlineRig.deadlines.values()][0]===6000,'machine playing has duration-aware completion watchdog');
+    offlineRig.advance(.2);offlineRig.rate(.8);
+    check(offlineRig.timers.size===1&&[...offlineRig.deadlines.values()][0]===6000,'speed change recalculates remaining time');
+    offlineRig.pause();
+    check(offlineRig.timers.size===0&&!offlineRig.session.audible,'pause clears completion watchdog');
+    offlineRig.resume();
+    for(let i=0;i<8;i++)await Promise.resolve();
+    check(offlineRig.timers.size===1&&offlineRig.session.audible,'resuming actual audio rearms watchdog');
+    offlineRig.expire();
+    check(await stalled===false&&offlineRig.timers.size===0&&offlineRig.session.clip===null&&!offlineRig.session.audible,'missing onended fails rather than hangs');
+    const completed=offlineRig.start();
+    for(let i=0;i<8;i++)await Promise.resolve();
+    offlineRig.end();
+    check(await completed===true&&offlineRig.timers.size===0&&!offlineRig.session.audible,'normal onended clears watchdog and succeeds');
+    offlineRig.invalid([0,NaN,1]);
+    check(await offlineRig.start()===false,'invalid machine start rejected');
+    offlineRig.invalid([0,0,-1]);
+    check(await offlineRig.start()===false,'invalid machine duration rejected');
+    offlineRig.invalid([0,5,1]);
+    check(await offlineRig.start()===false,'out-of-buffer machine clip rejected');
     const queue=[['ma',1],['ni',2],['ba',3],['pa',4],['ta',1]];
     await queueRig.run(queue,'group',[true,false,true,true,true]);
     let result=queueRig.result();
