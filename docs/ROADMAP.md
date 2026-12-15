@@ -55,3 +55,5 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-60: sao lưu có thời điểm, xem trước và gộp an toàn, kiểm thử nhập/tải tệp trong Chromium.
 
 - UI-62: sao lưu đầy đủ v4, phục hồi thay thế chính xác, kiểm thử dữ liệu rỗng, tương thích tệp cũ và lỗi lưu.
+
+- UI-63: v5 kiểm tra toàn vẹn, lưu trạng thái phục hồi qua tải lại, dự phòng/hoàn tác cục bộ và kiểm thử.

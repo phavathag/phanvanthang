@@ -1,4 +1,4 @@
-/* pvt-release:ui-62 */
+/* pvt-release:ui-63 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -28,7 +28,13 @@ function sanitizePreferences(raw,valid,legacy=false){
 function readPreferences(valid){
   try{
     const current=localStorage.getItem(PREF_KEY);
-    if(current!==null)return sanitizePreferences(JSON.parse(current),valid);
+    if(current!==null){
+      const raw=JSON.parse(current),p=sanitizePreferences(raw,valid);
+      if(typeof raw?.restoreId==='string'&&raw.restoreId&&raw.workspace){
+        p.restoreId=raw.restoreId;p.workspace=raw.workspace;
+      }
+      return p;
+    }
     // The old format did not store tone information. Migrate to tone 1 only,
     // leaving the original storage key untouched for recovery.
     return sanitizePreferences(JSON.parse(localStorage.getItem(LEGACY_PREF_KEY)),valid,true);
@@ -41,21 +47,21 @@ let favoritesOnly=false;
 // Keep failed local changes until a later write succeeds; merge only those edits.
 const pendingFavorites=new Map();
 let quiz=null,preferredPlayScope='all';
-// Keep the last studied syllable for backups, but never preselect it on entry.
+// Keep the last studied syllable; ordinary startup stays unselected until a full restore.
 let selected=null,lastStudied=restored.syllable,tone=1,ctx=null,cached=new Map(),session=null;
 function currentPreferences(){
   return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:lastStudied,favorites:[...favorites]},byS);
 }
 // Memoize the parsed snapshot, not the last successful sync. A -> B -> A
 // still reconciles correctly; pending local edits are overlaid each time.
-let storedFavoriteRaw,storedFavoriteSnapshot=null;
+let storedFavoriteRaw,storedFavoriteSnapshot=null,storedRecord=null,activeRestoreId=null;
 function readStoredFavoriteSnapshot(raw){
   if(raw===storedFavoriteRaw)return storedFavoriteSnapshot;
-  storedFavoriteRaw=raw;storedFavoriteSnapshot=null;
+  storedFavoriteRaw=raw;storedFavoriteSnapshot=null;storedRecord=null;
   if(raw!==null){
     try{
       const parsed=JSON.parse(raw);
-      if(parsed&&Array.isArray(parsed.favorites))storedFavoriteSnapshot=new Set(sanitizePreferences(parsed,byS).favorites);
+      if(parsed&&Array.isArray(parsed.favorites)){storedRecord=parsed;storedFavoriteSnapshot=new Set(sanitizePreferences(parsed,byS).favorites)}
     }catch(_){}
   }
   return storedFavoriteSnapshot;
@@ -65,6 +71,16 @@ function syncStoredFavorites(raw){
     if(raw===undefined)raw=localStorage.getItem(PREF_KEY);
     const snapshot=readStoredFavoriteSnapshot(raw);
     if(!snapshot)return false;
+    // A full restore is a new generation, not a normal edit from another tab.
+    const generation=typeof storedRecord?.restoreId==='string'?storedRecord.restoreId:null;
+    if(generation&&generation!==activeRestoreId){
+      const doc=readStoredWorkspace(storedRecord,byS);
+      if(doc){
+        activeRestoreId=generation;pendingFavorites.clear();
+        applyBackupWorkspace(doc.preferences,doc.state);updateRecoveryButton();
+        return true;
+      }
+    }
     const incoming=pendingFavorites.size?new Set(snapshot):snapshot;
     for(const [key,present] of pendingFavorites){if(present)incoming.add(key);else incoming.delete(key)}
     if(incoming.size===favorites.size&&[...incoming].every(k=>favorites.has(k)))return false;
@@ -75,10 +91,15 @@ function syncStoredFavorites(raw){
 function savePreferences(){
   try{
     const raw=localStorage.getItem(PREF_KEY);
+    const generation=activeRestoreId;
     if(syncStoredFavorites(raw))queueMicrotask(refreshFavoriteDisplay);
-    const preferences=currentPreferences(),value=JSON.stringify(preferences);
+    if(generation!==activeRestoreId)return true;
+    const preferences=currentPreferences();
+    const record=activeRestoreId?{...preferences,restoreId:activeRestoreId,workspace:quiz?storedRecord?.workspace:snapshotWorkspace(),
+      recovery:storedRecord?.recovery||null}:preferences;
+    const value=JSON.stringify(record);
     if(value!==raw)localStorage.setItem(PREF_KEY,value);
-    storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);
+    storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);storedRecord=record;
     pendingFavorites.clear();
     return true;
   }catch(_){return false}
@@ -89,18 +110,33 @@ function backupStateFields(s){
     initialFilter:s.initialFilter,query:s.query,playScope:s.playScope,practiceOrder:s.practiceOrder,
     scrollTop:s.scrollTop,scrollLeft:s.scrollLeft};
 }
+// CRC-32 over UTF-16LE code units; detects accidental edits, not authentication.
+function backupChecksum(payload){
+  const text=JSON.stringify(payload);let crc=0xffffffff;
+  for(let i=0;i<text.length;i++){
+    const code=text.charCodeAt(i);
+    for(const byte of [code&255,code>>>8]){
+      crc^=byte;
+      for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    }
+  }
+  return ((crc^0xffffffff)>>>0).toString(16).padStart(8,'0');
+}
+function backupPayload(preferences,state,createdAt){
+  return {kind:BACKUP_KIND,version:5,createdAt,preferences,state};
+}
 function parseBackup(text,valid){
   const doc=JSON.parse(text.replace(/^\uFEFF/,''));
   const v=doc?.version,p=doc?.preferences,keys=v===3?doc.favorites:p?.favorites;
   const invalid=()=>{throw Error('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.')};
-  if(doc?.kind!==BACKUP_KIND||![1,2,3,4].includes(v)
+  if(doc?.kind!==BACKUP_KIND||![1,2,3,4,5].includes(v)
     ||(v!==3&&(!p||typeof p!=='object'||Array.isArray(p)||!['human','offline'].includes(p.source)
       ||!['1','0.8','0.65'].includes(p.speed)||(p.syllable!==null&&!valid.has(p.syllable))))
     ||!Array.isArray(keys)||keys.length>valid.size*(v===1?1:4)
     ||keys.some(s=>v===1?typeof s!=='string'||!valid.has(s):!validFavoriteKey(s,valid)))invalid();
   const preferences=v===3?{favorites:[...new Set(keys)]}:sanitizePreferences(p,valid,v===1);
   let state=null;
-  if(v===4){
+  if(v>=4){
     const s=doc.state;
     if(!s||typeof s!=='object'||Array.isArray(s)
       ||(s.selected!==null&&!valid.has(s.selected))||![1,2,3,4].includes(s.tone)
@@ -117,10 +153,27 @@ function parseBackup(text,valid){
     }
     state=backupStateFields(s);
   }
-  return {version:v,preferences,state};
+  let createdAt=null;
+  if(v===5){
+    createdAt=doc.createdAt;
+    if(typeof createdAt!=='string'||!Number.isFinite(Date.parse(createdAt))||new Date(createdAt).toISOString()!==createdAt
+      ||typeof doc.checksum!=='string'||doc.checksum!==backupChecksum(backupPayload(preferences,state,createdAt)))invalid();
+  }
+  return {version:v,preferences,state,createdAt};
 }
-function buildBackupDocument(preferences,state,valid){
-  return {kind:BACKUP_KIND,version:4,preferences:sanitizePreferences(preferences,valid),state:backupStateFields(state)};
+function buildBackupDocument(preferences,state,valid,now=new Date()){
+  const payload=backupPayload(sanitizePreferences(preferences,valid),backupStateFields(state),now.toISOString());
+  return {...payload,checksum:backupChecksum(payload)};
+}
+function readStoredWorkspace(record,valid){
+  if(!record?.workspace)return null;
+  try{return parseBackup(JSON.stringify({kind:BACKUP_KIND,version:4,preferences:record,state:record.workspace}),valid)}
+  catch(_){return null}
+}
+function readRecovery(record,valid){
+  if(!record?.recovery)return null;
+  try{const doc=parseBackup(JSON.stringify(record.recovery),valid);return doc.state?doc:null}
+  catch(_){return null}
 }
 function backupFilename(now=new Date()){
   return 'pinyin-backup-'+now.toISOString().replace(/[:.]/g,'-')+'.json';
@@ -133,17 +186,22 @@ function backupConfirmation(doc,existing){
   const s=backupSummary(doc,existing),p=doc.preferences;
   return ['Phục hồi chính xác bản sao lưu Pinyin?',
     'Dữ liệu Âm khó hiện tại sẽ được THAY THẾ, không gộp.',
+    doc.createdAt?'Ngày sao lưu: '+new Date(doc.createdAt).toLocaleString('vi-VN'):'',
     'Âm khó sau phục hồi: '+s.total,'Thêm: '+s.added+' · Bỏ: '+s.removed+' · Giữ: '+s.unchanged,
     doc.version===3?'Tệp v3 chỉ chứa Âm khó; giữ cài đặt hiện tại.': 'Giọng đọc: '+(p.source==='human'?'Người thật':'Máy')+' · Tốc độ: '+p.speed.replace('.',',')+'×',
     doc.version===1?'Tệp v1: âm khó cũ được chuyển về thanh 1.':'',
     doc.version<3?'Tệp cũ không có trạng thái hiển thị; khôi phục các cài đặt có trong tệp.':'',
     doc.state?'Khôi phục cả âm đang chọn, thanh điệu, bộ lọc và chế độ luyện.':'',
-    'Hãy sao lưu dữ liệu hiện tại trước nếu muốn giữ lại.'].filter(Boolean).join('\n');
+    'Một bản dự phòng trước khi ghi đè được giữ trên thiết bị. Nên tải thêm bản sao lưu nếu muốn lưu lâu dài.'].filter(Boolean).join('\n');
 }
 function snapshotWorkspace(){
-  const scroller=$('scroller');
-  return {selected,tone,view:favoritesOnly?'favorites':view,normalView,manualView,initialFilter,
-    query:$('query').value,playScope:preferredPlayScope,practiceOrder:$('practiceOrderMode').value,
+  const scroller=$('scroller'),query=$('query').value,q=parseQuery(query);
+  const selectedRow=byS.get(selected);
+  const visible=selectedRow&&(!q.key||parseQuery(selected).key.includes(q.key))
+    &&(!initialFilter||selectedRow[0]===initialFilter)
+    &&(!favoritesOnly||(favorites.has(favoriteKey(selected,tone))&&(q.tone===null||q.tone===tone)));
+  return {selected:visible?selected:null,tone:visible?tone:1,view:favoritesOnly?'favorites':view,normalView,manualView,initialFilter,
+    query,playScope:preferredPlayScope,practiceOrder:$('practiceOrderMode').value,
     scrollTop:Math.max(0,scroller.scrollTop),scrollLeft:Math.max(0,scroller.scrollLeft)};
 }
 function legacyWorkspace(){
@@ -151,13 +209,15 @@ function legacyWorkspace(){
   return {selected:null,tone:1,view:mode,normalView:mode,manualView:false,initialFilter:'',
     query:'',playScope:'all',practiceOrder:'ordered',scrollTop:0,scrollLeft:0};
 }
-function persistBackupPreferences(preferences){
-  // Replace the storage snapshot directly: the normal save path merges pending tab edits.
+function persistBackupPreferences(preferences,state,recovery){
+  // One atomic record contains both the replacement and its single safety snapshot.
   try{
-    const value=JSON.stringify(preferences);
+    const restoreId=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+    const record={...preferences,restoreId,workspace:backupStateFields(state),recovery};
+    const value=JSON.stringify(record);
     localStorage.setItem(PREF_KEY,value);
-    storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);
-    pendingFavorites.clear();
+    storedFavoriteRaw=value;storedFavoriteSnapshot=new Set(preferences.favorites);storedRecord=record;
+    activeRestoreId=restoreId;pendingFavorites.clear();
     return true;
   }catch(_){return false}
 }
@@ -176,10 +236,48 @@ function applyBackupWorkspace(p,s){
   $('status').hidden=true;$('status').textContent='';
 }
 let backupBusy=false;
-let restoringBackup=false;
+let restoringBackup=false,workspaceTimer=null;
+function flushWorkspaceSave(){
+  if(workspaceTimer!==null){clearTimeout(workspaceTimer);workspaceTimer=null}
+  if(activeRestoreId&&!restoringBackup&&!backupBusy&&!quiz)savePreferences();
+}
+function scheduleWorkspaceSave(){
+  if(!activeRestoreId||restoringBackup||backupBusy||quiz)return;
+  if(workspaceTimer!==null)clearTimeout(workspaceTimer);
+  workspaceTimer=setTimeout(flushWorkspaceSave,250);
+}
+function updateRecoveryButton(){
+  const button=$('undoBackup');
+  button.hidden=!readRecovery(storedRecord,byS);button.disabled=backupBusy;
+}
+function restoreSnapshot(doc){
+  const p=doc.version===3?{...currentPreferences(),favorites:doc.preferences.favorites}:doc.preferences;
+  const state=doc.state||(doc.version===3?{...snapshotWorkspace(),selected:null,tone:1}:legacyWorkspace());
+  const current=buildBackupDocument(currentPreferences(),snapshotWorkspace(),byS);
+  // Verify the safety snapshot before replacing anything.
+  try{parseBackup(JSON.stringify(current),byS)}catch(_){
+    backupNotice('Không tạo được bản dự phòng an toàn. Chưa phục hồi.',true);return false
+  }
+  const identical=JSON.stringify(current.preferences)===JSON.stringify(p)&&JSON.stringify(current.state)===JSON.stringify(state);
+  // Reimporting the same snapshot must not erase the useful previous state.
+  const recovery=identical&&readRecovery(storedRecord,byS)?storedRecord.recovery:current;
+  if(!persistBackupPreferences(p,state,recovery)){
+    backupNotice('Không thể lưu dữ liệu trên thiết bị. Chưa phục hồi; dữ liệu hiện tại được giữ nguyên.',true);return false
+  }
+  applyBackupWorkspace(p,state);updateRecoveryButton();return true;
+}
+function undoBackup(){
+  if(backupBusy)return;
+  if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi hoàn tác.',true);return}
+  if(syncStoredFavorites())refreshFavoriteDisplay();
+  const doc=readRecovery(storedRecord,byS);
+  if(!doc){updateRecoveryButton();backupNotice('Không có bản dự phòng hợp lệ trên thiết bị.',true);return}
+  if(!window.confirm('Quay lại trạng thái trước lần phục hồi?\n'+backupConfirmation(doc,favorites)))return;
+  if(restoreSnapshot(doc))backupNotice('Đã quay lại trạng thái trước đó: '+favorites.size+' âm khó. Có thể đổi lại bằng nút Hoàn tác phục hồi.');
+}
 function setBackupBusy(busy){
   backupBusy=busy;
-  $('exportBackup').disabled=busy;$('importBackup').disabled=busy;
+  $('exportBackup').disabled=busy;$('importBackup').disabled=busy;$('undoBackup').disabled=busy;
 }
 function backupNotice(message,error=false){
   const node=$('backupStatus');
@@ -190,7 +288,8 @@ function exportBackup(){
   let url=null;
   try{
     if(syncStoredFavorites())refreshFavoriteDisplay();
-    const doc=buildBackupDocument(currentPreferences(),snapshotWorkspace(),byS),name=backupFilename();
+    const now=new Date(),doc=buildBackupDocument(currentPreferences(),snapshotWorkspace(),byS,now),name=backupFilename(now);
+    parseBackup(JSON.stringify(doc),byS);
     const blob=new Blob([JSON.stringify(doc)],{type:'application/json'});
     if(blob.size>BACKUP_MAX_BYTES){backupNotice('Bản sao lưu quá lớn (tối đa 64 KB). Hãy rút ngắn nội dung tìm kiếm.',true);return}
     url=URL.createObjectURL(blob);
@@ -216,14 +315,9 @@ async function importBackup(file){
     if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi phục hồi.',true);return}
     if(syncStoredFavorites())refreshFavoriteDisplay();
     if(!window.confirm(backupConfirmation(doc,favorites))){backupNotice('Đã hủy phục hồi. Không nhập dữ liệu từ tệp.');return}
-    const p=doc.version===3?{...currentPreferences(),favorites:doc.preferences.favorites}:doc.preferences;
-    const state=doc.state||(doc.version===3?{...snapshotWorkspace(),selected:null,tone:1}:legacyWorkspace());
-    if(!persistBackupPreferences(p)){
-      backupNotice('Không thể lưu dữ liệu trên thiết bị. Chưa phục hồi; dữ liệu hiện tại được giữ nguyên.',true);return
-    }
-    applyBackupWorkspace(p,state);
+    if(!restoreSnapshot(doc))return;
     backupNotice('Đã phục hồi đúng bản sao lưu: '+favorites.size+' âm khó. Không gộp với dữ liệu cũ.'+
-      (doc.version<4?' Tệp cũ chỉ phục hồi các trường có sẵn.':''));
+      (doc.version<4?' Tệp cũ chỉ phục hồi các trường có sẵn.':'')+' Có bản dự phòng trên thiết bị.');
   }finally{setBackupBusy(false)}
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
@@ -694,6 +788,7 @@ function updateDetail(){
   }
   syncListSelection();
   updateFavoriteControls();
+  scheduleWorkspaceSave();
 }
 function status(s,err=false){
   if(session?.kind==='quiz'){quizAudioMessage(s,err);return}
@@ -1226,7 +1321,7 @@ $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
 viewSelect.onchange=()=>setView(viewSelect.value,true);
-const onScreenChange=()=>{if(!manualView){const next=compactScreen.matches?'list':'matrix';if(favoritesOnly)normalView=next;else setView(next)}};
+const onScreenChange=()=>{if(!manualView){const next=compactScreen.matches?'list':'matrix';if(favoritesOnly)normalView=next;else setView(next);scheduleWorkspaceSave()}};
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
 $('query').onkeydown=e=>{
@@ -1242,15 +1337,19 @@ $('query').onkeydown=e=>{
 };
 $('exportBackup').onclick=exportBackup;
 $('importBackup').onclick=()=>$('backupFile').click();
+$('undoBackup').onclick=undoBackup;
 $('backupFile').onchange=e=>{
   const file=e.target.files?.[0];e.target.value='';
   if(file)importBackup(file);
 };
 $('print').onclick=()=>window.print();
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden)flushWorkspaceSave()});
+for(const event of ['click','input','change','compositionend'])document.addEventListener(event,scheduleWorkspaceSave);
+$('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
+window.addEventListener('pagehide',flushWorkspaceSave);
 window.addEventListener('storage',e=>{
-  if(e.key===PREF_KEY&&syncStoredFavorites())refreshFavoriteDisplay();
+  if(e.key===PREF_KEY){if(syncStoredFavorites())refreshFavoriteDisplay();updateRecoveryButton()}
 });
 function refreshStoredPractice(){
   if(syncStoredFavorites())refreshFavoriteDisplay();
@@ -1258,7 +1357,12 @@ function refreshStoredPractice(){
 }
 window.addEventListener('pageshow',refreshStoredPractice);
 window.addEventListener('focus',refreshStoredPractice);
-render();
+activeRestoreId=restored.restoreId||null;
+const startupWorkspace=readStoredWorkspace(restored,byS);
+try{readStoredFavoriteSnapshot(localStorage.getItem(PREF_KEY))}catch(_){}
+if(startupWorkspace)applyBackupWorkspace(startupWorkspace.preferences,startupWorkspace.state);
+else{activeRestoreId=null;render()}
+updateRecoveryButton();
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});

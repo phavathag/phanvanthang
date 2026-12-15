@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - sao lưu an toàn và giữ trạng thái sau tải lại (2026-12-15)
+- UI-63: sao lưu v5 toàn bộ dữ liệu học, thời điểm tạo và CRC-32 phát hiện lỗi ngẫu nhiên; nhập được v1–v5. Sau phục hồi, trạng thái học được lưu cùng dữ liệu và duy trì qua tải lại; người chưa phục hồi vẫn khởi động như cũ. Một bản dự phòng cục bộ trước ghi đè được lưu nguyên tử cùng bản mới, nút Hoàn tác phục hồi chỉ hiện khi có bản hợp lệ, có thể đổi qua lại hai trạng thái; nhập lại cùng dữ liệu không làm mất bản dự phòng hữu ích. Nhận diện lần phục hồi mới giữa các tab để bỏ thao tác Âm khó chờ ghi cũ. Không xuất lịch sử dự phòng, mã nguồn, audio, cache hoặc phiên phát/quiz đang chạy; không tự phát. CRC-32 không phải xác thực hay mã hóa. Vị trí cuộn phụ thuộc kích thước màn hình.
+
 ## Pinyin - sao lưu đầy đủ, phục hồi chính xác (2026-12-15)
 - UI-62: sao lưu v4 toàn bộ dữ liệu người dùng (Âm khó, giọng, tốc độ, vị trí học, âm/thanh đang chọn, chế độ hiển thị, bộ lọc, tìm kiếm, phạm vi/thứ tự luyện và vị trí cuộn). Phục hồi thay thế chính xác danh sách và cài đặt, không gộp, kể cả tệp rỗng; xác nhận số mục bị bỏ, kiểm tra trước khi ghi, không thay đổi dữ liệu nếu ghi thất bại. Đọc v1/v2/v3 theo những trường thực sự có trong tệp. Không sao lưu mã nguồn, kho audio, bộ nhớ đệm hay phiên âm thanh đang chạy; không tự phát. Cài đặt lưu lâu dài vẫn theo cơ chế hiện có; trạng thái hiển thị được khôi phục khi nhập tệp. Giữ giao diện và cache audio.
 

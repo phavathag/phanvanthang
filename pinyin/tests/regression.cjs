@@ -21,9 +21,9 @@ function runRegression(app,dataCode,html,sw){
   new Function(app);new Function(sw);
   check(order.length===411&&new Set(order).size===411,'411 unique syllables');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
-  check(functionTags.length===16,'exactly 16 opt-in function buttons');
+  check(functionTags.length===17,'17 opt-in function buttons including recovery');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
-  for(const id of ['settingsToggle','print','exportBackup','importBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
+  for(const id of ['settingsToggle','print','exportBackup','importBackup','undoBackup','prevSyllable','nextSyllable','playControl','quizOpen','quizClose','quizListen','quizNext','quizSaveMissed'])check(functionTags.some(tag=>tag.includes('id="'+id+'"')),'shared Listen style '+id);
   check(functionTags.filter(tag=>tag.includes('data-answer=')).length===4,'four quiz answer buttons styled');
   check(!/<select\b[^>]*class="[^"]*function-button/.test(html)&&!app.includes('function-button'),'selects and generated syllable/tone buttons remain unstyled by function class');
   const missing=new Set(D.missingHuman),pairKey=([s,t])=>s.replace(/ü/g,'v')+t;
@@ -188,7 +188,7 @@ function runRegression(app,dataCode,html,sw){
     ${take('function status(','const icons=')}
     ${take('function isPlayableSequence(','// Quiz is')}
     let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,initialFilter='',view='list';
-    let restoringBackup=false;
+    let restoringBackup=false;function scheduleWorkspaceSave(){}
     const allInitialGroups=new Map(data.map(r=>[r[0],true]));
     const events=[],nodes=new Map();
     function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},setAttribute(k,v){this.attrs[k]=v}}}
@@ -336,15 +336,18 @@ function runRegression(app,dataCode,html,sw){
     return {run(seq,kind,values){outcomes=values.slice();calls=[];messages=[];progress=[];return play(seq,kind)},result:()=>({calls,messages,progress,session})};
   `)();
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
-  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation};')();
+  const backupLogic=new Function(helper+parser+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation,readStoredWorkspace,readRecovery};')();
   const allKeys=order.flatMap(s=>[1,2,3,4].map(t=>s+':'+t));
   const fullPreferences={source:'offline',speed:'0.65',syllable:'ni',favorites:allKeys};
   const workspace={selected:'ni',tone:2,view:'list',normalView:'list',manualView:true,initialFilter:'n',query:'ni',playScope:'single',practiceOrder:'shuffle',scrollTop:12,scrollLeft:0};
-  const backupDoc=backupLogic.buildBackupDocument(fullPreferences,workspace,byS);
-  check(backupDoc.version===4&&Object.keys(backupDoc).join()==='kind,version,preferences,state','full backup v4 schema');
+  const backupDoc=backupLogic.buildBackupDocument(fullPreferences,workspace,byS,new Date('2026-12-15T08:30:42.123Z'));
+  check(backupDoc.version===5&&Object.keys(backupDoc).join()==='kind,version,createdAt,preferences,state,checksum'&&/^[0-9a-f]{8}$/.test(backupDoc.checksum),'full backup v5 schema with checksum');
   check(backupLogic.backupFilename(new Date('2026-12-15T08:30:42.123Z'))==='pinyin-backup-2026-12-15T08-30-42-123Z.json','portable timestamped filename');
   const roundtrip=backupLogic.parseBackup(JSON.stringify(backupDoc),byS);
   check(JSON.stringify(roundtrip.preferences)===JSON.stringify(fullPreferences)&&JSON.stringify(roundtrip.state)===JSON.stringify(workspace),'all 1644 exact pairs and workspace roundtrip');
+  check(roundtrip.createdAt==='2026-12-15T08:30:42.123Z','creation date verified');
+  const v4={kind:'pvt-pinyin-backup',version:4,preferences:fullPreferences,state:workspace};
+  check(backupLogic.parseBackup(JSON.stringify(v4),byS).state.query==='ni','v4 snapshot without checksum still supported');
   const emptyDoc=backupLogic.buildBackupDocument({...fullPreferences,favorites:[]},workspace,byS);
   check(backupLogic.parseBackup(JSON.stringify(emptyDoc),byS).preferences.favorites.length===0,'empty list roundtrip');
   const v1={kind:'pvt-pinyin-backup',version:1,preferences:{source:'human',speed:'1',syllable:null,favorites:['ma','ni','ma']}};
@@ -360,13 +363,13 @@ function runRegression(app,dataCode,html,sw){
   check(backupLogic.backupConfirmation(legacyBackup,new Set()).includes('thanh 1'),'legacy migration explained');
   check(backupLogic.backupConfirmation(parsedBackup,new Set()).includes('THAY THẾ'),'explicit destructive restore warning');
   check(backupLogic.backupConfirmation(backupLogic.parseBackup(JSON.stringify(v3),byS),new Set()).includes('chỉ chứa Âm khó'),'v3 limitation explained');
-  for(const broken of ['{broken','null',JSON.stringify({...partial,kind:'other'}),JSON.stringify({...partial,version:5}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['ma:5']}}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['bogus:1']}}),JSON.stringify({...partial,preferences:{...partial.preferences,speed:'bad'}}),JSON.stringify({...partial,state:{...workspace,tone:5}}),JSON.stringify({...partial,state:{...workspace,initialFilter:'b'}}),JSON.stringify({...partial,state:{...workspace,view:'favorites',selected:'ma',tone:4,initialFilter:'',query:''}}),JSON.stringify({...partial,state:null})]){
+  for(const broken of ['{broken','null',JSON.stringify({...partial,kind:'other'}),JSON.stringify({...partial,version:6}),JSON.stringify({...partial,checksum:'00000000'}),JSON.stringify({...partial,createdAt:'invalid'}),JSON.stringify({...partial,state:{...workspace,query:'n'}}),JSON.stringify({...partial,preferences:{...partial.preferences,speed:'1'}}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['ma:5']}}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['bogus:1']}}),JSON.stringify({...partial,preferences:{...partial.preferences,speed:'bad'}}),JSON.stringify({...partial,state:{...workspace,tone:5}}),JSON.stringify({...partial,state:{...workspace,initialFilter:'b'}}),JSON.stringify({...partial,state:{...workspace,view:'favorites',selected:'ma',tone:4,initialFilter:'',query:''}}),JSON.stringify({...partial,state:null})]){
     let rejected=false;try{backupLogic.parseBackup(broken,byS)}catch(_){rejected=true}
     check(rejected,'invalid backup rejected without repair');
   }
   const importRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3','ma:4']),pendingFavorites=new Map([['ma:4',true]]),nodes=new Map(),events=[];
-    let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,accepted=true,persist=true,resolveRead,storedFavoriteRaw,storedFavoriteSnapshot;
+    let selected='ma',lastStudied='ma',tone=3,favoritesOnly=true,view='list',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,accepted=true,persist=true,resolveRead,storedFavoriteRaw,storedFavoriteSnapshot,storedRecord=null,activeRestoreId=null;
     const compactScreen={matches:false};
     const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:true,disabled:false,textContent:'',scrollTop:0,scrollLeft:0,classList:{toggle(k,v){this[k]=v}}});return nodes.get(id)};
     let raw=JSON.stringify({source:'human',speed:'0.8',syllable:'ma',favorites:[...favorites]});
@@ -381,14 +384,17 @@ function runRegression(app,dataCode,html,sw){
     ${parser}
     ${take('function sanitizePreferences(','function readPreferences(')}
     ${take('const BACKUP_KIND=','const tones=[1,2,3,4],missingHuman')}
-    return {importBackup,$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
+    return {importBackup,undoBackup,$,favorites,pendingFavorites,events,accept(v){accepted=v},persist(v){persist=v},quiz(v){quiz=v},stored:()=>JSON.parse(raw),state:()=>({selected,lastStudied,tone,favoritesOnly,view,normalView,manualView,initialFilter,preferredPlayScope,busy:backupBusy}),held(){return {size:100,text:()=>new Promise(r=>resolveRead=r)}},release(text){resolveRead(text)}};
   `)(byS);
   const storageRig=new Function('byS',`
     const PREF_KEY='v2',favorites=new Set(['ma:3']),pendingFavorites=new Map();
     let raw=globalThis.JSON.stringify({favorites:['ma:3']}),fail=false,refreshes=0,reads=0,parses=0;
     const JSON={stringify:globalThis.JSON.stringify,parse(v){parses++;return globalThis.JSON.parse(v)}};
     const localStorage={getItem(){reads++;return raw},setItem(k,v){if(fail)throw Error('quota');raw=v}};
-    function currentPreferences(){return {favorites:[...favorites]}}
+    function currentPreferences(){return {favorites:[...favorites]}}let quiz=null;
+    function snapshotWorkspace(){return {selected:null,tone:1,view:'matrix',normalView:'matrix',manualView:true,initialFilter:'',query:'',playScope:'all',practiceOrder:'ordered',scrollTop:0,scrollLeft:0}};
+    function readStoredWorkspace(r){return r?.workspace?{preferences:r,state:r.workspace}:null}
+    function applyBackupWorkspace(p){favorites.clear();for(const k of p.favorites)favorites.add(k)}function updateRecoveryButton(){}
     function refreshFavoriteDisplay(){refreshes++}
     const queueMicrotask=fn=>fn();
     ${helper}
@@ -425,6 +431,9 @@ function runRegression(app,dataCode,html,sw){
   check(storageRig.syncStoredFavorites()&&!storageRig.favorites.has('ma:3')&&storageRig.favorites.has('ba:1')&&storageRig.favorites.has('ni:2'),'pending removal survives external sync');
   storageRig.fail(false);
   check(storageRig.savePreferences()&&storageRig.pendingFavorites.size===0&&storageRig.read().sort().join()===['ba:1','ni:2'].sort().join(),'retry persists exact merged pairs');
+  storageRig.add('ma:4');
+  storageRig.raw(JSON.stringify({favorites:['ni:1'],restoreId:'new-restore',workspace:{view:'matrix'},recovery:{}}));
+  check(storageRig.syncStoredFavorites()&&storageRig.pendingFavorites.size===0&&[...storageRig.favorites].join()==='ni:1','new restore generation discards old pending edits');
   const queueAllowed=new Function(take('function remainingQueueAllowed(','function render(force=false)')+'return remainingQueueAllowed;')();
   const liveQueue={kind:'group',sequence:[['ma',3],['ma',4],['ni',2]],completed:1,failed:0};
   const permitted=new Set(['ma:4','ni:2','ba:1']),visible=new Set(['ma','ni','ba']);
@@ -602,11 +611,17 @@ function runRegression(app,dataCode,html,sw){
     importRig.persist(true);
     await importRig.importBackup(backupFile);
     check(importRig.favorites.size===2&&!importRig.favorites.has('ma:4')&&importRig.favorites.has('ni:2')&&!importRig.pendingFavorites.size,'replacement deletes extra pairs and clears pending edits');
-    check(JSON.stringify(importRig.stored())===JSON.stringify(partial.preferences),'stored preferences exactly match backup');
+    check(JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).preferences)===JSON.stringify(partial.preferences)&&JSON.stringify(backupLogic.readStoredWorkspace(importRig.stored(),byS).state)===JSON.stringify(workspace),'stored full workspace and preferences exactly match backup');
     check(importRig.state().selected==='ni'&&importRig.state().tone===2&&importRig.state().view==='list'&&importRig.state().initialFilter==='n'&&importRig.state().manualView&&importRig.state().preferredPlayScope==='single'&&importRig.$('query').value==='ni'&&importRig.$('practiceOrderMode').value==='shuffle'&&importRig.$('scroller').scrollTop===12,'workspace restored exactly');
     check(importRig.$('source').value==='offline'&&importRig.$('speed').value==='0.65','voice and speed restored');
+    const recoveryBefore=JSON.stringify(importRig.stored().recovery);
+    check(!importRig.$('undoBackup').hidden&&backupLogic.readRecovery(importRig.stored(),byS).preferences.favorites.join()==='ma:3,ma:4','safety snapshot captured before overwrite');
     await importRig.importBackup(backupFile);
-    check(importRig.favorites.size===2&&!importRig.$('backupStatus').classList.error&&!importRig.state().busy,'repeat import idempotent and controls unlocked');
+    check(importRig.favorites.size===2&&!importRig.$('backupStatus').classList.error&&!importRig.state().busy&&JSON.stringify(importRig.stored().recovery)===recoveryBefore,'repeat import keeps useful recovery snapshot');
+    importRig.undoBackup();
+    check([...importRig.favorites].join()==='ma:3,ma:4'&&importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.state().selected==='ma','undo restores exact pre-import snapshot');
+    importRig.undoBackup();
+    check([...importRig.favorites].join()==='ma:3,ni:2'&&importRig.$('source').value==='offline'&&importRig.state().selected==='ni','undo can swap back to imported snapshot');
     const emptyText=JSON.stringify(emptyDoc);await importRig.importBackup({size:emptyText.length,text:async()=>emptyText});
     check(importRig.favorites.size===0&&importRig.stored().favorites.length===0,'empty backup clears all current favorites');
     const oldText=JSON.stringify(v2);await importRig.importBackup({size:oldText.length,text:async()=>oldText});

@@ -233,11 +233,27 @@ async function main(){
     const exportedName=await until(async()=>{const names=await fs.readdir(exportDir);return names.find(n=>/^pinyin-backup-.*Z\.json$/.test(n))},'timestamped JSON file downloaded');
     const exported=JSON.parse(await fs.readFile(path.join(exportDir,exportedName),'utf8'));
     assert.equal(exported.kind,'pvt-pinyin-backup');
-    assert.equal(exported.version,4);
+    assert.equal(exported.version,5);
+    assert(/^[0-9a-f]{8}$/.test(exported.checksum)&&Number.isFinite(Date.parse(exported.createdAt)),'v5 integrity and timestamp fields');
     assert.deepEqual(exported.preferences,backupV4.preferences,'download includes full preferences and exact pairs');
     assert.deepEqual(exported.state,backupV4.state,'download includes full study workspace');
-    // Reset to the original matrix/idle settings for unrelated offline audio checks.
-    await evaluate(()=>{const q=document.querySelector('#query');q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));const v=document.querySelector('#viewSelect');v.value='matrix';v.dispatchEvent(new Event('change',{bubbles:true}));const s=document.querySelector('#source');s.value='human';s.dispatchEvent(new Event('change',{bubbles:true}));const r=document.querySelector('#speed');r.value='1';r.dispatchEvent(new Event('change',{bubbles:true}))});
+    const corrupted={...exported,preferences:{...exported.preferences,speed:'1'}};
+    imported=await uploadBackup(corrupted);
+    assert(imported.count==='Âm khó (2)'&&imported.message.includes('không hợp lệ')&&!imported.preview,'tampered v5 data rejected before confirmation');
+    await send('Page.reload');
+    await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='list'&&document.querySelector('#query').value==='ni'&&!document.querySelector('#player').hidden&&document.querySelector('#player').dataset.playback==='idle'),'restored workspace survives reload');
+    assert.deepEqual(await evaluate(()=>[document.querySelector('#source').value,document.querySelector('#speed').value,document.querySelector('#practiceOrderMode').value,document.querySelector('#toneGrid button.active')?.dataset.tone]),['offline','0.65','shuffle','2'],'reload keeps restored settings and tone');
+    await evaluate(()=>document.querySelector('#settingsToggle').click());
+    assert(await evaluate(()=>!document.querySelector('#undoBackup').hidden),'recovery survives reload');
+    await evaluate(()=>{window.confirm=()=>true;document.querySelector('#undoBackup').click()});
+    assert(await evaluate(()=>document.querySelector('#viewSelect').options[2].textContent==='Âm khó (0)'),'undo replaces with previous empty snapshot');
+    await evaluate(()=>document.querySelector('#undoBackup').click());
+    assert(await evaluate(()=>document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'),'undo swaps back to full snapshot');
+    // Restore a neutral matrix state so the independent offline test starts unselected.
+    const idle={...backupV4,preferences:{...backupV4.preferences,source:'human',speed:'1'},
+      state:{...backupV4.state,selected:null,tone:1,view:'matrix',normalView:'matrix',initialFilter:'',query:'',playScope:'all',practiceOrder:'ordered'}};
+    imported=await uploadBackup(idle);
+    assert(imported.hidden,'neutral snapshot hides player');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
     // Prove that both audio sources are present in Cache Storage before cutting the network.
     const cached=await evaluate(async()=>{
