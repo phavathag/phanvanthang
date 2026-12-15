@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - hiệu ứng nút chức năng
+- UI-77: nút chức năng hover nổi 1 px, nhấn lún 2 px/co 97%, thả tay nảy 1,035× trong 280 ms; tăng bóng và màu hover/active, giữ màu đúng/sai của quiz, không ảnh hưởng bố cục. Một animation dùng chung, không chồng khi nhấp liên tiếp; bỏ qua nút vô hiệu và giảm chuyển động. Giữ hiệu ứng ô học, sao, bản in và dữ liệu. UI-76 Actions 49553874526 thành công; bổ sung browser smoke.
+
 ## Pinyin - tăng hiệu ứng tương tác ô học
 - UI-76: viền lan nhẹ trong ô bảng và vòng sáng + nảy chữ 1,14× ở nút thanh điệu sau nhấp, 340 ms; tăng phản hồi hover, nhấn chữ 91%. Hủy animation cũ khi nhấp tiếp hoặc đổi lựa chọn, tránh chồng hiệu ứng; không tô nền bảng, không đổi kích thước, không chạy khi tự luyện hoặc giảm chuyển động. Bổ sung browser smoke cho lặp nhấp và hủy animation. UI-75 Actions 49552734900 thành công.
 

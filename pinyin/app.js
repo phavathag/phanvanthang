@@ -1,4 +1,4 @@
-/* pvt-release:ui-76 */
+/* pvt-release:ui-77 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1494,10 +1494,34 @@ $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
 viewSelect.onchange=()=>{stopLearningFeedback();setView(viewSelect.value,true)};
 const learningMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const onLearningMotionChange=e=>{if(e.matches)stopLearningFeedback()};
+// One short animation for the shared function buttons. Keep playback transforms,
+// quiz feedback colors and the independent learning/star animations intact.
+let functionFeedback=null;
+function stopFunctionFeedback(){
+  const old=functionFeedback;
+  functionFeedback=null;
+  if(old)old.cancel();
+}
+function animateFunctionFeedback(button){
+  stopFunctionFeedback();
+  if(!button||button.disabled||button.closest('dialog:not([open])')||!button.getClientRects().length
+    ||learningMotion.matches||typeof button.animate!=='function')return;
+  const animation=button.animate([
+    {scale:'.97',offset:0},
+    {scale:'1.035',offset:.38},
+    {scale:'.995',offset:.74},
+    {scale:'1'}
+  ],{duration:280,easing:'ease-out'});
+  animation.id='pvt-function-feedback';
+  functionFeedback=animation;
+  animation.onfinish=()=>{if(functionFeedback===animation)functionFeedback=null};
+}
+document.addEventListener('click',e=>animateFunctionFeedback(e.target.closest?.('button.function-button')));
+const onLearningMotionChange=e=>{if(e.matches){stopLearningFeedback();stopFunctionFeedback()}};
+
 if(learningMotion.addEventListener)learningMotion.addEventListener('change',onLearningMotionChange);
 else if(learningMotion.addListener)learningMotion.addListener(onLearningMotionChange);
-window.addEventListener('beforeprint',stopLearningFeedback);
+window.addEventListener('beforeprint',()=>{stopLearningFeedback();stopFunctionFeedback()});
 const onScreenChange=()=>{if(!manualView){const next=compactScreen.matches?'list':'matrix';if(favoritesOnly)normalView=next;else setView(next);scheduleWorkspaceSave()}};
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
@@ -1514,7 +1538,7 @@ $('query').onkeydown=e=>{
 };
 $('print').onclick=()=>{setSettingsOpen(false);window.print()};
 // Print CSS exposes plain text for every matrix cell, including disabled search results.
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden){stopLearningFeedback();flushStudyData()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.kind==='quiz')cancel();else if(document.hidden&&session?.state==='playing')pause();if(document.hidden){stopLearningFeedback();stopFunctionFeedback();flushStudyData()}});
 for(const event of ['click','input','change','compositionend'])document.addEventListener(event,scheduleWorkspaceSave);
 $('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
 window.addEventListener('pagehide',flushStudyData);

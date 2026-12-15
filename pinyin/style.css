@@ -1,4 +1,4 @@
-/* pvt-release:ui-76 */
+/* pvt-release:ui-77 */
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #392b29; background: #f8f5ec; color-scheme: light;
@@ -392,7 +392,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   font-weight: 700;
   box-shadow: inset 0 1px 0 #ffffffa6, 0 1.5px 0 var(--button-base), 0 3px 5px #365d4815;
   transform: translateY(0);
-  transition: border-color 130ms ease, box-shadow 130ms ease, transform 100ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 170ms ease, transform 130ms ease;
 }
 .function-button[data-state="paused"] { border-color: #668461; }
 .function-button[data-state="playing"] {
@@ -402,20 +402,25 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media (hover:hover) {
   .function-button:not(:disabled):not([data-state="playing"]):hover {
     background: var(--button-fill); color: var(--button-ink); border-color: #648260;
-    box-shadow: inset 0 1px 0 #ffffffcc, 0 1.5px 0 #78916f, 0 4px 7px #365d481c;
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 #ffffffcc, 0 2px 0 #78916f, 0 5px 9px #365d4826;
   }
 }
 .function-button:active:not(:disabled) {
   background: var(--button-fill); color: var(--button-ink); border-color: #648260;
-  transform: translateY(1.5px);
-  box-shadow: inset 0 1px 2px #365d4825, 0 1px 1px #365d480d;
+  transform: translateY(2px) scale(.97);
+  box-shadow: inset 0 2px 3px #365d4830, 0 0 0 #365d4800;
   filter: none;
 }
 .function-button:focus-visible { outline-color: #477663; border-color: #477663; }
 .function-button:disabled { opacity:.55; cursor:default; box-shadow:none; transform:none; }
+@media (hover:hover) {
+  .function-button:not(:disabled):not([data-state="playing"]):not(.quiz-correct):not(.quiz-wrong):hover { background:#d3e3ca; }
+}
+.function-button:active:not(:disabled):not(.quiz-correct):not(.quiz-wrong) { background:#c7dbbd; }
 @media (prefers-reduced-motion:reduce) {
   .function-button { transition:none; }
-  .function-button[data-state="playing"],.function-button:active:not(:disabled) { transform:none; }
+  .function-button[data-state="playing"],.function-button:active:not(:disabled),.function-button:not(:disabled):hover { transform:none; }
 }
 /* Correct and wrong quiz answers retain their original feedback colors. */
 .quiz-answers .quiz-correct { background:#dcefe2; border-color:#398452; color:#235c36; opacity:1; }

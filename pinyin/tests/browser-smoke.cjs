@@ -98,6 +98,29 @@ async function main(){
     assert.equal(styles.search[0],'rgb(255, 255, 255)','search unchanged');
     assert.equal(styles.page,'rgb(248, 245, 236)','warm cream page background');
     assert.equal(styles.header,'rgb(213, 238, 244)','sky-blue initial header');
+    // Exercise the delegated click feedback without opening dialogs or playing audio.
+    const testFunctionPulse=async()=>evaluate(()=>{
+      const a=document.querySelector('#settingsToggle'),b=document.querySelector('#quizOpen'),disabled=document.querySelector('#playControl');
+      const originalA=a.onclick,originalB=b.onclick;
+      const pulses=el=>el.getAnimations().filter(x=>x.id==='pvt-function-feedback');
+      try{
+        a.onclick=null;b.onclick=null;
+        const before=a.getBoundingClientRect();
+        a.click();const first=pulses(a)[0];
+        a.click();const second=pulses(a);
+        b.click();const next=pulses(b);
+        const oldCleared=pulses(a).length===0;
+        // Dispatch on a disabled control to verify it never starts feedback.
+        disabled.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+        const after=a.getBoundingClientRect();
+        return {first:!!first,repeated:second.length===1&&second[0]!==first,next:next.length===1,
+          oldCleared,disabled:pulses(disabled).length===0,stable:before.width===after.width&&before.height===after.height};
+      }finally{a.onclick=originalA;b.onclick=originalB}
+    });
+    assert.deepEqual(await testFunctionPulse(),{first:false,repeated:false,next:false,oldCleared:true,disabled:true,stable:true},'function buttons respect reduced motion');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+    assert.deepEqual(await testFunctionPulse(),{first:true,repeated:true,next:true,oldCleared:true,disabled:true,stable:true},'function button click feedback replays cleanly without changing layout');
+    await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#settingsToggle').click());
     const settingsStyles=await evaluate(()=>['#settingsClose','#print','#transferGenerate','#transferCopy','#transferImport'].map(s=>{const el=document.querySelector(s),c=getComputedStyle(el);return {id:s,disabled:el.disabled,style:[c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow],opacity:c.opacity}}));
     for(const s of settingsStyles){
