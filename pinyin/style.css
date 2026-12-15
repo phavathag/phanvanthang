@@ -42,7 +42,11 @@ main { max-width: 1600px; width: 100%; margin: auto; padding: 18px 24px 24px; }
 .tones button.active { background: var(--selected); color: var(--selected-ink); border-color: var(--selected-border); box-shadow: inset 0 0 0 1px var(--selected-border); }
 .actions { display: grid; grid-template-columns: 1.4fr 1fr .85fr; gap: 6px; }
 .actions button { font-weight: 650; font-size: 13px; line-height: 1.25; min-width: 0; padding: 6px 3px; white-space: normal; }
-.actions .primary { color: #344675; background: #E3E9F5; border-color: #b5bfd2; }
+.actions .primary {
+  color: #344675; background: #E3E9F5; border: 1px solid #a1afc8;
+  box-shadow: 0 2px 0 #a1afc8, 0 3px 6px #34467512;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 100ms ease;
+}
 .status { min-height: 19px; margin: 7px 3px 0; font-size: 12px; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
 .status.error { color: #a13340; }
 .chart-card { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px #26324708; }
@@ -79,9 +83,23 @@ td.selected .syllable,tbody tr:nth-child(even) td.selected .syllable { backgroun
   .nav:hover { color: var(--accent); }
   .clear:hover,.print:hover,.actions button:not(.primary):hover,.view-toggle button:hover { background: var(--pale); }
   .tones button:not(.active):hover,.mobile-syllable:not(.selected):hover,tbody td:not(.selected):not(.dim) .syllable:hover { background: var(--pale); color: var(--accent-dark); }
-  .actions .primary:hover { background: #d4deef; color: #344675; }
+  .actions .primary:hover {
+    background: #E3E9F5; color: #344675; border-color: #657a9e;
+    box-shadow: 0 2px 0 #657a9e, 0 3px 7px #34467520;
+  }
 }
 button:active:not(:disabled) { filter: brightness(.93); }
+.actions .primary:active:not(:disabled) {
+  background: #E3E9F5; color: #344675; border-color: #526a93;
+  transform: translateY(2px); box-shadow: inset 0 1px 3px #34467526;
+  filter: none;
+}
+.actions .primary:focus-visible {
+  outline-color: #657a9e; border-color: #657a9e;
+}
+@media (prefers-reduced-motion: reduce) {
+  .actions .primary { transition: none; }
+}
 @media screen and (max-width:1000px) {
   .player { grid-template-columns: minmax(85px,.45fr) minmax(0,1fr); gap: 10px; }
   .actions { grid-column: 1/-1; }
