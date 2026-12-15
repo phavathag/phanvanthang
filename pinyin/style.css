@@ -12,3 +12,55 @@
 .offline-panel p{flex-basis:100%;font-size:12px;color:#555;margin:0}
 @media(max-width:700px){.offline-panel{padding:8px;gap:7px}.offline-panel progress{flex:1;min-width:80px}}
 @media print{.offline-panel{display:none!important}}
+
+/* Responsive Pinyin: preserve the desktop matrix; compact search on touch screens. */
+.mobile-matches{display:none}
+@media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{min-width:0}
+  header{min-height:44px;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+  .nav{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+  main{width:100%;min-width:0;padding:8px max(8px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+  h1{font-size:clamp(20px,5.5vw,27px);line-height:1.25;margin:5px 0 12px}
+  .controls{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;align-items:end;gap:7px;margin-bottom:8px}
+  .search{grid-column:1/-1;width:100%;min-width:0;min-height:44px;font-size:16px;padding:8px 10px}
+  .label{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:11px;line-height:1.2}
+  .label .control{width:100%;min-width:0;font-size:16px;padding:6px;min-height:44px}
+  #print{min-height:44px;font-size:13px;padding:6px 8px;white-space:nowrap}
+  .modes{margin-bottom:6px;justify-content:flex-end}
+  .count{margin-left:auto;font-size:12px}
+  .player{display:grid;grid-template-columns:minmax(46px,auto) minmax(0,1fr);gap:7px 8px;padding:8px;border-radius:8px;min-width:0}
+  .current{min-width:0;max-width:96px;text-align:center}
+  .current strong{font-size:clamp(20px,5.7vw,28px);overflow-wrap:anywhere;line-height:1.15}
+  .current small{font-size:10px;overflow-wrap:anywhere;display:block;line-height:1.2;margin-top:3px}
+  .tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;min-width:0}
+  .tones button{min-width:0;min-height:52px;padding:4px 2px;gap:3px;justify-content:center;border-radius:5px}
+  .tones button strong{font-size:clamp(12px,3.7vw,18px);line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+  .tones button small{font-size:9px;line-height:1.15;white-space:normal;text-align:center}
+  .actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr);gap:5px;width:100%}
+  .actions button{min-width:0;min-height:44px;padding:6px 3px;font-size:13px;white-space:normal;line-height:1.2}
+  .status{font-size:11px;line-height:1.4;margin:0 0 7px;min-height:16px;overflow-wrap:anywhere}
+  .chart-wrap{width:100%;max-width:100%;max-height:54vh;max-height:clamp(180px,54dvh,600px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:5px}
+  table{width:100%;min-width:1400px;table-layout:fixed}
+  th,td{height:46px;min-width:52px}
+  thead th{height:44px;font-size:16px;top:0}
+  thead th:first-child{width:72px;min-width:72px;font-size:10px;left:0;z-index:4}
+  tbody th{font-size:15px;left:0;z-index:2}
+  td .syllable{display:block;width:100%;min-height:44px;line-height:1.2;font-size:15px;padding:6px 2px;touch-action:manipulation}
+  td .syllable:active,.mobile-syllable:active{background:#cce9e6}
+  .chart-wrap.has-query #chart{display:none}
+  .mobile-matches:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px;padding:8px}
+  .mobile-syllable{min-width:0;min-height:48px;padding:8px 4px;border:1px solid #b5cecb;background:#fff;color:var(--teal);font-size:17px;font-weight:700;border-radius:6px;touch-action:manipulation}
+  .mobile-syllable.selected{background:#dff3ef;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+  .footer{font-size:11px;margin-top:12px;padding-top:8px}
+}
+@media screen and (max-width:380px){
+  .player{grid-template-columns:1fr}
+  .current{display:flex;align-items:baseline;gap:8px;max-width:none;justify-content:center}
+  .current small{margin-top:0}
+  .tones{grid-column:1/-1}
+  .tones button strong{font-size:16px}
+  .controls{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto}
+  .label .control{padding:5px 3px}
+}
+@media print{.mobile-matches{display:none!important}}
