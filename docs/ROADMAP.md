@@ -93,3 +93,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-103: sửa góc vùng chạm, responsive theo chiều rộng chart, gộp landscape và mở rộng smoke lên 15 viewport; xác nhận CI và iOS thực tế.
 
 - UI-104: thanh header/footer độc lập, không che khu học, sửa nhãn nghe landscape; nghiệm thu CI và iPhone.
+
+- UI-105: footer bản quyền tự cập nhật năm, nguồn trong Cài đặt, kiểm tra bố cục có thanh cuộn; nghiệm thu CI.

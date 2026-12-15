@@ -1,9 +1,17 @@
-/* pvt-release:ui-104 */
+/* pvt-release:ui-105 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
 const elements=new Map();
 const $=id=>{if(!elements.has(id))elements.set(id,document.getElementById(id));return elements.get(id)};
+// Use the device's local calendar year, including when returning to a cached page.
+function updateCopyrightYear(now=new Date()){
+  const year=String(now.getFullYear()),node=$('copyrightYear');
+  if(node&&node.textContent!==year)node.textContent=year;
+}
+updateCopyrightYear();
+window.addEventListener('pageshow',()=>updateCopyrightYear());
+window.addEventListener('focus',()=>updateCopyrightYear());
 const initials=['∅','b','p','m','f','d','t','n','l','g','k','h','j','q','x','z','c','s','zh','ch','sh','r'],finals=['-i','a','ai','an','ang','ao','e','ei','en','eng','er','i','ia','ian','iang','iao','ie','in','ing','io','iong','iou','o','ong','ou','u','ua','uai','uan','uang','uei','uen','ueng','uo','ü','üan','üe','ün'];
 const accents={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
 const PREF_KEY='pvt-pinyin-preferences-v2',LEGACY_PREF_KEY='pvt-pinyin-preferences-v1';
