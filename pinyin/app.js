@@ -1,4 +1,4 @@
-/* pvt-release:ui-114 */
+/* pvt-release:ui-115 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -717,9 +717,15 @@ function updateListContent(list,available,groupItems){
     if(view==='list')syncListSelection();
     return false;
   }
+  // Preserve keyboard focus across an actual list rebuild, never steal it from search or controls.
+  const focused=document.activeElement,focusedKey=list.contains(focused)?focused.dataset?.key:null;
   renderedListKey=key;
   listSearchTarget=null;listButtons.clear();previousListKey=null;
-  if(view!=='list'){list.innerHTML='';return true}
+  if(view!=='list'){
+    list.innerHTML='';
+    if(focusedKey)$('workspaceMatrixTab').focus({preventScroll:true});
+    return true;
+  }
   const titleOf=i=>i==='∅'?'Không thanh mẫu':i;
   const current=currentItemKey();
   list.innerHTML=available.map(i=>{
@@ -731,6 +737,10 @@ function updateListContent(list,available,groupItems){
   }).join('');
   for(const b of list.querySelectorAll('button[data-s]'))listButtons.set(b.dataset.key,b);
   syncListSelection();
+  if(focusedKey){
+    const target=listButtons.get(focusedKey)||listButtons.get(current)||listButtons.values().next().value||$(favoritesOnly?'workspaceFavoriteTab':'query');
+    target.focus({preventScroll:true});
+  }
   return true;
 }
 function updateView(){
@@ -783,13 +793,17 @@ function setView(next,explicit=false){
   if(explicit&&!saved)manualView=true;
   if(!scopeChanged&&view===next)return;
   if(saved&&favoritesOnly)return;
+  if(saved){
+    const generation=activeRestoreId;
+    syncStoredFavorites();
+    if(generation!==activeRestoreId){status('Dữ liệu vừa được phục hồi từ tab khác. Hãy chọn lại chế độ học.',false,false,'warning');return}
+  }
   const resetInitial=Boolean(initialFilter);
   if(scopeChanged||resetInitial)clearStudyNotice();
   initialFilter='';
   if(scopeChanged){
     if(session&&session.kind!=='quiz')cancel();
     if(saved){
-      syncStoredFavorites();
       normalView=view;
       favoritesOnly=true;view='list';
       $('query').value='';
@@ -916,8 +930,10 @@ function updateDetail(){
   const available=practiceOrder.includes(selected);
   $('player').hidden=!available;
   document.body.classList.toggle('has-selection',available);
-  $('large').textContent=available?mark(selected,tone):'';
-  $('decomp').textContent=available?(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]):'';
+  const large=$('large'),decomp=$('decomp');
+  const label=available?mark(selected,tone):'',description=available?(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]):'';
+  if(large.textContent!==label)large.textContent=label;
+  if(decomp.textContent!==description)decomp.textContent=description;
   // Rebuild tone buttons only when the syllable changes, retaining keyboard focus on tone changes.
   const toneLabels=available?selected:null;
   if(renderedSyllable!==toneLabels){
@@ -1624,7 +1640,8 @@ const onScreenChange=()=>{if(!manualView){const next=compactScreen.matches?'list
 if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
 else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
 $('query').onkeydown=e=>{
-  if(e.key!=='Enter'||e.isComposing)return;
+  // Safari may report isComposing=false for the Enter that commits an IME candidate.
+  if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
   e.preventDefault();render();
   const {key,tone:requested}=parseQuery(e.target.value);
   const r=practiceOrder.includes(key)?byS.get(key):null;

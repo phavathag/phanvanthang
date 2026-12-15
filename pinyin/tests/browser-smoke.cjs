@@ -528,6 +528,18 @@ async function main(){
     await filterGroup('');
     assert(await evaluate(()=>document.querySelector('#workspaceListTab').dataset.active==='true'&&document.querySelector('#viewSelect').value==='list'&&document.querySelector('#workspaceFavoriteTab').textContent==='Âm khó (0)'),'list tab synchronizes mode after clearing last favorite');
     await filterGroup('n');
+    const focusContinuity=await evaluate(()=>{
+      const list=document.querySelector('#mobileMatches'),query=document.querySelector('#query');
+      const focus=list.querySelector('button[data-key="ni"]');focus.focus();
+      const old=focus;
+      // Rebuild with a narrower search while a list item still owns keyboard focus.
+      query.value='ni';render();
+      const retained=document.activeElement===list.querySelector('button[data-key="ni"]')&&document.activeElement!==old;
+      query.value='zzzzz';render();const fallback=document.activeElement===query;
+      query.value='';render();const noSteal=document.activeElement===query;
+      return {retained,fallback,noSteal};
+    });
+    assert.deepEqual(focusContinuity,{retained:true,fallback:true,noSteal:true},'list rebuild retains keyboard focus and empty results return to search');
     await evaluate(()=>{window.__listOption=document.querySelector('#groupJump option[value="n"]')});
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>document.querySelector('#workspaceMatrixTab').click());

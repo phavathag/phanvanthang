@@ -124,16 +124,16 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(/id="player"[^>]* hidden>/.test(html)&&/id="status"[^>]* hidden>/.test(html),'initial HTML hides player and status');
   const viewCode=take('function setView(','function chooseVisibleSelection(');
   const viewRig=new Function(`
-    let view='matrix',normalView='matrix',favoritesOnly=false,manualView=false,session={kind:'single'},initialFilter='';
+    let view='matrix',normalView='matrix',favoritesOnly=false,manualView=false,session={kind:'single'},initialFilter='',activeRestoreId=null,restoreNext=false;
     const events=[],query={value:'ma3'},$=()=>query,practiceOrder=['ma'],selected='ma';
     function cancel(){session=null;events.push('cancel')}
-    function syncStoredFavorites(){events.push('sync')}
+    function syncStoredFavorites(){events.push('sync');if(restoreNext){activeRestoreId='restored';view='list';normalView='list';favoritesOnly=false;initialFilter='n';query.value='ni2';session=null;restoreNext=false}}
     function render(){events.push('render')}
-    function status(){}function clearStudyNotice(){}
+    function status(s){events.push(s)}function clearStudyNotice(){}
     function updateView(){events.push('view')}
     function revealSyllable(){}
     ${viewCode}
-    return {setView,events,state:()=>({view,normalView,favoritesOnly,manualView,session,query:query.value,initialFilter}),play(){session={kind:'group'}},search(q){query.value=q},filter(i){initialFilter=i}};
+    return {setView,events,state:()=>({view,normalView,favoritesOnly,manualView,session,query:query.value,initialFilter}),play(){session={kind:'group'}},search(q){query.value=q},filter(i){initialFilter=i},restore(){restoreNext=true}};
   `)();
   viewRig.setView('favorites',true);
   check(viewRig.state().favoritesOnly&&viewRig.state().view==='list'&&!viewRig.state().session&&viewRig.state().query===''&&!viewRig.state().manualView,'single selector enters saved scope and cancels');
@@ -146,6 +146,8 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(viewRig.state().initialFilter===''&&!viewRig.state().session&&viewRig.events.at(-1)==='render','leaving filtered list clears filter, cancels queue and rebuilds full matrix');
   viewRig.setView('list',true);viewRig.filter('n');viewRig.setView('favorites',true);
   check(viewRig.state().initialFilter===''&&viewRig.state().favoritesOnly,'saved mode never inherits initial filter');
+  viewRig.setView('matrix',true);viewRig.restore();viewRig.setView('favorites',true);
+  check(!viewRig.state().favoritesOnly&&viewRig.state().view==='list'&&viewRig.state().initialFilter==='n'&&viewRig.state().query==='ni2'&&viewRig.events.at(-1).includes('phục hồi'),'entering favorites cannot overwrite a concurrently restored workspace');
   const controls=new Function(`
     let session=null,selected='ma',preferredPlayScope='group',favoritesOnly=false,practiceOrder=['ma'],backupBusy=false;
     const tones=[1,2,3,4],missingHuman=new Set(),icons={play:'',pause:''},nodes=new Map();
@@ -571,8 +573,9 @@ function runRegression(app,dataCode,html,sw,transfer){
   // Real list rendering helper with simulated DOM writes and scroll targets.
   const listRig=new Function(`
     let view='list',favoritesOnly=false,practiceKeys=['ma','ni'],renderedListKey=null,listSearchTarget=null,previousListKey=null,current='ma',writes=0,syncs=0,search='ma';
-    const listButtons=new Map(),nodes=new Map();
-    const list={set innerHTML(v){writes++;this.markup=v;nodes.clear();for(const key of practiceKeys){const classes=new Set();nodes.set(key,{dataset:{key},classes,classList:{add(s){classes.add(s)},remove(s){classes.delete(s)}},closest(){return {querySelector(){return {getBoundingClientRect(){return {height:10}}}}}}})}},querySelectorAll(){return [...nodes.values()]}};
+    const listButtons=new Map(),nodes=new Map(),document={activeElement:null},controls=new Map();
+    const $=id=>{if(!controls.has(id))controls.set(id,{id,focus(){document.activeElement=this}});return controls.get(id)};
+    const list={contains(n){return [...nodes.values()].includes(n)},set innerHTML(v){writes++;this.markup=v;if(this.contains(document.activeElement))document.activeElement=null;nodes.clear();if(view==='list')for(const key of practiceKeys){const classes=new Set();nodes.set(key,{dataset:{key},classes,focus(){document.activeElement=this},classList:{add(s){classes.add(s)},remove(s){classes.delete(s)}},closest(){return {querySelector(){return {getBoundingClientRect(){return {height:10}}}}}}})}},querySelectorAll(){return [...nodes.values()]}};
     function syncListSelection(){syncs++}function currentItemKey(){return current}
     function findSearchTarget(q){return {cell:{dataset:{cell:q}}}}
     function findListButton(s){return listButtons.get(s)}
@@ -580,7 +583,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     let lastQuery='ma';
     ${take('function jumpListMatch(','// Group once for navigation and rendering.')}
     ${take('function updateListContent(','function updateView()')}
-    return {render(){return updateListContent(list,['m','n'],new Map([['m',[{syllable:'ma',tone:null,key:'ma',label:'ma'}]],['n',[{syllable:'ni',tone:null,key:'ni',label:'ni'}]]]))},writes:()=>writes,nodes,search(q){lastQuery=q;jumpListMatch()},select(s){current=s},mode(v){view=v},syncs:()=>syncs};
+    return {render(){return updateListContent(list,['m','n'],new Map([['m',[{syllable:'ma',tone:null,key:'ma',label:'ma'}]],['n',[{syllable:'ni',tone:null,key:'ni',label:'ni'}]]]))},writes:()=>writes,nodes,search(q){lastQuery=q;jumpListMatch()},select(s){current=s},mode(v){view=v},keys(v){practiceKeys=v},focus(k){(nodes.get(k)||$(k)).focus()},focused:()=>document.activeElement,syncs:()=>syncs};
   `)();
   check(listRig.render()&&listRig.writes()===1,'first list builds');
   const firstNode=listRig.nodes.get('ma');
@@ -591,6 +594,13 @@ function runRegression(app,dataCode,html,sw,transfer){
   listRig.search('');check(!listRig.nodes.get('ni').classes.has('search-target'),'clearing query removes search mark');
   listRig.mode('matrix');check(listRig.render()&&listRig.writes()===2,'leaving list clears nodes');
   listRig.mode('list');check(listRig.render()&&listRig.writes()===3,'returning to list rebuilds');
+  listRig.focus('ni');const focusedBefore=listRig.focused();listRig.keys(['ni']);listRig.render();
+  check(listRig.focused()===listRig.nodes.get('ni')&&listRig.focused()!==focusedBefore,'rebuild preserves focus on same visible key');
+  listRig.keys(['ma']);listRig.select('ma');listRig.render();
+  check(listRig.focused()===listRig.nodes.get('ma'),'removed focused item transfers focus to current visible item');
+  listRig.keys([]);listRig.render();check(listRig.focused().id==='query','empty list returns focus to search');
+  listRig.keys(['ma']);listRig.render();check(listRig.focused().id==='query','list rebuild does not steal focus from search');
+  listRig.focus('ma');listRig.mode('matrix');listRig.render();check(listRig.focused().id==='workspaceMatrixTab','leaving focused list restores focus to matrix tab');
   const cacheRig=new Function(`
     const cached=new Map(),decoding=new Map(),audioData=Object.create(null),MAX_DECODED_GROUPS=4,MAX_DECODED_BYTES=32*1024*1024;
     const groups=['a','b','c','d','e','f','g'],pending=[],timers=new Map(),loads=[];
