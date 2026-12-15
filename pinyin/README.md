@@ -31,3 +31,6 @@ Cả hai nguồn dùng đường dẫn tương đối trên cùng website, khôn
 - `human-audio/`: 1.708 MP3 và tài liệu giấy phép/kiểm tra nguồn.
 
 Khi cập nhật giao diện hoặc mã, tăng phiên bản query trong `index.html` và hằng shell trong `sw.js` đồng bộ. Không xóa dữ liệu âm thanh đã lưu của người học.
+
+
+Giao diện: mặc định dạng bảng trên máy tính, danh sách theo thanh mẫu trên màn hình nhỏ; có thể đổi kiểu hiển thị ở thanh công cụ. Bốn nút thanh điệu chỉ hiện Pinyin có dấu. Tìm kiếm và chọn âm tiết hoạt động ở cả hai kiểu. Không có tài nguyên UI từ bên ngoài.

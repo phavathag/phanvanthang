@@ -1,5 +1,10 @@
 # Changelog
 
+## Pinyin - giao diện thích ứng (2026-12-15)
+- Bỏ nhãn mô tả dưới bốn nút thanh điệu.
+- Thêm hai kiểu xem bảng/danh sách, mặc định danh sách trên mobile, nút xóa tìm kiếm.
+- Làm mới màu sắc và bố cục, vùng chạm, trạng thái chọn và in bảng.
+
 ## Pinyin - dọn cấu trúc (2026-12-15)
 - Bỏ mã lọc theo ngày, bộ đếm ẩn, CSS cũ và script offline riêng.
 - Dựng bảng một lần; tách chỉ mục giọng máy để tải theo nhu cầu, giới hạn bộ nhớ PCM.

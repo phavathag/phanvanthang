@@ -2,7 +2,6 @@
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
 const $=id=>document.getElementById(id),initials=['∅','b','p','m','f','d','t','n','l','g','k','h','j','q','x','z','c','s','zh','ch','sh','r'],finals=['-i','a','ai','an','ang','ao','e','ei','en','eng','er','i','ia','ian','iang','iao','ie','in','ing','io','iong','iou','o','ong','ou','u','ua','uai','uan','uang','uei','uen','ueng','uo','ü','üan','üe','ün'];
-const labels=['','Cao ngang','Đi lên','Hạ rồi lên','Đi xuống'];
 const accents={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
 const byS=new Map(data.map(r=>[r[2],r]));let selected='ma',tone=1,run=0,activeMedia=null,activeNode=null,ctx=null,cached=new Map(),pendingCancel=null;
 function mark(s,t){let p=s.indexOf('a');if(p<0)p=s.indexOf('e');if(p<0)p=s.indexOf('ou');if(p<0){for(let i=s.length-1;i>=0;i--)if(accents[s[i]]){p=i;break}}return p<0?s:s.slice(0,p)+accents[s[p]][t-1]+s.slice(p+1)}
@@ -25,36 +24,67 @@ function buildChart(){
   return Array.from($('chart').querySelectorAll('[data-cell]'),cell=>({cell,button:cell.querySelector('button'),key:normalized.get(cell.dataset.cell)}));
 }
 const cells=buildChart();
-let lastQuery=null;
+const compactScreen = window.matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)');
+let view = compactScreen.matches ? 'list' : 'matrix', manualView = false;
+let lastQuery = null, foundRows = data;
+
+function updateView(){
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  $('chartHint').textContent=view==='matrix'?'Cuộn ngang, dọc':'Chạm để nghe';
+  $('chart').hidden=view!=='matrix'||foundRows.length===0;
+  const list=$('mobileMatches');
+  list.hidden=view!=='list'||foundRows.length===0;
+  $('empty').hidden=foundRows.length!==0;
+  if(view==='list'){
+    const groups=new Map();
+    for(const r of foundRows){
+      if(!groups.has(r[0]))groups.set(r[0],[]);
+      groups.get(r[0]).push(r[2]);
+    }
+    list.innerHTML=initials.filter(i=>groups.has(i)).map(i=>{
+      const title=i==='∅'?'Không thanh mẫu':i;
+      return '<section class="syllable-group"><h2 class="group-title">'+title+'</h2><div class="group-grid">'+groups.get(i).map(s=>
+        '<button type="button" class="mobile-syllable'+(s===selected?' selected':'')+'" data-cell="'+s+'" data-s="'+s+'" aria-pressed="'+(s===selected)+'" aria-label="Nghe '+s+'">'+s+'</button>'
+      ).join('')+'</div></section>';
+    }).join('');
+  }else list.innerHTML='';
+  $('scroller').scrollTop=0;
+  $('scroller').scrollLeft=0;
+}
+function setView(next,explicit=false){
+  if(explicit)manualView=true;
+  if(view===next)return;
+  view=next;
+  updateView();
+}
 function render(){
-  const q=norm($('query').value);
+  const value=$('query').value,q=norm(value);
+  $('clearQuery').hidden=value.length===0;
   if(q===lastQuery)return;
   lastQuery=q;
-  const found=data.filter(r=>!q||normalized.get(r[2]).includes(q));
+  foundRows=data.filter(r=>!q||normalized.get(r[2]).includes(q));
   for(const {cell,button,key} of cells){
     const hit=!q||key.includes(q);
     cell.classList.toggle('hit',Boolean(q)&&hit);
     cell.classList.toggle('dim',Boolean(q)&&!hit);
     button.disabled=!hit;
   }
-  $('chart').hidden=found.length===0;
-  renderMobileMatches(q,found);
-  $('empty').hidden=found.length!==0;
+  updateView();
 }
 
-
-function renderMobileMatches(q,found){
-  const grid=$('mobileMatches');
-  if(!grid)return;
-  const show=Boolean(q)&&found.length>0;
-  grid.hidden=!show;
-  $('scroller').classList.toggle('has-query',show);
-  grid.innerHTML=show?found.map(r=>{
-    const s=r[2],active=s===selected;
-    return `<button type="button" class="mobile-syllable${active?' selected':''}" data-cell="${s}" data-s="${s}" aria-pressed="${active}" aria-label="Nghe ${s}">${s}</button>`;
-  }).join(''):'';
+function updateDetail(){
+  const r=byS.get(selected);
+  $('large').textContent=mark(selected,tone);
+  $('decomp').textContent=r[0]+' + '+r[1];
+  $('toneGrid').innerHTML=[1,2,3,4].map(t=>{
+    const s=mark(selected,t);
+    return '<button type="button" class="'+(t===tone?'active':'')+'" data-tone="'+t+'" aria-pressed="'+(t===tone)+'" aria-label="Nghe '+s+'"><strong>'+s+'</strong></button>';
+  }).join('');
+  document.querySelectorAll('[data-cell]').forEach(c=>{
+    c.classList.toggle('selected',c.dataset.cell===selected);
+    if(c.hasAttribute('aria-pressed'))c.setAttribute('aria-pressed',String(c.dataset.cell===selected));
+  });
 }
-function updateDetail(){const r=byS.get(selected);$('large').textContent=mark(selected,tone);$('decomp').textContent=(r[0]==='∅'?'∅':r[0])+' + '+r[1];$('toneGrid').innerHTML=[1,2,3,4].map(t=>`<button class="${t===tone?'active':''}" data-tone="${t}" aria-label="Nghe ${mark(selected,t)}"><strong>${mark(selected,t)}</strong><small>${t} · ${labels[t]}</small></button>`).join('');document.querySelectorAll('[data-cell]').forEach(c=>{c.classList.toggle('selected',c.dataset.cell===selected);if(c.hasAttribute('aria-pressed'))c.setAttribute('aria-pressed',String(c.dataset.cell===selected))})}
 function status(s,err=false){$('status').textContent=s;$('status').classList.toggle('error',err)}
 function cancel(){run++;if(pendingCancel){const f=pendingCancel;pendingCancel=null;f()}if(activeMedia){activeMedia.pause();activeMedia.removeAttribute('src');activeMedia.load();activeMedia=null}if(activeNode){try{activeNode.stop()}catch(e){}activeNode=null}}
 function getCtx(){if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Trình duyệt không hỗ trợ Web Audio');ctx=new C()}if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}
@@ -124,7 +154,13 @@ async function one(s,t,token){
 async function play(seq){cancel();const token=run;try{getCtx()}catch(e){}for(let i=0;i<seq.length;i++){if(token!==run)return;const [s,t]=seq[i];const ok=await one(s,t,token);if(!ok||token!==run)return;if(i<seq.length-1)await sleep(320)}}
 
 $('source').value='human';
-$('scroller').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&!b.disabled)play([[b.dataset.s,tone]])});$('toneGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(b)play([[selected,Number(b.dataset.tone)]])});$('allTones').onclick=()=>{const s=selected;play([1,2,3,4].map(t=>[s,t]))};$('repeat').onclick=()=>play([[selected,tone]]);$('stop').onclick=()=>{cancel();status('Đã dừng phát.')};$('source').onchange=()=>{cancel();status('Đã đổi nguồn âm thanh.')};$('query').oninput=()=>{render();const scroller=$('scroller');scroller.scrollTop=0;scroller.scrollLeft=0};$('query').onkeydown=e=>{if(e.key==='Enter'){const q=norm(e.target.value),t=Number(e.target.value.match(/[1-4]$/)?.[0]||tone),r=data.find(x=>norm(x[2])===q);if(r)play([[r[2],t]])}};$('print').onclick=()=>window.print();document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();status('Đã dừng phát.')}});render();updateDetail();
+$('scroller').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(b&&!b.disabled)play([[b.dataset.s,tone]])});$('toneGrid').addEventListener('click',e=>{const b=e.target.closest('[data-tone]');if(b)play([[selected,Number(b.dataset.tone)]])});$('allTones').onclick=()=>{const s=selected;play([1,2,3,4].map(t=>[s,t]))};$('repeat').onclick=()=>play([[selected,tone]]);$('stop').onclick=()=>{cancel();status('Đã dừng phát.')};$('source').onchange=()=>{cancel();status('Đã đổi nguồn âm thanh.')};$('query').oninput=render;
+$('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view,true));
+const onScreenChange=()=>{if(!manualView)setView(compactScreen.matches?'list':'matrix')};
+if(compactScreen.addEventListener)compactScreen.addEventListener('change',onScreenChange);
+else if(compactScreen.addListener)compactScreen.addListener(onScreenChange);
+$('query').onkeydown=e=>{if(e.key==='Enter'){const q=norm(e.target.value),t=Number(e.target.value.match(/[1-4]$/)?.[0]||tone),r=data.find(x=>norm(x[2])===q);if(r)play([[r[2],t]])}};$('print').onclick=()=>window.print();document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();status('Đã dừng phát.')}});render();updateDetail();
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
