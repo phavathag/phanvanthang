@@ -76,7 +76,10 @@ function runRegression(app,dataCode,html,sw){
   check(choose('mai',['ma','mai'],'ma',true)==='ma','exact search wins');
   check(choose('mai',['ma','mai'],'ma',false)==='mai','partial/refresh preserves selection');
   check(choose('ni',['ma','mai'],'ma')==='ma','filtered selection');
-  check(choose('ni',[],'ma')==='ni','empty preserves internal key');
+  check(choose('ni',[],'ma')===null,'empty clears selection');
+  check(choose(null,['ma','mai'],'ma',true)===null,'typing does not select before first click');
+  check(choose(null,order,'ma')===null,'startup does not auto-select');
+  check(/id="player"[^>]* hidden>/.test(html)&&/id="statusRow"[^>]* hidden>/.test(html),'initial HTML hides player and status');
   const viewCode=take('function setView(','function chooseVisibleSelection(');
   const viewRig=new Function(`
     let view='matrix',normalView='matrix',favoritesOnly=false,manualView=false,session={kind:'single'};
@@ -113,6 +116,55 @@ function runRegression(app,dataCode,html,sw){
   controls.set(null,true);controls.updatePlaybackButtons();
   check(controls.$('playScope').value==='group'&&controls.$('playScope').options[2].textContent==='Ôn âm khó','preferred scope restored');
   check(!html.includes('id="favoriteFilter"')&&!html.includes('id="chartHint"')&&html.includes('value="favorites"'),'no redundant filter or count');
+  // Actual render, detail, and first-click playback, using a minimal DOM and fake audio.
+  const startupRig=new Function('data','byS',`
+    const tones=[1,2,3,4],missingHuman=new Set(),favorites=new Set(['ma:3','ni:2']);
+    ${accents}
+    ${helper}
+    ${parser}
+    ${take('function allowedTones(','// Build the full matrix once;')}
+    ${take('function matchesScope(','function updateFavoriteControls()')}
+    ${take('function updateFavoriteControls()','function toggleFavorite()')}
+    ${take('function chooseVisibleSelection(','function status(')}
+    ${take('function status(','const icons=')}
+    ${take('async function play(seq','// Quiz is')}
+    let selected=null,lastStudied='ni',tone=1,favoritesOnly=false,session=null,lastQuery=null,lastInput=null,foundRows=data,practiceOrder=[],previousSelection=null,renderedSyllable=null,undoFavoriteKey=null;
+    const events=[],nodes=new Map();
+    function make(){const cls=new Set();return {hidden:false,disabled:false,value:'',textContent:'',dataset:{},attrs:{},options:[{},{},{}],classList:{toggle(k,v){if(v)cls.add(k);else cls.delete(k)},contains(k){return cls.has(k)}},setAttribute(k,v){this.attrs[k]=v}}}
+    const $=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
+    const viewSelect=$('viewSelect'),toneGrid=$('toneGrid');
+    const toneNodes=tones.map(t=>Object.assign(make(),{dataset:{tone:String(t)}}));
+    toneGrid.querySelectorAll=()=>toneGrid.innerHTML?toneNodes:[];
+    $('statusRow').hidden=true;
+    const document={body:make()};
+    const cells=data.map(r=>({key:norm(r[2]),cell:Object.assign(make(),{dataset:{cell:r[2]}}),button:make()}));
+    const cellByKey=new Map(cells.map(c=>[c.key,c]));
+    function findSearchTarget(q){if(!q)return null;return cells.find(c=>c.key===q&&!c.button.disabled)||cells.find(c=>c.key.includes(q)&&!c.button.disabled)||null}
+    function updateView(){practiceOrder=foundRows.map(r=>r[2])}
+    function updateSyllableNav(){}function syncListSelection(){}
+    function updatePracticeControls(){}function updatePlaybackButtons(){}
+    function savePreferences(){events.push('saved:'+lastStudied);return true}
+    function revealSyllable(s){events.push('reveal:'+s)}
+    function cancel(){session=null}
+    function live(s){return session===s}
+    function getCtx(){}function waitPlaying(s){return live(s)}
+    function one(s,t){events.push('heard:'+s+t);return Promise.resolve(true)}
+    function sleep(){return Promise.resolve()}function neutralNotice(){events.push('neutral')}
+    render();
+    return {state:()=>({selected,lastStudied,tone,hidden:$('player').hidden,statusHidden:$('statusRow').hidden,large:$('large').textContent,stars:viewSelect.options[2].textContent,marked:$('favoriteToggle').attrs['aria-pressed'],count:practiceOrder.length,selectedCells:cells.filter(c=>c.cell.classList.contains('selected')).map(c=>c.cell.dataset.cell),activeTones:toneGrid.querySelectorAll().filter(b=>b.attrs['aria-pressed']==='true').map(b=>b.dataset.tone)}),query(v){$('query').value=v;render()},saved(v){favoritesOnly=v;render(true)},click(s){return playSyllable(s)},play,events};
+  `)(rows,byS);
+  const initial=startupRig.state();
+  check(initial.selected===null&&initial.lastStudied==='ni'&&initial.hidden&&initial.statusHidden&&initial.count===411,'startup hides panel despite restored syllable');
+  check(!initial.selectedCells.length&&!initial.activeTones.length&&initial.stars==='Âm khó (2)'&&startupRig.events.length===0,'startup no active cells, no writes or audio, saved count retained');
+  startupRig.query('ma3');check(startupRig.state().hidden&&startupRig.state().selected===null,'search before selection stays hidden');
+  startupRig.saved(true);check(startupRig.state().hidden&&startupRig.state().count===1,'saved filter before selection stays hidden');
+  startupRig.saved(false);
+  startupRig.click('ma');check(startupRig.state().selected==='ma'&&startupRig.state().tone===3&&!startupRig.state().hidden&&startupRig.state().large==='mǎ','first click reveals exact marked tone');
+  check(startupRig.state().activeTones.join()==='3'&&startupRig.state().marked==='true'&&startupRig.state().lastStudied==='ma'&&startupRig.events.includes('heard:ma3'),'first click exact star, sound and persisted position');
+  startupRig.query('zzzzz');check(startupRig.state().hidden&&startupRig.state().selected===null&&!startupRig.state().selectedCells.length,'no results hides and clears player');
+  startupRig.query('');check(startupRig.state().hidden&&startupRig.state().count===411&&startupRig.state().lastStudied==='ma','clear after empty does not auto-select');
+  startupRig.saved(true);startupRig.play([['ni',2]]);
+  check(!startupRig.state().hidden&&startupRig.state().large==='ní'&&startupRig.state().activeTones.join()==='2','saved pair click reveals exact tone');
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;

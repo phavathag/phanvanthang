@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - ẩn trình phát trước khi chọn âm (2026-12-15)
+- UI-42: khi tải trang không tự chọn âm mặc định hoặc âm đã học gần nhất; ẩn toàn bộ trình phát và trạng thái ban đầu trong HTML và JS. Tìm kiếm, đổi kiểu xem/Âm khó trước lần chọn đầu không tự mở trình phát; chọn âm hoặc Enter phát kết quả mới mở. Không tô âm/thanh khi chưa chọn. Khi không có kết quả, bỏ lựa chọn và ẩn trình phát; xóa tìm kiếm không tự chọn lại. Lưu riêng vị trí học gần nhất trong schema v2 để bảo toàn sao lưu; phục hồi không tự chọn âm. Dành thêm diện tích danh sách trên màn hình thấp và ngang lúc chưa chọn. Giữ kho âm thanh, âm khó, bài kiểm tra, Tùy chọn, icon offline và CSS in.
+- Đồng bộ shell ui-42; 9921 kiểm tra logic/controller mô phỏng đạt.
+
 ## Pinyin - tinh gọn lựa chọn nội dung và ổn định shell (2026-12-15)
 - UI-41: gộp Bảng/Danh sách/Âm khó vào một hộp chọn luôn thấy được; tổng âm khó trên mục chọn, số vị trí/kết quả tại trình phát. Bỏ nút lọc và bộ đếm trùng, chuyển Hoàn tác sang dòng thông báo (ẩn khi không còn thao tác cần phục hồi). Giữ nhảy nhóm và Kiểm tra. Khi đổi phạm vi thường/Âm khó dừng phiên cũ, vào Âm khó xóa truy vấn cũ, chọn lại đúng mục không xóa truy vấn. Tìm kiếm ưu tiên âm khớp chính xác khi đổi truy vấn; không hiển thị nhãn thanh cũ khi rỗng. Bộ chọn phát hiển thị đúng phạm vi đang phát, khôi phục lựa chọn khi dừng. Thêm nhãn phiên bản trong Tùy chọn và kiểm tra dấu phiên bản app.js/CSS trong service worker để hạn chế cache lệch khi triển khai; giữ cache audio. Giữ schema v2, sao lưu v1/v2, 411 âm tiết, kho âm thanh, icon nội bộ và bản in.
 - Đồng bộ shell ui-41; 9909 kiểm tra logic/controller mô phỏng đạt.

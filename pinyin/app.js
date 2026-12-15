@@ -1,4 +1,4 @@
-/* pvt-release:ui-41 */
+/* pvt-release:ui-42 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -41,9 +41,10 @@ let favoritesOnly=false;
 // Keep failed local changes until a later write succeeds; merge only those edits.
 const pendingFavorites=new Map();
 let undoFavoriteKey=null,quiz=null,preferredPlayScope='all';
-let selected=restored.syllable||'ma',tone=1,ctx=null,cached=new Map(),session=null,lastSaved='';
+// Keep the last studied syllable for backups, but never preselect it on entry.
+let selected=null,lastStudied=restored.syllable,tone=1,ctx=null,cached=new Map(),session=null,lastSaved='';
 function currentPreferences(){
-  return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:selected,favorites:[...favorites]},byS);
+  return sanitizePreferences({source:$('source').value,speed:$('speed').value,syllable:lastStudied,favorites:[...favorites]},byS);
 }
 function syncStoredFavorites(){
   try{
@@ -109,10 +110,10 @@ async function importBackup(file){
   for(const key of p.favorites)pendingFavorites.set(key,true);
   favorites.clear();for(const s of merged)favorites.add(s);
   $('source').value=p.source;$('speed').value=p.speed;
-  if(p.syllable)selected=p.syllable;
+  selected=null;lastStudied=p.syllable;
   tone=1;if(favoritesOnly)view=normalView;favoritesOnly=false;$('query').value='';
   const saved=savePreferences();
-  render(true);updateDetail();revealSyllable(selected);
+  render(true);
   status(saved?'Đã phục hồi tùy chọn và '+favorites.size+' âm khó.':'Đã phục hồi trong phiên này; trình duyệt không cho lưu dữ liệu. Hãy giữ tệp sao lưu.',!saved);
 }
 const tones=[1,2,3,4],missingHuman=new Set(D.missingHuman),humanOnly=new Set(D.humanOnly);
@@ -243,7 +244,7 @@ function buildPracticeItems(order,only,saved,requested=null){
     :[{syllable,tone:null,key:syllable,label:syllable}]);
 }
 function currentItemKey(){
-  return favoritesOnly?favoriteKey(selected,tone):selected;
+  return selected===null?null:favoritesOnly?favoriteKey(selected,tone):selected;
 }
 function findListButton(syllable){
   if(!favoritesOnly)return listButtons.get(syllable);
@@ -349,7 +350,7 @@ function updateFavoriteControls(){
   const available=practiceOrder.includes(selected)&&allowedTones(selected).includes(tone),marked=available&&favorites.has(favoriteKey(selected,tone)),toggle=$('favoriteToggle');
   toggle.disabled=!available;
   toggle.setAttribute('aria-pressed',String(marked));
-  const label=(marked?'Bỏ đánh dấu âm khó: ':'Đánh dấu âm khó: ')+mark(selected,tone)+' (thanh '+tone+')';
+  const label=available?(marked?'Bỏ đánh dấu âm khó: ':'Đánh dấu âm khó: ')+mark(selected,tone)+' (thanh '+tone+')':'Đánh dấu âm khó';
   toggle.setAttribute('aria-label',label);
   toggle.title=label;
   viewSelect.options[2].textContent='Âm khó ('+favorites.size+')';
@@ -455,7 +456,7 @@ function setView(next,explicit=false){
       favoritesOnly=false;view=next;normalView=next;
     }
     render(true);
-    status(saved?'Đang hiển thị các âm khó đã đánh dấu.':'Đã trở về toàn bộ âm tiết.');
+    if(selected!==null)status(saved?'Đang hiển thị các âm khó đã đánh dấu.':'Đã trở về toàn bộ âm tiết.');
     return;
   }
   view=next;normalView=next;
@@ -464,6 +465,7 @@ function setView(next,explicit=false){
 }
 
 function chooseVisibleSelection(current,visible,preferred,preferExact=false){
+  if(current===null||!visible.length)return null;
   if(preferExact&&visible.includes(preferred))return preferred;
   if(visible.includes(current))return current;
   return visible.includes(preferred)?preferred:(visible[0]??current);
@@ -489,14 +491,15 @@ function render(force=false){
   const target=findSearchTarget(q);
   const next=chooseVisibleSelection(selected,visible,target?.cell.dataset.cell,inputChanged&&target?.key===q);
   const changed=next!==selected;
-  if(changed){selected=next;tone=queryToneForResult(value,selected)??1}
-  else if(inputChanged&&visible.length&&requested>=1&&requested<=4)tone=requested;
-  else if(inputChanged&&visible.length&&requested===null&&previousTone!==null&&!favoritesOnly)tone=1;
-  if(favoritesOnly&&visible.length){
+  if(changed){selected=next;tone=selected===null?1:queryToneForResult(value,selected)??1}
+  else if(selected!==null&&inputChanged&&requested>=1&&requested<=4)tone=requested;
+  else if(selected!==null&&inputChanged&&requested===null&&previousTone!==null&&!favoritesOnly)tone=1;
+  if(favoritesOnly&&selected!==null){
     const available=allowedTones(selected);
     if(!available.includes(tone))tone=available[0];
   }
   updateView();updateDetail();updatePlaybackButtons();
+  if(changed&&selected===null&&!undoFavoriteKey){$('statusRow').hidden=true;$('status').textContent=''}
   if((force===true||changed||wasFiltering&&!q)&&practiceOrder.includes(selected))revealSyllable(selected);
 }
 
@@ -504,15 +507,17 @@ function updateDetail(){
   const r=byS.get(selected);
   updateSyllableNav();
   const available=practiceOrder.includes(selected);
-  $('large').textContent=available?mark(selected,tone):'—';
-  $('decomp').textContent=available?(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]):'Không có âm tiết phù hợp';
+  $('player').hidden=!available;
+  document.body.classList.toggle('has-selection',available);
+  $('large').textContent=available?mark(selected,tone):'';
+  $('decomp').textContent=available?(r[0]==='∅'?'Không thanh mẫu':r[0])+' + '+(r[1]==='-i'?'i đặc biệt':r[1]):'';
   // Rebuild tone buttons only when the syllable changes, retaining keyboard focus on tone changes.
-  const toneLabels=available?selected:'—';
+  const toneLabels=available?selected:null;
   if(renderedSyllable!==toneLabels){
-    toneGrid.innerHTML=tones.map(t=>{
-      const s=available?mark(selected,t):'—';
-      return '<button type="button" data-tone="'+t+'" aria-label="'+(available?'Nghe '+s:'Không có âm tiết')+' (thanh '+t+')"><strong>'+s+'</strong></button>';
-    }).join('');
+    toneGrid.innerHTML=available?tones.map(t=>{
+      const s=mark(selected,t);
+      return '<button type="button" data-tone="'+t+'" aria-label="Nghe '+s+' (thanh '+t+')"><strong>'+s+'</strong></button>';
+    }).join(''):'';
     renderedSyllable=toneLabels;
   }
   const permitted=available?allowedTones(selected):[];
@@ -527,7 +532,7 @@ function updateDetail(){
     const current=matrixSelection?cellByKey.get(norm(matrixSelection)):null;
     current?.cell.classList.toggle('selected',true);current?.button.setAttribute('aria-pressed','true');
     previousSelection=matrixSelection;
-    if(matrixSelection)savePreferences();
+    if(matrixSelection){lastStudied=matrixSelection;savePreferences()}
   }
   syncListSelection();
   updatePracticeControls();
@@ -536,6 +541,7 @@ function updateDetail(){
 function status(s,err=false){
   if(session?.kind==='quiz'){quizAudioMessage(s,err);return}
   const prefix=session?.kind==='group'?'Luyện '+session.position+'/'+session.total+' · ':'';
+  $('statusRow').hidden=false;
   $('status').textContent=prefix+s;
   $('status').classList.toggle('error',err);
 }
@@ -890,7 +896,7 @@ function endToneQuiz(){
 }
 
 function togglePlayback(){
-  if(quiz)return;
+  if(quiz||!practiceOrder.includes(selected))return;
   if(session){
     if(session.state==='playing')pause();else resume();
     return;
@@ -992,7 +998,6 @@ function refreshStoredPractice(){
 window.addEventListener('pageshow',refreshStoredPractice);
 window.addEventListener('focus',refreshStoredPractice);
 render();
-if(restored.syllable)revealSyllable(selected);
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
