@@ -330,7 +330,8 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'list pulse playback ended');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await filterGroup('m');
-    await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='favorites';v.dispatchEvent(new Event('change',{bubbles:true}))});
+    await evaluate(()=>document.querySelector('#workspaceFavoriteTab').click());
+    assert(await evaluate(()=>document.querySelector('#workspaceFavoriteTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#workspaceFavoriteTab').textContent===document.querySelector('#viewSelect').options[2].textContent),'favorite tab synchronizes mode and saved count');
     assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-key]')].map(b=>b.dataset.key)),['ma:3']);
     assert(await evaluate(()=>document.querySelector('#groupJump').hidden&&document.querySelector('#groupJump').disabled),'saved mode hides jump');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='zzzzz';q.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -338,7 +339,8 @@ async function main(){
     await send('Page.reload');
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-s]').length===411&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (1)'),'reload restores favorites without selecting');
     assert(await evaluate(()=>document.querySelector('#player').hidden),'reload hides player');
-    await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='favorites';v.dispatchEvent(new Event('change',{bubbles:true}))});
+    await evaluate(()=>document.querySelector('#workspaceFavoriteTab').click());
+    assert(await evaluate(()=>document.querySelector('#workspaceFavoriteTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#workspaceFavoriteTab').textContent===document.querySelector('#viewSelect').options[2].textContent),'favorite tab synchronizes mode and saved count');
     await until(()=>evaluate(()=>document.querySelectorAll('#mobileMatches button[data-key="ma:3"]').length===1),'saved tone survives reload');
     await evaluate(()=>document.querySelector('#mobileMatches button[data-key="ma:3"]').click());
     assert.deepEqual(await evaluate(()=>{
@@ -353,7 +355,8 @@ async function main(){
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
     await until(()=>evaluate(()=>document.querySelector('#player').hidden&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (0)'&&document.querySelectorAll('#mobileMatches button[data-key]').length===0&&!document.querySelector('#undoFavorite')),'remove last saved tone without undo');
-    await evaluate(()=>{const v=document.querySelector('#viewSelect');v.value='list';v.dispatchEvent(new Event('change',{bubbles:true}))});
+    await evaluate(()=>document.querySelector('#workspaceListTab').click());
+    assert(await evaluate(()=>document.querySelector('#workspaceListTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='list'&&document.querySelector('#workspaceFavoriteTab').textContent==='Âm khó (0)'),'list tab synchronizes mode after clearing last favorite');
     await filterGroup('n');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>document.querySelector('#workspaceMatrixTab').click());
@@ -471,12 +474,17 @@ async function main(){
         const stacked=innerWidth>=761&&innerHeight>=501;
         return s.height>=44&&b.height>=44&&(stacked?s.bottom<=b.top+1&&Math.abs(s.left-b.left)<1&&Math.abs(s.right-b.right)<1:Math.abs(s.top-b.top)<1&&Math.abs(s.bottom-b.bottom)<1&&s.right<=b.left+1);
       }),'playback controls aligned '+width+'x'+height);
-      assert(await evaluate(()=>{
-        const e=document.querySelector('.explore-panel').getBoundingClientRect(),s=document.querySelector('.study-stage').getBoundingClientRect(),a=document.querySelector('.action-panel').getBoundingClientRect();
-        const wide=innerWidth>=1100&&innerHeight>=501;
+      const panelLayout=await evaluate(()=>{
+        const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}};
+        const e=rect('.explore-panel'),s=rect('.study-stage'),a=rect('.action-panel'),p=rect('#player');
+        const wide=innerWidth>=1100&&innerHeight>=501,compact=innerWidth<=760||innerWidth<=1000&&innerHeight<=500;
         const separate=(r,t)=>r.right<=t.left+1||t.right<=r.left+1||r.bottom<=t.top+1||t.bottom<=r.top+1;
-        return separate(e,s)&&separate(e,a)&&separate(s,a)&&(!wide||e.right<=s.left+1&&s.right<=a.left+1&&Math.abs(e.top-s.top)<2&&Math.abs(s.top-a.top)<2);
-      }),'workspace panels do not overlap and use three columns on desktop '+width+'x'+height);
+        const independent=separate(e,s)&&separate(e,a)&&separate(s,a);
+        const aligned=!wide||e.right<=s.left+1&&s.right<=a.left+1&&Math.abs(e.top-s.top)<2&&Math.abs(s.top-a.top)<2&&Math.abs(e.bottom-s.bottom)<2&&Math.abs(s.bottom-a.bottom)<2;
+        const combined=!compact||getComputedStyle(document.querySelector('#player')).borderTopWidth==='1px'&&s.top>=p.top&&a.bottom<=p.bottom+1&&getComputedStyle(document.querySelector('.study-stage')).borderTopWidth==='0px';
+        return {ok:independent&&aligned&&combined,independent,aligned,combined,explore:e,study:s,action:a,player:p};
+      });
+      assert(panelLayout.ok,'workspace panels align and compact correctly '+width+'x'+height+': '+JSON.stringify(panelLayout));
     }
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await evaluate(()=>document.querySelector('#quizOpen').click());

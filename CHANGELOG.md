@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-95 - Ổn định và tinh gọn Pinyin Workspace
+- UI-95: khắc phục bố cục UI-94 ở desktop 1440×900 (Actions 49573669749: 10.233 kiểm tra logic/cache đạt, Chromium dừng ở kiểm tra ba vùng). Loại căn giữa theo trục dọc của grid trình phát cũ; các vùng desktop giãn cùng chiều cao, nội dung vẫn căn giữa. Mobile/màn hình xoay thấp dùng chung thẻ học-nghe, bỏ khung lặp ở khu tìm kiếm và khung con để tiết kiệm chiều cao. Dọn quy tắc toolbar theo bộ lọc cũ đã chuyển sang Khám phá. Giữ vùng chạm, màu, hiệu ứng, 411 âm tiết, audio, sao lưu/QR, CSS in và trang chủ. Kiểm thử tab Âm khó/Danh sách bằng thao tác thật và bổ sung số đo/chẩn đoán căn mép trên-dưới ở 10 viewport; CI UI-95 chưa xác nhận lúc commit. UI-94 Pages 49573665926 đã triển khai thành công.
+
 ## UI-94 - Nhãn lọc nhóm gọn trên màn hình nhỏ
 - UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) và rút gọn nhãn nhóm thành dạng “Không thanh mẫu (12)”, giữ số âm tiết, cỡ chữ và vùng chạm. UI-93 Actions 49573404996: 10.233 kiểm tra logic/cache đạt, Chromium báo nhãn nhóm rộng 270px nhưng chỉ có 244px ở 320×568. Sửa nhãn thực tế và cập nhật fixture kiểm tra độ vừa; tăng phiên bản cache đồng bộ. Chưa xác nhận CI UI-94.
 

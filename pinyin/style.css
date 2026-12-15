@@ -1,4 +1,4 @@
-/* pvt-release:ui-94 */
+/* pvt-release:ui-95 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -331,7 +331,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .chart-toolbar .quiz-open { grid-column:-2/-1; }
 .chart-toolbar .view-select,.chart-toolbar .group-jump { width:100%; min-width:0; }
 .chart-toolbar .quiz-open { justify-self:end; padding:6px 10px; min-height:44px; font-size:var(--type-sm); white-space:nowrap; }
-.chart-toolbar:has(.group-jump[hidden]) { grid-template-columns:minmax(0,1fr) auto; }
 .release-note { grid-column:1/-1; color:var(--muted); font-size:var(--type-xs); text-align:right; }
 @media screen and (max-width:350px) {
   .chart-toolbar { grid-template-columns:minmax(0,1fr) auto; }
@@ -449,8 +448,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .practice-progress { accent-color:var(--learning-edge-active); }
 }
 @media screen and (max-width:390px) {
-  .chart-toolbar:not(:has(.group-jump[hidden])) { grid-template-columns:minmax(0,1fr) auto; }
-  .chart-toolbar:not(:has(.group-jump[hidden])) .group-jump { grid-column:1/-1; grid-row:2; }
   .chart-toolbar .quiz-open { grid-column:2;grid-row:1; }
   .settings-header-inner { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr); }
 }
@@ -501,11 +498,10 @@ button:active:not(:disabled) { filter: brightness(.93); }
 /* Keep related filters together on wide screens; reserve the right edge for the test. */
 @media screen and (min-width:761px) and (min-height:501px), screen and (min-width:1001px) {
   .chart-toolbar { grid-template-columns:minmax(0,12rem) minmax(0,18rem) minmax(0,1fr) auto; gap:8px; }
-  .chart-toolbar:has(.group-jump[hidden]) { grid-template-columns:minmax(0,12rem) minmax(0,1fr) auto; }
   .chart-toolbar .quiz-open { grid-column:-2/-1; }
 }
 
-/* UI-94: role-colored selects, fluid controls and stable field feedback.
+/* UI-95: role-colored selects, fluid controls and stable field feedback.
    Scope to screen to preserve the dedicated print layout. */
 @media screen {
   :root {
@@ -577,11 +573,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
     }
     .search-wrap:hover .search-icon { color:var(--field-focus); }
   }
-  @container (max-width:650px) {
-    .chart-toolbar:not(:has(.group-jump[hidden])) { grid-template-columns:minmax(0,1fr) auto; }
-    .chart-toolbar:not(:has(.group-jump[hidden])) .group-jump { grid-column:1/-1; grid-row:2; }
-    .chart-toolbar .quiz-open { grid-column:2; grid-row:1; }
-  }
 }
 @media screen and (max-width:360px) {
   .settings-toggle { padding-inline:6px; gap:4px; }
@@ -601,7 +592,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 
 
-/* UI-94 — Modern Study Workspace. Retain the learning palette and exact print sheet. */
+/* UI-95 — Modern Study Workspace. Retain the learning palette and exact print sheet. */
 @media screen {
   :root {
     --ink:#243447; --muted:#526477; --accent:#17675f; --accent-dark:#17675f;
@@ -704,9 +695,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .practice { margin:0; }
   body:not(.has-selection) main { grid-template-columns:minmax(0,1fr); }
 }
-@container (max-width:650px) {
-  .chart-toolbar:not(:has(.group-jump[hidden])) { grid-template-columns:minmax(0,1fr) auto; }
-}
 @media screen and (forced-colors:active) {
   :is(.search,select.control,.group-jump,.transfer-code):is(:focus,[data-field-focused]) { outline:2px solid Highlight; }
 }
@@ -727,6 +715,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   body:not(.has-selection) .explore-panel { padding:0; background:transparent; border:0; box-shadow:none; }
   .workspace-top .player {
     display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:none; gap:10px;
+    align-items:stretch; align-content:start;
     background:transparent; padding:0; border:0; border-radius:0; box-shadow:none;
   }
   .study-stage { display:grid; gap:10px; align-content:center; }
@@ -765,7 +754,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-top .player { grid-template-columns:minmax(0,1fr) minmax(215px,.36fr); }
   .workspace-kicker { display:block; }
   .explore-panel .workspace-kicker,body:not(.has-selection) .workspace-kicker { display:none; }
-  .study-stage,.action-panel { padding:16px; }
+  .study-stage,.action-panel { align-self:stretch; padding:16px; }
   .workspace-top .current strong { font-size:clamp(2rem,1.8rem + 1vw,3rem); }
   .workspace-top .current-text { display:block; }
   .workspace-top .actions { grid-template-columns:minmax(0,1fr); }
@@ -774,23 +763,30 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 @media screen and (min-width:1100px) and (min-height:501px) {
   body.has-selection .workspace-top { grid-template-columns:clamp(310px,23vw,350px) minmax(0,1fr); gap:12px; }
-  body.has-selection .explore-panel { align-content:center; }
+  body.has-selection .explore-panel { align-content:center; align-self:stretch; }
   body.has-selection .explore-panel .workspace-kicker { display:block; }
   body.has-selection .workspace-top .controls { grid-template-columns:minmax(0,1fr); }
-  .workspace-top .player { grid-template-columns:minmax(0,1fr) minmax(225px,.42fr); gap:12px; }
+  .workspace-top .player { grid-template-columns:minmax(0,1fr) minmax(225px,.42fr); gap:12px; align-items:stretch; }
   .workspace-shell .chart-toolbar { padding:9px 14px; }
 }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (max-height:500px) {
   .workspace-shell { gap:8px; }
   .workspace-top { gap:7px; }
-  .workspace-top .player { gap:7px; }
-  .explore-panel,.study-stage,.action-panel { border-radius:13px; padding:8px; gap:7px; }
+  /* A single learning card on compact screens frees space for the syllable list. */
+  .workspace-top .player { gap:7px; padding:8px; border:1px solid var(--line); border-radius:13px; background:var(--paper); box-shadow:var(--surface-shadow); }
+  .workspace-top .explore-panel { padding:0; border:0; background:transparent; box-shadow:none; gap:6px; }
+  .workspace-top .study-stage,.workspace-top .action-panel { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; gap:7px; }
+  .workspace-top .action-panel { padding-top:7px; border-top:1px solid var(--line); }
   .workspace-top .current-text { display:flex; flex-wrap:wrap; }
   .workspace-top .current strong { font-size:clamp(1.65rem,1.3rem + 1.2vw,2.1rem); }
   .workspace-shell .chart-toolbar { padding:5px 6px; gap:5px; }
   .content-tabs { padding:2px; gap:2px; }
   .workspace-tab { padding:4px 3px; font-size:clamp(.8125rem,.8rem + .12vw,.9375rem); }
   .workspace-shell .chart-toolbar .quiz-open { padding-inline:8px; }
+}
+@media screen and (max-width:360px) {
+  .workspace-top .player { padding:6px; }
+  .workspace-top .action-panel { padding-top:6px; }
 }
 @media screen and (max-width:600px) {
   .header-inner > .settings-toggle { width:44px; min-height:44px; padding:0; }
