@@ -199,7 +199,8 @@ async function main(){
       await until(()=>evaluate(()=>!document.querySelector('#importBackup').disabled&&!document.querySelector('#backupStatus').hidden&&!document.querySelector('#backupStatus').textContent.includes('Đang kiểm tra')),'backup import settled');
       return evaluate(()=>({message:document.querySelector('#backupStatus').textContent,preview:window.__backupConfirmMessage,count:document.querySelector('#viewSelect').options[2].textContent,hidden:document.querySelector('#player').hidden}));
     };
-    const backupV2={kind:'pvt-pinyin-backup',version:2,preferences:{source:'human',speed:'1',syllable:'ma',favorites:['ma:3','ni:2','ma:3']}};
+    const backupV2={kind:'pvt-pinyin-backup',version:2,preferences:{source:'offline',speed:'0.65',syllable:'ma',favorites:['ma:3','ni:2','ma:3']}};
+    const preferencesBefore=await evaluate(()=>{const p=JSON.parse(localStorage.getItem('pvt-pinyin-preferences-v2'));return [document.querySelector('#source').value,document.querySelector('#speed').value,p.syllable]});
     let imported=await uploadBackup(backupV2);
     assert(imported.count==='Âm khó (2)'&&imported.hidden&&imported.preview.includes('Thêm mới: 2')&&imported.message.includes('Tổng: 2'),'v2 restore deduplicates and does not auto-select');
     imported=await uploadBackup(backupV2);
@@ -211,6 +212,10 @@ async function main(){
     assert(imported.count==='Âm khó (2)'&&imported.message.includes('không hợp lệ')&&!imported.preview,'invalid file never requests confirmation');
     imported=await uploadBackup(backupV1);
     assert(imported.count==='Âm khó (3)'&&imported.hidden,'legacy import adds tone one without removing other tones');
+    const backupV3={kind:'pvt-pinyin-backup',version:3,favorites:['ma:1','ni:2']};
+    imported=await uploadBackup(backupV3);
+    assert(imported.count==='Âm khó (3)'&&imported.message.includes('Thêm 0'),'v3 restores exact pairs without duplicates');
+    assert.deepEqual(await evaluate(()=>{const p=JSON.parse(localStorage.getItem('pvt-pinyin-preferences-v2'));return [document.querySelector('#source').value,document.querySelector('#speed').value,p.syllable]}),preferencesBefore,'all formats preserve current voice, speed and last studied');
     await evaluate(()=>{window.confirm=window.__originalConfirm;delete window.__originalConfirm;delete window.__backupConfirmMessage});
     const exportDir=path.join(profile,'backup-downloads');
     await fs.mkdir(exportDir,{recursive:true});
@@ -219,10 +224,9 @@ async function main(){
     const exportedName=await until(async()=>{const names=await fs.readdir(exportDir);return names.find(n=>/^pinyin-backup-.*Z\.json$/.test(n))},'timestamped JSON file downloaded');
     const exported=JSON.parse(await fs.readFile(path.join(exportDir,exportedName),'utf8'));
     assert.equal(exported.kind,'pvt-pinyin-backup');
-    assert.equal(exported.version,2);
-    assert(Number.isFinite(Date.parse(exported.createdAt)),'backup timestamp valid');
-    assert.deepEqual([...exported.preferences.favorites].sort(),['ma:1','ma:3','ni:2'],'actual download includes every merged exact tone');
-    assert.equal(exported.preferences.syllable,'ni','last studied position exported');
+    assert.equal(exported.version,3);
+    assert.deepEqual(Object.keys(exported).sort(),['favorites','kind','version'],'download contains no settings or unrelated data');
+    assert.deepEqual([...exported.favorites].sort(),['ma:1','ma:3','ni:2'],'actual download includes every merged exact tone');
     await evaluate(()=>document.querySelector('#settingsToggle').click());
     // Prove that both audio sources are present in Cache Storage before cutting the network.
     const cached=await evaluate(async()=>{

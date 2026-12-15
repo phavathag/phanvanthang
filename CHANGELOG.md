@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - sao lưu chỉ dữ liệu Âm khó (2026-12-15)
+- UI-61: xuất JSON v3 rút gọn chỉ gồm danh sách cặp âm tiết–thanh điệu đã đánh dấu cùng mã định dạng và phiên bản; không chứa cài đặt, thời điểm tạo trong nội dung, mã nguồn hoặc âm thanh. Tên tệp vẫn có ngày giờ UTC. Nhập v1/v2/v3 chỉ gộp Âm khó, không đổi cài đặt hoặc vị trí học. Bổ sung kiểm thử, giữ giao diện và cache âm thanh.
+
 ## Pinyin - cải tiến sao lưu và phục hồi (2026-12-15)
 - UI-60: Sao lưu/Phục hồi giữ định dạng v2 tương thích v1/v2 cũ. Thêm createdAt tùy chọn và tên tệp theo thời điểm UTC đến mili giây. Kiểm tra tệp trống/quá lớn/lỗi đọc/JSON sai, chấp nhận BOM, không tự sửa dữ liệu sai; xem trước giọng, tốc độ, vị trí học, số âm khó duy nhất, số mới/trùng và tổng dự kiến, giải thích v1 khi cần. Gộp đúng từng thanh, giữ âm khó hiện tại, nhập lại không trùng; khóa hai nút khi đọc, không phục hồi khi quiz mở, hủy không nhập dữ liệu. Thông báo riêng dưới nút sao lưu (ẩn mặc định), không bị âm thanh ghi đè; báo rõ nếu chỉ lưu được trong phiên. Không thêm nút hoặc đổi bố cục chính; không tự phát âm sau phục hồi. Kiểm thử roundtrip 1644 cặp, lỗi tệp, quota, thao tác đồng thời; bổ sung smoke Chromium nhập và tải JSON. UI-59 Actions run 49512628816 thành công. Sao lưu không chứa audio/lịch sử quiz.
 - 10173 kiểm tra hồi quy logic/mô phỏng đạt.

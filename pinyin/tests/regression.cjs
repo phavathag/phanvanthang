@@ -336,21 +336,26 @@ function runRegression(app,dataCode,html,sw){
   `)();
   // Regression for A -> B -> A writes across tabs and quota-failure merges.
   const backupLogic=new Function(helper+take('function sanitizePreferences(','function readPreferences(')+take('const BACKUP_KIND=','let backupBusy=false;')+'return {parseBackup,buildBackupDocument,backupFilename,backupSummary,backupConfirmation};')();
-  const fullPreferences={source:'offline',speed:'0.65',syllable:'lü',favorites:order.flatMap(s=>[1,2,3,4].map(t=>s+':'+t))};
-  const backupDoc=backupLogic.buildBackupDocument(fullPreferences,new Date('2026-12-15T08:30:42.123Z'));
-  check(backupDoc.version===2&&backupDoc.createdAt==='2026-12-15T08:30:42.123Z','backup v2 timestamp');
-  check(backupLogic.backupFilename(backupDoc)==='pinyin-backup-2026-12-15T08-30-42-123Z.json','portable timestamped filename');
-  check(JSON.stringify(backupLogic.parseBackup(JSON.stringify(backupDoc),byS).preferences)===JSON.stringify(fullPreferences),'all 1644 exact pairs roundtrip');
+  const allKeys=order.flatMap(s=>[1,2,3,4].map(t=>s+':'+t));
+  const backupDoc=backupLogic.buildBackupDocument(allKeys,byS);
+  check(backupDoc.version===3&&Object.keys(backupDoc).join()==='kind,version,favorites','backup v3 contains only exact pairs and format markers');
+  check(backupLogic.backupFilename(new Date('2026-12-15T08:30:42.123Z'))==='pinyin-backup-2026-12-15T08-30-42-123Z.json','portable timestamped filename');
+  check(JSON.stringify(backupLogic.parseBackup(JSON.stringify(backupDoc),byS).favorites)===JSON.stringify(allKeys),'all 1644 exact pairs roundtrip');
+  check(backupLogic.buildBackupDocument(['ma:3','ma:3','bogus:1','ni:5'],byS).favorites.join()==='ma:3','export whitelists valid unique pairs');
+  check(backupLogic.parseBackup(JSON.stringify(backupLogic.buildBackupDocument([],byS)),byS).favorites.length===0,'empty list roundtrip');
   const v1={kind:'pvt-pinyin-backup',version:1,preferences:{source:'human',speed:'1',syllable:null,favorites:['ma','ni','ma']}};
   const legacyBackup=backupLogic.parseBackup('\uFEFF'+JSON.stringify(v1),byS);
-  check(legacyBackup.version===1&&legacyBackup.createdAt===null&&legacyBackup.preferences.favorites.join()==='ma:1,ni:1','BOM and old v1 migration deduplicated');
-  const partial={kind:'pvt-pinyin-backup',version:2,preferences:{source:'human',speed:'0.8',syllable:'ma',favorites:['ma:3','ni:2','ma:3']}};
+  check(legacyBackup.version===1&&legacyBackup.favorites.join()==='ma:1,ni:1','BOM and old v1 migration deduplicated');
+  const v2={kind:'pvt-pinyin-backup',version:2,preferences:{source:'offline',speed:'0.65',syllable:'ni',favorites:['ma:3','ni:2','ma:3']}};
+  check(backupLogic.parseBackup(JSON.stringify(v2),byS).favorites.join()==='ma:3,ni:2','v2 restores only exact pairs');
+  const partial={kind:'pvt-pinyin-backup',version:3,favorites:['ma:3','ni:2','ma:3']};
   const parsedBackup=backupLogic.parseBackup(JSON.stringify(partial),byS);
-  check(parsedBackup.preferences.favorites.join()==='ma:3,ni:2','v2 duplicate pairs removed');
+  check(parsedBackup.favorites.join()==='ma:3,ni:2','v3 duplicate pairs removed');
   check(JSON.stringify(backupLogic.backupSummary(parsedBackup,new Set(['ma:3','ma:4'])))===JSON.stringify({total:2,added:1,overlap:1,merged:3}),'preview exact pair overlap preserves other tones');
   check(backupLogic.backupConfirmation(legacyBackup,new Set()).includes('thanh 1'),'legacy migration explained');
-  check(!backupLogic.backupConfirmation(parsedBackup,new Set()).includes('Bản sao lưu v1'),'v2 omits legacy warning');
-  for(const broken of ['{broken','null',JSON.stringify({...partial,kind:'other'}),JSON.stringify({...partial,version:3}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['ma:5']}}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:['bogus:1']}}),JSON.stringify({...partial,preferences:{...partial.preferences,speed:'0.5'}}),JSON.stringify({...partial,preferences:{...partial.preferences,syllable:'bogus'}}),JSON.stringify({...partial,preferences:{...partial.preferences,favorites:Array(1645).fill('ma:3')}})]){
+  check(!backupLogic.backupConfirmation(parsedBackup,new Set()).includes('Bản sao lưu v1'),'v3 omits legacy warning');
+  check(!backupLogic.backupConfirmation(backupLogic.parseBackup(JSON.stringify(v2),byS),new Set()).includes('Giọng đọc:'),'legacy settings excluded from preview');
+  for(const broken of ['{broken','null',JSON.stringify({...partial,kind:'other'}),JSON.stringify({...partial,version:4}),JSON.stringify({...partial,favorites:['ma:5']}),JSON.stringify({...partial,favorites:['bogus:1']}),JSON.stringify({...partial,favorites:'ma:3'}),JSON.stringify({...partial,favorites:Array(1645).fill('ma:3')}),JSON.stringify({...v2,preferences:null})]){
     let rejected=false;try{backupLogic.parseBackup(broken,byS)}catch(_){rejected=true}
     check(rejected,'invalid backup rejected without repair');
   }
@@ -560,6 +565,7 @@ function runRegression(app,dataCode,html,sw){
     return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),finish(ok){const r=resolver;resolver=null;r(ok)}};
   `)(rows,missing);
   return (async()=>{
+    importRig.$('source').value='human';importRig.$('speed').value='0.8';importRig.$('query').value='ma';
     const originalImportState=JSON.stringify(importRig.state()),originalKeys=[...importRig.favorites].join();
     const backupText=JSON.stringify(partial),backupFile={size:backupText.length,text:async()=>backupText};
     await importRig.importBackup({size:0,text:async()=>{throw Error('must not read')}});
@@ -584,11 +590,13 @@ function runRegression(app,dataCode,html,sw){
     await importRig.importBackup(backupFile);
     check(importRig.favorites.size===3&&importRig.favorites.has('ma:4')&&importRig.pendingFavorites.get('ni:2')===true,'merge preserves local exact pairs even on quota failure');
     check(importRig.$('backupStatus').classList.error&&importRig.$('backupStatus').textContent.includes('chưa lưu được'),'quota failure clearly reported');
-    check(importRig.state().selected===null&&importRig.state().tone===1&&importRig.state().view==='matrix'&&importRig.$('status').hidden,'restore resets selection without autoplay');
+    check(JSON.stringify(importRig.state())===originalImportState&&!importRig.events.includes('cancel'),'restore preserves selection, view, tone and playback');
     importRig.persist(true);
     await importRig.importBackup(backupFile);
     check(importRig.favorites.size===3&&importRig.$('backupStatus').textContent.includes('Thêm 0')&&importRig.$('backupStatus').textContent.includes('bỏ qua 2'),'repeat import idempotent');
     check(!importRig.$('backupStatus').classList.error&&!importRig.state().busy,'successful restore unlocks buttons');
+    const oldText=JSON.stringify(v2);await importRig.importBackup({size:oldText.length,text:async()=>oldText});
+    check(importRig.$('source').value==='human'&&importRig.$('speed').value==='0.8'&&importRig.$('query').value==='ma'&&JSON.stringify(importRig.state())===originalImportState,'old backup also leaves learning preferences and filter unchanged');
     const firstDecode=cacheRig.decode(0),sameDecode=cacheRig.decode(0);
     check(firstDecode===sameDecode&&cacheRig.decoding.size===1,'coalesce pending group decode');
     const otherDecodes=[1,2,3,4].map(g=>cacheRig.decode(g));

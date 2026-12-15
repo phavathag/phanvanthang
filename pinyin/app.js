@@ -1,4 +1,4 @@
-/* pvt-release:ui-60 */
+/* pvt-release:ui-61 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -86,33 +86,30 @@ function savePreferences(){
 const BACKUP_KIND='pvt-pinyin-backup',BACKUP_MAX_BYTES=64*1024;
 function parseBackup(text,valid){
   const doc=JSON.parse(text.replace(/^\uFEFF/,''));
-  const p=doc?.preferences;
-  if(doc?.kind!==BACKUP_KIND||![1,2].includes(doc.version)||!p||typeof p!=='object'||Array.isArray(p)
-    ||!['human','offline'].includes(p.source)||!['1','0.8','0.65'].includes(p.speed)
-    ||(p.syllable!==null&&(typeof p.syllable!=='string'||!valid.has(p.syllable)))
-    ||!Array.isArray(p.favorites)||p.favorites.length>valid.size*(doc.version===1?1:4)
-    ||p.favorites.some(s=>doc.version===1?typeof s!=='string'||!valid.has(s):!validFavoriteKey(s,valid)))throw Error('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.');
-  const createdAt=typeof doc.createdAt==='string'&&Number.isFinite(Date.parse(doc.createdAt))?new Date(doc.createdAt).toISOString():null;
-  return {version:doc.version,createdAt,preferences:sanitizePreferences(p,valid,doc.version===1)};
+  const v=doc?.version,p=doc?.preferences;
+  const keys=v===3?doc.favorites:p?.favorites;
+  if(doc?.kind!==BACKUP_KIND||![1,2,3].includes(v)
+    ||(v!==3&&(!p||typeof p!=='object'||Array.isArray(p)))
+    ||!Array.isArray(keys)||keys.length>valid.size*(v===1?1:4)
+    ||keys.some(s=>v===1?typeof s!=='string'||!valid.has(s):!validFavoriteKey(s,valid)))throw Error('Tệp sao lưu Pinyin không hợp lệ hoặc không được hỗ trợ.');
+  return {version:v,favorites:[...new Set(v===1?keys.map(s=>favoriteKey(s,1)):keys)]};
 }
-function buildBackupDocument(preferences,now=new Date()){
-  return {kind:BACKUP_KIND,version:2,createdAt:now.toISOString(),preferences};
+function buildBackupDocument(keys,valid){
+  return {kind:BACKUP_KIND,version:3,favorites:[...new Set([...keys].filter(s=>validFavoriteKey(s,valid)))]};
 }
-function backupFilename(doc){
-  return 'pinyin-backup-'+doc.createdAt.replace(/[:.]/g,'-')+'.json';
+function backupFilename(now=new Date()){
+  return 'pinyin-backup-'+now.toISOString().replace(/[:.]/g,'-')+'.json';
 }
 function backupSummary(doc,existing){
-  const p=doc.preferences,added=p.favorites.filter(k=>!existing.has(k)).length;
-  return {total:p.favorites.length,added,overlap:p.favorites.length-added,merged:existing.size+added};
+  const added=doc.favorites.filter(k=>!existing.has(k)).length;
+  return {total:doc.favorites.length,added,overlap:doc.favorites.length-added,merged:existing.size+added};
 }
 function backupConfirmation(doc,existing){
-  const p=doc.preferences,s=backupSummary(doc,existing);
-  return ['Phục hồi dữ liệu Pinyin?',doc.createdAt?'Ngày sao lưu: '+new Date(doc.createdAt).toLocaleString('vi-VN'):'',
+  const s=backupSummary(doc,existing);
+  return ['Phục hồi Âm khó Pinyin?',
     'Âm khó trong tệp: '+s.total,'Thêm mới: '+s.added+' · Đã có: '+s.overlap,'Sau khi gộp (dự kiến): '+s.merged,
-    'Giọng đọc: '+(p.source==='human'?'Người thật':'Máy')+' · Tốc độ: '+p.speed.replace('.',',')+'×',
-    'Âm tiết học gần nhất: '+(p.syllable||'Chưa có'),
     doc.version===1?'Bản sao lưu v1: âm khó cũ được chuyển về thanh 1.':'',
-    'Giữ nguyên âm khó hiện tại. Không tự phát âm.'].filter(Boolean).join('\n');
+    'Chỉ gộp Âm khó; giữ nguyên cài đặt và vị trí học hiện tại.'].filter(Boolean).join('\n');
 }
 let backupBusy=false;
 function setBackupBusy(busy){
@@ -128,12 +125,12 @@ function exportBackup(){
   let url=null;
   try{
     if(syncStoredFavorites())refreshFavoriteDisplay();
-    const doc=buildBackupDocument(currentPreferences()),name=backupFilename(doc);
-    url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}));
+    const doc=buildBackupDocument(favorites,byS),name=backupFilename();
+    url=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
     const a=document.createElement('a');
     a.href=url;a.download=name;document.body.appendChild(a);
     try{a.click()}finally{a.remove()}
-    backupNotice('Đã tạo bản sao lưu '+doc.preferences.favorites.length+' âm khó. Kiểm tra tệp '+name+' trong thư mục tải về.');
+    backupNotice('Đã tạo bản sao lưu '+doc.favorites.length+' âm khó. Kiểm tra tệp '+name+' trong thư mục tải về.');
   }catch(_){backupNotice('Không tạo được tệp sao lưu. Hãy thử lại.',true)}
   finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),30000)}
 }
@@ -152,16 +149,11 @@ async function importBackup(file){
     if(quiz){backupNotice('Hãy đóng bài kiểm tra trước khi phục hồi.',true);return}
     if(syncStoredFavorites())refreshFavoriteDisplay();
     if(!window.confirm(backupConfirmation(doc,favorites))){backupNotice('Đã hủy phục hồi. Không nhập dữ liệu từ tệp.');return}
-    cancel();
     syncStoredFavorites();
-    const p=doc.preferences,summary=backupSummary(doc,favorites);
-    for(const key of p.favorites){favorites.add(key);pendingFavorites.set(key,true)}
-    $('source').value=p.source;$('speed').value=p.speed;
-    selected=null;lastStudied=p.syllable;
-    tone=1;if(favoritesOnly)view=normalView;favoritesOnly=false;initialFilter='';$('query').value='';
-    const saved=savePreferences();
-    render(true);
-    $('status').hidden=true;$('status').textContent='';
+    const summary=backupSummary(doc,favorites);
+    for(const key of doc.favorites){favorites.add(key);pendingFavorites.set(key,true)}
+    const saved=!pendingFavorites.size||savePreferences();
+    refreshFavoriteDisplay();
     backupNotice((saved?'Đã phục hồi. ':'Đã phục hồi trong phiên này nhưng chưa lưu được trên thiết bị. ')+
       'Thêm '+summary.added+' âm khó, bỏ qua '+summary.overlap+' mục đã có. Tổng: '+favorites.size+' âm khó.'+
       (saved?'':' Hãy giữ tệp sao lưu.'),!saved);
