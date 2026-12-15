@@ -32,8 +32,11 @@ function runRegression(app,dataCode,html,sw,transfer){
   const viewPreferenceCode=take('const VIEW_PREF_KEY=','let lastQuery =');
   const preferenceRig=new Function(`
     let view='matrix',normalView='matrix',favoritesOnly=false,initialFilter='',manualView=false,activeRestoreId=null,restoringBackup=false,backupBusy=false,quiz=null;
-    let raw=null,writes=0,saves=0,blocked=false,restoreNext=false;
-    const allInitialGroups=new Map([['m',['ma']],['n',['ni']],['∅',['a']]]);
+    let raw=null,writes=0,saves=0,blocked=false,restoreNext=false,focusInitialized=true,focusSignature=null;
+    let selected=null,tone=1,query='',scrollTop=0,scrollLeft=0;
+    const allInitialGroups=new Map([['m',['ma']],['n',['ni']],['∅',['a']]]),byS=new Map([['ma',['m']],['ni',['n']],['a',['∅']]]),favorites=new Set(['ma:3']);
+    ${accents}${helper}${parser}
+    function snapshotWorkspace(){return {view:favoritesOnly?'favorites':view,normalView,initialFilter,manualView,selected,tone,query,scrollTop,scrollLeft}}
     const localStorage={getItem(){if(blocked)throw Error('blocked');return raw},setItem(k,v){if(blocked)throw Error('blocked');writes++;raw=v}};
     function setView(next){if(restoreNext){activeRestoreId='new';restoreNext=false;return}favoritesOnly=next==='favorites';view=favoritesOnly?'list':next;normalView=favoritesOnly?normalView:view;initialFilter='';manualView=true}
     function changeInitialFilter(next){if(restoreNext){activeRestoreId='new';restoreNext=false;return}initialFilter=next;manualView=true}
@@ -41,9 +44,10 @@ function runRegression(app,dataCode,html,sw,transfer){
     ${viewPreferenceCode}
     return {read:()=>readViewPreference(allInitialGroups),requestStudyView,requestStudyGroup,write:v=>writeViewPreference(v,allInitialGroups),
       raw(v){raw=v},blocked(v){blocked=v},counts:()=>({writes,saves}),restoreNext(){restoreNext=true},generation(v){activeRestoreId=v},
-      mode(v){backupBusy=!!v.busy;restoringBackup=!!v.restoring;quiz=v.quiz?{}:null}};
+      mode(v){backupBusy=!!v.busy;restoringBackup=!!v.restoring;quiz=v.quiz?{}:null},
+      focus(v){({selected,tone,query,scrollTop,scrollLeft}=v)},flush(){rememberViewPreference(activeRestoreId)},removeFavorite(v){favorites.delete(v)}};
   `)();
-  check(JSON.stringify(preferenceRig.read())===JSON.stringify({view:'matrix',normalView:'matrix',initialFilter:'',manualView:false})&&!preferenceRig.counts().writes,'first visit is matrix without writing a preference');
+  check(JSON.stringify(preferenceRig.read())===JSON.stringify({view:'matrix',normalView:'matrix',initialFilter:'',manualView:false,selected:null,tone:1,query:'',scrollTop:0,scrollLeft:0})&&!preferenceRig.counts().writes,'first visit is matrix without writing a preference');
   preferenceRig.requestStudyView('list');
   check(preferenceRig.read().view==='list'&&preferenceRig.read().initialFilter===''&&preferenceRig.counts().writes===1,'explicit List choice persists immediately');
   preferenceRig.requestStudyGroup('m');
@@ -74,6 +78,23 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(preferenceRig.counts().writes===previousViewWrites&&preferenceRig.counts().saves===1,'existing restored workspace uses its own atomic persistence');
   preferenceRig.mode({busy:true});preferenceRig.requestStudyView('matrix');
   check(preferenceRig.counts().saves===1,'busy restore prevents navigation preference writes');
+  preferenceRig.mode({});preferenceRig.generation(null);preferenceRig.requestStudyView('list');preferenceRig.requestStudyGroup('m');
+  preferenceRig.focus({selected:'ma',tone:3,query:'ma3',scrollTop:123,scrollLeft:45});preferenceRig.flush();
+  const remembered=preferenceRig.read();
+  check(remembered.view==='list'&&remembered.initialFilter==='m'&&remembered.selected==='ma'&&remembered.tone===3&&remembered.query==='ma3'&&remembered.scrollTop===123&&remembered.scrollLeft===45,'reload retains complete learning focus and scroll');
+  const beforeFocusWrite=preferenceRig.counts().writes;
+  preferenceRig.flush();
+  check(preferenceRig.counts().writes===beforeFocusWrite,'unchanged focus does not write storage');
+  preferenceRig.raw(JSON.stringify({view:'matrix'}));preferenceRig.flush();
+  check(preferenceRig.counts().writes===beforeFocusWrite&&preferenceRig.read().view==='matrix','unchanged background focus cannot overwrite newer navigation in another tab');
+  preferenceRig.raw(JSON.stringify({view:'list',initialFilter:'n',selected:'ma',tone:3,query:'ma3',scrollTop:-1,scrollLeft:Infinity}));
+  check(preferenceRig.read().selected===null&&preferenceRig.read().tone===1&&preferenceRig.read().scrollTop===0&&preferenceRig.read().scrollLeft===0,'invalid selection and scroll are safely sanitized');
+  preferenceRig.raw(JSON.stringify({view:'favorites',selected:'ma',tone:3,query:'ma3'}));
+  check(preferenceRig.read().selected==='ma','saved tone restores if still marked');
+  preferenceRig.removeFavorite('ma:3');
+  check(preferenceRig.read().selected===null,'removed saved tone does not reopen player');
+  preferenceRig.raw(JSON.stringify({view:'list',initialFilter:'m'}));
+  check(preferenceRig.read().selected===null&&preferenceRig.read().query===''&&preferenceRig.read().initialFilter==='m','UI-139 navigation-only records migrate safely');
   const functionTags=[...html.matchAll(/<button\b[^>]*\bclass="[^"]*\bfunction-button\b[^"]*"[^>]*>/g)].map(m=>m[0]);
   check(functionTags.length===20,'20 opt-in function buttons without manual syllable arrows');
   check(/id="favoriteToggle" class="favorite-toggle"/.test(html),'star is icon-only exception');
@@ -784,15 +805,16 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(!storageRig.settingsSaveNotice('speed')&&storageRig.notice().textContent.includes('phục hồi')&&!storageRig.pendingStudySettings.size,'stale settings edit cannot claim success over remote restore');
   const flushRig=new Function(`
     const pendingFavorites=new Map(),pendingStudySettings=new Set();
-    let workspaceTimer=null,activeRestoreId=null,restoringBackup=false,backupBusy=false,quiz=null,writes=0,serial=0;
+    let workspaceTimer=null,activeRestoreId=null,restoringBackup=false,backupBusy=false,quiz=null,writes=0,serial=0,focusInitialized=false,focusFlushes=0;
     const timers=new Map();
     function setTimeout(fn){timers.set(++serial,fn);return serial}
     function clearTimeout(id){timers.delete(id)}
     function scheduleAutoBackup(){}
+    function rememberViewPreference(){focusFlushes++}
     function savePreferences(){writes++;pendingFavorites.clear();pendingStudySettings.clear();return true}
     ${take('function flushWorkspaceSave()','function autoBackupNow(')}
     return {pendingFavorites,pendingStudySettings,flushWorkspaceSave,scheduleWorkspaceSave,timers,writes:()=>writes,
-      mode(v){activeRestoreId=v.restored?'restore':null;restoringBackup=!!v.restoring;backupBusy=!!v.busy;quiz=v.quiz?{}:null}};
+      mode(v){activeRestoreId=v.restored?'restore':null;restoringBackup=!!v.restoring;backupBusy=!!v.busy;quiz=v.quiz?{}:null;focusInitialized=!!v.focus},focusFlushes:()=>focusFlushes};
   `)();
   flushRig.flushWorkspaceSave();
   check(flushRig.writes()===0,'clean ordinary workspace does not write on exit');
@@ -808,6 +830,12 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(flushRig.writes()===3&&!flushRig.pendingFavorites.size,'quiz explicit edits can flush safely');
   flushRig.mode({restored:true});flushRig.scheduleWorkspaceSave();flushRig.flushWorkspaceSave();
   check(flushRig.writes()===4,'restored workspace still persists');
+  flushRig.mode({focus:true});flushRig.scheduleWorkspaceSave();
+  check(flushRig.timers.size===1,'ordinary learning focus schedules debounced save');
+  flushRig.flushWorkspaceSave();
+  check(flushRig.focusFlushes()===1&&flushRig.writes()===4&&!flushRig.timers.size,'pagehide flushes focus without rewriting shared preferences');
+  flushRig.mode({focus:true,busy:true});flushRig.flushWorkspaceSave();
+  check(flushRig.focusFlushes()===1,'busy restore blocks ordinary focus persistence');
   const lifecycleRig=new Function(`
     let session=null,events=[];
     function cancel(){session=null;events.push('cancel')}

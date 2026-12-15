@@ -1,4 +1,4 @@
-/* pvt-release:ui-139 */
+/* pvt-release:ui-140 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -331,19 +331,21 @@ function applyBackupWorkspace(p,s){
 }
 let backupBusy=false;
 let transferController=null;
-let restoringBackup=false,workspaceTimer=null;
+let restoringBackup=false,workspaceTimer=null,focusInitialized=false,focusSignature=null;
 let autoBackupInitialized=false,autoBackupBaseline=null,autoBackupTimer=null,autoBackupRunning=false;
 function flushWorkspaceSave(){
   if(workspaceTimer!==null){clearTimeout(workspaceTimer);workspaceTimer=null}
-  // Retry explicit failed edits even before the first restore, including pagehide.
-  if(!restoringBackup&&!backupBusy&&(pendingFavorites.size||pendingStudySettings.size||(activeRestoreId&&!quiz)))savePreferences();
+  // Retry explicit failed edits and flush the current learning focus on pagehide.
+  if(restoringBackup||backupBusy)return;
+  if(pendingFavorites.size||pendingStudySettings.size||(activeRestoreId&&!quiz))savePreferences();
+  if(!activeRestoreId&&!quiz&&focusInitialized)rememberViewPreference(activeRestoreId);
 }
 function flushStudyData(){
   flushWorkspaceSave();flushAutoBackup();
 }
 function scheduleWorkspaceSave(){
   scheduleAutoBackup();
-  if(restoringBackup||backupBusy||quiz||(!activeRestoreId&&!pendingFavorites.size&&!pendingStudySettings.size))return;
+  if(restoringBackup||backupBusy||quiz||(!focusInitialized&&!activeRestoreId&&!pendingFavorites.size&&!pendingStudySettings.size))return;
   if(workspaceTimer!==null)clearTimeout(workspaceTimer);
   workspaceTimer=setTimeout(flushWorkspaceSave,250);
 }
@@ -531,11 +533,17 @@ let view = 'matrix', manualView = false, normalView=view;
 let initialFilter='';
 const VIEW_PREF_KEY='pvt-pinyin-view-v1';
 // Keep ordinary navigation preferences independent from synchronized study data.
-function sanitizeViewPreference(raw,groups){
+function sanitizeViewPreference(raw,groups,valid=byS,saved=favorites){
   const mode=['matrix','list','favorites'].includes(raw?.view)?raw.view:'matrix';
+  const initialFilter=mode==='list'&&typeof raw?.initialFilter==='string'&&groups.has(raw.initialFilter)?raw.initialFilter:'';
+  const query=typeof raw?.query==='string'&&raw.query.length<=4096?raw.query:'',q=normalizeQuery(query);
+  const row=valid.get(raw?.selected),tone=[1,2,3,4].includes(raw?.tone)?raw.tone:1;
+  const visible=row&&(!initialFilter||row[0]===initialFilter)&&(!q.key||norm(raw.selected).includes(q.key))
+    &&(mode!=='favorites'||saved.has(favoriteKey(raw.selected,tone))&&(q.tone===null||q.tone===tone));
+  const scroll=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0?n:0;
   return {view:mode,normalView:mode==='favorites'?(raw?.normalView==='list'?'list':'matrix'):mode,
-    initialFilter:mode==='list'&&typeof raw?.initialFilter==='string'&&groups.has(raw.initialFilter)?raw.initialFilter:'',
-    manualView:raw?.manualView===true};
+    initialFilter,manualView:raw?.manualView===true,selected:visible?raw.selected:null,tone:visible?tone:1,query,
+    scrollTop:scroll(raw?.scrollTop),scrollLeft:scroll(raw?.scrollLeft)};
 }
 function readViewPreference(groups){
   try{return sanitizeViewPreference(JSON.parse(localStorage.getItem(VIEW_PREF_KEY)),groups)}
@@ -548,23 +556,27 @@ function writeViewPreference(value,groups){
     return true;
   }catch(_){return false}
 }
-function rememberViewPreference(generation){
+function rememberViewPreference(generation,explicit=false){
   // A concurrently restored workspace wins over a stale navigation gesture.
   if(generation!==activeRestoreId||restoringBackup||backupBusy||quiz)return;
-  if(activeRestoreId){savePreferences();return}
-  writeViewPreference({view:favoritesOnly?'favorites':view,normalView,initialFilter,manualView},allInitialGroups);
+  if(activeRestoreId){if(explicit)savePreferences();return}
+  if(!focusInitialized)return;
+  const state=sanitizeViewPreference(snapshotWorkspace(),allInitialGroups),signature=JSON.stringify(state);
+  // An unchanged background tab must not overwrite another tab's latest focus.
+  if(!explicit&&signature===focusSignature)return;
+  if(writeViewPreference(state,allInitialGroups))focusSignature=signature;
 }
 function requestStudyView(next){
   if(!['matrix','list','favorites'].includes(next))return;
   const generation=activeRestoreId;
   setView(next,true);
-  rememberViewPreference(generation);
+  rememberViewPreference(generation,true);
 }
 function requestStudyGroup(next){
   if(view!=='list'||favoritesOnly||(next&&!allInitialGroups.has(next)))return;
   const generation=activeRestoreId;
   changeInitialFilter(next);
-  rememberViewPreference(generation);
+  rememberViewPreference(generation,true);
 }
 let lastQuery = null, lastInput = null, foundRows = data, practiceOrder = [];
 let practiceKeys=[],practiceItemByKey=new Map();
@@ -1863,7 +1875,10 @@ function suspendStudyPage(){
   flushStudyData();
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendStudyPage()});
-for(const event of ['click','input','change','compositionend'])document.addEventListener(event,scheduleWorkspaceSave);
+for(const event of ['click','input','change','compositionend'])document.addEventListener(event,e=>{
+  scheduleWorkspaceSave();
+  if(!activeRestoreId&&!e.isComposing)rememberViewPreference(activeRestoreId);
+});
 $('scroller').addEventListener('scroll',scheduleWorkspaceSave,{passive:true});
 window.addEventListener('pagehide',suspendStudyPage);
 function onStoredPracticeChange(e){
@@ -1887,7 +1902,15 @@ else{
   const mode=readViewPreference(allInitialGroups);
   favoritesOnly=mode.view==='favorites';view=favoritesOnly?'list':mode.view;
   normalView=mode.normalView;initialFilter=mode.initialFilter;manualView=mode.manualView;
-  render();
+  selected=mode.selected;tone=mode.tone;
+  if(selected!==null)lastStudied=selected;
+  $('query').value=mode.query;lastInput=mode.query;lastQuery=parseQuery(mode.query).key;
+  // Restore only the learning UI, never a playback session or the keyboard.
+  restoringBackup=true;
+  try{render(true)}finally{restoringBackup=false}
+  const scroller=$('scroller');scroller.scrollTop=mode.scrollTop;scroller.scrollLeft=mode.scrollLeft;
+  focusSignature=JSON.stringify(sanitizeViewPreference(snapshotWorkspace(),allInitialGroups));
+  focusInitialized=true;
 }
 initializeAutoBackup();
 try{

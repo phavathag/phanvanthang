@@ -122,6 +122,13 @@ async function main(){
       assert(await initialMatrix(),'default matrix remains active after resize '+width+'x'+height);
     }
     await until(()=>evaluate(()=>Boolean(navigator.serviceWorker.controller)),'installed service worker controls page',30000);
+    const initialScroll=await evaluate(()=>{const s=document.querySelector('#scroller');s.scrollLeft=160;s.scrollTop=90;return [s.scrollLeft,s.scrollTop]});
+    assert(initialScroll[0]>0,'mobile matrix scrolls horizontally');
+    await send('Page.reload');
+    await until(()=>evaluate(()=>document.querySelectorAll('#chart button[data-s]').length===411&&!document.querySelector('#chart').hidden),'matrix reload ready');
+    const restoredScroll=await evaluate(()=>{const s=document.querySelector('#scroller');return [s.scrollLeft,s.scrollTop]});
+    assert(restoredScroll.every((v,i)=>Math.abs(v-initialScroll[i])<=1),'immediate F5 retains matrix scroll: '+JSON.stringify({initialScroll,restoredScroll}));
+    await evaluate(()=>{const s=document.querySelector('#scroller');s.scrollLeft=0;s.scrollTop=0});
     assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')&&!document.querySelector('#undoFavorite')),'startup is unselected, removed controls absent');
     const copyright=await evaluate(()=>{
       const footer=document.querySelector('.footer'),year=document.querySelector('#copyrightYear'),expected=String(new Date().getFullYear());
@@ -596,12 +603,17 @@ async function main(){
     await evaluate(()=>document.querySelector('#workspaceFavoriteTab').click());
     assert(await evaluate(()=>document.querySelector('#workspaceFavoriteTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#workspaceFavoriteTab').textContent===document.querySelector('#viewSelect').options[2].textContent),'favorite tab synchronizes mode and saved count');
     assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-key]')].map(b=>b.dataset.key)),['ma:3']);
+    await evaluate(()=>{const q=document.querySelector('#query');q.value='ma3';q.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#mobileMatches button[data-key="ma:3"]').click()});
+    await send('Page.reload');
+    await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#query').value==='ma3'&&document.querySelector('#mobileMatches button[data-key="ma:3"]').getAttribute('aria-pressed')==='true'&&document.querySelector('#toneGrid button.active')?.dataset.tone==='3'&&!document.querySelector('#player').hidden&&document.querySelector('#player').dataset.playback==='idle'),'immediate F5 retains selected saved tone and query without autoplay');
+    assert(await evaluate(()=>session===null),'no media session is restored');
     assert(await evaluate(()=>{const f=document.querySelector('#groupJump'),o=document.querySelector('#workspaceListOpen');return f.hidden&&f.disabled&&f.value===''&&!o.hidden&&!o.disabled&&document.querySelector('#workspaceListGroup').hidden}),'saved mode exposes a direct all-initials List button instead of the picker');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='zzzzz';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'empty results hide player');
     await send('Page.reload');
-    await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (1)'&&document.querySelectorAll('#mobileMatches button[data-key="ma:3"]').length===1),'reload remembers saved-only view and favorites without selecting');
-    assert(await evaluate(()=>document.querySelector('#query').value===''&&document.querySelector('#player').hidden&&document.querySelector('#groupJump').hidden),'ordinary reload remembers view but not transient search or playback');
+    await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (1)'&&document.querySelector('#query').value==='zzzzz'&&!document.querySelector('#empty').hidden),'reload remembers saved-only view and empty search');
+    assert(await evaluate(()=>document.querySelector('#player').hidden&&document.querySelector('#groupJump').hidden),'empty saved search remains empty after F5');
+    await evaluate(()=>document.querySelector('#clearQuery').click());
     assert(await evaluate(()=>document.querySelector('#player').hidden),'reload hides player');
     await evaluate(()=>document.querySelector('#workspaceFavoriteTab').click());
     assert(await evaluate(()=>document.querySelector('#workspaceFavoriteTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#workspaceFavoriteTab').textContent===document.querySelector('#viewSelect').options[2].textContent),'favorite tab synchronizes mode and saved count');
