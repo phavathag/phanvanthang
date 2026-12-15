@@ -1,5 +1,8 @@
 # Changelog
 
+## UI-98 - Bốn màu tối giản
+- UI-98: hoàn thiện bốn họ màu lấy cảm hứng từ Google. Giữ xanh dương cho hành động/lựa chọn, xanh lá cho luyện tập/kết quả đúng, đỏ cho lỗi/sai. Thêm vàng #FBBC04 cho sao Âm khó, nét vàng đậm #946200 để dễ nhìn trên nền trắng; không thêm khung/nền bên ngoài, giữ hiệu ứng. Cài đặt/In và select cài đặt dùng vàng nhạt #FEF7E0 với chữ #7A4F00. Nền trắng/xám trung tính; không đổi bố cục, logic, âm thanh, dữ liệu, QR/sao lưu, trang học hoặc bản in. UI-97 regression 49576321163 và Pages 49576320065 đã thành công; bổ sung kiểm thử màu vàng, độ tương phản, nét sao; UI-98 CI chưa xác nhận lúc commit.
+
 ## UI-97 - Giao diện ba màu tối giản
 - UI-97 · Three-color study: theo yêu cầu chỉ dùng ba họ màu nhấn lấy cảm hứng từ Google: xanh dương (#1967D2) cho hành động chính, lựa chọn và sao; xanh lá (#137333) cho luyện tập/kiểm tra đúng; đỏ (#B3261E) cho lỗi/sai. Nền trắng và xám trung tính, giảm các sắc nền thẻ; bỏ vàng/nâu/tím/kem trong giao diện màn hình, đồng bộ icon select SVG và theme-color. Giữ cấu trúc, trạng thái sao không khung, hiệu ứng, dữ liệu, audio, schema sao lưu/QR, trang học chính và bản in A4 nguyên màu cũ. UI-96 Actions 49575433089 và Pages 49575429626 thành công. Cập nhật kiểm thử palette, độ tương phản và màu đúng/sai; UI-97 CI chưa xác nhận lúc commit.
 

@@ -1,4 +1,4 @@
-/* pvt-release:ui-97 */
+/* pvt-release:ui-98 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -348,7 +348,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   width:var(--icon-star); height:var(--icon-star); color:inherit; fill:none; stroke:currentColor;
   transform-origin:center; transition:transform 120ms ease;
 }
-.favorite-toggle[aria-pressed="true"] svg { color:var(--star); fill:currentColor; }
+.favorite-toggle[aria-pressed="true"] svg { color:var(--star); fill:currentColor; stroke:var(--star-edge,currentColor); }
 @media (hover:hover) {
   .favorite-toggle:hover:not(:disabled) svg { transform:scale(1.12); }
 }
@@ -404,7 +404,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   box-shadow:inset 0 1px 0 #ffffffa6, 0 1px 0 var(--button-base), 0 2px 4px #2021240d;
   transition:background-color 150ms ease-out,border-color 150ms ease-out,box-shadow 150ms ease-out;
 }
-#settingsToggle,#print { --button-fill:#f1f3f4;--button-ink:#3c4043;--button-edge:#80868b;--button-base:#9aa0a6;--button-hover:#e8eaed;--button-press:#dadce0; }
+#settingsToggle,#print { --button-fill:#fef7e0;--button-ink:#7a4f00;--button-edge:#946200;--button-base:#d9aa31;--button-hover:#fce8b2;--button-press:#fdd663; }
 #quizOpen,#quizDialog .function-button { --button-fill:#e6f4ea;--button-ink:#137333;--button-edge:#81c995;--button-base:#81c995;--button-hover:#ceead6;--button-press:#b7dfc3; }
 #quizDialog #quizListen { --button-fill:#e6f4ea;--button-ink:#137333;--button-edge:#81c995;--button-base:#81c995;--button-hover:#ceead6;--button-press:#b7dfc3; }
 #transferSection .function-button { --button-fill:#e6f4ea;--button-ink:#137333;--button-edge:#81c995;--button-base:#81c995;--button-hover:#ceead6;--button-press:#b7dfc3; }
@@ -465,7 +465,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .group-title { line-height:1.4; }
   .settings-card h3 { color:var(--accent-dark); }
   #transferSection h3 { color:#137333; }
-  .settings-card[aria-labelledby="settingsPrintTitle"] h3 { color:#3c4043; }
+  .settings-card[aria-labelledby="settingsPrintTitle"] h3 { color:#7a4f00; }
   .quiz-heading h2 { color:#174ea6; }
   .tones button strong { font-variant-numeric:normal; letter-spacing:.005em; }
   .tones .tone-playback-icon { pointer-events:none; }
@@ -522,8 +522,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
     --field-focus:#188038; --field-ring:#18803829; --field-active:#ceead6; --select-chevron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23137333%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
   }
   .settings-fields select {
-    --field-fill:#f1f3f4; --field-ink:#3c4043; --field-border:#9aa0a6; --field-hover:#80868b;
-    --field-focus:#1967d2; --field-ring:#1967d229; --field-active:#f1f3f4; --select-chevron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%233c4043%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
+    --field-fill:#fef7e0; --field-ink:#7a4f00; --field-border:#946200; --field-hover:#7a4f00;
+    --field-focus:#946200; --field-ring:#fbbc0440; --field-active:#fce8b2; --select-chevron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%237a4f00%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
   }
   :is(.search,select.control,.group-jump,.transfer-code) {
     border:1px solid var(--field-border); border-radius:10px; background-color:var(--field-fill);
@@ -592,13 +592,13 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 
 
-/* UI-97: three accent families (blue, green, red) on neutral surfaces; preserve print. */
+/* UI-98: four accent families (blue, green, red, yellow) on neutral surfaces; preserve print. */
 @media screen {
   :root {
     --ink:#202124; --muted:#5f6368; --accent:#1967d2; --accent-dark:#1967d2;
     --learning-fill:#e8f0fe; --learning-hover:#f4f8ff; --learning-press:#d2e3fc;
     --learning-ink:#174ea6; --learning-edge:#1967d2; --learning-edge-active:#185abc;
-    --sky:#e8f0fe; --leaf:#e6f4ea; --star:#1967d2; --header:#e8f0fe; --row-header:#e6f4ea;
+    --sky:#e8f0fe; --leaf:#e6f4ea; --star:#fbbc04; --star-edge:#946200; --header:#e8f0fe; --row-header:#e6f4ea;
     --line:#dadce0; --paper:#fff; --pale:#e6f4ea; --header-ink:#3c4043;
     --workspace:#f8f9fa; --surface-shadow:0 3px 16px #20212409;
     color:var(--ink);background:var(--workspace);

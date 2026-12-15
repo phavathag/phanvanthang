@@ -123,7 +123,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(241, 243, 244)","rgb(60, 64, 67)","rgb(128, 134, 139)","1px","11px"],"exam":["rgb(230, 244, 234)","rgb(19, 115, 51)","rgb(129, 201, 149)","1px","11px"],"transfer":["rgb(230, 244, 234)","rgb(19, 115, 51)","rgb(129, 201, 149)","1px","11px"],"nav":["rgb(241, 243, 244)","rgb(95, 99, 104)","rgb(128, 134, 139)","1px","11px"],"listen":["rgb(25, 103, 210)","rgb(255, 255, 255)","rgb(25, 103, 210)","1px","11px"]};
+    const palettes={"settings":["rgb(254, 247, 224)","rgb(122, 79, 0)","rgb(148, 98, 0)","1px","11px"],"exam":["rgb(230, 244, 234)","rgb(19, 115, 51)","rgb(129, 201, 149)","1px","11px"],"transfer":["rgb(230, 244, 234)","rgb(19, 115, 51)","rgb(129, 201, 149)","1px","11px"],"nav":["rgb(241, 243, 244)","rgb(95, 99, 104)","rgb(128, 134, 139)","1px","11px"],"listen":["rgb(25, 103, 210)","rgb(255, 255, 255)","rgb(25, 103, 210)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false)=>{
       assert.deepEqual(style.slice(0,5),palettes[role],label+' palette');
       assert.equal(style[5]==='none',disabled,label+' shadow state');
@@ -152,9 +152,9 @@ async function main(){
       viewSelect:['rgb(232, 240, 254)','rgb(23, 78, 166)','rgb(138, 180, 248)'],
       groupJump:['rgb(230, 244, 234)','rgb(19, 115, 51)','rgb(129, 201, 149)'],
       playScope:['rgb(206, 234, 214)','rgb(19, 115, 51)','rgb(129, 201, 149)'],
-      source:['rgb(241, 243, 244)','rgb(60, 64, 67)','rgb(154, 160, 166)'],
-      speed:['rgb(241, 243, 244)','rgb(60, 64, 67)','rgb(154, 160, 166)'],
-      practiceOrderMode:['rgb(241, 243, 244)','rgb(60, 64, 67)','rgb(154, 160, 166)']
+      source:['rgb(254, 247, 224)','rgb(122, 79, 0)','rgb(148, 98, 0)'],
+      speed:['rgb(254, 247, 224)','rgb(122, 79, 0)','rgb(148, 98, 0)'],
+      practiceOrderMode:['rgb(254, 247, 224)','rgb(122, 79, 0)','rgb(148, 98, 0)']
     },'select roles use the intended pastel fill, ink and edge');
     assert.equal(styles.page,'rgb(248, 249, 250)','neutral workspace background');
     assert.equal(styles.header,'rgb(232, 240, 254)','blue initial header');
@@ -176,7 +176,7 @@ async function main(){
       try{return {accent:root.getPropertyValue('--accent').trim(),star:root.getPropertyValue('--star').trim(),correct:getComputedStyle(correct).color,wrong:getComputedStyle(wrong).color,quiz:getComputedStyle(document.querySelector('#quizOpen')).color};}
       finally{host.remove()}
     });
-    assert.deepEqual(semanticColors,{accent:'#1967d2',star:'#1967d2',correct:'rgb(19, 115, 51)',wrong:'rgb(179, 38, 30)',quiz:'rgb(19, 115, 51)'},'blue actions and saved state, green success, red error');
+    assert.deepEqual(semanticColors,{accent:'#1967d2',star:'#fbbc04',correct:'rgb(19, 115, 51)',wrong:'rgb(179, 38, 30)',quiz:'rgb(19, 115, 51)'},'blue actions, yellow saved state, green success, red error');
     // Exercise the delegated click feedback without opening dialogs or playing audio.
     const testFunctionPulse=async()=>evaluate(()=>{
       const a=document.querySelector('#settingsToggle'),b=document.querySelector('#quizOpen'),disabled=document.querySelector('#playControl');
@@ -300,7 +300,8 @@ async function main(){
     assert.equal((await evaluate(starSurface))[5],'none','unmarked star is outline only');
     const reduced=await evaluate(()=>{const b=document.querySelector('#favoriteToggle');b.click();return {pressed:b.getAttribute('aria-pressed'),animations:b.querySelector('svg').getAnimations().length}});
     assert.deepEqual(reduced,{pressed:'true',animations:0},'reduced motion marks without animation');
-    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(25, 103, 210)'],'marked star is blue with no frame');
+    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(251, 188, 4)'],'marked star is yellow with no frame');
+    assert.equal(await evaluate(()=>getComputedStyle(document.querySelector('#favoriteToggle svg')).stroke),'rgb(148, 98, 0)','yellow star has a readable icon outline, not an outer frame');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     const pop=await evaluate(()=>{
       const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
@@ -312,7 +313,7 @@ async function main(){
       return {first,second:next.length===1&&next[0]!==a,pressed:b.getAttribute('aria-pressed')};
     });
     assert.deepEqual(pop,{first:true,second:true,pressed:'true'},'each click animates; rapid repeat cancels previous bounce');
-    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(25, 103, 210)'],'animation does not introduce a background or border');
+    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(251, 188, 4)'],'animation does not introduce a background or border');
     const changedTone=await evaluate(()=>{
       const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
       b.click();b.click(); // Preserve the saved tone but start a fresh animation.

@@ -79,3 +79,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-96: phối màu Warm Jade Study, ổn định chuyển quiz/Cài đặt, kiểm tra tương phản chữ và hình học; nghiệm thu CI và thiết bị thật.
 
 - UI-97: ba họ màu Google-inspired, kiểm tra tương phản và màu phản hồi; nghiệm thu CI và thiết bị thật.
+
+- UI-98: hoàn thiện bốn họ màu, sao vàng và cài đặt vàng nhạt; xác nhận CI và triển khai.
