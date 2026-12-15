@@ -33,3 +33,4 @@ Mốc 0.1 chưa hoàn thành điều kiện deploy/kiểm thử trình duyệt. 
 - UI-38: trộn lượt luyện, hỗ trợ nhập riêng số thanh, tăng độ bền đồng bộ âm khó; cần nghiệm thu trình duyệt/thiết bị thật.
 - UI-39: kiểm tra nhận biết thanh, thêm âm sai theo yêu cầu, bộ kiểm thử hồi quy Node; còn nghiệm thu trình duyệt/âm thanh và tích hợp CI.
 - UI-40: đơn giản hóa trình phát và tùy chọn, xóa điều khiển trùng, kiểm thử hồi quy phát và kiểm tra nghe; cần nghiệm thu trực quan trên thiết bị thật.
+- UI-41: một hộp chọn nội dung, giảm điều khiển dư, đồng bộ phạm vi phát và tìm chính xác, bảo vệ shell khi cập nhật; còn nghiệm thu trình duyệt.

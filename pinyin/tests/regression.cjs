@@ -72,6 +72,47 @@ function runRegression(app,dataCode,html,sw){
   transport.selectTone(3);check(transport.state()==='paused','same tone tap pauses');
   transport.selectTone(3);check(transport.state()==='playing','same tone tap resumes');
   transport.clear();transport.mode('group');transport.togglePlayback();check(transport.events.at(-1)[0]==='group','unified group mode');
+  const choose=new Function(take('function chooseVisibleSelection(','function render(force=false)')+'return chooseVisibleSelection;')();
+  check(choose('mai',['ma','mai'],'ma',true)==='ma','exact search wins');
+  check(choose('mai',['ma','mai'],'ma',false)==='mai','partial/refresh preserves selection');
+  check(choose('ni',['ma','mai'],'ma')==='ma','filtered selection');
+  check(choose('ni',[],'ma')==='ni','empty preserves internal key');
+  const viewCode=take('function setView(','function chooseVisibleSelection(');
+  const viewRig=new Function(`
+    let view='matrix',normalView='matrix',favoritesOnly=false,manualView=false,session={kind:'single'};
+    const events=[],query={value:'ma3'},$=()=>query,practiceOrder=['ma'],selected='ma';
+    function cancel(){session=null;events.push('cancel')}
+    function syncStoredFavorites(){events.push('sync')}
+    function render(){events.push('render')}
+    function status(){}
+    function updateView(){events.push('view')}
+    function revealSyllable(){}
+    ${viewCode}
+    return {setView,events,state:()=>({view,normalView,favoritesOnly,manualView,session,query:query.value}),play(){session={kind:'group'}},search(q){query.value=q}};
+  `)();
+  viewRig.setView('favorites',true);
+  check(viewRig.state().favoritesOnly&&viewRig.state().view==='list'&&!viewRig.state().session&&viewRig.state().query===''&&!viewRig.state().manualView,'single selector enters saved scope and cancels');
+  viewRig.search('ma3');viewRig.setView('favorites',true);
+  check(viewRig.state().query==='ma3','reselect saved does not reset query');
+  viewRig.play();viewRig.setView('matrix',true);
+  check(!viewRig.state().favoritesOnly&&viewRig.state().view==='matrix'&&!viewRig.state().session&&viewRig.state().manualView,'leave saved cancels and restores normal view');
+  viewRig.setView('list',true);check(viewRig.state().view==='list'&&viewRig.events.at(-1)==='view','normal view switch');
+  const controls=new Function(`
+    let session=null,selected='ma',preferredPlayScope='group',favoritesOnly=false,practiceOrder=['ma'];
+    const tones=[1,2,3,4],missingHuman=new Set(),icons={play:'',pause:''},nodes=new Map();
+    const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',dataset:{},options:[{},{},{}],setAttribute(k,v){this[k]=v}});return nodes.get(id)};
+    function parseQuery(){return {key:'',tone:null}}
+    ${take('function updatePracticeControls()','// A saved item')}
+    ${take('function updatePlaybackButtons()','function live(s)')}
+    return {updatePlaybackButtons,$,set(s,saved=false){session=s;favoritesOnly=saved}};
+  `)();
+  controls.updatePlaybackButtons();
+  check(controls.$('playScope').value==='group'&&!controls.$('playScope').disabled,'preferred idle scope');
+  controls.set({kind:'single',state:'playing',audible:true});controls.updatePlaybackButtons();
+  check(controls.$('playScope').value==='single'&&controls.$('playScope').disabled,'active scope matches clip');
+  controls.set(null,true);controls.updatePlaybackButtons();
+  check(controls.$('playScope').value==='group'&&controls.$('playScope').options[2].textContent==='Ôn âm khó','preferred scope restored');
+  check(!html.includes('id="favoriteFilter"')&&!html.includes('id="chartHint"')&&html.includes('value="favorites"'),'no redundant filter or count');
   const q={items:[['ma',3],['ni',2]],index:0,heard:false,busy:false,answered:false,correct:0,missed:new Set()};
   check(!logic.recordQuizAnswer(q,3),'cannot answer before hearing');
   q.heard=true;q.busy=true;

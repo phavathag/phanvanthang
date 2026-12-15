@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin - tinh gọn lựa chọn nội dung và ổn định shell (2026-12-15)
+- UI-41: gộp Bảng/Danh sách/Âm khó vào một hộp chọn luôn thấy được; tổng âm khó trên mục chọn, số vị trí/kết quả tại trình phát. Bỏ nút lọc và bộ đếm trùng, chuyển Hoàn tác sang dòng thông báo (ẩn khi không còn thao tác cần phục hồi). Giữ nhảy nhóm và Kiểm tra. Khi đổi phạm vi thường/Âm khó dừng phiên cũ, vào Âm khó xóa truy vấn cũ, chọn lại đúng mục không xóa truy vấn. Tìm kiếm ưu tiên âm khớp chính xác khi đổi truy vấn; không hiển thị nhãn thanh cũ khi rỗng. Bộ chọn phát hiển thị đúng phạm vi đang phát, khôi phục lựa chọn khi dừng. Thêm nhãn phiên bản trong Tùy chọn và kiểm tra dấu phiên bản app.js/CSS trong service worker để hạn chế cache lệch khi triển khai; giữ cache audio. Giữ schema v2, sao lưu v1/v2, 411 âm tiết, kho âm thanh, icon nội bộ và bản in.
+- Đồng bộ shell ui-41; 9909 kiểm tra logic/controller mô phỏng đạt.
+
 ## Pinyin - đơn giản hóa giao diện và trình phát (2026-12-15)
 - UI-40: gộp Nghe lại/Nghe toàn bộ/Luyện liên tục thành một trình phát: chọn phạm vi, Nghe/Tạm dừng/Tiếp tục và Dừng. Chạm lại thanh đang phát riêng để tạm dừng/tiếp tục, chạm thanh khác phát riêng. Tùy chọn đóng mặc định trên mọi màn hình, chứa giọng, tốc độ, thứ tự luyện, in, sao lưu/phục hồi; bỏ nút Trộn riêng. Gộp Bảng/Danh sách thành một lựa chọn, ẩn khi ôn Âm khó. Bỏ logic và CSS điều khiển cũ, bỏ nhãn gom thanh trong Bảng vốn không dùng sau UI-36. Sửa kiểm tra nghe: phát lại lỗi trước khi trả lời phải nghe thành công lại; cập nhật âm khó từ tab khác không hủy bản thu kiểm tra đang phát. Giữ dữ liệu âm khó v2, sao lưu v1/v2, audio cache, 411 âm tiết, icon nội bộ và bản in.
 - Đồng bộ shell ui-40; 9897 kiểm tra logic/controller mô phỏng đạt, chưa nghiệm thu trình duyệt thật.

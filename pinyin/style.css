@@ -1,3 +1,4 @@
+/* pvt-release:ui-41 */
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   color: #263247; background: #f8f7f3; color-scheme: light;
@@ -68,7 +69,6 @@ main { max-width: 1600px; width: 100%; margin: auto; padding: 18px 24px 24px; }
 .chart-card { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px #26324708; }
 .chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .view-select,.play-scope { min-width:0; max-width:100%; min-height:44px; padding:6px 8px; font-size:14px; color:var(--accent-dark); }
-.chart-hint { font-size: 12px; color: var(--muted); text-align: right; }
 .chart-wrap { min-width: 0; width: 100%; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-color: #aebad1 #f0f2f6; }
 table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; min-width: 1160px; }
 th,td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; height: 42px; text-align: center; }
@@ -156,7 +156,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .status { min-height:2.8em; font-size:12px; margin:5px 1px 0; }
   .chart-card { min-height: 180px; }
   .chart-toolbar { padding: 3px 8px; gap: 6px; }
-  .chart-hint { font-size: 11px; }
   table { min-width: 1390px; }
   th,td { height: 46px; }
   thead th:first-child { width: 78px; }
@@ -193,7 +192,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .actions #stopControl:disabled { opacity:.42; box-shadow:none; }
 .actions .play-scope { width:100%; font-size:16px; padding:6px 3px; }
 .view-select { font-size:16px; }
-.chart-toolbar { flex-wrap:wrap; }
 .group-jump { min-width:0; max-width:100%; min-height:44px; padding:6px 9px; border:1px solid #aeb8cb; border-radius:9px; background:var(--paper); color:var(--ink); font-size:16px; }
 .mobile-syllable.search-target:not(.selected) { outline:2px solid var(--accent); outline-offset:-3px; background:var(--pale); }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
@@ -201,7 +199,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .settings-toggle { padding:6px 8px; }
   .search { padding-left:34px; padding-right:44px; }
   .search-icon { left:9px; width:18px; height:18px; }
-  .group-jump { flex:1 1 100%; width:100%; }
   .chart-toolbar { row-gap:4px; }
 }
 
@@ -277,13 +274,19 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 
 /* Keep continuous practice controls alongside the chart navigation. */
-.group-actions { display:flex; flex:0 1 auto; align-items:center; gap:5px; min-width:0; }
-.group-actions button { min-height:44px; padding:6px 10px; border:1px solid #b5bfd2; border-radius:8px; background:var(--pale); color:var(--accent-dark); font-size:13px; font-weight:650; white-space:nowrap; }
-.group-actions button:disabled { opacity:.55; }
-@media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
-  .group-jump { flex:1 1 145px; width:auto; }
-  .group-actions { margin-left:auto; }
-  .group-actions button { padding:6px 8px; }
+.chart-toolbar { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:6px; }
+.chart-toolbar .quiz-open { grid-column:-2/-1; }
+.chart-toolbar .view-select,.chart-toolbar .group-jump { width:100%; min-width:0; }
+.chart-toolbar .quiz-open { justify-self:end; padding:6px 10px; min-height:44px; font-size:13px; font-weight:650; white-space:nowrap; color:var(--accent-dark); background:var(--pale); }
+.chart-toolbar .quiz-open:disabled { opacity:.55; }
+.chart-toolbar:has(.group-jump[hidden]) { grid-template-columns:minmax(0,1fr) auto; }
+.status-row { display:flex; align-items:center; gap:6px; min-width:0; margin-top:5px; }
+.status-row .status { flex:1; min-width:0; margin:0; }
+.undo-action { min-height:44px; border:1px solid #b5bfd2; border-radius:8px; background:var(--paper); color:var(--accent-dark); font-size:13px; font-weight:650; padding:4px 9px; }
+.release-note { grid-column:1/-1; color:var(--muted); font-size:11px; text-align:right; }
+@media screen and (max-width:350px) {
+  .chart-toolbar { grid-template-columns:minmax(0,1fr) auto; }
+  .chart-toolbar .group-jump { grid-column:1/-1; grid-row:2; }
 }
 
 /* Saved difficult syllables; SVG is embedded in the HTML. */
@@ -291,16 +294,12 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .selection-meta .syllable-position { margin:0; }
 .favorite-toggle { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid transparent; border-radius:8px; color:var(--muted); background:transparent; }
 /* Favorite state colors only the star, never the button or the tone grid. */
-.favorite-toggle[aria-pressed="true"] svg,.favorite-filter[aria-pressed="true"] svg { color:var(--selected-border); fill:currentColor; }
-.favorite-filter { display:inline-flex; align-items:center; justify-content:center; gap:4px; }
-.favorite-filter svg { width:16px; height:16px; flex:none; }
-.group-actions { flex-wrap:wrap; }
+.favorite-toggle[aria-pressed="true"] svg { color:var(--selected-border); fill:currentColor; }
 @media (hover:hover) {
-  .favorite-toggle:hover svg,.favorite-filter:hover svg { stroke:var(--selected-ink); }
+  .favorite-toggle:hover svg { stroke:var(--selected-ink); }
 }
 @media screen and (max-width:760px), screen and (max-width:1000px) and (pointer:coarse) {
   .selection-meta { gap:4px; }
-  .group-actions { justify-content:flex-end; }
 }
 
 /* Backup is part of settings; no external dependencies. */
