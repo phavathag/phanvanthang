@@ -747,22 +747,25 @@ function runRegression(app,dataCode,html,sw,transfer){
   const controller=new Function('rows','missingHuman',`
     const tones=[1,2,3,4],favoriteKey=(s,t)=>s+':'+t,byS=new Map(rows.map(r=>[r[2],r]));
     const practiceOrder=['ma'],favorites=new Set(['ni:2']),pendingFavorites=new Map();
-    let quiz=null,session=null,selected='ni',tone=4,open=false,resolver,saveFails=false,saveAttempts=0;
-    const nodes=new Map();
-    const make=()=>({textContent:'',hidden:false,disabled:false,classList:{toggle(){}},focus(){}});
+    let quiz=null,session=null,selected='ni',tone=4,open=false,resolver,saveFails=false,saveAttempts=0,activeRestoreId=null,restoreNext=false;
+    const nodes=new Map(),document={body:{},hidden:false,activeElement:null};
+    document.activeElement=document.body;
+    const make=()=>({textContent:'',hidden:false,disabled:false,classList:{toggle(){}},focus(){if(!this.hidden&&!this.disabled)document.activeElement=this}});
     const $=id=>{if(!nodes.has(id))nodes.set(id,make());return nodes.get(id)};
     const answers=tones.map(t=>Object.assign(make(),{dataset:{answer:String(t)}}));
     $('quizAnswers').querySelectorAll=()=>answers;
+    $('quizAnswers').querySelector=()=>answers[0];
+    $('quizAnswers').contains=node=>answers.includes(node);
     $('quizDialog').showModal=()=>{open=true;$('quizDialog').open=true};
     function shuffledSequence(seq){return seq.slice()}
     function mark(s,t){return s+t}
     function cancel(){const old=session;session=null;if(old&&resolver){const r=resolver;resolver=null;r(false)}}
     function live(s){return session===s}
-    function updatePlaybackButtons(){}function status(){}function syncStoredFavorites(){}
+    function updatePlaybackButtons(){}function status(){}function syncStoredFavorites(){if(restoreNext){activeRestoreId='restored';restoreNext=false;return true}return false}
     function savePreferences(){saveAttempts++;if(saveFails)return false;pendingFavorites.clear();return true}function refreshFavoriteDisplay(){}
     function humanClip(url,s){return new Promise(resolve=>{resolver=resolve})}
     ${quizCode}
-    return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),node:$,failSave(v){saveFails=v},saveAttempts:()=>saveAttempts,finish(ok){const r=resolver;resolver=null;r(ok)}};
+    return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),node:$,focused:()=>document.activeElement,loseFocus(){document.activeElement=document.body},hidden(v){document.hidden=v},restore(){restoreNext=true},failSave(v){saveFails=v},saveAttempts:()=>saveAttempts,finish(ok){const r=resolver;resolver=null;r(ok)}};
   `)(rows,missing);
   // Exercise the actual transfer controller with deferred permission and clipboard promises.
   const transportSource=transfer.slice(transfer.indexOf('/* Pinyin device-to-device snapshot transport.'));
@@ -982,18 +985,26 @@ function runRegression(app,dataCode,html,sw,transfer){
     check(queueRig.result().calls.length===5,'successful clip resets consecutive failure limit');
     await queueRig.run([['ma',1]],'single',[false]);
     check(queueRig.result().calls.length===1&&queueRig.result().session===null,'single failure ends session');
+    controller.restore();controller.startToneQuiz();
+    check(controller.current().quiz===null,'remote restore prevents starting a stale quiz');
     controller.startToneQuiz();
     check(controller.current().open&&controller.answers.every(b=>b.disabled),'quiz opens with answers disabled');
-    let task=controller.playQuizQuestion();
+    check(controller.focused()===controller.node('quizListen'),'opening quiz focuses listen');
+    let task=controller.playQuizQuestion();controller.loseFocus();
     controller.finish(false);await task;
     check(controller.answers.every(b=>b.disabled),'failed audio cannot score');
-    task=controller.playQuizQuestion();controller.finish(true);await task;
+    check(controller.focused()===controller.node('quizListen'),'failed audio returns lost focus to listen');
+    task=controller.playQuizQuestion();controller.loseFocus();controller.finish(true);await task;
     check(controller.answers.every(b=>!b.disabled),'successful audio unlocks answers');
-    task=controller.playQuizQuestion();controller.finish(false);await task;
+    check(controller.focused()===controller.answers[0],'completed audio transfers lost focus to answer choices');
+    controller.node('quizListen').focus();task=controller.playQuizQuestion();controller.node('quizClose').focus();controller.finish(false);await task;
     check(controller.answers.every(b=>b.disabled),'failed replay invalidates hearing');
-    task=controller.playQuizQuestion();controller.finish(true);await task;
+    check(controller.focused()===controller.node('quizClose'),'async audio completion does not steal deliberate focus');
+    controller.node('quizListen').focus();task=controller.playQuizQuestion();controller.loseFocus();controller.hidden(true);controller.finish(true);await task;
+    check(controller.focused()!==controller.answers[0],'background completion does not move focus');controller.hidden(false);
     const expected=controller.current().quiz.items[0][1];
-    controller.answerToneQuiz(expected%4+1);
+    controller.answers[expected%4].focus();controller.answerToneQuiz(expected%4+1);
+    check(controller.focused()===controller.node('quizNext'),'answered question advances keyboard focus to next');
     check(controller.current().quiz.missed.has('ma:'+expected),'missed pair tracked');
     controller.answerToneQuiz(expected);
     check(controller.current().quiz.correct===0,'double answer rejected');
@@ -1004,10 +1015,13 @@ function runRegression(app,dataCode,html,sw,transfer){
       const item=controller.current().quiz.items[controller.current().quiz.index];
       controller.answerToneQuiz(item[1]);controller.nextToneQuiz();
     }
+    check(controller.focused()===controller.node('quizSaveMissed'),'quiz result focuses save action when missed tones exist');
     controller.failSave(true);controller.saveMissedQuizTones();
     check(controller.favorites.has('ni:2')&&controller.favorites.has('ma:'+expected)&&controller.pendingFavorites.has('ma:'+expected),'failed save retains prior favorites and pending missed pair');
     check(!controller.current().quiz.savedMissed&&!controller.node('quizSaveMissed').hidden&&!controller.node('quizSaveMissed').disabled&&controller.node('quizSaveMissed').textContent.includes('Thử lưu lại'),'failed save leaves visible retry button');
+    check(controller.focused()===controller.node('quizSaveMissed'),'failed save retains retry focus');
     controller.failSave(false);controller.saveMissedQuizTones();
+    check(controller.focused()===controller.node('quizClose'),'successful save returns focus to close');
     check(controller.current().quiz.savedMissed&&controller.node('quizSaveMissed').hidden&&!controller.pendingFavorites.size&&controller.favorites.has('ni:2')&&controller.favorites.has('ma:'+expected),'retry persists missed pair and hides save button only on success');
     controller.saveMissedQuizTones();check(controller.saveAttempts()===2,'successful quiz save cannot be repeated');
     check(controller.current().selected==='ni'&&controller.current().tone===4,'quiz never changes practice selection');

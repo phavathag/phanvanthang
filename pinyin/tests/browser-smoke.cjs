@@ -740,6 +740,17 @@ async function main(){
     });
     assert(Object.values(quizMotion).every(Boolean),'quiz opening and answer feedback retain semantics and modal geometry: '+JSON.stringify(quizMotion));
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    // A real listened question must move focus through the keyboard workflow.
+    await evaluate(()=>{const listen=document.querySelector('#quizListen');listen.focus();listen.click()});
+    await until(()=>evaluate(()=>quiz?.heard&&!quiz.busy),'quiz audio completed',20000);
+    const quizFocus=await evaluate(()=>{
+      const answer=document.querySelector('#quizAnswers button[data-answer]'),next=document.querySelector('#quizNext'),listen=document.querySelector('#quizListen');
+      const heard=document.activeElement===answer;
+      answer.focus();answer.click();const advanced=document.activeElement===next;
+      next.click();const subsequent=quiz.index<quiz.items.length?document.activeElement===listen:document.activeElement===(quiz.missed.size?document.querySelector('#quizSaveMissed'):document.querySelector('#quizClose'));
+      return {heard,advanced,subsequent};
+    });
+    assert.deepEqual(quizFocus,{heard:true,advanced:true,subsequent:true},'quiz keyboard focus follows listen, answer and next');
     // Exercise a failed real storage write, then retry without closing the quiz.
     const quizRetry=await evaluate(()=>{
       const original=Storage.prototype.setItem,b=document.querySelector('#quizSaveMissed'),notice=document.querySelector('#quizAudioStatus');
