@@ -140,3 +140,5 @@ UI-71: tinh gọn bản in chỉ còn tiêu đề và bảng 411 âm tiết, b�
 UI-72: đồng bộ nhận diện trang học và Pinyin bằng favicon ảnh cặp đôi WebP 64×64 nhúng trực tiếp, bảng màu kem, xanh lá, xanh trời, đào và nâu. Ngôi sao vàng hổ phách vẫn không khung, giữ kích thước và hiệu ứng. Giữ bố cục, dữ liệu, sao lưu và chuyển QR; bản in giữ A4 ngang và dùng màu đầu bảng mới. Sửa kiểm thử phiên bản QR không khóa cứng UI-70; bổ sung kiểm tra favicon và màu.
 
 UI-73: tất cả ô bảng Pinyin (tiêu đề, vận mẫu, ô trống, ô thường, tìm kiếm và đang chọn) luôn có nền trắng; giữ đường kẻ và viền/chữ đậm cho lựa chọn. Bản in nền trắng. Không đổi màu trình phát, Danh sách/Âm khó, favicon hoặc trang học. Thêm kiểm tra màu nền bảng trong Chromium.
+
+UI-74: khôi phục màu xanh trời #D5EEF4 cho hàng thanh mẫu và xanh lá nhạt #EDF3E4 cho cột vận mẫu như UI-72; ô âm tiết và ô trống luôn trắng, kể cả ô chọn. Bản in dùng cùng quy tắc. Giữ nguyên mọi phần ngoài bảng.

@@ -1,5 +1,8 @@
 # Changelog
 
+## Pinyin - giữ màu thanh mẫu và vận mẫu
+- UI-74: khôi phục hàng thanh mẫu xanh trời và cột vận mẫu xanh lá nhạt theo UI-72; các ô âm tiết, ô trống và ô đang chọn vẫn trắng theo UI-73. Đồng bộ bản in, cập nhật kiểm thử màu và phiên bản bộ nhớ đệm. Không thay đổi chức năng hoặc dữ liệu.
+
 ## Pinyin - nền trắng toàn bộ bảng (2026-12-15)
 - UI-73: bỏ nền màu tiêu đề, ô trống, hàng xen kẽ, kết quả tìm kiếm và ô đang chọn trong bảng. Chỉ dùng nền trắng, giữ lưới, chữ và viền lựa chọn/tìm kiếm. Bản in nền trắng. Không đổi các màu ngoài bảng, favicon, chức năng hoặc dữ liệu. Bổ sung kiểm tra computed style các trạng thái và bản in. UI-72 Actions run 49550277612 đã thành công.
 
