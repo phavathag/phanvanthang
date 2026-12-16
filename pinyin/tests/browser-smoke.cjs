@@ -751,6 +751,17 @@ async function main(){
     });
     assert.deepEqual(contrastSelection,{width:'2px',style:'solid',offset:'-3px'},'matrix selection retains visible inset outline in forced colors');
     await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'none'},{name:'prefers-reduced-motion',value:'reduce'}]});
+    const keyboardFocus=await evaluate(()=>{
+      const button=document.querySelector('#chart button[data-s="ma"]');
+      const before=button.getBoundingClientRect();
+      document.querySelector('#query').focus();
+      button.focus();
+      const s=getComputedStyle(button),after=button.getBoundingClientRect();
+      const result={visible:button.matches(':focus-visible'),width:s.outlineWidth,color:s.outlineColor,stable:before.width===after.width&&before.height===after.height};
+      button.blur();
+      return result;
+    });
+    assert.deepEqual(keyboardFocus,{visible:true,width:'2px',color:'rgb(168, 199, 250)',stable:true},'keyboard focus remains visible without resizing syllable');
     const noPulse=await evaluate(()=>{
       const b=document.querySelector('#chart button[data-s="ma"]');
       b.click();
