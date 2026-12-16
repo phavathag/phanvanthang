@@ -1333,7 +1333,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root:not([data-theme="dark"]) :is(#chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .tones button[aria-pressed="true"]) {background:#e8f0fc;color:#245ca6;}
  :root:not([data-theme="dark"]) #chart {--grid-line:#e5e5e5;}
  :root:not([data-theme="dark"]) :is(#chart thead th,#chart tbody th,.settings-content>.settings-card) {border-color:#e5e5e5;}
- :root:not([data-theme="dark"]) :is(#chart thead th:first-child,.current-text small,.footer,.release-note,.settings-card h3) {color:#676767;}
+ :root:not([data-theme="dark"]) :is(.current-text small,.footer,.release-note) {color:var(--muted);}
+ :root:not([data-theme="dark"]) :is(#chart thead th:first-child,.settings-card h3) {color:var(--ink);}
  :root:not([data-theme="dark"]) .workspace-shell .chart-toolbar .workspace-tab {background:#fff;color:#676767;}
  :root:not([data-theme="dark"]) .workspace-shell .chart-toolbar :is(.workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"]) {background:#f4f4f4;color:#0d0d0d;border-color:#e5e5e5;}
  :root:not([data-theme="dark"]) .workspace-list-control #groupJump option {background:#fff;color:#0d0d0d;}
