@@ -1379,10 +1379,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root[data-theme="dark"] :is(#chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected) {background:#303b49;color:var(--reading-selected);}
  :root[data-theme="dark"] .group-title::after {background:var(--line);}
  :root[data-theme="dark"] #quizDialog :is(#quizNext,#quizSaveMissed):not(:disabled) {--button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#fff;--button-hover:#e5e5e5;--button-press:#d4d4d4;color:#0d0d0d;}
-}
 
-/* UI-185: shared neutral control palette; semantic learning feedback remains distinct. */
-@media screen and (forced-colors:none) {
+ /* UI-185: shared neutral control palette; semantic learning feedback remains distinct. */
  :root {
   --ui-button: #fff; --ui-button-text:#0d0d0d; --ui-hover:#f4f4f4; --ui-press:#e5e5e5;
   --ui-border:#e5e5e5; --ui-field:#f4f4f4; --ui-disabled:#ededed; --ui-disabled-text:#676767;
@@ -1409,10 +1407,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  @media (hover:hover) and (pointer:fine) {
   :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):hover:not(:disabled):not(:active) {background:var(--ui-primary-hover);color:var(--ui-primary-text);}
  }
-}
 
-/* UI-185: typography and neutral interaction system. */
-@media screen and (forced-colors:none) {
+ /* UI-185: typography and neutral interaction system. */
  :root {--ui-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--focus-ring:#2563eb;--reading-initial:var(--ink);--reading-final:var(--ink);}
  :root[data-theme="dark"] {--focus-ring:#99c3ff;}
  :root:not([data-theme="dark"]) {--focus-ring:#2563eb;--reading-initial:var(--ink);--reading-final:var(--ink);}
