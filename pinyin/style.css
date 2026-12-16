@@ -1380,3 +1380,33 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root[data-theme="dark"] .group-title::after {background:var(--line);}
  :root[data-theme="dark"] #quizDialog :is(#quizNext,#quizSaveMissed):not(:disabled) {--button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#fff;--button-hover:#e5e5e5;--button-press:#d4d4d4;color:#0d0d0d;}
 }
+
+/* UI-185: shared neutral control palette; semantic learning feedback remains distinct. */
+@media screen and (forced-colors:none) {
+ :root {
+  --ui-button: #fff; --ui-button-text:#0d0d0d; --ui-hover:#f4f4f4; --ui-press:#e5e5e5;
+  --ui-border:#e5e5e5; --ui-field:#f4f4f4; --ui-disabled:#ededed; --ui-disabled-text:#676767;
+  --ui-primary:#0d0d0d; --ui-primary-text:#fff; --ui-primary-hover:#333; --ui-primary-press:#424242;
+ }
+ :root[data-theme="dark"] {
+  --ui-button:#212121; --ui-button-text:#ececec; --ui-hover:#303030; --ui-press:#424242;
+  --ui-border:#424242; --ui-field:#303030; --ui-disabled:#383838; --ui-disabled-text:#b4b4b4;
+  --ui-primary:#fff; --ui-primary-text:#0d0d0d; --ui-primary-hover:#e5e5e5; --ui-primary-press:#d4d4d4;
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy,#quizDialog #quizListen) {
+  --button-fill:var(--ui-button);--button-ink:var(--ui-button-text);--button-edge:var(--ui-border);--button-base:var(--ui-border);--button-hover:var(--ui-hover);--button-press:var(--ui-press);
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):not(:disabled) {
+  --button-fill:var(--ui-primary);--button-ink:var(--ui-primary-text);--button-edge:var(--ui-primary);--button-base:var(--ui-primary);--button-hover:var(--ui-primary-hover);--button-press:var(--ui-primary-press);color:var(--ui-primary-text);
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):disabled {
+  --button-fill:var(--ui-disabled);--button-edge:var(--ui-border);--button-ink:var(--ui-disabled-text);color:var(--ui-disabled-text);
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #query,.workspace-top #playScope,.settings-fields select,.transfer-code,#viewSelect) {
+  --field-fill:var(--ui-field);--field-active:var(--ui-field);--field-border:var(--ui-border);--field-ink:var(--ui-button-text);--field-focus:var(--focus-ring);--field-hover:var(--ui-border);
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) #quizDialog #quizClose {--button-fill:transparent;--button-edge:transparent;--button-hover:var(--ui-hover);--button-press:var(--ui-press);color:var(--ui-button-text);}
+ @media (hover:hover) and (pointer:fine) {
+  :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):hover:not(:disabled):not(:active) {background:var(--ui-primary-hover);color:var(--ui-primary-text);}
+ }
+}
