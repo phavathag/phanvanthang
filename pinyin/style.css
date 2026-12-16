@@ -1177,7 +1177,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Comfort Dark: reading contrast is independent of control labels. */
 @media screen and (forced-colors:none) {
- :root {--focus-ring:#a8c7fa;--search-edge:#46566b;--search-fill:#171c23;--reading-ink:#ececec;--reading-selected:#bed6fa;--reading-initial:#adc7e6;--reading-final:#add0b8;scrollbar-color:#383838 #000;}
+ :root {--focus-ring:#99c3ff;--search-edge:#46566b;--search-fill:#171c23;--reading-ink:#ececec;--reading-selected:#bed6fa;--reading-initial:var(--ink);--reading-final:var(--ink);scrollbar-color:#383838 #000;}
  #chart td:not(.selected):not(.dim) .syllable,.mobile-syllable:not(.selected) {color:var(--reading-ink);}
  #chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .current strong,.workspace-top .tones button[aria-pressed="true"] {color:var(--reading-selected);}
  #chart thead th:not(:first-child),.group-title,.content-canvas:has(#groupJump[data-filtered="true"]) .group-title {color:var(--reading-initial);}
@@ -1310,7 +1310,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   --red:#a52722;--red-edge:#c66a65;--red-fill:#fcebea;
   --yellow:#795b16;--yellow-edge:#a58a48;--yellow-fill:#fff5dc;--star:#946200;
   --learning-fill:#e8f0fc;--learning-hover:#f4f4f4;--learning-press:#e5e5e5;--learning-ink:#245ca6;--learning-edge:#739bd0;--learning-edge-active:#245ca6;
-  --focus-ring:#245ca6;--search-edge:#739bd0;--search-fill:#e8f0fc;--reading-ink:#0d0d0d;--reading-selected:#245ca6;--reading-initial:#245ca6;--reading-final:#286343;
+  --focus-ring:#2563eb;--search-edge:#739bd0;--search-fill:#e8f0fc;--reading-ink:#0d0d0d;--reading-selected:#245ca6;--reading-initial:var(--ink);--reading-final:var(--ink);
   --control-ink:#0d0d0d;--control-placeholder:#676767;--control-disabled:#777;
   scrollbar-color:#c7c7c7 #fff;
  }
@@ -1409,9 +1409,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  }
 
  /* UI-185: typography and neutral interaction system. */
- :root {--ui-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--focus-ring:#2563eb;--reading-initial:var(--ink);--reading-final:var(--ink);}
- :root[data-theme="dark"] {--focus-ring:#99c3ff;}
- :root:not([data-theme="dark"]) {--focus-ring:#2563eb;--reading-initial:var(--ink);--reading-final:var(--ink);}
+ :root {--ui-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
  body {font-family:var(--ui-font);}
  :is(button,input,select,textarea) {font-family:inherit;}
  .transfer-code {font-family:ui-monospace,monospace;}
