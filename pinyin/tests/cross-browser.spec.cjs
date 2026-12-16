@@ -31,6 +31,29 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
     expect(palette).toEqual(theme==='light'
       ?['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(244, 244, 244)','rgb(229, 229, 229)','rgb(103, 103, 103)','rgb(37, 99, 235)']
       :['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(48, 48, 48)','rgb(66, 66, 66)','rgb(180, 180, 180)','rgb(153, 195, 255)']);
+    const opener=page.locator('#quizOpen');
+    const contrast=await opener.evaluate(button=>{
+      const style=getComputedStyle(button);
+      function luminance(rgb){
+        const [r,g,b]=rgb.match(/\d+/g).map(Number).map(n=>n/255)
+          .map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
+        return 0.2126*r+0.7152*g+0.0722*b;
+      }
+      const a=luminance(style.color),b=luminance(style.backgroundColor);
+      return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
+    await opener.click();
+    await expect(page.locator('#quizDialog')).toBeVisible();
+    await expect(page.locator('#quizListen')).toBeFocused();
+    const bounds=await page.locator('#quizDialog').boundingBox();
+    expect(bounds.x).toBeGreaterThanOrEqual(-1);
+    expect(bounds.y).toBeGreaterThanOrEqual(-1);
+    expect(bounds.x+bounds.width).toBeLessThanOrEqual(width+1);
+    expect(bounds.y+bounds.height).toBeLessThanOrEqual(height+1);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#quizDialog')).not.toBeVisible();
+    await expect(opener).toBeFocused();
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.locator('#query').fill('ni');
     const syllable=page.locator('#chart button[data-s="ni"]:visible,#mobileMatches button[data-s="ni"]:visible').first();
@@ -59,33 +82,6 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
     expect(geometry.map(x=>[x.visibility,x.animation,x.duration])).toEqual([
       ['hidden','none','0s'],['visible','tone-speaker-waves','0.9s'],['visible','none','0s']
     ]);
-    // Isolate quiz checks from playback and filtered search state.
-    await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
-    await page.locator('#query').fill('');
-    const opener=page.locator('#quizOpen');
-    const contrast=await opener.evaluate(button=>{
-      const style=getComputedStyle(button);
-      function luminance(rgb){
-        const [r,g,b]=rgb.match(/\d+/g).map(Number).map(n=>n/255)
-          .map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
-        return 0.2126*r+0.7152*g+0.0722*b;
-      }
-      const a=luminance(style.color),b=luminance(style.backgroundColor);
-      return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
-    });
-    expect(contrast).toBeGreaterThanOrEqual(4.5);
-    await opener.click();
-    await expect(page.locator('#quizDialog')).toBeVisible();
-    await expect(page.locator('#quizListen')).toBeFocused();
-    const bounds=await page.locator('#quizDialog').boundingBox();
-    expect(bounds.x).toBeGreaterThanOrEqual(-1);
-    expect(bounds.y).toBeGreaterThanOrEqual(-1);
-    expect(bounds.x+bounds.width).toBeLessThanOrEqual(width+1);
-    expect(bounds.y+bounds.height).toBeLessThanOrEqual(height+1);
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#quizDialog')).not.toBeVisible();
-    await expect(opener).toBeFocused();
     expect(errors).toEqual([]);
   });
 }
