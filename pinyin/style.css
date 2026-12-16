@@ -1313,3 +1313,67 @@ button:active:not(:disabled) { filter: brightness(.93); }
     #quizDialog .quiz-syllable {margin-block:4px 8px;}
   }
 }
+
+/* UI-183: light appearance, independent of print and forced colors. */
+@media screen and (forced-colors:none) {
+ :root:not([data-theme="dark"]) {
+  color-scheme:light;
+  --ink:#0d0d0d;--muted:#676767;--dim-ink:#777;
+  --workspace:#fff;--frame:#f9f9f9;--paper:#fff;--tab-track:#f4f4f4;
+  --tile:#fff;--tile-alt:#fff;--tile-empty:#f9f9f9;--tile-dim:#fafafa;
+  --sky:#fff;--leaf:#fff;--stage:#fff;--explore:#fff;--input-surface:#f4f4f4;
+  --header:#f4f4f4;--row-header:#f4f4f4;--header-ink:#245ca6;
+  --line:#e5e5e5;--grid-line:#e5e5e5;--control-edge:#c7c7c7;
+  --blue:#245ca6;--blue-edge:#739bd0;--blue-fill:#e8f0fc;--blue-hover:#f4f4f4;--blue-press:#e5e5e5;
+  --green:#286343;--green-edge:#639b77;--green-fill:#eaf5ed;--green-hover:#eaf5ed;--green-press:#d6eadc;
+  --red:#a52722;--red-edge:#c66a65;--red-fill:#fcebea;
+  --yellow:#795b16;--yellow-edge:#a58a48;--yellow-fill:#fff5dc;--star:#946200;
+  --learning-fill:#e8f0fc;--learning-hover:#f4f4f4;--learning-press:#e5e5e5;--learning-ink:#245ca6;--learning-edge:#739bd0;--learning-edge-active:#245ca6;
+  --reading-ink:#0d0d0d;--reading-selected:#245ca6;--reading-initial:#245ca6;--reading-final:#286343;
+  --control-ink:#0d0d0d;--control-placeholder:#676767;--control-disabled:#777;
+  scrollbar-color:#c7c7c7 #fff;
+ }
+ :root:not([data-theme="dark"]) :is(input,select,textarea) {color-scheme:light;}
+ :root:not([data-theme="dark"]) :is(#query,#playScope,#viewSelect,.settings-fields select,.transfer-code) {
+  --field-fill:#f4f4f4;--field-active:#fff;--field-border:#d9d9d9;--field-hover:#b4b4b4;--field-focus:#245ca6;--field-ink:#0d0d0d;caret-color:#0d0d0d;
+ }
+ :root:not([data-theme="dark"]) :is(.function-button,.settings-toggle,.settings-back,.clear,.print) {
+  --button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#d9d9d9;--button-base:#d9d9d9;--button-hover:#f4f4f4;--button-press:#e5e5e5;color:#0d0d0d;
+ }
+ :root:not([data-theme="dark"]) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport:not(:disabled)) {
+  --button-fill:#0d0d0d;--button-ink:#fff;--button-edge:#0d0d0d;--button-hover:#333;--button-press:#424242;color:#fff;
+ }
+ :root:not([data-theme="dark"]) :is(.workspace-top .actions,.workspace-top .tones,.workspace-top #playScope,.transfer-code[readonly]) {background:#f4f4f4;border-color:#e5e5e5;}
+ :root:not([data-theme="dark"]) .workspace-top .tones button:not([aria-pressed="true"]) {color:var(--ink);}
+ :root:not([data-theme="dark"]) :is(#chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .tones button[aria-pressed="true"]) {background:#e8f0fc;color:#245ca6;}
+ :root:not([data-theme="dark"]) #chart {--grid-line:#e5e5e5;}
+ :root:not([data-theme="dark"]) :is(#chart thead th,#chart tbody th,.settings-content>.settings-card) {border-color:#e5e5e5;}
+ :root:not([data-theme="dark"]) :is(#chart thead th:first-child,.current-text small,.footer,.release-note,.settings-card h3) {color:#676767;}
+ :root:not([data-theme="dark"]) .workspace-shell .chart-toolbar .workspace-tab {background:#fff;color:#676767;}
+ :root:not([data-theme="dark"]) .workspace-shell .chart-toolbar :is(.workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"]) {background:#f4f4f4;color:#0d0d0d;border-color:#e5e5e5;}
+ :root:not([data-theme="dark"]) .workspace-list-control #groupJump option {background:#fff;color:#0d0d0d;}
+ :root:not([data-theme="dark"]) .group-title::after {background:#e5e5e5;}
+ :root:not([data-theme="dark"]) #quizDialog {background:#fff;border-color:#e5e5e5;color:#0d0d0d;}
+ :root:not([data-theme="dark"]) #quizDialog::backdrop {background:rgba(0,0,0,.45);}
+ :root:not([data-theme="dark"]) #quizTitle {color:#0d0d0d;}
+ :root:not([data-theme="dark"]) #quizDialog :is(#quizClose,#quizListen,.quiz-answers button:not(.quiz-correct):not(.quiz-wrong)) {--button-fill:#fff;--button-edge:#d9d9d9;--button-hover:#f4f4f4;--button-press:#e5e5e5;--button-ink:#0d0d0d;color:#0d0d0d;}
+ :root:not([data-theme="dark"]) #quizDialog .quiz-answers .quiz-correct {background:var(--green-fill);border-color:var(--green-edge);color:var(--green);}
+ :root:not([data-theme="dark"]) #quizDialog .quiz-answers .quiz-wrong {background:var(--red-fill);border-color:var(--red-edge);color:var(--red);}
+ :root:not([data-theme="dark"]) :is(.status,#quizFeedback,#empty) {--notice-fill:#f4f4f4;--notice-ink:#676767;--notice-edge:#b4b4b4;border-color:#e5e5e5;}
+ :root:not([data-theme="dark"]) :is(.status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback) {--notice-ink:var(--green);--notice-edge:var(--green-edge);}
+ :root:not([data-theme="dark"]) :is(.status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback) {--notice-ink:var(--red);--notice-edge:var(--red-edge);}
+ :root:not([data-theme="dark"]) :is(.status.warning,#empty) {--notice-ink:var(--yellow);--notice-edge:var(--yellow-edge);}
+ :root:not([data-theme="dark"]) :is(button,input,select,textarea,summary,a):focus-visible {outline-color:#245ca6;}
+ :root:not([data-theme="dark"]) :is(button,input,select,textarea):disabled {color:#777;}
+ @media (hover:hover) and (pointer:fine) {
+  :root:not([data-theme="dark"]) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),.workspace-tab,.nav,.clear):hover:not(:disabled):not(:active) {background:var(--button-hover,#f4f4f4);color:var(--button-ink,#0d0d0d);}
+  :root:not([data-theme="dark"]) :is(#chart td:not(.selected):not(.dim) .syllable,.mobile-syllable:not(.selected)):hover:not(:disabled) {background:#f4f4f4;color:#0d0d0d;}
+  :root:not([data-theme="dark"]) :is(#query,#playScope,#viewSelect,.settings-fields select,.transfer-code):hover:not(:focus):not(:disabled) {background:#eee;}
+ }
+}
+@media screen and (min-width:960px) {
+ .settings-content>.settings-card[aria-labelledby="appearanceTitle"] {grid-column:1/-1;grid-row:1;}
+ .settings-content>.settings-card[aria-labelledby="settingsAudioTitle"] {grid-row:2;}
+ #transferSection {grid-row:2 / span 2;}
+ .settings-content>.settings-card[aria-labelledby="settingsPrintTitle"] {grid-row:3;}
+}
