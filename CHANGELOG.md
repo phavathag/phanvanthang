@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin UI-185 (ứng viên phát hành) · 16/12/2026
+
+Thống nhất bảng màu trung tính sáng/tối, font hệ thống, kích thước điều khiển, nút chính bo tròn và focus 2px. Giữ màu phản hồi học tập và bản in. Gộp một số khối CSS liền kề; đồng bộ sáu tệp shell UI-185.
+
 ## Pinyin UI-184 · 16/12/2026
 
 Sửa màu nút, chữ gợi ý và nút tiếp theo khi bị vô hiệu hóa. Bổ sung kiểm thử tương phản và cập nhật cache.
