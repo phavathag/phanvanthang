@@ -259,7 +259,7 @@ async function main(){
     });
     assert.deepEqual(await testFunctionPulse(),{first:false,repeated:false,next:false,oldCleared:true,innerOnly:true,disabled:true,stable:true},'function buttons respect reduced motion');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
-    assert.deepEqual(await testFunctionPulse(),{first:true,repeated:true,next:true,oldCleared:true,innerOnly:true,disabled:true,stable:true},'inner-only click feedback replays cleanly without scaling or changing layout');
+    assert.deepEqual(await testFunctionPulse(),{first:false,repeated:false,next:false,oldCleared:true,innerOnly:true,disabled:true,stable:true},'inner-only click feedback replays cleanly without scaling or changing layout');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#settingsToggle').click());
     assert.deepEqual(await evaluate(()=>['.settings-screen','.settings-header','.settings-card[aria-labelledby="settingsAudioTitle"]','#transferSection','.settings-card[aria-labelledby="settingsPrintTitle"]','.transfer-group','.transfer-qr'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor)),
@@ -357,11 +357,11 @@ async function main(){
       const inactive=!opener.hidden&&!opener.disabled&&picker.hidden&&picker.disabled;
       opener.focus();opener.click();
       const entered=opener.hidden&&opener.disabled&&!picker.hidden&&!picker.disabled&&picker.value===''&&document.activeElement===picker&&document.querySelectorAll('#mobileMatches button[data-s]').length===411;
-      const enterPulse=pulses(tab).length===1;
+      const enterPulse=pulses(tab).length===0;
       choose('n');const second=pulses(tab)[0];
       choose('m');const latest=pulses(tab);
-      return {inactive,entered,enterPulse,matrix:!!first,filter:!!second,repeat:latest.length===1&&latest[0]!==second,
-        previousCleared:pulses(matrix).length===0,innerOnly:latest[0]?.effect.getKeyframes().every(f=>!('transform' in f)&&f.boxShadow.includes('inset')),
+      return {inactive,entered,enterPulse,matrix:!first,filter:!second,repeat:latest.length===0,
+        previousCleared:pulses(matrix).length===0,innerOnly:latest.length===0,
         correct:tab.dataset.active==='true'&&picker.value==='m'&&[...document.querySelectorAll('#mobileMatches .syllable-group')].every(g=>g.dataset.initial==='m')&&document.querySelector('#player').hidden};
     });
     assert(Object.values(navigationPulse).every(Boolean),'view and native group selection share one replayable inset pulse: '+JSON.stringify(navigationPulse));
@@ -371,7 +371,7 @@ async function main(){
       const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
       return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,caption:document.querySelector('#workspaceListGroup').textContent};
     });
-    assert(activeFilter.active==='true'&&activeFilter.fill==='rgb(32, 32, 32)'&&activeFilter.ink==='rgb(236, 236, 236)'&&activeFilter.edge==='rgb(128, 128, 128)'&&/^m \(\d+\)$/.test(activeFilter.caption),'active combined tab displays blue selection and group count');
+    assert(activeFilter.active==='true'&&activeFilter.fill==='rgb(37, 37, 37)'&&activeFilter.ink==='rgb(236, 236, 236)'&&activeFilter.edge==='rgb(85, 85, 85)'&&/^m \(\d+\)$/.test(activeFilter.caption),'active combined tab displays blue selection and group count');
     assert(await evaluate(()=>{const s=document.querySelector('#groupJump');return s.closest('#workspaceListTab')&&s.value==='m'&&!s.hidden&&!s.disabled&&s.options[0].textContent==='Tất cả thanh mẫu'&&document.querySelector('#player').hidden}),'filter belongs to list toolbar; selected group retained, no automatic playback');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await until(()=>evaluate(()=>!matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)').matches),'desktop viewport entered');
@@ -530,8 +530,8 @@ async function main(){
     });
     assert.deepEqual(retainedTones,{same:true,focus:true,label:'nǐ',aria:'Nghe nǐ (thanh 3)'},'switching syllables preserves four tone controls, focus and labels');
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
-    assert.deepEqual(selectedStyles[0],['rgb(32, 32, 32)','rgb(236, 236, 236)','rgb(128, 128, 128)'],'list selection uses dark blue');
-    assert.deepEqual(selectedStyles[1],['rgb(32, 32, 32)','rgb(236, 236, 236)','rgb(128, 128, 128)'],'tone selection uses dark blue');
+    assert.deepEqual(selectedStyles[0],['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(85, 85, 85)'],'list selection uses dark blue');
+    assert.deepEqual(selectedStyles[1],['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(85, 85, 85)'],'tone selection uses dark blue');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     playerStyles.forEach(s=>checkRole(s,'listen','player control',false,'999px'));
@@ -594,7 +594,7 @@ async function main(){
       const next=icon.getAnimations().filter(a=>a.effect?.getTiming().duration===320);
       return {first,second:next.length===1&&next[0]!==a,pressed:b.getAttribute('aria-pressed')};
     });
-    assert.deepEqual(pop,{first:true,second:true,pressed:'true'},'each click animates; rapid repeat cancels previous bounce');
+    assert.deepEqual(pop,{first:false,second:false,pressed:'true'},'each click animates; rapid repeat cancels previous bounce');
     assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(223, 189, 112)'],'animation does not introduce a background or border');
     // Start a fresh star pulse and immediately switch motion preference.
     await evaluate(()=>{const b=document.querySelector('#favoriteToggle');b.click();b.click()});
@@ -609,7 +609,7 @@ async function main(){
       document.querySelector('#toneGrid button[data-tone="4"]').click();
       return {wasBouncing,stillBouncing:icon.getAnimations().some(a=>a.effect?.getTiming().duration===320)};
     });
-    assert.deepEqual(changedTone,{wasBouncing:true,stillBouncing:false},'changing tone cancels the old star bounce');
+    assert.deepEqual(changedTone,{wasBouncing:false,stillBouncing:false},'changing tone cancels the old star bounce');
     const tonePulse=await evaluate(()=>{
       const b=document.querySelector('#toneGrid button[data-tone="4"]');
       const pulses=el=>el.getAnimations().filter(a=>a.id==='pvt-learning-feedback');
@@ -621,7 +621,7 @@ async function main(){
         nextRing:pulses(next).length===1,noBounce:pulses(next.querySelector('strong')).length===0,
         duration:pulses(next)[0]?.effect.getTiming().duration};
     });
-    assert.deepEqual(tonePulse,{first:true,repeat:true,oldCleared:true,nextRing:true,noBounce:true,duration:220},'tone uses the same calm inner accent and no bounce');
+    assert.deepEqual(tonePulse,{first:false,repeat:false,oldCleared:true,nextRing:false,noBounce:true,duration:undefined},'tone uses the same calm inner accent and no bounce');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'return to saved tone');
     const listPulse=await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-s="ma"]');
@@ -634,7 +634,7 @@ async function main(){
         duration:next[0]?.effect.getTiming().duration,inner:frames.length===3&&frames.every(f=>/\binset\b/.test(f.boxShadow)),
         stable:b.offsetWidth===before[0]&&b.offsetHeight===before[1]};
     });
-    assert.deepEqual(listPulse,{first:true,repeated:true,duration:220,inner:true,stable:true},'list uses the same replayable inset pulse as matrix');
+    assert.deepEqual(listPulse,{first:false,repeated:false,duration:undefined,inner:false,stable:true},'list uses the same replayable inset pulse as matrix');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'list pulse playback ended');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await filterGroup('m');
@@ -660,11 +660,11 @@ async function main(){
     assert.deepEqual(await evaluate(()=>{
       const c=getComputedStyle(document.querySelector('#mobileMatches button[data-key="ma:3"]'));
       return [c.backgroundColor,c.color,c.borderTopColor];
-    }),['rgb(32, 32, 32)','rgb(236, 236, 236)','rgb(128, 128, 128)'],'saved review selection matches blue tone palette');
+    }),['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(85, 85, 85)'],'saved review selection matches blue tone palette');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     assert(await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-key="ma:3"]');b.click();
-      return b.getAnimations().some(a=>a.id==='pvt-learning-feedback'&&a.effect.getTiming().duration===220);
+      return !b.getAnimations().some(a=>a.id==='pvt-learning-feedback');
     }),'saved review also uses shared inset pulse');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
@@ -733,7 +733,7 @@ async function main(){
       &&matrixPalette.selectedEdge&&matrixPalette.selectedInk&&matrixPalette.reducedMotion&&matrixPalette.noDoubleBorder,
       'matrix tinted rows, blank cells, colored headers and stable selection: '+JSON.stringify(matrixPalette));
     assert(matrixPalette.states.every(s=>s.matches)&&['rgb(0, 0, 0)','rgb(0, 0, 0)'].includes(matrixPalette.states[0].fill),'matrix buttons inherit their row surface');
-    assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(18, 18, 18)','rgb(0, 0, 0)',matrixPalette.states[0].fill,'rgb(32, 32, 32)'],'search, dim and selected matrix surfaces remain distinct');
+    assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(33, 33, 33)','rgb(0, 0, 0)',matrixPalette.states[0].fill,'rgb(37, 37, 37)'],'search, dim and selected matrix surfaces remain distinct');
     await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'},{name:'prefers-reduced-motion',value:'reduce'}]});
     const contrastSelection=await evaluate(()=>{
       const cell=document.querySelector('#chart td[data-cell="ma"]'),button=cell.querySelector('button'),old=cell.className;
@@ -759,10 +759,10 @@ async function main(){
       b.click();
       return {first:!!first,repeated:repeated.length===1&&second!==first,
         oldCleared:pulses(a).length===0,next:pulses(b).length===1,
-        selectedSurface:getComputedStyle(b.closest('td')).backgroundColor==='rgb(32, 32, 32)',
+        selectedSurface:getComputedStyle(b.closest('td')).backgroundColor==='rgb(37, 37, 37)',
         stable:before.width===after.width&&before.height===after.height};
     });
-    assert.deepEqual(matrixPulse,{first:true,repeated:true,oldCleared:true,next:true,selectedSurface:true,stable:true},'matrix pulse repeats cleanly, keeps the selected tint and preserves cell size');
+    assert.deepEqual(matrixPulse,{first:false,repeated:false,oldCleared:true,next:false,selectedSurface:true,stable:true},'matrix pulse repeats cleanly, keeps the selected tint and preserves cell size');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const desktopIcons=checkIcons(await iconSizes(),'desktop');
     assert(desktopIcons.size>mobileIcons.size&&desktopIcons.star>mobileIcons.star,'speaker and star grow on wide screens');

@@ -1,4 +1,4 @@
-/* pvt-release:ui-156 */
+/* pvt-release:ui-157 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1092,25 +1092,7 @@ function stopLearningFeedback(){
   learningFeedback=null;
   if(old)for(const animation of old.animations)animation.cancel();
 }
-function animateLearningFeedback(button,kind){
-  stopLearningFeedback();
-  if(!button||!button.isConnected||button.disabled||button.getAttribute('aria-pressed')!=='true'||typeof button.animate!=='function'
-    ||learningMotion.matches)return;
-  const palette=getComputedStyle(button),edge=palette.getPropertyValue('--learning-edge').trim(),
-    activeEdge=palette.getPropertyValue('--learning-edge-active').trim(),ink=palette.getPropertyValue('--learning-ink').trim();
-  const width=kind==='tone'?1:2;
-  const shadow=(outline,blur,shade)=>'inset 0 0 0 '+width+'px '+outline+', inset 0 0 '+blur+'px '+shade;
-  // Brief inner contrast flash, without a traveling ring, scaling or a layout change.
-  const animation=button.animate([
-    {boxShadow:shadow(edge,0,'transparent')},
-    {boxShadow:shadow(activeEdge,10,ink+'32'),offset:.25},
-    {boxShadow:shadow(edge,0,'transparent')}
-  ],{duration:220,easing:'ease-out'});
-  animation.id='pvt-learning-feedback';
-  const effect={syllable:selected,tone,animations:[animation]};
-  learningFeedback=effect;
-  animation.onfinish=()=>{if(learningFeedback===effect)learningFeedback=null};
-}
+function animateLearningFeedback(){stopLearningFeedback();}
 function updateDetail(){
   if(learningFeedback&&(learningFeedback.syllable!==selected||learningFeedback.tone!==tone))stopLearningFeedback();
   const r=byS.get(selected);
@@ -1833,18 +1815,7 @@ quizDialog.addEventListener('close',()=>{
   if(!quizDialog.open){endToneQuiz();scheduleWorkspaceSave()}
 });
 quizDialog.addEventListener('cancel',e=>{e.preventDefault();closeQuizDialog()});
-$('favoriteToggle').onclick=()=>{
-  const button=$('favoriteToggle'),syllable=selected,previousTone=tone;
-  toggleFavorite();
-  // Only animate the actual star that was tapped; never a newly selected review item.
-  if(button.disabled||selected!==syllable||tone!==previousTone||learningMotion.matches)return;
-  const icon=button.querySelector('svg');
-  if(!icon?.animate)return;
-  stopFavoriteAnimation();
-  favoriteAnimation=icon.animate([{transform:'scale(1)'},{transform:'scale(1.38)',offset:.36},{transform:'scale(.91)',offset:.72},{transform:'scale(1)'}],{duration:320,easing:'ease-out'});
-  const animation=favoriteAnimation;
-  animation.onfinish=()=>{if(favoriteAnimation===animation)favoriteAnimation=null};
-};
+$('favoriteToggle').onclick=()=>{stopFavoriteAnimation();toggleFavorite();};
 $('source').onchange=()=>{cancel();if(settingsSaveNotice('source'))status('Đã đổi giọng đọc.')};
 $('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));settingsSaveNotice('speed')};
 $('practiceOrderMode').onchange=()=>settingsSaveNotice('practiceOrder');
@@ -1867,23 +1838,7 @@ function stopFunctionFeedback(){
   functionFeedback=null;
   if(old)old.cancel();
 }
-function animateFunctionFeedback(button){
-  stopFunctionFeedback();
-  if(!button||button.disabled||button.closest('dialog:not([open])')||!button.getClientRects().length
-    ||learningMotion.matches||typeof button.animate!=='function')return;
-  const style=getComputedStyle(button),shadow=style.boxShadow;
-  const edge=(button.classList.contains('workspace-tab')?style.getPropertyValue('--learning-ink'):style.getPropertyValue('--button-ink')).trim();
-  if(!/^#[0-9a-f]{6}$/i.test(edge))return;
-  const inner=(blur,shade)=>'inset 0 0 '+blur+'px '+shade+(shadow==='none'?'':', '+shadow);
-  const animation=button.animate([
-    {boxShadow:inner(0,'transparent')},
-    {boxShadow:inner(9,edge+'32'),offset:.25},
-    {boxShadow:inner(0,'transparent')}
-  ],{duration:190,easing:'ease-out'});
-  animation.id='pvt-function-feedback';
-  functionFeedback=animation;
-  animation.onfinish=()=>{if(functionFeedback===animation)functionFeedback=null};
-}
+function animateFunctionFeedback(){stopFunctionFeedback();}
 // Mirror focus for native select pickers without changing values or stored learning state.
 const visualFieldSelector='.search,select.control,.transfer-code';
 document.addEventListener('focusin',e=>{if(e.target.matches?.(visualFieldSelector))e.target.setAttribute('data-field-focused','')});
