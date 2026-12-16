@@ -1,3 +1,9 @@
+## Pinyin UI-190 (ứng viên phát hành) · 16/12/2026
+
+- Bảng màu GitHub/Primer-inspired cho toàn bộ giao diện Pinyin: sáng trắng/xám xanh, tối xanh đen, điểm nhấn xanh dương, nút chính xanh lá và phản hồi ngữ nghĩa. Cập nhật màu theme-color, các biểu tượng select tự chứa và kỳ vọng kiểm thử; giữ logic, bố cục, QR, bản in, tài nguyên âm thanh. Đồng bộ sáu tệp shell UI-190; CI và triển khai chưa xác nhận.
+
+- UI-189: PR #25 đã hợp nhất; Regression #310 và Cross-browser #85 đạt, Pages #260 triển khai thành công và kiểm tra website trực tiếp.
+
 ## Pinyin UI-189 (ứng viên phát hành) · 16/12/2026
 
 - Đồng bộ font, tiêu đề và bề mặt trung tính ở Bảng, Danh sách, Cài đặt và Kiểm tra; giữ phản hồi học tập, focus và hai theme.

@@ -1,3 +1,7 @@
+## Pinyin UI-190 (ứng viên phát hành) · 16/12/2026
+
+- Hoàn thành kiểm thử màu sáng/tối, trạng thái hover/focus/selected/disabled, phản hồi quiz, in A4, cache và bố cục 844×390. Chủ dự án quyết định merge/deploy sau khi CI đạt. Tiếp tục nghiệm thu điện thoại thật.
+
 ## Pinyin UI-189 (ứng viên phát hành) · 16/12/2026
 
 - Hoàn tất kiểm thử bản đồng bộ shell UI-189: regression và cross-browser 30/30, gồm màn hình ngang 844×390 sau chọn âm và phát thanh điệu. Giữ audio cache và khả năng phục hồi tiến độ.

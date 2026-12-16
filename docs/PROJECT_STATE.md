@@ -1,3 +1,9 @@
+## Pinyin UI-190 (ứng viên phát hành) · 16/12/2026
+
+- UI-189 đã hợp nhất PR #25 (commit 211d7ce), [Pages #260](https://github.com/phavathag/phanvanthang/actions/runs/49793283577), [Regression #310](https://github.com/phavathag/phanvanthang/actions/runs/49793286079) và [Cross-browser #85](https://github.com/phavathag/phanvanthang/actions/runs/49793285792) đều thành công; website đã hiển thị UI-189, 411 âm tiết và phát mẫu quiz thành công.
+- UI-190 chuyển hệ màu màn hình Pinyin sang bảng màu lấy cảm hứng từ [Primer](https://primer.style/product/getting-started/foundations/color-usage/): nền, chữ, viền, bề mặt, nút chính xanh lá, điểm nhấn xanh dương, phản hồi đỏ/vàng/xanh lá, ở cả sáng và tối; giữ bố cục PVT riêng, bản in A4, QR trắng và forced-colors. Không đổi dữ liệu học, logic âm thanh hoặc schema sao lưu.
+- Đồng bộ sáu tệp shell và thêm kiểm thử màu thực tế, màu trình duyệt, độ tương phản và trạng thái chọn. Chưa xác nhận CI UI-190, chưa hợp nhất hoặc triển khai UI-190.
+
 ## Pinyin UI-189 (ứng viên phát hành) · 16/12/2026
 
 - Đã đồng bộ giao diện bảng/danh sách, Cài đặt, kiểm tra thanh điệu và nút điều khiển; giữ màu phản hồi học tập. Gộp khối media liền kề, không thay thứ tự cascade.
