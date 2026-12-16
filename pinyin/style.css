@@ -560,20 +560,20 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen {
   :root {
     color-scheme:dark;
-    --ink:#dce2e9; --muted:#b5bfcb; --dim-ink:#9aa4b2;
-    --workspace:#191d23; --frame:#20252c; --paper:#242a32; --tab-track:#1c2128;
-    --tile:#2b323c; --tile-alt:#272e37; --tile-empty:#20262e; --tile-dim:#242a32;
-    --line:#3a424e; --grid-line:#343c47; --control-edge:#788391;
-    --blue:#8ab4f8; --blue-edge:#739ce0; --blue-fill:#30445c; --blue-hover:#303e50; --blue-press:#344b65;
+    --ink:#e4dfe9; --muted:#bfb6ca; --dim-ink:#a69db3;
+    --workspace:#211f26; --frame:#26232c; --paper:#2b2831; --tab-track:#24212a;
+    --tile:#35313d; --tile-alt:#302d37; --tile-empty:#28252e; --tile-dim:#2b2831;
+    --line:#443e4e; --grid-line:#3e3947; --control-edge:#81788e;
+    --blue:#b9b0e8; --blue-edge:#a398cf; --blue-fill:#423a59; --blue-hover:#393345; --blue-press:#4a4064;
     --green:#81c995; --green-edge:#579d70; --green-fill:#2c4038; --green-hover:#294635; --green-press:#294b38;
     --yellow:#fdd663; --yellow-edge:#c9a442; --yellow-fill:#40392d; --yellow-hover:#453822; --yellow-press:#55442a;
     --red:#f28b82; --red-edge:#da7771; --red-fill:#423238;
     --accent:var(--blue); --accent-dark:var(--blue);
     --learning-fill:var(--blue-fill); --learning-hover:var(--blue-hover); --learning-press:var(--blue-press);
-    --learning-ink:var(--blue); --learning-edge:var(--blue); --learning-edge-active:#a7c7fa;
-    --sky:#242a32; --leaf:#242a32; --star:#fbbc04; --star-edge:var(--yellow-edge);
-    --header:#304052; --row-header:#30413e; --header-ink:var(--blue); --pale:var(--leaf);
-    --stage:var(--sky); --explore:#242a32; --input-surface:#20262e;
+    --learning-ink:var(--blue); --learning-edge:var(--blue); --learning-edge-active:#d4c9fa;
+    --sky:#2b2831; --leaf:#2b2831; --star:#fbbc04; --star-edge:var(--yellow-edge);
+    --header:#393345; --row-header:#34323d; --header-ink:var(--blue); --pale:var(--leaf);
+    --stage:var(--sky); --explore:#2b2831; --input-surface:#28252e;
     --surface-shadow:0 3px 16px #00000018;
     color:var(--ink);background:var(--workspace);
   }
