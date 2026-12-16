@@ -1044,7 +1044,8 @@ async function main(){
     await uploadBackup({...backupV4,preferences:{...backupV4.preferences,favorites:[]}});
     await evaluate(()=>{const input=document.querySelector('#transferInput');input.value=document.querySelector('#transferOutput').value;input.dispatchEvent(new Event('input'));window.confirm=()=>true;document.querySelector('#transferImport').click()});
     await until(()=>evaluate(()=>document.querySelector('#transferStatus').textContent.includes('Đã phục hồi chính xác')&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'),'transfer restores exact data without file');
-    assert(await evaluate(()=>{const n=document.querySelector('#transferStatus');return n.classList.contains('success')&&!n.classList.contains('error')&&getComputedStyle(n).color==='rgb(157, 198, 173)'}),'confirmed transfer shows green success notice');
+    const transferSuccess=await evaluate(()=>{const n=document.querySelector('#transferStatus');return {success:n.classList.contains('success'),error:n.classList.contains('error'),ink:getComputedStyle(n).color}});
+    assert.deepEqual(transferSuccess,{success:true,error:false,ink:'rgb(168, 213, 186)'},'confirmed transfer shows green success notice');
 
     assert.equal(transferCheck.doc.kind,'pvt-pinyin-backup');
     assert.equal(transferCheck.doc.version,5);
