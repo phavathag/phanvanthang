@@ -1263,7 +1263,10 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root {--icon-ui:clamp(16px,1.1vw + 10px,20px);--icon-nav:clamp(18px,1.1vw + 12px,22px);--type-tile:clamp(15px,1vw + 10px,19px);}
  .workspace-top .tones {--responsive-tone-height:clamp(48px,4vw + 32px,60px);--responsive-speaker:clamp(12px,.65vw + 8px,16px);}
  .workspace-top .tones button[data-tone],.workspace-top .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"],.workspace-top .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"] {height:var(--responsive-tone-height);min-height:var(--responsive-tone-height);max-height:var(--responsive-tone-height);padding:0 3px;--tone-label-max:clamp(15px,.6vw + 12px,19px);}
- .workspace-top .tones button strong {line-height:1.25;max-width:100%;font-size:min(var(--tone-label-max),max(12px,calc(100cqi / var(--tone-label-units,4))));}
+ .workspace-top .tones button strong {line-height:1.25;max-width:100%;font-size:var(--tone-label-max);}
+ @supports (width:1cqi) {
+  .workspace-top .tones button strong {font-size:min(var(--tone-label-max),max(12px,calc(100cqi / var(--tone-label-units,4))));}
+ }
  .workspace-top .tones .tone-playback-icon {width:var(--responsive-speaker);height:var(--responsive-speaker);inset-inline-start:auto;inset-inline-end:3px;top:1px;}
  .workspace-top .current strong {font-size:clamp(22px,1.1vw + 18px,32px);}
  @supports (width:1cqi) {
