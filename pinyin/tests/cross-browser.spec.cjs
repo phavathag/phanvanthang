@@ -32,6 +32,9 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
       ?['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(244, 244, 244)','rgb(229, 229, 229)','rgb(103, 103, 103)','rgb(37, 99, 235)']
       :['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(48, 48, 48)','rgb(66, 66, 66)','rgb(180, 180, 180)','rgb(153, 195, 255)']);
     await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.locator('#query').fill('ni');
+    await page.locator('#toneGrid button[data-tone="3"]').click();
+    await expect(page.locator('#toneGrid button[data-tone="3"]')).toHaveAttribute('aria-pressed','true');
     const geometry=await page.evaluate(()=>{
       const player=document.querySelector('#player');
       const button=document.querySelector('#toneGrid button[aria-pressed="true"]');
