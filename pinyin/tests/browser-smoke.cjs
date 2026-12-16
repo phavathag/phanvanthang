@@ -371,7 +371,7 @@ async function main(){
       const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
       return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,caption:document.querySelector('#workspaceListGroup').textContent};
     });
-    assert(activeFilter.active==='true'&&activeFilter.fill==='rgb(37, 37, 37)'&&activeFilter.ink==='rgb(236, 236, 236)'&&activeFilter.edge==='rgb(85, 85, 85)'&&/^m \(\d+\)$/.test(activeFilter.caption),'active combined tab displays blue selection and group count');
+    assert(activeFilter.active==='true'&&activeFilter.fill==='rgb(37, 37, 37)'&&activeFilter.ink==='rgb(236, 236, 236)'&&activeFilter.edge==='rgb(51, 51, 51)'&&/^m \(\d+\)$/.test(activeFilter.caption),'active combined tab displays blue selection and group count');
     assert(await evaluate(()=>{const s=document.querySelector('#groupJump');return s.closest('#workspaceListTab')&&s.value==='m'&&!s.hidden&&!s.disabled&&s.options[0].textContent==='Tất cả thanh mẫu'&&document.querySelector('#player').hidden}),'filter belongs to list toolbar; selected group retained, no automatic playback');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await until(()=>evaluate(()=>!matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)').matches),'desktop viewport entered');
@@ -481,7 +481,7 @@ async function main(){
       const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
       return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,captionHidden:document.querySelector('#workspaceListGroup').hidden};
     });
-    assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(32, 32, 32)',ink:'rgb(236, 236, 236)',edge:'rgb(85, 85, 85)',captionHidden:true},'all groups retain active list tab without group caption');
+    assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(37, 37, 37)',ink:'rgb(236, 236, 236)',edge:'rgb(51, 51, 51)',captionHidden:true},'all groups retain active list tab without group caption');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ＭＡ ３';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
     const pastedSearch=await evaluate(()=>{
