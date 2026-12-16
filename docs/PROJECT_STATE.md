@@ -1,5 +1,9 @@
 # Trạng thái dự án
 
+## Pinyin UI-181 (ứng viên kiểm thử) · 16/12/2026
+
+- Thiết kế lại hộp thoại kiểm tra thanh điệu: nền graphite, lớp phủ tối, nút đóng X có nhãn truy cập, ô đáp án tối và phản hồi xanh lá/đỏ, focus xanh dương, nút tiếp theo sáng. Giữ logic kiểm tra, dữ liệu, âm thanh, sao lưu và bản in; đồng bộ shell UI-181. Logic/cache cục bộ đạt 10.492 kiểm tra; bổ sung smoke Chromium cho modal, focus và năm kích thước màn hình. Chưa có kết quả Chromium/thiết bị thật hoặc triển khai.
+
 ## Pinyin UI-180 (ứng viên phát hành) · 16/12/2026
 
 - Tăng độ rõ viền focus 2px; kiểm thử khôi phục focus khi đóng Cài đặt và quiz bằng nút hoặc Escape. Bổ sung CSS dự phòng cho dvh và :has(); giải phóng bộ đếm khoảng nghỉ khi hủy phát. PR #12–15 đã hợp nhất; Actions #203, #206, #209 và #213 đạt. Đồng bộ sáu tệp shell UI-180; kiểm thử bản phát hành còn chờ. Chưa nghiệm thu Safari, Firefox, thiết bị thật hoặc website triển khai.
