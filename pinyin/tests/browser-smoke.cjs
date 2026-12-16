@@ -191,7 +191,7 @@ async function main(){
     assert.equal(styles.settings[0],styles.quiz[0],'secondary controls share a neutral surface');
     assert.deepEqual(styles.tile.slice(0,4),['rgb(33, 33, 33)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px'],'ordinary list syllable uses a borderless black surface');
     assert.deepEqual(styles.select.slice(0,3),["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],'neutral view selector');
-    assert.equal(styles.search[0],'rgb(23, 23, 23)','neutral dark search');
+    assert.equal(styles.search[0],'rgb(48, 48, 48)','neutral dark search');
     const fieldFeedback=await evaluate(async()=>{
       const el=document.querySelector('#query'),icon=document.querySelector('.search-icon'),select=document.querySelector('#viewSelect');
       const before=el.getBoundingClientRect(),idle=getComputedStyle(el).borderTopColor;
