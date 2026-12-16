@@ -272,7 +272,7 @@ async function main(){
     for(const s of settingsStyles){
       if(s.id==='#transferImport') {
         assert.deepEqual(s.style,s.disabled?['rgb(56, 56, 56)','rgb(180, 180, 180)','rgb(66, 66, 66)','1px','999px','none']:['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(255, 255, 255)','1px','999px','none'],'transfer import primary action palette');
-      } else checkRole(s.style,s.id==='#settingsClose'?'nav':s.id==='#print'?'settings':'transfer',s.id,s.disabled);
+      } else checkRole(s.style,s.id==='#settingsClose'?'nav':s.id==='#print'?'settings':'transfer',s.id,s.disabled,'999px');
       if(s.disabled)assert.equal(s.opacity,'0.55','disabled action opacity '+s.id);
     }
     await evaluate(()=>{window.dispatchEvent(new Event('focus'));window.dispatchEvent(new PageTransitionEvent('pageshow'))});
