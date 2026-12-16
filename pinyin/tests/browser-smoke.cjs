@@ -176,7 +176,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(60, 52, 36)","rgb(253, 214, 99)","rgb(201, 164, 66)","1px","11px"],"exam":["rgb(38, 59, 48)","rgb(129, 201, 149)","rgb(87, 157, 112)","1px","11px"],"transfer":["rgb(38, 59, 48)","rgb(129, 201, 149)","rgb(87, 157, 112)","1px","11px"],"nav":["rgb(48, 49, 52)","rgb(189, 193, 198)","rgb(128, 134, 139)","1px","11px"],"listen":["rgb(138, 180, 248)","rgb(32, 33, 36)","rgb(138, 180, 248)","1px","11px"]};
+    const palettes={"settings":["rgb(48, 49, 52)","rgb(232, 234, 237)","rgb(128, 134, 139)","1px","11px"],"exam":["rgb(40, 59, 85)","rgb(138, 180, 248)","rgb(115, 156, 224)","1px","11px"],"transfer":["rgb(38, 59, 48)","rgb(129, 201, 149)","rgb(87, 157, 112)","1px","11px"],"nav":["rgb(48, 49, 52)","rgb(189, 193, 198)","rgb(128, 134, 139)","1px","11px"],"listen":["rgb(138, 180, 248)","rgb(32, 33, 36)","rgb(138, 180, 248)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false,radius='11px')=>{
       assert.deepEqual(style.slice(0,5),[...palettes[role].slice(0,4),radius],label+' palette');
       assert.equal(style[5]==='none',disabled,label+' shadow state');
