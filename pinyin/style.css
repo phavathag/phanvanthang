@@ -1392,24 +1392,24 @@ button:active:not(:disabled) { filter: brightness(.93); }
  }
  :root[data-theme="dark"] {
   --ui-hover:var(--input-surface);
-  --ui-disabled:#383838; 
+  --ui-disabled:#383838;
   --ui-primary:#fff; --ui-primary-text:#0d0d0d; --ui-primary-hover:#e5e5e5; --ui-primary-press:#d4d4d4;
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy,#quizDialog #quizListen) {
+ :root:is([data-theme],:not([data-theme])) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy,#quizDialog #quizListen) {
   --button-fill:var(--ui-button);--button-ink:var(--ui-button-text);--button-edge:var(--ui-border);--button-base:var(--ui-border);--button-hover:var(--ui-hover);--button-press:var(--ui-press);
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):not(:disabled) {
+ :root:is([data-theme],:not([data-theme])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):not(:disabled) {
   --button-fill:var(--ui-primary);--button-ink:var(--ui-primary-text);--button-edge:var(--ui-primary);--button-base:var(--ui-primary);--button-hover:var(--ui-primary-hover);--button-press:var(--ui-primary-press);color:var(--ui-primary-text);
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):disabled {
+ :root:is([data-theme],:not([data-theme])) :is(#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):disabled {
   --button-fill:var(--ui-disabled);--button-edge:var(--ui-border);--button-ink:var(--ui-disabled-text);color:var(--ui-disabled-text);
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #query,.workspace-top #playScope,.settings-fields select,.transfer-code,#viewSelect) {
+ :root:is([data-theme],:not([data-theme])) :is(.workspace-top #query,.workspace-top #playScope,.settings-fields select,.transfer-code,#viewSelect) {
   --field-fill:var(--ui-field);--field-active:var(--ui-field);--field-border:var(--ui-border);--field-ink:var(--ui-button-text);--field-focus:var(--focus-ring);--field-hover:var(--ui-border);
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) #quizDialog #quizClose {--button-fill:transparent;--button-edge:transparent;--button-hover:var(--ui-hover);--button-press:var(--ui-press);color:var(--ui-button-text);}
+ :root:is([data-theme],:not([data-theme])) #quizDialog #quizClose {--button-fill:transparent;--button-edge:transparent;--button-hover:var(--ui-hover);--button-press:var(--ui-press);color:var(--ui-button-text);}
  @media (hover:hover) and (pointer:fine) {
-  :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):hover:not(:disabled):not(:active) {background:var(--ui-primary-hover);color:var(--ui-primary-text);}
+  :root:is([data-theme],:not([data-theme])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):hover:not(:disabled):not(:active) {background:var(--ui-primary-hover);color:var(--ui-primary-text);}
  }
 
  /* UI-187: typography and neutral interaction system. */
