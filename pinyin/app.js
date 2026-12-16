@@ -1,4 +1,4 @@
-/* pvt-release:ui-169 */
+/* pvt-release:ui-170 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -736,15 +736,15 @@ function playPracticeItem(item){
   play([[item.syllable,item.tone]]);
   return true;
 }
-function revealSyllable(s){
+function revealSyllable(s,onlyIfHidden=false){
   if(view==='matrix'){
     const target=cellByKey.get(normalized.get(s));
-    if(target&&!$('chart').hidden)scrollMatrixTo(target);
+    if(target&&!$('chart').hidden){const box=$('scroller').getBoundingClientRect(),cell=target.cell.getBoundingClientRect(),head=$('chart').tHead?.getBoundingClientRect().height||0,left=target.cell.parentElement.querySelector('th')?.getBoundingClientRect().width||0;if(!onlyIfHidden||cell.top<box.top+head||cell.bottom>box.bottom||cell.left<box.left+left||cell.right>box.right)scrollMatrixTo(target);}
   }else{
     const button=findListButton(s);
     if(button){
       const header=button.closest('.syllable-group').querySelector('.group-title');
-      scrollListTo(button,header.getBoundingClientRect().height+6);
+      const offset=header.getBoundingClientRect().height+6,box=$('scroller').getBoundingClientRect(),rect=button.getBoundingClientRect();if(!onlyIfHidden||rect.top<box.top+offset||rect.bottom>box.bottom)scrollListTo(button,offset);
     }
   }
 }
@@ -1465,7 +1465,7 @@ async function one(syllable,t,s){
     selected=syllable;tone=t;updateDetail();
     // Persisting the selection can discover a restored workspace and cancel us.
     if(!live(s))return false;
-    if(s.kind==='group'&&(changed||favoritesOnly)||s.kind==='all'&&favoritesOnly)revealSyllable(syllable);
+    if(s.kind==='group'&&(changed||favoritesOnly)||s.kind==='all'&&favoritesOnly)revealSyllable(syllable,true);
   }
   if(!live(s))return false;
   const display=mark(syllable,t),key=syllable.replace(/ü/g,'v')+t;
@@ -1514,7 +1514,7 @@ async function play(seq,kind='single'){
   if(generation!==activeRestoreId)return;
   const s={kind,state:'playing',audible:false,clip:null,clipLabel:'',waiters:[],position:1,completed:0,failed:0,total:seq.length,sequence:seq};
   session=s;updatePlaybackButtons();
-  if(kind==='group'||favoritesOnly)revealSyllable(selected);
+  if(kind==='group'||favoritesOnly)revealSyllable(selected,true);
   status('Đang chuẩn bị: '+mark(selected,tone)+' …',false,true);
   // Start the first clip in the original tap, before any asynchronous wait, where possible.
   try{getCtx(true)}catch(_){}
@@ -1545,7 +1545,7 @@ async function play(seq,kind='single'){
       }
       updatePlaybackButtons();
       if(!ok)status('Bỏ qua '+mark(syllable,t)+' vì không phát được âm thanh.',true);
-      if(i<seq.length-1)await sleep(Number(document.getElementById('comfortPause')?.value)||320);
+      if(i<seq.length-1)await sleep(Number($('comfortPause')?.value)||320);
     }
     if(live(s)&&kind!=='single'){
       if(s.failed)status('Kết thúc lượt luyện: đã nghe '+s.completed+'/'+s.total+', không phát được '+s.failed+' lượt.',true);
