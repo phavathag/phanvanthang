@@ -1,8 +1,12 @@
 # Kế hoạch triển khai theo mốc
 
-## Pinyin UI-178 (ứng viên kiểm thử) · 16/12/2026
+## Pinyin UI-179 (ứng viên phát hành) · 16/12/2026
 
-- Bổ sung kích thước chữ dự phòng khi không hỗ trợ cqi; gộp quy tắc thanh điệu, loa và feature query. Rà soát JavaScript sơ bộ, không xóa logic. [Actions #178](https://github.com/phavathag/phanvanthang/actions/runs/49724139283) đạt trước khi đồng bộ phiên bản shell UI-178. UI-177 đã hợp nhất main và Actions #174 đạt. UI-178 chờ kiểm thử cuối, chưa xác minh Safari/thiết bị thật hoặc triển khai.
+- Rà soát tìm kiếm, lưu tiến độ, chuyển tab, âm thanh và cache. Tránh ghi lặp tùy chọn khoảng nghỉ; chuẩn hóa MIME và bổ sung kiểm thử chữ hoa/thường. Actions #187 và #190 đạt; PR #10 đã hợp nhất. Đồng bộ sáu tệp shell trong PR #11; kiểm thử bản phát hành còn chờ xác nhận. Chưa nghiệm thu Safari, thiết bị thật hoặc website triển khai.
+
+## Pinyin UI-178 (đã hợp nhất) · 16/12/2026
+
+- Bổ sung kích thước chữ dự phòng khi không hỗ trợ cqi; gộp quy tắc thanh điệu, loa và feature query. Rà soát JavaScript sơ bộ, không xóa logic. [Actions #178](https://github.com/phavathag/phanvanthang/actions/runs/49724139283) đạt trước khi đồng bộ phiên bản shell UI-178. UI-177 đã hợp nhất main và Actions #174 đạt. UI-178 đã hợp nhất; Actions #186 đạt. Chưa xác minh Safari/thiết bị thật hoặc triển khai.
 
 
 ## Pinyin UI-177 (ứng viên kiểm thử)
