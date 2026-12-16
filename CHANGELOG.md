@@ -1,3 +1,8 @@
+## Pinyin UI-189 (ứng viên phát hành) · 16/12/2026
+
+- Đồng bộ font, tiêu đề và bề mặt trung tính ở Bảng, Danh sách, Cài đặt và Kiểm tra; giữ phản hồi học tập, focus và hai theme.
+- Sửa nút Kiểm tra bị che trong bố cục ngang thấp sau khi chọn âm; gộp khối media liền kề. Regression #307 và cross-browser #82 (30/30) đạt trước khi đồng bộ sáu tệp shell UI-189. CI của bản đồng bộ và triển khai chưa xác nhận.
+
 ## Pinyin UI-188 (release candidate)
 
 - Consolidated light/dark surface and interaction palette aliases and shared selectors.
