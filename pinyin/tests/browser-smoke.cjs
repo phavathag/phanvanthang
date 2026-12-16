@@ -178,7 +178,9 @@ async function main(){
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
     const palettes={"settings":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"nav":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"transfer":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"exam":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"listen":["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(104, 104, 104)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false,radius='11px')=>{
-      assert.deepEqual(style.slice(0,5),[...palettes[role].slice(0,4),radius],label+' palette');
+      const expected=[...palettes[role].slice(0,4),radius];
+      if(disabled)expected[1]='rgb(146, 146, 146)';
+      assert.deepEqual(style.slice(0,5),expected,label+' palette');
       assert.equal(style[5],'none',label+' flat button surface');
     };
     assert.deepEqual(styles.listen,['rgb(33, 33, 33)','rgb(146, 146, 146)','rgba(0, 0, 0, 0)','1px','8px','none'],'compact listen palette');
