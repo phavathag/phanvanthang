@@ -1,5 +1,9 @@
 # Trạng thái dự án
 
+## Pinyin UI-145 · 16/12/2026
+
+- Nền xám than xanh nhẹ, bốn màu nhấn dịu, vùng tìm kiếm và luyện nghe chung một bề mặt, tiêu đề ngắn và trường chọn trung tính. Giữ nguyên logic, âm thanh, dữ liệu học và in A4. Đồng bộ phiên bản shell; kiểm thử triển khai cần xác nhận từ Actions.
+
 ## UI-143 · 16/12/2026
 
 Cả trang học chính và Pinyin sử dụng nền đen than mặc định, chữ xám sáng và bốn màu nhấn xanh dương, xanh lá, vàng, đỏ. Áp dụng cho giao diện học, điều hướng, cài đặt, bài kiểm tra, danh sách, ma trận âm tiết, điều khiển gốc và thông báo. Mọi biến vai trò màu được định nghĩa trong CSS màn hình. Giữ dữ liệu, logic, âm thanh và sao lưu; QR và bản in A4 giữ nền trắng.

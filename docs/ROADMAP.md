@@ -1,5 +1,9 @@
 # Kế hoạch triển khai theo mốc
 
+## Pinyin UI-145 · 16/12/2026
+
+- Nền xám than xanh nhẹ, bốn màu nhấn dịu, vùng tìm kiếm và luyện nghe chung một bề mặt, tiêu đề ngắn và trường chọn trung tính. Giữ nguyên logic, âm thanh, dữ liệu học và in A4. Đồng bộ phiên bản shell; kiểm thử triển khai cần xác nhận từ Actions.
+
 | Mốc | Sản phẩm | Điều kiện hoàn thành |
 |---|---|---|
 | 0.1 Alpha | Bài chào hỏi, logo, lưu tiến độ, quiz | Deploy thật và nghiệm thu trình duyệt |
