@@ -1247,6 +1247,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  .workspace-top .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"],
  .workspace-top .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"] {
   box-sizing:border-box;position:relative;grid-template-rows:minmax(0,1fr);row-gap:0;min-width:0;align-content:center;
+  height:var(--responsive-tone-height);min-height:var(--responsive-tone-height);max-height:var(--responsive-tone-height);padding:0 3px;--tone-label-max:clamp(15px,.6vw + 12px,19px);
  }
  .workspace-top .tones .tone-playback-icon {position:absolute;background:var(--reading-selected);}
  .workspace-top .tones button strong {grid-row:1;grid-column:1;align-self:center;justify-self:center;text-align:center;white-space:nowrap;}
@@ -1262,7 +1263,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (forced-colors:none) {
  :root {--icon-ui:clamp(16px,1.1vw + 10px,20px);--icon-nav:clamp(18px,1.1vw + 12px,22px);--type-tile:clamp(15px,1vw + 10px,19px);}
  .workspace-top .tones {--responsive-tone-height:clamp(48px,4vw + 32px,60px);--responsive-speaker:clamp(12px,.65vw + 8px,16px);}
- .workspace-top .tones button[data-tone],.workspace-top .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"],.workspace-top .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"] {height:var(--responsive-tone-height);min-height:var(--responsive-tone-height);max-height:var(--responsive-tone-height);padding:0 3px;--tone-label-max:clamp(15px,.6vw + 12px,19px);}
  .workspace-top .tones button strong {line-height:1.25;max-width:100%;font-size:var(--tone-label-max);}
  .workspace-top .tones .tone-playback-icon {width:var(--responsive-speaker);height:var(--responsive-speaker);inset-inline-start:auto;inset-inline-end:3px;top:1px;}
  .workspace-top .current strong {font-size:clamp(22px,1.1vw + 18px,32px);}
