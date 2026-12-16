@@ -1771,7 +1771,6 @@ $('groupJump').onchange=()=>{
   if(!jump.hidden&&!jump.disabled&&view==='list'&&!favoritesOnly){
     stopLearningFeedback();
     requestStudyGroup(jump.value);
-    if($('workspaceListTab').dataset.active==='true')animateFunctionFeedback($('workspaceListTab'));
   }
 };
 function neutralNotice(){
@@ -1830,26 +1829,12 @@ $('workspaceViews').addEventListener('click',e=>{
   stopLearningFeedback();
   requestStudyView(button.dataset.view);
 });
-// One shared inner highlight for action buttons and the combined navigation tabs.
-// Preserve playback transforms and quiz feedback colors.
-let functionFeedback=null;
-function stopFunctionFeedback(){
-  const old=functionFeedback;
-  functionFeedback=null;
-  if(old)old.cancel();
-}
-function animateFunctionFeedback(){stopFunctionFeedback();}
 // Mirror focus for native select pickers without changing values or stored learning state.
 const visualFieldSelector='.search,select.control,.transfer-code';
 document.addEventListener('focusin',e=>{if(e.target.matches?.(visualFieldSelector))e.target.setAttribute('data-field-focused','')});
 document.addEventListener('focusout',e=>{if(e.target.matches?.(visualFieldSelector))e.target.removeAttribute('data-field-focused')});
-document.addEventListener('click',e=>{
-  const target=e.target.closest?.('button.function-button')||e.target.closest?.('button.workspace-tab')||e.target.closest?.('#workspaceListOpen')?.parentElement;
-  if(target)animateFunctionFeedback(target);
-});
 function stopAllFeedback(){
   stopLearningFeedback();
-  stopFunctionFeedback();
   stopFavoriteAnimation();
 }
 const onLearningMotionChange=e=>{if(e.matches)stopAllFeedback()};
