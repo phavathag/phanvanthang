@@ -980,3 +980,20 @@ button:active:not(:disabled) { filter: brightness(.93); }
   #chart td.selected .syllable,.mobile-syllable.selected { font-weight:700; }
   .topbar,.footer { box-shadow:none; }
 }
+
+/* Material-inspired workspace: shape and typography only; preserve hit areas. */
+@media screen and (forced-colors:none) {
+  .workspace-top .explore-panel,.workspace-top .study-stage,.workspace-top .action-panel,.chart-card,.settings-card { border-radius:20px; }
+  .search,.view-select,.play-scope,.settings-toggle,.quiz-open,.workspace-top .actions button { border-radius:999px; }
+  .content-tabs { border-radius:999px; }
+  .workspace-tab { border-radius:999px; font-weight:550; }
+  .workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"] { font-weight:700; box-shadow:none; }
+  .workspace-kicker { font-weight:600; letter-spacing:.025em; }
+  .workspace-top .current strong { font-weight:600; }
+  .workspace-shell .chart-toolbar { border-radius:19px 19px 0 0; }
+  .mobile-syllable { border-radius:12px; }
+}
+@media screen and (max-width:760px) and (forced-colors:none) {
+  .workspace-top .player { border-radius:18px; }
+  .workspace-top .study-stage,.workspace-top .action-panel { border-radius:0; }
+}
