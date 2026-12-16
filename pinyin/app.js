@@ -1,4 +1,4 @@
-/* pvt-release:ui-163 */
+/* pvt-release:ui-164 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1931,3 +1931,5 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWo
 
 /* Local display preference, independent of learning progress. */
 (()=>{const slider=document.getElementById('comfortInk'),output=document.getElementById('comfortValue'),reset=document.getElementById('comfortReset');if(!slider||!output||!reset)return;const key='pvt-pinyin-comfort-ink-v1';function apply(value,save){const n=Math.max(50,Math.min(90,Math.round(Number(value)||70)));const c=Math.round(n*255/100);slider.value=String(n);output.textContent=n+'%';document.documentElement.style.setProperty('--reading-ink','rgb('+c+','+c+','+c+')');if(save)try{localStorage.setItem(key,String(n));}catch{}}let initial=70;try{initial=localStorage.getItem(key)||70;}catch{}apply(initial,false);slider.addEventListener('input',()=>apply(slider.value,true));reset.addEventListener('click',()=>apply(70,true));})();
+
+(()=>{const grid=document.getElementById('comfortGrid'),size=document.getElementById('comfortSize'),reset=document.getElementById('comfortReset');if(!grid||!size||!reset)return;const root=document.documentElement;for(const [el,key,attr,def] of [[grid,'pvt-pinyin-grid-v1','comfortGrid','soft'],[size,'pvt-pinyin-size-v1','comfortSize','normal']]){function apply(value,save){el.value=[...el.options].some(o=>o.value===value)?value:def;root.dataset[attr]=el.value;if(save)try{localStorage.setItem(key,el.value)}catch{}}let initial=def;try{initial=localStorage.getItem(key)||def}catch{}apply(initial,false);el.addEventListener('change',()=>apply(el.value,true));reset.addEventListener('click',()=>apply(def,true));}})();

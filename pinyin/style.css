@@ -1,4 +1,4 @@
-/* pvt-release:ui-163 */
+/* pvt-release:ui-164 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1081,7 +1081,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control {min-width:0;overflow-wrap:anywhere;}
 }
 
-/* UI-163: distinguish initials and finals with restrained accents. */
+/* UI-164: distinguish initials and finals with restrained accents. */
 @media screen and (forced-colors:none) {
   #chart thead th:not(:first-child),.group-title {color:#a8c7fa;font-weight:600;}
   #chart tbody th {color:#a8d5ba;font-weight:600;}
@@ -1095,7 +1095,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-163: flat, low-glare syllable selection and keyboard focus. */
+/* UI-164: flat, low-glare syllable selection and keyboard focus. */
 @media screen and (forced-colors:none) {
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {box-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent;}
   #chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.tones button[data-tone][aria-pressed="true"] {background:#252525;color:#ececec;}
@@ -1107,7 +1107,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-163: one flat interaction system across the entire screen UI. */
+/* UI-164: one flat interaction system across the entire screen UI. */
 @media screen and (forced-colors:none) {
   *,*::before,*::after {box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important;-webkit-tap-highlight-color:transparent;}
   :is(button,input,select,textarea,summary,a) {filter:none!important;}
@@ -1116,7 +1116,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control,.nav,.clear {text-shadow:none;}
 }
 
-/* UI-163: native list picker stays invisible; visible tabs share flat colors. */
+/* UI-164: native list picker stays invisible; visible tabs share flat colors. */
 @media screen and (forced-colors:none) {
   .workspace-shell .chart-toolbar .workspace-tab {background:#000;color:#b4b4b4;border-color:transparent;font-weight:500;}
   .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"],.workspace-shell .chart-toolbar .workspace-list-control[data-active="true"] {background:#252525;color:#ececec;border-color:#333333;font-weight:600;}
@@ -1184,4 +1184,18 @@ button:active:not(:disabled) { filter: brightness(.93); }
  @media (hover:hover) and (pointer:fine) {
   #chart td:not(.selected):not(.dim) .syllable:hover:not(:disabled),.mobile-syllable:not(.selected):hover:not(:disabled) {color:var(--reading-ink);background:#1c1c1c;}
  }
+}
+
+/* Unified playback bar and optional reading preferences. */
+@media screen and (forced-colors:none) {
+ .workspace-top .actions {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;padding:3px;border:1px solid #292929;border-radius:12px;background:#171717;align-items:stretch;}
+ .workspace-top #playScope {--field-fill:#171717;--field-border:transparent;--field-ink:#b4b4b4;--field-active:#212121;min-height:44px;border-radius:8px;font-weight:400;}
+ .workspace-top #playControl {--button-fill:#212121;--button-ink:#d4d4d4;--button-edge:transparent;--button-base:transparent;--button-hover:#292929;min-height:44px;border-radius:8px;font-weight:500;}
+ .workspace-top .actions #playScope:hover:not(:focus):not(:disabled) {background-color:#212121;}
+ .comfort-label {align-items:center;flex-wrap:wrap;}
+ .comfort-label select {min-height:44px;max-width:100%;}
+ :root[data-comfort-grid="none"] #chart {--grid-line:transparent;}
+ :root[data-comfort-grid="clear"] #chart {--grid-line:#383838;}
+ :root[data-comfort-size="large"] #chart .syllable,:root[data-comfort-size="large"] .mobile-syllable {font-size:calc(var(--type-tile) * 1.12);}
+ @media (max-width:360px) {.workspace-top .actions {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);}}
 }
