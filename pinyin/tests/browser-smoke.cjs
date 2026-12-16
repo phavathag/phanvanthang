@@ -717,8 +717,8 @@ async function main(){
       const stripe=new Set(regular.map(fill));
       const striped=stripe.size===1&&stripe.has('rgb(0, 0, 0)')&&stripe.has('rgb(0, 0, 0)');
       const blanks=[...document.querySelectorAll('#chart td.blank')].every(el=>fill(el)==='rgb(0, 0, 0)');
-      const initialColors=[...document.querySelectorAll('#chart thead th')].every(el=>fill(el)==='rgb(0, 0, 0)');
-      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(0, 0, 0)');
+      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(23, 23, 23)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(168, 199, 250)'));
+      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(23, 23, 23)'&&getComputedStyle(el).color==='rgb(168, 213, 186)');
       const cell=document.querySelector('#chart td[data-cell="ma"]'),original=cell.className,button=cell.querySelector('.syllable');
       try{
         const states=['','hit','dim','search-target','selected'].map(state=>{
