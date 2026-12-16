@@ -59,6 +59,10 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
     expect(geometry.map(x=>[x.visibility,x.animation,x.duration])).toEqual([
       ['hidden','none','0s'],['visible','tone-speaker-waves','0.9s'],['visible','none','0s']
     ]);
+    // Isolate quiz checks from playback and filtered search state.
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+    await page.locator('#query').fill('');
     const opener=page.locator('#quizOpen');
     const contrast=await opener.evaluate(button=>{
       const style=getComputedStyle(button);
