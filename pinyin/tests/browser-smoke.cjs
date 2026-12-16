@@ -181,7 +181,7 @@ async function main(){
       assert.deepEqual(style.slice(0,5),[...palettes[role].slice(0,4),radius],label+' palette');
       assert.equal(style[5],'none',label+' flat button surface');
     };
-    assert.deepEqual(styles.listen,['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(51, 51, 51)','1px','12px','none'],'compact listen palette');
+    assert.deepEqual(styles.listen,['rgb(33, 33, 33)','rgb(119, 119, 119)','rgba(0, 0, 0, 0)','1px','8px','none'],'compact listen palette');
     checkRole(styles.settings,'settings','settings',false,'999px');
     checkRole(styles.quiz,'exam','quiz entry',false,'999px');
     assert.notEqual(styles.listen[2],styles.settings[2],'primary action contrasts with secondary controls');

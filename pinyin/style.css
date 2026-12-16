@@ -1,4 +1,4 @@
-/* pvt-release:ui-173 */
+/* pvt-release:ui-174 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1081,7 +1081,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control {min-width:0;overflow-wrap:anywhere;}
 }
 
-/* UI-173: distinguish initials and finals with restrained accents. */
+/* UI-174: distinguish initials and finals with restrained accents. */
 @media screen and (forced-colors:none) {
   #chart thead th:not(:first-child),.group-title {color:#a8c7fa;font-weight:600;}
   #chart tbody th {color:#a8d5ba;font-weight:600;}
@@ -1095,7 +1095,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-173: flat, low-glare syllable selection and keyboard focus. */
+/* UI-174: flat, low-glare syllable selection and keyboard focus. */
 @media screen and (forced-colors:none) {
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {box-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent;}
   #chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.tones button[data-tone][aria-pressed="true"] {background:#252525;color:#ececec;}
@@ -1107,7 +1107,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-173: one flat interaction system across the entire screen UI. */
+/* UI-174: one flat interaction system across the entire screen UI. */
 @media screen and (forced-colors:none) {
   *,*::before,*::after {box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important;-webkit-tap-highlight-color:transparent;}
   :is(button,input,select,textarea,summary,a) {filter:none!important;}
@@ -1116,7 +1116,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control,.nav,.clear {text-shadow:none;}
 }
 
-/* UI-173: native list picker stays invisible; visible tabs share flat colors. */
+/* UI-174: native list picker stays invisible; visible tabs share flat colors. */
 @media screen and (forced-colors:none) {
   .workspace-shell .chart-toolbar .workspace-tab {background:#000;color:#b4b4b4;border-color:transparent;font-weight:500;}
   .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"],.workspace-shell .chart-toolbar .workspace-list-control[data-active="true"] {background:#252525;color:#ececec;border-color:#333333;font-weight:600;}
@@ -1135,16 +1135,16 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (forced-colors:none) {
  .workspace-top {padding:12px;gap:12px;border-radius:16px;}
  .workspace-top .explore-panel,.workspace-top .study-stage,.workspace-top .action-panel {padding:0;border:0;background:transparent;min-width:0;gap:8px;}
- .workspace-top .current strong {font-size:clamp(1.65rem,1.4rem + .6vw,2.1rem);font-weight:600;}
+ .workspace-top .current strong {font-weight:600;}
  .workspace-top .tones {gap:4px;padding:3px;background:#171717;border-radius:12px;}
- .workspace-top .tones button {--tone-min-height:44px;--tone-label-max:1.125rem;border-color:transparent;border-radius:9px;background:transparent;}
+ .workspace-top .tones button {border-color:transparent;border-radius:9px;background:transparent;}
  .workspace-top .tones button[aria-pressed="true"] {background:#292929;border-color:transparent;}
  .workspace-top #query,.workspace-top #playScope {--field-fill:#171717;--field-active:#212121;--field-border:#333333;--field-hover:#424242;border-radius:12px;}
  .workspace-top #playControl {--button-fill:#252525;--button-edge:#333333;--button-base:#333333;--button-hover:#303030;border-radius:12px;}
  @media (min-width:761px) and (min-height:501px) {
   body.has-selection .workspace-top {grid-template-columns:minmax(180px,.8fr) minmax(0,3fr);gap:20px;align-items:center;}
-  .workspace-top .player {grid-template-columns:minmax(0,1fr) minmax(160px,.42fr);gap:20px;align-items:center;}
-  .workspace-top .study-stage {grid-template-columns:minmax(90px,.4fr) minmax(0,1fr);align-items:center;gap:12px;}
+  .workspace-top .player {grid-template-columns:minmax(0,1fr) minmax(200px,.42fr);gap:20px;align-items:center;}
+  .workspace-top .study-stage {grid-template-columns:minmax(115px,.45fr) minmax(0,1fr);align-items:center;gap:12px;}
   .workspace-top .current {min-width:0;}
   .workspace-top .actions button {min-height:44px;}
  }
@@ -1159,10 +1159,10 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (forced-colors:none) {
  #chart {--grid-line:#202020;}
  #chart td {border-right-color:var(--grid-line);border-bottom-color:var(--grid-line);}
- #chart td:not(.selected) .syllable,.mobile-syllable:not(.selected) {color:#b4b4b4;font-weight:400;}
+ #chart td:not(.selected) .syllable,.mobile-syllable:not(.selected) {font-weight:400;}
  #chart td.dim:not(.selected) .syllable {color:#777;}
  .mobile-syllable {border-color:transparent!important;border-radius:8px;}
- #chart td.selected .syllable,.mobile-syllable.selected {color:#ececec;background:#252525;font-weight:600;}
+ #chart td.selected .syllable,.mobile-syllable.selected {background:#20252c;font-weight:400;}
  @media (hover:hover) and (pointer:fine) {
   #chart td:not(.dim):not(.selected) .syllable:hover:not(:disabled),.mobile-syllable:not(.selected):hover:not(:disabled) {color:#d0d0d0;background:#212121;}
  }
@@ -1170,7 +1170,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Comfort Dark: reading contrast is independent of control labels. */
 @media screen and (forced-colors:none) {
- :root {--reading-ink:#ececec;--reading-selected:#d4d4d4;--reading-initial:#adc7e6;--reading-final:#add0b8;scrollbar-color:#383838 #000;}
+ :root {--reading-ink:#ececec;--reading-selected:#bed6fa;--reading-initial:#adc7e6;--reading-final:#add0b8;scrollbar-color:#383838 #000;}
  #chart td:not(.selected):not(.dim) .syllable,.mobile-syllable:not(.selected) {color:var(--reading-ink);}
  #chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .current strong,.workspace-top .tones button[aria-pressed="true"] {color:var(--reading-selected);}
  #chart thead th:not(:first-child),.group-title,.content-canvas:has(#groupJump[data-filtered="true"]) .group-title {color:var(--reading-initial);}
@@ -1183,7 +1183,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  }
 }
 
-/* Unified playback bar and optional reading preferences. */
+/* Unified playback bar. */
 @media screen and (forced-colors:none) {
  .workspace-top .actions {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;padding:3px;border:1px solid #292929;border-radius:12px;background:#171717;align-items:stretch;}
  .workspace-top #playScope {--field-fill:#171717;--field-border:transparent;--field-ink:#b4b4b4;--field-active:#212121;min-height:44px;border-radius:8px;font-weight:400;}
@@ -1192,7 +1192,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  @media (max-width:360px) {.workspace-top .actions {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);}}
 }
 
-/* Settings readability and optional relaxed study density. */
+/* Settings readability. */
 @media screen and (forced-colors:none) {
  .settings-content>.settings-card {min-width:0;border-color:#292929;box-shadow:none;}
  .settings-card h3 {font-weight:600;color:#d4d4d4;}
@@ -1200,14 +1200,11 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Fixed Comfort Dark: color is reserved for learning focus. */
 @media screen and (forced-colors:none) {
- :root {--reading-ink:#ececec;--reading-selected:#bed6fa;--reading-initial:#adc7e6;--reading-final:#add0b8;}
  .group-grid {gap:3px 6px;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));}
  .syllable-group + .syllable-group {margin-top:14px;}
  .group-title {font-weight:600;padding-block:8px;margin-bottom:4px;}
  .group-title::after {background:#202020;}
  .mobile-syllable {min-height:44px;border-radius:8px;}
- #chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .current strong,.workspace-top .tones button[aria-pressed="true"] {color:var(--reading-selected);}
- #chart td.selected .syllable,.mobile-syllable.selected {background:#20252c;}
  #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {color:var(--reading-selected);outline:1px solid #7289a5;}
  .mobile-syllable.search-target:not(.selected) {color:#a8c7fa;outline:1px solid #46566b;background:#171c23;}
  @media (max-width:760px) {.group-grid {grid-template-columns:repeat(auto-fill,minmax(4.5rem,1fr));gap:3px 4px;}}
@@ -1231,26 +1228,22 @@ button:active:not(:disabled) { filter: brightness(.93); }
 /* Stable selection geometry: focus changes paint, not layout. */
 @media screen and (forced-colors:none) {
  #chart td .syllable,.mobile-syllable {font-weight:400;transform:none!important;}
- #chart td.selected .syllable,.mobile-syllable.selected {font-weight:400;}
  #chart td .syllable:active,.mobile-syllable:active,.tones button[data-tone]:active {transform:none!important;}
  .chart-wrap {scrollbar-gutter:stable;overflow-anchor:none;}
  .workspace-top .current-text {display:block;flex:1 1 0;min-width:0;}
  .workspace-top .current strong {white-space:nowrap;overflow-wrap:normal;line-height:1.25;}
- .workspace-top .current small {line-height:1.4;min-height:2.8em;overflow-wrap:normal;}
- .workspace-top .tones button[data-tone] {min-width:0;min-height:44px;}
- .workspace-top .tones button strong {line-height:1.3;}
- @media(min-width:761px) and (min-height:501px){.workspace-top .study-stage {grid-template-columns:minmax(115px,.45fr) minmax(0,1fr);}.workspace-top .player {grid-template-columns:minmax(0,1fr) minmax(200px,.42fr);}}
+ .workspace-top .current small {line-height:1.4;overflow-wrap:normal;}
 }
 
-/* Reserve the speaker row in every playback state. Only sound waves animate. */
+/* Center labels independently of the animated speaker. */
 @media screen and (forced-colors:none) {
  .workspace-top .tones button[data-tone],
  .workspace-top .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"],
  .workspace-top .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"] {
-  box-sizing:border-box;position:relative;grid-template-rows:minmax(0,1fr);row-gap:0;height:56px;min-height:56px;max-height:56px;padding:0 20px;align-content:center;
+  box-sizing:border-box;position:relative;grid-template-rows:minmax(0,1fr);row-gap:0;min-width:0;align-content:center;
  }
- .workspace-top .tones .tone-playback-icon {position:absolute;inset-inline-start:3px;top:calc(50% - 7px);width:14px;height:14px;background:var(--reading-selected);}
- .workspace-top .tones button strong {grid-row:1;grid-column:1;align-self:center;justify-self:center;text-align:center;line-height:22px;white-space:nowrap;}
+ .workspace-top .tones .tone-playback-icon {position:absolute;background:var(--reading-selected);}
+ .workspace-top .tones button strong {grid-row:1;grid-column:1;align-self:center;justify-self:center;text-align:center;white-space:nowrap;}
  .workspace-top .current small {height:2.8em;min-height:2.8em;max-height:2.8em;overflow:hidden;}
  @media (prefers-reduced-motion:no-preference) {
   .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"] .tone-playback-icon {animation:tone-speaker-waves 900ms step-end infinite!important;}
