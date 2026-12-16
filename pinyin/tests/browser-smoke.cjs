@@ -176,7 +176,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)","1px","11px"],"nav":["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)","1px","11px"],"transfer":["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)","1px","11px"],"exam":["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)","1px","11px"],"listen":["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(128, 128, 128)","1px","11px"]};
+    const palettes={"settings":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"nav":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"transfer":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"exam":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"listen":["rgb(217, 217, 217)","rgb(23, 23, 23)","rgb(217, 217, 217)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false,radius='11px')=>{
       assert.deepEqual(style.slice(0,5),[...palettes[role].slice(0,4),radius],label+' palette');
       assert.equal(style[5],'none',label+' flat button surface');
@@ -187,15 +187,15 @@ async function main(){
     assert.notEqual(styles.listen[2],styles.settings[2],'primary action contrasts with secondary controls');
     assert.equal(styles.settings[0],styles.quiz[0],'secondary controls share a neutral surface');
     assert.deepEqual(styles.tile.slice(0,4),['rgb(0, 0, 0)','rgb(176, 176, 176)','rgb(85, 85, 85)','1px'],'ordinary syllable uses a charcoal surface');
-    assert.deepEqual(styles.select.slice(0,3),["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)"],'neutral view selector');
-    assert.equal(styles.search[0],'rgb(0, 0, 0)','neutral dark search');
+    assert.deepEqual(styles.select.slice(0,3),["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],'neutral view selector');
+    assert.equal(styles.search[0],'rgb(48, 48, 48)','neutral dark search');
     const fieldFeedback=await evaluate(async()=>{
       const el=document.querySelector('#query'),icon=document.querySelector('.search-icon'),select=document.querySelector('#viewSelect');
       const before=el.getBoundingClientRect(),idle=getComputedStyle(el).borderTopColor;
       el.focus({preventScroll:true});
       await new Promise(resolve=>setTimeout(resolve,220));
       const focused=getComputedStyle(el),after=el.getBoundingClientRect();
-      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(176, 176, 176)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(18, 18, 18)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
+      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(144, 144, 144)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(48, 48, 48)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
@@ -203,11 +203,11 @@ async function main(){
       const c=getComputedStyle(document.getElementById(id));return [id,[c.backgroundColor,c.color,c.borderTopColor]];
     })));
     assert.deepEqual(selectRoles,{
-      viewSelect:["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)"],
-      playScope:["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)"],
-      source:["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)"],
-      speed:["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)"],
-      practiceOrderMode:["rgb(0, 0, 0)","rgb(176, 176, 176)","rgb(85, 85, 85)"]
+      viewSelect:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
+      playScope:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
+      source:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
+      speed:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
+      practiceOrderMode:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"]
     },'select roles use dark fill, bright ink and visible edge');
     assert.equal(await evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark','Pinyin native controls use dark color scheme');
     assert.equal(styles.page,'rgb(0, 0, 0)','charcoal workspace background');
@@ -235,7 +235,7 @@ async function main(){
       try{return {accent:root.getPropertyValue('--accent').trim(),star:root.getPropertyValue('--star').trim(),correct:getComputedStyle(correct).color,wrong:getComputedStyle(wrong).color,quiz:getComputedStyle(document.querySelector('#quizOpen')).color};}
       finally{host.remove()}
     });
-    assert.deepEqual(semanticColors,{accent:'#b0b0b0',star:'#dfbd70',correct:'rgb(157, 198, 173)',wrong:'rgb(223, 163, 157)',quiz:'rgb(176, 176, 176)'},'blue actions, yellow saved state, green success, red error');
+    assert.deepEqual(semanticColors,{accent:'#b0b0b0',star:'#dfbd70',correct:'rgb(157, 198, 173)',wrong:'rgb(223, 163, 157)',quiz:'rgb(236, 236, 236)'},'blue actions, yellow saved state, green success, red error');
     // Exercise the delegated click feedback without opening dialogs or playing audio.
     const testFunctionPulse=async()=>evaluate(()=>{
       const a=document.querySelector('#settingsToggle'),b=document.querySelector('#quizOpen'),disabled=document.querySelector('#playControl');

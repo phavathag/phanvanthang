@@ -1,4 +1,4 @@
-/* pvt-release:ui-151 */
+/* pvt-release:ui-152 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1106,7 +1106,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .function-button,#chart .syllable,.mobile-syllable,.tones button[data-tone],.workspace-tab,:is(#query,#playScope,#viewSelect,.settings-fields select,.transfer-code) {transition:background-color 120ms ease-out,border-color 120ms ease-out,color 120ms ease-out}
 }
 
-/* UI-151: consistent dark controls and adaptive layout. */
+/* UI-152: consistent dark controls and adaptive layout. */
 @media screen and (forced-colors:none) {
   .function-button:not(.quiz-correct):not(.quiz-wrong) {--button-fill:#1c1c1c;--button-ink:#c0c0c0;--button-edge:#686868;--button-base:#686868;--button-hover:#242424;--button-press:#181818;}
    #playControl,#quizDialog #quizListen,#quizNext,#transferImport:not(:disabled) {--button-fill:#303030;--button-ink:#c0c0c0;--button-edge:#909090;--button-base:#909090;--button-hover:#383838;--button-press:#282828;}
@@ -1137,7 +1137,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control {min-width:0;overflow-wrap:anywhere;}
 }
 
-/* UI-151: flat black, no alternating surface brightness. */
+/* UI-152: flat black, no alternating surface brightness. */
 @media screen and (forced-colors:none) {
   :root {--ink:#b0b0b0;--muted:#808080;--dim-ink:#808080;--paper:#000000;--tile:#000000;--tile-alt:#000000;--tile-empty:#000000;--tile-dim:#000000;--header:#000000;--row-header:#000000;--sky:#000000;--leaf:#000000;--explore:#000000;--input-surface:#000000;--line:#333333;--grid-line:#333333;--control-edge:#555555;--blue:#b0b0b0;--blue-edge:#555555;--blue-fill:#202020;--blue-hover:#121212;--blue-press:#181818;--learning-fill:#202020;--learning-hover:#121212;--learning-press:#181818;--learning-ink:#b0b0b0;--learning-edge:#808080;--learning-edge-active:#b0b0b0;--header-ink:#b0b0b0;}
   #query,#playScope,#viewSelect,.settings-fields select,.transfer-code {--field-fill:#000000;--field-ink:#b0b0b0;--field-border:#555555;--field-hover:#707070;--field-focus:#b0b0b0;--field-active:#121212;--field-ring:#80808012;caret-color:#b0b0b0;}
@@ -1146,4 +1146,16 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .transfer-code[readonly] {background-color:#000000;}
   .function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#print,#settingsClose,#quizDialog #quizClose,#quizOpen,#transferGenerate,#transferCopy,#transferImport:disabled {--button-fill:#000000;--button-ink:#b0b0b0;--button-edge:#555555;--button-base:#555555;--button-hover:#121212;--button-press:#181818;}
   #playControl,#quizDialog #quizListen,#quizNext,#transferImport:not(:disabled) {--button-fill:#000000;--button-ink:#b0b0b0;--button-edge:#808080;--button-base:#808080;--button-hover:#121212;--button-press:#202020;}
+}
+
+/* ChatGPT-inspired composer and action controls; black workspace retained. */
+@media screen and (forced-colors:none) {
+  #query,#playScope,#viewSelect,.settings-fields select,.transfer-code {--field-fill:#303030;--field-ink:#ececec;--field-border:#424242;--field-hover:#565656;--field-focus:#909090;--field-active:#303030;--field-ring:#90909012;caret-color:#ececec;}
+  .search-wrap .search-icon {--field-focus:#909090;}
+  #query::placeholder {color:#a0a0a0;}
+  .transfer-code[readonly] {background-color:#303030;}
+  .function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#print,#settingsClose,#quizDialog #quizClose,#quizOpen,#transferGenerate,#transferCopy,#transferImport:disabled {--button-fill:#212121;--button-ink:#ececec;--button-edge:#424242;--button-base:#424242;--button-hover:#303030;--button-press:#383838;}
+  #playControl,#quizDialog #quizListen,#quizNext,#transferImport:not(:disabled) {--button-fill:#d9d9d9;--button-ink:#171717;--button-edge:#d9d9d9;--button-base:#d9d9d9;--button-hover:#c8c8c8;--button-press:#b8b8b8;}
+  .function-button:focus-visible {outline-color:#909090;}
+  .function-button:not(:disabled):not(.quiz-correct):not(.quiz-wrong):not([data-state="playing"]):hover {border-color:var(--button-edge);}
 }
