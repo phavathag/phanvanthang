@@ -214,7 +214,7 @@ async function main(){
     },'all select roles use the shared neutral field palette');
     assert.equal(await evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark','Pinyin native controls use dark color scheme');
     assert.equal(styles.page,'rgb(33, 33, 33)','charcoal workspace background');
-    assert.equal(styles.header,'rgb(47, 47, 47)','blue initial header');
+    assert.equal(styles.header,'rgb(33, 33, 33)','neutral initial header');
     assert.deepEqual(await evaluate(()=>['.topbar','.footer','.chart-toolbar','.chart-card','#workspaceViews','.group-title'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor)),
       ['rgb(23, 23, 23)','rgb(23, 23, 23)','rgb(33, 33, 33)','rgb(33, 33, 33)','rgb(23, 23, 23)','rgb(33, 33, 33)'],
       'frame, study navigation, list canvas and sticky group header use coordinated opaque surfaces');
@@ -739,8 +739,8 @@ async function main(){
       const stripe=new Set(regular.map(fill));
       const striped=stripe.size===1&&stripe.has('rgb(33, 33, 33)');
       const blanks=[...document.querySelectorAll('#chart td.blank')].every(el=>fill(el)==='rgb(33, 33, 33)');
-      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(236, 236, 236)'));
-      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color==='rgb(236, 236, 236)');
+      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(33, 33, 33)'&&getComputedStyle(el).color==='rgb(236, 236, 236)');
+      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(33, 33, 33)'&&getComputedStyle(el).color==='rgb(236, 236, 236)');
       const cell=document.querySelector('#chart td[data-cell="ma"]'),original=cell.className,button=cell.querySelector('.syllable');
       try{
         const states=['','hit','dim','search-target','selected'].map(state=>{
