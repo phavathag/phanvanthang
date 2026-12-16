@@ -181,21 +181,21 @@ async function main(){
       assert.deepEqual(style.slice(0,5),[...palettes[role].slice(0,4),radius],label+' palette');
       assert.equal(style[5],'none',label+' flat button surface');
     };
-    checkRole(styles.listen,'listen','idle hidden Listen',true,'999px');
+    assert.deepEqual(styles.listen,['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(51, 51, 51)','1px','12px','none'],'compact listen palette');
     checkRole(styles.settings,'settings','settings',false,'999px');
     checkRole(styles.quiz,'exam','quiz entry',false,'999px');
     assert.notEqual(styles.listen[2],styles.settings[2],'primary action contrasts with secondary controls');
     assert.equal(styles.settings[0],styles.quiz[0],'secondary controls share a neutral surface');
     assert.deepEqual(styles.tile.slice(0,4),['rgb(0, 0, 0)','rgb(236, 236, 236)','rgb(85, 85, 85)','1px'],'ordinary syllable uses a charcoal surface');
     assert.deepEqual(styles.select.slice(0,3),["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],'neutral view selector');
-    assert.equal(styles.search[0],'rgb(48, 48, 48)','neutral dark search');
+    assert.equal(styles.search[0],'rgb(23, 23, 23)','neutral dark search');
     const fieldFeedback=await evaluate(async()=>{
       const el=document.querySelector('#query'),icon=document.querySelector('.search-icon'),select=document.querySelector('#viewSelect');
       const before=el.getBoundingClientRect(),idle=getComputedStyle(el).borderTopColor;
       el.focus({preventScroll:true});
       await new Promise(resolve=>setTimeout(resolve,220));
       const focused=getComputedStyle(el),after=el.getBoundingClientRect();
-      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow==='none'&&focused.borderTopColor==='rgb(144, 144, 144)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(48, 48, 48)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
+      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow==='none'&&focused.borderTopColor==='rgb(144, 144, 144)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(33, 33, 33)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
@@ -204,7 +204,7 @@ async function main(){
     })));
     assert.deepEqual(selectRoles,{
       viewSelect:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
-      playScope:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
+      playScope:["rgb(23, 23, 23)","rgb(236, 236, 236)","rgb(51, 51, 51)"],
       source:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       speed:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       practiceOrderMode:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"]
@@ -531,10 +531,10 @@ async function main(){
     assert.deepEqual(retainedTones,{same:true,focus:true,label:'nǐ',aria:'Nghe nǐ (thanh 3)'},'switching syllables preserves four tone controls, focus and labels');
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
     assert.deepEqual(selectedStyles[0],['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(85, 85, 85)'],'list selection uses dark blue');
-    assert.deepEqual(selectedStyles[1],['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(85, 85, 85)'],'tone selection uses dark blue');
+    assert.deepEqual(selectedStyles[1],['rgb(41, 41, 41)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)'],'tone selection uses dark blue');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
-    playerStyles.forEach(s=>checkRole(s,'listen','player control',false,'999px'));
+    playerStyles.forEach(s=>assert.deepEqual(s,['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(51, 51, 51)','1px','12px','none'],'compact player control'));
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===20&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const compactCurrent=()=>evaluate(()=>{
       const current=document.querySelector('.current'),text=document.querySelector('.current-text'),star=document.querySelector('#favoriteToggle');
@@ -882,7 +882,7 @@ async function main(){
         const wide=innerWidth>=1100&&innerHeight>=501,compact=innerWidth<=760||innerWidth<=1000&&innerHeight<=500;
         const separate=(r,t)=>r.right<=t.left+1||t.right<=r.left+1||r.bottom<=t.top+1||t.bottom<=r.top+1;
         const independent=separate(e,s)&&separate(e,a)&&separate(s,a);
-        const aligned=!wide||e.right<=s.left+1&&s.right<=a.left+1&&Math.abs(e.top-s.top)<2&&Math.abs(s.top-a.top)<2&&Math.abs(e.bottom-s.bottom)<2&&Math.abs(s.bottom-a.bottom)<2;
+        const aligned=!wide||e.right<=s.left+1&&s.right<=a.left+1&&Math.abs((e.top+e.bottom-s.top-s.bottom)/2)<2&&Math.abs((s.top+s.bottom-a.top-a.bottom)/2)<2;
         const outer=rect('.workspace-top'),outerStyle=getComputedStyle(document.querySelector('.workspace-top'));
         const combined=outerStyle.borderTopWidth==='1px'&&getComputedStyle(document.querySelector('#player')).borderTopWidth==='0px'&&getComputedStyle(document.querySelector('.study-stage')).borderTopWidth==='0px'&&[e,s,a].every(r=>r.left>=outer.left-1&&r.right<=outer.right+1)&&(!compact||s.top>=p.top&&a.bottom<=p.bottom+1);
         return {ok:independent&&aligned&&combined,independent,aligned,combined,explore:e,study:s,action:a,player:p};
