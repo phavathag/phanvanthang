@@ -179,12 +179,13 @@ async function main(){
     const palettes={"settings":["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(119, 119, 119)","1px","11px"],"nav":["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(119, 119, 119)","1px","11px"],"transfer":["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(119, 119, 119)","1px","11px"],"exam":["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(119, 119, 119)","1px","11px"],"listen":["rgb(236, 236, 236)","rgb(33, 33, 33)","rgb(236, 236, 236)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false,radius='11px')=>{
       assert.deepEqual(style.slice(0,5),[...palettes[role].slice(0,4),radius],label+' palette');
-      assert.equal(style[5]==='none',disabled,label+' shadow state');
+      assert.equal(style[5],'none',label+' flat button surface');
     };
     checkRole(styles.listen,'listen','idle hidden Listen',true,'999px');
     checkRole(styles.settings,'settings','settings',false,'999px');
     checkRole(styles.quiz,'exam','quiz entry',false,'999px');
-    assert.equal(new Set([styles.listen[0],styles.settings[0],styles.quiz[0]]).size,3,'function roles have distinct colors');
+    assert.notEqual(styles.listen[0],styles.settings[0],'primary action contrasts with secondary controls');
+    assert.equal(styles.settings[0],styles.quiz[0],'secondary controls share a neutral surface');
     assert.deepEqual(styles.tile.slice(0,4),['rgb(47, 47, 47)','rgb(236, 236, 236)','rgb(119, 119, 119)','1px'],'ordinary syllable uses a charcoal surface');
     assert.deepEqual(styles.select.slice(0,3),["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(119, 119, 119)"],'neutral view selector');
     assert.equal(styles.search[0],'rgb(48, 48, 48)','neutral dark search');
