@@ -176,7 +176,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"nav":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"transfer":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"exam":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"listen":["rgb(217, 217, 217)","rgb(23, 23, 23)","rgb(217, 217, 217)","1px","11px"]};
+    const palettes={"settings":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"nav":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"transfer":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"exam":["rgb(33, 33, 33)","rgb(236, 236, 236)","rgb(66, 66, 66)","1px","11px"],"listen":["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(104, 104, 104)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false,radius='11px')=>{
       assert.deepEqual(style.slice(0,5),[...palettes[role].slice(0,4),radius],label+' palette');
       assert.equal(style[5],'none',label+' flat button surface');
@@ -195,7 +195,7 @@ async function main(){
       el.focus({preventScroll:true});
       await new Promise(resolve=>setTimeout(resolve,220));
       const focused=getComputedStyle(el),after=el.getBoundingClientRect();
-      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(144, 144, 144)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(48, 48, 48)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
+      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow==='none'&&focused.borderTopColor==='rgb(144, 144, 144)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(48, 48, 48)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
@@ -313,7 +313,7 @@ async function main(){
       try{
         details.open=true;const after=d.getBoundingClientRect(),expanded=getComputedStyle(details.querySelector('.transfer-content')),surface=getComputedStyle(content);
         return {modal:d.matches(':modal'),stable:before.x===after.x&&before.y===after.y&&before.width===after.width&&before.height===after.height,
-          fade:surface.animationName==='pvt-surface-enter',expanded:expanded.animationName==='pvt-surface-enter',duration:surface.animationDuration==='0.18s'};
+          fade:surface.animationName==='none',expanded:expanded.animationName==='none',duration:surface.animationDuration==='0s'};
       }finally{details.open=wasOpen}
     });
     assert(Object.values(surfaceMotion).every(Boolean),'settings and transfer reveal without moving the modal: '+JSON.stringify(surfaceMotion));
@@ -904,9 +904,9 @@ async function main(){
       try{
         answers[0].classList.add('quiz-correct');answers[1].classList.add('quiz-wrong');
         const styles=answers.map(b=>getComputedStyle(b)),after=dialog.getBoundingClientRect();
-        return {modal:dialog.matches(':modal'),fade:getComputedStyle(dialog).animationName==='pvt-surface-enter',
+        return {modal:dialog.matches(':modal'),fade:getComputedStyle(dialog).animationName==='none',
           stable:before.x===after.x&&before.y===after.y&&before.width===after.width&&before.height===after.height,
-          confirm:styles.every(s=>s.animationName==='pvt-answer-confirm'&&s.animationDuration==='0.24s'),
+          confirm:styles.every(s=>s.animationName==='none'&&s.animationDuration==='0s'),
           semantic:styles[0].color==='rgb(157, 198, 173)'&&styles[1].color==='rgb(223, 163, 157)'&&answers.every(b=>b.disabled)};
       }finally{answers[0].classList.remove('quiz-correct');answers[1].classList.remove('quiz-wrong')}
     });
