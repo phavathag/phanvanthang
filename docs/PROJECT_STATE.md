@@ -1,5 +1,11 @@
 # Trạng thái dự án
 
+## UI-143 · 16/12/2026
+
+Cả trang học chính và Pinyin sử dụng nền đen than mặc định, chữ xám sáng và bốn màu nhấn xanh dương, xanh lá, vàng, đỏ. Áp dụng cho giao diện học, điều hướng, cài đặt, bài kiểm tra, danh sách, ma trận âm tiết, điều khiển gốc và thông báo. Mọi biến vai trò màu được định nghĩa trong CSS màn hình. Giữ dữ liệu, logic, âm thanh và sao lưu; QR và bản in A4 giữ nền trắng.
+
+[Kiểm thử trên nhánh giao diện tối](https://github.com/phavathag/phanvanthang/actions/runs/49687350155) đã đạt 10.487 kiểm tra logic/bộ nhớ đệm và Chromium smoke trên 10 kích thước trang học chính và 15 kích thước Pinyin, gồm tương phản, tìm kiếm, âm thanh, F5, kiểm tra, chuyển QR/mã, in một trang A4 và ngoại tuyến. Chưa nghiệm thu trên Safari và điện thoại thật.
+
 ## UI-142 · 16/12/2026
 
 Phối lại màu toàn website, gồm Pinyin và trang học chính. Nền xanh xám và thanh điều hướng xanh dương nhạt giảm diện tích trắng. Bảng, danh sách và thẻ bài học dùng xanh lá nhạt; khu vực tìm kiếm, in và một số cài đặt dùng vàng kem. Màu trạng thái thành công, lỗi và dấu sao giữ nguyên. Không đổi bố cục, dữ liệu, schema sao lưu, âm thanh, QR hay bản in.

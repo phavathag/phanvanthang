@@ -1,5 +1,13 @@
 # Changelog
 
+## UI-143 · Giao diện đen than và bốn màu nhấn
+
+- Đồng bộ trang học chính, Pinyin, bảng âm tiết, danh sách, thanh điệu, menu, kiểm tra, cài đặt và thông báo trên nền đen than; chữ xám sáng.
+- Xanh dương cho điều hướng, nghe và chọn âm; xanh lá cho học tập, kết quả đúng và chuyển dữ liệu; vàng cho cài đặt, cảnh báo và âm khó; đỏ cho lỗi và thao tác xóa.
+- Chuẩn hóa biến màu theo vai trò và bật giao diện tối cho điều khiển gốc trình duyệt. QR giữ nền trắng và bản in Pinyin giữ bố cục A4 sáng. Không đổi logic, dữ liệu học, âm thanh hoặc schema sao lưu.
+
+- [Kiểm thử trên nhánh giao diện tối](https://github.com/phavathag/phanvanthang/actions/runs/49687350155) đã đạt 10.487 kiểm tra logic/bộ nhớ đệm và Chromium smoke trên 10 kích thước trang học chính và 15 kích thước Pinyin, gồm tương phản, tìm kiếm, âm thanh, F5, kiểm tra, chuyển QR/mã, in một trang A4 và ngoại tuyến. Chưa nghiệm thu trên Safari và điện thoại thật.
+
 ## UI-142 · Phối lại màu nền toàn website
 
 - Đồng bộ Pinyin và trang học chính bằng nền xanh xám, thanh điều hướng xanh dương nhạt, bề mặt xanh lá và khu vực tiện ích vàng kem. Giữ đỏ cho lỗi.

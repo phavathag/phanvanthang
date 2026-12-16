@@ -290,3 +290,9 @@ UI-140: UI-139 regression 49661984812 và Pages 49661982102 thành công. UI-139
 - Nền xanh xám, header/footer xanh dương nhạt, ô âm tiết xanh lá xen kẽ theo hàng, ô trống xanh xám. Danh sách, ô thanh điệu, tìm kiếm vàng kem, trình luyện nghe và cài đặt dùng chung hệ màu.
 - Các trạng thái chọn, tìm kiếm, cảnh báo, đúng/sai và ngôi sao vẫn phân biệt qua màu, đường viền, chữ hoặc biểu tượng. CSS màu chỉ áp dụng cho màn hình; QR và bản in A4 giữ nền trắng.
 - [Kiểm thử nhánh sửa màu](https://github.com/phavathag/phanvanthang/actions/runs/49685750402) đã đạt 10.487 kiểm tra logic và bộ nhớ đệm cùng kiểm thử Chromium, gồm 10 kích thước trang học và 15 kích thước Pinyin. Chưa kiểm tra màu trên màn hình thiết bị thật.
+
+### UI-143 · 16/12/2026
+
+- Mặc định nền đen than; phân tầng thanh điều hướng, vùng học, ô âm tiết, ô trống và kết quả tìm kiếm bằng các sắc độ tối.
+- Xanh dương cho chọn âm và nghe, xanh lá cho kiểm tra và chuyển dữ liệu, vàng cho tiện ích và cảnh báo, đỏ cho lỗi. Các điều khiển gốc sử dụng color-scheme tối, bản in A4 vẫn sáng và QR vẫn trắng.
+- [Kiểm thử trên nhánh giao diện tối](https://github.com/phavathag/phanvanthang/actions/runs/49687350155) đã đạt 10.487 kiểm tra logic/bộ nhớ đệm và Chromium smoke trên 10 kích thước trang học chính và 15 kích thước Pinyin, gồm tương phản, tìm kiếm, âm thanh, F5, kiểm tra, chuyển QR/mã, in một trang A4 và ngoại tuyến. Chưa nghiệm thu trên Safari và điện thoại thật.
