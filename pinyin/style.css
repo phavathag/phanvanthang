@@ -1065,7 +1065,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  .function-button:disabled {cursor:default;}
  .favorite-toggle svg {transform:none!important;}
  .function-button:active:not(:disabled):not(.quiz-correct):not(.quiz-wrong) {transform:none;}
- .function-button:focus-visible {outline:1px solid #707070;outline-offset:2px;}
+ .function-button:focus-visible {outline:2px solid #a8a8a8;outline-offset:2px;}
 }
 @media screen and (max-width:760px) and (forced-colors:none) {
   .workspace-top {padding:clamp(6px,2vw,12px);gap:8px;}
@@ -1100,7 +1100,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {box-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent;}
   #chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.tones button[data-tone][aria-pressed="true"] {background:#252525;color:#ececec;}
   #chart td.selected .syllable,.mobile-syllable.selected {font-weight:600;}
-  #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {outline:1px solid #707070;outline-offset:-2px;}
+  #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {outline:2px solid #a8a8a8;outline-offset:-2px;}
   #chart td .syllable:active:not(:disabled),.mobile-syllable:active:not(:disabled),.tones button[data-tone]:active:not(:disabled) {background:#292929;color:#ececec;}
   @media (hover:hover) and (pointer:fine) {
     #chart td.selected .syllable:hover:not(:disabled):not(:active),.mobile-syllable.selected:hover:not(:disabled):not(:active),.tones button[data-tone][aria-pressed="true"]:hover:not(:disabled):not(:active) {background:#292929;}
@@ -1111,7 +1111,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (forced-colors:none) {
   *,*::before,*::after {box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important;-webkit-tap-highlight-color:transparent;}
   :is(button,input,select,textarea,summary,a) {filter:none!important;}
-  :is(button,input,select,textarea,summary,a):focus-visible {outline:1px solid #707070;outline-offset:2px;}
+  :is(button,input,select,textarea,summary,a):focus-visible {outline:2px solid #a8a8a8;outline-offset:2px;}
   #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {outline-offset:-2px;}
   .workspace-tab,.workspace-list-control,.nav,.clear {text-shadow:none;}
 }
@@ -1122,7 +1122,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"],.workspace-shell .chart-toolbar .workspace-list-control[data-active="true"] {background:#252525;color:#ececec;border-color:#333333;font-weight:600;}
   .workspace-shell .chart-toolbar .workspace-list-control[data-active="true"]:has(#groupJump[data-filtered="true"]) {border-color:#333333;}
   .workspace-list-control:focus-within {outline:none;}
-  .workspace-list-control:has(:is(#groupJump,#workspaceListOpen):focus-visible),.workspace-tab:focus-visible {outline:1px solid #707070;outline-offset:1px;}
+  .workspace-list-control:has(:is(#groupJump,#workspaceListOpen):focus-visible),.workspace-tab:focus-visible {outline:2px solid #a8a8a8;outline-offset:1px;}
   .workspace-shell .chart-toolbar .workspace-list-control :is(#groupJump,#workspaceListOpen) {opacity:0!important;background:transparent!important;outline:none!important;}
   .workspace-list-control #groupJump option {background:#212121;color:#ececec;}
   .workspace-shell .chart-toolbar .workspace-tab:active:not(:disabled),.workspace-shell .chart-toolbar .workspace-list-control:has(:is(#groupJump,#workspaceListOpen):active:not(:disabled)) {background:#292929;border-color:#333333;}
@@ -1208,7 +1208,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  .group-title {font-weight:600;padding-block:8px;margin-bottom:4px;}
  .group-title::after {background:#202020;}
  .mobile-syllable {min-height:44px;border-radius:8px;}
- #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {color:var(--reading-selected);outline:1px solid #7289a5;}
+ #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {color:var(--reading-selected);outline:2px solid #a8c7fa;}
  .mobile-syllable.search-target:not(.selected) {color:#a8c7fa;outline:1px solid #46566b;background:#171c23;}
  @media (max-width:760px) {.group-grid {grid-template-columns:repeat(auto-fill,minmax(4.5rem,1fr));gap:3px 4px;}}
 }
