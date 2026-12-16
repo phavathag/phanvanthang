@@ -454,7 +454,7 @@ async function main(){
         status('Lỗi kiểm thử',true);const red=n.classList.contains('error')&&!n.classList.contains('success')&&studyNoticeTimer===null;
         status('Âm thanh thường',false,true);const preserved=!n.hidden&&n.textContent==='Lỗi kiểm thử';
         clearStudyNotice();status('Thanh nhẹ chưa có mẫu.',false,false,'warning');
-        const warning=n.classList.contains('warning')&&getComputedStyle(n).color==='rgb(222, 197, 136)'&&studyNoticeTimer===null;
+        const warning=n.classList.contains('warning')&&getComputedStyle(n).color==='rgb(214, 189, 136)'&&studyNoticeTimer===null;
         clearStudyNotice();status('Thông tin kiểm thử');
         const info=!n.classList.contains('warning')&&studyNoticeTimer!==null;
         clearStudyNotice();status('Âm thanh thường',false,true);
@@ -533,11 +533,11 @@ async function main(){
     });
     assert.deepEqual(retainedTones,{same:true,focus:true,label:'nǐ',aria:'Nghe nǐ (thanh 3)'},'switching syllables preserves four tone controls, focus and labels');
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
-    assert.deepEqual(selectedStyles[0],['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(85, 85, 85)'],'list selection uses dark blue');
-    assert.deepEqual(selectedStyles[1],['rgb(41, 41, 41)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)'],'tone selection uses dark blue');
+    assert.deepEqual(selectedStyles[0],['rgb(32, 37, 44)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'list selection uses dark blue');
+    assert.deepEqual(selectedStyles[1],['rgb(41, 41, 41)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'tone selection uses pale blue ink');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
-    playerStyles.forEach(s=>assert.deepEqual(s,['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(51, 51, 51)','1px','12px','none'],'compact player control'));
+    playerStyles.forEach(s=>assert.deepEqual(s,['rgb(33, 33, 33)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px','8px','none'],'compact player control'));
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===20&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const compactCurrent=()=>evaluate(()=>{
       const current=document.querySelector('.current'),text=document.querySelector('.current-text'),star=document.querySelector('#favoriteToggle');
@@ -588,6 +588,12 @@ async function main(){
     assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(223, 189, 112)'],'marked star is yellow with no frame');
     assert.equal(await evaluate(()=>getComputedStyle(document.querySelector('#favoriteToggle svg')).stroke),'rgb(179, 156, 103)','yellow star has a readable icon outline, not an outer frame');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+    const speakerMotion=await evaluate(()=>{
+      const player=document.querySelector('#player'),icon=document.querySelector('#toneGrid button[aria-pressed="true"] .tone-playback-icon'),previous=player.dataset.playback;
+      try{return ['idle','playing','paused'].map(state=>{player.dataset.playback=state;const s=getComputedStyle(icon);return [s.visibility,s.animationName,s.animationDuration]})}
+      finally{player.dataset.playback=previous}
+    });
+    assert.deepEqual(speakerMotion,[['hidden','none','0s'],['visible','tone-speaker-waves','0.9s'],['visible','none','0s']],'only the audible speaker animates; idle is hidden and pause is static');
     const pop=await evaluate(()=>{
       const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
       b.click();
@@ -597,22 +603,22 @@ async function main(){
       const next=icon.getAnimations().filter(a=>a.effect?.getTiming().duration===320);
       return {first,second:next.length===1&&next[0]!==a,pressed:b.getAttribute('aria-pressed')};
     });
-    assert.deepEqual(pop,{first:false,second:false,pressed:'true'},'each click animates; rapid repeat cancels previous bounce');
-    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(223, 189, 112)'],'animation does not introduce a background or border');
-    // Start a fresh star pulse and immediately switch motion preference.
+    assert.deepEqual(pop,{first:false,second:false,pressed:'true'},'rapid star toggles update saved state without bounce');
+    assert.deepEqual(await evaluate(starSurface),[...bare,'rgb(223, 189, 112)'],'star toggle does not introduce a background or border');
+    // Switch motion preference after rapid star toggles.
     await evaluate(()=>{const b=document.querySelector('#favoriteToggle');b.click();b.click()});
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-    await until(()=>evaluate(()=>!document.querySelector('#favoriteToggle svg').getAnimations().some(a=>a.effect?.getTiming().duration===320)),'reduced motion cancels in-flight star bounce');
+    await until(()=>evaluate(()=>!document.querySelector('#favoriteToggle svg').getAnimations().some(a=>a.effect?.getTiming().duration===320)),'star remains static in reduced motion');
     assert.equal(await evaluate(()=>document.querySelector('#favoriteToggle').getAttribute('aria-pressed')),'true','motion preference leaves saved state intact');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     const changedTone=await evaluate(()=>{
       const b=document.querySelector('#favoriteToggle'),icon=b.querySelector('svg');
-      b.click();b.click(); // Preserve the saved tone but start a fresh animation.
+      b.click();b.click(); // Preserve the saved tone after rapid toggles.
       const wasBouncing=icon.getAnimations().some(a=>a.effect?.getTiming().duration===320);
       document.querySelector('#toneGrid button[data-tone="4"]').click();
       return {wasBouncing,stillBouncing:icon.getAnimations().some(a=>a.effect?.getTiming().duration===320)};
     });
-    assert.deepEqual(changedTone,{wasBouncing:false,stillBouncing:false},'changing tone cancels the old star bounce');
+    assert.deepEqual(changedTone,{wasBouncing:false,stillBouncing:false},'changing tone leaves star motion-free');
     const tonePulse=await evaluate(()=>{
       const b=document.querySelector('#toneGrid button[data-tone="4"]');
       const pulses=el=>el.getAnimations().filter(a=>a.id==='pvt-learning-feedback');
@@ -624,7 +630,7 @@ async function main(){
         nextRing:pulses(next).length===1,noBounce:pulses(next.querySelector('strong')).length===0,
         duration:pulses(next)[0]?.effect.getTiming().duration};
     });
-    assert.deepEqual(tonePulse,{first:false,repeat:false,oldCleared:true,nextRing:false,noBounce:true},'tone uses the same calm inner accent and no bounce');
+    assert.deepEqual(tonePulse,{first:false,repeat:false,oldCleared:true,nextRing:false,noBounce:true},'tone changes selection without pulse or bounce');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'return to saved tone');
     const listPulse=await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-s="ma"]');
@@ -637,7 +643,7 @@ async function main(){
         duration:next[0]?.effect.getTiming().duration,inner:frames.length===3&&frames.every(f=>/\binset\b/.test(f.boxShadow)),
         stable:b.offsetWidth===before[0]&&b.offsetHeight===before[1]};
     });
-    assert.deepEqual(listPulse,{first:false,repeated:false,inner:false,stable:true},'list uses the same replayable inset pulse as matrix');
+    assert.deepEqual(listPulse,{first:false,repeated:false,inner:false,stable:true},'list selection updates without pulse or layout movement');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'list pulse playback ended');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await filterGroup('m');
@@ -663,12 +669,12 @@ async function main(){
     assert.deepEqual(await evaluate(()=>{
       const c=getComputedStyle(document.querySelector('#mobileMatches button[data-key="ma:3"]'));
       return [c.backgroundColor,c.color,c.borderTopColor];
-    }),['rgb(37, 37, 37)','rgb(236, 236, 236)','rgb(85, 85, 85)'],'saved review selection matches blue tone palette');
+    }),['rgb(32, 37, 44)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'saved review selection matches blue tone palette');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     assert(await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-key="ma:3"]');b.click();
       return !b.getAnimations().some(a=>a.id==='pvt-learning-feedback');
-    }),'saved review also uses shared inset pulse');
+    }),'saved review selection has no pulse');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#favoriteToggle').click());
     await until(()=>evaluate(()=>document.querySelector('#player').hidden&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (0)'&&document.querySelectorAll('#mobileMatches button[data-key]').length===0&&!document.querySelector('#undoFavorite')),'remove last saved tone without undo');
@@ -718,25 +724,25 @@ async function main(){
       const fill=el=>getComputedStyle(el).backgroundColor;
       const regular=[...document.querySelectorAll('#chart td[data-cell]:not(.hit):not(.dim):not(.selected)')];
       const stripe=new Set(regular.map(fill));
-      const striped=stripe.size===1&&stripe.has('rgb(0, 0, 0)')&&stripe.has('rgb(0, 0, 0)');
+      const striped=stripe.size===1&&stripe.has('rgb(0, 0, 0)');
       const blanks=[...document.querySelectorAll('#chart td.blank')].every(el=>fill(el)==='rgb(0, 0, 0)');
-      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(23, 23, 23)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(168, 199, 250)'));
-      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(23, 23, 23)'&&getComputedStyle(el).color==='rgb(168, 213, 186)');
+      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(23, 23, 23)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(173, 199, 230)'));
+      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(23, 23, 23)'&&getComputedStyle(el).color==='rgb(173, 208, 184)');
       const cell=document.querySelector('#chart td[data-cell="ma"]'),original=cell.className,button=cell.querySelector('.syllable');
       try{
         const states=['','hit','dim','search-target','selected'].map(state=>{
           cell.className=state;
           return {fill:fill(cell),matches:fill(cell)===fill(button)};
         });
-        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow==='none',selectedInk=selected.color==='rgb(236, 236, 236)',reducedMotion=selected.transitionDuration==='0s',noDoubleBorder=selected.borderTopWidth==='0px';
+        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow==='none',selectedInk=selected.color==='rgb(190, 214, 250)',reducedMotion=selected.transitionDuration==='0s',noDoubleBorder=selected.borderTopWidth==='0px';
         return {striped,blanks,initialColors,finalColors,states,selectedEdge,selectedInk,reducedMotion,noDoubleBorder};
       }finally{cell.className=original}
     });
     assert(matrixPalette.striped&&matrixPalette.blanks&&matrixPalette.initialColors&&matrixPalette.finalColors
       &&matrixPalette.selectedEdge&&matrixPalette.selectedInk&&matrixPalette.reducedMotion&&matrixPalette.noDoubleBorder,
       'matrix tinted rows, blank cells, colored headers and stable selection: '+JSON.stringify(matrixPalette));
-    assert(matrixPalette.states.every(s=>s.matches)&&['rgb(0, 0, 0)','rgb(0, 0, 0)'].includes(matrixPalette.states[0].fill),'matrix buttons inherit their row surface');
-    assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(33, 33, 33)','rgb(0, 0, 0)',matrixPalette.states[0].fill,'rgb(37, 37, 37)'],'search, dim and selected matrix surfaces remain distinct');
+    assert(matrixPalette.states.every(s=>s.matches)&&matrixPalette.states[0].fill==='rgb(0, 0, 0)','matrix buttons inherit their row surface');
+    assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(33, 33, 33)','rgb(0, 0, 0)',matrixPalette.states[0].fill,'rgb(32, 37, 44)'],'search, dim and selected matrix surfaces remain distinct');
     await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'},{name:'prefers-reduced-motion',value:'reduce'}]});
     const contrastSelection=await evaluate(()=>{
       const cell=document.querySelector('#chart td[data-cell="ma"]'),button=cell.querySelector('button'),old=cell.className;
@@ -762,10 +768,10 @@ async function main(){
       b.click();
       return {first:!!first,repeated:repeated.length===1&&second!==first,
         oldCleared:pulses(a).length===0,next:pulses(b).length===1,
-        selectedSurface:getComputedStyle(b.closest('td')).backgroundColor==='rgb(37, 37, 37)',
+        selectedSurface:getComputedStyle(b.closest('td')).backgroundColor==='rgb(32, 37, 44)',
         stable:before.width===after.width&&before.height===after.height};
     });
-    assert.deepEqual(matrixPulse,{first:false,repeated:false,oldCleared:true,next:false,selectedSurface:true,stable:true},'matrix pulse repeats cleanly, keeps the selected tint and preserves cell size');
+    assert.deepEqual(matrixPulse,{first:false,repeated:false,oldCleared:true,next:false,selectedSurface:true,stable:true},'matrix selection remains motion-free, keeps tint and preserves cell size');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     const desktopIcons=checkIcons(await iconSizes(),'desktop');
     assert(desktopIcons.size>mobileIcons.size&&desktopIcons.star>mobileIcons.star,'speaker and star grow on wide screens');
@@ -805,20 +811,22 @@ async function main(){
         const fits=el=>{const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1};
         const tiles=[...document.querySelectorAll('#toneGrid button')],old=tiles.map(b=>[b.querySelector('strong').textContent,b.style.getPropertyValue('--tone-label-units')]);
         const savedPlayback=player.dataset.playback;
+        const large=document.querySelector('#large'),oldLarge=large.textContent;
         try{
+          large.textContent='zhuāng';
           // Stress all four six-letter labels without changing the app's actual selection or audio.
           tiles.forEach((b,i)=>{b.querySelector('strong').textContent=['zhuāng','zhuáng','zhuǎng','zhuàng'][i];b.style.setProperty('--tone-label-units','4.60')});
           player.dataset.playback='playing';
           const aligned=tiles.every(b=>{
             const l=b.querySelector('strong').getBoundingClientRect(),i=b.querySelector('.tone-playback-icon').getBoundingClientRect(),r=b.getBoundingClientRect();
             const active=b.getAttribute('aria-pressed')==='true';
-            const vertical=active?i.bottom<=l.top+.5&&Math.abs((i.top+l.bottom-r.top-r.bottom)/2)<1.1:Math.abs((l.top+l.bottom-r.top-r.bottom)/2)<1.1;
+            const vertical=Math.abs((l.top+l.bottom-r.top-r.bottom)/2)<1.1&&(!active||i.left>=r.left&&i.right<=r.right+.5&&i.top>=r.top&&i.bottom<=l.top+.5);
             return vertical&&Math.abs((l.left+l.right-r.left-r.right)/2)<1.1&&l.left>=r.left-1&&l.right<=r.right+1;
           });
           return {page:document.documentElement.scrollWidth<=innerWidth+1,main:fits(main),player:fits(player),
             tiles:tiles.length===4&&tiles.every(b=>fits(b)&&b.scrollWidth<=b.clientWidth+2&&b.offsetHeight>=44),
-            aligned,search:fits(document.querySelector('#query'))};
-        }finally{tiles.forEach((b,i)=>{b.querySelector('strong').textContent=old[i][0];b.style.setProperty('--tone-label-units',old[i][1])});player.dataset.playback=savedPlayback}
+            aligned,currentFits:large.scrollWidth<=large.clientWidth+1,search:fits(document.querySelector('#query'))};
+        }finally{large.textContent=oldLarge;tiles.forEach((b,i)=>{b.querySelector('strong').textContent=old[i][0];b.style.setProperty('--tone-label-units',old[i][1])});player.dataset.playback=savedPlayback}
       });
       assert(Object.values(layout).every(Boolean),'Pinyin responsive '+width+'x'+height+': '+JSON.stringify(layout));
       const bars=await evaluate(()=>{
@@ -840,7 +848,7 @@ async function main(){
       assert(await compactCurrent(),'compact syllable and star remain balanced '+width+'x'+height);
       assert(await evaluate(()=>{
         const elements=[...document.querySelectorAll('.function-button svg,.search-icon,.favorite-toggle svg')].filter(el=>el.getClientRects().length);
-        const icons=elements.every(el=>{const r=el.getBoundingClientRect();return r.width>=17.9&&r.width<=30.1&&Math.abs(r.width-r.height)<.5});
+        const icons=elements.every(el=>{const r=el.getBoundingClientRect();return r.width>=15.9&&r.width<=24.1&&Math.abs(r.width-r.height)<.5});
         const controls=[...document.querySelectorAll('.search,.view-select,.group-jump,.play-scope,.settings-toggle,.actions button')].filter(el=>el.getClientRects().length);
         return icons&&controls.every(el=>{const r=el.getBoundingClientRect(),style=getComputedStyle(el);return r.height>=43.99&&parseFloat(style.fontSize)>=13.99&&(el.matches('input,select')||el.scrollWidth<=el.clientWidth+2)});
       }),'responsive input and button icons '+width+'x'+height);
@@ -1036,7 +1044,8 @@ async function main(){
     await uploadBackup({...backupV4,preferences:{...backupV4.preferences,favorites:[]}});
     await evaluate(()=>{const input=document.querySelector('#transferInput');input.value=document.querySelector('#transferOutput').value;input.dispatchEvent(new Event('input'));window.confirm=()=>true;document.querySelector('#transferImport').click()});
     await until(()=>evaluate(()=>document.querySelector('#transferStatus').textContent.includes('Đã phục hồi chính xác')&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (2)'),'transfer restores exact data without file');
-    assert(await evaluate(()=>{const n=document.querySelector('#transferStatus');return n.classList.contains('success')&&!n.classList.contains('error')&&getComputedStyle(n).color==='rgb(157, 198, 173)'}),'confirmed transfer shows green success notice');
+    const transferSuccess=await evaluate(()=>{const n=document.querySelector('#transferStatus');return {success:n.classList.contains('success'),error:n.classList.contains('error'),ink:getComputedStyle(n).color}});
+    assert.deepEqual(transferSuccess,{success:true,error:false,ink:'rgb(168, 213, 186)'},'confirmed transfer shows green success notice');
 
     assert.equal(transferCheck.doc.kind,'pvt-pinyin-backup');
     assert.equal(transferCheck.doc.version,5);
