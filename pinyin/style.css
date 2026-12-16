@@ -1,4 +1,4 @@
-/* pvt-release:ui-148 */
+/* pvt-release:ui-149 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1075,21 +1075,33 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
   #query,#playScope,#viewSelect,.settings-fields select,.transfer-code {
     --field-fill:#1c1c1c; --field-ink:#c0c0c0; --field-border:#686868;
-    --field-hover:#888888; --field-focus:#c0c0c0; --field-ring:#c0c0c020; --field-active:#303030;
+    --field-hover:#888888; --field-focus:#c0c0c0; --field-ring:#90909018; --field-active:#242424;
     caret-color:#c0c0c0;
   }
   .search-wrap .search-icon {--field-focus:#c0c0c0}
   #query::placeholder {color:#909090}
   .transfer-code[readonly] {background-color:#101010}
   #playControl,#quizDialog #quizListen {
-    --button-fill:#c0c0c0; --button-ink:#000000; --button-edge:#c0c0c0;
-    --button-base:#909090; --button-hover:#d0d0d0; --button-press:#b0b0b0;
+    --button-fill:#303030; --button-ink:#c0c0c0; --button-edge:#909090;
+    --button-base:#909090; --button-hover:#383838; --button-press:#282828;
   }
   #settingsToggle,#print,#settingsClose,#quizDialog #quizClose,#quizOpen,#transferGenerate,#transferCopy,#transferImport {
     --button-fill:#1c1c1c; --button-ink:#c0c0c0; --button-edge:#686868;
-    --button-base:#686868; --button-hover:#303030; --button-press:#383838;
+    --button-base:#686868; --button-hover:#242424; --button-press:#181818;
   }
   .function-button {box-shadow:none}
   .function-button:focus-visible {outline-color:#c0c0c0}
   #chart tbody th {color:var(--ink)}
+}
+
+/* Low-glare interaction feedback; preserve semantic quiz states and print. */
+@media screen and (forced-colors:none) {
+  .function-button:not(:disabled):not(.quiz-correct):not(.quiz-wrong):not([data-state="playing"]):hover {border-color:var(--button-edge);box-shadow:none}
+  .function-button:active:not(:disabled):not(.quiz-correct):not(.quiz-wrong) {box-shadow:none;filter:none;transform:none}
+  .function-button:focus-visible {outline:2px solid #909090;outline-offset:2px}
+  :is(#query,#playScope,#viewSelect,.settings-fields select,.transfer-code):focus {box-shadow:0 0 0 1px var(--field-ring);}
+  #chart .syllable,.mobile-syllable,.tones button[data-tone],.workspace-tab,.function-button { -webkit-tap-highlight-color:transparent; }
+}
+@media screen and (forced-colors:none) and (prefers-reduced-motion:no-preference) {
+  .function-button,#chart .syllable,.mobile-syllable,.tones button[data-tone],.workspace-tab,:is(#query,#playScope,#viewSelect,.settings-fields select,.transfer-code) {transition:background-color 120ms ease-out,border-color 120ms ease-out,color 120ms ease-out}
 }

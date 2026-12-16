@@ -176,7 +176,7 @@ async function main(){
       return {listen:read('#playControl'),settings:read('#settingsToggle'),quiz:read('#quizOpen'),tile:read('#mobileMatches .mobile-syllable'),select:read('#viewSelect'),search:read('#query'),page:getComputedStyle(document.documentElement).backgroundColor,header:getComputedStyle(document.querySelector('#chart thead th')).backgroundColor};
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
-    const palettes={"settings":["rgb(28, 28, 28)","rgb(192, 192, 192)","rgb(104, 104, 104)","1px","11px"],"nav":["rgb(28, 28, 28)","rgb(192, 192, 192)","rgb(104, 104, 104)","1px","11px"],"transfer":["rgb(28, 28, 28)","rgb(192, 192, 192)","rgb(104, 104, 104)","1px","11px"],"exam":["rgb(28, 28, 28)","rgb(192, 192, 192)","rgb(104, 104, 104)","1px","11px"],"listen":["rgb(192, 192, 192)","rgb(0, 0, 0)","rgb(192, 192, 192)","1px","11px"]};
+    const palettes={"settings":["rgb(28, 28, 28)","rgb(192, 192, 192)","rgb(104, 104, 104)","1px","11px"],"nav":["rgb(28, 28, 28)","rgb(192, 192, 192)","rgb(104, 104, 104)","1px","11px"],"transfer":["rgb(28, 28, 28)","rgb(192, 192, 192)","rgb(104, 104, 104)","1px","11px"],"exam":["rgb(28, 28, 28)","rgb(192, 192, 192)","rgb(104, 104, 104)","1px","11px"],"listen":["rgb(48, 48, 48)","rgb(192, 192, 192)","rgb(144, 144, 144)","1px","11px"]};
     const checkRole=(style,role,label,disabled=false,radius='11px')=>{
       assert.deepEqual(style.slice(0,5),[...palettes[role].slice(0,4),radius],label+' palette');
       assert.equal(style[5],'none',label+' flat button surface');
@@ -195,7 +195,7 @@ async function main(){
       el.focus({preventScroll:true});
       await new Promise(resolve=>setTimeout(resolve,220));
       const focused=getComputedStyle(el),after=el.getBoundingClientRect();
-      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(192, 192, 192)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(48, 48, 48)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
+      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow!=='none'&&focused.borderTopColor==='rgb(192, 192, 192)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(36, 36, 36)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
