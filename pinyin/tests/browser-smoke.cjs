@@ -204,11 +204,11 @@ async function main(){
     })));
     assert.deepEqual(selectRoles,{
       viewSelect:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
-      playScope:["rgb(23, 23, 23)","rgb(236, 236, 236)","rgb(51, 51, 51)"],
+      playScope:["rgb(23, 23, 23)","rgb(236, 236, 236)","rgba(0, 0, 0, 0)"],
       source:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       speed:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       practiceOrderMode:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"]
-    },'select roles use dark fill, bright ink and visible edge');
+    },'select roles use dark fill and bright ink; playback uses a shared outer edge');
     assert.equal(await evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark','Pinyin native controls use dark color scheme');
     assert.equal(styles.page,'rgb(0, 0, 0)','charcoal workspace background');
     assert.equal(styles.header,'rgb(23, 23, 23)','blue initial header');
@@ -556,23 +556,23 @@ async function main(){
           const c=getComputedStyle(icon),r=label.getBoundingClientRect(),i=icon.getBoundingClientRect(),b=button.getBoundingClientRect();
           rects.push([r.x,r.y,r.width,r.height]);tileRects.push([b.x,b.y,b.width,b.height]);
           const horizontal=center((r.left+r.right)/2,(b.left+b.right)/2);
-          const balanced=state==='idle'?center(rectMid(r),rectMid(b)):i.bottom<=r.top+.5&&center((i.top+r.bottom)/2,rectMid(b))&&center((i.left+i.right)/2,(r.left+r.right)/2);
+          const balanced=center(rectMid(r),rectMid(b))&&(state==='idle'||(i.top>=b.top&&i.right<=b.right+.5&&i.bottom<=r.top+.5));
           const others=[...document.querySelectorAll('#toneGrid button')].filter(x=>x!==button);
           const othersCentered=others.every(x=>center(rectMid(x.querySelector('strong').getBoundingClientRect()),rectMid(x.getBoundingClientRect())));
           return [c.width,c.height,c.visibility,horizontal,balanced,othersCentered];
         });
         const star=getComputedStyle(document.querySelector('#favoriteToggle svg'));
         const stable=tileRects.every(r=>r.every((v,i)=>Math.abs(v-tileRects[0][i])<.1));
-        const moves=rects[1][1]>rects[0][1]+5&&rects[1].every((v,i)=>Math.abs(v-rects[2][i])<.1);
-        return {speaker,stable,moves,star:[star.width,star.height]};
+        const labelStable=rects.every(r=>r.every((v,i)=>Math.abs(v-rects[0][i])<.1));
+        return {speaker,stable,labelStable,star:[star.width,star.height]};
       }finally{player.dataset.playback=previous}
     });
     const checkIcons=(value,label)=>{
       const size=parseFloat(value.speaker[0][0]),star=parseFloat(value.star[0]);
-      assert(size>=18.9&&size<=24.1&&star>=25.9&&star<=30.1&&star>size,label+' responsive icon dimensions');
+      assert(size>=11.9&&size<=16.1&&star>=17.9&&star<=24.1&&star>size,label+' responsive icon dimensions');
       assert.deepEqual(value.speaker,['hidden','visible','visible'].map(v=>[value.speaker[0][0],value.speaker[0][0],v,true,true,true]),label+' speaker placement');
       assert.deepEqual(value.star,[value.star[0],value.star[0]],label+' square star');
-      assert(value.stable&&value.moves,label+' stable tile and centered label');
+      assert(value.stable&&value.labelStable,label+' stable tile and centered label');
       return {size,star};
     };
     const mobileIcons=checkIcons(await iconSizes(),'mobile');
