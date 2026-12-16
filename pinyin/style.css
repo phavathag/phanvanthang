@@ -1488,3 +1488,18 @@ button:active:not(:disabled) { filter: brightness(.93); }
   :root[data-theme] .settings-content>.settings-card {border-radius:16px;border-color:var(--ui-border);box-shadow:none;}
   :root[data-theme] .settings-fields select {border-radius:12px;}
 }
+
+/* UI-189: quiz typography and neutral answer surfaces. */
+@media screen and (forced-colors:none) {
+  :root[data-theme] #quizDialog .quiz-heading h2 {
+    font-size:20px;font-weight:600;color:var(--ink);
+  }
+  :root[data-theme] #quizDialog .quiz-answers button {
+    font-size:var(--ui-text-large);border-radius:12px;font-weight:500;
+  }
+  :root[data-theme] #quizDialog .quiz-answers button:not(.quiz-correct):not(.quiz-wrong) {
+    --button-fill:var(--paper);--button-ink:var(--ink);--button-edge:var(--ui-border);
+    --button-hover:var(--ui-hover);--button-press:var(--ui-press);
+  }
+  :root[data-theme] #quizDialog #quizListen {border-radius:var(--ui-pill);font-weight:500;}
+}
