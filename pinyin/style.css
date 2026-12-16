@@ -1,4 +1,4 @@
-/* pvt-release:ui-147 */
+/* pvt-release:ui-148 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1060,36 +1060,36 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-top .action-panel {padding-top:7px;border-top:1px solid var(--line)}
 }
 
-/* ChatGPT-inspired neutral dark surfaces and controls. */
+/* Pure black low-glare surfaces and controls. */
 @media screen and (forced-colors:none) {
   :root {
-    --ink:#ececec; --muted:#b4b4b4; --dim-ink:#a0a0a0;
-    --workspace:#212121; --frame:#212121; --paper:#262626; --tab-track:#212121;
-    --tile:#2f2f2f; --tile-alt:#292929; --tile-empty:#242424; --tile-dim:#292929;
-    --line:#383838; --grid-line:#383838; --control-edge:#777777;
-    --blue:#ececec; --blue-edge:#888888; --blue-fill:#424242; --blue-hover:#383838; --blue-press:#505050;
-    --learning-fill:#424242; --learning-hover:#383838; --learning-press:#505050;
-    --learning-ink:#ffffff; --learning-edge:#b4b4b4; --learning-edge-active:#ececec;
-    --sky:#262626; --leaf:#262626; --header:#303030; --row-header:#303030;
-    --header-ink:#ececec; --explore:#262626; --input-surface:#303030;
+    --ink:#c0c0c0; --muted:#909090; --dim-ink:#888888;
+    --workspace:#000000; --frame:#000000; --paper:#101010; --tab-track:#000000;
+    --tile:#181818; --tile-alt:#121212; --tile-empty:#080808; --tile-dim:#121212;
+    --line:#282828; --grid-line:#282828; --control-edge:#686868;
+    --blue:#c0c0c0; --blue-edge:#707070; --blue-fill:#303030; --blue-hover:#282828; --blue-press:#383838;
+    --learning-fill:#303030; --learning-hover:#282828; --learning-press:#383838;
+    --learning-ink:#d0d0d0; --learning-edge:#909090; --learning-edge-active:#c0c0c0;
+    --sky:#101010; --leaf:#101010; --header:#1c1c1c; --row-header:#1c1c1c;
+    --header-ink:#c0c0c0; --explore:#101010; --input-surface:#1c1c1c;
   }
   #query,#playScope,#viewSelect,.settings-fields select,.transfer-code {
-    --field-fill:#303030; --field-ink:#ececec; --field-border:#777777;
-    --field-hover:#a0a0a0; --field-focus:#ececec; --field-ring:#ffffff20; --field-active:#424242;
-    caret-color:#ececec;
+    --field-fill:#1c1c1c; --field-ink:#c0c0c0; --field-border:#686868;
+    --field-hover:#888888; --field-focus:#c0c0c0; --field-ring:#c0c0c020; --field-active:#303030;
+    caret-color:#c0c0c0;
   }
-  .search-wrap .search-icon {--field-focus:#ececec}
-  #query::placeholder {color:#b4b4b4}
-  .transfer-code[readonly] {background-color:#262626}
+  .search-wrap .search-icon {--field-focus:#c0c0c0}
+  #query::placeholder {color:#909090}
+  .transfer-code[readonly] {background-color:#101010}
   #playControl,#quizDialog #quizListen {
-    --button-fill:#ececec; --button-ink:#212121; --button-edge:#ececec;
-    --button-base:#b4b4b4; --button-hover:#ffffff; --button-press:#d4d4d4;
+    --button-fill:#c0c0c0; --button-ink:#000000; --button-edge:#c0c0c0;
+    --button-base:#909090; --button-hover:#d0d0d0; --button-press:#b0b0b0;
   }
   #settingsToggle,#print,#settingsClose,#quizDialog #quizClose,#quizOpen,#transferGenerate,#transferCopy,#transferImport {
-    --button-fill:#303030; --button-ink:#ececec; --button-edge:#777777;
-    --button-base:#777777; --button-hover:#424242; --button-press:#505050;
+    --button-fill:#1c1c1c; --button-ink:#c0c0c0; --button-edge:#686868;
+    --button-base:#686868; --button-hover:#303030; --button-press:#383838;
   }
   .function-button {box-shadow:none}
-  .function-button:focus-visible {outline-color:#ececec}
+  .function-button:focus-visible {outline-color:#c0c0c0}
   #chart tbody th {color:var(--ink)}
 }
