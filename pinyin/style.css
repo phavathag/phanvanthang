@@ -1,4 +1,4 @@
-/* pvt-release:ui-165 */
+/* pvt-release:ui-166 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1081,7 +1081,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control {min-width:0;overflow-wrap:anywhere;}
 }
 
-/* UI-165: distinguish initials and finals with restrained accents. */
+/* UI-166: distinguish initials and finals with restrained accents. */
 @media screen and (forced-colors:none) {
   #chart thead th:not(:first-child),.group-title {color:#a8c7fa;font-weight:600;}
   #chart tbody th {color:#a8d5ba;font-weight:600;}
@@ -1095,7 +1095,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-165: flat, low-glare syllable selection and keyboard focus. */
+/* UI-166: flat, low-glare syllable selection and keyboard focus. */
 @media screen and (forced-colors:none) {
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {box-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent;}
   #chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.tones button[data-tone][aria-pressed="true"] {background:#252525;color:#ececec;}
@@ -1107,7 +1107,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-165: one flat interaction system across the entire screen UI. */
+/* UI-166: one flat interaction system across the entire screen UI. */
 @media screen and (forced-colors:none) {
   *,*::before,*::after {box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important;-webkit-tap-highlight-color:transparent;}
   :is(button,input,select,textarea,summary,a) {filter:none!important;}
@@ -1116,7 +1116,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control,.nav,.clear {text-shadow:none;}
 }
 
-/* UI-165: native list picker stays invisible; visible tabs share flat colors. */
+/* UI-166: native list picker stays invisible; visible tabs share flat colors. */
 @media screen and (forced-colors:none) {
   .workspace-shell .chart-toolbar .workspace-tab {background:#000;color:#b4b4b4;border-color:transparent;font-weight:500;}
   .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"],.workspace-shell .chart-toolbar .workspace-list-control[data-active="true"] {background:#252525;color:#ececec;border-color:#333333;font-weight:600;}
@@ -1178,9 +1178,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
  .workspace-top .tones button:not([aria-pressed="true"]) {color:#b4b4b4;}
  .current-text small,.footer,.release-note {color:#929292;}
  .favorite-toggle:not([aria-pressed="true"]) svg {color:#929292;}
- .comfort-label {display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:var(--type-sm);}
- #comfortInk {width:100%;min-height:44px;accent-color:#929292;cursor:pointer;}
- #comfortReset {min-height:44px;}
  @media (hover:hover) and (pointer:fine) {
   #chart td:not(.selected):not(.dim) .syllable:hover:not(:disabled),.mobile-syllable:not(.selected):hover:not(:disabled) {color:var(--reading-ink);background:#1c1c1c;}
  }
@@ -1192,11 +1189,6 @@ button:active:not(:disabled) { filter: brightness(.93); }
  .workspace-top #playScope {--field-fill:#171717;--field-border:transparent;--field-ink:#b4b4b4;--field-active:#212121;min-height:44px;border-radius:8px;font-weight:400;}
  .workspace-top #playControl {--button-fill:#212121;--button-ink:#d4d4d4;--button-edge:transparent;--button-base:transparent;--button-hover:#292929;min-height:44px;border-radius:8px;font-weight:500;}
  .workspace-top .actions #playScope:hover:not(:focus):not(:disabled) {background-color:#212121;}
- .comfort-label {align-items:center;flex-wrap:wrap;}
- .comfort-label select {min-height:44px;max-width:100%;}
- :root[data-comfort-grid="none"] #chart {--grid-line:transparent;}
- :root[data-comfort-grid="clear"] #chart {--grid-line:#383838;}
- :root[data-comfort-size="large"] #chart .syllable,:root[data-comfort-size="large"] .mobile-syllable {font-size:calc(var(--type-tile) * 1.12);}
  @media (max-width:360px) {.workspace-top .actions {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);}}
 }
 
@@ -1204,10 +1196,19 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (forced-colors:none) {
  .settings-content>.settings-card {min-width:0;border-color:#292929;box-shadow:none;}
  .settings-card h3 {font-weight:600;color:#d4d4d4;}
- .settings-card .comfort-label {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;min-height:44px;}
- .comfort-label output {text-align:right;}
- .settings-card .comfort-label select {width:100%;min-width:0;background-color:#171717;color:#b4b4b4;border-color:#333333;font-size:16px;}
- :root[data-comfort-density="relaxed"] .mobile-syllable {min-height:56px;}
- :root[data-comfort-density="relaxed"] #chart .syllable {padding-block:10px;}
- @media(max-width:360px){.settings-card .comfort-label:has(select){grid-template-columns:1fr;gap:4px;}}
+}
+
+/* Fixed Comfort Dark: color is reserved for learning focus. */
+@media screen and (forced-colors:none) {
+ :root {--reading-ink:#b4b4b4;--reading-selected:#a8c7fa;--reading-initial:#9cb6d6;--reading-final:#9abfa8;}
+ .group-grid {gap:3px 6px;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));}
+ .syllable-group + .syllable-group {margin-top:14px;}
+ .group-title {font-weight:600;padding-block:8px;margin-bottom:4px;}
+ .group-title::after {background:#202020;}
+ .mobile-syllable {min-height:44px;border-radius:8px;}
+ #chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .current strong,.workspace-top .tones button[aria-pressed="true"] {color:var(--reading-selected);}
+ #chart td.selected .syllable,.mobile-syllable.selected {background:#20252c;}
+ #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {color:var(--reading-selected);outline:1px solid #7289a5;}
+ .mobile-syllable.search-target:not(.selected) {color:#a8c7fa;outline:1px solid #46566b;background:#171c23;}
+ @media (max-width:760px) {.group-grid {grid-template-columns:repeat(auto-fill,minmax(4.5rem,1fr));gap:3px 4px;}}
 }

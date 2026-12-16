@@ -1,4 +1,4 @@
-/* pvt-release:ui-165 */
+/* pvt-release:ui-166 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1929,5 +1929,5 @@ if(initialSettingsScreen.open)setSettingsOpen(true);
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 
-/* Device-local comfort settings; preserve existing storage keys. */
-(()=>{const root=document.documentElement,reset=document.getElementById('comfortReset');const prefs=[['comfortInk','pvt-pinyin-comfort-ink-v1','70'],['comfortGrid','pvt-pinyin-grid-v1','soft'],['comfortSize','pvt-pinyin-size-v1','normal'],['comfortDensity','pvt-pinyin-density-v1','normal'],['comfortPause','pvt-pinyin-pause-v1','320']];for(const [id,key,def] of prefs){const el=document.getElementById(id);if(!el)continue;function apply(raw,save){let value;if(id==='comfortInk'){value=String(Math.max(50,Math.min(90,Math.round(Number(raw)||70))));const c=Math.round(Number(value)*255/100);root.style.setProperty('--reading-ink','rgb('+c+','+c+','+c+')');document.getElementById('comfortValue').textContent=value+'%';}else{value=[...el.options].some(o=>o.value===raw)?raw:def;root.dataset[id]=value;}el.value=value;if(save)try{localStorage.setItem(key,value)}catch{}}let initial=def;try{initial=localStorage.getItem(key)||def}catch{}apply(initial,false);el.addEventListener(id==='comfortInk'?'input':'change',()=>apply(el.value,true));if(id!=='comfortPause')reset?.addEventListener('click',()=>apply(def,true));}})();
+/* Playback interval remains a device-local learning preference. */
+(()=>{const el=document.getElementById('comfortPause');if(!el)return;const key='pvt-pinyin-pause-v1';try{const value=localStorage.getItem(key);if([...el.options].some(o=>o.value===value))el.value=value;}catch{}el.addEventListener('change',()=>{try{localStorage.setItem(key,el.value)}catch{}});})();
