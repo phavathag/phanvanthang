@@ -346,6 +346,16 @@ async function main(){
     await evaluate(()=>{for(const [id,val] of [['source','human'],['speed','1'],['practiceOrderMode','ordered']]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#transferSend').open=false;document.querySelector('#settingsClose').click()});
     assert(await evaluate(()=>!document.querySelector('#settingsPanel').open&&document.querySelector('#settingsToggle').getAttribute('aria-expanded')==='false'),'back returns to learning');
     assert(await evaluate(()=>document.querySelector('#viewSelect').value==='list'&&document.querySelector('#groupJump').value===''&&document.querySelectorAll('#mobileMatches button[data-s]').length===411&&document.querySelector('#player').hidden),'ordinary reload retains explicitly selected List without autoplay');
+    for(const method of ['button','escape']){
+      await evaluate(()=>{const b=document.querySelector('#settingsToggle');b.focus();b.click()});
+      assert(await evaluate(()=>document.activeElement===document.querySelector('#settingsClose')),'settings initial focus');
+      if(method==='button')await evaluate(()=>document.querySelector('#settingsClose').click());
+      else{
+        await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+        await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+      }
+      await until(()=>evaluate(()=>!document.querySelector('#settingsPanel').open&&document.activeElement===document.querySelector('#settingsToggle')),'settings restores opener focus: '+method);
+    }
     const filterGroup=value=>evaluate(v=>{const s=document.querySelector('#groupJump');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));return [...document.querySelectorAll('#mobileMatches .syllable-group')].map(g=>g.dataset.initial)},value);
     assert.deepEqual(await filterGroup('m'),['m'],'selecting m shows only m');
     assert(await evaluate(()=>!document.querySelector('#workspaceListTab').getAnimations().some(a=>a.id==='pvt-function-feedback')),'native filter respects reduced motion');
@@ -912,6 +922,16 @@ async function main(){
       assert(panelLayout.ok,'workspace panels align and compact correctly '+width+'x'+height+': '+JSON.stringify(panelLayout));
     }
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+    for(const method of ['button','escape']){
+      await evaluate(()=>{const b=document.querySelector('#quizOpen');b.focus();b.click()});
+      assert(await evaluate(()=>document.activeElement===document.querySelector('#quizListen')),'quiz initial focus');
+      if(method==='button')await evaluate(()=>document.querySelector('#quizClose').click());
+      else{
+        await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+        await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+      }
+      await until(()=>evaluate(()=>!document.querySelector('#quizDialog').open&&document.activeElement===document.querySelector('#quizOpen')&&quiz===null),'quiz restores opener focus: '+method);
+    }
     await evaluate(()=>document.querySelector('#quizOpen').click());
     assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#quizDialog')).backgroundColor==='rgb(0, 0, 0)'),'quiz dialog uses an opaque charcoal surface');
