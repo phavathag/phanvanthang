@@ -960,7 +960,7 @@ async function main(){
     }
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
     await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
-    const quizRing=await evaluate(()=>{const b=document.activeElement,c=getComputedStyle(b);return document.querySelector('#quizDialog').contains(b)&&c.outlineColor==='rgb(142, 185, 244)'&&c.outlineWidth==='2px'});
+    const quizRing=await evaluate(()=>{const b=document.activeElement,c=getComputedStyle(b);return document.querySelector('#quizDialog').contains(b)&&c.outlineColor==='rgb(153, 195, 255)'&&c.outlineWidth==='2px'});
     assert(quizRing,'quiz keyboard interaction has a visible blue focus ring');
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#quizDialog')).animationName==='none'),'quiz opening respects reduced motion');
