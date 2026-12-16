@@ -68,7 +68,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 async function open(name){try{return await caches.open(name)}catch(_){return null}}
 async function match(cache,key){try{return cache&&await cache.match(key)}catch(_){return null}}
 async function save(cache,key,response){if(cache&&response.status===200&&response.type!=='opaque'){try{await cache.put(key,response.clone())}catch(_){}}}
-function isFile(response){return response&&response.status===200&&response.type!=='opaque'&&!(response.headers.get('Content-Type')||'').includes('text/html')}
+function isFile(response){return response&&response.status===200&&response.type!=='opaque'&&!(response.headers.get('Content-Type')||'').toLowerCase().includes('text/html')}
 
 async function shell(request,url,relative,page){
   const key=page?asset('index.html'):url.href;
