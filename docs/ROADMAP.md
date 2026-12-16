@@ -1,5 +1,9 @@
 # Kế hoạch triển khai theo mốc
 
+## Pinyin UI-186 (ứng viên phát hành) · 16/12/2026
+
+Hoàn tất kiểm thử UI-186, duyệt PR và xác minh triển khai. Tiếp tục rà soát CSS dư thừa và giao diện trên thiết bị thật.
+
 ## Pinyin UI-185 (ứng viên phát hành) · 16/12/2026
 
 Hoàn tất cross-browser trên commit phát hành, duyệt PR, kiểm tra website và cache sau hợp nhất. Tiếp tục loại bỏ CSS dư thừa bằng kiểm thử bảo toàn cascade; chưa tuyên bố tương đồng tuyệt đối với ChatGPT.

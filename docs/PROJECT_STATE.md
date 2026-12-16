@@ -1,5 +1,9 @@
 # Trạng thái dự án
 
+## Pinyin UI-186 (ứng viên phát hành) · 16/12/2026
+
+UI-185 đã hợp nhất qua PR #21; regression #267 và cross-browser #42 đạt. UI-186: regression #273 đạt, cross-browser #48 đang chạy tại thời điểm ghi. Chưa hợp nhất UI-186 hoặc xác minh website/thiết bị thật.
+
 ## Pinyin UI-185 (ứng viên phát hành) · 16/12/2026
 
 Ứng viên phát hành UI-185: regression #266 đạt sau khi đồng bộ shell; cross-browser #41 chưa có kết quả tại thời điểm ghi. Chưa hợp nhất, chưa xác minh website hoặc thiết bị thật.

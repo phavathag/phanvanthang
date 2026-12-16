@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin UI-186 (ứng viên phát hành) · 16/12/2026
+
+Gộp các khối media liền kề, tập trung biến focus và màu chữ, tái sử dụng biến nền/viền và gộp quy tắc font 16px. Đồng bộ sáu tệp shell UI-186.
+
 ## Pinyin UI-185 (ứng viên phát hành) · 16/12/2026
 
 Thống nhất bảng màu trung tính sáng/tối, font hệ thống, kích thước điều khiển, nút chính bo tròn và focus 2px. Giữ màu phản hồi học tập và bản in. Gộp một số khối CSS liền kề; đồng bộ sáu tệp shell UI-185.
