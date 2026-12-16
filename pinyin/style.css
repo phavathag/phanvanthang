@@ -1060,27 +1060,36 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-top .action-panel {padding-top:7px;border-top:1px solid var(--line)}
 }
 
-/* UI-146 Google Dark controls. Preserve learning and feedback colors. */
+/* ChatGPT-inspired neutral dark surfaces and controls. */
 @media screen and (forced-colors:none) {
+  :root {
+    --ink:#ececec; --muted:#b4b4b4; --dim-ink:#a0a0a0;
+    --workspace:#212121; --frame:#212121; --paper:#262626; --tab-track:#212121;
+    --tile:#2f2f2f; --tile-alt:#292929; --tile-empty:#242424; --tile-dim:#292929;
+    --line:#383838; --grid-line:#383838; --control-edge:#777777;
+    --blue:#ececec; --blue-edge:#888888; --blue-fill:#424242; --blue-hover:#383838; --blue-press:#505050;
+    --learning-fill:#424242; --learning-hover:#383838; --learning-press:#505050;
+    --learning-ink:#ffffff; --learning-edge:#b4b4b4; --learning-edge-active:#ececec;
+    --sky:#262626; --leaf:#262626; --header:#303030; --row-header:#303030;
+    --header-ink:#ececec; --explore:#262626; --input-surface:#303030;
+  }
   #query,#playScope,#viewSelect,.settings-fields select,.transfer-code {
-    --field-fill:#303134; --field-ink:#e8eaed; --field-border:#85898f;
-    --field-hover:#bdc1c6; --field-focus:#8ab4f8; --field-ring:#8ab4f838; --field-active:#202124;
-    caret-color:#8ab4f8;
+    --field-fill:#303030; --field-ink:#ececec; --field-border:#777777;
+    --field-hover:#a0a0a0; --field-focus:#ececec; --field-ring:#ffffff20; --field-active:#424242;
+    caret-color:#ececec;
   }
-  .search-wrap .search-icon {--field-focus:#8ab4f8}
-  #query::placeholder {color:#bdc1c6}
-  .transfer-code[readonly] {background-color:#292a2d}
+  .search-wrap .search-icon {--field-focus:#ececec}
+  #query::placeholder {color:#b4b4b4}
+  .transfer-code[readonly] {background-color:#262626}
   #playControl,#quizDialog #quizListen {
-    --button-fill:#8ab4f8; --button-ink:#202124; --button-edge:#8ab4f8;
-    --button-base:#669df6; --button-hover:#aecbfa; --button-press:#78a9f6;
+    --button-fill:#ececec; --button-ink:#212121; --button-edge:#ececec;
+    --button-base:#b4b4b4; --button-hover:#ffffff; --button-press:#d4d4d4;
   }
-  #settingsToggle,#print,#settingsClose,#quizDialog #quizClose {
-    --button-fill:#303134; --button-ink:#e8eaed; --button-edge:#85898f;
-    --button-base:#85898f; --button-hover:#3c4043; --button-press:#45494d;
+  #settingsToggle,#print,#settingsClose,#quizDialog #quizClose,#quizOpen,#transferGenerate,#transferCopy,#transferImport {
+    --button-fill:#303030; --button-ink:#ececec; --button-edge:#777777;
+    --button-base:#777777; --button-hover:#424242; --button-press:#505050;
   }
-  #quizOpen,#transferGenerate,#transferCopy,#transferImport {
-    --button-fill:#253b59; --button-ink:#aecbfa; --button-edge:#8ab4f8;
-    --button-base:#8ab4f8; --button-hover:#30496b; --button-press:#36537a;
-  }
-  .function-button:focus-visible {outline-color:#8ab4f8}
+  .function-button {box-shadow:none}
+  .function-button:focus-visible {outline-color:#ececec}
+  #chart tbody th {color:var(--ink)}
 }
