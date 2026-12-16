@@ -1123,7 +1123,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (forced-colors:none) {
   .workspace-shell .chart-toolbar .workspace-tab {background:#000;color:#b4b4b4;border-color:transparent;font-weight:500;}
   .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"],.workspace-shell .chart-toolbar .workspace-list-control[data-active="true"] {background:#252525;color:#ececec;border-color:#333333;font-weight:600;}
-  .workspace-shell .chart-toolbar .workspace-list-control[data-active="true"]:has(#groupJump[data-filtered="true"]) {border-color:#333333;}
+  .workspace-shell .chart-toolbar .workspace-list-control[data-active="true"]:has(#groupJump[data-filtered="true"]) {border-color:var(--line);}
   .workspace-list-control:focus-within {outline:2px solid #a8a8a8;outline-offset:1px;}
   @supports selector(:has(*)) {
    .workspace-list-control:focus-within {outline:none;}
