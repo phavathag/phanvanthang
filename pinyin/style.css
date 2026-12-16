@@ -1199,16 +1199,12 @@ button:active:not(:disabled) { filter: brightness(.93); }
  /* The desktop action panel is narrow even when the viewport is wide. */
  @media (min-width:761px) and (min-height:501px) {.workspace-top .actions {grid-template-columns:minmax(0,1fr);}}
  @media (max-width:360px) {.workspace-top .actions {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);}}
-}
 
-/* Settings readability. */
-@media screen and (forced-colors:none) {
+ /* Settings readability. */
  .settings-content>.settings-card {min-width:0;border-color:#292929;box-shadow:none;}
  .settings-card h3 {font-weight:600;color:#d4d4d4;}
-}
 
-/* Fixed Comfort Dark: color is reserved for learning focus. */
-@media screen and (forced-colors:none) {
+ /* Fixed Comfort Dark: color is reserved for learning focus. */
  .group-grid {gap:3px 6px;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));}
  .syllable-group + .syllable-group {margin-top:14px;}
  .group-title {font-weight:600;padding-block:8px;margin-bottom:4px;}
@@ -1217,10 +1213,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {color:var(--reading-selected);outline:2px solid #a8c7fa;}
  .mobile-syllable.search-target:not(.selected) {color:#a8c7fa;outline:1px solid #46566b;background:#171c23;}
  @media (max-width:760px) {.group-grid {grid-template-columns:repeat(auto-fill,minmax(4.5rem,1fr));gap:3px 4px;}}
-}
 
-/* Consistent neutral control typography, without bright hover flashes. */
-@media screen and (forced-colors:none) {
+ /* Consistent neutral control typography, without bright hover flashes. */
  :root {--control-ink:#ececec;--control-placeholder:#9b9b9b;--control-disabled:#929292;}
  :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {--field-ink:var(--control-ink);color:var(--control-ink);caret-color:var(--control-ink);}
  :is(input,textarea)::placeholder {color:var(--control-placeholder);opacity:1;}
@@ -1232,10 +1226,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
   :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea):hover:not(:disabled) {color:var(--control-ink);}
  }
  :is(input,select,textarea,button):disabled {color:var(--control-disabled);}
-}
 
-/* Stable selection geometry: focus changes paint, not layout. */
-@media screen and (forced-colors:none) {
+ /* Stable selection geometry: focus changes paint, not layout. */
  #chart td .syllable,.mobile-syllable {font-weight:400;transform:none!important;}
  #chart td .syllable:active,.mobile-syllable:active,.tones button[data-tone]:active {transform:none!important;}
  .chart-wrap {scrollbar-gutter:stable;overflow-anchor:none;}
@@ -1245,10 +1237,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  @media (min-width:761px) and (max-width:1000px) and (min-height:501px) {
   .workspace-top .study-stage {grid-template-columns:minmax(0,1fr);gap:8px;}
  }
-}
 
-/* Center labels independently of the animated speaker. */
-@media screen and (forced-colors:none) {
+ /* Center labels independently of the animated speaker. */
  .workspace-top .tones button[data-tone],
  .workspace-top .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"],
  .workspace-top .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"] {
@@ -1260,12 +1250,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  @media (prefers-reduced-motion:no-preference) {
   .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"] .tone-playback-icon {animation:tone-speaker-waves 900ms step-end infinite!important;}
  }
-}
 
-
-
-/* Responsive type and icons; dimensions depend on viewport, never playback. */
-@media screen and (forced-colors:none) {
+ /* Responsive type and icons; dimensions depend on viewport, never playback. */
  :root {--icon-ui:clamp(16px,1.1vw + 10px,20px);--icon-nav:clamp(18px,1.1vw + 12px,22px);--type-tile:clamp(15px,1vw + 10px,19px);}
  .workspace-top .tones {--responsive-tone-height:clamp(48px,4vw + 32px,60px);--responsive-speaker:clamp(12px,.65vw + 8px,16px);}
  .workspace-top .tones button strong {line-height:1.25;max-width:100%;font-size:var(--tone-label-max);}
@@ -1280,11 +1266,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  .workspace-top #playControl svg {width:var(--icon-ui);height:var(--icon-ui);flex-shrink:0;}
  .workspace-top #playControl,.workspace-top #playScope {font-size:clamp(14px,.45vw + 12px,17px);}
  @media(max-width:760px){.workspace-top #query,.settings-content input,.settings-content select,.settings-content textarea {font-size:16px;}}
-}
 
-
-/* Listening test: a distinct, flat dark dialog with stable feedback rows. */
-@media screen and (forced-colors:none) {
+ /* Listening test: a distinct, flat dark dialog with stable feedback rows. */
   #quizDialog {background:#28292b;border-color:#454649;border-radius:18px;}
   #quizDialog::backdrop {background:rgba(0,0,0,.76);}
   #quizTitle {color:#ececec;}
@@ -1312,10 +1295,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
     #quizDialog {padding:12px;}
     #quizDialog .quiz-syllable {margin-block:4px 8px;}
   }
-}
 
-/* UI-183: light appearance, independent of print and forced colors. */
-@media screen and (forced-colors:none) {
+ /* UI-183: light appearance, independent of print and forced colors. */
  :root:not([data-theme="dark"]) {
   color-scheme:light;
   --ink:#0d0d0d;--muted:#676767;--dim-ink:#777;
