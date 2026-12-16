@@ -715,7 +715,7 @@ async function main(){
       const fill=el=>getComputedStyle(el).backgroundColor;
       const regular=[...document.querySelectorAll('#chart td[data-cell]:not(.hit):not(.dim):not(.selected)')];
       const stripe=new Set(regular.map(fill));
-      const striped=stripe.size===2&&stripe.has('rgb(47, 47, 47)')&&stripe.has('rgb(38, 38, 38)');
+      const striped=stripe.size===2&&stripe.has('rgb(47, 47, 47)')&&stripe.has('rgb(41, 41, 41)');
       const blanks=[...document.querySelectorAll('#chart td.blank')].every(el=>fill(el)==='rgb(36, 36, 36)');
       const initialColors=[...document.querySelectorAll('#chart thead th')].every(el=>fill(el)==='rgb(48, 48, 48)');
       const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(48, 48, 48)');
@@ -732,8 +732,8 @@ async function main(){
     assert(matrixPalette.striped&&matrixPalette.blanks&&matrixPalette.initialColors&&matrixPalette.finalColors
       &&matrixPalette.selectedEdge&&matrixPalette.selectedInk&&matrixPalette.reducedMotion&&matrixPalette.noDoubleBorder,
       'matrix tinted rows, blank cells, colored headers and stable selection: '+JSON.stringify(matrixPalette));
-    assert(matrixPalette.states.every(s=>s.matches)&&['rgb(47, 47, 47)','rgb(38, 38, 38)'].includes(matrixPalette.states[0].fill),'matrix buttons inherit their row surface');
-    assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(47, 47, 47)','rgb(38, 38, 38)',matrixPalette.states[0].fill,'rgb(66, 66, 66)'],'search, dim and selected matrix surfaces remain distinct');
+    assert(matrixPalette.states.every(s=>s.matches)&&['rgb(47, 47, 47)','rgb(41, 41, 41)'].includes(matrixPalette.states[0].fill),'matrix buttons inherit their row surface');
+    assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(56, 56, 56)','rgb(41, 41, 41)',matrixPalette.states[0].fill,'rgb(66, 66, 66)'],'search, dim and selected matrix surfaces remain distinct');
     await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'},{name:'prefers-reduced-motion',value:'reduce'}]});
     const contrastSelection=await evaluate(()=>{
       const cell=document.querySelector('#chart td[data-cell="ma"]'),button=cell.querySelector('button'),old=cell.className;
