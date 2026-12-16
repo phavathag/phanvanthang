@@ -216,7 +216,7 @@ async function main(){
     assert.equal(styles.page,'rgb(33, 33, 33)','charcoal workspace background');
     assert.equal(styles.header,'rgb(47, 47, 47)','blue initial header');
     assert.deepEqual(await evaluate(()=>['.topbar','.footer','.chart-toolbar','.chart-card','#workspaceViews','.group-title'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor)),
-      ['rgb(33, 33, 33)','rgb(33, 33, 33)','rgb(33, 33, 33)','rgb(33, 33, 33)','rgb(33, 33, 33)','rgb(33, 33, 33)'],
+      ['rgb(23, 23, 23)','rgb(23, 23, 23)','rgb(33, 33, 33)','rgb(33, 33, 33)','rgb(23, 23, 23)','rgb(33, 33, 33)'],
       'frame, study navigation, list canvas and sticky group header use coordinated opaque surfaces');
     const paletteContrast=await evaluate(()=>{
       const linear=n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4};
