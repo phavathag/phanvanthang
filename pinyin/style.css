@@ -895,7 +895,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 /* Inline notices: neutral surface, restrained semantic accent. */
 @media screen {
   :where(.status,#quizFeedback,#empty) {--notice-fill:#171717;--notice-ink:#b4b4b4;--notice-edge:#555555;}
-  .status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback {--notice-ink:#a8d5ba;--notice-edge:#638b73;}
+  .status.success:not(.error):not(.warning),#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback {--notice-ink:#a8d5ba;--notice-edge:#638b73;}
   .status.warning,#empty {--notice-ink:#d6bd88;--notice-edge:#9b8458;}
   .status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback {--notice-ink:#dfa39d;--notice-edge:#a36e69;}
   :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) {box-sizing:border-box;min-width:0;max-width:100%;padding:var(--ui-padding-regular);border:1px solid #333333;border-inline-start:2px solid var(--notice-edge);border-radius:8px;background:var(--notice-fill);color:var(--notice-ink);font-size:var(--type-sm);font-weight:400;line-height:1.5;overflow-wrap:anywhere;box-shadow:none;}
@@ -1347,7 +1347,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root:not([data-theme="dark"]) #quizDialog .quiz-answers .quiz-correct {background:var(--green-fill);border-color:var(--green-edge);color:var(--green);}
  :root:not([data-theme="dark"]) #quizDialog .quiz-answers .quiz-wrong {background:var(--red-fill);border-color:var(--red-edge);color:var(--red);}
  :root:not([data-theme="dark"]) :is(.status,#quizFeedback,#empty) {--notice-fill:#f4f4f4;--notice-ink:#676767;--notice-edge:#b4b4b4;border-color:#e5e5e5;}
- :root:not([data-theme="dark"]) :is(.status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback) {--notice-ink:var(--green);--notice-edge:var(--green-edge);}
+ :root:not([data-theme="dark"]) :is(.status.success:not(.error):not(.warning),#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback) {--notice-ink:var(--green);--notice-edge:var(--green-edge);}
  :root:not([data-theme="dark"]) :is(.status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback) {--notice-ink:var(--red);--notice-edge:var(--red-edge);}
  :root:not([data-theme="dark"]) :is(.status.warning,#empty) {--notice-ink:var(--yellow);--notice-edge:var(--yellow-edge);}
  :root:not([data-theme="dark"]) :is(button,input,select,textarea,summary,a):focus-visible {outline-color:var(--focus-ring);}
@@ -1630,7 +1630,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
   /* Notices and quiz feedback remain distinguishable without depending on color alone. */
   :root[data-theme] :is(.status,#quizFeedback,#empty) {--notice-fill:var(--frame);--notice-ink:var(--muted);--notice-edge:var(--line);border-color:var(--line);border-inline-start-color:var(--notice-edge);}
-  :root[data-theme] :is(.status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback) {--notice-fill:var(--green-fill);--notice-ink:var(--green);--notice-edge:var(--green-edge);}
+  :root[data-theme] :is(.status.success:not(.error):not(.warning),#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback) {--notice-fill:var(--green-fill);--notice-ink:var(--green);--notice-edge:var(--green-edge);}
   :root[data-theme] :is(.status.warning,#empty) {--notice-fill:var(--yellow-fill);--notice-ink:var(--yellow);--notice-edge:var(--yellow-edge);}
   :root[data-theme] :is(.status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback) {--notice-fill:var(--red-fill);--notice-ink:var(--red);--notice-edge:var(--red-edge);}
   :root[data-theme] #quizDialog {background:var(--paper);color:var(--ink);border-color:var(--line);}
