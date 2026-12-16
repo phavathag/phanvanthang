@@ -882,7 +882,8 @@ async function main(){
         const separate=(r,t)=>r.right<=t.left+1||t.right<=r.left+1||r.bottom<=t.top+1||t.bottom<=r.top+1;
         const independent=separate(e,s)&&separate(e,a)&&separate(s,a);
         const aligned=!wide||e.right<=s.left+1&&s.right<=a.left+1&&Math.abs(e.top-s.top)<2&&Math.abs(s.top-a.top)<2&&Math.abs(e.bottom-s.bottom)<2&&Math.abs(s.bottom-a.bottom)<2;
-        const combined=!compact||getComputedStyle(document.querySelector('#player')).borderTopWidth==='1px'&&s.top>=p.top&&a.bottom<=p.bottom+1&&getComputedStyle(document.querySelector('.study-stage')).borderTopWidth==='0px';
+        const outer=rect('.workspace-top'),outerStyle=getComputedStyle(document.querySelector('.workspace-top'));
+        const combined=outerStyle.borderTopWidth==='1px'&&getComputedStyle(document.querySelector('#player')).borderTopWidth==='0px'&&getComputedStyle(document.querySelector('.study-stage')).borderTopWidth==='0px'&&[e,s,a].every(r=>r.left>=outer.left-1&&r.right<=outer.right+1)&&(!compact||s.top>=p.top&&a.bottom<=p.bottom+1);
         return {ok:independent&&aligned&&combined,independent,aligned,combined,explore:e,study:s,action:a,player:p};
       });
       assert(panelLayout.ok,'workspace panels align and compact correctly '+width+'x'+height+': '+JSON.stringify(panelLayout));
