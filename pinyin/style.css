@@ -1377,3 +1377,24 @@ button:active:not(:disabled) { filter: brightness(.93); }
  #transferSection {grid-row:2 / span 2;}
  .settings-content>.settings-card[aria-labelledby="settingsPrintTitle"] {grid-row:3;}
 }
+
+/* UI-183: ChatGPT-inspired dark surfaces; shared geometry remains unchanged. */
+@media screen and (forced-colors:none) {
+ :root[data-theme="dark"] {
+  color-scheme:dark;
+  --workspace:#212121;--frame:#171717;--paper:#212121;--tab-track:#171717;
+  --tile:#212121;--tile-alt:#212121;--tile-empty:#212121;--tile-dim:#212121;
+  --sky:#212121;--leaf:#212121;--stage:#212121;--explore:#212121;--input-surface:#303030;
+  --header:#2f2f2f;--row-header:#2f2f2f;--line:#424242;--grid-line:#424242;
+  scrollbar-color:#565656 #212121;
+ }
+ :root[data-theme="dark"] .workspace-shell .chart-toolbar .workspace-tab {background:var(--paper);}
+ :root[data-theme="dark"] .workspace-shell .chart-toolbar :is(.workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"]) {background:#303030;border-color:var(--line);}
+ :root[data-theme="dark"] #chart {--grid-line:#383838;}
+ :root[data-theme="dark"] :is(#chart thead th,#chart tbody th,.settings-content>.settings-card) {border-color:var(--line);}
+ :root[data-theme="dark"] #quizDialog {background:#2f2f2f;border-color:var(--line);}
+ :root[data-theme="dark"] :is(.workspace-top .actions,.workspace-top .tones) {background:#171717;border-color:var(--line);}
+ :root[data-theme="dark"] :is(#chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected) {background:#303b49;color:var(--reading-selected);}
+ :root[data-theme="dark"] .group-title::after {background:var(--line);}
+ :root[data-theme="dark"] #quizDialog :is(#quizNext,#quizSaveMissed):not(:disabled) {--button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#fff;--button-hover:#e5e5e5;--button-press:#d4d4d4;color:#0d0d0d;}
+}
