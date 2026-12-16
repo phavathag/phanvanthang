@@ -1,4 +1,4 @@
-/* pvt-release:ui-166 */
+/* pvt-release:ui-167 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1081,7 +1081,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control {min-width:0;overflow-wrap:anywhere;}
 }
 
-/* UI-166: distinguish initials and finals with restrained accents. */
+/* UI-167: distinguish initials and finals with restrained accents. */
 @media screen and (forced-colors:none) {
   #chart thead th:not(:first-child),.group-title {color:#a8c7fa;font-weight:600;}
   #chart tbody th {color:#a8d5ba;font-weight:600;}
@@ -1095,7 +1095,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-166: flat, low-glare syllable selection and keyboard focus. */
+/* UI-167: flat, low-glare syllable selection and keyboard focus. */
 @media screen and (forced-colors:none) {
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {box-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent;}
   #chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.tones button[data-tone][aria-pressed="true"] {background:#252525;color:#ececec;}
@@ -1107,7 +1107,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-166: one flat interaction system across the entire screen UI. */
+/* UI-167: one flat interaction system across the entire screen UI. */
 @media screen and (forced-colors:none) {
   *,*::before,*::after {box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important;-webkit-tap-highlight-color:transparent;}
   :is(button,input,select,textarea,summary,a) {filter:none!important;}
@@ -1116,7 +1116,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control,.nav,.clear {text-shadow:none;}
 }
 
-/* UI-166: native list picker stays invisible; visible tabs share flat colors. */
+/* UI-167: native list picker stays invisible; visible tabs share flat colors. */
 @media screen and (forced-colors:none) {
   .workspace-shell .chart-toolbar .workspace-tab {background:#000;color:#b4b4b4;border-color:transparent;font-weight:500;}
   .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"],.workspace-shell .chart-toolbar .workspace-list-control[data-active="true"] {background:#252525;color:#ececec;border-color:#333333;font-weight:600;}
@@ -1170,13 +1170,13 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Comfort Dark: reading contrast is independent of control labels. */
 @media screen and (forced-colors:none) {
- :root {--reading-ink:#b4b4b4;--reading-selected:#d4d4d4;--reading-initial:#9cb6d6;--reading-final:#9abfa8;scrollbar-color:#383838 #000;}
+ :root {--reading-ink:#cccccc;--reading-selected:#d4d4d4;--reading-initial:#adc7e6;--reading-final:#add0b8;scrollbar-color:#383838 #000;}
  #chart td:not(.selected):not(.dim) .syllable,.mobile-syllable:not(.selected) {color:var(--reading-ink);}
  #chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .current strong,.workspace-top .tones button[aria-pressed="true"] {color:var(--reading-selected);}
  #chart thead th:not(:first-child),.group-title,.content-canvas:has(#groupJump[data-filtered="true"]) .group-title {color:var(--reading-initial);}
  #chart tbody th {color:var(--reading-final);}
- .workspace-top .tones button:not([aria-pressed="true"]) {color:#b4b4b4;}
- .current-text small,.footer,.release-note {color:#929292;}
+ .workspace-top .tones button:not([aria-pressed="true"]) {color:#cccccc;}
+ .current-text small,.footer,.release-note {color:#a6a6a6;}
  .favorite-toggle:not([aria-pressed="true"]) svg {color:#929292;}
  @media (hover:hover) and (pointer:fine) {
   #chart td:not(.selected):not(.dim) .syllable:hover:not(:disabled),.mobile-syllable:not(.selected):hover:not(:disabled) {color:var(--reading-ink);background:#1c1c1c;}
@@ -1200,7 +1200,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Fixed Comfort Dark: color is reserved for learning focus. */
 @media screen and (forced-colors:none) {
- :root {--reading-ink:#b4b4b4;--reading-selected:#a8c7fa;--reading-initial:#9cb6d6;--reading-final:#9abfa8;}
+ :root {--reading-ink:#cccccc;--reading-selected:#bed6fa;--reading-initial:#adc7e6;--reading-final:#add0b8;}
  .group-grid {gap:3px 6px;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));}
  .syllable-group + .syllable-group {margin-top:14px;}
  .group-title {font-weight:600;padding-block:8px;margin-bottom:4px;}
