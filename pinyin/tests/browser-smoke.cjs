@@ -621,7 +621,7 @@ async function main(){
         nextRing:pulses(next).length===1,noBounce:pulses(next.querySelector('strong')).length===0,
         duration:pulses(next)[0]?.effect.getTiming().duration};
     });
-    assert.deepEqual(tonePulse,{first:false,repeat:false,oldCleared:true,nextRing:false,noBounce:true,duration:undefined},'tone uses the same calm inner accent and no bounce');
+    assert.deepEqual(tonePulse,{first:false,repeat:false,oldCleared:true,nextRing:false,noBounce:true},'tone uses the same calm inner accent and no bounce');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'return to saved tone');
     const listPulse=await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-s="ma"]');
@@ -634,7 +634,7 @@ async function main(){
         duration:next[0]?.effect.getTiming().duration,inner:frames.length===3&&frames.every(f=>/\binset\b/.test(f.boxShadow)),
         stable:b.offsetWidth===before[0]&&b.offsetHeight===before[1]};
     });
-    assert.deepEqual(listPulse,{first:false,repeated:false,duration:undefined,inner:false,stable:true},'list uses the same replayable inset pulse as matrix');
+    assert.deepEqual(listPulse,{first:false,repeated:false,inner:false,stable:true},'list uses the same replayable inset pulse as matrix');
     await until(()=>evaluate(()=>document.querySelector('#player').dataset.playback==='idle'),'list pulse playback ended');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await filterGroup('m');
