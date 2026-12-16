@@ -18,6 +18,17 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
     await expect(page.locator('#chart button[data-s]')).toHaveCount(411);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     const opener=page.locator('#quizOpen');
+    const contrast=await opener.evaluate(button=>{
+      const style=getComputedStyle(button);
+      function luminance(rgb){
+        const [r,g,b]=rgb.match(/\d+/g).map(Number).map(n=>n/255)
+          .map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
+        return 0.2126*r+0.7152*g+0.0722*b;
+      }
+      const a=luminance(style.color),b=luminance(style.backgroundColor);
+      return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
     await opener.click();
     await expect(page.locator('#quizDialog')).toBeVisible();
     await expect(page.locator('#quizListen')).toBeFocused();

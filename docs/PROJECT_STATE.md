@@ -1,5 +1,9 @@
 # Trạng thái dự án
 
+## Pinyin UI-184 · 16/12/2026
+
+Đã chỉnh độ tương phản nút Kiểm tra ở chế độ sáng. Chờ duyệt.
+
 ## Pinyin UI-181 (ứng viên kiểm thử) · 16/12/2026
 
 - Thiết kế lại hộp thoại kiểm tra thanh điệu: nền graphite, lớp phủ tối, nút đóng X có nhãn truy cập, ô đáp án tối và phản hồi xanh lá/đỏ, focus xanh dương, nút tiếp theo sáng. Giữ logic kiểm tra, dữ liệu, âm thanh, sao lưu và bản in; đồng bộ shell UI-181. Logic/cache cục bộ đạt 10.492 kiểm tra; bổ sung smoke Chromium cho modal, focus và năm kích thước màn hình. Chưa có kết quả Chromium/thiết bị thật hoặc triển khai.
