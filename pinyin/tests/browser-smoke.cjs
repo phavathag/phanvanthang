@@ -207,11 +207,11 @@ async function main(){
     })));
     assert.deepEqual(selectRoles,{
       viewSelect:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
-      playScope:["rgb(23, 23, 23)","rgb(236, 236, 236)","rgba(0, 0, 0, 0)"],
+      playScope:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       source:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       speed:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       practiceOrderMode:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"]
-    },'select roles use dark fill and bright ink; playback uses a shared outer edge');
+    },'all select roles use the shared neutral field palette');
     assert.equal(await evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark','Pinyin native controls use dark color scheme');
     assert.equal(styles.page,'rgb(33, 33, 33)','charcoal workspace background');
     assert.equal(styles.header,'rgb(47, 47, 47)','blue initial header');
