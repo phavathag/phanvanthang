@@ -2,7 +2,7 @@
 
 ## Pinyin UI-177 (ứng viên kiểm thử)
 
-- Nghiệm thu Chromium trực tiếp trên nhánh sửa lỗi, đủ 15 viewport Pinyin; kiểm tra nhãn dài, loa, kích thước ổn định, danh sách, audio, sao lưu, in A4, ngoại tuyến. Chỉ hợp nhất/phát hành khi kiểm tra đạt và chủ dự án chấp thuận.
+- Đã nghiệm thu Chromium trên nhánh sửa lỗi tại [Actions #172](https://github.com/phavathag/phanvanthang/actions/runs/49722692067), đủ 15 viewport Pinyin; kiểm tra nhãn dài, loa, kích thước ổn định, danh sách, audio, sao lưu, in A4, ngoại tuyến. Chỉ hợp nhất/phát hành khi kiểm tra đạt và chủ dự án chấp thuận.
 
 - Pinyin UI-146 · Màu Google Dark cho ô nhập, lựa chọn và nút chức năng. Giữ bố cục, bảng học và màu phản hồi.
 
