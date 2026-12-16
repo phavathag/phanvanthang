@@ -1,5 +1,9 @@
 # Kế hoạch triển khai theo mốc
 
+## Pinyin UI-187 (ứng viên phát hành) · 16/12/2026
+
+Hoàn tất kiểm thử PR UI-187, hợp nhất khi đạt và xác minh triển khai. Tiếp tục rà soát CSS và kiểm thử thiết bị thật.
+
 ## Pinyin UI-186 (ứng viên phát hành) · 16/12/2026
 
 Hoàn tất kiểm thử UI-186, duyệt PR và xác minh triển khai. Tiếp tục rà soát CSS dư thừa và giao diện trên thiết bị thật.

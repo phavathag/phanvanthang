@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin UI-187 (ứng viên phát hành) · 16/12/2026
+
+Tập trung biến font, icon, bo góc, vùng tương tác 44px, khoảng cách 8px và padding. Chuẩn hóa 69 khai báo kích thước/khoảng cách/padding, giữ nguyên giá trị. Đồng bộ sáu tệp shell UI-187.
+
 ## Pinyin UI-186 (ứng viên phát hành) · 16/12/2026
 
 Gộp các khối media liền kề, tập trung biến focus và màu chữ, tái sử dụng biến nền/viền và gộp quy tắc font 16px. Đồng bộ sáu tệp shell UI-186.
