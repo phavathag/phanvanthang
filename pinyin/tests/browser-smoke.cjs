@@ -443,7 +443,8 @@ async function main(){
     for(const [kind,colors] of Object.entries(noticePalette)){
       const n=noticeStyles[kind];
       assert.deepEqual([n.fill,n.ink,n.edge],colors,'notice palette '+kind);
-      assert(n.stripe==='3px'&&n.fit,'notice wraps without horizontal overflow '+kind);
+      assert.equal(n.stripe,'2px','notice accent width '+kind);
+      assert(n.fit,'notice wraps without horizontal overflow '+kind);
     }
     assert(noticeStyles.emptyQuiet&&noticeStyles.hidden&&noticeStyles.live,'empty and hidden notices remain quiet; live region is preserved');
     const noticeLifecycle=await evaluate(()=>{
