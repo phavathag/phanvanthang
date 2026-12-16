@@ -946,8 +946,8 @@ async function main(){
         backdrop:getComputedStyle(document.querySelector('#quizDialog'),'::backdrop').backgroundColor};
     });
     assert.deepEqual(dialogStyles.close,['rgba(0, 0, 0, 0)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px','50%','none'],'icon-only quiz close palette');
-    assert.deepEqual(dialogStyles.listen,['rgb(21, 22, 23)','rgb(236, 236, 236)','rgb(100, 102, 106)','1px','10px','none'],'quiz listen palette');
-    assert.deepEqual(dialogStyles.next,['rgb(66, 67, 70)','rgb(180, 180, 180)','rgb(89, 90, 94)','1px','999px','none'],'disabled next palette');
+    assert.deepEqual(dialogStyles.listen,['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(66, 66, 66)','1px','10px','none'],'quiz listen palette');
+    assert.deepEqual(dialogStyles.next,['rgb(56, 56, 56)','rgb(180, 180, 180)','rgb(66, 66, 66)','1px','999px','none'],'disabled next palette');
     assert(dialogStyles.closeIcon&&dialogStyles.backdrop==='rgba(0, 0, 0, 0.76)','visible close icon and dark backdrop');
     for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1280,800]]){
       await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
