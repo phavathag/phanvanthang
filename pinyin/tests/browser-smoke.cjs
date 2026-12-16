@@ -550,7 +550,7 @@ async function main(){
     assert.deepEqual(selectedStyles[1],['rgb(41, 41, 41)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'tone selection uses pale blue ink');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
-    playerStyles.forEach(s=>assert.deepEqual(s,['rgb(33, 33, 33)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px','8px','none'],'compact player control'));
+    playerStyles.forEach(s=>assert.deepEqual(s,['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(255, 255, 255)','1px','999px','none'],'primary player control'));
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===20&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const compactCurrent=()=>evaluate(()=>{
       const current=document.querySelector('.current'),text=document.querySelector('.current-text'),star=document.querySelector('#favoriteToggle');
