@@ -211,7 +211,7 @@ async function main(){
     },'select roles use dark fill, bright ink and visible edge');
     assert.equal(await evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark','Pinyin native controls use dark color scheme');
     assert.equal(styles.page,'rgb(0, 0, 0)','charcoal workspace background');
-    assert.equal(styles.header,'rgb(0, 0, 0)','blue initial header');
+    assert.equal(styles.header,'rgb(23, 23, 23)','blue initial header');
     assert.deepEqual(await evaluate(()=>['.topbar','.footer','.chart-toolbar','.chart-card','#workspaceViews','.group-title'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor)),
       ['rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)'],
       'frame, study navigation, list canvas and sticky group header use coordinated opaque surfaces');
