@@ -898,22 +898,21 @@ function runRegression(app,dataCode,html,sw,transfer){
     let session=null,events=[];
     function cancel(){session=null;events.push('cancel')}
     function pause(){session.state='paused';events.push('pause')}
-    function stopAllFeedback(){events.push('stop-feedback')}
     function flushStudyData(){events.push('flush')}
     ${take('function suspendStudyPage()','document.addEventListener(\'visibilitychange\',()=>{if(document.hidden)suspendStudyPage()})')}
     return {suspendStudyPage,set(s){session=s;events=[]},result:()=>({session,events:events.slice()})};
   `)();
   lifecycleRig.set({kind:'group',state:'playing',completed:3});
   lifecycleRig.suspendStudyPage();
-  check(lifecycleRig.result().session.state==='paused'&&lifecycleRig.result().session.completed===3&&lifecycleRig.result().events.join()==='pause,stop-feedback,flush','page suspension pauses group without discarding progress, then persists');
+  check(lifecycleRig.result().session.state==='paused'&&lifecycleRig.result().session.completed===3&&lifecycleRig.result().events.join()==='pause,flush','page suspension pauses group without discarding progress, then persists');
   lifecycleRig.suspendStudyPage();
   check(lifecycleRig.result().events.filter(x=>x==='pause').length===1,'duplicate hide events do not pause twice');
   lifecycleRig.set({kind:'single',state:'playing'});lifecycleRig.suspendStudyPage();
   check(lifecycleRig.result().session.state==='paused','single audio pauses before history navigation');
   lifecycleRig.set({kind:'quiz',state:'playing'});lifecycleRig.suspendStudyPage();
-  check(lifecycleRig.result().session===null&&lifecycleRig.result().events.join()==='cancel,stop-feedback,flush','suspending quiz cancels incomplete listening before persistence');
+  check(lifecycleRig.result().session===null&&lifecycleRig.result().events.join()==='cancel,flush','suspending quiz cancels incomplete listening before persistence');
   lifecycleRig.set(null);lifecycleRig.suspendStudyPage();
-  check(lifecycleRig.result().events.join()==='stop-feedback,flush','idle page still flushes unsaved changes');
+  check(lifecycleRig.result().events.join()==='flush','idle page still flushes unsaved changes');
   check(app.includes("window.addEventListener('pagehide',suspendStudyPage)")&&app.includes("if(document.hidden)suspendStudyPage()"),'pagehide and hidden visibility share lifecycle handler');
   const settingsRig=new Function(`
     let quiz=null,session=null,backupBusy=false,fail=false,closed=0,resets=0,notice='',remembered=null;
@@ -1065,21 +1064,21 @@ function runRegression(app,dataCode,html,sw,transfer){
     starRig.toggleFavorite();
     check(!starRig.favorites.has('ma:3')&&starRig.messages.length===2&&starRig.messages[1][0].includes('Đã bỏ đánh dấu')&&starRig.messages[1][3]==='success','unmark confirms during '+kind+' '+state);
   }
-  // The star's active animation belongs to one exact syllable/tone, not the shared DOM node.
+  // The star tracks the exact syllable/tone without animation state.
   const animationRig=new Function(`
     const tones=[1,2,3,4],practiceOrder=['ma','ni'],favorites=new Set(),viewSelect={options:[{},{},{}]};
-    let selected='ma',tone=3,canceled=0;
+    let selected='ma',tone=3;
     const button={dataset:{},disabled:false,getAttribute(k){return this[k]??null},setAttribute(k,v){this[k]=v}};
     const $=()=>button;
     const favoriteKey=(s,t)=>s+':'+t,allowedTones=()=>tones,mark=(s,t)=>s+t;
-    ${take('let favoriteAnimation=null;','function toggleFavorite()')}
-    return {updateFavoriteControls,animate(){favoriteAnimation={cancel(){canceled++}}},select(s,t){selected=s;tone=t;updateFavoriteControls()},canceled:()=>canceled,button};
+    ${take('function updateFavoriteControls()','function toggleFavorite()')}
+    return {updateFavoriteControls,select(s,t){selected=s;tone=t;updateFavoriteControls()},button};
   `)();
-  animationRig.updateFavoriteControls();animationRig.animate();animationRig.updateFavoriteControls();
-  check(animationRig.canceled()===0,'same selection keeps star bounce');
-  animationRig.select('ma',4);check(animationRig.canceled()===1,'tone change cancels previous star bounce');
-  animationRig.animate();animationRig.select('ni',2);check(animationRig.canceled()===2,'syllable change cancels previous star bounce');
-  animationRig.animate();animationRig.select(null,1);check(animationRig.canceled()===3&&animationRig.button.dataset.favoriteKey==='','hiding player cancels previous star bounce');
+  animationRig.updateFavoriteControls();animationRig.updateFavoriteControls();
+  check(animationRig.button.dataset.favoriteKey==='ma:3','same selection retains star key');
+  animationRig.select('ma',4);check(animationRig.button.dataset.favoriteKey==='ma:4','tone change updates star key');
+  animationRig.select('ni',2);check(animationRig.button.dataset.favoriteKey==='ni:2','syllable change updates star key');
+  animationRig.select(null,1);check(animationRig.button.dataset.favoriteKey===''&&animationRig.button.disabled,'hiding player clears and disables star');
   const contextRig=new Function(`
     let ctx=null,created=0,resumed=0;
     const window={AudioContext:class {constructor(){created++;this.state='suspended'}resume(){resumed++;return Promise.resolve()}}};
