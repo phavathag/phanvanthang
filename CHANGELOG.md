@@ -1,5 +1,10 @@
 # Changelog
 
+## Pinyin UI-178 (ứng viên kiểm thử) · 16/12/2026
+
+- Bổ sung kích thước chữ dự phòng khi không hỗ trợ cqi; gộp quy tắc thanh điệu, loa và feature query. Rà soát JavaScript sơ bộ, không xóa logic. [Actions #178](https://github.com/phavathag/phanvanthang/actions/runs/49724139283) đạt trước khi đồng bộ phiên bản shell UI-178. UI-177 đã hợp nhất main và Actions #174 đạt. UI-178 chờ kiểm thử cuối, chưa xác minh Safari/thiết bị thật hoặc triển khai.
+
+
 ## Pinyin UI-177 (ứng viên kiểm thử) · 16/12/2026
 
 - Khớp lại kiểm thử palette cảnh báo, danh sách, thanh điệu và ma trận với Comfort Dark. Thống nhất nền ô và nút ma trận đang chọn. Đặt loa tránh chữ, giữ kích thước thanh điệu bất biến và kiểm tra hoạt ảnh 900 ms khi phát. Tự co nhãn âm dài; xếp lại thanh chọn phạm vi nghe ở desktop và vùng học trên tablet. Đồng bộ shell; không sửa kho âm thanh, cấu trúc sao lưu hoặc bản in. [Actions #172](https://github.com/phavathag/phanvanthang/actions/runs/49722692067) đạt 10.487 kiểm tra logic/cache và Chromium smoke đầy đủ. Chưa kiểm tra Safari hoặc thiết bị thật, chưa hợp nhất main.

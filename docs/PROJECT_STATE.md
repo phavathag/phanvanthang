@@ -1,5 +1,10 @@
 # Trạng thái dự án
 
+## Pinyin UI-178 (ứng viên kiểm thử) · 16/12/2026
+
+- Bổ sung kích thước chữ dự phòng khi không hỗ trợ cqi; gộp quy tắc thanh điệu, loa và feature query. Rà soát JavaScript sơ bộ, không xóa logic. [Actions #178](https://github.com/phavathag/phanvanthang/actions/runs/49724139283) đạt trước khi đồng bộ phiên bản shell UI-178. UI-177 đã hợp nhất main và Actions #174 đạt. UI-178 chờ kiểm thử cuối, chưa xác minh Safari/thiết bị thật hoặc triển khai.
+
+
 ## Pinyin UI-177 (ứng viên kiểm thử) · 16/12/2026
 
 - UI-176 Actions #170: 10.487 kiểm tra logic/cache đạt, Chromium dừng tại kỳ vọng màu cảnh báo cũ. UI-177 đồng bộ kỳ vọng màu thực tế, căn độc lập chữ và loa trên ô thanh, bảo vệ nhãn dài/không tràn trên tablet, xếp dọc điều khiển nghe trong cột desktop hẹp và thống nhất màu ô ma trận đang chọn. Giữ hiệu ứng loa 900 ms, chế độ giảm chuyển động, dữ liệu và schema. [Actions #172](https://github.com/phavathag/phanvanthang/actions/runs/49722692067) đạt 10.487 kiểm tra logic/cache và toàn bộ Chromium smoke (10 viewport trang học, 15 viewport Pinyin, audio, tìm kiếm, quiz, sao lưu, QR/mã, F5, in A4 và ngoại tuyến). Chưa hợp nhất main hoặc nghiệm thu Safari/thiết bị thật.
