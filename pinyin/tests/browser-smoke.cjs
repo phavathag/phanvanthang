@@ -934,9 +934,31 @@ async function main(){
     }
     await evaluate(()=>document.querySelector('#quizOpen').click());
     assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
-    assert(await evaluate(()=>getComputedStyle(document.querySelector('#quizDialog')).backgroundColor==='rgb(0, 0, 0)'),'quiz dialog uses an opaque charcoal surface');
-    const dialogStyles=await evaluate(()=>['#quizClose','#quizListen'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}));
-    checkRole(dialogStyles[0],'nav','quiz close');checkRole(dialogStyles[1],'listen','quiz listen');
+    assert(await evaluate(()=>getComputedStyle(document.querySelector('#quizDialog')).backgroundColor==='rgb(40, 41, 43)'),'quiz dialog uses an opaque graphite surface');
+    const dialogStyles=await evaluate(()=>{
+      const read=s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]};
+      const close=document.querySelector('#quizClose');
+      return {close:read('#quizClose'),listen:read('#quizListen'),next:read('#quizNext'),
+        closeIcon:!!close.querySelector('svg')&&!!close.getAttribute('aria-label'),
+        backdrop:getComputedStyle(document.querySelector('#quizDialog'),'::backdrop').backgroundColor};
+    });
+    assert.deepEqual(dialogStyles.close,['rgba(0, 0, 0, 0)','rgb(201, 201, 201)','rgba(0, 0, 0, 0)','1px','50%','none'],'icon-only quiz close palette');
+    assert.deepEqual(dialogStyles.listen,['rgb(21, 22, 23)','rgb(236, 236, 236)','rgb(100, 102, 106)','1px','10px','none'],'quiz listen palette');
+    assert.deepEqual(dialogStyles.next,['rgb(66, 67, 70)','rgb(180, 180, 180)','rgb(89, 90, 94)','1px','999px','none'],'disabled next palette');
+    assert(dialogStyles.closeIcon&&dialogStyles.backdrop==='rgba(0, 0, 0, 0.76)','visible close icon and dark backdrop');
+    for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1280,800]]){
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+      const layout=await evaluate(()=>{
+        const d=document.querySelector('#quizDialog'),r=d.getBoundingClientRect(),x=document.querySelector('#quizClose'),answers=[...document.querySelectorAll('#quizAnswers button')];
+        const touch=[x,document.querySelector('#quizListen'),...answers,document.querySelector('#quizNext')].every(b=>b.getBoundingClientRect().height>=44);
+        return {fit:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,scroll:d.scrollWidth<=d.clientWidth,touch,balanced:Math.abs(answers[0].offsetWidth-answers[1].offsetWidth)<=1};
+      });
+      assert(Object.values(layout).every(Boolean),'quiz dialog fits and preserves touch targets '+width+'x'+height+': '+JSON.stringify(layout));
+    }
+    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
+    await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
+    const quizRing=await evaluate(()=>{const b=document.activeElement,c=getComputedStyle(b);return document.querySelector('#quizDialog').contains(b)&&c.outlineColor==='rgb(142, 185, 244)'&&c.outlineWidth==='2px'});
+    assert(quizRing,'quiz keyboard interaction has a visible blue focus ring');
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#quizDialog')).animationName==='none'),'quiz opening respects reduced motion');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
@@ -949,7 +971,7 @@ async function main(){
         return {modal:dialog.matches(':modal'),fade:getComputedStyle(dialog).animationName==='none',
           stable:before.x===after.x&&before.y===after.y&&before.width===after.width&&before.height===after.height,
           confirm:styles.every(s=>s.animationName==='none'&&s.animationDuration==='0s'),
-          semantic:styles[0].color==='rgb(157, 198, 173)'&&styles[1].color==='rgb(223, 163, 157)'&&answers.every(b=>b.disabled)};
+          semantic:styles[0].color==='rgb(179, 223, 196)'&&styles[1].color==='rgb(241, 179, 176)'&&answers.every(b=>b.disabled)};
       }finally{answers[0].classList.remove('quiz-correct');answers[1].classList.remove('quiz-wrong')}
     });
     assert(Object.values(quizMotion).every(Boolean),'quiz opening and answer feedback retain semantics and modal geometry: '+JSON.stringify(quizMotion));
