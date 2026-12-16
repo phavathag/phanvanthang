@@ -1005,3 +1005,15 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-top .study-stage,.workspace-top .action-panel { padding:12px; gap:8px; }
   .workspace-shell .chart-toolbar { padding:6px 12px; }
 }
+
+/* Google-inspired action hierarchy: blue primary, tonal secondary, neutral utilities. */
+@media screen and (forced-colors:none) {
+  #settingsToggle,#print {
+    --button-fill:var(--tile); --button-ink:var(--ink); --button-edge:var(--control-edge);
+    --button-base:var(--control-edge); --button-hover:#3c4043; --button-press:#45494d;
+  }
+  #quizOpen {
+    --button-fill:var(--blue-fill); --button-ink:var(--blue); --button-edge:var(--blue-edge);
+    --button-base:var(--blue-edge); --button-hover:#344a66; --button-press:#405675;
+  }
+}
