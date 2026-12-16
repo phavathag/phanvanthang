@@ -1,5 +1,9 @@
 # Trạng thái dự án
 
+## Pinyin UI-185 (ứng viên phát hành) · 16/12/2026
+
+Ứng viên phát hành UI-185: regression #266 đạt sau khi đồng bộ shell; cross-browser #41 chưa có kết quả tại thời điểm ghi. Chưa hợp nhất, chưa xác minh website hoặc thiết bị thật.
+
 ## Pinyin UI-184 · 16/12/2026
 
 Đã chỉnh độ tương phản nút Kiểm tra ở chế độ sáng. Chờ duyệt.

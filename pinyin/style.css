@@ -1,4 +1,4 @@
-/* pvt-release:ui-184 */
+/* pvt-release:ui-185 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1051,7 +1051,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (forced-colors:none) {
  :root {--ink:#ececec;--muted:#b4b4b4;--dim-ink:#9b9b9b;--workspace:#000;--frame:#000;--paper:#000;--tab-track:#000;--tile:#000;--tile-alt:#000;--tile-empty:#000;--tile-dim:#000;--sky:#000;--leaf:#000;--explore:#000;--input-surface:#000;--header:#171717;--row-header:#171717;--header-ink:#a8c7fa;--line:#333333;--grid-line:#333333;--control-edge:#555555;--blue:#ececec;--blue-edge:#555555;--blue-fill:#202020;--blue-hover:#212121;--blue-press:#292929;--learning-fill:#252525;--learning-hover:#212121;--learning-press:#292929;--learning-ink:#ececec;--learning-edge:#555555;--learning-edge-active:#707070;}
  #query,#playScope,#viewSelect,.settings-fields select,.transfer-code {--field-fill:#303030;--field-ink:#ececec;--field-border:#424242;--field-hover:#565656;--field-focus:#909090;--field-active:#303030;--field-ring:transparent;caret-color:#ececec;}
- .search-wrap .search-icon {--field-focus:#909090;}
+ .search-wrap .search-icon {--field-focus:var(--focus-ring,#909090);}
 
  .transfer-code[readonly] {background-color:#303030;}
  .function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#print,#settingsClose,#quizDialog #quizClose,#quizOpen,#transferGenerate,#transferCopy,#transferImport:disabled {--button-fill:#212121;--button-ink:#ececec;--button-edge:#424242;--button-base:#424242;--button-hover:#303030;--button-press:#383838;}
@@ -1177,7 +1177,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Comfort Dark: reading contrast is independent of control labels. */
 @media screen and (forced-colors:none) {
- :root {--reading-ink:#ececec;--reading-selected:#bed6fa;--reading-initial:#adc7e6;--reading-final:#add0b8;scrollbar-color:#383838 #000;}
+ :root {--focus-ring:#a8c7fa;--search-edge:#46566b;--search-fill:#171c23;--reading-ink:#ececec;--reading-selected:#bed6fa;--reading-initial:#adc7e6;--reading-final:#add0b8;scrollbar-color:#383838 #000;}
  #chart td:not(.selected):not(.dim) .syllable,.mobile-syllable:not(.selected) {color:var(--reading-ink);}
  #chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .current strong,.workspace-top .tones button[aria-pressed="true"] {color:var(--reading-selected);}
  #chart thead th:not(:first-child),.group-title,.content-canvas:has(#groupJump[data-filtered="true"]) .group-title {color:var(--reading-initial);}
@@ -1195,32 +1195,26 @@ button:active:not(:disabled) { filter: brightness(.93); }
  .workspace-top .actions {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;padding:3px;border:1px solid #292929;border-radius:12px;background:#171717;align-items:stretch;}
  .workspace-top #playScope {--field-fill:#171717;--field-border:transparent;--field-ink:#b4b4b4;--field-active:#212121;min-height:44px;border-radius:8px;font-weight:400;}
  .workspace-top #playControl {--button-fill:#212121;--button-ink:#d4d4d4;--button-edge:transparent;--button-base:transparent;--button-hover:#292929;min-height:44px;border-radius:8px;font-weight:500;}
- .workspace-top .actions #playScope:hover:not(:focus):not(:disabled) {background-color:#212121;}
+ .workspace-top .actions #playScope:hover:not(:focus):not(:disabled) {background-color:var(--field-active);}
  /* The desktop action panel is narrow even when the viewport is wide. */
  @media (min-width:761px) and (min-height:501px) {.workspace-top .actions {grid-template-columns:minmax(0,1fr);}}
  @media (max-width:360px) {.workspace-top .actions {grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);}}
-}
 
-/* Settings readability. */
-@media screen and (forced-colors:none) {
+ /* Settings readability. */
  .settings-content>.settings-card {min-width:0;border-color:#292929;box-shadow:none;}
  .settings-card h3 {font-weight:600;color:#d4d4d4;}
-}
 
-/* Fixed Comfort Dark: color is reserved for learning focus. */
-@media screen and (forced-colors:none) {
+ /* Fixed Comfort Dark: color is reserved for learning focus. */
  .group-grid {gap:3px 6px;grid-template-columns:repeat(auto-fill,minmax(5rem,1fr));}
  .syllable-group + .syllable-group {margin-top:14px;}
  .group-title {font-weight:600;padding-block:8px;margin-bottom:4px;}
  .group-title::after {background:#202020;}
  .mobile-syllable {min-height:44px;border-radius:8px;}
- #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {color:var(--reading-selected);outline:2px solid #a8c7fa;}
- .mobile-syllable.search-target:not(.selected) {color:#a8c7fa;outline:1px solid #46566b;background:#171c23;}
+ #chart .syllable:focus-visible,.mobile-syllable:focus-visible,.tones button[data-tone]:focus-visible {color:var(--reading-selected);outline:2px solid var(--focus-ring,#a8c7fa);}
+ .mobile-syllable.search-target:not(.selected) {color:var(--reading-selected);outline:1px solid var(--search-edge);background:var(--search-fill);}
  @media (max-width:760px) {.group-grid {grid-template-columns:repeat(auto-fill,minmax(4.5rem,1fr));gap:3px 4px;}}
-}
 
-/* Consistent neutral control typography, without bright hover flashes. */
-@media screen and (forced-colors:none) {
+ /* Consistent neutral control typography, without bright hover flashes. */
  :root {--control-ink:#ececec;--control-placeholder:#9b9b9b;--control-disabled:#929292;}
  :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {--field-ink:var(--control-ink);color:var(--control-ink);caret-color:var(--control-ink);}
  :is(input,textarea)::placeholder {color:var(--control-placeholder);opacity:1;}
@@ -1232,10 +1226,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
   :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea):hover:not(:disabled) {color:var(--control-ink);}
  }
  :is(input,select,textarea,button):disabled {color:var(--control-disabled);}
-}
 
-/* Stable selection geometry: focus changes paint, not layout. */
-@media screen and (forced-colors:none) {
+ /* Stable selection geometry: focus changes paint, not layout. */
  #chart td .syllable,.mobile-syllable {font-weight:400;transform:none!important;}
  #chart td .syllable:active,.mobile-syllable:active,.tones button[data-tone]:active {transform:none!important;}
  .chart-wrap {scrollbar-gutter:stable;overflow-anchor:none;}
@@ -1245,10 +1237,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  @media (min-width:761px) and (max-width:1000px) and (min-height:501px) {
   .workspace-top .study-stage {grid-template-columns:minmax(0,1fr);gap:8px;}
  }
-}
 
-/* Center labels independently of the animated speaker. */
-@media screen and (forced-colors:none) {
+ /* Center labels independently of the animated speaker. */
  .workspace-top .tones button[data-tone],
  .workspace-top .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"],
  .workspace-top .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"] {
@@ -1260,12 +1250,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  @media (prefers-reduced-motion:no-preference) {
   .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"] .tone-playback-icon {animation:tone-speaker-waves 900ms step-end infinite!important;}
  }
-}
 
-
-
-/* Responsive type and icons; dimensions depend on viewport, never playback. */
-@media screen and (forced-colors:none) {
+ /* Responsive type and icons; dimensions depend on viewport, never playback. */
  :root {--icon-ui:clamp(16px,1.1vw + 10px,20px);--icon-nav:clamp(18px,1.1vw + 12px,22px);--type-tile:clamp(15px,1vw + 10px,19px);}
  .workspace-top .tones {--responsive-tone-height:clamp(48px,4vw + 32px,60px);--responsive-speaker:clamp(12px,.65vw + 8px,16px);}
  .workspace-top .tones button strong {line-height:1.25;max-width:100%;font-size:var(--tone-label-max);}
@@ -1280,11 +1266,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
  .workspace-top #playControl svg {width:var(--icon-ui);height:var(--icon-ui);flex-shrink:0;}
  .workspace-top #playControl,.workspace-top #playScope {font-size:clamp(14px,.45vw + 12px,17px);}
  @media(max-width:760px){.workspace-top #query,.settings-content input,.settings-content select,.settings-content textarea {font-size:16px;}}
-}
 
-
-/* Listening test: a distinct, flat dark dialog with stable feedback rows. */
-@media screen and (forced-colors:none) {
+ /* Listening test: a distinct, flat dark dialog with stable feedback rows. */
   #quizDialog {background:#28292b;border-color:#454649;border-radius:18px;}
   #quizDialog::backdrop {background:rgba(0,0,0,.76);}
   #quizTitle {color:#ececec;}
@@ -1295,7 +1278,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
   #quizDialog :is(#quizNext,#quizSaveMissed) {--button-fill:#e6e7e9;--button-edge:#e6e7e9;--button-hover:#fff;--button-press:#cdd0d3;--button-ink:#202124;color:#202124;border-radius:999px;font-weight:600;padding-inline:20px;}
   #quizDialog :is(#quizNext,#quizSaveMissed):disabled {--button-fill:#424346;--button-edge:#595a5e;color:#b4b4b4;opacity:1;}
-  #quizDialog button:not(:disabled):focus-visible {outline:2px solid #8eb9f4;outline-offset:2px;}
+  #quizDialog button:not(:disabled):focus-visible {outline:2px solid var(--focus-ring,#8eb9f4);outline-offset:2px;}
   @media (hover:hover) and (pointer:fine) {
     #quizDialog .function-button:not(:disabled):not(.quiz-correct):not(.quiz-wrong):hover:not(:active) {background:var(--button-hover);color:var(--button-ink);}
   }
@@ -1312,10 +1295,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
     #quizDialog {padding:12px;}
     #quizDialog .quiz-syllable {margin-block:4px 8px;}
   }
-}
 
-/* UI-183: light appearance, independent of print and forced colors. */
-@media screen and (forced-colors:none) {
+ /* UI-183: light appearance, independent of print and forced colors. */
  :root:not([data-theme="dark"]) {
   color-scheme:light;
   --ink:#0d0d0d;--muted:#676767;--dim-ink:#777;
@@ -1329,7 +1310,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   --red:#a52722;--red-edge:#c66a65;--red-fill:#fcebea;
   --yellow:#795b16;--yellow-edge:#a58a48;--yellow-fill:#fff5dc;--star:#946200;
   --learning-fill:#e8f0fc;--learning-hover:#f4f4f4;--learning-press:#e5e5e5;--learning-ink:#245ca6;--learning-edge:#739bd0;--learning-edge-active:#245ca6;
-  --reading-ink:#0d0d0d;--reading-selected:#245ca6;--reading-initial:#245ca6;--reading-final:#286343;
+  --focus-ring:#245ca6;--search-edge:#739bd0;--search-fill:#e8f0fc;--reading-ink:#0d0d0d;--reading-selected:#245ca6;--reading-initial:#245ca6;--reading-final:#286343;
   --control-ink:#0d0d0d;--control-placeholder:#676767;--control-disabled:#777;
   scrollbar-color:#c7c7c7 #fff;
  }
@@ -1398,4 +1379,54 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root[data-theme="dark"] :is(#chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected) {background:#303b49;color:var(--reading-selected);}
  :root[data-theme="dark"] .group-title::after {background:var(--line);}
  :root[data-theme="dark"] #quizDialog :is(#quizNext,#quizSaveMissed):not(:disabled) {--button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#fff;--button-hover:#e5e5e5;--button-press:#d4d4d4;color:#0d0d0d;}
+}
+
+/* UI-185: shared neutral control palette; semantic learning feedback remains distinct. */
+@media screen and (forced-colors:none) {
+ :root {
+  --ui-button: #fff; --ui-button-text:#0d0d0d; --ui-hover:#f4f4f4; --ui-press:#e5e5e5;
+  --ui-border:#e5e5e5; --ui-field:#f4f4f4; --ui-disabled:#ededed; --ui-disabled-text:#676767;
+  --ui-primary:#0d0d0d; --ui-primary-text:#fff; --ui-primary-hover:#333; --ui-primary-press:#424242;
+ }
+ :root[data-theme="dark"] {
+  --ui-button:#212121; --ui-button-text:#ececec; --ui-hover:#303030; --ui-press:#424242;
+  --ui-border:#424242; --ui-field:#303030; --ui-disabled:#383838; --ui-disabled-text:#b4b4b4;
+  --ui-primary:#fff; --ui-primary-text:#0d0d0d; --ui-primary-hover:#e5e5e5; --ui-primary-press:#d4d4d4;
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy,#quizDialog #quizListen) {
+  --button-fill:var(--ui-button);--button-ink:var(--ui-button-text);--button-edge:var(--ui-border);--button-base:var(--ui-border);--button-hover:var(--ui-hover);--button-press:var(--ui-press);
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):not(:disabled) {
+  --button-fill:var(--ui-primary);--button-ink:var(--ui-primary-text);--button-edge:var(--ui-primary);--button-base:var(--ui-primary);--button-hover:var(--ui-primary-hover);--button-press:var(--ui-primary-press);color:var(--ui-primary-text);
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):disabled {
+  --button-fill:var(--ui-disabled);--button-edge:var(--ui-border);--button-ink:var(--ui-disabled-text);color:var(--ui-disabled-text);
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #query,.workspace-top #playScope,.settings-fields select,.transfer-code,#viewSelect) {
+  --field-fill:var(--ui-field);--field-active:var(--ui-field);--field-border:var(--ui-border);--field-ink:var(--ui-button-text);--field-focus:var(--focus-ring);--field-hover:var(--ui-border);
+ }
+ :root:is([data-theme="dark"],:not([data-theme="dark"])) #quizDialog #quizClose {--button-fill:transparent;--button-edge:transparent;--button-hover:var(--ui-hover);--button-press:var(--ui-press);color:var(--ui-button-text);}
+ @media (hover:hover) and (pointer:fine) {
+  :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):hover:not(:disabled):not(:active) {background:var(--ui-primary-hover);color:var(--ui-primary-text);}
+ }
+}
+
+/* UI-185: typography and neutral interaction system. */
+@media screen and (forced-colors:none) {
+ :root {--ui-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--focus-ring:#2563eb;--reading-initial:var(--ink);--reading-final:var(--ink);}
+ :root[data-theme="dark"] {--focus-ring:#99c3ff;}
+ :root:not([data-theme="dark"]) {--focus-ring:#2563eb;--reading-initial:var(--ink);--reading-final:var(--ink);}
+ body {font-family:var(--ui-font);}
+ :is(button,input,select,textarea) {font-family:inherit;}
+ .transfer-code {font-family:ui-monospace,monospace;}
+ :root[data-theme] :is(.function-button,.settings-toggle,.settings-back,.workspace-tab,.nav) {font-size:14px;}
+ :root[data-theme] :is(.settings-fields select,.transfer-code,#query,#playScope) {font-size:16px;}
+ :root[data-theme] :is(.settings-card h3,.workspace-kicker) {font-size:16px;}
+ :root[data-theme] :is(.settings-hint,.backup-info,.release-note) {font-size:13px;}
+ :root[data-theme] :is(.function-button,.settings-toggle,.settings-back) svg {width:20px;height:20px;flex-shrink:0;}
+ :root[data-theme] :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport) {border-radius:999px;}
+ :root[data-theme] #quizDialog {border-radius:20px;}
+ :root[data-theme] :is(button,input,select,textarea,summary,a):focus-visible {outline-color:var(--focus-ring);}
+ :root[data-theme] :is(#chart thead th:not(:first-child),#chart tbody th,.group-title) {color:var(--ink);}
+ :root[data-theme] .workspace-shell .chart-toolbar :is(.workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"]) {background:var(--ui-hover);color:var(--ui-button-text);border-color:var(--ui-border);}
 }

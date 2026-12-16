@@ -184,21 +184,21 @@ async function main(){
       assert.deepEqual(style.slice(0,5),expected,label+' palette');
       assert.equal(style[5],'none',label+' flat button surface');
     };
-    assert.deepEqual(styles.listen,['rgb(33, 33, 33)','rgb(146, 146, 146)','rgba(0, 0, 0, 0)','1px','8px','none'],'compact listen palette');
+    assert.deepEqual(styles.listen,['rgb(33, 33, 33)','rgb(146, 146, 146)','rgb(66, 66, 66)','1px','999px','none'],'disabled listen palette');
     checkRole(styles.settings,'settings','settings',false,'999px');
     checkRole(styles.quiz,'exam','quiz entry',false,'999px');
-    assert.notEqual(styles.listen[2],styles.settings[2],'primary action contrasts with secondary controls');
+    assert.notEqual(styles.listen[1],styles.settings[1],'disabled action contrasts with enabled secondary controls');
     assert.equal(styles.settings[0],styles.quiz[0],'secondary controls share a neutral surface');
     assert.deepEqual(styles.tile.slice(0,4),['rgb(33, 33, 33)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px'],'ordinary list syllable uses a borderless black surface');
     assert.deepEqual(styles.select.slice(0,3),["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],'neutral view selector');
-    assert.equal(styles.search[0],'rgb(23, 23, 23)','neutral dark search');
+    assert.equal(styles.search[0],'rgb(48, 48, 48)','neutral dark search');
     const fieldFeedback=await evaluate(async()=>{
       const el=document.querySelector('#query'),icon=document.querySelector('.search-icon'),select=document.querySelector('#viewSelect');
       const before=el.getBoundingClientRect(),idle=getComputedStyle(el).borderTopColor;
       el.focus({preventScroll:true});
       await new Promise(resolve=>setTimeout(resolve,220));
       const focused=getComputedStyle(el),after=el.getBoundingClientRect();
-      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow==='none'&&focused.borderTopColor==='rgb(144, 144, 144)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(33, 33, 33)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
+      const result={focusMarker:el.hasAttribute('data-field-focused'),ring:focused.boxShadow==='none'&&focused.borderTopColor==='rgb(153, 195, 255)'&&idle!==focused.borderTopColor,active:focused.backgroundColor==='rgb(48, 48, 48)',stable:before.width===after.width&&before.height===after.height,icon:getComputedStyle(icon).color===focused.borderTopColor,reduced:focused.transitionDuration==='0s',select:getComputedStyle(select).backgroundImage.includes('data:image/svg+xml'),font:parseFloat(focused.fontSize)>=16};
       el.blur();return result;
     });
     assert(Object.values(fieldFeedback).every(Boolean),'focus feedback is visible, stable, offline and reduced-motion safe: '+JSON.stringify(fieldFeedback));
@@ -207,11 +207,11 @@ async function main(){
     })));
     assert.deepEqual(selectRoles,{
       viewSelect:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
-      playScope:["rgb(23, 23, 23)","rgb(236, 236, 236)","rgba(0, 0, 0, 0)"],
+      playScope:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       source:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       speed:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],
       practiceOrderMode:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"]
-    },'select roles use dark fill and bright ink; playback uses a shared outer edge');
+    },'all select roles use the shared neutral field palette');
     assert.equal(await evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark','Pinyin native controls use dark color scheme');
     assert.equal(styles.page,'rgb(33, 33, 33)','charcoal workspace background');
     assert.equal(styles.header,'rgb(47, 47, 47)','blue initial header');
@@ -270,7 +270,9 @@ async function main(){
       'settings palette partitions audio, transfer and printing while keeping the QR white');
     const settingsStyles=await evaluate(()=>['#settingsClose','#print','#transferGenerate','#transferCopy','#transferImport'].map(s=>{const el=document.querySelector(s),c=getComputedStyle(el);return {id:s,disabled:el.disabled,style:[c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow],opacity:c.opacity}}));
     for(const s of settingsStyles){
-      checkRole(s.style,s.id==='#settingsClose'?'nav':s.id==='#print'?'settings':'transfer',s.id,s.disabled);
+      if(s.id==='#transferImport') {
+        assert.deepEqual(s.style,s.disabled?['rgb(56, 56, 56)','rgb(180, 180, 180)','rgb(66, 66, 66)','1px','999px','none']:['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(255, 255, 255)','1px','999px','none'],'transfer import primary action palette');
+      } else checkRole(s.style,s.id==='#settingsClose'?'nav':s.id==='#print'?'settings':'transfer',s.id,s.disabled);
       if(s.disabled)assert.equal(s.opacity,'0.55','disabled action opacity '+s.id);
     }
     await evaluate(()=>{window.dispatchEvent(new Event('focus'));window.dispatchEvent(new PageTransitionEvent('pageshow'))});
@@ -548,7 +550,7 @@ async function main(){
     assert.deepEqual(selectedStyles[1],['rgb(41, 41, 41)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'tone selection uses pale blue ink');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
-    playerStyles.forEach(s=>assert.deepEqual(s,['rgb(33, 33, 33)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px','8px','none'],'compact player control'));
+    playerStyles.forEach(s=>assert.deepEqual(s,['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(255, 255, 255)','1px','999px','none'],'primary player control'));
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===20&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const compactCurrent=()=>evaluate(()=>{
       const current=document.querySelector('.current'),text=document.querySelector('.current-text'),star=document.querySelector('#favoriteToggle');
@@ -737,8 +739,8 @@ async function main(){
       const stripe=new Set(regular.map(fill));
       const striped=stripe.size===1&&stripe.has('rgb(33, 33, 33)');
       const blanks=[...document.querySelectorAll('#chart td.blank')].every(el=>fill(el)==='rgb(33, 33, 33)');
-      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(173, 199, 230)'));
-      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color==='rgb(173, 208, 184)');
+      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(236, 236, 236)'));
+      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color==='rgb(236, 236, 236)');
       const cell=document.querySelector('#chart td[data-cell="ma"]'),original=cell.className,button=cell.querySelector('.syllable');
       try{
         const states=['','hit','dim','search-target','selected'].map(state=>{
@@ -751,7 +753,7 @@ async function main(){
     });
     assert(matrixPalette.striped&&matrixPalette.blanks&&matrixPalette.initialColors&&matrixPalette.finalColors
       &&matrixPalette.selectedEdge&&matrixPalette.selectedInk&&matrixPalette.reducedMotion&&matrixPalette.noDoubleBorder,
-      'matrix tinted rows, blank cells, colored headers and stable selection: '+JSON.stringify(matrixPalette));
+      'matrix neutral rows, blank cells, neutral headers and stable selection: '+JSON.stringify(matrixPalette));
     assert(matrixPalette.states.every(s=>s.matches)&&matrixPalette.states[0].fill==='rgb(33, 33, 33)','matrix buttons inherit their row surface');
     assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(33, 33, 33)','rgb(33, 33, 33)',matrixPalette.states[0].fill,'rgb(48, 59, 73)'],'search, dim and selected matrix surfaces remain distinct');
     await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'},{name:'prefers-reduced-motion',value:'reduce'}]});
@@ -772,7 +774,7 @@ async function main(){
       button.blur();
       return result;
     });
-    assert.deepEqual(keyboardFocus,{visible:true,width:'2px',color:'rgb(168, 199, 250)',stable:true},'keyboard focus remains visible without resizing syllable');
+    assert.deepEqual(keyboardFocus,{visible:true,width:'2px',color:'rgb(153, 195, 255)',stable:true},'keyboard focus remains visible without resizing syllable');
     const noPulse=await evaluate(()=>{
       const b=document.querySelector('#chart button[data-s="ma"]');
       b.click();
@@ -943,9 +945,9 @@ async function main(){
         closeIcon:!!close.querySelector('svg')&&!!close.getAttribute('aria-label'),
         backdrop:getComputedStyle(document.querySelector('#quizDialog'),'::backdrop').backgroundColor};
     });
-    assert.deepEqual(dialogStyles.close,['rgba(0, 0, 0, 0)','rgb(201, 201, 201)','rgba(0, 0, 0, 0)','1px','50%','none'],'icon-only quiz close palette');
-    assert.deepEqual(dialogStyles.listen,['rgb(21, 22, 23)','rgb(236, 236, 236)','rgb(100, 102, 106)','1px','10px','none'],'quiz listen palette');
-    assert.deepEqual(dialogStyles.next,['rgb(66, 67, 70)','rgb(180, 180, 180)','rgb(89, 90, 94)','1px','999px','none'],'disabled next palette');
+    assert.deepEqual(dialogStyles.close,['rgba(0, 0, 0, 0)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px','50%','none'],'icon-only quiz close palette');
+    assert.deepEqual(dialogStyles.listen,['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(66, 66, 66)','1px','10px','none'],'quiz listen palette');
+    assert.deepEqual(dialogStyles.next,['rgb(56, 56, 56)','rgb(180, 180, 180)','rgb(66, 66, 66)','1px','999px','none'],'disabled next palette');
     assert(dialogStyles.closeIcon&&dialogStyles.backdrop==='rgba(0, 0, 0, 0.76)','visible close icon and dark backdrop');
     for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1280,800]]){
       await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
@@ -958,7 +960,7 @@ async function main(){
     }
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
     await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9,modifiers:8});
-    const quizRing=await evaluate(()=>{const b=document.activeElement,c=getComputedStyle(b);return document.querySelector('#quizDialog').contains(b)&&c.outlineColor==='rgb(142, 185, 244)'&&c.outlineWidth==='2px'});
+    const quizRing=await evaluate(()=>{const b=document.activeElement,c=getComputedStyle(b);return document.querySelector('#quizDialog').contains(b)&&c.outlineColor==='rgb(153, 195, 255)'&&c.outlineWidth==='2px'});
     assert(quizRing,'quiz keyboard interaction has a visible blue focus ring');
     assert(await evaluate(()=>[...document.querySelectorAll('#quizAnswers button')].every(b=>b.disabled&&getComputedStyle(b).opacity==='0.55')),'unavailable answers stay disabled');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#quizDialog')).animationName==='none'),'quiz opening respects reduced motion');
