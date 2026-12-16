@@ -127,6 +127,7 @@ async function main(){
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
     await send('Page.navigate',{url:origin+'/'});
     await until(()=>evaluate(()=>document.querySelectorAll('#chart button[data-s]').length===411&&!document.querySelector('#chart').hidden),'initial mobile matrix');
+    await evaluate(()=>{localStorage.setItem('pvt-pinyin-appearance-v1','dark');document.documentElement.dataset.theme='dark';document.getElementById('appearanceMode').value='dark';});
     const initialMatrix=()=>evaluate(()=>!document.querySelector('#chart').hidden&&document.querySelector('#viewSelect').value==='matrix'&&document.querySelector('#workspaceMatrixTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#workspaceListTab').dataset.active==='false'&&!document.querySelector('#workspaceListOpen').hidden&&document.querySelector('#groupJump').hidden&&document.querySelector('#mobileMatches').hidden&&document.querySelector('#player').hidden&&!document.querySelector('#chart .selected'));
     assert(await initialMatrix(),'fresh mobile visit shows unselected full matrix');
     for(const [width,height] of [[844,390],[1280,800],[390,844]]){
@@ -188,7 +189,7 @@ async function main(){
     checkRole(styles.quiz,'exam','quiz entry',false,'999px');
     assert.notEqual(styles.listen[2],styles.settings[2],'primary action contrasts with secondary controls');
     assert.equal(styles.settings[0],styles.quiz[0],'secondary controls share a neutral surface');
-    assert.deepEqual(styles.tile.slice(0,4),['rgb(0, 0, 0)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px'],'ordinary list syllable uses a borderless black surface');
+    assert.deepEqual(styles.tile.slice(0,4),['rgb(33, 33, 33)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px'],'ordinary list syllable uses a borderless black surface');
     assert.deepEqual(styles.select.slice(0,3),["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],'neutral view selector');
     assert.equal(styles.search[0],'rgb(23, 23, 23)','neutral dark search');
     const fieldFeedback=await evaluate(async()=>{
@@ -212,10 +213,10 @@ async function main(){
       practiceOrderMode:["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"]
     },'select roles use dark fill and bright ink; playback uses a shared outer edge');
     assert.equal(await evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark','Pinyin native controls use dark color scheme');
-    assert.equal(styles.page,'rgb(0, 0, 0)','charcoal workspace background');
-    assert.equal(styles.header,'rgb(23, 23, 23)','blue initial header');
+    assert.equal(styles.page,'rgb(33, 33, 33)','charcoal workspace background');
+    assert.equal(styles.header,'rgb(47, 47, 47)','blue initial header');
     assert.deepEqual(await evaluate(()=>['.topbar','.footer','.chart-toolbar','.chart-card','#workspaceViews','.group-title'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor)),
-      ['rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)'],
+      ['rgb(23, 23, 23)','rgb(23, 23, 23)','rgb(33, 33, 33)','rgb(33, 33, 33)','rgb(23, 23, 23)','rgb(33, 33, 33)'],
       'frame, study navigation, list canvas and sticky group header use coordinated opaque surfaces');
     const paletteContrast=await evaluate(()=>{
       const linear=n=>{n/=255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4};
@@ -265,7 +266,7 @@ async function main(){
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     await evaluate(()=>document.querySelector('#settingsToggle').click());
     assert.deepEqual(await evaluate(()=>['.settings-screen','.settings-header','.settings-card[aria-labelledby="settingsAudioTitle"]','#transferSection','.settings-card[aria-labelledby="settingsPrintTitle"]','.transfer-group','.transfer-qr'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor)),
-      ['rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(0, 0, 0)','rgb(255, 255, 255)'],
+      ['rgb(33, 33, 33)','rgb(23, 23, 23)','rgb(33, 33, 33)','rgb(33, 33, 33)','rgb(48, 48, 48)','rgb(33, 33, 33)','rgb(255, 255, 255)'],
       'settings palette partitions audio, transfer and printing while keeping the QR white');
     const settingsStyles=await evaluate(()=>['#settingsClose','#print','#transferGenerate','#transferCopy','#transferImport'].map(s=>{const el=document.querySelector(s),c=getComputedStyle(el);return {id:s,disabled:el.disabled,style:[c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow],opacity:c.opacity}}));
     for(const s of settingsStyles){
@@ -383,7 +384,7 @@ async function main(){
       const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
       return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,caption:document.querySelector('#workspaceListGroup').textContent};
     });
-    assert(activeFilter.active==='true'&&activeFilter.fill==='rgb(37, 37, 37)'&&activeFilter.ink==='rgb(236, 236, 236)'&&activeFilter.edge==='rgb(51, 51, 51)'&&/^m \(\d+\)$/.test(activeFilter.caption),'active combined tab displays blue selection and group count');
+    assert(activeFilter.active==='true'&&activeFilter.fill==='rgb(48, 48, 48)'&&activeFilter.ink==='rgb(236, 236, 236)'&&activeFilter.edge==='rgb(66, 66, 66)'&&/^m \(\d+\)$/.test(activeFilter.caption),'active combined tab displays blue selection and group count');
     assert(await evaluate(()=>{const s=document.querySelector('#groupJump');return s.closest('#workspaceListTab')&&s.value==='m'&&!s.hidden&&!s.disabled&&s.options[0].textContent==='Tất cả thanh mẫu'&&document.querySelector('#player').hidden}),'filter belongs to list toolbar; selected group retained, no automatic playback');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await until(()=>evaluate(()=>!matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)').matches),'desktop viewport entered');
@@ -494,7 +495,7 @@ async function main(){
       const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
       return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,captionHidden:document.querySelector('#workspaceListGroup').hidden};
     });
-    assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(37, 37, 37)',ink:'rgb(236, 236, 236)',edge:'rgb(51, 51, 51)',captionHidden:true},'all groups retain active list tab without group caption');
+    assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(48, 48, 48)',ink:'rgb(236, 236, 236)',edge:'rgb(66, 66, 66)',captionHidden:true},'all groups retain active list tab without group caption');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ＭＡ ３';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
     const pastedSearch=await evaluate(()=>{
@@ -543,7 +544,7 @@ async function main(){
     });
     assert.deepEqual(retainedTones,{same:true,focus:true,label:'nǐ',aria:'Nghe nǐ (thanh 3)'},'switching syllables preserves four tone controls, focus and labels');
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
-    assert.deepEqual(selectedStyles[0],['rgb(32, 37, 44)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'list selection uses dark blue');
+    assert.deepEqual(selectedStyles[0],['rgb(48, 59, 73)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'list selection uses dark blue');
     assert.deepEqual(selectedStyles[1],['rgb(41, 41, 41)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'tone selection uses pale blue ink');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
@@ -679,7 +680,7 @@ async function main(){
     assert.deepEqual(await evaluate(()=>{
       const c=getComputedStyle(document.querySelector('#mobileMatches button[data-key="ma:3"]'));
       return [c.backgroundColor,c.color,c.borderTopColor];
-    }),['rgb(32, 37, 44)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'saved review selection matches blue tone palette');
+    }),['rgb(48, 59, 73)','rgb(190, 214, 250)','rgba(0, 0, 0, 0)'],'saved review selection matches blue tone palette');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     assert(await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-key="ma:3"]');b.click();
@@ -734,10 +735,10 @@ async function main(){
       const fill=el=>getComputedStyle(el).backgroundColor;
       const regular=[...document.querySelectorAll('#chart td[data-cell]:not(.hit):not(.dim):not(.selected)')];
       const stripe=new Set(regular.map(fill));
-      const striped=stripe.size===1&&stripe.has('rgb(0, 0, 0)');
-      const blanks=[...document.querySelectorAll('#chart td.blank')].every(el=>fill(el)==='rgb(0, 0, 0)');
-      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(23, 23, 23)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(173, 199, 230)'));
-      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(23, 23, 23)'&&getComputedStyle(el).color==='rgb(173, 208, 184)');
+      const striped=stripe.size===1&&stripe.has('rgb(33, 33, 33)');
+      const blanks=[...document.querySelectorAll('#chart td.blank')].every(el=>fill(el)==='rgb(33, 33, 33)');
+      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(173, 199, 230)'));
+      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color==='rgb(173, 208, 184)');
       const cell=document.querySelector('#chart td[data-cell="ma"]'),original=cell.className,button=cell.querySelector('.syllable');
       try{
         const states=['','hit','dim','search-target','selected'].map(state=>{
@@ -751,8 +752,8 @@ async function main(){
     assert(matrixPalette.striped&&matrixPalette.blanks&&matrixPalette.initialColors&&matrixPalette.finalColors
       &&matrixPalette.selectedEdge&&matrixPalette.selectedInk&&matrixPalette.reducedMotion&&matrixPalette.noDoubleBorder,
       'matrix tinted rows, blank cells, colored headers and stable selection: '+JSON.stringify(matrixPalette));
-    assert(matrixPalette.states.every(s=>s.matches)&&matrixPalette.states[0].fill==='rgb(0, 0, 0)','matrix buttons inherit their row surface');
-    assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(33, 33, 33)','rgb(0, 0, 0)',matrixPalette.states[0].fill,'rgb(32, 37, 44)'],'search, dim and selected matrix surfaces remain distinct');
+    assert(matrixPalette.states.every(s=>s.matches)&&matrixPalette.states[0].fill==='rgb(33, 33, 33)','matrix buttons inherit their row surface');
+    assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(33, 33, 33)','rgb(33, 33, 33)',matrixPalette.states[0].fill,'rgb(48, 59, 73)'],'search, dim and selected matrix surfaces remain distinct');
     await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'},{name:'prefers-reduced-motion',value:'reduce'}]});
     const contrastSelection=await evaluate(()=>{
       const cell=document.querySelector('#chart td[data-cell="ma"]'),button=cell.querySelector('button'),old=cell.className;
@@ -789,7 +790,7 @@ async function main(){
       b.click();
       return {first:!!first,repeated:repeated.length===1&&second!==first,
         oldCleared:pulses(a).length===0,next:pulses(b).length===1,
-        selectedSurface:getComputedStyle(b.closest('td')).backgroundColor==='rgb(32, 37, 44)',
+        selectedSurface:getComputedStyle(b.closest('td')).backgroundColor==='rgb(48, 59, 73)',
         stable:before.width===after.width&&before.height===after.height};
     });
     assert.deepEqual(matrixPulse,{first:false,repeated:false,oldCleared:true,next:false,selectedSurface:true,stable:true},'matrix selection remains motion-free, keeps tint and preserves cell size');
@@ -862,7 +863,7 @@ async function main(){
         const bottom=Math.abs(f.bottom+scrollY-doc.scrollHeight)<=2&&f.bottom+scrollY>=innerHeight-2;
         const visible=f.height>=36&&a.height>0&&a.left>=f.left&&a.right<=f.right&&a.top>=f.top&&a.bottom<=f.bottom+1&&copyright.scrollWidth<=copyright.clientWidth+1;
         const hc=getComputedStyle(header),fc=getComputedStyle(footer);
-        const elevation=hc.borderBottomWidth==='1px'&&fc.borderTopWidth==='1px'&&hc.borderBottomColor==='rgb(51, 51, 51)'&&fc.borderTopColor===hc.borderBottomColor&&hc.boxShadow==='none'&&fc.boxShadow==='none';
+        const elevation=hc.borderBottomWidth==='1px'&&fc.borderTopWidth==='1px'&&hc.borderBottomColor==='rgb(66, 66, 66)'&&fc.borderTopColor===hc.borderBottomColor&&hc.boxShadow==='none'&&fc.boxShadow==='none';
         return {ok:structure&&fullWidth&&noHorizontalOverflow&&separated&&bottom&&visible&&elevation,structure,fullWidth,noHorizontalOverflow,separated,bottom,visible,elevation,headerShadow:hc.boxShadow,footerShadow:fc.boxShadow,header:h,main:m,footer:f,chart:c,copyright:a,viewport:[innerWidth,innerHeight],clientWidth:doc.clientWidth,documentHeight:doc.scrollHeight,scrollY};
       });
       assert(bars.ok,'full-width header/footer frame the workspace without overlap '+width+'x'+height+': '+JSON.stringify(bars));
@@ -934,7 +935,7 @@ async function main(){
     }
     await evaluate(()=>document.querySelector('#quizOpen').click());
     assert(await evaluate(()=>document.querySelector('#quizDialog').open),'quiz opens');
-    assert(await evaluate(()=>getComputedStyle(document.querySelector('#quizDialog')).backgroundColor==='rgb(40, 41, 43)'),'quiz dialog uses an opaque graphite surface');
+    assert(await evaluate(()=>getComputedStyle(document.querySelector('#quizDialog')).backgroundColor==='rgb(47, 47, 47)'),'quiz dialog uses an opaque graphite surface');
     const dialogStyles=await evaluate(()=>{
       const read=s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]};
       const close=document.querySelector('#quizClose');
