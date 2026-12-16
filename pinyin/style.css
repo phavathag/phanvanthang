@@ -1,4 +1,4 @@
-/* pvt-release:ui-141 */
+/* pvt-release:ui-142 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -95,7 +95,7 @@ td.hit .syllable { color: var(--learning-ink); }
 td.dim .syllable { color: #5f6368; font-weight: 400; }
 td.search-target .syllable { outline: 2px solid var(--learning-edge); outline-offset: -3px; }
 td.search-target .syllable:focus-visible { outline: 3px solid var(--learning-edge-active); outline-offset: -3px; }
-/* Keep syllable cells white; indicate selection with ink and an inset edge. */
+/* Selection retains its inset edge on both screen and print-independent tiles. */
 td.selected .syllable { color: var(--learning-ink); box-shadow: inset 0 0 0 2px var(--learning-edge); font-weight: 750; }
 .syllable-list { padding: 14px 16px 18px; }
 .syllable-group + .syllable-group { margin-top: 20px; }
@@ -111,7 +111,7 @@ td.selected .syllable { color: var(--learning-ink); box-shadow: inset 0 0 0 2px 
   .clear:hover { background: var(--pale); }
 }
 button:active:not(:disabled) { filter: brightness(.93); }
-/* All learning tiles share blue interaction feedback; matrix surfaces stay white. */
+/* All learning tiles share blue interaction feedback and stable geometry. */
 @media screen {
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {
     transition:background-color 170ms ease-out,color 140ms ease-out,box-shadow 170ms ease-out,border-color 140ms ease-out;
@@ -515,7 +515,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .clear { top:50%; right:1px; transform:translateY(-50%); width:44px; height:44px; min-height:44px; display:grid; place-items:center; background:transparent; border-radius:9px; }
   .clear:active:not(:disabled) { filter:none; color:var(--field-focus); background:var(--pale); }
   .transfer-code { min-height:44px; font-family:ui-monospace,monospace; line-height:1.5; resize:vertical; }
-  .transfer-code[readonly] { background-color:#f8f9fa; }
+  .transfer-code[readonly] { background-color:var(--workspace); }
   .transfer-check { min-height:44px; gap:9px; }
   .transfer-check input { flex:none; width:1.125rem; height:1.125rem; }
   .function-button,.settings-toggle,.settings-back,.chart-toolbar .quiz-open,.actions button,.backup-actions button,.transfer-content>button,.print {
@@ -555,18 +555,21 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 
 
-/* UI-98: four accent families (blue, green, red, yellow) on neutral surfaces; preserve print. */
+/* Screen palette: blue navigation, green learning surfaces, warm yellow utilities, red errors. */
 @media screen {
   :root {
-    --ink:#202124; --muted:#5f6368; --accent:#1967d2; --accent-dark:#1967d2;
-    --learning-fill:#e8f0fe; --learning-hover:#f4f8ff; --learning-press:#d2e3fc;
+    --ink:#202124; --muted:#48596b; --accent:#1967d2; --accent-dark:#1967d2;
+    --learning-fill:#d2e3fc; --learning-hover:#e4eefb; --learning-press:#b9d2f6;
     --learning-ink:#174ea6; --learning-edge:#1967d2; --learning-edge-active:#185abc;
-    --sky:#e8f0fe; --leaf:#e6f4ea; --star:#fbbc04; --star-edge:#946200; --header:#e8f0fe; --row-header:#e6f4ea;
-    --line:#dadce0; --paper:#fff; --pale:#e6f4ea; --header-ink:#3c4043;
-    --workspace:#f8f9fa; --surface-shadow:0 3px 16px #20212409;
+    --sky:#dce9f6; --leaf:#d9eadc; --star:#fbbc04; --star-edge:#946200; --header:#bcd7f3; --row-header:#c3dec7;
+    --line:#b8c9d9; --grid-line:#c5d3d4; --paper:#eaf0e8; --pale:var(--leaf); --header-ink:#273e43;
+    --workspace:#e2eaf2; --frame:#cbdff1; --tab-track:#bfd1e4;
+    --tile:#eef3e8; --tile-alt:#e3ecdf; --tile-empty:#e0e8ef; --tile-dim:#e3e9ee;
+    --stage:var(--sky); --explore:#e9e2cd; --input-surface:#f3ecd9;
+    --surface-shadow:0 3px 16px #20212409;
     color:var(--ink);background:var(--workspace);
     --field-border:#80868b; --field-hover:#5f6368;
-    --field-focus:#1967d2; --field-ring:#1967d226; --field-active:#f4f8ff;
+    --field-focus:#1967d2; --field-ring:#1967d226; --field-active:var(--learning-hover);
   }
   .header-inner,main { max-width:1720px; }
   .header-inner { min-height:62px; }
@@ -575,15 +578,15 @@ button:active:not(:disabled) { filter: brightness(.93); }
   main { padding:16px clamp(12px,2vw,28px) 14px; }
   .practice { margin-bottom:14px; }
   .controls { gap:10px; }
-  .search { border-radius:12px;min-height:46px; }
+  .search { --field-fill:var(--input-surface); border-radius:12px;min-height:46px; }
   .settings-toggle { min-height:46px; }
   .player { border-radius:17px;padding:12px;gap:12px;box-shadow:var(--surface-shadow); }
-  .current { border-right-color:#e8eaed; }
+  .current { border-right-color:var(--line); }
   .current-text strong { letter-spacing:-.02em; }
   .current-text small { color:var(--muted); }
   .favorite-toggle { background:transparent;border:0;box-shadow:none; }
   .tones { gap:8px; }
-  .tones button { border-radius:12px;border-color:#dadce0; }
+  .tones button { border-radius:12px;border-color:#a5b9a9;background:var(--tile); }
   .tones button[aria-pressed=true] { border-color:var(--learning-edge); }
   .function-button { border-radius:11px;box-shadow:0 1px 3px #20212412; }
   #playControl,#quizDialog #quizListen {
@@ -591,27 +594,42 @@ button:active:not(:disabled) { filter: brightness(.93); }
     --button-hover:#1a73e8; --button-press:#185abc;
   }
   .function-button:focus-visible { outline-color:#1967d2; }
-  .chart-card { border-radius:17px;border-color:var(--line);box-shadow:var(--surface-shadow); }
-  .chart-toolbar { background:#f8f9fa;border-bottom:1px solid var(--line);padding:9px 12px;gap:8px; }
+  .chart-card { border-radius:17px;background:var(--paper);border-color:var(--line);box-shadow:var(--surface-shadow); }
+  .chart-toolbar { background:var(--stage);border-bottom:1px solid var(--line);padding:9px 12px;gap:8px; }
   .chart-toolbar .quiz-open { border-radius:11px; }
-  .chart-wrap { scrollbar-color:#dadce0 #f8f9fa; }
-  #chart th,#chart td { border-right-color:#e8eaed;border-bottom-color:#e8eaed; }
-  #chart thead th { border-bottom:1px solid #dadce0; }
+  .chart-wrap { scrollbar-color:#9eb5c6 var(--workspace); }
+  #chart th,#chart td { border-right-color:var(--grid-line);border-bottom-color:var(--grid-line); }
+  #chart thead th { border-bottom:1px solid var(--line); }
+  #chart tbody tr:nth-child(even) { --matrix-tile:var(--tile-alt); }
+  #chart td.blank { background:var(--tile-empty); }
+  #chart td[data-cell] { background:var(--matrix-tile,var(--tile)); }
+  #chart td.hit { background:var(--learning-hover); }
+  #chart td.dim { background:var(--tile-dim); }
+  #chart td.selected { background:var(--learning-fill); }
+  #chart td .syllable { background:inherit; }
+  @media (hover:hover) {
+    #chart td:not(.dim):not(.selected) .syllable:hover:not(:disabled):not(:active) { background:var(--learning-hover); }
+    #chart td.selected .syllable:hover:not(:disabled):not(:active) { background:var(--learning-press); }
+  }
+  #chart td .syllable:active:not(:disabled) { background:var(--learning-press); }
   .syllable-list { padding:12px 14px 18px; }
   .group-title { padding-top:9px;padding-bottom:6px; }
   .group-grid { gap:8px; }
-  .mobile-syllable { border-radius:11px; }
+  .mobile-syllable { border-radius:11px;background:var(--tile); }
   #empty { color:var(--muted); }
   .footer { color:var(--muted); }
   .settings-screen[open],.settings-screen::backdrop { background:var(--workspace); }
-  .settings-header { background:#ffffff;border-color:var(--line); }
+  .settings-header { background:var(--frame);border-color:var(--line); }
   .settings-header-inner,.settings-content { max-width:1060px; }
   .settings-content { gap:14px;padding-top:20px; }
   .settings-card { border-color:var(--line);border-radius:17px;box-shadow:var(--surface-shadow);padding:18px; }
   .settings-fields { gap:12px; }
-  .transfer-group { border-color:var(--line);border-radius:12px;background:#f8f9fa; }
+  .settings-card[aria-labelledby="settingsAudioTitle"] { background:var(--stage); }
+  .settings-card[aria-labelledby="settingsPrintTitle"] { background:var(--input-surface); }
+  #transferSection { background:var(--leaf); }
+  .transfer-group { border-color:var(--line);border-radius:12px;background:var(--tile); }
   .transfer-content { gap:12px; }
-  .quiz-dialog { border-radius:19px;border-color:var(--line);box-shadow:0 16px 45px #20212429; }
+  .quiz-dialog { border-radius:19px;background:var(--stage);border-color:var(--line);box-shadow:0 16px 45px #20212429; }
   .quiz-dialog::backdrop { background:#20212466; }
   :is(.search,select.control,.transfer-code):is(:focus,[data-field-focused]):not(:disabled) {
     border-color:var(--field-focus);background-color:var(--field-active);
@@ -663,7 +681,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   /* Header and footer are page-level bars, outside the study workspace.
      The workspace can grow on extremely short screens instead of overlapping the footer. */
   body { min-height:100vh; min-height:100dvh; }
-  .topbar,.footer { flex:none; width:100%; background:var(--paper); }
+  .topbar,.footer { flex:none; width:100%; background:var(--frame); }
   /* A restrained, inward elevation separates both bars without affecting layout. */
   .topbar { border-bottom:1px solid var(--line); box-shadow:0 4px 12px -3px #20212426; }
   .header-inner,.footer-inner {
@@ -705,7 +723,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-shell .chart-card { flex:1 1 auto; min-height:180px; contain:size; }
   .workspace-shell .chart-toolbar {
     display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto;
-    align-items:center; padding:8px 10px; gap:8px; background:var(--paper);
+    align-items:center; padding:8px 10px; gap:8px; background:var(--stage);
   }
   .workspace-shell .chart-toolbar .quiz-open { grid-column:2;grid-row:1;justify-self:end; }
   /* One hit surface covers the entire List tab: button to enter, native picker to filter. */
@@ -735,7 +753,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .content-tabs {
     display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr) minmax(0,1.05fr); gap:3px;
     min-width:0; max-width:520px; width:100%; padding:3px;
-    background:#f1f3f4; border-radius:12px;
+    background:var(--tab-track); border-radius:12px;
   }
   .workspace-tab {
     min-width:0; min-height:44px; padding:5px 8px; border:1px solid transparent;
@@ -751,8 +769,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-kicker { display:block; }
   .explore-panel .workspace-kicker,body:not(.has-selection) .workspace-kicker { display:none; }
   .study-stage,.action-panel { align-self:stretch; padding:16px; }
-  .action-panel { background:#ffffff; }
-  .study-stage { background:#ffffff; }
+  .action-panel { background:var(--leaf); }
+  .study-stage { background:var(--stage); }
   .workspace-top .current strong { font-size:clamp(2rem,1.8rem + 1vw,3rem); }
   .workspace-top .current-text { display:block; }
   .workspace-top .actions { grid-template-columns:minmax(0,1fr); }
@@ -761,7 +779,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 @media screen and (min-width:1100px) and (min-height:501px) {
   body.has-selection .workspace-top { grid-template-columns:clamp(310px,23vw,350px) minmax(0,1fr); gap:12px; }
-  body.has-selection .explore-panel { align-content:center; align-self:stretch; background:#ffffff; }
+  body.has-selection .explore-panel { align-content:center; align-self:stretch; background:var(--explore); }
   body.has-selection .explore-panel .workspace-kicker { display:block; }
   body.has-selection .workspace-top .controls { grid-template-columns:minmax(0,1fr); }
   .workspace-top .player { grid-template-columns:minmax(0,1fr) minmax(225px,.42fr); gap:12px; align-items:stretch; }
@@ -772,7 +790,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .header-inner { padding: max(4px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 4px max(10px,env(safe-area-inset-left,0px)); }
   .workspace-top { gap:7px; }
   /* A single learning card on compact screens frees space for the syllable list. */
-  .workspace-top .player { gap:7px; padding:8px; border:1px solid var(--line); border-radius:13px; background:var(--paper); box-shadow:var(--surface-shadow); }
+  .workspace-top .player { gap:7px; padding:8px; border:1px solid var(--line); border-radius:13px; background:var(--stage); box-shadow:var(--surface-shadow); }
   .workspace-top .explore-panel { padding:0; border:0; background:transparent; box-shadow:none; gap:6px; }
   .workspace-top .study-stage,.workspace-top .action-panel { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; gap:7px; }
   .workspace-top .action-panel { padding-top:7px; border-top:1px solid var(--line); }
@@ -832,8 +850,8 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 @media screen and (hover:hover) and (pointer:fine) {
-  .workspace-tab:not([aria-pressed="true"]):not([data-active="true"]):not(:active):hover { background:#f1f3f4; color:var(--learning-ink); }
-  .nav:hover:not(:active) { background:#f1f3f4; color:var(--learning-ink); }
+  .workspace-tab:not([aria-pressed="true"]):not([data-active="true"]):not(:active):hover { background:var(--learning-hover); color:var(--learning-ink); }
+  .nav:hover:not(:active) { background:var(--learning-hover); color:var(--learning-ink); }
   .clear:hover:not(:active):not(:disabled) { background:var(--learning-hover); color:var(--learning-ink); }
   .transfer-group summary:hover { color:#137333; }
 }
