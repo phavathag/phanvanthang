@@ -1161,6 +1161,21 @@ function runRegression(app,dataCode,html,sw,transfer){
       reopen(){$('settingsPanel').open=true},reset:()=>controller.resetSession(),busy:v=>controller.setBusy(v)};
   `)(transportSource);
   return (async()=>{
+    const delayRig=new Function(`
+      let session={waiters:[]},next=0;const timers=new Map();
+      function setTimeout(fn,ms){timers.set(++next,{fn,ms});return next}
+      function clearTimeout(id){timers.delete(id)}
+      function updatePlaybackButtons(){}
+      ${take('function live(s)','function pause()')}
+      ${take('const sleep=','async function one(')}
+      return {timers,start:ms=>sleep(ms,session),cancel,expire:()=>[...timers.values()][0].fn(),renew:()=>{session={waiters:[]}},current:()=>session};
+    `)();
+    const pendingDelay=delayRig.start(2000),oldSession=delayRig.current();
+    check(delayRig.timers.size===1,'playback delay schedules one timer');
+    delayRig.cancel();await pendingDelay;
+    check(!delayRig.timers.size&&!oldSession.cancelDelay,'cancel immediately releases playback delay');
+    delayRig.renew();const normalDelay=delayRig.start(700);delayRig.expire();await normalDelay;
+    check(!delayRig.timers.size&&!delayRig.current().cancelDelay,'normal playback delay releases timer');
     const input=transferRig.$('transferInput'),video=transferRig.$('transferVideo'),camera=transferRig.$('transferCamera'),notice=transferRig.$('transferStatus');
     input.value='PVT1.R.saved';input.emit('input');
     let permissionTask=transferRig.camera();
