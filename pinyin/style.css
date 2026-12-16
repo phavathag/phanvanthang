@@ -1,4 +1,4 @@
-/* pvt-release:ui-185 */
+/* pvt-release:ui-186 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1177,7 +1177,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Comfort Dark: reading contrast is independent of control labels. */
 @media screen and (forced-colors:none) {
- :root {--focus-ring:#a8c7fa;--search-edge:#46566b;--search-fill:#171c23;--reading-ink:#ececec;--reading-selected:#bed6fa;--reading-initial:#adc7e6;--reading-final:#add0b8;scrollbar-color:#383838 #000;}
+ :root {--focus-ring:#99c3ff;--search-edge:#46566b;--search-fill:#171c23;--reading-ink:#ececec;--reading-selected:#bed6fa;--reading-initial:var(--ink);--reading-final:var(--ink);scrollbar-color:#383838 #000;}
  #chart td:not(.selected):not(.dim) .syllable,.mobile-syllable:not(.selected) {color:var(--reading-ink);}
  #chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .current strong,.workspace-top .tones button[aria-pressed="true"] {color:var(--reading-selected);}
  #chart thead th:not(:first-child),.group-title,.content-canvas:has(#groupJump[data-filtered="true"]) .group-title {color:var(--reading-initial);}
@@ -1310,7 +1310,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   --red:#a52722;--red-edge:#c66a65;--red-fill:#fcebea;
   --yellow:#795b16;--yellow-edge:#a58a48;--yellow-fill:#fff5dc;--star:#946200;
   --learning-fill:#e8f0fc;--learning-hover:#f4f4f4;--learning-press:#e5e5e5;--learning-ink:#245ca6;--learning-edge:#739bd0;--learning-edge-active:#245ca6;
-  --focus-ring:#245ca6;--search-edge:#739bd0;--search-fill:#e8f0fc;--reading-ink:#0d0d0d;--reading-selected:#245ca6;--reading-initial:#245ca6;--reading-final:#286343;
+  --focus-ring:#2563eb;--search-edge:#739bd0;--search-fill:#e8f0fc;--reading-ink:#0d0d0d;--reading-selected:#245ca6;--reading-initial:var(--ink);--reading-final:var(--ink);
   --control-ink:#0d0d0d;--control-placeholder:#676767;--control-disabled:#777;
   scrollbar-color:#c7c7c7 #fff;
  }
@@ -1379,18 +1379,16 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root[data-theme="dark"] :is(#chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected) {background:#303b49;color:var(--reading-selected);}
  :root[data-theme="dark"] .group-title::after {background:var(--line);}
  :root[data-theme="dark"] #quizDialog :is(#quizNext,#quizSaveMissed):not(:disabled) {--button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#fff;--button-hover:#e5e5e5;--button-press:#d4d4d4;color:#0d0d0d;}
-}
 
-/* UI-185: shared neutral control palette; semantic learning feedback remains distinct. */
-@media screen and (forced-colors:none) {
+ /* UI-186: shared neutral control palette; semantic learning feedback remains distinct. */
  :root {
   --ui-button: #fff; --ui-button-text:#0d0d0d; --ui-hover:#f4f4f4; --ui-press:#e5e5e5;
-  --ui-border:#e5e5e5; --ui-field:#f4f4f4; --ui-disabled:#ededed; --ui-disabled-text:#676767;
-  --ui-primary:#0d0d0d; --ui-primary-text:#fff; --ui-primary-hover:#333; --ui-primary-press:#424242;
+  --ui-border:var(--ui-press); --ui-field:var(--ui-hover); --ui-disabled:#ededed; --ui-disabled-text:#676767;
+  --ui-primary:var(--ui-button-text); --ui-primary-text:var(--ui-button); --ui-primary-hover:#333; --ui-primary-press:#424242;
  }
  :root[data-theme="dark"] {
   --ui-button:#212121; --ui-button-text:#ececec; --ui-hover:#303030; --ui-press:#424242;
-  --ui-border:#424242; --ui-field:#303030; --ui-disabled:#383838; --ui-disabled-text:#b4b4b4;
+  --ui-disabled:#383838; --ui-disabled-text:#b4b4b4;
   --ui-primary:#fff; --ui-primary-text:#0d0d0d; --ui-primary-hover:#e5e5e5; --ui-primary-press:#d4d4d4;
  }
  :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy,#quizDialog #quizListen) {
@@ -1409,19 +1407,14 @@ button:active:not(:disabled) { filter: brightness(.93); }
  @media (hover:hover) and (pointer:fine) {
   :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):hover:not(:disabled):not(:active) {background:var(--ui-primary-hover);color:var(--ui-primary-text);}
  }
-}
 
-/* UI-185: typography and neutral interaction system. */
-@media screen and (forced-colors:none) {
- :root {--ui-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--focus-ring:#2563eb;--reading-initial:var(--ink);--reading-final:var(--ink);}
- :root[data-theme="dark"] {--focus-ring:#99c3ff;}
- :root:not([data-theme="dark"]) {--focus-ring:#2563eb;--reading-initial:var(--ink);--reading-final:var(--ink);}
+ /* UI-186: typography and neutral interaction system. */
+ :root {--ui-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
  body {font-family:var(--ui-font);}
  :is(button,input,select,textarea) {font-family:inherit;}
  .transfer-code {font-family:ui-monospace,monospace;}
  :root[data-theme] :is(.function-button,.settings-toggle,.settings-back,.workspace-tab,.nav) {font-size:14px;}
- :root[data-theme] :is(.settings-fields select,.transfer-code,#query,#playScope) {font-size:16px;}
- :root[data-theme] :is(.settings-card h3,.workspace-kicker) {font-size:16px;}
+ :root[data-theme] :is(.settings-fields select,.transfer-code,#query,#playScope,.settings-card h3,.workspace-kicker) {font-size:16px;}
  :root[data-theme] :is(.settings-hint,.backup-info,.release-note) {font-size:13px;}
  :root[data-theme] :is(.function-button,.settings-toggle,.settings-back) svg {width:20px;height:20px;flex-shrink:0;}
  :root[data-theme] :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport) {border-radius:999px;}
