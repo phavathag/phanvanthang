@@ -177,13 +177,13 @@ async function main(){
     });
     assert(await evaluate(async()=>{const link=document.querySelector('link[rel="icon"]');const img=new Image();img.src=link.href;await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}),'embedded avatar favicon decodes at 64x64');
     const palettes={"settings":["rgb(60, 52, 36)","rgb(253, 214, 99)","rgb(201, 164, 66)","1px","11px"],"exam":["rgb(38, 59, 48)","rgb(129, 201, 149)","rgb(87, 157, 112)","1px","11px"],"transfer":["rgb(38, 59, 48)","rgb(129, 201, 149)","rgb(87, 157, 112)","1px","11px"],"nav":["rgb(48, 49, 52)","rgb(189, 193, 198)","rgb(128, 134, 139)","1px","11px"],"listen":["rgb(138, 180, 248)","rgb(32, 33, 36)","rgb(138, 180, 248)","1px","11px"]};
-    const checkRole=(style,role,label,disabled=false)=>{
-      assert.deepEqual(style.slice(0,5),palettes[role],label+' palette');
+    const checkRole=(style,role,label,disabled=false,radius='11px')=>{
+      assert.deepEqual(style.slice(0,5),[...palettes[role].slice(0,4),radius],label+' palette');
       assert.equal(style[5]==='none',disabled,label+' shadow state');
     };
-    checkRole(styles.listen,'listen','idle hidden Listen',true);
-    checkRole(styles.settings,'settings','settings');
-    checkRole(styles.quiz,'exam','quiz entry');
+    checkRole(styles.listen,'listen','idle hidden Listen',true,'999px');
+    checkRole(styles.settings,'settings','settings',false,'999px');
+    checkRole(styles.quiz,'exam','quiz entry',false,'999px');
     assert.equal(new Set([styles.listen[0],styles.settings[0],styles.quiz[0]]).size,3,'function roles have distinct colors');
     assert.deepEqual(styles.tile.slice(0,4),['rgb(48, 49, 52)','rgb(232, 234, 237)','rgb(128, 134, 139)','1px'],'ordinary syllable uses a charcoal surface');
     assert.deepEqual(styles.select.slice(0,3),['rgb(40, 59, 85)','rgb(138, 180, 248)','rgb(115, 156, 224)'],'view select dark blue role');
@@ -533,7 +533,7 @@ async function main(){
     assert.deepEqual(selectedStyles[1],['rgb(40, 59, 85)','rgb(138, 180, 248)','rgb(138, 180, 248)'],'tone selection uses dark blue');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
-    playerStyles.forEach(s=>checkRole(s,'listen','player control'));
+    playerStyles.forEach(s=>checkRole(s,'listen','player control',false,'999px'));
     assert(await evaluate(()=>document.querySelectorAll('.function-button').length===20&&!document.querySelector('#settingsBackupTitle')&&!document.querySelector('.tones button.function-button')&&!document.querySelector('.syllable.function-button')&&!document.querySelector('.mobile-syllable.function-button')&&!document.querySelector('select.function-button')),'only intended function buttons opted in');
     const compactCurrent=()=>evaluate(()=>{
       const current=document.querySelector('.current'),text=document.querySelector('.current-text'),star=document.querySelector('#favoriteToggle');
