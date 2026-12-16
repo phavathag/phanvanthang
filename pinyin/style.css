@@ -1,4 +1,4 @@
-/* pvt-release:ui-160 */
+/* pvt-release:ui-161 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -885,37 +885,21 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (prefers-reduced-motion:reduce) {
   .workspace-tab,.nav,.clear,.transfer-group,.transfer-group summary { transition:none; }
 }
-/* UI-108: inline notices share one visual treatment and semantic palette.
-   Keep existing live regions mounted; an empty or hidden message draws no box. */
+/* Inline notices: neutral surface, restrained semantic accent. */
 @media screen {
-  /* Zero specificity defaults: explicit state classes must override them. */
-  :where(.status,#quizFeedback,#empty) {
-    --notice-fill:var(--blue-fill); --notice-ink:var(--blue); --notice-edge:var(--blue);
-  }
-  .status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback {
-    --notice-fill:var(--green-fill); --notice-ink:var(--green); --notice-edge:var(--green-edge);
-  }
-  .status.warning,#empty {
-    --notice-fill:var(--yellow-fill); --notice-ink:var(--yellow); --notice-edge:var(--yellow-edge);
-  }
-  .status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback {
-    --notice-fill:var(--red-fill); --notice-ink:var(--red); --notice-edge:var(--red-edge);
-  }
-  :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) {
-    box-sizing:border-box; min-width:0; max-width:100%;
-    padding:8px 10px; border:1px solid var(--notice-edge);
-    border-inline-start-width:3px; border-radius:9px;
-    background:var(--notice-fill); color:var(--notice-ink);
-    font-size:var(--type-sm); line-height:1.5; overflow-wrap:anywhere;
-  }
-  .workspace-top > .status { margin:0; }
-  .status:empty { margin:0; padding:0; border:0; min-height:0; }
-  #quizFeedback { min-height:calc(2.8em + 18px); }
-  #empty:not([hidden]) { margin:10px; text-align:center; }
+  :where(.status,#quizFeedback,#empty) {--notice-fill:#171717;--notice-ink:#b4b4b4;--notice-edge:#555555;}
+  .status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback {--notice-ink:#a8d5ba;--notice-edge:#638b73;}
+  .status.warning,#empty {--notice-ink:#d6bd88;--notice-edge:#9b8458;}
+  .status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback {--notice-ink:#dfa39d;--notice-edge:#a36e69;}
+  :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) {box-sizing:border-box;min-width:0;max-width:100%;padding:8px 12px;border:1px solid #333333;border-inline-start:2px solid var(--notice-edge);border-radius:8px;background:var(--notice-fill);color:var(--notice-ink);font-size:var(--type-sm);font-weight:400;line-height:1.5;overflow-wrap:anywhere;box-shadow:none;}
+  .workspace-top > .status {margin:0;}
+  .status:empty {margin:0;padding:0;border:0;min-height:0;}
+  #quizFeedback {min-height:calc(2.8em + 18px);}
+  #empty:not([hidden]) {margin:10px;text-align:center;}
 }
 @media screen and (max-width:360px) {
-  :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) { padding:7px 8px; }
-  #empty:not([hidden]) { margin:8px; }
+  :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) {padding:7px 8px;}
+  #empty:not([hidden]) {margin:8px;}
 }
 @media screen and (forced-colors:active) {
   :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) {
@@ -1097,7 +1081,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control {min-width:0;overflow-wrap:anywhere;}
 }
 
-/* UI-160: distinguish initials and finals with restrained accents. */
+/* UI-161: distinguish initials and finals with restrained accents. */
 @media screen and (forced-colors:none) {
   #chart thead th:not(:first-child),.group-title {color:#a8c7fa;font-weight:600;}
   #chart tbody th {color:#a8d5ba;font-weight:600;}
@@ -1111,7 +1095,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-160: flat, low-glare syllable selection and keyboard focus. */
+/* UI-161: flat, low-glare syllable selection and keyboard focus. */
 @media screen and (forced-colors:none) {
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {box-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent;}
   #chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.tones button[data-tone][aria-pressed="true"] {background:#252525;color:#ececec;}
@@ -1123,7 +1107,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-160: one flat interaction system across the entire screen UI. */
+/* UI-161: one flat interaction system across the entire screen UI. */
 @media screen and (forced-colors:none) {
   *,*::before,*::after {box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important;-webkit-tap-highlight-color:transparent;}
   :is(button,input,select,textarea,summary,a) {filter:none!important;}
@@ -1132,7 +1116,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control,.nav,.clear {text-shadow:none;}
 }
 
-/* UI-160: native list picker stays invisible; visible tabs share flat colors. */
+/* UI-161: native list picker stays invisible; visible tabs share flat colors. */
 @media screen and (forced-colors:none) {
   .workspace-shell .chart-toolbar .workspace-tab {background:#000;color:#b4b4b4;border-color:transparent;font-weight:500;}
   .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"],.workspace-shell .chart-toolbar .workspace-list-control[data-active="true"] {background:#252525;color:#ececec;border-color:#333333;font-weight:600;}

@@ -437,7 +437,7 @@ async function main(){
         return {info,success,error,warning,emptyQuiet,hidden,live:node.getAttribute('aria-live')==='polite'&&node.getAttribute('aria-atomic')==='true'&&empty.getAttribute('role')==='status'};
       }finally{node.textContent=old.text;node.hidden=old.hidden;node.className=old.cls}
     });
-    const noticePalette={info:['rgb(32, 32, 32)','rgb(236, 236, 236)','rgb(236, 236, 236)'],success:['rgb(42, 56, 48)','rgb(157, 198, 173)','rgb(112, 155, 128)'],error:['rgb(61, 47, 49)','rgb(223, 163, 157)','rgb(187, 129, 125)'],warning:['rgb(57, 51, 40)','rgb(222, 197, 136)','rgb(179, 156, 103)']};
+    const noticePalette={info:['rgb(23, 23, 23)','rgb(180, 180, 180)','rgb(85, 85, 85)'],success:['rgb(23, 23, 23)','rgb(168, 213, 186)','rgb(99, 139, 115)'],error:['rgb(23, 23, 23)','rgb(223, 163, 157)','rgb(163, 110, 105)'],warning:['rgb(23, 23, 23)','rgb(214, 189, 136)','rgb(155, 132, 88)']};
     for(const [kind,colors] of Object.entries(noticePalette)){
       const n=noticeStyles[kind];
       assert.deepEqual([n.fill,n.ink,n.edge],colors,'notice palette '+kind);
