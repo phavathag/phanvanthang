@@ -36,13 +36,16 @@ function runRegression(app,dataCode,html,sw,transfer){
     let selected=null,tone=1,query='',scrollTop=0,scrollLeft=0;
     const allInitialGroups=new Map([['m',['ma']],['n',['ni']],['∅',['a']]]),byS=new Map([['ma',['m']],['ni',['n']],['a',['∅']]]),favorites=new Set(['ma:3']);
     ${accents}${helper}${parser}
-    function snapshotWorkspace(){return {view:favoritesOnly?'favorites':view,normalView,initialFilter,manualView,selected,tone,query,scrollTop,scrollLeft}}
+    function scheduleWorkspaceSave(){}
+    ${take('function clearMissingFavorite(','function captureLearningFocus(')}
+    ${take('function validateFocusSelection(','function legacyWorkspace(')}
+    function captureLearningFocus(){return {view:favoritesOnly?'favorites':view,normalView,initialFilter,manualView,selected,tone,query,scrollTop,scrollLeft}}
     const localStorage={getItem(){if(blocked)throw Error('blocked');return raw},setItem(k,v){if(blocked)throw Error('blocked');writes++;raw=v}};
     function setView(next){if(restoreNext){activeRestoreId='new';restoreNext=false;return}favoritesOnly=next==='favorites';view=favoritesOnly?'list':next;normalView=favoritesOnly?normalView:view;initialFilter='';manualView=true}
     function changeInitialFilter(next){if(restoreNext){activeRestoreId='new';restoreNext=false;return}initialFilter=next;manualView=true}
     function savePreferences(){saves++;return true}
     ${viewPreferenceCode}
-    return {read:()=>readViewPreference(allInitialGroups),requestStudyView,requestStudyGroup,write:v=>writeViewPreference(v,allInitialGroups),
+    return {read:()=>readViewPreference(allInitialGroups),requestStudyView,requestStudyGroup,write:v=>writeViewPreference(JSON.stringify(v)),
       raw(v){raw=v},blocked(v){blocked=v},counts:()=>({writes,saves}),restoreNext(){restoreNext=true},generation(v){activeRestoreId=v},
       mode(v){backupBusy=!!v.busy;restoringBackup=!!v.restoring;quiz=v.quiz?{}:null},
       focus(v){({selected,tone,query,scrollTop,scrollLeft}=v)},flush(){rememberViewPreference(activeRestoreId)},removeFavorite(v){favorites.delete(v)}};
@@ -163,13 +166,19 @@ function runRegression(app,dataCode,html,sw,transfer){
     let selected='ma',tone=3,view='list',normalView='list',manualView=true,initialFilter='m',favoritesOnly=true,preferredPlayScope='all';
     const favoriteKey=(s,t)=>s+':'+t,favorites=new Set(['ma:3']),nodes={query:{value:'mǎ'},scroller:{scrollTop:12,scrollLeft:0},practiceOrderMode:{value:'ordered'}};
     const $=id=>nodes[id];
-    ${take('function snapshotWorkspace(','function legacyWorkspace(')}
-    return {snapshotWorkspace,parseQuery,query(v){nodes.query.value=v}};
+    let lastInput=null;
+    function currentStudySettings(){return {practiceOrder:'ordered',playScope:'all'}}
+    ${take('function backupStateFields(','// CRC-32')}
+    ${take('function clearMissingFavorite(','function legacyWorkspace(')}
+    return {snapshotWorkspace,parseQuery,query(v){nodes.query.value=v},commit(){lastInput=nodes.query.value}};
   `)(byS);
   const snapshotCache=snapshotRig.parseQuery('mǎ');
   check(snapshotRig.snapshotWorkspace().selected==='ma'&&snapshotRig.parseQuery('mǎ')===snapshotCache,'backup snapshot preserves selected saved tone and active search cache');
   snapshotRig.query('ni2');const otherSnapshotCache=snapshotRig.parseQuery('ni2');
   check(snapshotRig.snapshotWorkspace().selected===null&&snapshotRig.parseQuery('ni2')===otherSnapshotCache,'out-of-scope backup snapshot clears selection without replacing active query cache');
+  snapshotRig.query('mǎ');snapshotRig.commit();snapshotRig.query('unfinished');
+  check(snapshotRig.snapshotWorkspace().query==='mǎ'&&snapshotRig.snapshotWorkspace().selected==='ma','an uncommitted IME candidate cannot enter the snapshot');
+  check(html.includes('id="query" type="search" maxlength="4096"'),'user-entered search stays within the restorable limit');
   const viewItems=new Function(accents+'const tones=[1,2,3,4];'+helper+parser+take('function buildPracticeItems(','function currentItemKey(')+'return buildViewItems;')();
   const itemGroups=new Map([['m',['ma','mai']],['n',['ni']]]),itemInitials=['m','n'];
   const noList=viewItems('matrix',itemInitials,itemGroups,true,{has(){throw Error('matrix must not build list items')}},null);
@@ -712,6 +721,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     function clearStudyNotice(){$('status').hidden=true;$('status').textContent=''}
     function syncStoredFavorites(){return false}
     function refreshFavoriteDisplay(){}
+    function currentStudySettings(){return {practiceOrder:$('practiceOrderMode').value,playScope:preferredPlayScope}}
     ${take('function showSettingsSaveStatus(','function syncStudySettings(')}
     function render(){events.push('render')}
     let onConfirm=null;
@@ -803,6 +813,54 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(storageRig.syncStoredFavorites()&&storageRig.pendingFavorites.size===0&&[...storageRig.favorites].join()==='ni:1','new restore generation discards old pending edits');
   storageRig.raw(JSON.stringify({favorites:['ni:2'],restoreId:'another-restore',workspace:{view:'list'}}));
   check(!storageRig.settingsSaveNotice('speed')&&storageRig.notice().textContent.includes('phục hồi')&&!storageRig.pendingStudySettings.size,'stale settings edit cannot claim success over remote restore');
+  // Two live tabs share the same restored record, but have independent controls and timers.
+  const sharedStore=new Map();
+  const makeTab=new Function('byS','store',`
+    const PREF_KEY='prefs',favorites=new Set(),pendingFavorites=new Map(),nodes=new Map();
+    const $=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'',scrollTop:0,scrollLeft:0,classList:{toggle(){}}});return nodes.get(id)};
+    let selected=null,lastStudied=null,tone=1,favoritesOnly=false,view='matrix',normalView='matrix',manualView=false,initialFilter='',lastInput=null,lastQuery=null,preferredPlayScope='all',quiz=null,session=null,fail=false,writes=0;
+    const localStorage={getItem:k=>store.get(k)??null,setItem(k,v){if(fail)throw Error('quota');writes++;store.set(k,v)}};
+    const allInitialGroups=new Map([['m',[]],['n',[]]]);
+    function setTimeout(){return 1}function clearTimeout(){}function cancel(){}function render(){}function updatePlaybackButtons(){}
+    function clearStudyNotice(){}function refreshFavoriteDisplay(){}
+    ${helper}${parser}
+    ${take('function sanitizePreferences(','function readPreferences(')}
+    ${take('function currentPreferences(','const BACKUP_KIND=')}
+    ${take('const BACKUP_KIND=','const tones=[1,2,3,4],missingHuman')}
+    ${viewPreferenceCode}
+    syncStoredFavorites();
+    return {flush:flushWorkspaceSave,savePreferences,syncStoredFavorites,writes:()=>writes,fail(v){fail=v},
+      change(k,v){$(k).value=v;pendingStudySettings.add(k==='practiceOrderMode'?'practiceOrder':k);return savePreferences()},
+      study(s,t){selected=lastStudied=s;tone=t;lastInput=$('query').value=s+t},
+      scroll(y){$('scroller').scrollTop=y},query:()=>$('query').value,
+      remove(k){favorites.delete(k);pendingFavorites.set(k,false);return savePreferences()}};
+  `);
+  const record=()=>JSON.parse(sharedStore.get('prefs'));
+  const baseFocus=legacyMode({matches:false});
+  sharedStore.set('prefs',JSON.stringify({source:'human',speed:'1',syllable:null,favorites:['ma:3','ni:2'],
+    studySettings:{practiceOrder:'ordered',playScope:'all'},restoreId:'shared',workspace:baseFocus,recovery:{keep:true}}));
+  const reader=makeTab(byS,sharedStore),writer=makeTab(byS,sharedStore);
+  writer.study('ma',3);writer.scroll(52);writer.flush();
+  check(record().workspace.selected==='ma'&&record().workspace.tone===3&&record().workspace.scrollTop===52,'studying after QR restore persists updated focus');
+  reader.syncStoredFavorites();reader.flush();reader.flush();
+  check(record().workspace.query==='ma3'&&record().syllable==='ma'&&!reader.writes()&&reader.query()==='','closing an idle restored tab preserves newer focus without moving that tab');
+  check(reader.change('speed','0.8')&&record().speed==='0.8'&&record().workspace.query==='ma3'&&record().syllable==='ma','settings from an older tab preserve current study focus');
+  check(reader.change('practiceOrderMode','shuffle')&&record().workspace.practiceOrder==='shuffle'&&record().workspace.query==='ma3','restored settings stay consistent with retained focus');
+  writer.syncStoredFavorites();writer.flush();
+  check(record().workspace.query==='ma3'&&record().speed==='0.8'&&record().recovery.keep,'background settings sync preserves recovery and focus');
+  writer.study('ni',2);writer.fail(true);writer.flush();
+  check(record().workspace.query==='ma3','failed save leaves the shared workspace unchanged');
+  writer.fail(false);writer.flush();
+  check(record().workspace.query==='ni2'&&record().workspace.tone===2,'failed focus save retries with the same local state');
+  const reviewed=record();reviewed.workspace.view='favorites';sharedStore.set('prefs',JSON.stringify(reviewed));
+  check(reader.remove('ni:2')&&record().workspace.query==='ni2'&&record().workspace.view==='favorites'&&record().workspace.selected===null&&record().workspace.tone===1,'removing a remote saved tone clears only the invalid selection');
+  check(backupLogic.readStoredWorkspace(record(),byS)?.state?.query==='ni2'&&record().recovery.keep,'merged workspace remains restorable');
+  const reviewing=makeTab(byS,sharedStore);
+  check(reviewing.query()==='ni2'&&reviewing.writes()===0,'a third tab starts on the preserved query without writing');
+  const newer={...record(),restoreId:'next-generation',workspace:{...baseFocus,query:'mǎ',selected:'ma',tone:3}};
+  sharedStore.set('prefs',JSON.stringify(newer));
+  writer.scroll(110);writer.flush();
+  check(writer.query()==='mǎ'&&record().workspace.query==='mǎ'&&record().workspace.scrollTop===0,'a new remote restore wins over pending scroll');
   const flushRig=new Function(`
     const pendingFavorites=new Map(),pendingStudySettings=new Set();
     let workspaceTimer=null,activeRestoreId=null,restoringBackup=false,backupBusy=false,quiz=null,writes=0,serial=0,focusInitialized=false,focusFlushes=0;
@@ -810,11 +868,11 @@ function runRegression(app,dataCode,html,sw,transfer){
     function setTimeout(fn){timers.set(++serial,fn);return serial}
     function clearTimeout(id){timers.delete(id)}
     function scheduleAutoBackup(){}
-    function rememberViewPreference(){focusFlushes++}
+    function rememberViewPreference(){if(activeRestoreId)savePreferences();else focusFlushes++}
     function savePreferences(){writes++;pendingFavorites.clear();pendingStudySettings.clear();return true}
     ${take('function flushWorkspaceSave()','function autoBackupNow(')}
     return {pendingFavorites,pendingStudySettings,flushWorkspaceSave,scheduleWorkspaceSave,timers,writes:()=>writes,
-      mode(v){activeRestoreId=v.restored?'restore':null;restoringBackup=!!v.restoring;backupBusy=!!v.busy;quiz=v.quiz?{}:null;focusInitialized=!!v.focus},focusFlushes:()=>focusFlushes};
+      mode(v){activeRestoreId=v.restored?'restore':null;restoringBackup=!!v.restoring;backupBusy=!!v.busy;quiz=v.quiz?{}:null;focusInitialized=!!(v.focus||v.restored)},focusFlushes:()=>focusFlushes};
   `)();
   flushRig.flushWorkspaceSave();
   check(flushRig.writes()===0,'clean ordinary workspace does not write on exit');
@@ -1050,6 +1108,8 @@ function runRegression(app,dataCode,html,sw,transfer){
   const controller=new Function('rows','missingHuman',`
     const tones=[1,2,3,4],favoriteKey=(s,t)=>s+':'+t,byS=new Map(rows.map(r=>[r[2],r]));
     const practiceOrder=['ma'],favorites=new Set(['ni:2']),pendingFavorites=new Map();
+    let checkpoints=0;
+    function flushStudyData(){if(!quiz)checkpoints++}
     let quiz=null,session=null,selected='ni',tone=4,open=false,resolver,saveFails=false,saveAttempts=0,activeRestoreId=null,restoreNext=false;
     const nodes=new Map(),document={body:{},hidden:false,activeElement:null};
     document.activeElement=document.body;
@@ -1068,7 +1128,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     function savePreferences(){saveAttempts++;if(saveFails)return false;pendingFavorites.clear();return true}function refreshFavoriteDisplay(){}
     function humanClip(url,s){return new Promise(resolve=>{resolver=resolve})}
     ${quizCode}
-    return {startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),node:$,focused:()=>document.activeElement,loseFocus(){document.activeElement=document.body},hidden(v){document.hidden=v},restore(){restoreNext=true},failSave(v){saveFails=v},saveAttempts:()=>saveAttempts,finish(ok){const r=resolver;resolver=null;r(ok)}};
+    return {checkpoints:()=>checkpoints,startToneQuiz,playQuizQuestion,answerToneQuiz,nextToneQuiz,saveMissedQuizTones,endToneQuiz,answers,favorites,pendingFavorites,current:()=>({quiz,session,selected,tone,open}),node:$,focused:()=>document.activeElement,loseFocus(){document.activeElement=document.body},hidden(v){document.hidden=v},restore(){restoreNext=true},failSave(v){saveFails=v},saveAttempts:()=>saveAttempts,finish(ok){const r=resolver;resolver=null;r(ok)}};
   `)(rows,missing);
   // Exercise the actual transfer controller with deferred permission and clipboard promises.
   const transportSource=transfer.slice(transfer.indexOf('/* Pinyin device-to-device snapshot transport.'));
@@ -1341,6 +1401,7 @@ function runRegression(app,dataCode,html,sw,transfer){
     controller.restore();controller.startToneQuiz();
     check(controller.current().quiz===null,'remote restore prevents starting a stale quiz');
     controller.startToneQuiz();
+    check(controller.checkpoints()===1,'pending study progress is committed before entering a quiz');
     check(controller.current().open&&controller.answers.every(b=>b.disabled),'quiz opens with answers disabled');
     check(controller.focused()===controller.node('quizListen'),'opening quiz focuses listen');
     let task=controller.playQuizQuestion();controller.loseFocus();

@@ -72,6 +72,13 @@ async function main(){
       if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description||result.exceptionDetails.text);
       return result.result.value;
     }
+    async function reloadStudyPage(){
+      // The old page may still satisfy every assertion just after Page.reload.
+      await evaluate(()=>{window.__leavingStudyPage=true});
+      await send('Page.reload');
+      await until(()=>evaluate(()=>!window.__leavingStudyPage&&document.readyState==='complete'
+        &&document.querySelectorAll('#chart button[data-s]').length===411),'new Pinyin document after reload');
+    }
     await send('Runtime.enable');
     await send('Network.enable');
     await send('Network.setCacheDisabled',{cacheDisabled:true});
@@ -124,10 +131,25 @@ async function main(){
     await until(()=>evaluate(()=>Boolean(navigator.serviceWorker.controller)),'installed service worker controls page',30000);
     const initialScroll=await evaluate(()=>{const s=document.querySelector('#scroller');s.scrollLeft=160;s.scrollTop=90;return [s.scrollLeft,s.scrollTop]});
     assert(initialScroll[0]>0,'mobile matrix scrolls horizontally');
-    await send('Page.reload');
+    await reloadStudyPage();
     await until(()=>evaluate(()=>document.querySelectorAll('#chart button[data-s]').length===411&&!document.querySelector('#chart').hidden),'matrix reload ready');
     const restoredScroll=await evaluate(()=>{const s=document.querySelector('#scroller');return [s.scrollLeft,s.scrollTop]});
     assert(restoredScroll.every((v,i)=>Math.abs(v-initialScroll[i])<=1),'immediate F5 retains matrix scroll: '+JSON.stringify({initialScroll,restoredScroll}));
+    const quizScroll=await evaluate(()=>{
+      const s=document.querySelector('#scroller');s.scrollLeft=244;s.scrollTop=124;
+      const position=[s.scrollLeft,s.scrollTop];
+      document.querySelector('#quizOpen').click();
+      if(!document.querySelector('#quizDialog').open)throw Error('Quiz did not open');
+      const saved=JSON.parse(localStorage.getItem(VIEW_PREF_KEY));
+      return {position,saved:[saved.scrollLeft,saved.scrollTop]};
+    });
+    assert.notDeepEqual(quizScroll.position,initialScroll,'new matrix position before quiz');
+    assert.deepEqual(quizScroll.saved,quizScroll.position,'quiz commits scroll synchronously before debounce');
+    await reloadStudyPage();
+    assert.deepEqual(await evaluate(()=>{
+      const s=document.querySelector('#scroller');
+      return [s.scrollLeft,s.scrollTop,document.querySelector('#quizDialog').open,session===null];
+    }),[...quizScroll.position,false,true],'reload during quiz returns to the chart without starting playback');
     await evaluate(()=>{const s=document.querySelector('#scroller');s.scrollLeft=0;s.scrollTop=0});
     assert(await evaluate(()=>document.querySelector('#player').hidden&&!document.querySelector('#mobileMatches .selected')&&!document.querySelector('#stopControl')&&!document.querySelector('#undoFavorite')),'startup is unselected, removed controls absent');
     const copyright=await evaluate(()=>{
@@ -298,7 +320,7 @@ async function main(){
     assert.deepEqual(saveRetry,{failed:true,merged:true,retried:true},'settings error remains through remote merge and clears only after successful retry');
     await evaluate(()=>{for(const [id,val] of [['source','offline'],['speed','0.65'],['practiceOrderMode','shuffle']]){const el=document.getElementById(id);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#transferSend').open=true});
     await until(()=>evaluate(()=>{const list=JSON.parse(localStorage.getItem('pvt-pinyin-auto-backups-v1'));return list.length>=2&&list[0].preferences.speed==='0.65'&&list[0].state.practiceOrder==='shuffle'}),'automatic settings backup without pressing save');
-    await send('Page.reload');
+    await reloadStudyPage();
     await until(()=>evaluate(()=>document.querySelector('#settingsPanel').matches(':modal')&&document.querySelector('#practiceOrderMode').value==='shuffle'),'F5 preserves settings screen and order before restore');
     assert.deepEqual(await evaluate(()=>[document.querySelector('#source').value,document.querySelector('#speed').value,document.querySelector('#practiceOrderMode').value ]),['offline','0.65','shuffle'],'F5 preserves every settings choice');
     assert(await evaluate(()=>!JSON.parse(localStorage.getItem('pvt-pinyin-preferences-v2')).restoreId),'ordinary settings need no backup import');
@@ -378,7 +400,7 @@ async function main(){
     await until(()=>evaluate(()=>innerWidth===390),'portrait viewport restored');
     await integratedFilter('mobile native picker remains inside list tab without a separate row');
     assert(await evaluate(()=>document.querySelector('#groupJump').value==='m'),'mobile retains group selection');
-    await send('Page.reload');
+    await reloadStudyPage();
     await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='list'&&document.querySelector('#groupJump').value==='m'&&document.querySelectorAll('#mobileMatches .syllable-group').length===1),'reload remembers last group');
     assert(await evaluate(()=>document.querySelector('#mobileMatches .syllable-group').dataset.initial==='m'&&document.querySelector('#player').hidden),'filtered List returns without selection or playback');
     const mItems=await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-s]')].map(b=>b.dataset.s));
@@ -604,13 +626,13 @@ async function main(){
     assert(await evaluate(()=>document.querySelector('#workspaceFavoriteTab').getAttribute('aria-pressed')==='true'&&document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#workspaceFavoriteTab').textContent===document.querySelector('#viewSelect').options[2].textContent),'favorite tab synchronizes mode and saved count');
     assert.deepEqual(await evaluate(()=>[...document.querySelectorAll('#mobileMatches button[data-key]')].map(b=>b.dataset.key)),['ma:3']);
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ma3';q.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('#mobileMatches button[data-key="ma:3"]').click()});
-    await send('Page.reload');
+    await reloadStudyPage();
     await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#query').value==='ma3'&&document.querySelector('#mobileMatches button[data-key="ma:3"]').getAttribute('aria-pressed')==='true'&&document.querySelector('#toneGrid button.active')?.dataset.tone==='3'&&!document.querySelector('#player').hidden&&document.querySelector('#player').dataset.playback==='idle'),'immediate F5 retains selected saved tone and query without autoplay');
     assert(await evaluate(()=>session===null),'no media session is restored');
     assert(await evaluate(()=>{const f=document.querySelector('#groupJump'),o=document.querySelector('#workspaceListOpen');return f.hidden&&f.disabled&&f.value===''&&!o.hidden&&!o.disabled&&document.querySelector('#workspaceListGroup').hidden}),'saved mode exposes a direct all-initials List button instead of the picker');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='zzzzz';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'empty results hide player');
-    await send('Page.reload');
+    await reloadStudyPage();
     await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='favorites'&&document.querySelector('#viewSelect').options[2].textContent==='Âm khó (1)'&&document.querySelector('#query').value==='zzzzz'&&!document.querySelector('#empty').hidden),'reload remembers saved-only view and empty search');
     assert(await evaluate(()=>document.querySelector('#player').hidden&&document.querySelector('#groupJump').hidden),'empty saved search remains empty after F5');
     await evaluate(()=>document.querySelector('#clearQuery').click());
@@ -1000,7 +1022,7 @@ async function main(){
     await until(()=>evaluate(()=>document.querySelector('#transferStatus').classList.contains('error')&&!document.querySelector('#transferGenerate').disabled),'tampered transfer rejected');
     assert(await evaluate(()=>!document.querySelector('#transferStatus').classList.contains('success')),'new error clears prior successful transfer tone');
     assert(await evaluate(()=>document.querySelector('#speed').value==='0.65'),'corrupt transfer leaves settings unchanged');
-    await send('Page.reload');
+    await reloadStudyPage();
     await until(()=>evaluate(()=>document.querySelector('#viewSelect').value==='list'&&document.querySelector('#query').value==='ni'&&!document.querySelector('#player').hidden&&document.querySelector('#player').dataset.playback==='idle'),'restored workspace survives reload');
     assert.deepEqual(await evaluate(()=>[document.querySelector('#source').value,document.querySelector('#speed').value,document.querySelector('#practiceOrderMode').value,document.querySelector('#toneGrid button.active')?.dataset.tone]),['offline','0.65','shuffle','2'],'reload keeps restored settings and tone');
     assert(await evaluate(()=>document.querySelector('#settingsPanel').matches(':modal')),'F5 after restore keeps settings open');
@@ -1028,6 +1050,36 @@ async function main(){
       await send('Emulation.setEmulatedMedia',{media:'screen',features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     }
     assert(await evaluate(()=>document.querySelector('#settingsPanel').matches(':modal')&&document.querySelector('#query').value==='ni'&&document.querySelector('#viewSelect').value==='list'),'printing leaves current workspace unchanged');
+    // Two same-origin documents share localStorage but have distinct learning views.
+    await evaluate(async()=>{
+      document.querySelector('#settingsClose').click();
+      document.querySelector('#workspaceFavoriteTab').click();
+      const peer=document.createElement('iframe');peer.id='studyPeer';
+      peer.style.cssText='position:fixed;left:-1500px;top:0;width:390px;height:844px';
+      peer.src='/?study-peer=1';
+      await new Promise((resolve,reject)=>{peer.onload=resolve;peer.onerror=reject;document.body.append(peer)});
+      const active=peer.contentDocument.querySelector('#mobileMatches button[aria-pressed="true"]');
+      if(active?.dataset.key!=='ni:2')throw Error('Restored peer did not open the chosen saved tone');
+      document.querySelector('#workspaceMatrixTab').click();
+      const q=document.querySelector('#query');q.value='ni2';q.dispatchEvent(new Event('input',{bubbles:true}));
+      document.querySelector('#favoriteToggle').click();
+    });
+    await until(()=>evaluate(()=>{
+      const peer=document.querySelector('#studyPeer').contentDocument;
+      return peer.querySelector('#mobileMatches button[aria-pressed="true"]')?.dataset.key==='ma:3'
+        &&peer.querySelectorAll('#mobileMatches button[data-s]').length===1;
+    }),'other document receives the shared star removal and updates its own selection');
+    const focusAfterClose=await evaluate(()=>{
+      const peer=document.querySelector('#studyPeer');
+      peer.contentWindow.dispatchEvent(new Event('pagehide'));peer.remove();
+      const r=JSON.parse(localStorage.getItem(PREF_KEY));
+      return [r.workspace.view,r.workspace.query,r.workspace.selected,r.workspace.tone,r.favorites,!!r.recovery];
+    });
+    assert.deepEqual(focusAfterClose,['matrix','ni2','ni',2,['ma:3'],true],'syncing stars and closing an old restored tab preserves current progress');
+    await reloadStudyPage();
+    assert(await evaluate(()=>document.querySelector('#query').value==='ni2'&&document.querySelector('#viewSelect').value==='matrix'
+      &&document.querySelector('#toneGrid button.active')?.dataset.tone==='2'&&session===null),'fresh page resumes current document after peer closes');
+    await evaluate(()=>document.querySelector('#settingsToggle').click());
     // Restore a neutral matrix state so the independent offline test starts unselected.
     const idle={...backupV4,preferences:{...backupV4.preferences,source:'human',speed:'1'},
       state:{...backupV4.state,selected:null,tone:1,view:'matrix',normalView:'matrix',initialFilter:'',query:'',playScope:'all',practiceOrder:'ordered'}};
@@ -1073,7 +1125,7 @@ async function main(){
     await evaluate(()=>document.querySelector('#settingsClose').click());
     await until(()=>evaluate(()=>!document.querySelector('#transferOutput').value&&document.querySelector('#transferSendResult').hidden),'closing settings clears transient transfer code');
     assert.deepEqual(errors,[],'no uncaught exceptions after offline transfer');
-    console.log('Chromium smoke: startup, search, audio, favorites, F5, filters, navigation, automatic backups, QR/code transfer, one-page A4 print, cached range, concurrent downloads and offline replay passed');
+    console.log('Chromium smoke: startup, search, audio, favorites, F5, shared restored tabs, quiz checkpoints, filters, navigation, automatic backups, QR/code transfer, one-page A4 print, cached range, concurrent downloads and offline replay passed');
   }finally{
     socket?.close();
     if(processHandle&&!processHandle.killed)processHandle.kill();
