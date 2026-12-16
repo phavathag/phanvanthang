@@ -1427,3 +1427,30 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root[data-theme] :is(#chart thead th:not(:first-child),#chart tbody th,.group-title) {color:var(--ink);}
  :root[data-theme] .workspace-shell .chart-toolbar :is(.workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"]) {background:var(--ui-hover);color:var(--ui-button-text);border-color:var(--ui-border);}
 }
+
+/* UI-189: visible, neutral controls inspired by ChatGPT. */
+@media screen and (forced-colors:none) {
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab,
+  :root[data-theme] :is(#quizOpen,#settingsToggle,#settingsClose,#print,#transferGenerate,#transferCopy) {
+    border-radius:var(--ui-pill);
+    box-shadow:none;
+    font-weight:500;
+  }
+  :root[data-theme] .workspace-top :is(#query,#playScope) {
+    border-radius:var(--ui-pill);
+    box-shadow:none;
+  }
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="false"] {
+    background:transparent;
+    border-color:transparent;
+  }
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"] {
+    background:var(--ui-hover);
+    border-color:var(--ui-border);
+  }
+  @media (hover:hover) and (pointer:fine) {
+    :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="false"]:hover {
+      background:var(--ui-hover);
+    }
+  }
+}
