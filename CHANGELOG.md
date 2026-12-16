@@ -1,5 +1,12 @@
 # Changelog
 
+## UI-141 · Giữ vị trí học Pinyin khi đổi tab và làm bài kiểm tra
+
+- Sửa lỗi tab cũ ghi đè âm, thanh và vị trí cuộn sau khi phục hồi bằng mã hoặc QR. Giữ bản dự phòng và cài đặt khi đồng bộ Âm khó.
+- Lưu vị trí ngay trước khi mở Kiểm tra. Khi F5 giữa bài, trang trở về bảng học và không tự phát âm.
+- Dùng chung logic khôi phục, bỏ thao tác lưu từ các lần bấm không liên quan và chỉ ghi nhận tìm kiếm đã nhập xong.
+- Bổ sung kiểm thử nhiều tab, thử lại khi ghi thất bại và xác minh tài liệu mới sau F5. [Kết quả kiểm thử trên Chromium](https://github.com/phavathag/phanvanthang/actions/runs/49684442880).
+
 ## UI-109 - Vòng đời thông báo và sửa màu trạng thái
 - UI-109: sửa cascade UI-108: selector :is chứa ID khiến token mặc định có specificity cao hơn .status.success/.status.error; dùng :where cho mặc định. UI-108 Pages 49591967867 thành công, 10.238 kiểm tra logic/cache đạt, Chromium 49591968495 lỗi palette success. Vòng đời thông báo chính: xác nhận thành công 5 giây, thông tin 8 giây; cảnh báo/lỗi giữ đến thao tác đổi phạm vi hoặc thông báo mới. Một timer có thế hệ chống callback cũ xóa thông báo mới, không viết lại live region nếu nội dung/trạng thái trùng. Playback thường vẫn ẩn, không ghi đè thông báo đang hiện; lượt phát mới xóa thông báo cũ. Thanh nhẹ chưa hỗ trợ và dữ liệu vừa phục hồi từ tab khác có cảnh báo vàng. Cài đặt/QR/phục hồi/quiz giữ thông báo inline không tự ẩn. Kết quả rỗng có role=status, aria-atomic và chỉ cập nhật khi thay đổi nội dung. Không toast đè bảng, không đổi logic học/backup/audio, dữ liệu, schema, bản in, trang chủ. Hồi quy timer giả lập, callback cũ, thông báo trùng, phân loại và quiet. CI UI-109 chưa xác nhận lúc commit.
 

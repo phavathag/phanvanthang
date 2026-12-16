@@ -1,5 +1,13 @@
 # Trạng thái dự án
 
+## Pinyin UI-141 · 16/12/2026
+
+Pinyin ghi nhớ vị trí học khi tải lại giữa bài kiểm tra, giữ truy vấn đã nhập xong và bảo vệ vị trí mới nhất khi tab cũ đóng sau phục hồi QR. Âm khó và cài đặt vẫn đồng bộ giữa các tab. Dữ liệu 411 âm tiết, định dạng sao lưu và âm thanh giữ nguyên.
+
+[GitHub Actions trên nhánh sửa lỗi](https://github.com/phavathag/phanvanthang/actions/runs/49684442880) đã đạt 10.487 kiểm tra logic và bộ nhớ đệm. Chromium đã kiểm tra hai trang dùng chung bộ nhớ, F5, QR, in A4 và phát âm ngoại tuyến. Cần kiểm tra thêm trên Safari và điện thoại thật.
+
+## Các mốc trước
+
 Cập nhật 2026-12-15: phần Pinyin có 411 âm tiết, 1.644 tổ hợp luyện bốn thanh, 1.640 bản thu người thật tương ứng và 1.636 mẫu máy. Bản thu gốc không đổi; yo chỉ có máy, pou và kei chỉ có người thật. Tham chiếu và giới hạn tại pinyin/README.md. Chưa được chuyên gia thẩm định từng clip. Mốc kiểm tra trình duyệt/thiết bị thực tế vẫn cần nghiệm thu. Phần bài học trang chủ không sửa trong đợt này.
 
 Bản in Pinyin hiển thị nội dung văn bản của đủ 411 ô âm tiết từ dữ liệu chung, không phụ thuộc trạng thái tìm kiếm. README ở gốc và phần Pinyin đã được chuẩn hóa; thông tin đối chiếu Yoyo có giới hạn xác minh được ghi rõ.
