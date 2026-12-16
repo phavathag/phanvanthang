@@ -1,5 +1,9 @@
 # Changelog
 
+## Pinyin UI-177 (ứng viên kiểm thử) · 16/12/2026
+
+- Khớp lại kiểm thử palette cảnh báo, danh sách, thanh điệu và ma trận với Comfort Dark. Thống nhất nền ô và nút ma trận đang chọn. Đặt loa tránh chữ, giữ kích thước thanh điệu bất biến và kiểm tra hoạt ảnh 900 ms khi phát. Tự co nhãn âm dài; xếp lại thanh chọn phạm vi nghe ở desktop và vùng học trên tablet. Đồng bộ shell; không sửa kho âm thanh, cấu trúc sao lưu hoặc bản in. Logic/cache cục bộ: 10.487 kiểm tra đạt. Chromium UI-177 chưa xác nhận.
+
 - Pinyin UI-146 · Màu Google Dark cho ô nhập, lựa chọn và nút chức năng. Giữ bố cục, bảng học và màu phản hồi.
 
 ## Pinyin UI-145 · 16/12/2026
