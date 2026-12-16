@@ -31,6 +31,29 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
     expect(palette).toEqual(theme==='light'
       ?['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(244, 244, 244)','rgb(229, 229, 229)','rgb(103, 103, 103)','rgb(37, 99, 235)']
       :['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(48, 48, 48)','rgb(66, 66, 66)','rgb(180, 180, 180)','rgb(153, 195, 255)']);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    const geometry=await page.evaluate(()=>{
+      const player=document.querySelector('#player');
+      const button=document.querySelector('#toneGrid button[aria-pressed="true"]');
+      const label=button.querySelector('strong'),icon=button.querySelector('.tone-playback-icon');
+      const previous=player.dataset.playback;
+      const rect=el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height];};
+      try{
+        return ['idle','playing','paused'].map(state=>{
+          player.dataset.playback=state;
+          const b=rect(button),l=rect(label),style=getComputedStyle(icon);
+          return {b,l,centered:Math.abs(b[0]+b[2]/2-l[0]-l[2]/2)<1.1&&Math.abs(b[1]+b[3]/2-l[1]-l[3]/2)<1.1,
+            visibility:style.visibility,animation:style.animationName,duration:style.animationDuration};
+        });
+      }finally{player.dataset.playback=previous;}
+    });
+    for(const state of geometry){
+      expect(state.centered).toBe(true);
+      for(const key of ['b','l']) state[key].forEach((v,i)=>expect(Math.abs(v-geometry[0][key][i])).toBeLessThan(0.1));
+    }
+    expect(geometry.map(x=>[x.visibility,x.animation,x.duration])).toEqual([
+      ['hidden','none','0s'],['visible','tone-speaker-waves','0.9s'],['visible','none','0s']
+    ]);
     const opener=page.locator('#quizOpen');
     const contrast=await opener.evaluate(button=>{
       const style=getComputedStyle(button);
