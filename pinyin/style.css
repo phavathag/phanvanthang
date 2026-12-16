@@ -1,4 +1,4 @@
-/* pvt-release:ui-187 */
+/* pvt-release:ui-188 */
 :root {
   --ui-touch-target:44px;
   --ui-gap:8px;
@@ -1305,10 +1305,10 @@ button:active:not(:disabled) { filter: brightness(.93); }
   color-scheme:light;
   --ink:#0d0d0d;--muted:#676767;--dim-ink:#777;
   --workspace:#fff;--frame:#f9f9f9;--paper:#fff;--tab-track:#f4f4f4;
-  --tile:#fff;--tile-alt:#fff;--tile-empty:#f9f9f9;--tile-dim:#fafafa;
-  --sky:#fff;--leaf:#fff;--stage:#fff;--explore:#fff;--input-surface:#f4f4f4;
-  --header:#f4f4f4;--row-header:#f4f4f4;--header-ink:#245ca6;
-  --line:#e5e5e5;--grid-line:#e5e5e5;--control-edge:#c7c7c7;
+  --tile:var(--paper);--tile-alt:var(--paper);--tile-empty:var(--frame);--tile-dim:#fafafa;
+  --sky:var(--paper);--leaf:var(--paper);--stage:var(--paper);--explore:var(--paper);--input-surface:var(--tab-track);
+  --header:var(--tab-track);--row-header:var(--header);--header-ink:#245ca6;
+  --line:#e5e5e5;--grid-line:var(--line);--control-edge:#c7c7c7;
   --blue:#245ca6;--blue-edge:#739bd0;--blue-fill:#e8f0fc;--blue-hover:#f4f4f4;--blue-press:#e5e5e5;
   --green:#286343;--green-edge:#639b77;--green-fill:#eaf5ed;--green-hover:#eaf5ed;--green-press:#d6eadc;
   --red:#a52722;--red-edge:#c66a65;--red-fill:#fcebea;
@@ -1320,7 +1320,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  }
  :root:not([data-theme="dark"]) :is(input,select,textarea) {color-scheme:light;}
  :root:not([data-theme="dark"]) :is(#query,#playScope,#viewSelect,.settings-fields select,.transfer-code) {
-  --field-fill:#f4f4f4;--field-active:#fff;--field-border:#d9d9d9;--field-hover:#b4b4b4;--field-focus:#245ca6;--field-ink:#0d0d0d;caret-color:#0d0d0d;
+  --field-fill:#f4f4f4;--field-active:#fff;--field-border:#d9d9d9;--field-hover:#b4b4b4;--field-focus:var(--focus-ring);--field-ink:var(--ink);caret-color:var(--ink);
  }
  :root:not([data-theme="dark"]) :is(.function-button,.settings-toggle,.settings-back,.clear,.print,#quizOpen,#settingsToggle,#settingsClose,#print,#transferGenerate,#transferCopy,#transferImport:disabled) {
   --button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#d9d9d9;--button-base:#d9d9d9;--button-hover:#f4f4f4;--button-press:#e5e5e5;color:#0d0d0d;
@@ -1349,7 +1349,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root:not([data-theme="dark"]) :is(.status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback) {--notice-ink:var(--green);--notice-edge:var(--green-edge);}
  :root:not([data-theme="dark"]) :is(.status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback) {--notice-ink:var(--red);--notice-edge:var(--red-edge);}
  :root:not([data-theme="dark"]) :is(.status.warning,#empty) {--notice-ink:var(--yellow);--notice-edge:var(--yellow-edge);}
- :root:not([data-theme="dark"]) :is(button,input,select,textarea,summary,a):focus-visible {outline-color:#245ca6;}
+ :root:not([data-theme="dark"]) :is(button,input,select,textarea,summary,a):focus-visible {outline-color:var(--focus-ring);}
  :root:not([data-theme="dark"]) :is(button,input,select,textarea):disabled {color:#777;}
  @media (hover:hover) and (pointer:fine) {
   :root:not([data-theme="dark"]) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),.workspace-tab,.nav,.clear):hover:not(:disabled):not(:active) {background:var(--button-hover,#f4f4f4);color:var(--button-ink,#0d0d0d);}
@@ -1369,50 +1369,50 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root[data-theme="dark"] {
   color-scheme:dark;
   --workspace:#212121;--frame:#171717;--paper:#212121;--tab-track:#171717;
-  --tile:#212121;--tile-alt:#212121;--tile-empty:#212121;--tile-dim:#212121;
-  --sky:#212121;--leaf:#212121;--stage:#212121;--explore:#212121;--input-surface:#303030;
-  --header:#2f2f2f;--row-header:#2f2f2f;--line:#424242;--grid-line:#424242;
+  --tile:var(--paper);--tile-alt:var(--paper);--tile-empty:var(--paper);--tile-dim:var(--paper);
+  --sky:var(--paper);--leaf:var(--paper);--stage:var(--paper);--explore:var(--paper);--input-surface:#303030;
+  --header:#2f2f2f;--row-header:var(--header);--line:#424242;--grid-line:#424242;
   scrollbar-color:#565656 #212121;
  }
  :root[data-theme="dark"] .workspace-shell .chart-toolbar .workspace-tab {background:var(--paper);}
  :root[data-theme="dark"] .workspace-shell .chart-toolbar :is(.workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"]) {background:#303030;border-color:var(--line);}
  :root[data-theme="dark"] #chart {--grid-line:#383838;}
  :root[data-theme="dark"] :is(#chart thead th,#chart tbody th,.settings-content>.settings-card) {border-color:var(--line);}
- :root[data-theme="dark"] #quizDialog {background:#2f2f2f;border-color:var(--line);}
- :root[data-theme="dark"] :is(.workspace-top .actions,.workspace-top .tones) {background:#171717;border-color:var(--line);}
+ :root[data-theme="dark"] #quizDialog {background:var(--header);border-color:var(--line);}
+ :root[data-theme="dark"] :is(.workspace-top .actions,.workspace-top .tones) {background:var(--frame);border-color:var(--line);}
  :root[data-theme="dark"] :is(#chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected) {background:#303b49;color:var(--reading-selected);}
  :root[data-theme="dark"] .group-title::after {background:var(--line);}
  :root[data-theme="dark"] #quizDialog :is(#quizNext,#quizSaveMissed):not(:disabled) {--button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#fff;--button-hover:#e5e5e5;--button-press:#d4d4d4;color:#0d0d0d;}
 
- /* UI-187: shared neutral control palette; semantic learning feedback remains distinct. */
+ /* UI-188: shared neutral control palette; semantic learning feedback remains distinct. */
  :root {
-  --ui-button: #fff; --ui-button-text:#0d0d0d; --ui-hover:#f4f4f4; --ui-press:#e5e5e5;
-  --ui-border:var(--ui-press); --ui-field:var(--ui-hover); --ui-disabled:#ededed; --ui-disabled-text:#676767;
+  --ui-button:var(--paper); --ui-button-text:var(--ink); --ui-hover:var(--tab-track); --ui-press:var(--line);
+  --ui-border:var(--ui-press); --ui-field:var(--ui-hover); --ui-disabled:#ededed; --ui-disabled-text:var(--muted);
   --ui-primary:var(--ui-button-text); --ui-primary-text:var(--ui-button); --ui-primary-hover:#333; --ui-primary-press:#424242;
  }
  :root[data-theme="dark"] {
-  --ui-button:#212121; --ui-button-text:#ececec; --ui-hover:#303030; --ui-press:#424242;
-  --ui-disabled:#383838; --ui-disabled-text:#b4b4b4;
+  --ui-hover:var(--input-surface);
+  --ui-disabled:#383838;
   --ui-primary:#fff; --ui-primary-text:#0d0d0d; --ui-primary-hover:#e5e5e5; --ui-primary-press:#d4d4d4;
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy,#quizDialog #quizListen) {
+ :root:is([data-theme],:not([data-theme])) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy,#quizDialog #quizListen) {
   --button-fill:var(--ui-button);--button-ink:var(--ui-button-text);--button-edge:var(--ui-border);--button-base:var(--ui-border);--button-hover:var(--ui-hover);--button-press:var(--ui-press);
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):not(:disabled) {
+ :root:is([data-theme],:not([data-theme])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):not(:disabled) {
   --button-fill:var(--ui-primary);--button-ink:var(--ui-primary-text);--button-edge:var(--ui-primary);--button-base:var(--ui-primary);--button-hover:var(--ui-primary-hover);--button-press:var(--ui-primary-press);color:var(--ui-primary-text);
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):disabled {
+ :root:is([data-theme],:not([data-theme])) :is(#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):disabled {
   --button-fill:var(--ui-disabled);--button-edge:var(--ui-border);--button-ink:var(--ui-disabled-text);color:var(--ui-disabled-text);
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #query,.workspace-top #playScope,.settings-fields select,.transfer-code,#viewSelect) {
+ :root:is([data-theme],:not([data-theme])) :is(.workspace-top #query,.workspace-top #playScope,.settings-fields select,.transfer-code,#viewSelect) {
   --field-fill:var(--ui-field);--field-active:var(--ui-field);--field-border:var(--ui-border);--field-ink:var(--ui-button-text);--field-focus:var(--focus-ring);--field-hover:var(--ui-border);
  }
- :root:is([data-theme="dark"],:not([data-theme="dark"])) #quizDialog #quizClose {--button-fill:transparent;--button-edge:transparent;--button-hover:var(--ui-hover);--button-press:var(--ui-press);color:var(--ui-button-text);}
+ :root:is([data-theme],:not([data-theme])) #quizDialog #quizClose {--button-fill:transparent;--button-edge:transparent;--button-hover:var(--ui-hover);--button-press:var(--ui-press);color:var(--ui-button-text);}
  @media (hover:hover) and (pointer:fine) {
-  :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):hover:not(:disabled):not(:active) {background:var(--ui-primary-hover);color:var(--ui-primary-text);}
+  :root:is([data-theme],:not([data-theme])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):hover:not(:disabled):not(:active) {background:var(--ui-primary-hover);color:var(--ui-primary-text);}
  }
 
- /* UI-187: typography and neutral interaction system. */
+ /* UI-188: typography and neutral interaction system. */
  :root {--ui-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ui-text:14px;--ui-text-large:16px;--ui-caption:13px;--ui-icon:20px;--ui-pill:999px;--ui-dialog-radius:20px;}
  body {font-family:var(--ui-font);}
  :is(button,input,select,textarea) {font-family:inherit;}

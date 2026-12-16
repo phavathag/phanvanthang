@@ -1,3 +1,9 @@
+## Pinyin UI-188 (release candidate)
+
+- Consolidated light/dark surface and interaction palette aliases and shared selectors.
+- Cross-browser checks cover resolved colors, centered tone labels, stable tile geometry and speaker animation across five viewport sizes and both themes.
+- Regression #294 and cross-browser #69 passed before shell release synchronization. Release CI and live deployment remain pending. Quiz visibility after playback in short landscape remains a separate follow-up.
+
 # Trạng thái dự án
 
 ## Pinyin UI-187 (ứng viên phát hành) · 16/12/2026
