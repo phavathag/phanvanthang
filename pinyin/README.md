@@ -284,3 +284,9 @@ UI-140: UI-139 regression 49661984812 và Pages 49661982102 thành công. UI-139
 - Lưu vị trí cuộn trước khi mở Kiểm tra. Dùng truy vấn đã hiển thị trên bảng khi bộ gõ đang ghép chữ. Giới hạn nhập tìm kiếm ở 4.096 ký tự, bằng giới hạn được đọc lại.
 - Chỉ theo dõi thao tác liên quan đến việc học. Khi F5, kiểm thử chờ tài liệu mới tải xong trước khi kiểm tra trạng thái.
 - [Kiểm thử trên nhánh sửa lỗi](https://github.com/phavathag/phanvanthang/actions/runs/49684442880) đạt 10.487 kiểm tra logic và bộ nhớ đệm cùng bộ kiểm thử Chromium. Chưa kiểm tra trực tiếp trên Safari hoặc điện thoại thật. Giữ nguyên dữ liệu, định dạng sao lưu và bộ nhớ đệm âm thanh.
+
+### UI-142 · 16/12/2026
+
+- Nền xanh xám, header/footer xanh dương nhạt, ô âm tiết xanh lá xen kẽ theo hàng, ô trống xanh xám. Danh sách, ô thanh điệu, tìm kiếm vàng kem, trình luyện nghe và cài đặt dùng chung hệ màu.
+- Các trạng thái chọn, tìm kiếm, cảnh báo, đúng/sai và ngôi sao vẫn phân biệt qua màu, đường viền, chữ hoặc biểu tượng. CSS màu chỉ áp dụng cho màn hình; QR và bản in A4 giữ nền trắng.
+- [Kiểm thử nhánh sửa màu](https://github.com/phavathag/phanvanthang/actions/runs/49685750402) đã đạt 10.487 kiểm tra logic và bộ nhớ đệm cùng kiểm thử Chromium, gồm 10 kích thước trang học và 15 kích thước Pinyin. Chưa kiểm tra màu trên màn hình thiết bị thật.

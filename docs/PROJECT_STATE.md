@@ -1,5 +1,11 @@
 # Trạng thái dự án
 
+## UI-142 · 16/12/2026
+
+Phối lại màu toàn website, gồm Pinyin và trang học chính. Nền xanh xám và thanh điều hướng xanh dương nhạt giảm diện tích trắng. Bảng, danh sách và thẻ bài học dùng xanh lá nhạt; khu vực tìm kiếm, in và một số cài đặt dùng vàng kem. Màu trạng thái thành công, lỗi và dấu sao giữ nguyên. Không đổi bố cục, dữ liệu, schema sao lưu, âm thanh, QR hay bản in.
+
+[Kiểm thử nhánh sửa màu](https://github.com/phavathag/phanvanthang/actions/runs/49685750402) đã đạt 10.487 kiểm tra logic và bộ nhớ đệm cùng kiểm thử Chromium, gồm 10 kích thước trang học và 15 kích thước Pinyin. Chưa kiểm tra màu trên màn hình thiết bị thật.
+
 ## Pinyin UI-141 · 16/12/2026
 
 Pinyin ghi nhớ vị trí học khi tải lại giữa bài kiểm tra, giữ truy vấn đã nhập xong và bảo vệ vị trí mới nhất khi tab cũ đóng sau phục hồi QR. Âm khó và cài đặt vẫn đồng bộ giữa các tab. Dữ liệu 411 âm tiết, định dạng sao lưu và âm thanh giữ nguyên.

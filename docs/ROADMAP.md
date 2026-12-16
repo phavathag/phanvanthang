@@ -105,3 +105,5 @@ UI-94: sửa màu viền select theo vai trò (đã hợp nhất cùng UI-93) v�
 - UI-109: sửa ưu tiên CSS, vòng đời thông báo an toàn, phân loại và live region; nghiệm thu CI.
 
 - **UI-141** đã kiểm tra khôi phục vị trí học sau F5, khi mở bài kiểm tra và khi đồng bộ giữa nhiều tab sau phục hồi QR trên Chromium. Bước tiếp theo là kiểm tra thao tác chuyển ứng dụng, nhập liệu và tải lại trên Safari iOS và Chrome Android bằng thiết bị thật.
+
+- **UI-142** đồng bộ màu nền trang học chính và Pinyin, kiểm tra tương phản, trạng thái tương tác, bố cục responsive và bản in. Cần tiếp tục nghiệm thu màu sắc trên màn hình thiết bị thật.

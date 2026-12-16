@@ -1,5 +1,13 @@
 # Changelog
 
+## UI-142 · Phối lại màu nền toàn website
+
+- Đồng bộ Pinyin và trang học chính bằng nền xanh xám, thanh điều hướng xanh dương nhạt, bề mặt xanh lá và khu vực tiện ích vàng kem. Giữ đỏ cho lỗi.
+- Bảng Pinyin chia sắc độ theo hàng, ô trống xanh xám, ô tìm kiếm và âm đang chọn xanh dương. Đồng bộ màu danh sách, thanh điệu, trình nghe, Cài đặt và Kiểm tra.
+- Dùng biến màu tập trung trong CSS màn hình. Giữ nguyên bố cục, hình ảnh, logic học, dữ liệu, âm thanh, QR trắng và bản in A4.
+
+- [Kiểm thử nhánh sửa màu](https://github.com/phavathag/phanvanthang/actions/runs/49685750402) đã đạt 10.487 kiểm tra logic và bộ nhớ đệm cùng kiểm thử Chromium, gồm 10 kích thước trang học và 15 kích thước Pinyin. Chưa kiểm tra màu trên màn hình thiết bị thật.
+
 ## UI-141 · Giữ vị trí học Pinyin khi đổi tab và làm bài kiểm tra
 
 - Sửa lỗi tab cũ ghi đè âm, thanh và vị trí cuộn sau khi phục hồi bằng mã hoặc QR. Giữ bản dự phòng và cài đặt khi đồng bộ Âm khó.
