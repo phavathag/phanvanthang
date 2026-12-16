@@ -560,21 +560,21 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen {
   :root {
     color-scheme:dark;
-    --ink:#e8eaed; --muted:#b4bdc8; --dim-ink:#9aa4b2;
-    --workspace:#101114; --frame:#17191d; --paper:#1d2025; --tab-track:#141619;
-    --tile:#25292f; --tile-alt:#20242a; --tile-empty:#15171a; --tile-dim:#1a1d21;
-    --line:#3c424b; --grid-line:#353a42; --control-edge:#727c89;
-    --blue:#8ab4f8; --blue-edge:#739ce0; --blue-fill:#243b5a; --blue-hover:#263245; --blue-press:#293f5d;
-    --green:#81c995; --green-edge:#579d70; --green-fill:#20372a; --green-hover:#294635; --green-press:#294b38;
-    --yellow:#fdd663; --yellow-edge:#c9a442; --yellow-fill:#362c1d; --yellow-hover:#453822; --yellow-press:#55442a;
-    --red:#f28b82; --red-edge:#da7771; --red-fill:#3b2426;
+    --ink:#dce2e9; --muted:#b5bfcb; --dim-ink:#9aa4b2;
+    --workspace:#191d23; --frame:#20252c; --paper:#242a32; --tab-track:#1c2128;
+    --tile:#2b323c; --tile-alt:#272e37; --tile-empty:#20262e; --tile-dim:#242a32;
+    --line:#3a424e; --grid-line:#343c47; --control-edge:#788391;
+    --blue:#8ab4f8; --blue-edge:#739ce0; --blue-fill:#30445c; --blue-hover:#303e50; --blue-press:#344b65;
+    --green:#81c995; --green-edge:#579d70; --green-fill:#2c4038; --green-hover:#294635; --green-press:#294b38;
+    --yellow:#fdd663; --yellow-edge:#c9a442; --yellow-fill:#40392d; --yellow-hover:#453822; --yellow-press:#55442a;
+    --red:#f28b82; --red-edge:#da7771; --red-fill:#423238;
     --accent:var(--blue); --accent-dark:var(--blue);
     --learning-fill:var(--blue-fill); --learning-hover:var(--blue-hover); --learning-press:var(--blue-press);
     --learning-ink:var(--blue); --learning-edge:var(--blue); --learning-edge-active:#a7c7fa;
-    --sky:#202329; --leaf:#1c2d24; --star:#fbbc04; --star-edge:var(--yellow-edge);
-    --header:#1e324e; --row-header:#1d3429; --header-ink:var(--blue); --pale:var(--leaf);
-    --stage:var(--sky); --explore:#25221b; --input-surface:#2a251d;
-    --surface-shadow:0 3px 16px #00000035;
+    --sky:#242a32; --leaf:#242a32; --star:#fbbc04; --star-edge:var(--yellow-edge);
+    --header:#304052; --row-header:#30413e; --header-ink:var(--blue); --pale:var(--leaf);
+    --stage:var(--sky); --explore:#242a32; --input-surface:#20262e;
+    --surface-shadow:0 3px 16px #00000018;
     color:var(--ink);background:var(--workspace);
   }
   .header-inner,main { max-width:1720px; }
@@ -971,4 +971,12 @@ button:active:not(:disabled) { filter: brightness(.93); }
     display: block; color: #392b29; font: 400 9pt/1.15 Arial, "Segoe UI", sans-serif;
     white-space: nowrap; margin: 0; padding: 0; text-align: center;
   }
+}
+
+/* Soft Dark: calm surfaces, unchanged layout and print. */
+@media screen and (forced-colors:none) {
+  .workspace-top .explore-panel,.workspace-top .study-stage,.workspace-top .action-panel,.chart-card,.settings-card { box-shadow:none; }
+  #chart .syllable,.mobile-syllable { font-weight:500; }
+  #chart td.selected .syllable,.mobile-syllable.selected { font-weight:700; }
+  .topbar,.footer { box-shadow:none; }
 }
