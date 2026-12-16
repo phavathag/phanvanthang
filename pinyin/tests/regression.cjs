@@ -1018,7 +1018,7 @@ function runRegression(app,dataCode,html,sw,transfer){
   for(const [range,size,expected] of [['bytes=0-9',100,[0,9]],['bytes=95-',100,[95,99]],['bytes=-8',100,[92,99]],['bytes=-1000',100,[0,99]],['bytes=0-999',100,[0,99]],['bytes=100-',100,null],['bytes=9-1',100,null],['bytes=-0',100,null],['bytes=0-',0,null],['bytes=0-1,5-6',100,null],['bytes=9007199254740992-',100,null]]){
     check(JSON.stringify(ranges(range,size))===JSON.stringify(expected),'byte range '+range);
   }
-  const validAudio=new Function("function isFile(r){return r&&r.status===200&&r.type!=='opaque'&&!(r.headers.get('Content-Type')||'').includes('text/html')}"+sw.slice(sw.indexOf('function validAudioResponse('),sw.indexOf('async function audio('))+'return validAudioResponse;')();
+  const validAudio=new Function("function isFile(r){return r&&r.status===200&&r.type!=='opaque'&&!(r.headers.get('Content-Type')||'').toLowerCase().includes('text/html')}"+sw.slice(sw.indexOf('function validAudioResponse('),sw.indexOf('async function audio('))+'return validAudioResponse;')();
   const ifRange=new Function(sw.slice(sw.indexOf('function ifRangeMatches('),sw.indexOf('function validAudioResponse('))+'return ifRangeMatches;')();
   const validator={headers:{get:k=>({'ETag':'"abc"','Last-Modified':'Tue, 15 Dec 2026 00:00:00 GMT'})[k]||null}};
   check(ifRange(validator,null)&&ifRange(validator,'"abc"'),'range without condition or matching strong ETag');
@@ -1028,6 +1028,8 @@ function runRegression(app,dataCode,html,sw,transfer){
   check(validAudio(response('audio/mpeg'),{pathname:'/ma1.mp3'}),'accept complete MP3');
   check(validAudio(response('application/javascript; charset=utf-8'),{pathname:'/audio/m.js'}),'accept JS audio group');
   check(!validAudio(response('text/html'),{pathname:'/ma1.mp3'})&&!validAudio(response('text/plain'),{pathname:'/ma1.mp3'}),'reject wrong media');
+  check(!validAudio(response('Text/HTML'),{pathname:'/ma1.mp3'}),'reject mixed-case HTML media');
+  check(validAudio(response('Audio/MPEG'),{pathname:'/ma1.mp3'}),'accept mixed-case audio media');
   check(!validAudio(response('audio/mpeg',206),{pathname:'/ma1.mp3'})&&!validAudio(response('audio/mpeg',200,'bytes 0-1/2'),{pathname:'/ma1.mp3'}),'reject partial response for full cache');
   check(!html.includes('id="undoFavorite"')&&!app.includes('undoFavorite'),'undo removed completely');
   const starRig=new Function(`
@@ -1607,7 +1609,7 @@ function runRegression(app,dataCode,html,sw,transfer){
       const setTimeout=(fn,ms)=>{timers.set(++serial,{fn,ms});return serial},clearTimeout=id=>timers.delete(id);
       const cache={match:async key=>files.get(key)?.clone(),put:async(key,res)=>{if(failPut)throw Error('quota');writes++;files.set(key,res.clone())}};
       const open=async()=>cache,match=async(c,k)=>c.match(k),save=async(c,k,r)=>{try{await c.put(k,r.clone())}catch(_){}};
-      const isFile=r=>r&&r.status===200&&r.type!=='opaque'&&!(r.headers.get('Content-Type')||'').includes('text/html');
+      const isFile=r=>r&&r.status===200&&r.type!=='opaque'&&!(r.headers.get('Content-Type')||'').toLowerCase().includes('text/html');
       const AUDIO_CACHE='audio';
       async function fetch(req,init={}){fetches++;return new Promise((resolve,reject)=>pending.push({req,signal:init.signal,resolve,reject}))}
       ${sw.slice(sw.indexOf('function byteRange('),sw.indexOf("self.addEventListener('fetch'"))}
