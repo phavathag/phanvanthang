@@ -725,7 +725,7 @@ async function main(){
           cell.className=state;
           return {fill:fill(cell),matches:fill(cell)===fill(button)};
         });
-        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(128, 128, 128)'),selectedInk=selected.color==='rgb(236, 236, 236)',reducedMotion=selected.transitionDuration==='0s',noDoubleBorder=selected.borderTopWidth==='0px';
+        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow==='none',selectedInk=selected.color==='rgb(236, 236, 236)',reducedMotion=selected.transitionDuration==='0s',noDoubleBorder=selected.borderTopWidth==='0px';
         return {striped,blanks,initialColors,finalColors,states,selectedEdge,selectedInk,reducedMotion,noDoubleBorder};
       }finally{cell.className=original}
     });
