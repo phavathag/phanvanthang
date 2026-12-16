@@ -1,4 +1,4 @@
-/* pvt-release:ui-162 */
+/* pvt-release:ui-163 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1928,3 +1928,6 @@ if(initialSettingsScreen.open)setSettingsOpen(true);
 
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+
+/* Local display preference, independent of learning progress. */
+(()=>{const slider=document.getElementById('comfortInk'),output=document.getElementById('comfortValue'),reset=document.getElementById('comfortReset');if(!slider||!output||!reset)return;const key='pvt-pinyin-comfort-ink-v1';function apply(value,save){const n=Math.max(50,Math.min(90,Math.round(Number(value)||70)));const c=Math.round(n*255/100);slider.value=String(n);output.textContent=n+'%';document.documentElement.style.setProperty('--reading-ink','rgb('+c+','+c+','+c+')');if(save)try{localStorage.setItem(key,String(n));}catch{}}let initial=70;try{initial=localStorage.getItem(key)||70;}catch{}apply(initial,false);slider.addEventListener('input',()=>apply(slider.value,true));reset.addEventListener('click',()=>apply(70,true));})();
