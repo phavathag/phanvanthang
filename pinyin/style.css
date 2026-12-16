@@ -1,4 +1,4 @@
-/* pvt-release:ui-159 */
+/* pvt-release:ui-160 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1097,7 +1097,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control {min-width:0;overflow-wrap:anywhere;}
 }
 
-/* UI-159: distinguish initials and finals with restrained accents. */
+/* UI-160: distinguish initials and finals with restrained accents. */
 @media screen and (forced-colors:none) {
   #chart thead th:not(:first-child),.group-title {color:#a8c7fa;font-weight:600;}
   #chart tbody th {color:#a8d5ba;font-weight:600;}
@@ -1111,7 +1111,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-159: flat, low-glare syllable selection and keyboard focus. */
+/* UI-160: flat, low-glare syllable selection and keyboard focus. */
 @media screen and (forced-colors:none) {
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {box-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent;}
   #chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.tones button[data-tone][aria-pressed="true"] {background:#252525;color:#ececec;}
@@ -1123,7 +1123,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-159: one flat interaction system across the entire screen UI. */
+/* UI-160: one flat interaction system across the entire screen UI. */
 @media screen and (forced-colors:none) {
   *,*::before,*::after {box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important;-webkit-tap-highlight-color:transparent;}
   :is(button,input,select,textarea,summary,a) {filter:none!important;}
@@ -1132,7 +1132,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control,.nav,.clear {text-shadow:none;}
 }
 
-/* UI-159: native list picker stays invisible; visible tabs share flat colors. */
+/* UI-160: native list picker stays invisible; visible tabs share flat colors. */
 @media screen and (forced-colors:none) {
   .workspace-shell .chart-toolbar .workspace-tab {background:#000;color:#b4b4b4;border-color:transparent;font-weight:500;}
   .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"],.workspace-shell .chart-toolbar .workspace-list-control[data-active="true"] {background:#252525;color:#ececec;border-color:#333333;font-weight:600;}
@@ -1145,4 +1145,28 @@ button:active:not(:disabled) { filter: brightness(.93); }
   @media (hover:hover) and (pointer:fine) {
     .workspace-shell .chart-toolbar .workspace-tab:not([aria-pressed="true"]):not([data-active="true"]):not(:active):hover {background:#212121;color:#ececec;}
   }
+}
+
+/* Compact pronunciation console: one surface, no internal dividers. */
+@media screen and (forced-colors:none) {
+ .workspace-top {padding:12px;gap:12px;border-radius:16px;}
+ .workspace-top .explore-panel,.workspace-top .study-stage,.workspace-top .action-panel {padding:0;border:0;background:transparent;min-width:0;gap:8px;}
+ .workspace-top .current strong {font-size:clamp(1.65rem,1.4rem + .6vw,2.1rem);font-weight:600;}
+ .workspace-top .tones {gap:4px;padding:3px;background:#171717;border-radius:12px;}
+ .workspace-top .tones button {--tone-min-height:44px;--tone-label-max:1.125rem;border-color:transparent;border-radius:9px;background:transparent;}
+ .workspace-top .tones button[aria-pressed="true"] {background:#292929;border-color:transparent;}
+ .workspace-top #query,.workspace-top #playScope {--field-fill:#171717;--field-active:#212121;--field-border:#333333;--field-hover:#424242;border-radius:12px;}
+ .workspace-top #playControl {--button-fill:#252525;--button-edge:#333333;--button-base:#333333;--button-hover:#303030;border-radius:12px;}
+ @media (min-width:761px) and (min-height:501px) {
+  body.has-selection .workspace-top {grid-template-columns:minmax(180px,.8fr) minmax(0,3fr);gap:20px;align-items:center;}
+  .workspace-top .player {grid-template-columns:minmax(0,1fr) minmax(160px,.42fr);gap:20px;align-items:center;}
+  .workspace-top .study-stage {grid-template-columns:minmax(90px,.4fr) minmax(0,1fr);align-items:center;gap:12px;}
+  .workspace-top .current {min-width:0;}
+  .workspace-top .actions button {min-height:44px;}
+ }
+ @media (max-width:760px) {
+  .workspace-top {padding:8px;gap:8px;}
+  .workspace-top .player {gap:8px;}
+  .workspace-top .current-text {justify-content:center;}
+ }
 }
