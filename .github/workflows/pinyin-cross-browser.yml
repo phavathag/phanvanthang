@@ -1,0 +1,46 @@
+name: Pinyin cross-browser
+on:
+  push:
+    paths:
+      - 'pinyin/**'
+      - '.github/workflows/pinyin-cross-browser.yml'
+  pull_request:
+    paths:
+      - 'pinyin/**'
+      - '.github/workflows/pinyin-cross-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout triggering revision (SHA-1 or SHA-256)
+        run: |
+          case "${#GITHUB_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "::error::Unsupported Git object format"; exit 1 ;;
+          esac
+          git init --object-format="$format"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          actual="$(git rev-parse FETCH_HEAD)"
+          if [ "$actual" != "$GITHUB_SHA" ]; then
+            echo "::error::Ref differs from triggering commit; refusing to test a different revision."
+            exit 1
+          fi
+          git checkout --detach FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright test --config=pinyin/tests/playwright.config.cjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: pinyin-cross-browser-traces
+          path: test-results/
+          if-no-files-found: ignore
