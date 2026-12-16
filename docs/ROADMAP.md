@@ -1,5 +1,7 @@
 # Kế hoạch triển khai theo mốc
 
+- Pinyin UI-146 · Màu Google Dark cho ô nhập, lựa chọn và nút chức năng. Giữ bố cục, bảng học và màu phản hồi.
+
 ## Pinyin UI-145 · 16/12/2026
 
 - Nền xám than xanh nhẹ, bốn màu nhấn dịu, vùng tìm kiếm và luyện nghe chung một bề mặt, tiêu đề ngắn và trường chọn trung tính. Giữ nguyên logic, âm thanh, dữ liệu học và in A4. Đồng bộ phiên bản shell; kiểm thử triển khai cần xác nhận từ Actions.

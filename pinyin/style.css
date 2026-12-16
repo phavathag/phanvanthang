@@ -1,4 +1,4 @@
-/* pvt-release:ui-145 */
+/* pvt-release:ui-146 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1058,4 +1058,29 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (max-width:760px) and (forced-colors:none),screen and (max-height:500px) and (forced-colors:none) {
   .workspace-top {padding:8px;gap:8px}
   .workspace-top .action-panel {padding-top:7px;border-top:1px solid var(--line)}
+}
+
+/* UI-146 Google Dark controls. Preserve learning and feedback colors. */
+@media screen and (forced-colors:none) {
+  #query,#playScope,#viewSelect,.settings-fields select,.transfer-code {
+    --field-fill:#303134; --field-ink:#e8eaed; --field-border:#85898f;
+    --field-hover:#bdc1c6; --field-focus:#8ab4f8; --field-ring:#8ab4f838; --field-active:#202124;
+    caret-color:#8ab4f8;
+  }
+  .search-wrap .search-icon {--field-focus:#8ab4f8}
+  #query::placeholder {color:#bdc1c6}
+  .transfer-code[readonly] {background-color:#292a2d}
+  #playControl,#quizDialog #quizListen {
+    --button-fill:#8ab4f8; --button-ink:#202124; --button-edge:#8ab4f8;
+    --button-base:#669df6; --button-hover:#aecbfa; --button-press:#78a9f6;
+  }
+  #settingsToggle,#print,#settingsClose,#quizDialog #quizClose {
+    --button-fill:#303134; --button-ink:#e8eaed; --button-edge:#85898f;
+    --button-base:#85898f; --button-hover:#3c4043; --button-press:#45494d;
+  }
+  #quizOpen,#transferGenerate,#transferCopy,#transferImport {
+    --button-fill:#253b59; --button-ink:#aecbfa; --button-edge:#8ab4f8;
+    --button-base:#8ab4f8; --button-hover:#30496b; --button-press:#36537a;
+  }
+  .function-button:focus-visible {outline-color:#8ab4f8}
 }
