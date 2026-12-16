@@ -1476,3 +1476,15 @@ button:active:not(:disabled) { filter: brightness(.93); }
     }
   }
 }
+
+/* UI-189: consistent settings typography and flat section surfaces. */
+@media screen and (forced-colors:none) {
+  :root[data-theme] .settings-header h2 {font-size:20px;font-weight:600;color:var(--ink);}
+  :root[data-theme] .settings-content>.settings-card h3 {font-size:var(--ui-text-large);font-weight:600;color:var(--ink);}
+  :root[data-theme] .settings-content :is(.settings-hint,.settings-save-status,.backup-info) {
+    font-size:var(--ui-caption);line-height:1.5;color:var(--muted);
+  }
+  :root[data-theme] .settings-content :is(select,textarea) {font-size:var(--ui-text-large);}
+  :root[data-theme] .settings-content>.settings-card {border-radius:16px;border-color:var(--ui-border);box-shadow:none;}
+  :root[data-theme] .settings-fields select {border-radius:12px;}
+}
