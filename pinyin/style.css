@@ -1,4 +1,4 @@
-/* pvt-release:ui-171 */
+/* pvt-release:ui-172 */
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
@@ -1081,7 +1081,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control {min-width:0;overflow-wrap:anywhere;}
 }
 
-/* UI-171: distinguish initials and finals with restrained accents. */
+/* UI-172: distinguish initials and finals with restrained accents. */
 @media screen and (forced-colors:none) {
   #chart thead th:not(:first-child),.group-title {color:#a8c7fa;font-weight:600;}
   #chart tbody th {color:#a8d5ba;font-weight:600;}
@@ -1095,7 +1095,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-171: flat, low-glare syllable selection and keyboard focus. */
+/* UI-172: flat, low-glare syllable selection and keyboard focus. */
 @media screen and (forced-colors:none) {
   #chart .syllable,.mobile-syllable,.tones button[data-tone] {box-shadow:none!important;filter:none!important;-webkit-tap-highlight-color:transparent;}
   #chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.tones button[data-tone][aria-pressed="true"] {background:#252525;color:#ececec;}
@@ -1107,7 +1107,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
 }
 
-/* UI-171: one flat interaction system across the entire screen UI. */
+/* UI-172: one flat interaction system across the entire screen UI. */
 @media screen and (forced-colors:none) {
   *,*::before,*::after {box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;scroll-behavior:auto!important;-webkit-tap-highlight-color:transparent;}
   :is(button,input,select,textarea,summary,a) {filter:none!important;}
@@ -1116,7 +1116,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-tab,.workspace-list-control,.nav,.clear {text-shadow:none;}
 }
 
-/* UI-171: native list picker stays invisible; visible tabs share flat colors. */
+/* UI-172: native list picker stays invisible; visible tabs share flat colors. */
 @media screen and (forced-colors:none) {
   .workspace-shell .chart-toolbar .workspace-tab {background:#000;color:#b4b4b4;border-color:transparent;font-weight:500;}
   .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"],.workspace-shell .chart-toolbar .workspace-list-control[data-active="true"] {background:#252525;color:#ececec;border-color:#333333;font-weight:600;}
@@ -1247,12 +1247,14 @@ button:active:not(:disabled) { filter: brightness(.93); }
  .workspace-top .tones button[data-tone],
  .workspace-top .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"],
  .workspace-top .player[data-playback="paused"] .tones button[data-tone][aria-pressed="true"] {
-  box-sizing:border-box;grid-template-rows:16px 22px;row-gap:2px;height:56px;min-height:56px;max-height:56px;padding-block:5px;align-content:center;
+  box-sizing:border-box;position:relative;grid-template-rows:minmax(0,1fr);row-gap:0;height:56px;min-height:56px;max-height:56px;padding:0 20px;align-content:center;
  }
- .workspace-top .tones .tone-playback-icon {width:16px;height:16px;background:var(--reading-selected);}
- .workspace-top .tones button strong {grid-row:2;line-height:22px;white-space:nowrap;}
+ .workspace-top .tones .tone-playback-icon {position:absolute;inset-inline-start:3px;top:calc(50% - 7px);width:14px;height:14px;background:var(--reading-selected);}
+ .workspace-top .tones button strong {grid-row:1;grid-column:1;align-self:center;justify-self:center;text-align:center;line-height:22px;white-space:nowrap;}
  .workspace-top .current small {height:2.8em;min-height:2.8em;max-height:2.8em;overflow:hidden;}
  @media (prefers-reduced-motion:no-preference) {
   .player[data-playback="playing"] .tones button[data-tone][aria-pressed="true"] .tone-playback-icon {animation:tone-speaker-waves 900ms step-end infinite!important;}
  }
 }
+
+@media screen and (forced-colors:none) and (max-width:480px) {.workspace-top .tones button[data-tone] {padding-inline:2px;} .workspace-top .tones .tone-playback-icon {inset-inline-start:auto;inset-inline-end:3px;top:3px;width:12px;height:12px;}}
