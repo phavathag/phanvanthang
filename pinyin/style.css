@@ -1383,12 +1383,12 @@ button:active:not(:disabled) { filter: brightness(.93); }
  /* UI-185: shared neutral control palette; semantic learning feedback remains distinct. */
  :root {
   --ui-button: #fff; --ui-button-text:#0d0d0d; --ui-hover:#f4f4f4; --ui-press:#e5e5e5;
-  --ui-border:#e5e5e5; --ui-field:#f4f4f4; --ui-disabled:#ededed; --ui-disabled-text:#676767;
+  --ui-border:var(--ui-press); --ui-field:var(--ui-hover); --ui-disabled:#ededed; --ui-disabled-text:#676767;
   --ui-primary:#0d0d0d; --ui-primary-text:#fff; --ui-primary-hover:#333; --ui-primary-press:#424242;
  }
  :root[data-theme="dark"] {
   --ui-button:#212121; --ui-button-text:#ececec; --ui-hover:#303030; --ui-press:#424242;
-  --ui-border:#424242; --ui-field:#303030; --ui-disabled:#383838; --ui-disabled-text:#b4b4b4;
+  --ui-border:var(--ui-press); --ui-field:var(--ui-hover); --ui-disabled:#383838; --ui-disabled-text:#b4b4b4;
   --ui-primary:#fff; --ui-primary-text:#0d0d0d; --ui-primary-hover:#e5e5e5; --ui-primary-press:#d4d4d4;
  }
  :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy,#quizDialog #quizListen) {
@@ -1414,8 +1414,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :is(button,input,select,textarea) {font-family:inherit;}
  .transfer-code {font-family:ui-monospace,monospace;}
  :root[data-theme] :is(.function-button,.settings-toggle,.settings-back,.workspace-tab,.nav) {font-size:14px;}
- :root[data-theme] :is(.settings-fields select,.transfer-code,#query,#playScope) {font-size:16px;}
- :root[data-theme] :is(.settings-card h3,.workspace-kicker) {font-size:16px;}
+ :root[data-theme] :is(.settings-fields select,.transfer-code,#query,#playScope,.settings-card h3,.workspace-kicker) {font-size:16px;}
  :root[data-theme] :is(.settings-hint,.backup-info,.release-note) {font-size:13px;}
  :root[data-theme] :is(.function-button,.settings-toggle,.settings-back) svg {width:20px;height:20px;flex-shrink:0;}
  :root[data-theme] :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport) {border-radius:999px;}
