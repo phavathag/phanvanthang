@@ -1584,7 +1584,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
     --button-fill:var(--ui-disabled);--button-ink:var(--ui-disabled-text);--button-edge:var(--ui-border);--button-base:var(--ui-border);
     color:var(--ui-disabled-text);
   }
-  :root[data-theme] .function-button:not(.quiz-correct):not(.quiz-wrong):disabled {color:var(--ui-disabled-text);}
+  :root[data-theme] :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy):disabled {color:var(--ui-disabled-text);}
   :root[data-theme] :is(.nav,.clear) {color:var(--ink);}
   @media (hover:hover) and (pointer:fine) {
     :root[data-theme] .function-button:not(:disabled):not(.quiz-correct):not(.quiz-wrong):not([data-state="playing"]):not(:active):hover {
