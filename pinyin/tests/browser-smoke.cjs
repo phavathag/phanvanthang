@@ -214,7 +214,7 @@ async function main(){
     },'all select roles use the shared neutral field palette');
     assert.equal(await evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark','Pinyin native controls use dark color scheme');
     assert.equal(styles.page,'rgb(33, 33, 33)','charcoal workspace background');
-    assert.equal(styles.header,'rgb(47, 47, 47)','blue initial header');
+    assert.equal(styles.header,'rgb(33, 33, 33)','neutral initial header');
     assert.deepEqual(await evaluate(()=>['.topbar','.footer','.chart-toolbar','.chart-card','#workspaceViews','.group-title'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor)),
       ['rgb(23, 23, 23)','rgb(23, 23, 23)','rgb(33, 33, 33)','rgb(33, 33, 33)','rgb(23, 23, 23)','rgb(33, 33, 33)'],
       'frame, study navigation, list canvas and sticky group header use coordinated opaque surfaces');
@@ -272,7 +272,7 @@ async function main(){
     for(const s of settingsStyles){
       if(s.id==='#transferImport') {
         assert.deepEqual(s.style,s.disabled?['rgb(56, 56, 56)','rgb(180, 180, 180)','rgb(66, 66, 66)','1px','999px','none']:['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(255, 255, 255)','1px','999px','none'],'transfer import primary action palette');
-      } else checkRole(s.style,s.id==='#settingsClose'?'nav':s.id==='#print'?'settings':'transfer',s.id,s.disabled);
+      } else checkRole(s.style,s.id==='#settingsClose'?'nav':s.id==='#print'?'settings':'transfer',s.id,s.disabled,'999px');
       if(s.disabled)assert.equal(s.opacity,'0.55','disabled action opacity '+s.id);
     }
     await evaluate(()=>{window.dispatchEvent(new Event('focus'));window.dispatchEvent(new PageTransitionEvent('pageshow'))});
@@ -739,8 +739,8 @@ async function main(){
       const stripe=new Set(regular.map(fill));
       const striped=stripe.size===1&&stripe.has('rgb(33, 33, 33)');
       const blanks=[...document.querySelectorAll('#chart td.blank')].every(el=>fill(el)==='rgb(33, 33, 33)');
-      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(236, 236, 236)'));
-      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color==='rgb(236, 236, 236)');
+      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(33, 33, 33)'&&getComputedStyle(el).color==='rgb(236, 236, 236)');
+      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(33, 33, 33)'&&getComputedStyle(el).color==='rgb(236, 236, 236)');
       const cell=document.querySelector('#chart td[data-cell="ma"]'),original=cell.className,button=cell.querySelector('.syllable');
       try{
         const states=['','hit','dim','search-target','selected'].map(state=>{
@@ -946,7 +946,7 @@ async function main(){
         backdrop:getComputedStyle(document.querySelector('#quizDialog'),'::backdrop').backgroundColor};
     });
     assert.deepEqual(dialogStyles.close,['rgba(0, 0, 0, 0)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px','50%','none'],'icon-only quiz close palette');
-    assert.deepEqual(dialogStyles.listen,['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(66, 66, 66)','1px','10px','none'],'quiz listen palette');
+    assert.deepEqual(dialogStyles.listen,['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(66, 66, 66)','1px','999px','none'],'quiz listen palette');
     assert.deepEqual(dialogStyles.next,['rgb(56, 56, 56)','rgb(180, 180, 180)','rgb(66, 66, 66)','1px','999px','none'],'disabled next palette');
     assert(dialogStyles.closeIcon&&dialogStyles.backdrop==='rgba(0, 0, 0, 0.76)','visible close icon and dark backdrop');
     for(const [width,height] of [[320,568],[390,844],[667,375],[768,1024],[1280,800]]){

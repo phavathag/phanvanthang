@@ -1,4 +1,4 @@
-/* pvt-release:ui-188 */
+/* pvt-release:ui-189 */
 :root {
   --ui-touch-target:44px;
   --ui-gap:8px;
@@ -1426,4 +1426,86 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root[data-theme] :is(button,input,select,textarea,summary,a):focus-visible {outline-color:var(--focus-ring);}
  :root[data-theme] :is(#chart thead th:not(:first-child),#chart tbody th,.group-title) {color:var(--ink);}
  :root[data-theme] .workspace-shell .chart-toolbar :is(.workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"]) {background:var(--ui-hover);color:var(--ui-button-text);border-color:var(--ui-border);}
+}
+
+/* UI-189: visible, neutral controls inspired by ChatGPT. */
+@media screen and (forced-colors:none) {
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab,
+  :root[data-theme] :is(#quizOpen,#settingsToggle,#settingsClose,#print,#transferGenerate,#transferCopy) {
+    border-radius:var(--ui-pill);
+    box-shadow:none;
+    font-weight:500;
+  }
+  :root[data-theme] .workspace-top :is(#query,#playScope) {
+    border-radius:var(--ui-pill);
+    box-shadow:none;
+  }
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="false"] {
+    background:transparent;
+    border-color:transparent;
+  }
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="true"] {
+    background:var(--ui-hover);
+    border-color:var(--ui-border);
+  }
+  @media (hover:hover) and (pointer:fine) {
+    :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab[aria-pressed="false"]:hover {
+      background:var(--ui-hover);
+    }
+  }
+
+  /* UI-189: neutral matrix and list tiles; preserve search and selection cues. */
+  :root[data-theme] #chart {--grid-line:var(--line);}
+  :root[data-theme] #chart :is(thead th,tbody th) {
+    background:var(--paper);
+    color:var(--ink);
+  }
+  :root[data-theme] #chart td:not(.selected):not(.hit):not(.dim) .syllable,
+  :root[data-theme] .mobile-syllable:not(.selected):not(.search-target) {
+    color:var(--ink);
+    font-weight:500;
+  }
+  :root[data-theme] .mobile-syllable {border-radius:12px;}
+  @media (hover:hover) and (pointer:fine) {
+    :root[data-theme] #chart td:not(.selected):not(.dim):not(.hit) .syllable:hover:not(:disabled):not(:active),
+    :root[data-theme] .mobile-syllable:not(.selected):not(.search-target):hover:not(:disabled):not(:active) {
+      background:var(--ui-hover);
+      color:var(--ink);
+    }
+  }
+
+  /* UI-189: consistent settings typography and flat section surfaces. */
+  :root[data-theme] .settings-header h2 {font-size:20px;font-weight:600;color:var(--ink);}
+  :root[data-theme] .settings-content>.settings-card h3 {font-size:var(--ui-text-large);font-weight:600;color:var(--ink);}
+  :root[data-theme] .settings-content :is(.settings-hint,.settings-save-status,.backup-info) {
+    font-size:var(--ui-caption);line-height:1.5;color:var(--muted);
+  }
+  :root[data-theme] .settings-content :is(select,textarea) {font-size:var(--ui-text-large);}
+  :root[data-theme] .settings-content>.settings-card {border-radius:16px;border-color:var(--ui-border);box-shadow:none;}
+  :root[data-theme] .settings-fields select {border-radius:12px;}
+
+  /* UI-189: quiz typography and neutral answer surfaces. */
+  :root[data-theme] #quizDialog .quiz-heading h2 {
+    font-size:20px;font-weight:600;color:var(--ink);
+  }
+  :root[data-theme] #quizDialog .quiz-answers button {
+    font-size:var(--ui-text-large);border-radius:12px;font-weight:500;
+  }
+  :root[data-theme] #quizDialog .quiz-answers button:not(.quiz-correct):not(.quiz-wrong) {
+    --button-fill:var(--paper);--button-ink:var(--ink);--button-edge:var(--ui-border);
+    --button-hover:var(--ui-hover);--button-press:var(--ui-press);
+  }
+  :root[data-theme] #quizDialog #quizListen {border-radius:var(--ui-pill);font-weight:500;}
+}
+
+/* UI-189: explicitly stretch the size-contained chart in split landscape. */
+@media screen and (min-width:640px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape) {
+  body.has-selection .workspace-shell .chart-card {
+    justify-self:stretch;
+    align-self:stretch;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  body.has-selection .workspace-shell .chart-toolbar {flex-shrink:0;}
 }

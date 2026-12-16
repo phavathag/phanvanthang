@@ -1,3 +1,10 @@
+## Pinyin UI-189 (ứng viên phát hành) · 16/12/2026
+
+- Đã đồng bộ giao diện bảng/danh sách, Cài đặt, kiểm tra thanh điệu và nút điều khiển; giữ màu phản hồi học tập. Gộp khối media liền kề, không thay thứ tự cascade.
+- Sửa bố cục chia cột màn hình ngang thấp: khung bảng giãn theo grid, thanh công cụ không co mất nút Kiểm tra sau khi chọn âm và phát thanh điệu.
+- Trước đồng bộ shell: [Regression #307](https://github.com/phavathag/phanvanthang/actions/runs/49790950071) đạt 10.492 kiểm tra logic/cache và Chromium smoke; [Cross-browser #82](https://github.com/phavathag/phanvanthang/actions/runs/49790950085) đạt 30/30, gồm 844×390 ở hai theme trên Chromium, Firefox, WebKit.
+- Đồng bộ nhãn hiển thị, bốn tài nguyên shell và service worker sang UI-189 trong cùng commit. Cần xác nhận CI trên commit ứng viên mới. Chưa hợp nhất main, chưa triển khai hoặc nghiệm thu điện thoại thật.
+
 ## Pinyin UI-188 (release candidate)
 
 - Consolidated light/dark surface and interaction palette aliases and shared selectors.
