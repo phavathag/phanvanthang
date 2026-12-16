@@ -2,6 +2,8 @@
 :root {
   --ui-touch-target:44px;
   --ui-gap:8px;
+  --ui-padding-compact:6px 10px;
+  --ui-padding-regular:8px 12px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   font-size:100%; line-height:1.45;
   --type-xs:clamp(.75rem,.72rem + .12vw,.875rem); --type-sm:clamp(.875rem,.83rem + .18vw,1rem);
@@ -82,7 +84,7 @@ body:not(.has-selection) .controls { margin-bottom:0; }
 .status { margin: 7px 3px 0; font-size:var(--type-xs); line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
 .status.error { color: #b3261e; }
 .chart-card { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px #181c2008; }
-.chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: var(--ui-padding-regular); border-bottom: 1px solid var(--line); }
 .view-select,.play-scope { min-width:0; max-width:100%; min-height:var(--ui-touch-target); padding:6px 8px; font-size:var(--type-sm); color:var(--accent-dark); }
 .chart-wrap { min-width: 0; width: 100%; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-color: #9dc6ad #f8f9fa; }
 table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; min-width: 1160px; }
@@ -214,7 +216,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 
 /* Settings is an opaque, independent full-screen dialog. */
-.settings-toggle { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:var(--ui-touch-target); padding:6px 10px; font-size:var(--type-sm); white-space:nowrap; }
+.settings-toggle { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:var(--ui-touch-target); padding:var(--ui-padding-compact); font-size:var(--type-sm); white-space:nowrap; }
 .settings-screen:not([open]) { display:none; }
 .settings-screen[open] { position:fixed; inset:0; display:grid; grid-template-rows:auto minmax(0,1fr); width:100vw; height:100vh; height:100dvh; min-width:0; min-height:0; max-width:none; max-height:none; margin:0; padding:0; border:0; overflow:hidden; overscroll-behavior:contain; background:#f8f9fa; color:var(--ink); }
 .settings-screen::backdrop { background:#f8f9fa; }
@@ -314,7 +316,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
 /* Chart navigation uses one row; the list picker is contained within its tab. */
 .chart-toolbar .view-select { width:100%; min-width:0; }
-.chart-toolbar .quiz-open { justify-self:end; padding:6px 10px; min-height:var(--ui-touch-target); font-size:var(--type-sm); white-space:nowrap; }
+.chart-toolbar .quiz-open { justify-self:end; padding:var(--ui-padding-compact); min-height:var(--ui-touch-target); font-size:var(--type-sm); white-space:nowrap; }
 .release-note { grid-column:1/-1; color:var(--muted); font-size:var(--type-xs); text-align:right; }
 
 /* Saved difficult syllables; SVG is embedded in the HTML. */
@@ -368,7 +370,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .quiz-dialog::backdrop { background:#181c2080; }
 .quiz-heading { display:flex; align-items:center; justify-content:space-between; gap:var(--ui-gap); }
 .quiz-heading h2 { margin:0; font-size:var(--type-subtitle); line-height:1.3; font-weight:650; }
-.quiz-dialog button { min-width:0; min-height:var(--ui-touch-target); padding:8px 12px; font-size:inherit; overflow-wrap:anywhere; }
+.quiz-dialog button { min-width:0; min-height:var(--ui-touch-target); padding:var(--ui-padding-regular); font-size:inherit; overflow-wrap:anywhere; }
 .quiz-dialog .quiz-listen,#quizSaveMissed { width:100%; }
 .quiz-heading .quiz-close { display:grid; place-items:center; flex:0 0 var(--ui-touch-target); width:var(--ui-touch-target); height:var(--ui-touch-target); padding:0; }
 .quiz-close svg { flex:none; }
@@ -896,7 +898,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback {--notice-ink:#a8d5ba;--notice-edge:#638b73;}
   .status.warning,#empty {--notice-ink:#d6bd88;--notice-edge:#9b8458;}
   .status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback {--notice-ink:#dfa39d;--notice-edge:#a36e69;}
-  :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) {box-sizing:border-box;min-width:0;max-width:100%;padding:8px 12px;border:1px solid #333333;border-inline-start:2px solid var(--notice-edge);border-radius:8px;background:var(--notice-fill);color:var(--notice-ink);font-size:var(--type-sm);font-weight:400;line-height:1.5;overflow-wrap:anywhere;box-shadow:none;}
+  :is(.status,#quizFeedback,#empty):not(:empty):not([hidden]) {box-sizing:border-box;min-width:0;max-width:100%;padding:var(--ui-padding-regular);border:1px solid #333333;border-inline-start:2px solid var(--notice-edge);border-radius:8px;background:var(--notice-fill);color:var(--notice-ink);font-size:var(--type-sm);font-weight:400;line-height:1.5;overflow-wrap:anywhere;box-shadow:none;}
   .workspace-top > .status {margin:0;}
   .status:empty {margin:0;padding:0;border:0;min-height:0;}
   #quizFeedback {min-height:calc(2.8em + 18px);}
