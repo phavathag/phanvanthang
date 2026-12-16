@@ -1,4 +1,4 @@
-/* pvt-release:ui-189 */
+/* pvt-release:ui-190 */
 :root {
   --ui-touch-target:44px;
   --ui-gap:8px;
@@ -1508,4 +1508,139 @@ button:active:not(:disabled) { filter: brightness(.93); }
     box-sizing:border-box;
   }
   body.has-selection .workspace-shell .chart-toolbar {flex-shrink:0;}
+}
+
+/* UI-190: PVT learning palette inspired by Primer color roles.
+   Screen only: preserve the A4 document, QR contrast and forced-colors mode. */
+@media screen and (forced-colors:none) {
+  :root[data-theme="light"] {
+    --ink:#1f2328;--muted:#59636e;--dim-ink:#59636e;
+    --workspace:#ffffff;--frame:#f6f8fa;--paper:#ffffff;--tab-track:var(--frame);
+    --line:#d1d9e0;--control-edge:#8c959f;
+    --blue:#0969da;--blue-edge:#0969da;--blue-fill:#ddf4ff;--blue-hover:#eaeef2;--blue-press:#b6e3ff;
+    --green:#1a7f37;--green-edge:#1a7f37;--green-fill:#dafbe1;--green-hover:#aceebb;--green-press:#6fdd8b;
+    --red:#cf222e;--red-edge:#cf222e;--red-fill:#ffebe9;
+    --yellow:#9a6700;--yellow-edge:#9a6700;--yellow-fill:#fff8c5;--yellow-hover:#fae17d;--yellow-press:#eac54f;
+    --star:#bf8700;--star-edge:#9a6700;
+    --ui-hover:#eaeef2;--ui-press:#d1d9e0;--ui-disabled:#eaeef2;
+    --ui-primary:#1a7f37;--ui-primary-text:#ffffff;--ui-primary-hover:#116329;--ui-primary-press:#044f1e;
+    --ui-field:var(--frame);--ui-scroll:#8c959f;--ui-backdrop:rgba(31,35,40,.45);
+    --ui-select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2359636e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --ui-search-ink:#0969da;--focus-ring:#0969da;
+  }
+  :root[data-theme="dark"] {
+    --ink:#f0f6fc;--muted:#9198a1;--dim-ink:#9198a1;
+    --workspace:#0d1117;--frame:#151b23;--paper:#0d1117;--tab-track:var(--frame);
+    --line:#3d444d;--control-edge:#656c76;
+    --blue:#4493f8;--blue-edge:#4493f8;--blue-fill:#132d4d;--blue-hover:#212830;--blue-press:#193c64;
+    --green:#3fb950;--green-edge:#3fb950;--green-fill:#10261d;--green-hover:#173822;--green-press:#1b4721;
+    --red:#f85149;--red-edge:#f85149;--red-fill:#30191c;
+    --yellow:#e3b341;--yellow-edge:#d29922;--yellow-fill:#2d2312;--yellow-hover:#3b2e15;--yellow-press:#493917;
+    --star:#e3b341;--star-edge:#d29922;
+    --ui-hover:#212830;--ui-press:#3d444d;--ui-disabled:#212830;
+    --ui-primary:#238636;--ui-primary-text:#ffffff;--ui-primary-hover:#1a7f37;--ui-primary-press:#196c2e;
+    --ui-field:var(--frame);--ui-scroll:#656c76;--ui-backdrop:rgba(1,4,9,.76);
+    --ui-select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239198a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --ui-search-ink:#79c0ff;--focus-ring:#4493f8;
+  }
+  :root[data-theme] {
+    --accent:var(--blue);--accent-dark:var(--blue);
+    --tile:var(--paper);--tile-alt:var(--paper);--tile-empty:var(--paper);--tile-dim:var(--paper);
+    --sky:var(--paper);--leaf:var(--paper);--pale:var(--frame);--stage:var(--paper);--explore:var(--paper);
+    --input-surface:var(--ui-field);--header:var(--frame);--row-header:var(--header);--header-ink:var(--ink);--grid-line:var(--line);
+    --learning-fill:var(--blue-fill);--learning-hover:var(--blue-hover);--learning-press:var(--blue-press);
+    --learning-ink:var(--ui-search-ink);--learning-edge:var(--blue-edge);--learning-edge-active:var(--focus-ring);
+    --search-edge:var(--blue-edge);--search-fill:var(--blue-fill);--reading-ink:var(--ink);--reading-selected:var(--ui-search-ink);
+    --reading-initial:var(--ink);--reading-final:var(--ink);
+    --control-ink:var(--ink);--control-placeholder:var(--muted);--control-disabled:var(--muted);
+    --ui-button:var(--frame);--ui-button-text:var(--ink);--ui-border:var(--line);--ui-disabled-text:var(--muted);
+    color:var(--ink);background:var(--workspace);scrollbar-color:var(--ui-scroll) var(--workspace);
+  }
+  :root[data-theme] :is(.topbar,.footer,.settings-header) {background:var(--frame);border-color:var(--line);}
+  :root[data-theme] :is(.workspace-top,.chart-card,.workspace-shell .chart-toolbar,.settings-content>.settings-card) {border-color:var(--line);}
+  :root[data-theme] .settings-content>.settings-card[aria-labelledby="settingsPrintTitle"] {background:var(--frame);}
+  :root[data-theme] :is(.current-text small,.footer,.release-note,.quiz-note,.quiz-counter) {color:var(--muted);}
+  :root[data-theme] :is(input,textarea)::placeholder {color:var(--muted);}
+  :root[data-theme] .favorite-toggle:not([aria-pressed="true"]) svg {color:var(--muted);}
+  :root[data-theme] .transfer-check input {accent-color:var(--accent);}
+  :root[data-theme] .transfer-video {background:var(--workspace);}
+  :root[data-theme] .chart-wrap {scrollbar-color:var(--ui-scroll) var(--workspace);}
+
+  /* Secondary controls, green primary actions, and accessible field states. */
+  :root[data-theme] :is(#query,#playScope,#viewSelect,.settings-fields select,.transfer-code) {
+    --field-fill:var(--ui-field);--field-active:var(--ui-field);--field-border:var(--ui-border);
+    --field-hover:var(--control-edge);--field-focus:var(--focus-ring);--field-ink:var(--ink);
+    --select-chevron:var(--ui-select-chevron);caret-color:var(--ink);
+  }
+  :root[data-theme] .transfer-code[readonly] {background-color:var(--ui-field);}
+  :root[data-theme] .workspace-top :is(.actions,.tones) {background:var(--frame);border-color:var(--line);}
+  :root[data-theme] .workspace-top #playScope {background-color:var(--field-fill);border-color:var(--field-border);}
+  :root[data-theme] .workspace-top #playScope:is(:focus,[data-field-focused]) {border-color:var(--field-focus);}
+  :root[data-theme] :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy) {color:var(--button-ink);}
+  :root[data-theme] #quizDialog :is(#quizClose,#quizListen,.quiz-answers button:not(.quiz-correct):not(.quiz-wrong)) {--button-ink:var(--ink);color:var(--button-ink);}
+  :root[data-theme] :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):not(:disabled) {color:var(--ui-primary-text);}
+  :root[data-theme] .workspace-top #playControl:disabled,
+  :root[data-theme] #quizDialog :is(#quizNext,#quizSaveMissed):disabled,
+  :root[data-theme] #transferImport:disabled {
+    --button-fill:var(--ui-disabled);--button-ink:var(--ui-disabled-text);--button-edge:var(--ui-border);--button-base:var(--ui-border);
+    color:var(--ui-disabled-text);
+  }
+  :root[data-theme] .function-button:not(.quiz-correct):not(.quiz-wrong):disabled {color:var(--ui-disabled-text);}
+  :root[data-theme] :is(.nav,.clear) {color:var(--ink);}
+  @media (hover:hover) and (pointer:fine) {
+    :root[data-theme] .function-button:not(:disabled):not(.quiz-correct):not(.quiz-wrong):not([data-state="playing"]):not(:active):hover {
+      background:var(--button-hover);color:var(--button-ink);border-color:var(--button-edge);
+    }
+    :root[data-theme] :is(#query,#playScope,#viewSelect,.settings-fields select,.transfer-code):hover:not(:focus):not(:disabled) {background-color:var(--ui-hover);}
+    :root[data-theme] :is(.nav,.clear):hover:not(:active):not(:disabled) {background:var(--ui-hover);color:var(--ink);}
+  }
+
+  /* Tabs, matrix, list and tones share the same blue learning selection. */
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab {color:var(--muted);}
+  :root[data-theme] .workspace-shell .chart-toolbar :is(.workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"]) {
+    background:var(--learning-fill);border-color:var(--learning-edge);color:var(--learning-ink);
+  }
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-list-control[data-active="true"]:has(#groupJump[data-filtered="true"]) {border-color:var(--learning-edge);}
+  :root[data-theme] .workspace-list-control #groupJump option {background:var(--paper);color:var(--ink);}
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab:active:not(:disabled),
+  :root[data-theme] .workspace-shell .chart-toolbar .workspace-list-control:has(:is(#groupJump,#workspaceListOpen):active:not(:disabled)) {
+    background:var(--learning-press);border-color:var(--learning-edge);color:var(--learning-ink);
+  }
+  :root[data-theme] #chart :is(thead th,tbody th) {background:var(--header);color:var(--ink);border-color:var(--line);}
+  :root[data-theme] #chart td.dim:not(.selected) .syllable {color:var(--dim-ink);}
+  :root[data-theme] #chart td.hit:not(.selected) {background:var(--search-fill);}
+  :root[data-theme] #chart td.hit:not(.selected) .syllable {color:var(--learning-ink);}
+  :root[data-theme] :is(#chart td.selected,#chart td.selected .syllable,.mobile-syllable.selected,.workspace-top .tones button[aria-pressed="true"]) {
+    background:var(--learning-fill);color:var(--learning-ink);
+  }
+  :root[data-theme] .workspace-top .tones button:not([aria-pressed="true"]) {color:var(--ink);}
+  :root[data-theme] .workspace-top .current strong {color:var(--reading-selected);}
+  :root[data-theme] .mobile-syllable.search-target:not(.selected) {background:var(--search-fill);color:var(--learning-ink);outline-color:var(--search-edge);}
+  :root[data-theme] :is(button,input,select,textarea,summary,a):focus-visible,
+  :root[data-theme] .workspace-list-control:has(:is(#groupJump,#workspaceListOpen):focus-visible),
+  :root[data-theme] .workspace-list-control:focus-within {outline-color:var(--focus-ring);}
+  @media (hover:hover) and (pointer:fine) {
+    :root[data-theme] #chart td.selected .syllable:hover:not(:disabled):not(:active),
+    :root[data-theme] .mobile-syllable.selected:hover:not(:disabled):not(:active),
+    :root[data-theme] .workspace-top .tones button[aria-pressed="true"]:hover:not(:disabled):not(:active) {background:var(--learning-press);color:var(--learning-ink);}
+    :root[data-theme] .workspace-shell .chart-toolbar .workspace-tab:not([aria-pressed="true"]):not([data-active="true"]):not(:active):hover {background:var(--ui-hover);color:var(--ink);}
+  }
+  :root[data-theme] #chart td .syllable:active:not(:disabled),
+  :root[data-theme] .mobile-syllable:active:not(:disabled),
+  :root[data-theme] .tones button[data-tone]:active:not(:disabled) {background:var(--learning-press);color:var(--learning-ink);}
+
+  /* Notices and quiz feedback remain distinguishable without depending on color alone. */
+  :root[data-theme] :is(.status,#quizFeedback,#empty) {--notice-fill:var(--frame);--notice-ink:var(--muted);--notice-edge:var(--line);border-color:var(--line);border-inline-start-color:var(--notice-edge);}
+  :root[data-theme] :is(.status.success,#quizQuestion:has(.quiz-correct):not(:has(.quiz-wrong)) #quizFeedback) {--notice-fill:var(--green-fill);--notice-ink:var(--green);--notice-edge:var(--green-edge);}
+  :root[data-theme] :is(.status.warning,#empty) {--notice-fill:var(--yellow-fill);--notice-ink:var(--yellow);--notice-edge:var(--yellow-edge);}
+  :root[data-theme] :is(.status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback) {--notice-fill:var(--red-fill);--notice-ink:var(--red);--notice-edge:var(--red-edge);}
+  :root[data-theme] #quizDialog {background:var(--paper);color:var(--ink);border-color:var(--line);}
+  :root[data-theme] #quizDialog::backdrop {background:var(--ui-backdrop);}
+  :root[data-theme] #quizDialog #quizAudioStatus {color:var(--muted);}
+  :root[data-theme] #quizDialog .quiz-answers button:not(.quiz-correct):not(.quiz-wrong) {
+    --button-fill:var(--ui-button);--button-ink:var(--ink);--button-edge:var(--ui-border);
+    --button-hover:var(--ui-hover);--button-press:var(--ui-press);
+  }
+  :root[data-theme] #quizDialog .quiz-answers .quiz-correct {background:var(--green-fill);border-color:var(--green-edge);color:var(--green);}
+  :root[data-theme] #quizDialog .quiz-answers .quiz-wrong {background:var(--red-fill);border-color:var(--red-edge);color:var(--red);}
 }

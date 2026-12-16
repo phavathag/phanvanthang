@@ -14,7 +14,7 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
     expect(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme)).toBe(theme);
-    expect(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor)).toBe(theme==='light'?'rgb(255, 255, 255)':'rgb(33, 33, 33)');
+    expect(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor)).toBe(theme==='light'?'rgb(255, 255, 255)':'rgb(13, 17, 23)');
     await expect(page.locator('#chart button[data-s]')).toHaveCount(411);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     const palette=await page.evaluate(()=>{
@@ -24,13 +24,25 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
         probe.style.color='var('+name+')';
         return getComputedStyle(probe).color;
       };
-      const values=['--ui-button','--ui-button-text','--ui-hover','--ui-press','--ui-disabled-text','--focus-ring'].map(resolve);
+      const values=['--ui-button','--ui-button-text','--ui-hover','--ui-press','--ui-disabled-text','--focus-ring','--ui-primary','--ui-primary-text','--learning-fill','--learning-ink','--green','--red','--yellow'].map(resolve);
       probe.remove();
       return values;
     });
     expect(palette).toEqual(theme==='light'
-      ?['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(244, 244, 244)','rgb(229, 229, 229)','rgb(103, 103, 103)','rgb(37, 99, 235)']
-      :['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(48, 48, 48)','rgb(66, 66, 66)','rgb(180, 180, 180)','rgb(153, 195, 255)']);
+      ?['rgb(246, 248, 250)','rgb(31, 35, 40)','rgb(234, 238, 242)','rgb(209, 217, 224)','rgb(89, 99, 110)','rgb(9, 105, 218)','rgb(26, 127, 55)','rgb(255, 255, 255)','rgb(221, 244, 255)','rgb(9, 105, 218)','rgb(26, 127, 55)','rgb(207, 34, 46)','rgb(154, 103, 0)']
+      :['rgb(21, 27, 35)','rgb(240, 246, 252)','rgb(33, 40, 48)','rgb(61, 68, 77)','rgb(145, 152, 161)','rgb(68, 147, 248)','rgb(35, 134, 54)','rgb(255, 255, 255)','rgb(19, 45, 77)','rgb(121, 192, 255)','rgb(63, 185, 80)','rgb(248, 81, 73)','rgb(227, 179, 65)']);
+    const themeColors=await page.evaluate(()=>{
+      const style=s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor];};
+      return {frame:style('.topbar'),matrixHeader:style('#chart thead th'),field:style('#query'),button:style('#quizOpen'),meta:document.querySelector('meta[name="theme-color"]').content};
+    });
+    const frame=theme==='light'?'rgb(246, 248, 250)':'rgb(21, 27, 35)';
+    const ink=theme==='light'?'rgb(31, 35, 40)':'rgb(240, 246, 252)';
+    const edge=theme==='light'?'rgb(209, 217, 224)':'rgb(61, 68, 77)';
+    expect(themeColors.frame[0]).toBe(frame);
+    expect(themeColors.matrixHeader).toEqual([frame,ink,edge]);
+    expect(themeColors.field).toEqual([frame,ink,edge]);
+    expect(themeColors.button).toEqual([frame,ink,edge]);
+    expect(themeColors.meta).toBe(theme==='light'?'#f6f8fa':'#151b23');
     const opener=page.locator('#quizOpen');
     const contrast=await opener.evaluate(button=>{
       const style=getComputedStyle(button);
@@ -60,6 +72,10 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
     await syllable.click();
     await page.locator('#toneGrid button[data-tone="3"]').click();
     await expect(page.locator('#toneGrid button[data-tone="3"]')).toHaveAttribute('aria-pressed','true');
+    // Moving away removes hover paint; distinguish the steady selected state.
+    await page.mouse.move(0,0);
+    const selectedColors=await page.locator('#toneGrid button[aria-pressed="true"]').evaluate(el=>{const c=getComputedStyle(el);return [c.backgroundColor,c.color];});
+    expect(selectedColors).toEqual(theme==='light'?['rgb(221, 244, 255)','rgb(9, 105, 218)']:['rgb(19, 45, 77)','rgb(121, 192, 255)']);
     const geometry=await page.evaluate(()=>{
       const player=document.querySelector('#player');
       const button=document.querySelector('#toneGrid button[aria-pressed="true"]');
