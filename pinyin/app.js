@@ -1,4 +1,4 @@
-/* pvt-release:ui-153 */
+/* pvt-release:ui-154 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;

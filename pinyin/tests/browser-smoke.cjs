@@ -186,7 +186,7 @@ async function main(){
     checkRole(styles.quiz,'exam','quiz entry',false,'999px');
     assert.notEqual(styles.listen[2],styles.settings[2],'primary action contrasts with secondary controls');
     assert.equal(styles.settings[0],styles.quiz[0],'secondary controls share a neutral surface');
-    assert.deepEqual(styles.tile.slice(0,4),['rgb(0, 0, 0)','rgb(176, 176, 176)','rgb(85, 85, 85)','1px'],'ordinary syllable uses a charcoal surface');
+    assert.deepEqual(styles.tile.slice(0,4),['rgb(0, 0, 0)','rgb(236, 236, 236)','rgb(85, 85, 85)','1px'],'ordinary syllable uses a charcoal surface');
     assert.deepEqual(styles.select.slice(0,3),["rgb(48, 48, 48)","rgb(236, 236, 236)","rgb(66, 66, 66)"],'neutral view selector');
     assert.equal(styles.search[0],'rgb(48, 48, 48)','neutral dark search');
     const fieldFeedback=await evaluate(async()=>{
@@ -235,7 +235,7 @@ async function main(){
       try{return {accent:root.getPropertyValue('--accent').trim(),star:root.getPropertyValue('--star').trim(),correct:getComputedStyle(correct).color,wrong:getComputedStyle(wrong).color,quiz:getComputedStyle(document.querySelector('#quizOpen')).color};}
       finally{host.remove()}
     });
-    assert.deepEqual(semanticColors,{accent:'#b0b0b0',star:'#dfbd70',correct:'rgb(157, 198, 173)',wrong:'rgb(223, 163, 157)',quiz:'rgb(236, 236, 236)'},'blue actions, yellow saved state, green success, red error');
+    assert.deepEqual(semanticColors,{accent:'#ececec',star:'#dfbd70',correct:'rgb(157, 198, 173)',wrong:'rgb(223, 163, 157)',quiz:'rgb(236, 236, 236)'},'blue actions, yellow saved state, green success, red error');
     // Exercise the delegated click feedback without opening dialogs or playing audio.
     const testFunctionPulse=async()=>evaluate(()=>{
       const a=document.querySelector('#settingsToggle'),b=document.querySelector('#quizOpen'),disabled=document.querySelector('#playControl');
@@ -371,7 +371,7 @@ async function main(){
       const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
       return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,caption:document.querySelector('#workspaceListGroup').textContent};
     });
-    assert(activeFilter.active==='true'&&activeFilter.fill==='rgb(32, 32, 32)'&&activeFilter.ink==='rgb(176, 176, 176)'&&activeFilter.edge==='rgb(128, 128, 128)'&&/^m \(\d+\)$/.test(activeFilter.caption),'active combined tab displays blue selection and group count');
+    assert(activeFilter.active==='true'&&activeFilter.fill==='rgb(32, 32, 32)'&&activeFilter.ink==='rgb(236, 236, 236)'&&activeFilter.edge==='rgb(128, 128, 128)'&&/^m \(\d+\)$/.test(activeFilter.caption),'active combined tab displays blue selection and group count');
     assert(await evaluate(()=>{const s=document.querySelector('#groupJump');return s.closest('#workspaceListTab')&&s.value==='m'&&!s.hidden&&!s.disabled&&s.options[0].textContent==='Tất cả thanh mẫu'&&document.querySelector('#player').hidden}),'filter belongs to list toolbar; selected group retained, no automatic playback');
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false});
     await until(()=>evaluate(()=>!matchMedia('(max-width:760px), (max-width:1000px) and (pointer:coarse)').matches),'desktop viewport entered');
@@ -437,7 +437,7 @@ async function main(){
         return {info,success,error,warning,emptyQuiet,hidden,live:node.getAttribute('aria-live')==='polite'&&node.getAttribute('aria-atomic')==='true'&&empty.getAttribute('role')==='status'};
       }finally{node.textContent=old.text;node.hidden=old.hidden;node.className=old.cls}
     });
-    const noticePalette={info:['rgb(32, 32, 32)','rgb(176, 176, 176)','rgb(176, 176, 176)'],success:['rgb(42, 56, 48)','rgb(157, 198, 173)','rgb(112, 155, 128)'],error:['rgb(61, 47, 49)','rgb(223, 163, 157)','rgb(187, 129, 125)'],warning:['rgb(57, 51, 40)','rgb(222, 197, 136)','rgb(179, 156, 103)']};
+    const noticePalette={info:['rgb(32, 32, 32)','rgb(236, 236, 236)','rgb(236, 236, 236)'],success:['rgb(42, 56, 48)','rgb(157, 198, 173)','rgb(112, 155, 128)'],error:['rgb(61, 47, 49)','rgb(223, 163, 157)','rgb(187, 129, 125)'],warning:['rgb(57, 51, 40)','rgb(222, 197, 136)','rgb(179, 156, 103)']};
     for(const [kind,colors] of Object.entries(noticePalette)){
       const n=noticeStyles[kind];
       assert.deepEqual([n.fill,n.ink,n.edge],colors,'notice palette '+kind);
@@ -481,7 +481,7 @@ async function main(){
       const f=document.querySelector('#groupJump');f.blur();const c=getComputedStyle(document.querySelector('#workspaceListTab'));
       return {active:f.dataset.filtered,fill:c.backgroundColor,ink:c.color,edge:c.borderTopColor,captionHidden:document.querySelector('#workspaceListGroup').hidden};
     });
-    assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(32, 32, 32)',ink:'rgb(176, 176, 176)',edge:'rgb(85, 85, 85)',captionHidden:true},'all groups retain active list tab without group caption');
+    assert.deepEqual(clearedFilter,{active:'false',fill:'rgb(32, 32, 32)',ink:'rgb(236, 236, 236)',edge:'rgb(85, 85, 85)',captionHidden:true},'all groups retain active list tab without group caption');
     await evaluate(()=>{const q=document.querySelector('#query');q.value='ＭＡ ３';q.dispatchEvent(new Event('input',{bubbles:true}))});
     assert(await evaluate(()=>document.querySelector('#player').hidden),'typing alone does not select');
     const pastedSearch=await evaluate(()=>{
@@ -530,8 +530,8 @@ async function main(){
     });
     assert.deepEqual(retainedTones,{same:true,focus:true,label:'nǐ',aria:'Nghe nǐ (thanh 3)'},'switching syllables preserves four tone controls, focus and labels');
     const selectedStyles=await evaluate(()=>['#mobileMatches .selected','#toneGrid button[aria-pressed="true"]'].map(s=>{const c=getComputedStyle(document.querySelector(s));return [c.backgroundColor,c.color,c.borderTopColor]}));
-    assert.deepEqual(selectedStyles[0],['rgb(32, 32, 32)','rgb(176, 176, 176)','rgb(128, 128, 128)'],'list selection uses dark blue');
-    assert.deepEqual(selectedStyles[1],['rgb(32, 32, 32)','rgb(176, 176, 176)','rgb(128, 128, 128)'],'tone selection uses dark blue');
+    assert.deepEqual(selectedStyles[0],['rgb(32, 32, 32)','rgb(236, 236, 236)','rgb(128, 128, 128)'],'list selection uses dark blue');
+    assert.deepEqual(selectedStyles[1],['rgb(32, 32, 32)','rgb(236, 236, 236)','rgb(128, 128, 128)'],'tone selection uses dark blue');
     assert(await evaluate(()=>getComputedStyle(document.querySelector('#toneGrid button[aria-pressed="true"]')).transitionDuration==='0s'),'tone label respects reduced motion');
     const playerStyles=await evaluate(()=>['#playControl'].map(s=>{const el=document.querySelector(s);if(!el)return null;const c=getComputedStyle(el);return [c.backgroundColor,c.color,c.borderTopColor,c.borderTopWidth,c.borderRadius,c.boxShadow]}).filter(Boolean));
     playerStyles.forEach(s=>checkRole(s,'listen','player control',false,'999px'));
@@ -660,7 +660,7 @@ async function main(){
     assert.deepEqual(await evaluate(()=>{
       const c=getComputedStyle(document.querySelector('#mobileMatches button[data-key="ma:3"]'));
       return [c.backgroundColor,c.color,c.borderTopColor];
-    }),['rgb(32, 32, 32)','rgb(176, 176, 176)','rgb(128, 128, 128)'],'saved review selection matches blue tone palette');
+    }),['rgb(32, 32, 32)','rgb(236, 236, 236)','rgb(128, 128, 128)'],'saved review selection matches blue tone palette');
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
     assert(await evaluate(()=>{
       const b=document.querySelector('#mobileMatches button[data-key="ma:3"]');b.click();
@@ -725,7 +725,7 @@ async function main(){
           cell.className=state;
           return {fill:fill(cell),matches:fill(cell)===fill(button)};
         });
-        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(128, 128, 128)'),selectedInk=selected.color==='rgb(176, 176, 176)',reducedMotion=selected.transitionDuration==='0s',noDoubleBorder=selected.borderTopWidth==='0px';
+        const selected=getComputedStyle(button),selectedEdge=selected.boxShadow.includes('rgb(128, 128, 128)'),selectedInk=selected.color==='rgb(236, 236, 236)',reducedMotion=selected.transitionDuration==='0s',noDoubleBorder=selected.borderTopWidth==='0px';
         return {striped,blanks,initialColors,finalColors,states,selectedEdge,selectedInk,reducedMotion,noDoubleBorder};
       }finally{cell.className=original}
     });
