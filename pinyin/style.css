@@ -1454,3 +1454,25 @@ button:active:not(:disabled) { filter: brightness(.93); }
     }
   }
 }
+
+/* UI-189: neutral matrix and list tiles; preserve search and selection cues. */
+@media screen and (forced-colors:none) {
+  :root[data-theme] #chart {--grid-line:var(--line);}
+  :root[data-theme] #chart :is(thead th,tbody th) {
+    background:var(--paper);
+    color:var(--ink);
+  }
+  :root[data-theme] #chart td:not(.selected):not(.hit):not(.dim) .syllable,
+  :root[data-theme] .mobile-syllable:not(.selected):not(.search-target) {
+    color:var(--ink);
+    font-weight:500;
+  }
+  :root[data-theme] .mobile-syllable {border-radius:12px;}
+  @media (hover:hover) and (pointer:fine) {
+    :root[data-theme] #chart td:not(.selected):not(.dim):not(.hit) .syllable:hover:not(:disabled):not(:active),
+    :root[data-theme] .mobile-syllable:not(.selected):not(.search-target):hover:not(:disabled):not(:active) {
+      background:var(--ui-hover);
+      color:var(--ink);
+    }
+  }
+}
