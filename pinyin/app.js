@@ -1,4 +1,4 @@
-/* pvt-release:ui-164 */
+/* pvt-release:ui-165 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -1545,7 +1545,7 @@ async function play(seq,kind='single'){
       }
       updatePlaybackButtons();
       if(!ok)status('Bỏ qua '+mark(syllable,t)+' vì không phát được âm thanh.',true);
-      if(i<seq.length-1)await sleep(320);
+      if(i<seq.length-1)await sleep(Number(document.getElementById('comfortPause')?.value)||320);
     }
     if(live(s)&&kind!=='single'){
       if(s.failed)status('Kết thúc lượt luyện: đã nghe '+s.completed+'/'+s.total+', không phát được '+s.failed+' lượt.',true);
@@ -1929,7 +1929,5 @@ if(initialSettingsScreen.open)setSettingsOpen(true);
 // The worker owns caching. No duplicate app-shell downloads or download panel.
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 
-/* Local display preference, independent of learning progress. */
-(()=>{const slider=document.getElementById('comfortInk'),output=document.getElementById('comfortValue'),reset=document.getElementById('comfortReset');if(!slider||!output||!reset)return;const key='pvt-pinyin-comfort-ink-v1';function apply(value,save){const n=Math.max(50,Math.min(90,Math.round(Number(value)||70)));const c=Math.round(n*255/100);slider.value=String(n);output.textContent=n+'%';document.documentElement.style.setProperty('--reading-ink','rgb('+c+','+c+','+c+')');if(save)try{localStorage.setItem(key,String(n));}catch{}}let initial=70;try{initial=localStorage.getItem(key)||70;}catch{}apply(initial,false);slider.addEventListener('input',()=>apply(slider.value,true));reset.addEventListener('click',()=>apply(70,true));})();
-
-(()=>{const grid=document.getElementById('comfortGrid'),size=document.getElementById('comfortSize'),reset=document.getElementById('comfortReset');if(!grid||!size||!reset)return;const root=document.documentElement;for(const [el,key,attr,def] of [[grid,'pvt-pinyin-grid-v1','comfortGrid','soft'],[size,'pvt-pinyin-size-v1','comfortSize','normal']]){function apply(value,save){el.value=[...el.options].some(o=>o.value===value)?value:def;root.dataset[attr]=el.value;if(save)try{localStorage.setItem(key,el.value)}catch{}}let initial=def;try{initial=localStorage.getItem(key)||def}catch{}apply(initial,false);el.addEventListener('change',()=>apply(el.value,true));reset.addEventListener('click',()=>apply(def,true));}})();
+/* Device-local comfort settings; preserve existing storage keys. */
+(()=>{const root=document.documentElement,reset=document.getElementById('comfortReset');const prefs=[['comfortInk','pvt-pinyin-comfort-ink-v1','70'],['comfortGrid','pvt-pinyin-grid-v1','soft'],['comfortSize','pvt-pinyin-size-v1','normal'],['comfortDensity','pvt-pinyin-density-v1','normal'],['comfortPause','pvt-pinyin-pause-v1','320']];for(const [id,key,def] of prefs){const el=document.getElementById(id);if(!el)continue;function apply(raw,save){let value;if(id==='comfortInk'){value=String(Math.max(50,Math.min(90,Math.round(Number(raw)||70))));const c=Math.round(Number(value)*255/100);root.style.setProperty('--reading-ink','rgb('+c+','+c+','+c+')');document.getElementById('comfortValue').textContent=value+'%';}else{value=[...el.options].some(o=>o.value===raw)?raw:def;root.dataset[id]=value;}el.value=value;if(save)try{localStorage.setItem(key,value)}catch{}}let initial=def;try{initial=localStorage.getItem(key)||def}catch{}apply(initial,false);el.addEventListener(id==='comfortInk'?'input':'change',()=>apply(el.value,true));if(id!=='comfortPause')reset?.addEventListener('click',()=>apply(def,true));}})();
