@@ -1,4 +1,4 @@
-/* pvt-release:ui-174 */
+/* pvt-release:ui-175 */
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
@@ -493,7 +493,7 @@ function confirmAndRestoreBackup(doc){
 function setBackupBusy(busy){
   backupBusy=busy;
   transferController?.setBusy(busy);
-  for(const id of ['settingsClose','print','source','speed'])$(id).disabled=busy;
+  for(const id of ['settingsClose','print','source','speed','comfortPause']){const control=$(id);if(control)control.disabled=busy;}
   $('practiceOrderMode').disabled=busy||session?.kind==='group';
   if(!busy){
     // Storage events are deferred while a transfer owns the workspace.
@@ -1545,7 +1545,7 @@ async function play(seq,kind='single'){
       }
       updatePlaybackButtons();
       if(!ok)status('Bỏ qua '+mark(syllable,t)+' vì không phát được âm thanh.',true);
-      if(i<seq.length-1)await sleep(Number($('comfortPause')?.value)||320);
+      if(i<seq.length-1){const delay=Number($('comfortPause')?.value);await sleep([320,700,1200,2000].includes(delay)?delay:320);}
     }
     if(live(s)&&kind!=='single'){
       if(s.failed)status('Kết thúc lượt luyện: đã nghe '+s.completed+'/'+s.total+', không phát được '+s.failed+' lượt.',true);
