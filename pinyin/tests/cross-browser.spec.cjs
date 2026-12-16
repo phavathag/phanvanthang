@@ -82,6 +82,13 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
     expect(geometry.map(x=>[x.visibility,x.animation,x.duration])).toEqual([
       ['hidden','none','0s'],['visible','tone-speaker-waves','0.9s'],['visible','none','0s']
     ]);
+    if(width>=640&&width<=1000&&height<=500&&width>height){
+      await expect(opener).toBeVisible();
+      await opener.click({timeout:5000});
+      await expect(page.locator('#quizDialog')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(page.locator('#quizDialog')).not.toBeVisible();
+    }
     expect(errors).toEqual([]);
   });
 }
