@@ -17,6 +17,20 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
     expect(await page.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor)).toBe(theme==='light'?'rgb(255, 255, 255)':'rgb(33, 33, 33)');
     await expect(page.locator('#chart button[data-s]')).toHaveCount(411);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    const palette=await page.evaluate(()=>{
+      const probe=document.createElement('span');
+      document.body.append(probe);
+      const resolve=name=>{
+        probe.style.color='var('+name+')';
+        return getComputedStyle(probe).color;
+      };
+      const values=['--ui-button','--ui-button-text','--ui-hover','--ui-press','--ui-disabled-text','--focus-ring'].map(resolve);
+      probe.remove();
+      return values;
+    });
+    expect(palette).toEqual(theme==='light'
+      ?['rgb(255, 255, 255)','rgb(13, 13, 13)','rgb(244, 244, 244)','rgb(229, 229, 229)','rgb(103, 103, 103)','rgb(37, 99, 235)']
+      :['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(48, 48, 48)','rgb(66, 66, 66)','rgb(180, 180, 180)','rgb(153, 195, 255)']);
     const opener=page.locator('#quizOpen');
     const contrast=await opener.evaluate(button=>{
       const style=getComputedStyle(button);
