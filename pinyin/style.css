@@ -981,7 +981,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .topbar,.footer { box-shadow:none; }
 }
 
-/* Material-inspired workspace: shape and typography only; preserve hit areas. */
+/* Material-inspired workspace: compact spacing, shape and typography; preserve hit areas. */
 @media screen and (forced-colors:none) {
   .workspace-top .explore-panel,.workspace-top .study-stage,.workspace-top .action-panel,.chart-card,.settings-card { border-radius:20px; }
   .search,.view-select,.play-scope,.settings-toggle,.chart-toolbar .quiz-open,.workspace-top .actions button { border-radius:999px; }
@@ -996,4 +996,12 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (max-width:760px) and (forced-colors:none) {
   .workspace-top .player { border-radius:18px; }
   .workspace-top .study-stage,.workspace-top .action-panel { border-radius:0; }
+}
+
+@media screen and (min-width:1100px) and (min-height:501px) {
+  .workspace-shell { gap:8px; }
+  body.has-selection .workspace-top { gap:8px; }
+  .workspace-top .player { gap:8px; }
+  .workspace-top .study-stage,.workspace-top .action-panel { padding:12px; gap:8px; }
+  .workspace-shell .chart-toolbar { padding:6px 12px; }
 }
