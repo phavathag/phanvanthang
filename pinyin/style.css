@@ -1323,7 +1323,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   --field-fill:#f4f4f4;--field-active:#fff;--field-border:#d9d9d9;--field-hover:#b4b4b4;--field-focus:var(--focus-ring);--field-ink:var(--ink);caret-color:var(--ink);
  }
  :root:not([data-theme="dark"]) :is(.function-button,.settings-toggle,.settings-back,.clear,.print,#quizOpen,#settingsToggle,#settingsClose,#print,#transferGenerate,#transferCopy,#transferImport:disabled) {
-  --button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#d9d9d9;--button-base:#d9d9d9;--button-hover:#f4f4f4;--button-press:#e5e5e5;color:#0d0d0d;
+  --button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#d9d9d9;--button-base:#d9d9d9;--button-hover:#f4f4f4;--button-press:#e5e5e5;color:var(--button-ink);
  }
  :root:not([data-theme="dark"]) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport:not(:disabled)) {
   --button-fill:#0d0d0d;--button-ink:#fff;--button-edge:#0d0d0d;--button-hover:#333;--button-press:#424242;color:#fff;
@@ -1338,12 +1338,12 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root:not([data-theme="dark"]) .workspace-shell .chart-toolbar .workspace-tab {background:#fff;color:#676767;}
  :root:not([data-theme="dark"]) .workspace-shell .chart-toolbar :is(.workspace-tab[aria-pressed="true"],.workspace-list-control[data-active="true"]) {background:#f4f4f4;color:#0d0d0d;border-color:#e5e5e5;}
  :root:not([data-theme="dark"]) .workspace-list-control #groupJump option {background:#fff;color:#0d0d0d;}
- :root:not([data-theme="dark"]) .group-title::after {background:#e5e5e5;}
+ :root:not([data-theme="dark"]) .group-title::after {background:var(--line);}
  :root:not([data-theme="dark"]) #quizDialog {background:#fff;border-color:#e5e5e5;color:#0d0d0d;}
  :root:not([data-theme="dark"]) #quizDialog::backdrop {background:rgba(0,0,0,.45);}
  :root:not([data-theme="dark"]) #quizDialog :is(#quizNext,#quizSaveMissed):disabled {--button-fill:#eee;--button-edge:#ddd;color:#676767;}
- :root:not([data-theme="dark"]) #quizTitle {color:#0d0d0d;}
- :root:not([data-theme="dark"]) #quizDialog :is(#quizClose,#quizListen,.quiz-answers button:not(.quiz-correct):not(.quiz-wrong)) {--button-fill:#fff;--button-edge:#d9d9d9;--button-hover:#f4f4f4;--button-press:#e5e5e5;--button-ink:#0d0d0d;color:#0d0d0d;}
+ :root:not([data-theme="dark"]) #quizTitle {color:var(--ink);}
+ :root:not([data-theme="dark"]) #quizDialog :is(#quizClose,#quizListen,.quiz-answers button:not(.quiz-correct):not(.quiz-wrong)) {--button-fill:#fff;--button-edge:#d9d9d9;--button-hover:#f4f4f4;--button-press:#e5e5e5;--button-ink:#0d0d0d;color:var(--button-ink);}
  :root:not([data-theme="dark"]) #quizDialog .quiz-answers .quiz-correct {background:var(--green-fill);border-color:var(--green-edge);color:var(--green);}
  :root:not([data-theme="dark"]) #quizDialog .quiz-answers .quiz-wrong {background:var(--red-fill);border-color:var(--red-edge);color:var(--red);}
  :root:not([data-theme="dark"]) :is(.status,#quizFeedback,#empty) {--notice-fill:#f4f4f4;--notice-ink:#676767;--notice-edge:#b4b4b4;border-color:#e5e5e5;}
@@ -1351,10 +1351,10 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root:not([data-theme="dark"]) :is(.status.error,#quizQuestion:has(.quiz-wrong) #quizFeedback) {--notice-ink:var(--red);--notice-edge:var(--red-edge);}
  :root:not([data-theme="dark"]) :is(.status.warning,#empty) {--notice-ink:var(--yellow);--notice-edge:var(--yellow-edge);}
  :root:not([data-theme="dark"]) :is(button,input,select,textarea,summary,a):focus-visible {outline-color:var(--focus-ring);}
- :root:not([data-theme="dark"]) :is(button,input,select,textarea):disabled {color:#777;}
+ :root:not([data-theme="dark"])  :is(button,input,select,textarea):disabled {color:var(--control-disabled);}
  @media (hover:hover) and (pointer:fine) {
   :root:not([data-theme="dark"]) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),.workspace-tab,.nav,.clear):hover:not(:disabled):not(:active) {background:var(--button-hover,#f4f4f4);color:var(--button-ink,#0d0d0d);}
-  :root:not([data-theme="dark"]) :is(#chart td:not(.selected):not(.dim) .syllable,.mobile-syllable:not(.selected)):hover:not(:disabled) {background:#f4f4f4;color:#0d0d0d;}
+  :root:not([data-theme="dark"]) :is(#chart td:not(.selected):not(.dim) .syllable,.mobile-syllable:not(.selected)):hover:not(:disabled) {background:var(--ui-hover);color:var(--ink);}
   :root:not([data-theme="dark"]) :is(#query,#playScope,#viewSelect,.settings-fields select,.transfer-code):hover:not(:focus):not(:disabled) {background-color:#eee;}
  }
 }
