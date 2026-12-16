@@ -1051,7 +1051,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen and (forced-colors:none) {
  :root {--ink:#ececec;--muted:#b4b4b4;--dim-ink:#9b9b9b;--workspace:#000;--frame:#000;--paper:#000;--tab-track:#000;--tile:#000;--tile-alt:#000;--tile-empty:#000;--tile-dim:#000;--sky:#000;--leaf:#000;--explore:#000;--input-surface:#000;--header:#171717;--row-header:#171717;--header-ink:#a8c7fa;--line:#333333;--grid-line:#333333;--control-edge:#555555;--blue:#ececec;--blue-edge:#555555;--blue-fill:#202020;--blue-hover:#212121;--blue-press:#292929;--learning-fill:#252525;--learning-hover:#212121;--learning-press:#292929;--learning-ink:#ececec;--learning-edge:#555555;--learning-edge-active:#707070;}
  #query,#playScope,#viewSelect,.settings-fields select,.transfer-code {--field-fill:#303030;--field-ink:#ececec;--field-border:#424242;--field-hover:#565656;--field-focus:#909090;--field-active:#303030;--field-ring:transparent;caret-color:#ececec;}
- .search-wrap .search-icon {--field-focus:#909090;}
+ .search-wrap .search-icon {--field-focus:var(--focus-ring,#909090);}
 
  .transfer-code[readonly] {background-color:#303030;}
  .function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#print,#settingsClose,#quizDialog #quizClose,#quizOpen,#transferGenerate,#transferCopy,#transferImport:disabled {--button-fill:#212121;--button-ink:#ececec;--button-edge:#424242;--button-base:#424242;--button-hover:#303030;--button-press:#383838;}
