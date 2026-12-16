@@ -234,7 +234,7 @@ async function main(){
       try{return {accent:root.getPropertyValue('--accent').trim(),star:root.getPropertyValue('--star').trim(),correct:getComputedStyle(correct).color,wrong:getComputedStyle(wrong).color,quiz:getComputedStyle(document.querySelector('#quizOpen')).color};}
       finally{host.remove()}
     });
-    assert.deepEqual(semanticColors,{accent:'#8ab4f8',star:'#fbbc04',correct:'rgb(129, 201, 149)',wrong:'rgb(242, 139, 130)',quiz:'rgb(129, 201, 149)'},'blue actions, yellow saved state, green success, red error');
+    assert.deepEqual(semanticColors,{accent:'#8ab4f8',star:'#fbbc04',correct:'rgb(129, 201, 149)',wrong:'rgb(242, 139, 130)',quiz:'rgb(138, 180, 248)'},'blue actions, yellow saved state, green success, red error');
     // Exercise the delegated click feedback without opening dialogs or playing audio.
     const testFunctionPulse=async()=>evaluate(()=>{
       const a=document.querySelector('#settingsToggle'),b=document.querySelector('#quizOpen'),disabled=document.querySelector('#playControl');
