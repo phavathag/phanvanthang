@@ -1386,13 +1386,13 @@ button:active:not(:disabled) { filter: brightness(.93); }
 
  /* UI-187: shared neutral control palette; semantic learning feedback remains distinct. */
  :root {
-  --ui-button: #fff; --ui-button-text:#0d0d0d; --ui-hover:#f4f4f4; --ui-press:#e5e5e5;
-  --ui-border:var(--ui-press); --ui-field:var(--ui-hover); --ui-disabled:#ededed; --ui-disabled-text:#676767;
+  --ui-button:var(--paper); --ui-button-text:var(--ink); --ui-hover:var(--tab-track); --ui-press:var(--line);
+  --ui-border:var(--ui-press); --ui-field:var(--ui-hover); --ui-disabled:#ededed; --ui-disabled-text:var(--muted);
   --ui-primary:var(--ui-button-text); --ui-primary-text:var(--ui-button); --ui-primary-hover:#333; --ui-primary-press:#424242;
  }
  :root[data-theme="dark"] {
-  --ui-button:#212121; --ui-button-text:#ececec; --ui-hover:#303030; --ui-press:#424242;
-  --ui-disabled:#383838; --ui-disabled-text:#b4b4b4;
+  --ui-hover:var(--input-surface);
+  --ui-disabled:#383838; 
   --ui-primary:#fff; --ui-primary-text:#0d0d0d; --ui-primary-hover:#e5e5e5; --ui-primary-press:#d4d4d4;
  }
  :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy,#quizDialog #quizListen) {
