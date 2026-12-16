@@ -560,20 +560,20 @@ button:active:not(:disabled) { filter: brightness(.93); }
 @media screen {
   :root {
     color-scheme:dark;
-    --ink:#e4dfe9; --muted:#bfb6ca; --dim-ink:#a69db3;
-    --workspace:#211f26; --frame:#26232c; --paper:#2b2831; --tab-track:#24212a;
-    --tile:#35313d; --tile-alt:#302d37; --tile-empty:#28252e; --tile-dim:#2b2831;
-    --line:#443e4e; --grid-line:#3e3947; --control-edge:#81788e;
-    --blue:#b9b0e8; --blue-edge:#a398cf; --blue-fill:#423a59; --blue-hover:#393345; --blue-press:#4a4064;
-    --green:#81c995; --green-edge:#579d70; --green-fill:#2c4038; --green-hover:#294635; --green-press:#294b38;
-    --yellow:#fdd663; --yellow-edge:#c9a442; --yellow-fill:#40392d; --yellow-hover:#453822; --yellow-press:#55442a;
-    --red:#f28b82; --red-edge:#da7771; --red-fill:#423238;
+    --ink:#e8eaed; --muted:#bdc1c6; --dim-ink:#9aa0a6;
+    --workspace:#202124; --frame:#202124; --paper:#292a2d; --tab-track:#202124;
+    --tile:#303134; --tile-alt:#292a2d; --tile-empty:#252629; --tile-dim:#292a2d;
+    --line:#3c4043; --grid-line:#3c4043; --control-edge:#80868b;
+    --blue:#8ab4f8; --blue-edge:#739ce0; --blue-fill:#283b55; --blue-hover:#303134; --blue-press:#344a66;
+    --green:#81c995; --green-edge:#579d70; --green-fill:#263b30; --green-hover:#294635; --green-press:#294b38;
+    --yellow:#fdd663; --yellow-edge:#c9a442; --yellow-fill:#3c3424; --yellow-hover:#453822; --yellow-press:#55442a;
+    --red:#f28b82; --red-edge:#da7771; --red-fill:#402c2e;
     --accent:var(--blue); --accent-dark:var(--blue);
     --learning-fill:var(--blue-fill); --learning-hover:var(--blue-hover); --learning-press:var(--blue-press);
-    --learning-ink:var(--blue); --learning-edge:var(--blue); --learning-edge-active:#d4c9fa;
-    --sky:#2b2831; --leaf:#2b2831; --star:#fbbc04; --star-edge:var(--yellow-edge);
-    --header:#393345; --row-header:#34323d; --header-ink:var(--blue); --pale:var(--leaf);
-    --stage:var(--sky); --explore:#2b2831; --input-surface:#28252e;
+    --learning-ink:var(--blue); --learning-edge:var(--blue); --learning-edge-active:#aecbfa;
+    --sky:#292a2d; --leaf:#292a2d; --star:#fbbc04; --star-edge:var(--yellow-edge);
+    --header:#303134; --row-header:#303134; --header-ink:var(--blue); --pale:var(--leaf);
+    --stage:var(--sky); --explore:#292a2d; --input-surface:#252629;
     --surface-shadow:0 3px 16px #00000018;
     color:var(--ink);background:var(--workspace);
   }
