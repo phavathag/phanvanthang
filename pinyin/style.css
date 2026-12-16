@@ -1,4 +1,4 @@
-/* pvt-release:ui-186 */
+/* pvt-release:ui-187 */
 :root {
   --ui-touch-target:44px;
   --ui-gap:8px;
@@ -1384,7 +1384,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
  :root[data-theme="dark"] .group-title::after {background:var(--line);}
  :root[data-theme="dark"] #quizDialog :is(#quizNext,#quizSaveMissed):not(:disabled) {--button-fill:#fff;--button-ink:#0d0d0d;--button-edge:#fff;--button-hover:#e5e5e5;--button-press:#d4d4d4;color:#0d0d0d;}
 
- /* UI-186: shared neutral control palette; semantic learning feedback remains distinct. */
+ /* UI-187: shared neutral control palette; semantic learning feedback remains distinct. */
  :root {
   --ui-button: #fff; --ui-button-text:#0d0d0d; --ui-hover:#f4f4f4; --ui-press:#e5e5e5;
   --ui-border:var(--ui-press); --ui-field:var(--ui-hover); --ui-disabled:#ededed; --ui-disabled-text:#676767;
@@ -1412,7 +1412,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   :root:is([data-theme="dark"],:not([data-theme="dark"])) :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):hover:not(:disabled):not(:active) {background:var(--ui-primary-hover);color:var(--ui-primary-text);}
  }
 
- /* UI-186: typography and neutral interaction system. */
+ /* UI-187: typography and neutral interaction system. */
  :root {--ui-font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ui-text:14px;--ui-text-large:16px;--ui-caption:13px;--ui-icon:20px;--ui-pill:999px;--ui-dialog-radius:20px;}
  body {font-family:var(--ui-font);}
  :is(button,input,select,textarea) {font-family:inherit;}
