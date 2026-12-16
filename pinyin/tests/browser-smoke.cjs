@@ -739,8 +739,8 @@ async function main(){
       const stripe=new Set(regular.map(fill));
       const striped=stripe.size===1&&stripe.has('rgb(33, 33, 33)');
       const blanks=[...document.querySelectorAll('#chart td.blank')].every(el=>fill(el)==='rgb(33, 33, 33)');
-      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(173, 199, 230)'));
-      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color==='rgb(173, 208, 184)');
+      const initialColors=[...document.querySelectorAll('#chart thead th')].every((el,i)=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color===(i===0?'rgb(180, 180, 180)':'rgb(236, 236, 236)'));
+      const finalColors=[...document.querySelectorAll('#chart tbody th')].every(el=>fill(el)==='rgb(47, 47, 47)'&&getComputedStyle(el).color==='rgb(236, 236, 236)');
       const cell=document.querySelector('#chart td[data-cell="ma"]'),original=cell.className,button=cell.querySelector('.syllable');
       try{
         const states=['','hit','dim','search-target','selected'].map(state=>{
@@ -753,7 +753,7 @@ async function main(){
     });
     assert(matrixPalette.striped&&matrixPalette.blanks&&matrixPalette.initialColors&&matrixPalette.finalColors
       &&matrixPalette.selectedEdge&&matrixPalette.selectedInk&&matrixPalette.reducedMotion&&matrixPalette.noDoubleBorder,
-      'matrix tinted rows, blank cells, colored headers and stable selection: '+JSON.stringify(matrixPalette));
+      'matrix neutral rows, blank cells, neutral headers and stable selection: '+JSON.stringify(matrixPalette));
     assert(matrixPalette.states.every(s=>s.matches)&&matrixPalette.states[0].fill==='rgb(33, 33, 33)','matrix buttons inherit their row surface');
     assert.deepEqual(matrixPalette.states.map(s=>s.fill).slice(1),['rgb(33, 33, 33)','rgb(33, 33, 33)',matrixPalette.states[0].fill,'rgb(48, 59, 73)'],'search, dim and selected matrix surfaces remain distinct');
     await send('Emulation.setEmulatedMedia',{features:[{name:'forced-colors',value:'active'},{name:'prefers-reduced-motion',value:'reduce'}]});
