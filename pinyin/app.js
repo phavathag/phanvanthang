@@ -1887,4 +1887,4 @@ if(initialSettingsScreen.open)setSettingsOpen(true);
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 
 /* Playback interval remains a device-local learning preference. */
-(()=>{const el=document.getElementById('comfortPause');if(!el)return;const key='pvt-pinyin-pause-v1';try{const value=localStorage.getItem(key);if([...el.options].some(o=>o.value===value))el.value=value;}catch{}el.addEventListener('change',()=>{try{localStorage.setItem(key,el.value)}catch{}});})();
+(()=>{const el=document.getElementById('comfortPause');if(!el)return;const key='pvt-pinyin-pause-v1';try{const value=localStorage.getItem(key);if([...el.options].some(o=>o.value===value))el.value=value;}catch{}el.addEventListener('change',()=>{try{if(localStorage.getItem(key)!==el.value)localStorage.setItem(key,el.value)}catch{}});})();
