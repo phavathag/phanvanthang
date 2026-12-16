@@ -1579,9 +1579,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   :root[data-theme] :is(.function-button:not(.quiz-correct):not(.quiz-wrong),#settingsToggle,#settingsClose,#quizOpen,#print,#transferGenerate,#transferCopy) {color:var(--button-ink);}
   :root[data-theme] #quizDialog :is(#quizClose,#quizListen,.quiz-answers button:not(.quiz-correct):not(.quiz-wrong)) {--button-ink:var(--ink);color:var(--button-ink);}
   :root[data-theme] :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):not(:disabled) {color:var(--ui-primary-text);}
-  :root[data-theme] .workspace-top #playControl:disabled,
-  :root[data-theme] #quizDialog :is(#quizNext,#quizSaveMissed):disabled,
-  :root[data-theme] #transferImport:disabled {
+  :root[data-theme] :is(.workspace-top #playControl,#quizDialog #quizNext,#quizDialog #quizSaveMissed,#transferImport):disabled {
     --button-fill:var(--ui-disabled);--button-ink:var(--ui-disabled-text);--button-edge:var(--ui-border);--button-base:var(--ui-border);
     color:var(--ui-disabled-text);
   }
