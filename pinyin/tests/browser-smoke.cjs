@@ -945,7 +945,7 @@ async function main(){
         closeIcon:!!close.querySelector('svg')&&!!close.getAttribute('aria-label'),
         backdrop:getComputedStyle(document.querySelector('#quizDialog'),'::backdrop').backgroundColor};
     });
-    assert.deepEqual(dialogStyles.close,['rgba(0, 0, 0, 0)','rgb(201, 201, 201)','rgba(0, 0, 0, 0)','1px','50%','none'],'icon-only quiz close palette');
+    assert.deepEqual(dialogStyles.close,['rgba(0, 0, 0, 0)','rgb(236, 236, 236)','rgba(0, 0, 0, 0)','1px','50%','none'],'icon-only quiz close palette');
     assert.deepEqual(dialogStyles.listen,['rgb(21, 22, 23)','rgb(236, 236, 236)','rgb(100, 102, 106)','1px','10px','none'],'quiz listen palette');
     assert.deepEqual(dialogStyles.next,['rgb(66, 67, 70)','rgb(180, 180, 180)','rgb(89, 90, 94)','1px','999px','none'],'disabled next palette');
     assert(dialogStyles.closeIcon&&dialogStyles.backdrop==='rgba(0, 0, 0, 0.76)','visible close icon and dark backdrop');
