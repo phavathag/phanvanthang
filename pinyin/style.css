@@ -1503,3 +1503,15 @@ button:active:not(:disabled) { filter: brightness(.93); }
   }
   :root[data-theme] #quizDialog #quizListen {border-radius:var(--ui-pill);font-weight:500;}
 }
+
+/* UI-189: explicitly stretch the size-contained chart in split landscape. */
+@media screen and (min-width:640px) and (max-width:1000px) and (max-height:500px) and (orientation:landscape) {
+  body.has-selection .workspace-shell .chart-card {
+    justify-self:stretch;
+    align-self:stretch;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  body.has-selection .workspace-shell .chart-toolbar {flex-shrink:0;}
+}
