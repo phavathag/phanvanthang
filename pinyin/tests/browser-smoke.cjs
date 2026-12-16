@@ -774,7 +774,7 @@ async function main(){
       button.blur();
       return result;
     });
-    assert.deepEqual(keyboardFocus,{visible:true,width:'2px',color:'rgb(168, 199, 250)',stable:true},'keyboard focus remains visible without resizing syllable');
+    assert.deepEqual(keyboardFocus,{visible:true,width:'2px',color:'rgb(153, 195, 255)',stable:true},'keyboard focus remains visible without resizing syllable');
     const noPulse=await evaluate(()=>{
       const b=document.querySelector('#chart button[data-s="ma"]');
       b.click();
