@@ -2,7 +2,6 @@
 
 'use strict';
 const D=window.PINYIN_DATA,data=D.rows,audioData=window.PINYIN_AUDIO;
-const learningMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const elements=new Map();
 const $=id=>{if(!elements.has(id))elements.set(id,document.getElementById(id));return elements.get(id)};
 // Use the device's local calendar year, including when returning to a cached page.
@@ -800,14 +799,10 @@ function matchesScope(syllable,key,only,saved,requested=null){
 function filterPracticeRows(rows,key,only,saved,requested,initial=''){
   return rows.filter(r=>(only||!initial||r[0]===initial)&&matchesScope(r[2],key,only,saved,requested));
 }
-let favoriteAnimation=null;
-function stopFavoriteAnimation(){
-  if(favoriteAnimation){favoriteAnimation.cancel();favoriteAnimation=null}
-}
 function updateFavoriteControls(){
   const available=practiceOrder.includes(selected)&&allowedTones(selected).includes(tone),key=available?favoriteKey(selected,tone):'',marked=available&&favorites.has(key),toggle=$('favoriteToggle');
   if(toggle.dataset.favoriteKey!==key){
-    stopFavoriteAnimation();
+
     toggle.dataset.favoriteKey=key;
   }
   if(toggle.disabled!==!available)toggle.disabled=!available;
@@ -1085,16 +1080,7 @@ function render(force=false){
   if((force===true||changed||wasFiltering&&!q)&&practiceOrder.includes(selected))revealSyllable(selected);
 }
 
-// A short, user-initiated pulse; never animate automatic playback or change the layout.
-let learningFeedback=null;
-function stopLearningFeedback(){
-  const old=learningFeedback;
-  learningFeedback=null;
-  if(old)for(const animation of old.animations)animation.cancel();
-}
-function animateLearningFeedback(){stopLearningFeedback();}
 function updateDetail(){
-  if(learningFeedback&&(learningFeedback.syllable!==selected||learningFeedback.tone!==tone))stopLearningFeedback();
   const r=byS.get(selected);
   const available=practiceOrder.includes(selected);
   const player=$('player');
@@ -1769,7 +1755,7 @@ settingsScreen.addEventListener('close',()=>{if(!settingsScreen.open){settings.s
 $('groupJump').onchange=()=>{
   const jump=$('groupJump');
   if(!jump.hidden&&!jump.disabled&&view==='list'&&!favoritesOnly){
-    stopLearningFeedback();
+
     requestStudyGroup(jump.value);
   }
 };
@@ -1780,15 +1766,11 @@ $('scroller').addEventListener('click',e=>{
   const b=e.target.closest('button[data-s]');
   if(!b||b.disabled)return;
   const played=b.dataset.savedTone?playPracticeItem(practiceItemByKey.get(b.dataset.key)):playSyllable(b.dataset.s);
-  if(played&&selected===b.dataset.s){
-    const target=b.classList.contains('syllable')?b:listButtons.get(b.dataset.key);
-    animateLearningFeedback(target,'syllable');
-  }else if(played)stopLearningFeedback();
   if(played&&compactScreen.matches&&document.activeElement===$('query'))$('query').blur();
 });
 toneGrid.addEventListener('click',e=>{
   const b=e.target.closest('[data-tone]');
-  if(b&&!b.disabled&&selectTone(Number(b.dataset.tone)))animateLearningFeedback(b,'tone');
+  if(b&&!b.disabled)selectTone(Number(b.dataset.tone));
 });
 $('playScope').onchange=()=>{
   const generation=activeRestoreId;
@@ -1798,7 +1780,7 @@ $('playScope').onchange=()=>{
   else if(!saved)status('Chưa lưu được phạm vi phát trên thiết bị.',true);
 };
 $('playControl').onclick=togglePlayback;
-$('quizOpen').onclick=()=>{stopLearningFeedback();startToneQuiz()};
+$('quizOpen').onclick=()=>startToneQuiz();
 $('quizListen').onclick=playQuizQuestion;
 $('quizAnswers').addEventListener('click',e=>{const b=e.target.closest('button[data-answer]');if(b&&!b.disabled)answerToneQuiz(Number(b.dataset.answer))});
 $('quizNext').onclick=nextToneQuiz;
@@ -1814,34 +1796,25 @@ quizDialog.addEventListener('close',()=>{
   if(!quizDialog.open){endToneQuiz();scheduleWorkspaceSave()}
 });
 quizDialog.addEventListener('cancel',e=>{e.preventDefault();closeQuizDialog()});
-$('favoriteToggle').onclick=()=>{stopFavoriteAnimation();toggleFavorite();};
+$('favoriteToggle').onclick=()=>toggleFavorite();
 $('source').onchange=()=>{cancel();if(settingsSaveNotice('source'))status('Đã đổi giọng đọc.')};
 $('speed').onchange=()=>{session?.clip?.setRate(Number($('speed').value));settingsSaveNotice('speed')};
 $('practiceOrderMode').onchange=()=>settingsSaveNotice('practiceOrder');
 $('query').oninput=e=>{if(!e.isComposing)render()};
 $('query').addEventListener('compositionend',()=>render());
 $('clearQuery').onclick=()=>{$('query').value='';render();$('query').focus()};
-viewSelect.onchange=()=>{stopLearningFeedback();requestStudyView(viewSelect.value)};
+viewSelect.onchange=()=>requestStudyView(viewSelect.value);
 $('workspaceViews').addEventListener('click',e=>{
   const button=e.target.closest('button[data-view]');
   if(!button||button.hidden||button.disabled||!['matrix','list','favorites'].includes(button.dataset.view))return;
   // The visible control requests navigation; updateView owns the backing value.
-  stopLearningFeedback();
+
   requestStudyView(button.dataset.view);
 });
 // Mirror focus for native select pickers without changing values or stored learning state.
 const visualFieldSelector='.search,select.control,.transfer-code';
 document.addEventListener('focusin',e=>{if(e.target.matches?.(visualFieldSelector))e.target.setAttribute('data-field-focused','')});
 document.addEventListener('focusout',e=>{if(e.target.matches?.(visualFieldSelector))e.target.removeAttribute('data-field-focused')});
-function stopAllFeedback(){
-  stopLearningFeedback();
-  stopFavoriteAnimation();
-}
-const onLearningMotionChange=e=>{if(e.matches)stopAllFeedback()};
-
-if(learningMotion.addEventListener)learningMotion.addEventListener('change',onLearningMotionChange);
-else if(learningMotion.addListener)learningMotion.addListener(onLearningMotionChange);
-window.addEventListener('beforeprint',stopAllFeedback);
 $('query').onkeydown=e=>{
   // Safari may report isComposing=false for the Enter that commits an IME candidate.
   if(e.key!=='Enter'||e.isComposing||e.keyCode===229)return;
@@ -1861,7 +1834,6 @@ $('print').onclick=()=>{setSettingsOpen(false);window.print()};
 function suspendStudyPage(){
   if(session?.kind==='quiz')cancel();
   else if(session?.state==='playing')pause();
-  stopAllFeedback();
   flushStudyData();
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendStudyPage()});
