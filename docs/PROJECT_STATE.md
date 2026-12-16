@@ -1,8 +1,12 @@
 # Trạng thái dự án
 
-## Pinyin UI-179 (ứng viên phát hành) · 16/12/2026
+## Pinyin UI-180 (ứng viên phát hành) · 16/12/2026
 
-- Rà soát tìm kiếm, lưu tiến độ, chuyển tab, âm thanh và cache. Tránh ghi lặp tùy chọn khoảng nghỉ; chuẩn hóa MIME và bổ sung kiểm thử chữ hoa/thường. Actions #187 và #190 đạt; PR #10 đã hợp nhất. Đồng bộ sáu tệp shell trong PR #11; kiểm thử bản phát hành còn chờ xác nhận. Chưa nghiệm thu Safari, thiết bị thật hoặc website triển khai.
+- Tăng độ rõ viền focus 2px; kiểm thử khôi phục focus khi đóng Cài đặt và quiz bằng nút hoặc Escape. Bổ sung CSS dự phòng cho dvh và :has(); giải phóng bộ đếm khoảng nghỉ khi hủy phát. PR #12–15 đã hợp nhất; Actions #203, #206, #209 và #213 đạt. Đồng bộ sáu tệp shell UI-180; kiểm thử bản phát hành còn chờ. Chưa nghiệm thu Safari, Firefox, thiết bị thật hoặc website triển khai.
+
+## Pinyin UI-179 (đã hợp nhất) · 16/12/2026
+
+- Rà soát tìm kiếm, lưu tiến độ, chuyển tab, âm thanh và cache. Tránh ghi lặp tùy chọn khoảng nghỉ; chuẩn hóa MIME và bổ sung kiểm thử chữ hoa/thường. Actions #187 và #190 đạt; PR #10 đã hợp nhất. PR #11 đã hợp nhất; Actions #200 đạt. Chưa nghiệm thu Safari, thiết bị thật hoặc website triển khai.
 
 ## Pinyin UI-178 (đã hợp nhất) · 16/12/2026
 
