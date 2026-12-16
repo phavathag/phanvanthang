@@ -181,7 +181,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .practice { margin-bottom: 8px; }
   .controls { gap:6px; margin-bottom:8px; }
   .search { min-height: var(--ui-touch-target); border-radius: 10px; }
-  .clear { top: 0; right: 0; width: 44px; min-height: var(--ui-touch-target); background: transparent; }
+  .clear { top: 0; right: 0; width: var(--ui-touch-target); min-height: var(--ui-touch-target); background: transparent; }
   .label { font-size:var(--type-xs); gap: 3px; }
   .label select { font-size:var(--type-ui); padding: 6px 5px; }
   .print { font-size:var(--type-sm); padding: 6px 9px; }
@@ -207,7 +207,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 }
 @media screen and (max-width:600px) {
   .header-inner { grid-template-columns: 44px minmax(0,1fr) 44px; gap: 4px; }
-  .nav { width: 44px; justify-content: center; font-size:1.4375rem; border-radius: 9px; }
+  .nav { width: var(--ui-touch-target); justify-content: center; font-size:1.4375rem; border-radius: 9px; }
   .nav-text { display: none; }
   h1 { grid-column: 2; font-size: clamp(.875rem,.69rem + 1vw,1.25rem); }
 }
@@ -319,7 +319,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 /* Saved difficult syllables; SVG is embedded in the HTML. */
 /* Keep the 44px hit area, but draw only the star. */
 .favorite-toggle {
-  display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:0;
+  display:grid; place-items:center; flex:0 0 var(--ui-touch-target); width:var(--ui-touch-target); height:var(--ui-touch-target); padding:0;
   border:0; border-radius:50%; background:transparent; box-shadow:none;
   color:var(--muted); -webkit-tap-highlight-color:transparent;
 }
@@ -369,7 +369,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
 .quiz-heading h2 { margin:0; font-size:var(--type-subtitle); line-height:1.3; font-weight:650; }
 .quiz-dialog button { min-width:0; min-height:var(--ui-touch-target); padding:8px 12px; font-size:inherit; overflow-wrap:anywhere; }
 .quiz-dialog .quiz-listen,#quizSaveMissed { width:100%; }
-.quiz-heading .quiz-close { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; padding:0; }
+.quiz-heading .quiz-close { display:grid; place-items:center; flex:0 0 var(--ui-touch-target); width:var(--ui-touch-target); height:var(--ui-touch-target); padding:0; }
 .quiz-close svg { flex:none; }
 .quiz-next { display:block; margin-inline-start:auto; }
 .quiz-listen { display:flex; justify-content:center; align-items:center; gap:8px; }
@@ -517,7 +517,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .search { min-height:var(--ui-touch-target); padding:9px 48px 9px calc(var(--icon-ui) + 22px); }
   .search-icon { left:11px; width:var(--icon-ui); height:var(--icon-ui); transition:color 160ms ease; }
   .search-wrap:focus-within .search-icon { color:var(--field-focus); }
-  .clear { top:50%; right:1px; transform:translateY(-50%); width:44px; height:44px; min-height:var(--ui-touch-target); display:grid; place-items:center; background:transparent; border-radius:9px; }
+  .clear { top:50%; right:1px; transform:translateY(-50%); width:var(--ui-touch-target); height:var(--ui-touch-target); min-height:var(--ui-touch-target); display:grid; place-items:center; background:transparent; border-radius:9px; }
   .clear:active:not(:disabled) { filter:none; color:var(--field-focus); background:var(--pale); }
   .transfer-code { min-height:var(--ui-touch-target); font-family:ui-monospace,monospace; line-height:1.5; resize:vertical; }
   .transfer-code[readonly] { background-color:var(--workspace); }
@@ -821,7 +821,7 @@ button:active:not(:disabled) { filter: brightness(.93); }
   .workspace-top .action-panel { padding-top:6px; }
 }
 @media screen and (max-width:600px) {
-  .header-inner > .settings-toggle { width:44px; min-height:var(--ui-touch-target); padding:0; }
+  .header-inner > .settings-toggle { width:var(--ui-touch-target); min-height:var(--ui-touch-target); padding:0; }
   .header-inner > .settings-toggle span { display:none; }
 }
 /* Size the navigation to the chart, not the entire device: split landscape
