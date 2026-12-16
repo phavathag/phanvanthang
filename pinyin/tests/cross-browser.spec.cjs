@@ -33,6 +33,8 @@ for(const [width,height] of [[360,640],[390,844],[844,390],[768,1024],[1440,900]
       :['rgb(33, 33, 33)','rgb(236, 236, 236)','rgb(48, 48, 48)','rgb(66, 66, 66)','rgb(180, 180, 180)','rgb(153, 195, 255)']);
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.locator('#query').fill('ni');
+    const syllable=page.locator('#chart button[data-s="ni"]:visible,#mobileMatches button[data-s="ni"]:visible').first();
+    await syllable.click();
     await page.locator('#toneGrid button[data-tone="3"]').click();
     await expect(page.locator('#toneGrid button[data-tone="3"]')).toHaveAttribute('aria-pressed','true');
     const geometry=await page.evaluate(()=>{
