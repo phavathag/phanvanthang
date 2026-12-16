@@ -1211,7 +1211,7 @@ async function waitPlaying(s){
 function cancel(){
   const s=session;
   session=null;
-  if(s){s.clip?.cancel();wake(s)}
+  if(s){s.cancelDelay?.();s.clip?.cancel();wake(s)}
   updatePlaybackButtons();
 }
 function pause(){
@@ -1442,7 +1442,12 @@ async function offlineClip(syllable,t,s){
     begin();
   });
 }
-const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const sleep=(ms,s)=>new Promise(resolve=>{
+  if(!live(s)){resolve();return}
+  const finish=()=>{clearTimeout(timer);s.cancelDelay=null;resolve()};
+  const timer=setTimeout(finish,ms);
+  s.cancelDelay=finish;
+});
 async function one(syllable,t,s){
   if(!live(s))return false;
   if(s.state==='paused'&&!await waitPlaying(s))return false;
@@ -1531,7 +1536,7 @@ async function play(seq,kind='single'){
       }
       updatePlaybackButtons();
       if(!ok)status('Bỏ qua '+mark(syllable,t)+' vì không phát được âm thanh.',true);
-      if(i<seq.length-1){const delay=Number($('comfortPause')?.value);await sleep([320,700,1200,2000].includes(delay)?delay:320);}
+      if(i<seq.length-1){const delay=Number($('comfortPause')?.value);await sleep([320,700,1200,2000].includes(delay)?delay:320,s);}
     }
     if(live(s)&&kind!=='single'){
       if(s.failed)status('Kết thúc lượt luyện: đã nghe '+s.completed+'/'+s.total+', không phát được '+s.failed+' lượt.',true);
